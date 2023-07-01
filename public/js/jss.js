@@ -1,4 +1,4 @@
-const $ = window.jQuery || window.$
+$ = window.jQuery || window.$
 
 $(document).ready(function ($) {
 
@@ -7,8 +7,24 @@ $(document).ready(function ($) {
         $(elm).text(toEnNumber($(elm).text()));
     });
 
+    $('[name=title],[name=slug],[class^=datepicker],[type=color]').each(function (index, elm) {
+        $(elm).attr('autocomplete', 'off');
+    });
+
     $('.fa-number').each(function (index, elm) {
         $(elm).text(toFaNumber($(elm).text()))
+    });
+
+    $('[data-jsc=countdown]').each(function (index, elm) {
+        let _elm = $(elm);
+        let countdown = setInterval(function () {
+            let val = parseInt(_elm.text())
+
+            if (val <= 1) {
+                clearInterval(countdown);
+            }
+            _elm.text(val - 1)
+        }, 1000)
     });
 
     $(document).on('change', '.en-number', function (e) {
@@ -24,7 +40,7 @@ $(document).ready(function ($) {
     });
 
     $(document).on('change', '.slugify, input[name=slug]', function (e) {
-        $(this).val($(this).val().replace(/^-+|-+$/gm,''));
+        $(this).val($(this).val().replace(/^-+|-+$/gm, ''));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
@@ -69,7 +85,7 @@ $(document).ready(function ($) {
     });
 
     // Dropdown
-    $(document).on('click', '[data-jsc=dropdown]', function (e) {
+    $(document).on('click', '[data-jsc=dropdown], .dropdown', function (e) {
         e.stopPropagation();
 
         $(this).toggleClass('show');
@@ -83,6 +99,12 @@ $(document).ready(function ($) {
     });
 
     $(document).on('change', '[data-jsc=ajax-request-onChange]', function (e) {
+        e.preventDefault();
+
+        Utils.handleAjaxRequest($(this));
+    });
+
+    $(document).on('keyup', '[data-jsc=ajax-request-onkeyup]', function (e) {
         e.preventDefault();
 
         Utils.handleAjaxRequest($(this));
@@ -169,7 +191,8 @@ $(document).ready(function ($) {
     });
 
     // Footer
-    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+    $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
+        e.preventDefault();
         let _this = $(this);
 
         if (_this.is('.active')) {
@@ -236,10 +259,11 @@ $(document).ready(function ($) {
 
     $(document).on('focusout', '.input input, .input textarea', function () {
         let _this = $(this);
-
+        _this.closest('.input').removeClass('focus');
         if (_this.val() == '') {
-            _this.closest('.input').removeClass('focus');
             _this.closest('.input').removeClass('not_empty');
+        } else {
+            _this.closest('.input').addClass('not_empty');
         }
     });
 
@@ -284,6 +308,61 @@ $(document).ready(function ($) {
         setCookie('themeMode', value, new Date().getTime() + (10 * 365 * 24 * 60 * 60 * 1000), '/');
         location.reload();
     });
+
+    $(document).on('click', '.nestable-collapse-toggle', function (e) {
+        let _this = $(this);
+
+        if (
+            ($(e.target).hasClass('row-icon') || $(e.target).is('input') || $(e.target).is('label')) &&
+            !$(e.target).hasClass('si-arrow-bottom-circle')
+        ) {
+            return;
+        }
+
+        _this.toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');
+        _this.closest('.nestable').toggleClass('active-nestable');
+    });
+
+    $(document).on('keyup', '.jump-next-input', function (e) {
+        e.preventDefault();
+
+        let _this = $(this),
+            val = _this.val();
+
+        //shift was down when tab was pressed
+        if (e.shiftKey && e.keyCode == 9) {
+            _this.val('')
+            updateOtpInput();
+            return;
+        }
+
+        // backspace
+        if (e.which == 8) {
+            let prev = _this.prev('.jump-next-input');
+            if (prev.length > 0) {
+                prev.focus().val('');
+            } else {
+                _this.prevUntil('.jump-next-input').prev('.jump-next-input').focus().val('');
+            }
+
+            updateOtpInput();
+            return;
+        }
+
+        if (!$.isNumeric(val)) {
+            _this.val('');
+            return false;
+        }
+
+        let next = $(this).next('.jump-next-input');
+        if (next.length > 0) {
+            next.focus();
+        } else {
+            _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
+        }
+        updateOtpInput();
+    });
+
 });
 
 class AjaxForm {
@@ -354,15 +433,18 @@ class AjaxForm {
                 formPayload.set(file.name, file.response);
             }
         });
+        let headers = $('meta[name=user_token]').length ? {Authorization: 'Bearer ' + $('meta[name=user_token]').attr('content')} : {};
         $.ajax({
             url: _this.form.attr('action'),
             method: _this.form.attr('method'),
+            headers: headers,
             data: formPayload,
             processData: false,
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
-                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+                _this.form.find('.upload-progress').remove();
                 _this.reset();
                 Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
@@ -457,9 +539,8 @@ class Attachment {
 
     upload(file) {
         this.appendProgressBar();
-        this.uploader.upload(UPLOAD_URL, file, this.form);
+        this.uploader.upload(storage_action_url(), file, this.form);
     }
-
 }
 
 class FileUploader {
@@ -514,9 +595,150 @@ class FileUploader {
     }
 }
 
-const setCookie = (name, value, expire, path) => {
-    document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
-};
+class Tooltipper {
+    constructor() {
+        this.clearTooltips = () => {
+            for (const uid in this.trackedElements) {
+                const tooltip = document.body.querySelector(`tool-tip[uid="${uid}"]`);
+                if (tooltip && tooltip.isConnected) {
+                    tooltip.remove();
+                }
+            }
+        };
+        this.clickTooltip = (e) => {
+            const el = e.target?.closest("[data-tooltip],[title]");
+            if (!(el instanceof HTMLElement) || el?.getAttribute("data-tooltip") === null) {
+                return;
+            }
+            if (e instanceof KeyboardEvent) {
+                if (e.key !== " ") {
+                    return;
+                }
+            }
+            if (!el.dataset.tooltipUid) {
+                el.dataset.tooltipUid = this.uuid();
+            }
+            const tooltip = document.body.querySelector(`tool-tip[uid="${el.dataset.tooltipUid}"]`);
+            if (tooltip) {
+                tooltip?.remove();
+            }
+        };
+        this.showTooltip = (e) => {
+            const el = e.target;
+            if (!(el instanceof HTMLElement) || el.getAttribute("data-tooltip") === null || typeof TouchEvent !== "undefined" && e instanceof TouchEvent || e instanceof FocusEvent && this.deviceType !== 1) {
+                return;
+            }
+            let text = this.getTitle(el);
+            if (!text || !text.length) {
+                console.warn(`Tooltip could not be created -- missing aria-label, tooltip, or title attribute.`);
+                return;
+            }
+            if (!el.dataset.tooltipUid) {
+                el.dataset.tooltipUid = this.uuid();
+            }
+            let tooltip = document.body.querySelector(`tool-tip`) || document.createElement("tool-tip");
+            tooltip.setAttribute("uid", el.dataset.tooltipUid);
+            tooltip.innerHTML = text;
+            tooltip.setAttribute("role", "tooltip");
+            tooltip.style.position = "absolute";
+            tooltip.style.zIndex = "999999";
+            tooltip.style.opacity = "0";
+            if (!tooltip.isConnected) {
+                document.body.appendChild(tooltip);
+            }
+            this.placeTooltip(el, tooltip);
+            tooltip.classList.add("visible");
+            tooltip.style.opacity = "1";
+            if (!(el.dataset.tooltipUid in this.trackedElements)) {
+                this.trackedElements[el.dataset.tooltipUid] = null;
+            }
+        };
+        this.hideTooltip = (e) => {
+            const el = e.target;
+
+            if (!(el instanceof HTMLElement) || el?.getAttribute("data-tooltip") === null || !el?.dataset?.tooltipUid) {
+                return;
+            }
+            const tooltip = document.body.querySelector(`tool-tip[uid="${el.dataset.tooltipUid}"]`);
+            if (tooltip && tooltip.isConnected) {
+                tooltip.remove();
+            }
+        };
+        this.getTitle = (el) => {
+            let text = el.getAttribute("data-tooltip");
+            if (!text || !text.length) {
+                text = el.getAttribute("aria-label");
+            }
+            if (!text || !text.length) {
+                text = el.getAttribute("title");
+            }
+
+            return text;
+        };
+        this.uuid = () => {
+            return (Math.random() + 1).toString(36).substring(5);
+        };
+        this.trackedElements = {};
+        this.deviceType = 1;
+        document.addEventListener("mouseenter", this.showTooltip, {capture: true, passive: true});
+        document.addEventListener("focus", this.showTooltip, {capture: true, passive: true});
+        document.addEventListener("mouseleave", this.hideTooltip, {capture: true, passive: true});
+        document.addEventListener("blur", this.hideTooltip, {capture: true, passive: true});
+        document.addEventListener("click", this.clickTooltip, {capture: true, passive: true});
+        document.addEventListener("keypress", this.clickTooltip, {capture: true, passive: true});
+        document.addEventListener("touchstart", () => {
+            this.deviceType = 2
+        }, {capture: true, passive: true});
+        document.addEventListener("mousemove", () => {
+            this.deviceType = 1
+        }, {capture: true, passive: true});
+        window.addEventListener("scroll", this.clearTooltips, {capture: true, passive: true});
+        window.addEventListener("resize", this.clearTooltips, {capture: true, passive: true});
+        this.tick();
+    }
+
+    tick() {
+        for (const uid in this.trackedElements) {
+            const el = document.body.querySelector(`[data-tooltip-uid="${uid}"]`);
+            const tooltip = document.body.querySelector(`tool-tip[uid="${uid}"]`);
+            if (el == null) {
+                delete this.trackedElements[uid];
+                if (tooltip && tooltip.isConnected) {
+                    tooltip.remove();
+                }
+            } else if (tooltip != null) {
+                let text = this.getTitle(el);
+                if (text !== tooltip.innerHTML) {
+                    tooltip.innerHTML = text;
+                    this.placeTooltip(el, tooltip);
+                }
+            }
+        }
+        window.requestAnimationFrame(this.tick.bind(this));
+    }
+
+    placeTooltip(el, tooltip) {
+        const elBounds = el.getBoundingClientRect();
+        const tipBounds = tooltip.getBoundingClientRect();
+        let tooltipLeft = elBounds.left + elBounds.width / 2 - tipBounds.width / 2;
+        if (tooltipLeft + tipBounds.width > window.innerWidth - 4) {
+            const diff = tooltipLeft + tipBounds.width - window.innerWidth + 4;
+            tooltipLeft -= diff;
+        } else if (tooltipLeft < 4) {
+            tooltipLeft = 4;
+        }
+        let tooltipTop = elBounds.top + elBounds.height - window.scrollY;
+        if (tooltipTop + tipBounds.height > window.innerHeight - 4) {
+            tooltipTop = elBounds.top - tipBounds.height;
+        } else if (tooltipTop + tipBounds.height > window.scrollY) {
+            tooltipTop = elBounds.top + elBounds.height + window.scrollY;
+        }
+        tooltip.style.top = `${tooltipTop}px`;
+        tooltip.style.left = `${tooltipLeft}px`;
+    }
+}
+
+const tooltipper = new Tooltipper();
 
 const toggleClass = function (_this, target, className) {
     _this = $(_this);
@@ -557,17 +779,27 @@ const removeClass = function (_this, target, className) {
     }
 };
 
+const storage_action_url = (baseUrl = null) => {
+    baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+    return baseUrl + '/process.php';
+};
+
+const setCookie = (name, value, expire, path) => {
+    document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
+};
+
 const toast = function (message, type = 'success', ttl = 7000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
     setTimeout(function () {
-        $('body > .response-wrapper').fadeOut().remove(250);
+        $('body > .response-wrapper').fadeOut();
+        $('body > .response-wrapper').remove();
     }, ttl);
 };
 
 const slugNormalizer = function (slug) {
     return slug.toLowerCase()
-        .replace(/ /g, '-')
-        .replace(/_/g, '-');
+        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
 };
 
 const toEnNumber = function (number) {
@@ -616,6 +848,21 @@ const toFaNumber = function (number) {
     return str;
 }
 
+ const updateOtpInput = function () {
+     let otpInput = $('input[name=otp]');
+     otpInput.val('');
+
+     $('form input.jump-next-input').each(function (index, elm) {
+         if (elm.value) {
+             otpInput.val(otpInput.val()+elm.value)
+         }
+     })
+ }
+
+const dd = function (data) {
+    console.log(data);
+}
+
 const Utils = {
     handleAjaxForm: function (formTag) {
         const ajaxForm = new AjaxForm(formTag);
@@ -623,21 +870,36 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
+            let closure = formTag.data('before-send');
+            if (closure && window[closure]) {
+                window[closure]({tag:formTag})
+            }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
-            console.log(error)
-            let response = JSON.parse(error.response),
-                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
-            toast(msg, 'danger')
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('input[type=file]').addClass('is-invalid');
+            ajaxForm.form.find('.upload-progress').remove();
+            if (JSON.parse(error.response).message) {
+                toast(JSON.parse(error.response).message, 'danger')
+            }
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload
         });
         ajaxForm.onSuccess(function (response) {
-            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
+                case 'closure' :
+                    let fnName = formTag.data('fn');
+                    if (fnName && window[fnName]) {
+                        window[fnName](({"tag":formTag,"response":response.data}));
+                    }else {
+                        alert('تابع پاس داده شده معتبر نمی باشد.');
+                    }
+                    break;
                 case 'hide-modal':
                     setTimeout(function () {
                         ajaxForm.form.closest('.modal').modal('hide')
@@ -653,10 +915,14 @@ const Utils = {
                     if (Utils.isURL(customUrl)) {
                         redirect_to = customUrl
                     }
-                    if (response.data.backUrl) {
+                    if (response.data && response.data.backUrl) {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
+                        if (redirect_to.split('#')[0] == window.location.href) {
+                            location.replace(redirect_to);
+                            location.reload();
+                        }
                         location.replace(redirect_to);
                     }, 700)
                     break
@@ -665,7 +931,19 @@ const Utils = {
                     ajaxForm.form.find('.ql-editor').html('');
                     break
                 case 'replace':
+                    Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
+                    break;
+                case 'append':
+                    Utils.closeAllModals();
+                    $(formTag.data('target')).css('opacity', 1).append(response.data.html);
+                    break;
+                case 'wizard':
+                    formTag.closest('.wizard-item').hide().fadeOut();
+                    let wizard = formTag.attr("data-wizard");
+                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                    break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response)
@@ -674,12 +952,17 @@ const Utils = {
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
+        let closure = tag.data('before-send');
+        if (closure && window[closure]) {
+            window[closure]({tag:tag})
+        }
+
         const data = JSON.parse(tag.attr('data-ajax')),
             route = data.route,
             method = tag.data('method') ?? 'post',
             action = tag.data('after-success');
 
-        if (tag.data('jsc') == 'ajax-request-onChange') {
+        if (tag.data('jsc') == 'ajax-request-onChange' || tag.data('jsc') == 'ajax-request-onkeyup') {
             let name = tag.attr('name');
             data[name] = tag.val();
         }
@@ -697,6 +980,7 @@ const Utils = {
 
         switch (action) {
             case 'replace':
+            case 'append':
                 if (target.length === 0) {
                     target = $(tag.data('target'));
                     if (target.length === 0) {
@@ -710,30 +994,54 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5)
+
+        if (tag.attr('data-stable') !== 'true') {
+            tag.css('opacity', 0.5);
+        }
+
+        if (!data._token) {
+            data._token = Utils.getCsrfToken();
+        }
+
+        tag.addClass('spinner-left');
 
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
+                tag.removeClass('spinner-left');
                 if (response.message) {
                     toast(response.message)
                 }
-
                 tag.css('opacity', 1);
                 switch (action) {
+                    case 'closure' :
+                        let fnName = tag.data('fn');
+                        if (fnName && window[fnName]) {
+                            window[fnName](({"tag":tag,"response":response.data}));
+                        }else {
+                            alert('تابع پاس داده شده معتبر نمی باشد.');
+                        }
+                        break;
                     case 'refresh':
                         let redirect_to = window.location.href;
-
                         if (tag.data('backurl')) {
                             redirect_to = tag.data('backurl');
+                        }
+                        if (response.data.backUrl) {
+                            redirect_to = response.data.backUrl
                         }
                         setTimeout(function () {
                             location.replace(redirect_to);
                         }, 700);
                     case 'replace':
                         target.html(response.data.html);
+                        target.trigger('change');
+                        break;
+                    case 'append':
+                        target.append(response.data.html);
+                        target.trigger('change');
                         break;
                     case 'like':
                         let likeCounter = tag.find('.count'),
@@ -752,6 +1060,19 @@ const Utils = {
                             tag.find('.bubble').removeClass("bubble-motion");
                             target.html(response.data.html);
                         }, 800);
+                        break;
+                    case 'bookmark':
+                        if (tag.hasClass('si-bookmark-plus-r')) {
+                            tag.removeClass('si-bookmark-plus-r').addClass('si-bookmark-plus')
+                        } else {
+                            tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
+                        }
+                        break;
+                    case 'wizard':
+                        tag.closest('.wizard-item').hide().fadeOut();
+                        let wizard = tag.attr("data-wizard");
+                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                         break;
                 }
             },
@@ -788,7 +1109,7 @@ const Utils = {
             })
         } else if (error.constructor === [].constructor) {
             error.forEach(function (message) {
-                Utils.dumpErrors(message);
+                toast(message, 'danger');
             })
         }
     },

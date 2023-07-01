@@ -1,13 +1,149 @@
-image: node:16-alpine
+variables:
+  GIT_CLEAN_FLAGS: none # disable git clean
 
 stages:
-  - update-production
+  - Build
+  - Deploy
 
-deploy:
-  stage: update-production
+##################################################################################
+##                               Staging Pipeline                               ##
+##################################################################################
+
+Build Base-Image (STG):
+  stage: Build
+  when: manual
+  only:
+    - develop
+  tags:
+    - staging-server-1
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+
+Deployment (STG):
+  stage: Deploy
+  #  when: manual
+  only:
+    - develop
+  tags:
+    - staging-server-1
+  before_script:
+    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+    - ./pre_config.sh
+    - sed -i 's|http://localhost:8080|https://dev.loghman.solutions|g' .env
+    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_lsp|g' .env
+    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
+    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
+    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
+  script:
+    - docker compose up -d
+  after_script:
+    - ./post_config.sh
+    - docker compose exec -T app php artisan migrate:fresh --seed
+    - docker compose ps
+
+##################################################################################
+##                               Production Pipeline                            ##
+##################################################################################
+
+Build Server-1 (Prod):
+  stage: Build
+  when: manual
   only:
     - master
+  tags:
+    - customer-1
   script:
-    - npm i -g @liara/cli@3
-    - export http_proxy=http://proxy.liara.ir:6666
-    - liara deploy --app 7learn2022 --platform=laravel --api-token $TOKEN --detach
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+
+Build Server-2 (Prod):
+  stage: Build
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-2
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+
+#Deployment (7Learn):
+#  stage: Deploy
+#  when: manual
+#  only:
+#    - master
+#  tags:
+#    - customer-1
+#  before_script:
+#    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+#    - ./pre_config.sh
+#    - sed -i 's|lsp|7learn|g' .env
+#    - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
+#    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
+#    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+#    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
+#    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
+#    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
+#  script:
+#    - docker compose up -d
+#  after_script:
+#    - ./post_config.sh
+#    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+#    - docker compose ps
+
+Deployment (MLS):
+  stage: Deploy
+  only:
+    - master
+  tags:
+    - customer-1
+  before_script:
+    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+    - ./pre_config.sh
+    - sed -i 's|lsp|mls|g' .env
+    - sed -i 's|http://localhost:8080|https://master.loghman.solutions|g' .env
+    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_mls|g' .env
+    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8181|g' .env
+    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=5433|g' .env
+    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8082|g' .env
+    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6381|g' .env
+  script:
+    - docker compose up -d
+  after_script:
+    - ./post_config.sh
+    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+    - docker compose ps
+
+
+Deployment (Customer-2):
+  stage: Deploy
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-2
+  before_script:
+    - cp .env.customer_2 .env
+    - chmod +x ./entrypoint.sh
+    - docker build -t customer_2_app:"$CI_PIPELINE_ID" .
+    - docker tag customer_2_app:"$CI_PIPELINE_ID" customer_2_app:latest
+    - docker image ls | grep customer_2_app
+  script:
+    - docker compose up -d
+    - docker rmi customer_2_app:"$CI_PIPELINE_ID"
+  after_script:
+    - docker compose exec -T app chmod -R 755 /var/www/
+    - docker compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
+    - docker image ls
+    - docker ps -a
+    - docker compose ps

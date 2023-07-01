@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -9,6 +10,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
+use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -21,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Post extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
@@ -46,6 +48,7 @@ class Post extends Model
         'note',
         'deadline',
         'persona_ids',
+        'creator_id'
     ];
 
     protected static function newFactory()
@@ -113,6 +116,7 @@ class Post extends Model
 
     public function getDeadlineInPersianAttribute(): string
     {
+        if (is_null($this->attributes['deadline'])) return '';
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
@@ -129,7 +133,7 @@ class Post extends Model
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
+        return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
     public function getMetaAsArray(): array
@@ -146,10 +150,19 @@ class Post extends Model
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
+            $comment->avatar_url = asset('img/gravatar.jpeg');
             $children = $this->comments->where('parent_id', $comment->id);
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });
         return CommentResource::collection($comments);
+    }
+
+    public function getIsFeaturedAttribute(): bool
+    {
+        $postMeta = json_decode($this->attributes['meta'], true);
+        if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
+            return true;
+        return false;
     }
 }

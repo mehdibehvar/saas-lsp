@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('personas', function (Blueprint $table) {
+        Schema::create('core_personas', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 255);
@@ -23,6 +23,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('personas');
+        Schema::dropIfExists('core_personas');
     }
 };

@@ -74,6 +74,9 @@
 .position-relative{
   position: relative !important;
 }
+.position-sticky{
+  position: sticky !important;
+}
 .start-0{
   left: 0 !important;
 }
@@ -176,40 +179,40 @@ $i:100;
 //Positions
 @for $i from 0 through 10 {
   .top-pos-#{$i} {
-    top: #{$i}px;
+    top: #{$i}px !important;
   }
   .top-neg-#{$i} {
-    top: -#{$i}px;
+    top: -#{$i}px !important;
   }
   .bottom-pos-#{$i} {
-    bottom: #{$i}px;
+    bottom: #{$i}px !important;
   }
   .bottom-neg-#{$i} {
-    bottom: -#{$i}px;
+    bottom: -#{$i}px !important;
   }
   .start-pos-#{$i} {
-    left: #{$i}px;
+    left: #{$i}px !important;
   }
   .start-neg-#{$i} {
-    left: -#{$i}px;
+    left: -#{$i}px !important;
   }
   .end-pos-#{$i} {
-    right: #{$i}px;
+    right: #{$i}px !important;
   }
   .end-neg-#{$i} {
-    right: -#{$i}px;
+    right: -#{$i}px !important;
   }
     .me-neg-#{$i} {
-        margin-right: -#{$i}px;
+        margin-right: -#{$i}px !important;
     }
     .ms-neg-#{$i} {
-        margin-left: -#{$i}px;
+        margin-left: -#{$i}px !important;
     }
     .mt-neg-#{$i} {
-        margin-top: -#{$i}px;
+        margin-top: -#{$i}px !important;
     }
     .mb-neg-#{$i} {
-        margin-bottom: -#{$i}px;
+        margin-bottom: -#{$i}px !important;
     }
 }
 .scrollable{
@@ -239,6 +242,10 @@ $i:100;
 .gap-5 {
   gap: 3rem !important; }
 
+.cursor-pointer{
+    cursor: pointer !important;
+}
+
 //Opacity
 $i:0;
 $class_name:0;
@@ -266,6 +273,9 @@ $class_name:0;
   &::-webkit-scrollbar {
     display: none;
   }
+}
+.z-index-1{
+    z-index: 1;
 }
 //sm
 @media (min-width: 576px) {

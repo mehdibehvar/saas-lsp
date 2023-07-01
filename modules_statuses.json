@@ -18,5 +18,10 @@
     "OKB": true,
     "Organization": true,
     "Transaction": true,
-    "Messenger": true
+    "Shop": true,
+    "HLMS": true,
+    "Messenger": true,
+    "Calendar": true,
+    "CRM": true,
+    "TaskManager": true
 }

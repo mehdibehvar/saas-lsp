@@ -13,13 +13,18 @@ class TermController extends Controller
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);
-        $terms = $apiDto->filterInstance(new TermFilter());
+        $termsFilter = (new TermFilter())
+            ->withCount('posts')
+            ->byType($request->get('type'))
+            ->byModule($request->get('module'));
+
+        $terms = $apiDto->filterInstance($termsFilter);
 
         if ($request->has('order_by')) {
             $terms = $terms->orderBy('id', $request->get('order_by'));
         }
 
-        $terms = $terms->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $terms = $terms->get($apiDto->getColumns());
 
         return JsonResponse::success('', $terms->toArray());
     }

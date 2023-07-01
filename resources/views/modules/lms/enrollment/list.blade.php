@@ -15,7 +15,7 @@
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="product" id="" class="select-js-course-header">
+                    <select name="product" id="" class="select2 sm">
                         @foreach($onSaleProducts as $product)
                             <option value="{{ $product->id }}">{{ $product->title }}</option>
                         @endforeach
@@ -41,6 +41,12 @@
                 @foreach($enrollments as $enrollment)
                     @relativeInclude('partials._enrollment-item')
                 @endforeach
+
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
@@ -53,40 +59,33 @@
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
+    @include('Script::select2')
+
     <script>
-        $('.select-js-course-header').magicSuggest({
-            placeholder: 'دوره‌ها...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-subscription-header').magicSuggest({
-            placeholder: 'نوع ثبت‌نام...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-certificate-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1,
-        });
-        $('.select-js-chapter-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-index').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
+        $(document).ready(function () {
+            $('#users_list').select2({
+                ajax: {
+                    url: '<?= route('api.users.list') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.real_name + " - " + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
         });
     </script>
 @endsection

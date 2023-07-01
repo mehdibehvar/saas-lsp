@@ -18,13 +18,14 @@ class CouponValidator extends EntityValidator
             'applicable_products.lms_products.*' => 'numeric|exists:lms_products ,id',
             'must_have_entities' => 'nullable|array',
             'must_have_products.lms_products.*' => 'numeric|exists:lms_products ,id',
-            'label' => 'required|max:50|unique:coupons,label,'.($coupon->id ?? null),
+            'label' => 'required|max:50|unique:salesflow_coupons,label,'.($coupon->id ?? null),
             'type' => 'required|in:'.implode(',', array_column(CouponType::cases(), 'value')),
             'value' => 'required|numeric',
             'capacity' => 'required|numeric',
             'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',
+            'apply_separately_to_all' => 'nullable|in:on',
         ];
     }
 }

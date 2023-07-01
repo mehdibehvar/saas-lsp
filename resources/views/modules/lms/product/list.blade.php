@@ -16,23 +16,22 @@
                     </a>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
-                    <select class="select-js-header"></select>
+                    <select class="select2 sm"></select>
                 </div>
             </div>
             <div class="content">
                 @foreach($products as $product)
                     @relativeInclude('partials._product-item')
                 @endforeach
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $products->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
+
         </section>
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-header').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
 @endsection

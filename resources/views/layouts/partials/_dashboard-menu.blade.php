@@ -2,6 +2,9 @@
     داشبوردهای من
     <i class="si-chevron-down-r"></i>
     <div class="menu">
+        <a href="{{route('dashboard')}}">
+            داشبورد
+        </a>
         <a href="{{route('dashboard.subscriber')}}">
             داشبورد کاربر
         </a>

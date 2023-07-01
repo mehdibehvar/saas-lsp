@@ -1,30 +1,33 @@
 <?php
 
+use App\Modules\Dashboard\Entities\Widget;
+use App\Modules\Dashboard\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\Dashboard\Http\Controllers\DashboardController;
 
-Route::prefix('dashboard')->group(function() {
-    Route::get('/', [DashboardController::class, 'index']);
-});
+Route::prefix('dashboard')
+    ->group(function () {
+        Route::view('/', 'modules.dashboard.index')
+            ->name('dashboard');
 
-Route::prefix('dashboard')->group(function () {
-    Route::get('subscriber', function () {
-        return view('modules.dashboard.subscriber');
-    })->name('dashboard.subscriber');
-    Route::get('marketing_manager', function () {
-        return view('modules.dashboard.marketing-manager');
-    })->name('dashboard.marketing.manager');
-    Route::get('administrator', function () {
-        return view('modules.dashboard.administrator');
-    })->name('dashboard.administrator');
-    Route::get('teacher', function () {
-        return view('modules.dashboard.teacher');
-    })->name('dashboard.teacher');
-    Route::get('mentor', function () {
-        return view('modules.dashboard.mentor');
-    })->name('dashboard.mentor');
-});
+        Route::view('subscriber', 'modules.dashboard.subscriber')
+            ->name('dashboard.subscriber');
 
-Route::get('/', function (){
-    return view('modules.dashboard.subscriber');
-})->name('index')->middleware('auth');
+        Route::view('marketing_manager', 'modules.dashboard.marketing-manager')
+            ->name('dashboard.marketing.manager');
+
+        Route::view('administrator', 'modules.dashboard.administrator')
+            ->name('dashboard.administrator');
+
+        Route::view('teacher', 'modules.dashboard.teacher')
+            ->name('dashboard.teacher');
+
+        Route::view('mentor', 'modules.dashboard.mentor')
+            ->name('dashboard.mentor');
+
+        Route::post('widget/manage', [WidgetController::class, 'manage'])
+            ->can('manage', Widget::class)
+            ->name('dashboard.widget.manage');
+    });
+
+Route::redirect('/', '/dashboard')
+    ->name('index');

@@ -23,29 +23,28 @@
         </div>
     </div>
     @relativeInclude('partials._form-add-term')
-    <div class="row mx-0">
-        <div class="col overflow-x-scroll px-0">
+    <div class="row mx-0 overflow-x-scroll">
+        <div class="col px-0">
             <div class="list-row head">
                 <div class="content align-items-center">
                     <input type="checkbox" name="" class="ms-4">
-                    <div class="list-col flex-grow-1">
+                    <div class="list-col lg flex-grow-1">
                         <span class="title">نام</span>
                     </div>
-                    <div class="list-col flex-grow-1">
-                        <span class="title">توضیح</span>
-                    </div>
-                    <div class="list-col md align-items-center">
-                        <span class="title">نامک</span>
-                    </div>
-                    <div class="list-col sm">
+                    <div class="list-col sm align-items-center">
                         <span class="title">والد</span>
                     </div>
                     <div class="list-col md align-items-center">
                         <span class="title">مربوط به</span>
                     </div>
-                    <div class="list-col xs">
+                    <div class="list-col xs me-auto">
                         <span class="title justify-content-center">تعداد</span>
                     </div>
+                    @if(request()->get('module') == 'shop')
+                        <div class="list-col xs me-auto">
+                            <span class="title justify-content-center">ویژگی</span>
+                        </div>
+                    @endif
                 </div>
             </div>
             @foreach ($paginateTerms as $term)

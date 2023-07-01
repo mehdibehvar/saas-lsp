@@ -3,23 +3,32 @@
 namespace App\Core\Persona\Utilities;
 
 use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
 use App\Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
 use App\Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 
 class PersonaUtility
 {
+    public static function getPersonaQuestions()
+    {
+        /* @var Quiz $quiz */
+        $quiz = Quiz::query()->where('entity_type', '=', 'Persona')->first();
+
+        return $quiz->questions;
+    }
+
     // [AnswersShape(['questionId' => "array|string", 'questionId' => [1,2], 'questionId' => "descriptive text"])]
     public static function parsePersonaAnswers(array $answers, PersonaAnswersValueObject $personaAnswers = null): PersonaAnswersValueObject
     {
-        if (! $personaAnswers) {
+        if (!$personaAnswers) {
             $personaAnswers = PersonaAnswersValueObject::getEmptyObject();
         }
-        $questions = UserQuestion::getPersonaQuestions();
+        $questions = self::getPersonaQuestions();
 
         foreach ($answers as $questionId => $answer) {
             $question = $questions->where('id', '=', $questionId)->first();
-            if (! $question) {
+            if (!$question) {
                 continue;
             }
 
@@ -37,14 +46,14 @@ class PersonaUtility
     // [AnswersShape(['questionId' => "array|string", 'questionId' => [1,2], 'questionId' => "descriptive text"])]
     public static function parseUserAnswers(array $answers, UserAnswersValueObject $userAnswers = null): UserAnswersValueObject
     {
-        if (! $userAnswers) {
+        if (!$userAnswers) {
             $userAnswers = UserAnswersValueObject::getEmptyObject();
         }
-        $questions = UserQuestion::getPersonaQuestions();
+        $questions = self::getPersonaQuestions();
 
         foreach ($answers as $questionId => $answer) {
             $question = $questions->where('id', '=', $questionId)->first();
-            if (! $question) {
+            if (!$question) {
                 continue;
             }
 

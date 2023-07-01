@@ -53,13 +53,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-    <script>
-        $('.select-js').magicSuggest({
-            placeholder: 'انتخاب کنید',
-            cls: 'select-js w-100',
-            single: true
-        });
-    </script>
 @endsection

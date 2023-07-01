@@ -73,7 +73,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content"></div>
+                                    <textarea name="content" class="mini-editor"></textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -82,7 +82,8 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-                                            <select name="candidates[]" class="select-js-candidate">
+                                            <select name="candidates[]" class="select2">
+                                                <option></option>
                                                 @foreach($candidates as $candidate)
                                                     <option
                                                         value="{{ $candidate->id }}">{{$candidate->title}}</option>
@@ -113,7 +114,8 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" class="select-js-candidate" multiple>
+                                        <select name="allowed_roles[]" id="" class="select2" multiple>
+                                            <option></option>
                                             @foreach($roles as $role)
                                                 <option value="{{ $role->name_en }}">{{ $role->name_en }}</option>
                                             @endforeach
@@ -145,7 +147,6 @@
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>
                             </div>
-                            <div class="ajax-response mt-4"></div>
                         </div>
                     </div>
                 </div>
@@ -154,13 +155,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
+    @include('Script::ckeditor-mini')
     @include('Script::date-picker')
-    <script>
-        $('.select-js-candidate').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreign('parent_id')
                 ->on('support_communities')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->string('slug', 256)->index();
             $table->string('name_en', 256);
@@ -24,6 +24,8 @@ return new class extends Migration
             $table->string('icon_code', 4096)->nullable();
             $table->text('description')->nullable();
             $table->tinyInteger('is_active')->default(0)->index();
+
+            $table->json('related_entities')->nullable();
 
             $table->softDeletes();
             $table->timestamps();

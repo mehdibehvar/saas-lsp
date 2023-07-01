@@ -12,8 +12,6 @@ use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int id
@@ -32,21 +30,14 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class Review extends Model
 {
-    use EntityHasMetadataTrait;
-
     public $table = 'lms_reviews';
-    const UPDATED_AT = null;
 
-    protected $guarded = ['id'];
+//    protected $guarded = ['id'];
 
     protected $casts = [
         'type' => ReviewType::class,
         'status' => ReviewStatus::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Review', 'ریویو');
-	}
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
     {
@@ -58,11 +49,15 @@ class Review extends Model
         return $reviews->get();
     }
 
-    public static function itemReviews(int $item_id, $status = null)
+    public static function itemReviews(int $itemId, $status = null, array $with = [])
     {
-        $reviews = self::where('item_id', $item_id);
-        if (is_null($status))
+        $reviews = self::query()
+            ->with($with)
+            ->orderBy('rate')
+            ->where('item_id', $itemId);
+        if (is_null($status)) {
             $reviews = $reviews->where('status', ReviewStatus::PublicReview);
+        }
         return $reviews->get();
     }
 
@@ -79,7 +74,7 @@ class Review extends Model
         return $review;
     }
 
-    public static function newForProduct(int $productId, int $userId, string $comment, int $rate, string $audioUrl = null, string $videoUrl= null): self
+    public static function newForProduct(int $productId, int $userId, string $comment, int $rate, string $audioUrl = null, string $videoUrl = null): self
     {
         $review = new static;
         $review->type = ReviewType::ProductReview;

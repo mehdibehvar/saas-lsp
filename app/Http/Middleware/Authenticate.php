@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Support\Facades\App;
 
 class Authenticate extends Middleware
 {
@@ -14,8 +16,17 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
+        $routePrefix = $request->route()->getPrefix();
+
+        if ($routePrefix && str_contains($routePrefix, 'api')) {
+            abort(response()->json([
+                'message' => 'You are not logged in.',
+                'status' => 403,
+            ], 403));
+        }
+
         if (!$request->expectsJson()) {
-            setcookie('token', '', time() - 3600);
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
 
             return route('auth.login.form');
         }

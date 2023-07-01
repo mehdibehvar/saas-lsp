@@ -4,10 +4,15 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
+use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
+use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
+use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -24,6 +29,7 @@ class ProductionSeeder extends Seeder
      */
     public function run()
     {
+        Cache::clear();
         // *****
         // EVERYTHING SHOULD BE firstOrCreate
         // *****
@@ -33,17 +39,15 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             PositionSeeder::class,
-            SettingSeeder::class,
         ]);
 
-        $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
+        $god = User::firstOrCreate(['mobile' => '09129619077'], [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
-            'code' => User::generateCode(),
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
             'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
         ]);
 
         $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [
@@ -65,5 +69,15 @@ class ProductionSeeder extends Seeder
         ]);
 
         UserPositionUpdated::dispatch($god->id, Position::find($position->id)->roles);
+
+        $this->call([
+            SettingSeeder::class,
+            SettingsTableSeeder::class,
+            ProjectSettingsSeeder::class,
+            EventsTableSeeder::class,
+            WidgetTableSeeder::class,
+            ServicesSettingsSeeder::class,
+        ]);
+
     }
 }

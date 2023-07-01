@@ -2,9 +2,13 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\Persona\Entities\Persona;
+use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
@@ -24,6 +28,7 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Core\Attachment\Entities\HasAttachment as HasAttachmentEntity;
 
 /**
  * @property int id
@@ -74,7 +79,8 @@ class Product extends Model
         'gift_products' => 'array',
         'faculty' => 'array',
         'free_access' => 'array',
-        'persona_ids' => 'array'
+        'persona_ids' => 'array',
+        'teachers' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
@@ -162,7 +168,34 @@ class Product extends Model
     {
         $teachers = $this->getTeachersAttribute();
 
-        return User::find(array_key_first($teachers));
+        return User::with(['employee.position'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
+    }
+
+    public function allFacultyMembersExceptsMainTeacher(): array
+    {
+        $teachers = $this->getTeachersAttribute();
+        $mentors = $this->getMentorsAttribute();
+
+        if (isset($teachers[array_key_first($teachers)])) {
+            unset($teachers[array_key_first($teachers)]);
+        }
+
+        $faculty = [];
+        foreach ($teachers as $teacher) {
+            if (is_null($teacher) or empty($teacher)) {
+                continue;
+            }
+            $faculty[] = User::with(['employee.position'])->find($teacher['id']);
+        }
+
+        foreach ($mentors as $mentor) {
+            if (is_null($mentor) or empty($mentor)) {
+                continue;
+            }
+            $faculty[] = Faculty::with(['user'])->find($mentor);
+        }
+
+        return $faculty;
     }
 
     public function remove()
@@ -318,7 +351,77 @@ class Product extends Model
         $this->save();
     }
 
+    public function nextChapter(ProductItem $productItem)
+    {
+        return $this->items()
+            ->where('type', ProductItemType::Chapter)
+            ->where('order', $productItem->order + 1)
+            ->orderBy('order')
+            ->first();
+    }
+
+    public function prevChapter(ProductItem $productItem)
+    {
+        return $this->items()
+            ->where('type', ProductItemType::Chapter)
+            ->where('order', $productItem->order - 1)
+            ->orderBy('order')
+            ->first();
+    }
+
+    public function nextItem(ProductItem $productItem)
+    {
+        return ProductItem::where('parent_id', $productItem->parent_id)
+            ->where('order', $productItem->order + 1)
+            ->orderBy('order')->first();
+    }
+
+    public function prevItem(ProductItem $productItem)
+    {
+        return ProductItem::where('parent_id', $productItem->parent_id)
+            ->where('order', $productItem->order - 1)
+            ->orderBy('order')->first();
+    }
+
     /*Accessors*/
+    public function getPublishedItemsCountAttribute()
+    {
+        return $this->items()->whereNotNull('published_at')->count();
+    }
+
+    public function getPersonasDetailAttribute()
+    {
+        $personaIds = json_decode($this->attributes['persona_ids'] ?? '', true) ?? [];
+
+        return Persona::findMany($personaIds)->toArray();
+    }
+
+    public function getTotalAttachmentsDurationsAttribute($value)
+    {
+        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
+
+        $attachmentIds = HasAttachmentEntity::query()
+            ->where('entity_type', ProductItem::class)
+            ->whereIn('entity_id', $itemIds)
+            ->pluck('attachment_id');
+
+        return Attachment::findMany($attachmentIds)->sum('duration');
+    }
+
+    public function getOverallReviewAttribute($value)
+    {
+        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
+
+        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id', $itemIds)->avg('rate');
+
+        return round($rate, 1);
+    }
+
+    public function getGiftProductsIdsAttribute(): array
+    {
+        return array_merge($this->gift_products['products'] ?? [], $this->gift_products['product_item'] ?? []);
+    }
+
     public function itemsCount(string $itemType)
     {
         // TODO: cache results
@@ -339,7 +442,7 @@ class Product extends Model
 
     public function getMentorsAttribute()
     {
-//        return Mentor::where('product_id', $this->id)->get();
+        return json_decode($this->attributes['mentors'] ?? '', true) ?? [];
     }
 
     public function getInterviewersAttribute()
@@ -352,13 +455,121 @@ class Product extends Model
         return $this->faculty['teachers'] ?? [];
     }
 
-    public function getBannerAttribute(): string
+    public function setBannerUrlAttribute($value)
     {
-        if (\App\Modules\LMS\Entities\Product\Validation::is_valid_url($this->banner_url)) {
-            return $this->banner_url;
-        } else {
-            return front_asset_url('pics/video-sample-cover-3.png');
-        }
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['banner_url'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getBannerUrlAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['banner_url']['url'] ?? '';
+    }
+
+    public function getBannerUrlTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['banner_url']['title'] ?? '';
+    }
+
+    public function setCatalogueUrlAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['catalogue_url'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getCatalogueUrlAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['catalogue_url']['url'] ?? '';
+    }
+
+    public function getCatalogueUrlTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['catalogue_url']['title'] ?? '';
+    }
+
+    public function setIntroVideoAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['intro_video'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIntroVideoAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['intro_video']['url'] ?? '';
+    }
+
+    public function getIntroVideoTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['intro_video']['title'] ?? '';
+    }
+
+    public function setColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getColorAttribute()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['color'] ?? '';
+    }
+
+    public function setIconSingleColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['icon_single_color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIconSingleColorAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['icon_single_color'] ?? '';
+    }
+
+    public function setIconMultiColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['icon_multi_color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIconMultiColorAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['icon_multi_color'] ?? '';
     }
 
     public function getChaptersAttribute(): Collection
@@ -392,16 +603,6 @@ class Product extends Model
     public function getPersianStartsAtAttribute(): string
     {
         return verta($this->starts_at)->format('Y-m-d');
-    }
-
-    public function getBannerFileNameAttribute(): string
-    {
-        return $this->banner_url ? basename($this->banner_url) : '';
-    }
-
-    public function getCatalogueFileNameAttribute(): string
-    {
-        return $this->catalogue_url ? basename($this->catalogue_url) : '';
     }
 
     public function getUriAttribute(): string
@@ -474,24 +675,23 @@ class Product extends Model
         return Lang::toPersian(number_format($this->price));
     }
 
-    public function setTeachersAttribute($value): void
-    {
-        $teachers = $this->getTeachersAttribute();
-
-        foreach ($value as $teacherId => $newTeacher) {
-            if (in_array($teacherId, $teachers)) {
-                throw ProductApplicationException::teacherAlreadyExists();
-            }
-
-            $teachers[] = $teacherId;
-        }
-
-        $this->attributes['teachers'] = json_encode($teachers);
-    }
-
     public function getTeachersAttribute(): array
     {
-        return json_decode($this->attributes['faculty']['teachers'] ?? '', true) ?? [];
+        return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+    }
+
+    public function getTeachersIdAttribute(): array
+    {
+        $teachers = json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+
+        return collect($teachers)->pluck('id')->toArray();
+    }
+
+    public function getTeachersShareAttribute(): array
+    {
+        $teachers = json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+
+        return collect($teachers)->pluck('share')->toArray();
     }
 
     /*Relations*/
@@ -524,11 +724,6 @@ class Product extends Model
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
-
-    /* public function category(): HasOneThrough
-     {
-         return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
-     }*/
 
     public function assessment(): HasOne
     {

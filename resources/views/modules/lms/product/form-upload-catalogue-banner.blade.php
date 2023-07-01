@@ -3,144 +3,311 @@
 @section('content')
 
     <div class="dash-content">
-        <section>
+        <section class="gap-0">
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
-                    <i class="icon si-box"></i>
+                <div class="item">
+                    <i class="icon si-edit-3"></i>
                     <div class="text">
-                        <span class="title">افزودن کاتالوگ و بنر</span>
+                        <span class="title">ویرایش متای محصول آموزشی</span>
                     </div>
                 </div>
             </div>
-            <div class="line-separator p-5 pt-0">
-                آپلود کاتالوگ
-            </div>
-            <form class="content padding ajax-form" method="post"
-                  action="{{ route('lms.product.catalogue.upload', $product->id) }}"
-                  data-jsc="ajax-form"
-                  enctype="multipart/form-data"
-                  data-after-success="refresh"
-            >
-                @csrf
-                @method('PUT')
-                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+            <section data-jsc="tabs">
+                <div class="header p-0 card-info border-radius-0">
+                    <a class="item active">
+                        <i class="icon si-brush"></i>
+                        <div class="text">
+                            <span class="title">رنگ و آیکون</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-chart-bar"></i>
+                        <div class="text">
+                            <span class="title">کاتالوگ</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-image-3"></i>
+                        <div class="text">
+                            <span class="title">بنر</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-play-circle"></i>
+                        <div class="text">
+                            <span class="title">ویدیو معرفی</span>
+                        </div>
+                    </a>
+                </div>
+                <form class="content tab-content padding-x active col-12 ajax-form" method="post"
+                      action="{{ route('lms.product.set-color.upload', $product->id) }}"
+                      data-jsc="ajax-form"
+                      enctype="multipart/form-data"
+                      data-after-success="refresh">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-                <div class="row justify-content-center">
-                    <div class="col-lg-12 padding-y">
-                        <div class="row flex-column">
+                    <div class="row align-items-stretch padding">
 
-                            <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        @if($product->icon_single_color != '')
+                                            <div class="col-12 padding-bottom">
+                                                <div class="row justify-content-center">
+                                                    <div class="col-lg-6">
+                                                        <img class="w-100" src="{{ $product->icon_single_color }}" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <a class="btn sm w-100" target="_blank" href="{{ $product->icon_single_color }}">دانلود</a>
+                                            </div>
+                                        @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
+                                        @endif
+                                        <div class="col-lg">
+                                            <label class="btn sm w-100 position-relative">
+                                                آپلود
+                                                <input type="file" name="icon_single_color" id="icon_single_color"
+                                                       class="d-none">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        @if($product->icon_multi_color != '')
+                                            <div class="col-12 padding-bottom">
+                                                <div class="row justify-content-center">
+                                                    <div class="col-lg-6">
+                                                        <img class="w-100" src="{{ $product->icon_multi_color }}" alt="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <a class="btn sm w-100" target="_blank" href="{{ $product->icon_multi_color }}">دانلود</a>
+                                            </div>
+                                            @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
+                                        @endif
+                                        <div class="col-lg">
+                                            <label class="btn sm w-100 position-relative">
+                                                آپلود
+                                                <input type="file" name="icon_multi_color" id="icon_multi_color"
+                                                       class="d-none">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        <div class="col-12 text-center padding-x d-flex flex-column align-items-center">
+                                            <i class="si-paint-tool fs-34 mb-4" style="color: {{ $product->color }}"></i>
+                                            <span class="t-subtitle">برای تغییر روی بخش رنگی زیر کلیک کنید</span>
+                                            @if($product->color)
+                                                <span>کد رنگ فعلی: {{ $product->color }}</span>
+                                                @endif
+                                        </div>
+                                        <div class="col-12 d-flex">
+                                            <input type="color" style="padding: 0 !important" name="color"
+                                                   value="{{ $product->color }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="line-separator mt-0 h-fit"></div>
+                            <button type="submit" class="btn-primary px-5">ذخیره
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                {{--            کاتالوگ--}}
+                <form class="content tab-content padding-x col-12 ajax-form" method="post"
+                      action="{{ route('lms.product.catalogue.upload', $product->id) }}"
+                      data-jsc="ajax-form"
+                      enctype="multipart/form-data"
+                      data-after-success="refresh"
+                >
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-                                <div class="col-xl-6">
-                                    <div class="input">
-                                        <input type="text" name="title"
-                                               value="کاتالوگ محصول {{ $product->title }}">
-                                        <label>عنوان</label>
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12 padding-y">
+                            <div class="row flex-column">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-xl-6">
+                                        <div class="input">
+                                            <input type="text" name="title"
+                                                   value="{{ $product->catalogue_url_title }}">
+                                            <label>عنوان</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="btn sm w-100 position-relative">
+                                            <i class="si-image-download"></i>
+                                            انتخاب فایل PDF
+                                            <input type="file" name="file" id="catalogue_url" class="d-none">
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
+                                        </button>
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        @if(!is_null($product->catalogue_url))
+                                            <a class="btn-success w-100 sm" target="_blank"
+                                               href="{{ $product->catalogue_url }}">دانلود</a>
+                                        @else
+                                            <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
+                                            </button>
+                                        @endif
                                     </div>
                                 </div>
 
-                                <div class="col-md-3">
-                                    <label class="btn sm w-100 position-relative">
-                                        <i class="si-image-download"></i>
-                                        انتخاب فایل PDF
-                                        <input type="file" name="file" id="catalogue_url" class="d-none">
-                                    </label>
-                                </div>
-
-                                {{--                                <div class="col-12">--}}
-                                {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
-                                {{--                                </div>--}}
-                                <div class="col-md-2">
-                                    <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
-                                    </button>
-                                </div>
-
-                                <div class="col-md-1">
-                                    @if(!is_null($product->catalogue_url))
-                                        <a class="btn-success w-100 sm" target="_blank"
-                                           href="{{ $product->catalogue_url }}">دانلود</a>
-                                    @else
-                                        <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                        </button>
-                                    @endif
-                                </div>
                             </div>
-
                         </div>
                     </div>
-                </div>
 
-            </form>
+                </form>
+                {{--            بنر--}}
+                <form class="content tab-content padding-x col-12 ajax-form" method="post"
+                      action="{{ route('lms.product.banner.upload', $product->id) }}"
+                      data-jsc="ajax-form"
+                      enctype="multipart/form-data"
+                      data-after-success="refresh"
+                >
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-            <div class="line-separator p-5">
-                آپلود بنر
-            </div>
-            <form class="content padding ajax-form" method="post"
-                  action="{{ route('lms.product.banner.upload', $product->id) }}"
-                  data-jsc="ajax-form"
-                  enctype="multipart/form-data"
-                  data-after-success="refresh"
-            >
-                @csrf
-                @method('PUT')
-                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12 padding-y">
+                            <div class="row flex-column">
 
-                <div class="row justify-content-center">
-                    <div class="col-lg-12 padding-y">
-                        <div class="row flex-column">
+                                <div class="row align-items-center">
 
-                            <div class="row align-items-center">
+                                    <div class="col-xl-6">
+                                        <div class="input">
+                                            <input type="text" name="title" value="{{ $product->banner_url_title }}">
+                                            <label>عنوان</label>
+                                        </div>
+                                    </div>
 
-                                <div class="col-xl-6">
-                                    <div class="input">
-                                        <input type="text" name="title" value="بنر محصول {{ $product->title }}">
-                                        <label>عنوان</label>
+                                    <div class="col-md-3">
+                                        <label class="btn sm w-100 position-relative">
+                                            <i class="si-image-download"></i>
+                                            آپلود تصویر بنر
+                                            <input type="file" name="file" id="banner_file" class="d-none">
+                                        </label>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
+                                        </button>
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        @if(!is_null($product->banner_url))
+                                            <a class="btn-success w-100 sm" target="_blank"
+                                               href="{{ $product->banner_url }}">دانلود</a>
+                                        @else
+                                            <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
+                                            </button>
+                                        @endif
+                                    </div>
+                                    <div id="benner-container">
+                                        <img class="mt-3 radius-3" height="100"
+                                             src="{{ $product->banner_url }}" alt="">
                                     </div>
                                 </div>
 
-                                <div class="col-md-3">
-                                    <label class="btn sm w-100 position-relative">
-                                        <i class="si-image-download"></i>
-                                        آپلود تصویر بنر
-                                        <input type="file" name="file" id="banner_file" class="d-none">
-                                    </label>
-                                </div>
-                                <div class="col-md-2">
-                                    <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
-                                    </button>
-                                </div>
-
-                                <div class="col-md-1">
-                                    @if(!is_null($product->banner_url))
-                                        <a class="btn-success w-100 sm" target="_blank"
-                                           href="{{ $product->banner_url }}">دانلود</a>
-                                    @else
-                                        <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                        </button>
-                                    @endif
-                                </div>
-                                <div id="benner-container">
-                                    <img class="mt-3 radius-3" height="100"
-                                         src="{{ $product->banner_url }}" alt="">
-                                </div>
-
-                                {{--                                <div class="col-12">--}}
-                                {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
-                                {{--                                </div>--}}
                             </div>
-
                         </div>
                     </div>
-                </div>
 
-            </form>
+                </form>
+                {{--            ویدیو معرفی--}}
+                <form class="content tab-content padding-x col-12 ajax-form" method="post"
+                      action="{{ route('lms.product.intro-video.upload', $product->id) }}"
+                      data-jsc="ajax-form"
+                      enctype="multipart/form-data"
+                      data-after-success="refresh"
+                >
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12 padding-y">
+                            <div class="row flex-column">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-xl-6">
+                                        <div class="input">
+                                            <input type="text" name="title" value="{{ $product->intro_video_title }}">
+                                            <label>عنوان</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="btn sm w-100 position-relative">
+                                            <i class="si-image-download"></i>
+                                            آپلود ویدیو معرفی
+                                            <input type="file" name="file" id="banner_file" class="d-none">
+                                        </label>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="submit" class="btn-primary px-5 w-100 sm">آپلود ویدیو معرفی
+                                        </button>
+                                    </div>
+
+                                    <div class="col-md-1">
+                                        @if(!is_null($product->intro_video))
+                                            <a class="btn-success w-100 sm" target="_blank"
+                                               href="{{ $product->intro_video }}">دانلود</a>
+                                        @else
+                                            <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </section>
         </section>
     </div>
 
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
-    @include('Script::date-picker')
 @endsection

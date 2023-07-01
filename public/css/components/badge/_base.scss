@@ -2,9 +2,9 @@
   &:not(.badge-message,.badge-info){
     @include typography('fs','');
     @include typography('lh','');
-    font-weight: 600;
+    font-weight: 500;
     padding: 5px 16px 3px 16px;
-    border-radius: 16px;
+    border-radius: var(--input-radius);
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -49,8 +49,8 @@
       }
     }
     &-#{$color-name}-light{
-      background: var(--#{$color-name}-10);
-      color: var(--#{$color-name}-70) !important;
+      background: var(--#{$color-name}-7);
+      color: var(--#{$color-name}) !important;
     }
   }
 }

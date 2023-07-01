@@ -3,22 +3,19 @@
 namespace App\Core\Term\Database\Seeders;
 
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Seeder;
 
 class TermTableSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        Term::factory(3)->create();
+        $cats = Term::factory(5)->create(['type' => TermType::Category->value]);
+        $tags = Term::factory(5)->create(['type' => TermType::Tag->value]);
+        $terms = $tags->merge($cats);
+        $terms = $terms->take(4)->pluck('type', 'id');
 
-        foreach (range(0, 4) as $i) {
-            $term = Term::factory()->create();
-            Term::factory(rand(2, 10))->create(['parent_id' => $term->id, 'type' => $term->type]);
-        }
+        $terms->each(fn($type, $id) => Term::factory()
+            ->create(['parent_id' => $id, 'type' => $type]));
     }
 }

@@ -77,38 +77,46 @@ class TopicController
 
     public function createOrUpdate(Request $request, Topic $topic)
     {
-        $topicValidator = TopicValidator::validateOrFail($request->all());
+        if (!$request->is('api/*')) {
+            $topicValidator = TopicValidator::validateOrFail($request->all());
+        } else {
+            $topicValidator = TopicValidator::fromRequest($request->all());
+            if ($topicValidator->hasErrors() or $topicValidator->hasCustomError()) {
+                return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
+            }
+        }
+
         $user = UserService::user();
         $data = $topicValidator->only([
-                                          'entity_type', 'entity_id', 'title',
-                                          'content', 'is_anonymous', 'section',
-                                          'community', 'department',
-                                      ]);
+            'entity_type', 'entity_id', 'title',
+            'content', 'is_anonymous', 'section',
+            'community', 'department',
+        ]);
 
-        if (! $topic->exists && isset($data['entity_type'])) {
-            $modelData = config('support.model_map.'.$data['entity_type']);
+        if (!$topic->exists && isset($data['entity_type'])) {
+            $modelData = config('support.model_map.' . $data['entity_type']);
             $entity = $modelData['model']::query()->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
-        if (! $topic->exists) {
+        if (!$topic->exists) {
             $topic->creator()->associate($user);
         }
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
+        $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
-        $topic->community_id = is_numeric($data['community']) ? $data['community'] : null;
-        $topic->created_at = now();
+        $topic->community_id = (isset($data['community']) and is_numeric($data['community'])) ? $data['community'] : null;
         $topic->save();
 
-        if ($data['department']) {
-            OrganizationResource::query()->updateOrCreate([
-                                                              'organization_id' => $data['department'],
-                                                              'entity_type' => Topic::class,
-                                                              'entity_id' => $topic->id,
-                                                          ]);
+        if (isset($data['department'])) {
+            OrganizationResource::query()
+                ->updateOrCreate([
+                    'organization_id' => $data['department'],
+                    'entity_type' => Topic::class,
+                    'entity_id' => $topic->id,
+                ]);
         }
 
         $fileData = json_decode($request->get('attachment'), true);
@@ -146,7 +154,7 @@ class TopicController
         $user = UserService::user();
         $isLiked = StoreLike::store($user, $topic);
         $html = WebResponse::view(
-            'AppComponent::like',
+            'Component::like',
             ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 

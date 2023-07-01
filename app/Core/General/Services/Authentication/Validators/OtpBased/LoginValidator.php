@@ -3,6 +3,7 @@
 namespace App\Core\General\Services\Authentication\Validators\OtpBased;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
 
 class LoginValidator extends EntityValidator
 {
@@ -13,14 +14,53 @@ class LoginValidator extends EntityValidator
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label()
+        ];
+    }
+
     public function hasCustomError(): bool
     {
-        if (!is_valid_email($this->requestData['input']) and !is_valid_mobile($this->requestData['input'])) {
-            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+        $input = $this->get('input');
+        $userLoginFields = get_user_login_fields();
+        $trans = count($userLoginFields) > 2 ? 'مشخصات' : auth_label();
+        $userFound = false;
+
+        if (in_array('email', $userLoginFields) && is_valid_email($input)) {
+            $userFound = User::query()->where('email', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
+
+                return true;
+            }
+        }
+
+        if (in_array('mobile', $userLoginFields) && is_valid_mobile($input)) {
+            $userFound = $userFound || User::query()->where('mobile', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
+
+                return true;
+            }
+        }
+
+        if (in_array('username', $userLoginFields) || in_array('national_code', $userLoginFields)) {
+            $userFound = $userFound || User::query()->where('username', '=', $input)
+                    ->orWhere('national_code', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
+
+                return true;
+            }
+        }
+
+        if (! $userFound) {
+            $this->setError("$trans وارد شده نامعتبر است.");
 
             return true;
         }
-
 
         return false;
     }

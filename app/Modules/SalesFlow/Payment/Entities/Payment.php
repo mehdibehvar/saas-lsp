@@ -2,9 +2,9 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
+use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Model;
 
@@ -32,11 +32,41 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Payment extends Model
 {
+    protected $table = 'salesflow_payments';
+
     protected $guarded = ['id'];
 
     protected $casts = ['status' => PaymentStatus::class];
 
     protected $dates = ['verified_at'];
+
+    public static function init(Cart $cart, Gateway $gateway, $ip)
+    {
+        return self::query()
+            ->firstOrCreate(
+                [
+                    'cart_id' => $cart->id,
+                    'gateway_id' => $gateway->id,
+                    'amount' => $cart->final_price,
+                    'status' => PaymentStatus::UNPAID->value,
+                ],
+                ['ip' => $ip]
+            );
+    }
+
+    /**
+     * @throws PaymentException
+     */
+    public function paid()
+    {
+        if ($this->status->isPaid()) {
+            PaymentException::paymentCannotBePaid();
+        }
+
+        $this->status = PaymentStatus::PAID;
+
+        return $this;
+    }
 
     public function cart(): BelongsTo
     {

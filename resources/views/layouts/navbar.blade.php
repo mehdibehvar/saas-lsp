@@ -1,9 +1,10 @@
 <div class="dash-navbar">
-    <i class="btn-circle sidebar-toggle si-menu-r d-flex d-md-none" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
+{{--    <i class="hoverable si-record" onclick="toggleClass(this, '.dash-sidebar', 'minimize');$(this).toggleClass('si-record-r')"></i>--}}
+    <i class="btn-circle sidebar-toggle reverse-theme si-menu-r d-flex d-md-none" onclick="$('body').toggleClass('sidebar-expanded')"></i>
     @yield('breadcrumb')
-    <a href="" class="navbar-brand me-auto ms-4" style="{{ setting('logo_url') }}"></a>
+    <a href="{{ url('') }}" class="navbar-brand me-auto ms-4" style="background-image: url({{ setting('logo_url') }})"></a>
     <x-theme-changer/>
-    <div class="btn-circle dropdown left me-auto me-md-0" data-jsc="dropdown">
+    <div class="btn-circle dropdown left me-auto me-lg-0" data-jsc="dropdown">
         <i class="si-bell-r top-pos-2 position-relative"></i>
         <div class="menu">
             <a href="">

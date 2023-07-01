@@ -8,13 +8,6 @@ enum QuizType: string
     case MultiChoice = 'multi_choice';
     case Descriptive = 'descriptive';
 
-    public static function fitEntityType(string $entityType): self
-    {
-        return match ($entityType) {
-            'Persona' => self::MultiChoice,
-        };
-    }
-
     public function toPersian()
     {
         return match ($this) {

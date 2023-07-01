@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\DTOs;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Support\Carbon;
 use App\Modules\CMS\Enums\PostType;
 
@@ -13,7 +14,7 @@ class CreatePostDTO
     private PostType|string $type;
     private array $categories;
     private array $tags;
-    private array $mainCategory;
+    private string $mainCategory;
     private array $persona_ids;
     private Carbon $deadline;
     private array|string $author_id;
@@ -25,13 +26,15 @@ class CreatePostDTO
         $newCreatePostDTO->title = $data['title'];
         $newCreatePostDTO->slug = $data['slug'];
         $newCreatePostDTO->type = PostType::tryFrom($data['type']) ?? '';
-        $newCreatePostDTO->categories = $data['categories'];
-        $newCreatePostDTO->tags = $data['tags'];
+        $newCreatePostDTO->categories = $data['categories'] ?? [];
+        $newCreatePostDTO->tags = $data['tags'] ?? [];
         $newCreatePostDTO->mainCategory = $data['main_category'];
-        $newCreatePostDTO->persona_ids = $data['persona_ids'];
+        $newCreatePostDTO->persona_ids = $data['persona_ids'] ?? [];
         $newCreatePostDTO->deadline = Carbon::parse($data['deadline']);
         $newCreatePostDTO->author_id = $data['author_id'];
-        $newCreatePostDTO->note = $data['note'];
+        $newCreatePostDTO->note = $data['note'] ?? '';
+        if (!in_array($newCreatePostDTO->mainCategory, $newCreatePostDTO->categories))
+            $newCreatePostDTO->categories[] = $newCreatePostDTO->mainCategory;
         return $newCreatePostDTO;
     }
 
@@ -45,6 +48,7 @@ class CreatePostDTO
             'deadline' => $this->getDeadline(),
             'author_id' => $this->getAuthorId(),
             'note' => $this->getNote(),
+            'creator_id' => $this->getCreatorId()
         ];
     }
 
@@ -60,7 +64,7 @@ class CreatePostDTO
 
     public function getMainCategory(): string
     {
-        return $this->mainCategory[0];
+        return $this->mainCategory;
     }
 
     public function getTitle(): string
@@ -99,5 +103,10 @@ class CreatePostDTO
     public function getNote(): string
     {
         return $this->note;
+    }
+
+    public function getCreatorId(): int
+    {
+        return UserService::user()->id;
     }
 }

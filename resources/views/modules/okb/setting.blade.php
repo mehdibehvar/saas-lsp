@@ -57,7 +57,7 @@
 
                     <div class="row my-3 align-items-center">
                         <div class="col-sm-4">
-                            <label>مدت زمان پیشهادی برای یادگیری</label>
+                            <label>مدت زمان پیشنهادی برای یادگیری</label>
                         </div>
                         <div class="col-sm-4">
                             <select name="estimated_time">
@@ -73,7 +73,7 @@
                             <label>مصاحبه کننده گان اختصاصی:</label>
                         </div>
                         <div class="col-sm-4">
-                            <div class="select-js"></div>
+
                         </div>
                     </div>
                     <div class="row my-3 align-items-center">
@@ -167,7 +167,6 @@
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>
@@ -175,5 +174,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
 @endsection

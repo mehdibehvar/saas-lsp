@@ -7,11 +7,9 @@ use App\Core\General\Services\Authentication\Contracts\WithOtp;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\OtpBased\LoginValidator;
-use App\Core\General\Services\Authentication\Validators\OtpBased\RegisterValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\SendOtpValidator;
-use App\Core\General\Services\Authentication\Validators\OtpBased\VerifyOtpValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\App;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class OtpBased extends AuthBasic implements WithOtp
@@ -27,10 +25,6 @@ class OtpBased extends AuthBasic implements WithOtp
             $authenticator = Authenticator::data($loginValidator->all());
             $user = $authenticator->user();
 
-            if (!$user) {
-                return $this->register($request);
-            }
-
             if (!$user->otpExpired()) {
                 throw UserApplicationException::otpHasSent();
             }
@@ -38,36 +32,13 @@ class OtpBased extends AuthBasic implements WithOtp
             $authenticator->sendOtpNotification($authenticator->setOtpForUser());
 
             if (!$request->is('api/*')) {
-                setcookie($this->userInputCookieName, $loginValidator->get('input'), $this->userInputExpirationTimeForCookie, '/');
+                setcookie(static::UserInputCookieName, $loginValidator->get('input'), static::userInputExpirationTimeForCookie(), '/', get_cookie_domain(), App::isProduction());
             }
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);
-    }
-
-    public function register(Request $request): Response
-    {
-        $registerValidator = RegisterValidator::fromRequest($request->all());
-        if($registerValidator->hasErrors() or $registerValidator->hasCustomError()){
-            return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        try {
-            $authenticator = Authenticator::data($registerValidator->all());
-            $user = $authenticator->user();
-            if ($user and $user->otpExpired()) {
-                $authenticator->sendOtpNotification($authenticator->setOtpForUser());
-                return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
-            }
-
-            $authenticator->register()->sendOtpNotification($authenticator->setOtpForUser());
-        } catch (UserApplicationException $exception) {
-            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
     }
 
     public function send(Request $request): Response

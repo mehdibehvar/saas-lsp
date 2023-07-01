@@ -18,12 +18,13 @@ use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItemsAsFlat($product);
+        $allItems = $this->getAllItemsAsFlat($product, [], false, ['attachments']);
         $assessment = $this->getAssessment($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
@@ -100,6 +101,10 @@ class ProductEditorController extends Controller
                 'order' => $nextItemOrder,
             ]);
         } else {
+            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
+            if ($nextItemOrder > 0) {
+                $nextItemOrder += 1;
+            }
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
@@ -107,7 +112,8 @@ class ProductEditorController extends Controller
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
-                'parent_id' => intval($addItemValidator->get('chapter_id'))
+                'parent_id' => intval($addItemValidator->get('chapter_id')),
+                'order' => $nextItemOrder,
             ]);
         }
 
@@ -296,7 +302,7 @@ class ProductEditorController extends Controller
                 ]);
         }
 
-        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
+        return JsonResponse::success('مرتب سازی انجام شد');
     }
 
     /**
@@ -317,7 +323,8 @@ class ProductEditorController extends Controller
     {
         $productItemsFiler = new ProductItemsFilter();
 
-        $chapters = $productItemsFiler->search($request->get('s'))
+        $chapters = $productItemsFiler
+            ->searchWithoutRelation($request->get('s'))
             ->cloneQuery()
             ->where('type', ProductItemType::Chapter)
             ->where('product_id', '!=', $product->id)
@@ -441,7 +448,7 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product): array
+    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = []): array
     {
         $stats = [
             'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
@@ -452,33 +459,49 @@ class ProductEditorController extends Controller
             'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
         ];
 
+        $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
+
         $items = $product
             ->items()
-            ->with('attachments')
-            ->whereIn('type', [
-                ProductItemType::Chapter,
-                ProductItemType::Heading,
-                ProductItemType::Contest,
-                ProductItemType::Assessment])
-            ->orderBy('order')
-            ->get()
-            ->each(function ($item) use ($stats) {
-                if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+            ->with($with)
+            ->whereIn('type', $defaultType)
+            ->orderBy('order');
 
-                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) use ($stats) {
-                        $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+        if ($justPublished) {
+            $items = $items->whereNotNull('published_at')->get();
+        } else {
+            $items = $items->get();
+        }
+
+
+        $items = $items->each(function ($item) use ($stats, $justPublished, $with) {
+            if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+                $items = $item->items()->with($with)->orderBy('order');
+                if ($justPublished) {
+                    $items = $items->whereNotNull('published_at')->get();
+                } else {
+                    $items = $items->get();
+                }
+
+                $item->items = $items->each(function ($item) use ($stats, $with) {
+                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+                    if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
                         foreach ($attachments as $attachment) {
+                            if (!is_null($attachment->url)) {
+                                $attachment->full_url = Storage::url($attachment->url);
+                            }
                             isset($attachmentsCount[$attachment->type->value]) ?
                                 $attachmentsCount[$attachment->type->name] += 1 :
                                 $attachmentsCount[$attachment->type->name] = 1;
                         }
                         $item->attachments_count = $attachmentsCount;
+                    }
 
-                    })->toArray();
-                }
-            })->toArray();
+                })->toArray();
+            }
+        })->toArray();
 
         return [
             'stats' => $stats,

@@ -8,6 +8,10 @@ enum AttachmentType: int
     case VOICE = 2;
     case ATTACHMENT = 3;
     case ANSWER = 4;
+    case THUMBNAIL = 5;
+    case IMAGE = 6;
+    case AUDIO = 7;
+    case VIDEO = 8;
 
     public static function getTypeByName($name)
     {
@@ -27,16 +31,24 @@ enum AttachmentType: int
             'Voice' => self::VOICE,
             'Attachment' => self::ATTACHMENT,
             'Answer' => self::ANSWER,
+            'Thumbnail' => self::THUMBNAIL,
+            'Image' => self::IMAGE,
+            'Audio' => self::AUDIO,
+            'Video' => self::VIDEO,
         ];
     }
 
     public static function valueToEnglish(int $value): string
     {
-        return match ($value){
+        return match ($value) {
             self::MAIN_VIDEO->value => 'main_video',
             self::VOICE->value => 'voice',
             self::ATTACHMENT->value => 'attachment',
             self::ANSWER->value => 'answer',
+            self::THUMBNAIL->value => 'thumbnail',
+            self::IMAGE->value => 'image',
+            self::AUDIO->value => 'audio',
+            self::VIDEO->value => 'video',
         };
     }
 
@@ -46,10 +58,14 @@ enum AttachmentType: int
             'ویدیو اصلی' => self::MAIN_VIDEO,
             'فایل صوتی' => self::VOICE,
             'پیوست' => self::ATTACHMENT,
-            'پاسخ تمرین' => self::ANSWER,
+            'تصویر شاخص' => self::THUMBNAIL,
+            'تصویر' => self::IMAGE,
+            'صوت' => self::AUDIO,
+            'ویدیو' => self::VIDEO,
         ];
     }
-    public function is(AttachmentType $type):bool
+
+    public function is(AttachmentType $type): bool
     {
         return $this === $type;
     }

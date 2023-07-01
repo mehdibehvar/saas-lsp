@@ -8,5 +8,10 @@ return [
             'route' => 'core.persona.edit',
             'property' => 'name',
         ],
+        'lms_product_items' => [
+            'model' => \App\Modules\LMS\Product\Entities\ProductItem::class,
+            'route' => '',
+            'property' => 'name',
+        ],
     ],
 ];

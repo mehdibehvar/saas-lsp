@@ -41,6 +41,9 @@ a.c-alert:hover{
         font-size: calc(var(--base-gutter) * 7);
         color: var(--secondary-50);
         margin-bottom: calc(var(--base-gutter) * 1);
+        &.sm{
+            font-size: calc(var(--base-gutter) * 4);
+        }
     }
     .title{
         font-size: calc(var(--base-gutter) * 4);
@@ -55,4 +58,3 @@ a.c-alert:hover{
         color: var(--secondary-70);
     }
 }
-

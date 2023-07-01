@@ -44,7 +44,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea name="content" rows="4" placeholder="متن تاپیک"></textarea>
+                                <textarea class="mini-editor" name="content" rows="4" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-12">
                                 <label>
@@ -72,6 +72,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
+    @include('Script::ckeditor-mini')
 @endsection

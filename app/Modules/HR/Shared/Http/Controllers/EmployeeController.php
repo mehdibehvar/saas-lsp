@@ -19,21 +19,20 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
-        $employees = Employee::all();
+        $employees = Employee::paginate(config('pagination.default_per_page'));
 
         return WebResponse::view('modules.hr.employees.list', compact('employees'));
     }
 
     public function addOrEditForm(Request $request, Employee $employee)
     {
-        $users = User::all();
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
         $employees = Employee::all();
         $statuses = EmployeeStatus::persianList();
 
-        return WebResponse::view('modules.hr.employees.form-add', compact('users', 'teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
+        return WebResponse::view('modules.hr.employees.form-add', compact('teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
     }
 
     public function createOrUpdate(Request $request)
@@ -42,17 +41,17 @@ class EmployeeController extends Controller
 
         try {
             $data = [
-                'user_id' => $addEmployeeValidator->get('user_id')[0],
+                'user_id' => $addEmployeeValidator->get('user_id'),
                 'full_name' => $addEmployeeValidator->get('full_name'),
                 'infos' => [
                     'mobile' => $addEmployeeValidator->get('mobile'),
-                    'gender' => $addEmployeeValidator->get('gender')[0],
+                    'gender' => $addEmployeeValidator->get('gender'),
                     'address' => $addEmployeeValidator->get('address'),
                 ],
                 'team_id' => $addEmployeeValidator->get('team_id'),
-                'position_id' => $addEmployeeValidator->get('position_id')[0],
-                'contract_type' => $addEmployeeValidator->get('contract_type')[0],
-                'supervisor_employee_id' => $addEmployeeValidator->get('supervisor')[0],
+                'position_id' => $addEmployeeValidator->get('position_id'),
+                'contract_type' => $addEmployeeValidator->get('contract_type'),
+                'supervisor_employee_id' => $addEmployeeValidator->get('supervisor'),
                 'description' => $addEmployeeValidator->get('description'),
                 'salary' => $addEmployeeValidator->get('salary'),
                 'starts_at' => $addEmployeeValidator->get('starts_at'),
@@ -62,14 +61,14 @@ class EmployeeController extends Controller
             if ($addEmployeeValidator->get('employee_id')) {
                 Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
 
-                UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
+                UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), Position::find($addEmployeeValidator->get('position_id'))->roles);
 
                 return JsonResponse::success('کارمند بروزرسانی شد');
             }
 
             Employee::firstOrCreate(['user_id' => $data['user_id']], $data);
 
-            UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
+            UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), Position::find($addEmployeeValidator->get('position_id'))->roles);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }

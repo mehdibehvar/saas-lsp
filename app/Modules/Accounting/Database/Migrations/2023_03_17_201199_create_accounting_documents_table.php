@@ -17,26 +17,26 @@ return new class extends Migration
             $table->foreign('parent_id')
                 ->on('accounting_documents')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('payment_id')->nullable();
             $table->foreign('payment_id')
-                ->on('payments')
+                ->on('salesflow_payments')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('user_id')->nullable()
                 ->comment('کاربری که بر اساس نوع سند مرتبط است');
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('created_by')->nullable();
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->string('entity_type', 191)->nullable();
             $table->unsignedBigInteger('entity_id')->nullable();

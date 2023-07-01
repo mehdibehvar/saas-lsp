@@ -23,7 +23,7 @@
                                         {{ PERSIAN_NUMBER(++$loop->index).') '.strip_tags($question->question) }}
                                     </div>
                                     @if(! $question->is_descriptive)
-                                        @foreach($question->options as $id => $option)
+                                        @foreach($question->payload['options'] as $id => $option)
                                             <div class="col-12 mt-2">
                                                 <label class="me-3 me-sm-0 fs-18">
                                                     <input type="radio" name="answers[{{ $question->id }}]"
@@ -35,7 +35,7 @@
                                         @endforeach
                                     @else
                                         <div class="mt-4 col-12">
-                                            <textarea name="answers[{{ $question->id }}]" id="" cols="25"
+                                            <textarea class="mini-editor" name="answers[{{ $question->id }}]" id="" cols="25"
                                                       rows="4">{!! $answers[$question->id]['text'] ?? null !!}</textarea>
                                         </div>
                                     @endif
@@ -57,6 +57,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
+    @include('Script::ckeditor-mini')
 @endsection

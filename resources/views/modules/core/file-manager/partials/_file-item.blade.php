@@ -2,7 +2,9 @@
     <div class="content">
         <input type="checkbox" name="" class="ms-3 ms-sm-4">
         @if($attachment->fileIs(['pdf', 'zip', 'rar', 'mp4', 'mp3']))
-            <img class="lg" src="{{ config('attachment.defaults.'.$attachment->ext, config('attachment.defaults.default')) }}" alt="">
+            <img class="lg"
+                 src="{{ config('attachment.defaults.'.$attachment->ext, config('attachment.defaults.default')) }}"
+                 alt="">
         @else
             <img class="lg" src="{{ Storage::url($attachment->url) }}" alt="">
         @endif
@@ -22,18 +24,14 @@
             </div>
         </div>
         <div class="list-col md">
-            @if($persona = $attachment->personas->first())
-                <a href="{{ route('core.persona.edit', $persona->id) }}" class="subtitle text-primary-dark">
-                    <span class="title">پرسونا {{ $persona->name }}</span>
-                </a>
-            @else
-                <span class="subtitle text-primary-dark">نامشخص</span>
-            @endif
+            <span class="subtitle text-primary-dark">{{ $attachment->entity_fa_name ?? 'نامشخص' }}</span>
         </div>
         <div class="list-col sm align-items-center">
             <span class="subtitle">
                 {{ ceil($attachment->size / 1000) }}KB
-                @if($attachment->duration), {{ $attachment->duration }}s @endif
+                @if($attachment->duration)
+                    , {{ $attachment->duration }}s
+                @endif
             </span>
         </div>
         <div class="list-col align-items-end">

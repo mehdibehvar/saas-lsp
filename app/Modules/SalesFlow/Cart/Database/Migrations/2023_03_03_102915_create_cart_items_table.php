@@ -7,20 +7,20 @@ use Illuminate\Database\Migrations\Migration;
 return new class extends Migration{
     public function up()
     {
-        Schema::create('cart_items', function (Blueprint $table) {
+        Schema::create('salesflow_cart_items', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('cart_id');
             $table->foreign('cart_id')
-                ->on('carts')
+                ->on('salesflow_carts')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('coupon_id')->nullable();
             $table->foreign('coupon_id')
-                ->on('coupons')
+                ->on('salesflow_coupons')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('entity_type', 191)->nullable();
             $table->unsignedBigInteger('entity_id')->nullable();
@@ -40,6 +40,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('cart_items');
+        Schema::dropIfExists('salesflow_cart_items');
     }
 };

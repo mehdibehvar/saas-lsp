@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
 
             $table->unsignedBigInteger('career_path_id');
-            $table->foreign('career_path_id')->on('lms_career_paths')->references('id')->onDelete('cascade');
+            $table->foreign('career_path_id')->on('lms_career_paths')->references('id')->cascadeOnDelete();
 
             $table->string('item_type');
             $table->unsignedBigInteger('item_id');

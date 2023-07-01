@@ -24,13 +24,17 @@ class CartController
 {
     public function list(Request $request)
     {
-        $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $carts = (new CartFilter)
+        $query = Cart::query()
+            ->with([
+                       'items', 'items.coupon', 'items.entity', 'user',
+                       'payments', 'payments.gateway', 'coupon',
+                   ]);
+        $carts = (new CartFilter($query))
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
             ->orderBy('created_at', 'DESC')
-            ->paginate($paginatePerPage);
+            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }

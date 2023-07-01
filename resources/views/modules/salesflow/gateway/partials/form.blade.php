@@ -45,5 +45,4 @@
     <div class="col-sm-4 d-flex">
         <button type="submit" class="btn-primary px-4 me-auto">ذخیره</button>
     </div>
-    <div class="col-lg-12 ajax-response"></div>
 </form>

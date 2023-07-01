@@ -15,10 +15,10 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm.task.list') }}">
-            <i class="icon si-chart-bar"></i>
-            وظایف من
-        </a>
+{{--        <a href="{{ route('bpms.task.list') }}">--}}
+{{--            <i class="icon si-chart-bar"></i>--}}
+{{--            وظایف من--}}
+{{--        </a>--}}
         <a href="{{ route('me.enrollment.list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
@@ -27,13 +27,9 @@
             <i class="icon si-comment-text"></i>
             پشتیبانی
         </a>
-        <a href="">
-            <i class="icon si-invoice"></i>
-            فاکتورهای مالی
-        </a>
-        <a href="{{ route('me.income.list') }}">
+        <a href="{{ route('me.enrollment.stats') }}">
             <i class="icon si-chart-column"></i>
-            درآمدهای من
+            آمار و فاکتورها
         </a>
         @if(session()->has('login_as_yourself'))
             <a href="{{ route('core.user.login-as-yourself') }}" class="text-danger">

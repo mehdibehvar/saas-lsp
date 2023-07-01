@@ -3,6 +3,7 @@
 namespace App\Core\General\Commands\Module;
 
 use App\Core\Platform\Entities\Platform;
+use Illuminate\Support\Facades\DB;
 
 class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 {
@@ -50,10 +51,10 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         }
 
 
-        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson, JSON_UNESCAPED_UNICODE));
 
         foreach ($moduleDotJson['entities'] as $entity) {
-            Platform::updateOrCreate(['slug' => strtolower($entity['name_en']), 'type' => self::ENTITY], [
+            $p = Platform::updateOrCreate(['slug' => strtolower($entity['name_en']), 'type' => self::ENTITY], [
                 'type' => self::ENTITY,
                 'name_en' => $entity['name_en'],
                 'name_fa' => $entity['name_fa'],
@@ -64,9 +65,20 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
                 'is_active' => $entity['is_active'],
                 'alternative_names' => $entity['alternative_names'],
             ]);
+
+
+            $string = $namespace;
+            $newWord = $entity['name_en'];
+
+            $lastBackslashPos = strrpos($string, '\\');
+            $lastWord = substr($string, $lastBackslashPos + 1);
+            $newString = str_replace($lastWord, $newWord, $string);
+
+            $p->update([
+                'namespace' => $newString,
+            ]);
         }
     }
-
 
     protected function updateEntityParentId($entityName, $moduleName)
     {

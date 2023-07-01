@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Core\General\Utilities\PercentageCalculation;
+use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -82,7 +84,7 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -96,7 +98,7 @@ class Enrollment extends Model
         $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = get_class($entity) . '::class';
+        $enrollment->entity_type = get_class($entity);
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
@@ -127,25 +129,27 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function haveAlreadyEnrolled(Product|ProductItem $entity, User $user): bool
+    public static function haveAlreadyEnrolled(Product|ProductItem|HlmsCourse $entity, User $user): bool
     {
         return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
     }
 
     public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
     {
-        return self::where(['user_id' => $userId])->where([
-            'entity_type' => $entityType,
-            'entity_id' => $entityId
-        ])->whereNull('refunded_at')->count();
+        return self::query()
+            ->where('user_id', $userId)
+            ->where('entity_type', $entityType)
+            ->where('entity_id', $entityId)
+            ->whereNull('refunded_at')
+            ->count();
     }
 
-    public static function findByUserAndProduct(int $user_id, int $product_id)
+    public static function findByUserAndProduct(int $userId, int $productId)
     {
         return Enrollment::query()
-            ->where('user_id', $user_id)
+            ->where('user_id', $userId)
             ->where('entity_type', Product::class)
-            ->where('entity_id', $product_id)
+            ->where('entity_id', $productId)
             ->where('refunded_at', null)
             ->first();
     }
@@ -177,11 +181,6 @@ class Enrollment extends Model
     public function isActive(): bool
     {
         return $this->is_active;
-    }
-
-    public function presenter(): ViewPresenter
-    {
-        return new ViewPresenter($this);
     }
 
     public function deactivate($description): self
@@ -280,6 +279,18 @@ class Enrollment extends Model
         return $this;
     }
 
+    public function updateProgressPercent(): self
+    {
+        $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
+        $productItemCount = $this->product->items()->whereNotIn('type', [
+            ProductItemType::Heading,
+        ])->count();
+
+        $this->attributes['progress_percent'] = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
+
+        return $this;
+    }
+
     /*Accessors*/
 
     public function setGiftBecauseOfAttribute($value)
@@ -311,22 +322,6 @@ class Enrollment extends Model
     public function getRemainedAmountAttribute(): int
     {
         return $this->must_paid - $this->current_paid;
-    }
-
-    public function getProgressPercentAttribute(): int
-    {
-        if ($this->published_items_count) {
-            if ($this->product->isCompleted()) {
-                $percent = ceil(($this->completed_count / $this->published_items_count) * 100);
-            } else {
-                $percent = ceil(($this->completed_count / $this->product->items()->count()) * 100);
-            }
-        }
-
-        if ($percent > 100)
-            return 100;
-
-        return $percent ?? 0;
     }
 
     public function getPublishedItemsCountAttribute(): int
@@ -379,6 +374,11 @@ class Enrollment extends Model
         return $this->payload['inactivation_description'] ?? '';
     }
 
+    public function getProgressPercentInPersianAttribute()
+    {
+        return Lang::toPersian(($this->attributes['progress_percent'] ?? 0));
+    }
+
     /*Relations*/
 
     public function scopeForUser($query, User $user)
@@ -386,9 +386,9 @@ class Enrollment extends Model
         return $query->where('user_id', $user->getKey());
     }
 
-    public function scopeForEntity($query, Product|ProductItem $entity)
+    public function scopeForEntity($query, Product|ProductItem|HlmsCourse $entity)
     {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity) . '::class'));
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
     }
 
     public function scopeNotRefunded($query)

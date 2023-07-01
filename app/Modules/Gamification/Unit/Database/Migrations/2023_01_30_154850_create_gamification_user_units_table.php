@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -10,37 +11,37 @@ return new class extends Migration
     {
         Schema::create('gamification_user_units', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['earn', 'spent']);
+            $table->enum('type', array_column(UserUnitType::cases(), 'value'));
 
             $table->unsignedBigInteger('from_id')->nullable()->comment('انتقال دهنده واحد');
             $table->foreign('from_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('to_id')->nullable()->comment('کاربری که واحد را کسب کرده');
             $table->foreign('to_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('unit_id');
             $table->foreign('unit_id')
                 ->on('gamification_units')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('event_id');
             $table->foreign('event_id')
-                ->on('events')
+                ->on('core_events')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('actor_id')->comment('کاربری که باعث اختصاص واحد شده');
             $table->foreign('actor_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->integer('count');
             $table->string('entity_type', 256);

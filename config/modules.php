@@ -30,9 +30,9 @@ return [
         'path' => base_path('vendor/nwidart/laravel-modules/src/Commands/stubs'),
         'files' => [
 //            'routes/web' => 'Routes/web.php',
-//            'routes/api' => 'Routes/api.php',
-            'routes/web' => 'Shared/Routes/api.php',
-            'routes/api' => 'Shared/Routes/api.php',
+//            'routes/api' => 'Routes/web.php',
+            'routes/web' => 'Shared/Routes/web.php',
+            'routes/api' => 'Shared/Routes/web.php',
 //            'themes/index' => 'Resources/themes/index.blade.php',
 //            'themes/master' => 'Resources/themes/layouts/master.blade.php',
 //            'scaffold/config' => 'Config/config.php',
@@ -237,7 +237,7 @@ return [
 
         \App\Core\General\Commands\Module\GenerateMetaDataCommand::class,
         \App\Core\General\Commands\Module\PersistModulesToTheTableCommand::class,
-        \App\Core\General\Commands\Access\InitRolesCommand::class,
+        \App\Core\Access\Commands\InitRolesCommand::class,
     ],
 
     /*

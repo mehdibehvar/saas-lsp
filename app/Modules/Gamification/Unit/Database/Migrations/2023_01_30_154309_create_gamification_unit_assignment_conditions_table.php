@@ -15,13 +15,13 @@ return new class extends Migration
             $table->foreign('unit_id')
                 ->on('gamification_units')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('event_id');
             $table->foreign('event_id')
-                ->on('events')
+                ->on('core_events')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('user_id_column', 128)->nullable();
             $table->integer('count')->nullable();

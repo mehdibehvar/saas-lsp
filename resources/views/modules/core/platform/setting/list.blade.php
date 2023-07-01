@@ -12,8 +12,7 @@
                 <div class="item active">
                     <i class="icon si-gear-2"></i>
                     <div class="text">
-                        <span
-                                class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
+                        <span class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
                     </div>
                 </div>
             </div>
@@ -64,37 +63,43 @@
                                                 class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
                                                 {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
-                                            @foreach($setting->options as $key => $value)
-                                                @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
-                                                <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
-                                            @endforeach
+                                            @if($setting->options)
+                                                @foreach($setting->options as $key => $value)
+                                                    @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
+                                                    <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
+                                                @endforeach
+                                            @endif
                                         </select>
                                     </div>
                                 @elseif($setting->type->isRadio())
                                     <div class="col-sm-4">
-                                        @foreach($setting->options as $key => $value)
-                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                                <input type="{{$setting->type}}" name="{{ $setting->key }}"
-                                                       value="{{ $key }}"
-                                                       @if($key == $setting->value) checked="checked" @endif>
-                                                {{ $value }}
-                                            </label>
-                                        @endforeach
+                                        @if($setting->options)
+                                            @foreach($setting->options as $key => $value)
+                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}"
+                                                           value="{{ $key }}"
+                                                           @if($key == $setting->value) checked="checked" @endif>
+                                                    {{ $value }}
+                                                </label>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 @elseif($setting->type->isCheckbox())
                                     <div class="col-sm-4">
-                                        @foreach($setting->options as $key => $value)
-                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                                <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
-                                                       value="{{ $key }}"
-                                                       @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
-                                                {{ $value }}
-                                            </label>
-                                        @endforeach
+                                        @if($setting->options)
+                                            @foreach($setting->options as $key => $value)
+                                                <label class="ms-3 @if($setting->payload->is_ltr ?? false) ltr @endif">
+                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
+                                                           value="{{ $key }}"
+                                                           @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
+                                                    {{ $value }}
+                                                </label>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 @elseif($setting->type->isFile())
                                     <div class="col-sm-4">
-                                        <label class="btn sm w-100" for="{{ $setting->key }}">
+                                        <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
                                             <i class="{{ $setting->payload?->icon }}"></i>
                                             <span>{{ $setting->title }}</span>
                                             <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
@@ -130,7 +135,6 @@
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>
@@ -139,6 +143,5 @@
 
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
 @endsection
 

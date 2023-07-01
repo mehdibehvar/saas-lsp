@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Core\Platform\Http\Controllers;
+
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\DotEnvEditor;
+use App\Core\Platform\Entities\Platform;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Enums\SettingType;
+use App\Core\Platform\Validators\CreateSettingValidator;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use App\Core\Platform\Entities\Setting;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\Response;
+
+class ServicesSettingController extends Controller
+{
+    public function list(Request $request)
+    {
+        $smsSettingKeys = ['_env_sms_provider', '_env_sms_api_key', '_env_sms_sender', '_env_sms_verification_code_pattern_key', '_env_sms_verification_code_length'];
+        $mailSettingKeys = ['_env_mail_provider', '_env_mail_host', '_env_mail_port', '_env_mail_username', '_env_mail_password', '_env_mail_encryption', '_env_mail_from_address', '_env_mail_from_name'];
+        $linkShortenerSettingKeys = ['_env_link_shortener_provider', '_env_link_shortener_api_key', '_env_link_shortener_default_short_domain'];
+        $sentrySettingKeys = ['_env_sentry_laravel_dsn'];
+
+        $settings = Setting::query()
+            ->where('module', 'platform')
+            ->whereIn('key', array_merge($smsSettingKeys, $mailSettingKeys, $linkShortenerSettingKeys, $sentrySettingKeys))
+            ->get();
+
+        $smsSettings = $settings->whereIn('key', $smsSettingKeys);
+        $mailSettings = $settings->whereIn('key', $mailSettingKeys);
+        $linkShortenerSettings = $settings->whereIn('key', $linkShortenerSettingKeys);
+        $sentrySettings = $settings->whereIn('key', $sentrySettingKeys);
+        $module = 'platform';
+        return WebResponse::view(
+            'modules.core.platform.services.list_setting',
+            compact('settings', 'module', 'smsSettings', 'mailSettings', 'linkShortenerSettings', 'sentrySettings')
+        );
+    }
+
+}

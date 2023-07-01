@@ -6,16 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::create('attachments', function (Blueprint $table) {
+        Schema::create('core_attachments', function (Blueprint $table) {
             $table->id();
-            $table->string('title', 250);
+            $table->string('title', 250)->nullable();
             $table->string('stream_service', 64)->nullable();
             $table->string('stream_id', 100)->nullable();
             $table->string('url', 100)->nullable();
@@ -27,20 +22,15 @@ return new class extends Migration
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->softDeletes();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
-        Schema::dropIfExists('attachments');
+        Schema::dropIfExists('core_attachments');
     }
 };

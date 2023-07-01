@@ -14,8 +14,8 @@ class SuperTypeValidator extends EntityValidator
             'name_en' => 'required|string|max:255',
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',
-            'icon' => 'required|string',
-            'color' => 'required|string',
+            'icon' => 'nullable|string',
+            'color' => 'nullable|string',
             'keys' => 'nullable|array',
             'values' => 'nullable|array',
         ];

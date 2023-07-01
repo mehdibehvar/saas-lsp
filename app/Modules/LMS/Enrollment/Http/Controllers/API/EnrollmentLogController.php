@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\Ip;
+use App\Core\User\Entities\User;
+use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Http\Request;
+
+class EnrollmentLogController extends Controller
+{
+    public function logs(Request $request, Enrollment $enrollment)
+    {
+        $enrollmentLogFilter = new EnrollmentLogFilter();
+        $enrollmentLogs = $enrollmentLogFilter
+            ->with(['productItem'])
+            ->user($request->user()->id)
+            ->enrollment($enrollment->id)
+            ->productItem($request->get('product_item_id'))
+            ->get()
+            ->keyBy('product_item_id');
+
+        $latestEnrollmentLog = $enrollmentLogs->last();
+
+        $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
+
+        $data = [
+            'logs' => $logs,
+            'progress_percent' => $enrollment->progress_percent,
+            'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
+                ? $latestEnrollmentLog?->product_item_id ?? 0
+                : $this->getTheNextKeyValue($logs),
+        ];
+        return JsonResponse::success('', $data);
+    }
+
+    public function signal(Request $request, Enrollment $enrollment, $productItemId)
+    {
+        if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
+            return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
+        }
+
+        try {
+            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)) {
+                if (!Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+                    throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+                }
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
+
+            EnrollmentLog::{$request->get('signal')}(
+                ProductItem::find($productItemId),
+                $enrollment,
+                $request->user(),
+                new Ip($request->ip())
+            );
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('انجام شد');
+    }
+
+    public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
+    {
+        $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
+
+        $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
+
+        foreach ($notExistedProductItemLogs as $log) {
+            $enrollmentLogs[$log] = [
+                'product_item' => ProductItem::find($log),
+            ];
+        }
+
+        return $enrollmentLogs->sortKeys()->toArray();
+    }
+
+    private function getTheNextKeyValue(&$logs)
+    {
+        reset($logs);
+
+        while (key($logs) !== 5 && next($logs)) {
+        }
+
+        next($logs);
+        return key($logs);
+    }
+}

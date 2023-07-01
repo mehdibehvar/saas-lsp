@@ -6,11 +6,11 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Persona\Http\Filters\PersonaFilter;
 use App\Core\Persona\Utilities\PersonaUtility;
 use App\Core\Persona\Validators\PersonaQuizValidator;
 use App\Core\Persona\Validators\PersonaValidator;
+use App\Core\Quiz\Entities\Quiz;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -22,6 +22,7 @@ class PersonaController
         $personas = (new PersonaFilter)
             ->search($request->get('s'))
             ->status($request->get('status'))
+            ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
 
         return WebResponse::view(
@@ -50,11 +51,13 @@ class PersonaController
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
-        $image = Attachment::createOrUpdate($fileData, $persona->name);
-        if ($image) {
+        if ($fileData) {
+            $fileData['entity_type'] = Persona::class;
+            $fileData['entity_id'] = $persona->getKey();
+            $image = Attachment::createOrUpdate($fileData, $persona->name);
+
             $persona->image = $image->url ?? null;
             $persona->save();
-
             $persona->attachments()->sync($image);
         }
 
@@ -70,8 +73,7 @@ class PersonaController
 
     public function showQuiz(Persona $persona)
     {
-        // TODO: authorize
-        $questions = UserQuestion::getPersonaQuestions();
+        $questions = PersonaUtility::getPersonaQuestions();
         $answers = $persona->persona_answers->personaAnswers;
 
         return WebResponse::view('modules.core.persona.quiz', compact('questions', 'persona', 'answers'));
@@ -79,8 +81,10 @@ class PersonaController
 
     public function storeQuiz(Request $request, Persona $persona): RedirectResponse
     {
-        // TODO: authorize
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
+
+        $quiz = Quiz::query()->where('entity_type', '=', 'Persona')->first();
+        $questions = $quiz->questions;
 
         // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
         $persona->persona_answers = PersonaUtility::parsePersonaAnswers($quizValidator->get('answers'));

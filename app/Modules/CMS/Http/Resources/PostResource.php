@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Resources;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PostResource extends JsonResource
@@ -21,6 +22,7 @@ class PostResource extends JsonResource
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->count(),
                 'comments' => $this->commentsWithChildren,
+                'author' => UserService::find($this->author_id ?? 0),
             ]
         );
     }

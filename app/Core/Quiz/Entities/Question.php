@@ -2,6 +2,7 @@
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
@@ -9,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -19,6 +21,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $media
  * @property string $answer_description
  * @property integer $max_point
+ * @property boolean $is_survey
+ * @property boolean $do_shared
  *
  * @property array $payload
  * @property QuestionType $type
@@ -28,10 +32,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $updated_at
  *
  * @property-read Quiz $quiz
+ * @property-read HasMany $answers
  */
 class Question extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'quiz_questions';
 
@@ -41,6 +46,8 @@ class Question extends Model
         'type' => QuestionType::class,
         'difficulty_level' => DifficultyLevel::class,
         'payload' => 'array',
+        'is_survey' => 'boolean',
+        'do_shared' => 'boolean',
     ];
 
     protected static function newFactory()
@@ -48,8 +55,115 @@ class Question extends Model
         return QuestionFactory::new();
     }
 
+    public function getMultiChoiceDataChart()
+    {
+        $options = $this->payload['options'] ?? null;
+        if (!$options) {
+            return [];
+        }
+        $stats = [];
+        $optionsText = array_column($options, 'text');
+        foreach ($optionsText as $option) {
+            $stats[$option] = 0;
+        }
+        foreach ($this->answers->pluck('answer')->toArray() as $answers) {
+            $answers = (array)$answers;
+            foreach ($answers as $answer) {
+                isset($stats[$answer]) && ++$stats[$answer];
+            }
+        }
+        $totalAnswers = $this->answers->count();
+
+        foreach ($stats as $answer => $count) {
+            if ($totalAnswers == 0) {
+                $stats[$answer] = 0;
+                continue;
+            }
+
+            $stats[$answer] = ($count * 100) / $totalAnswers;
+        }
+
+        return $stats;
+    }
+
+    public function getLikertDataChart()
+    {
+        $stats = [];
+        $maxRang = $this->payload['max_range'] ?? 10;
+        $i = 0;
+        while ($i <= (int)$maxRang) {
+            $stats[$i] = 0;
+            ++$i;
+        }
+        foreach ($this->answers->pluck('answer')->toArray() as $answer) {
+            isset($stats[$answer]) && ++$stats[$answer];
+        }
+
+        return $stats;
+    }
+
+    public function correctOptions(): array
+    {
+        if (!isset($this->payload['options'])) {
+            return [];
+        }
+
+        $correctOptions = [];
+        foreach ($this->payload['options'] as $option) {
+            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+                $correctOptions[] = $option['text'];
+            }
+        }
+
+        return $correctOptions;
+    }
+
+    public function hasSeveralCorrectOptions(): bool
+    {
+        if (!isset($this->payload['options'])) {
+            return false;
+        }
+        $correctOptionCount = 0;
+        foreach ($this->payload['options'] as $option) {
+            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+                if (++$correctOptionCount > 1) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public function isAnswerCorrect($answer)
+    {
+        if (!$this->type->isMultiChoice()) {
+            return false;
+        }
+
+        $options = $this->payload['options'] ?? [];
+        foreach ($options as $option) {
+            $isOptionCorrect = isset($option['is_correct']) && $option['is_correct'] == 1;
+            // If the correct option is not in the answers
+            if ($isOptionCorrect && !in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+            // If the wrong option was in the answers
+            if (!$isOptionCorrect && in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
+
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class, 'question_id');
     }
 }

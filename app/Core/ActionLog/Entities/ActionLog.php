@@ -31,15 +31,18 @@ class ActionLog extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected $table = 'core_action_logs';
+
     protected $guarded = ['id'];
 
     protected $casts = [
         'action' => ActionLogType::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Action log', 'لاگ ها');
-	}
+    }
 
     public static function add(int $user_id, Model $model, int $action, int $value = null): self
     {

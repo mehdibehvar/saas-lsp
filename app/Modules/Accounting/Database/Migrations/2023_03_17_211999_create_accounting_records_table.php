@@ -16,14 +16,14 @@ return new class extends Migration
             $table->foreign('document_id')
                 ->on('accounting_documents')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('account_id', 32)->nullable()
                 ->comment('معین');
             $table->foreign('account_id')
                 ->on('accounting_accounts')
                 ->references('code')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->enum('related_entity', array_column(AccountRelatedEntity::cases(), 'value'))->nullable();
             $table->unsignedBigInteger('related_id')->nullable();
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->string('description', 4096)->nullable();
             $table->unsignedBigInteger('creditor_amount');

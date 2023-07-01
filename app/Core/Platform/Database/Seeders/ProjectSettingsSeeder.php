@@ -4,12 +4,16 @@ namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectSettingsSeeder extends Seeder
 {
     public function run()
     {
+        Cache::forget('settings.all:'.App::getLocale());
         Setting::query()->firstOrCreate(['key' => 'business_type'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -18,7 +22,7 @@ class ProjectSettingsSeeder extends Seeder
             'options' => ['educational' => 'آموزشی', 'store' => 'فروشگاهی', 'consulting' => 'مشاوره', 'real estate' => 'املاک'],
             'value' => 'educational',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_app_name'], [
+        Setting::query()->firstOrCreate(['key' => 'site_title'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Text,
@@ -40,13 +44,21 @@ class ProjectSettingsSeeder extends Seeder
             'payload' => ['is_ltr' => 1],
             'value' => '7learn',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_app_url'], [
+        Setting::query()->firstOrCreate(['key' => 'panel_url'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Text,
-            'title' => 'آدرس وبسایت',
+            'title' => 'آدرس Panel',
             'payload' => ['is_ltr' => 1],
-            'value' => 'http://7learn.localhost',
+            'value' => config('app.url'),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_url'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'آدرس Client',
+            'payload' => ['is_ltr' => 1],
+            'value' => '',
         ]);
         Setting::query()->firstOrCreate(['key' => '_env_uploader_base_url'], [
             'module' => 'platform',
@@ -54,7 +66,7 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::Text,
             'title' => 'آدرس آپلودر',
             'payload' => ['is_ltr' => 1],
-            'value' => 'https://storage.7learn.com',
+            'value' => config('filesystems.disks.uploader.base_url'),
         ]);
         Setting::query()->firstOrCreate(['key' => 'site_description'], [
             'module' => 'platform',
@@ -68,7 +80,8 @@ class ProjectSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Text,
             'title' => 'ایمیل ادمین وبسایت',
-            'value' => 'contact.7learn.com',
+            'value' => config('mail.from.address'),
+            'payload' => ['is_ltr' => 1],
             'description' => 'آدرس ایمیل فرستنده ایمیل های وبسایت'
         ]);
         Setting::query()->firstOrCreate(['key' => 'logo_url'], [
@@ -114,14 +127,72 @@ class ProjectSettingsSeeder extends Seeder
             'description' => 'Sample: {"telegram": "https://telegram.com/your-account-id", "facebook":"https://facebook.com/your-slug"}',
             'value' => json_encode(['instagram' => 'https://www.instagram.com/7learn', 'telegram' => 'https://t.me/web7Learn'])
         ]);
-        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+        Setting::query()->firstOrCreate(['key' => 'default_position'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Select,
+            'title' => 'نقش کاربری پیشفرض',
+            'options' => Position::getForSelect(),
+            'value' => "user",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'username_label'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'لیبل نام کاربری',
+            'value' => "نام کاربری",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
             'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
-            'options' => ['mobile' => 'شماره تماس', 'email' => 'ایمیل', 'username' => 'نام کاربری'],
+            'options' => config('platform.available_user_login_fields'),
             'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['mobile', 'email']),
+            'value' => json_encode(config('platform.default_user_login_fields')),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های فرم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(config('platform.default_registration_fields')),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'required_registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های اجباری فرم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(config('platform.default_required_registration_fields')),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'verification_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های نیازمند اعتبار سنجی',
+            'options' => config('platform.available_verification_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(config('platform.default_verification_fields')),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'user_have_access_to_panel'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "0",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'can_user_logged_in_with_password'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'امکان ورود با رمز عبور',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "1",
         ]);
     }
 }

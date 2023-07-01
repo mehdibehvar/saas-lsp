@@ -12,7 +12,9 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -31,7 +33,10 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
-use App\Modules\LMS\Product\Validators\Product\UploadCatalogueAndBannerValidator;
+use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
@@ -64,9 +69,8 @@ class ProductController extends Controller
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $terms = Term::where('module', 'lms')->latest()->get();
-        $categories = $terms->where('type', 'category');
-        $tags = $terms->where('type', 'tag');
+        $categories = Term::where('type', 'category')->where('module', 'lms')->latest()->get();
+        $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $productStreamService = ProductStreamService::persianList();
         $productCycleDays = ProductCycleDays::persianList();
@@ -77,8 +81,11 @@ class ProductController extends Controller
         $product->load('terms');
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
+        $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
+        orWhereJsonContains('permissions', 'lms:read')->get();
+        $teachers = Employee::where('position_id', Position::where('name_en', 'teacher')->first()->id)->get();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas'));
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -157,16 +164,16 @@ class ProductController extends Controller
 
     public function uploadCatalogue(Request $request, Product $product)
     {
-        $catalogueValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $catalogueValidator = UploadCatalogueValidator::validateOrFail($request->all());
+
         try {
             if ($request->has('file')) {
                 $catalogue = json_decode($catalogueValidator->get('file'), true);
                 $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
                 $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
 
-                $product->update([
-                    'catalogue_url' => $catalogueFullUrl
-                ]);
+                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
+                $product->save();
             }
 
         } catch (\Exception $exception) {
@@ -178,7 +185,7 @@ class ProductController extends Controller
 
     public function uploadBanner(Request $request, Product $product)
     {
-        $bannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $bannerValidator = UploadBannerValidator::validateOrFail($request->all());
         try {
 
             if ($request->has('file')) {
@@ -186,9 +193,8 @@ class ProductController extends Controller
                 $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
                 $bannerFullUrl = Storage::url($attachmentBanner->url);
 
-                $product->update([
-                    'banner_url' => $bannerFullUrl
-                ]);
+                $product->banner_url = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
+                $product->save();
             }
 
         } catch (\Exception $exception) {
@@ -196,6 +202,61 @@ class ProductController extends Controller
         }
 
         return JsonResponse::success('آپلود شد');
+    }
+
+    public function uploadIntroVideo(Request $request, Product $product)
+    {
+        $bannerValidator = UploadIntroVideoValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('file')) {
+                $banner = json_decode($bannerValidator->get('file'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->intro_video = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
+                $product->save();
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
+    }
+
+    public function setColor(Request $request, Product $product)
+    {
+        $setColorValidator = SetColorValidator::validateOrFail($request->all());
+
+        try {
+            if ($request->has('icon_single_color')) {
+                $iconSingleColor = json_decode($setColorValidator->get('icon_single_color'), true);
+                $attachmentIconSingleColor = Attachment::createOrUpdate($iconSingleColor);
+                $iconSingleColorFullUrl = Storage::url($attachmentIconSingleColor->url);
+
+                $product->icon_single_color = $iconSingleColorFullUrl;
+                $product->save();
+            }
+
+            if ($request->has('icon_multi_color')) {
+                $iconMultiColor = json_decode($setColorValidator->get('icon_multi_color'), true);
+                $attachmentIconMultiColor = Attachment::createOrUpdate($iconMultiColor);
+                $iconMultiColorFullUrl = Storage::url($attachmentIconMultiColor->url);
+
+                $product->icon_multi_color = $iconMultiColorFullUrl;
+                $product->save();
+            }
+
+            if ($request->has('color')) {
+                $product->color = $setColorValidator->get('color');
+                $product->save();
+            }
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
     }
 
     private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)

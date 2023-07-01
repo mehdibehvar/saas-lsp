@@ -8,20 +8,20 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('payments', function (Blueprint $table) {
+        Schema::create('salesflow_payments', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('cart_id');
             $table->foreign('cart_id')
-                ->on('carts')
+                ->on('salesflow_carts')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('gateway_id');
             $table->foreign('gateway_id')
-                ->on('payment_gateways')
+                ->on('salesflow_payment_gateways')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->string('transaction_id', 512)->nullable();
 
@@ -32,14 +32,14 @@ return new class extends Migration
             $table->string('error_message', 512)->nullable();
             $table->unsignedTinyInteger('status')->nullable();
             $table->text('description')->nullable();
-            $table->string('ip', 64);
+            $table->string('ip', 32);
 
             $table->timestamp('verified_at')->nullable();
             $table->unsignedBigInteger('verified_by')->nullable();
             $table->foreign('verified_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->softDeletes();
             $table->timestamps();
@@ -48,6 +48,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('payments');
+        Schema::dropIfExists('salesflow_payments');
     }
 };

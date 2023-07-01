@@ -1,7 +1,7 @@
 <form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="module" value="{{ request()->get('module') ?? '' }}">
+    <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">
     <input type="hidden" name="type" value="{{ request()->get('type') ?? ''}}">
     <div class="row align-items-center">
         <div class="col-md-3 col-sm-6">

@@ -13,9 +13,9 @@ return new class extends Migration{
 
             $table->unsignedBigInteger('event_id');
             $table->foreign('event_id')
-                ->on('events')
+                ->on('core_events')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('title', 2048);
             $table->string('user_id_column', 128);

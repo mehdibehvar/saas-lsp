@@ -3,12 +3,20 @@
 namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Events\PostCreated;
+use App\Modules\CMS\Events\PostDeleted;
+use App\Modules\CMS\Events\PostPublished;
+use App\Modules\CMS\Events\PostUpdated;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -99,28 +107,27 @@ class PostController extends Controller
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
-        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+        $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
+        $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
+        $authors = User::select(['id', 'display_name'])->latest()->paginate();
+        $currentUser = UserService::user();
 
-        $authors = User::select(['id', 'display_name'])->latest()->get();
-
-        return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors', 'currentUser'));
     }
 
     public function create(Request $request)
     {
-
         $storePostValidator = CreatePostValidator::validateOrFail($request->all());
         $createPostDTO = CreatePostDTO::fromRequest($storePostValidator->all());
-
 
         $post = Post::create($createPostDTO->getCreationData());
 
         $this->prepareTerms(TermType::Category, $createPostDTO->getCategories(), $createPostDTO->getMainCategory());
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
+
+        event(new PostCreated($post, UserService::find($post->author_id)));
 
         return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.post.edit', $post->id)
@@ -131,12 +138,22 @@ class PostController extends Controller
     {
         $post->load('terms');
 
-        $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
-        $authors = User::select(['id', 'display_name'])->latest()->get();
-
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
+        $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
+        $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
+        $podcastVideoAttachments = $post->attachments()->whereIn('type', [AttachmentType::VIDEO, AttachmentType::AUDIO])->latest()->get();
+        $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+        $postTerms = $post->terms->pluck('id')->toArray();
+        $relatedHooks = DB::table('cms_hooks')
+            ->select('cms_hooks.*')
+            ->where('cms_hooks.deleted_at', null)
+            ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
+            ->whereIn('termmables.term_id', $postTerms)
+            ->where('termmables.entity_type', Hook::class)
+            ->groupBy('cms_hooks.id')
+            ->orderBy('created_at', 'DESC')
+            ->get();
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas', 'relatedHooks'));
     }
 
     public function update(Request $request, Post $post)
@@ -144,7 +161,6 @@ class PostController extends Controller
 
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
-
 
         // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
@@ -157,37 +173,48 @@ class PostController extends Controller
         return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
-
     public function partialUpdate(Request $request, Post $post)
     {
         PartialUpdatePostValidator::validateOrFail($request->all());
         if ($request->has('thumbnail')) {
             $thumbnail = json_decode($request->get('thumbnail'), true);
-            $attachmentThumbnail = Attachment::createOrUpdate($thumbnail, $post->title);
+            $thumbnail['type'] = 'thumbnail';
+            $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
             $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
             $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
+            $post->attachments()->attach($attachmentThumbnail);
         }
+
+        if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
+            $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
+            $returnHtml = ['html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>$text</div>"];
+        }
+
         $post->update(
             array_merge(
                 $request->all(),
-                ['thumbnail' => $attachmentThumbnail->url ?? $post->thumbnail]
+                ['thumbnail' => $thumbnailFullUrl ?? $post->thumbnail]
             )
         );
 
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+        if ($request->has('categories') || $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories') ?? [], $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags') ?? []);
             $post->terms()->sync($this->terms);
         }
-        // TODO featured image
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
-    }
 
+        event(new PostUpdated($post));
+
+        if ($post->status->value == 'published') event(new PostPublished($post));
+
+        // TODO featured image
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);
+    }
 
     public function delete(Post $post)
     {
         $post->delete();
-
+        event(new PostDeleted($post));
         return JsonResponse::json('پست با موفقیت  حذف شد!', Response::HTTP_ACCEPTED);
     }
 
@@ -200,5 +227,57 @@ class PostController extends Controller
                 'is_main' => $mainTerm == $term
             ];
         }
+    }
+
+    public function featuredPost(Request $request, Post $post)
+    {
+        $meta = json_decode($post->meta, true);
+        $meta['is_featured'] = $request->get('is_featured');
+        $post->update(['meta' => json_encode($meta)]);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
+    }
+
+
+    public function uploadMedia(Post $post, Request $request)
+    {
+        $media = json_decode($request->get('media'), true);
+        $types = [AttachmentType::ATTACHMENT, AttachmentType::IMAGE];
+        $infoTitle = 'نمایش در گالری';
+        if (in_array($media['extension'], ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg']))
+            $media['type'] = 'audio';
+        if (in_array($media['extension'], ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv']))
+            $media['type'] = 'video';
+        if (in_array($media['extension'], ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff']))
+            $media['type'] = 'image';
+
+
+        if (in_array($media['type'], ['video', 'audio'])) {
+            $types = [AttachmentType::VIDEO, AttachmentType::AUDIO];
+            $infoTitle = 'نمایش در مقاله';
+        }
+
+        $media['payload'] = [
+            'is_displayed' => filter_var($request->get('is_displayed') ?? false, FILTER_VALIDATE_BOOLEAN),
+            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? false, FILTER_VALIDATE_BOOLEAN),
+        ];
+
+        $attachmentMedia = Attachment::createOrUpdate($media, $request->get('title'));
+        $post->attachments()->attach($attachmentMedia);
+        $attachments = $post->attachments()->whereIn('type', $types)->latest()->get();
+        $returnHtml = WebResponse::view('modules.cms.post.upload-media', compact('attachments', 'post', 'infoTitle'))->render();
+        return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
+    }
+
+    public function updateMediaStatus(Attachment $attachment, Request $request)
+    {
+        $payload = json_decode($attachment->payload, true);
+        $mediaStatus = [
+            'is_displayed' => filter_var($request->get('is_displayed') ?? $payload['is_displayed'], FILTER_VALIDATE_BOOLEAN),
+            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? $payload['is_gallery_item'], FILTER_VALIDATE_BOOLEAN),
+        ];
+        $attachment->update([
+            'payload' => json_encode(array_merge($payload, $mediaStatus))
+        ]);
+        return JsonResponse::json('با موفقیت بروز شد', Response::HTTP_ACCEPTED);
     }
 }

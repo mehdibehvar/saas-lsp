@@ -17,10 +17,12 @@
 
         <label class="btn btn-rounded {{ $theme->mode->isDark() ? 'bg-secondary text-white border-0' : '' }} sm ms-2">
             <input type="checkbox" name="{{ $theme->mode->isDark() ? 'current_dark' : 'current_light' }}" {{ $theme->is_current ? 'checked' : '' }}
-                   data-ajax='{"route":"{{ route('platform.theme.currentChange', $theme->id) }}","_token":"{{ csrf_token() }}"}'
+                   data-ajax='{"route":"{{ route('platform.theme.currentChange', $theme->id) }}"}'
                    data-jsc="ajax-request-onChange" data-after-success="refresh"><span>فعال</span>
         </label>
         <a href="{{ route('platform.theme.edit', $theme->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="#" class="row-icon btn-circle sm si-copy-r" data-jsc="modal#action-modal"
+           data-modal='{"action":"{{ route('platform.theme.duplicate', $theme->id) }}","header":"کپی تم","message":"آیا قصد دارید این تم را کپی کنید؟","btn":"کپی"}'></a>
         <a href="#" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ route('platform.theme.delete', $theme->id) }}","backurl":"{{ route('platform.theme.list') }}","header":"حذف تم","message":"آیا قصد دارید این تم را حذف کنید؟","btn":"حذف"}'></a>
     </div>

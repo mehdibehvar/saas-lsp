@@ -5,27 +5,30 @@ namespace App\Core\General\Services\Authentication\Contracts;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\Utilities\Response;
-use App\Core\General\Services\Authentication\Validators\PasswordBased\VerifyOtpValidator;
+use App\Core\General\Services\Authentication\Validators\VerifyOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 abstract class AuthBasic
 {
-    protected string $userInputCookieName = 'user-authentication-input';
-    protected int $userInputExpirationTimeForCookie;
-    protected string $authTokenCookieName = 'token';
-    protected int $authTokenCookieExpirationTime;
+    const UserInputCookieName = 'user-authentication-input';
+    const AuthTokenCookieName = 'token';
+    const UserInputExpirationTimeForCookie = 7200; // Two minute
+    const AuthTokenCookieExpirationTime = 604800; // One week
 
-    public function __construct()
+    public static function userInputExpirationTimeForCookie()
     {
-        $this->userInputExpirationTimeForCookie = time() + (3600 * 2);
-        $this->authTokenCookieExpirationTime = time() + ((((60 * 60) * 24) * 7) * 1); // one week
+        return time() + static::UserInputExpirationTimeForCookie;
+    }
+
+    public static function authTokenCookieExpirationTime()
+    {
+        return time() + static::AuthTokenCookieExpirationTime;
     }
 
     abstract public function login(Request $request): Response;
-
-    abstract public function register(Request $request): Response;
 
     public function logout(): Response
     {
@@ -36,21 +39,14 @@ abstract class AuthBasic
 
     public function verify(Request $request): Response
     {
-        $otp = sprintf("%s%s%s%s%s%s",
-            $request->get('otp_6'),
-            $request->get('otp_5'),
-            $request->get('otp_4'),
-            $request->get('otp_3'),
-            $request->get('otp_2'),
-            $request->get('otp_1'),
-        );
-
-        $request->request->add(['otp' => $otp]);
-
-        $verifyOtpValidator = VerifyOtpValidator::validateOrFail($request->all());
+        $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
+        if ($verifyOtpValidator->hasErrors() or $verifyOtpValidator->hasCustomError()) {
+            return Response::send($verifyOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
 
         try {
             $authenticator = Authenticator::data($verifyOtpValidator->all());
+            $authenticator->verifyOtp();
 
             if (is_valid_mobile($verifyOtpValidator->get('input'))) {
                 $authenticator->verifyMobile();
@@ -59,21 +55,19 @@ abstract class AuthBasic
             }
 
             $user = $authenticator->user();
-            if (!$request->is('api/*')) {
-                Auth::loginUsingId($user->id);
-
-                $token = $user->createToken(config('sanctum.token_name'));
-
-                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
-            } else {
-                $token = $user->createToken(config('sanctum.token_name'));
-
+            if ($request->has('password-reset') && $request->get('password-reset') == 1) {
+                $user->allowToPasswordReset()->save();
+            }
+            $token = $user->createToken(config('sanctum.token_name'));
+            if ($request->is('api/*')) {
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
+            Auth::loginUsingId($user->id);
+            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return Response::send('در حال ورود ...', StatusCode::HTTP_OK);
+        return Response::send('تایید شد.', StatusCode::HTTP_OK);
     }
 }

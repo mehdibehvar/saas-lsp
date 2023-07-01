@@ -93,27 +93,27 @@ class RouteServiceProvider extends ServiceProvider
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->assessmentNamespace)
             ->group(module_path('LMS', 'Assessment/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->enrollmentNamespace)
             ->group(module_path('LMS', 'Enrollment/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->facultyNamespace)
             ->group(module_path('LMS', 'Faculty/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->qcNamespace)
             ->group(module_path('LMS', 'QC/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->sharedNamespace)
-            ->group(module_path('LMS', 'Shared/Routes/api.php'));
+            ->group(module_path('LMS', 'Shared/Routes/web.php'));
     }
 }

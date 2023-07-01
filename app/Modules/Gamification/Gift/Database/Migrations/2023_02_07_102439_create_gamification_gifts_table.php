@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Gamification\Gift\Enums\GiftAccessMode;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -13,20 +14,20 @@ return new class extends Migration{
 
             $table->unsignedBigInteger('organization_id')->nullable();
             $table->foreign('organization_id')
-                ->on('organizations')
+                ->on('org_organizations')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->unsignedBigInteger('creator_id')->nullable();
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('title', 1024);
             $table->text('description')->nullable();
             $table->integer('price_value');
-            $table->enum('access_mode', ['organization', 'public'])->index();
+            $table->enum('access_mode', array_column(GiftAccessMode::cases(), 'value'))->index();
             $table->enum(
                 'gift_type',
                 ['product', 'product_item', 'product_chapter', 'coupon', 'cash', 'physical', 'consult']

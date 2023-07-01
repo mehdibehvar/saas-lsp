@@ -2,17 +2,27 @@
 
 namespace App\Core\User\Http\Controllers;
 
-use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\Authentication\Contracts\AuthBasic;
+use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\AuthenticationMethodValidator;
+use App\Core\User\Validators\RegisterValidator;
+use App\Core\User\Validators\ResetPasswordValidator;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class AuthenticationController extends Controller
 {
@@ -20,54 +30,34 @@ class AuthenticationController extends Controller
     {
     }
 
-    /**
-     *
-     * @OA\Post(
-     *     path="/api/v1/auth/register",
-     *     tags={"Authentication"},
-     *     summary="Register a new user",
-     *     description="Register a new user with the given authentication method.",
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 required={"auth_method"},
-     *                 @OA\Property(property="auth_method", type="string", example="OtpBased"),
-     *                 @OA\Property(property="input", type="string", example="09121231234|test@gmail.com"),
-     *                 @OA\Property(property="password", type="string", example="It's neccessey when the auth_method is PasswordBased"),
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="User registered successfully.",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="message", type="string", example="User registered successfully."),
-     *             @OA\Property(property="data", type="object")
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=400,
-     *         description="Bad Request: Invalid authentication method.",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="error", type="string", example="Invalid authentication method.")
-     *         )
-     *     )
-     * )
-     *
-     */
     public function register(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        $validator = RegisterValidator::fromRequest($request->all());
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+        try {
+            $data = $validator->only([
+                                         'name', 'national_code', 'username', 'display_name',
+                                         'email', 'mobile', 'password',
+                                     ]);
+            $authenticator = Authenticator::data($data);
+            $authenticator->register();
+            /* @var User $user */
+            $user = $authenticator->user();
+            $user->assignDefaultPosition();
+            $token = $user->createToken(config('sanctum.token_name'));
+            if ($request->is('api/*')) {
+                return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['token' => $token->plainTextToken]);
+            }
+            Auth::loginUsingId($user->id);
+            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
+        } catch (UserApplicationException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
 
-        $response = $this->authenticationService->register($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['backUrl' => url('')]);
     }
 
     /**
@@ -108,21 +98,54 @@ class AuthenticationController extends Controller
      */
     public function login(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::unprocessableEntity($authMethodValidator->errorsForApi()[0]);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->login($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->login($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
-    public function loginForm(Request $request)
+    public function passwordResetForm()
     {
-        return WebResponse::view('pages.auth.login-password');
+        /* @var User $user */
+        $user = UserService::user();
+        if (! $user->canResetPassword()) {
+            return WebResponse::redirect('dashboard');
+        }
+
+        return view('pages.auth.password-reset-form');
+    }
+
+    public function doReset(Request $request)
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        if (! $user->canResetPassword()) {
+            return JsonResponse::unprocessableEntity('شما دسترسی لازم را ندارید.');
+        }
+
+        $validator = ResetPasswordValidator::fromRequest($request->all());
+        if ($validator->hasErrors() || $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
+        try {
+            $user->password = Hash::make($validator->get('password'));
+            $user->disallowToPasswordReset()->save();
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('رمزعبور بروزرسانی شد');
     }
 
     /**
@@ -150,36 +173,40 @@ class AuthenticationController extends Controller
      */
     public function logout(Request $request)
     {
-        if ($request->is('api/*')) {
-            Auth::user()->tokens()?->delete();
-        } else {
-            Auth::logout();
-        }
+        try {
+            if ($request->is('api/*')) {
+                Auth::user()->tokens()?->delete();
+            } else {
+                Auth::logout();
+            }
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
 
-        if (isset($_COOKIE['token'])) {
-            setcookie('token', '', time() - 3600, '/');
+            return JsonResponse::success('خارج شدید', ['success' => true]);
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
-        return JsonResponse::success('');
     }
 
-    public function verifyForm(Request $request)
+    public function verifyForm()
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        /* @var User $user */
+        $user = UserService::user();
+        $verificationFields = get_verification_fields();
+        if (
+            (! in_array('email', $verificationFields) || $user->emailVerified()) &&
+            (! in_array('mobile', $verificationFields) || $user->mobileVerified())
+        ) {
+            return WebResponse::redirect('dashboard');
         }
 
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        return WebResponse::view('pages.auth.verify');
+        return WebResponse::view('pages.auth.verify', compact('user'));
     }
 
     /**
      * Register a new user.
      *
      * @OA\Post(
-     *     path="/api/v1/auth/verify-otp",
+     *     path="/api/v1/auth/verify/otp",
      *     tags={"Authentication"},
      *     summary="Verify otp",
      *     description="Verify otp",
@@ -214,22 +241,68 @@ class AuthenticationController extends Controller
      */
     public function verifyOTP(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->verify($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
+    }
 
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+    public function mobileUpdate(Request $request)
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        $request->validate(
+            [
+                'input' => [
+                    'required',
+                    'regex:/^((\+98|0)?9\d{9})|((\+)?\d{10,12})/',
+                    'unique:users,mobile,'.$user->id,
+                ],
+            ],
+            [
+                'input.required' => 'شماره موبایل الزامی است.',
+                'input.regex' => 'شماره موبایل نادرست است.',
+                'input.unique' => 'شماره موبایل قبلا استفاده شده است.',
+            ]
+        );
+        $user->mobile = $request->get('input');
+        $user->unVerifyMobile()->save();
 
-        $response = $this->authenticationService->verify($request);
+        return JsonResponse::success('شماره موبایل موفقیت ذخیره شد.');
+    }
 
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    public function emailUpdate(Request $request)
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        $request->validate(
+            ['input' => 'required|email|unique:users,email,'.$user->id],
+            [
+                'input.required' => 'ایمیل الزامی است.',
+                'input.email' => 'ایمیل نادرست است.',
+                'input.unique' => 'ایمیل قبلا استفاده شده است.',
+            ]
+        );
+        $user->email = $request->get('input');
+        $user->unVerifyEmail()->save();
+
+        return JsonResponse::success('ایمیل موفقیت ذخیره شد.');
     }
 
     /**
      *
      * @OA\Get(
-     *      path="api/v1/auth/send-otp",
+     *      path="api/v1/auth/send/otp",
      *      tags={"Authentication"},
      *      summary="Send otp to user",
      *      description="Send otp to user",
@@ -254,16 +327,20 @@ class AuthenticationController extends Controller
      */
     public function sendOTP(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->send($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->send($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     /**
@@ -313,6 +390,7 @@ class AuthenticationController extends Controller
     {
         $githubUser = Socialite::driver('github')->user();
         $response = $this->handleSocialCallback($request, $githubUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -320,6 +398,7 @@ class AuthenticationController extends Controller
     {
         $googleUser = Socialite::driver('google')->user();
         $response = $this->handleSocialCallback($request, $googleUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -327,6 +406,7 @@ class AuthenticationController extends Controller
     {
         $linkedinUser = Socialite::driver('linkedin')->user();
         $response = $this->handleSocialCallback($request, $linkedinUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -335,9 +415,9 @@ class AuthenticationController extends Controller
         $this->authenticationService->setAuthType(AuthType::SocialBased);
 
         $request->request->add([
-            'email' => $user->getEmail(),
-            'name' => $user->getName(),
-        ]);
+                                   'email' => $user->getEmail(),
+                                   'name' => $user->getName(),
+                               ]);
 
         try {
             $response = $this->authenticationService->register($request);

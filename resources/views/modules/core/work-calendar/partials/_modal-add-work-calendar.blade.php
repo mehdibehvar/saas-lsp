@@ -22,7 +22,8 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>نوع موجودیت</label>
-                        <select name="entity_type" id="" class="select-js-full">
+                        <select name="entity_type" id="" class="select2">
+                            <option></option>
                             <option value="">دوره</option>
                             <option value="">...</option>
                         </select>
@@ -31,7 +32,8 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>انتخاب موجودیت</label>
-                        <select name="entity_id" id="" class="select-js-full">
+                        <select name="entity_id" id="" class="select2">
+                            <option></option>
                             <option value=""><?=FAKER('course') ?></option>
                             <option value=""><?=FAKER('course') ?></option>
                             <option value=""><?=FAKER('course') ?></option>
@@ -42,7 +44,8 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>وضعیت</label>
-                        <select name="status" id="" class="select-js-full">
+                        <select name="status" id="" class="select2">
+                            <option></option>
                             <option value="scheduled">برنامه‌ریزی شده</option>
                             <option value="in_process">درحال انجام</option>
                             <option value="done">انجام شده</option>
@@ -51,7 +54,7 @@
                     </div>
                 </div>
                 <div class="col-12">
-                    <div class="editor" name="description"></div>
+                    <textarea class="mini-editor" name="description"></textarea>
                 </div>
             </div>
         </div>

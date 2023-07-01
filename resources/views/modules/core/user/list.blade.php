@@ -5,14 +5,15 @@
         <section>
             <div class="header row">
                 <div class="col-xl-2 col-lg-3 col-4">
-                    <a href="#" class="btn-success sm w-100">
+                    <a href="#" data-jsc="modal#modal-create-user" class="btn-success sm w-100">
                         <i class="si-pl us-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline">کاربر جدید</span>
                     </a>
                 </div>
                 <div class="col-xl-2 col-sm-4 col-6">
-                    <select name="role" id="" class="select-js-role-header">
+                    <select name="role" id="" class="select2 sm" data-placeholder="نقش کاربری...">
+                        <option></option>
                         @foreach($roles as $role)
                             <option value="">{{ $role->name_fa }}</option>
                         @endforeach
@@ -29,7 +30,8 @@
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
-                                <img class="avatar lg" src="<?= asset('img/demo/avatar').'/'.FAKER('avatar') ?>"
+                                <img class="avatar lg"
+                                     src="{{ !is_null($user->email) ?  \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) : 'https://www.gravatar.com/avatar/03cb9a9e92b27c603bf2f87b5f4a4c66.jpg?s=80&d=mp&r=g' }}"
                                      alt="{{ $user->real_name }}">
                                 <div class="list-col">
                                     <span class="title">{{ $user->real_name }}</span>
@@ -114,7 +116,8 @@
                                     <span class="card-title">نقش های فعلی</span>
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-8">
-                                    <select name="" id="" class="select-js-role">
+                                    <select name="" id="" class="select2" data-placeholder="انتخاب نقش‌ها">
+                                        <option></option>
                                         @foreach($roles as $role)
                                             <option
                                                 value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
@@ -217,15 +220,4 @@
     @relativeInclude('partials._modal-add-user')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-role').magicSuggest({
-            placeholder: 'انتخاب نقش‌ها',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-role-header').magicSuggest({
-            placeholder: 'نقش کاربری...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
 @endsection

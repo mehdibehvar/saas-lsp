@@ -10,10 +10,9 @@ class UnitTableSeeder extends Seeder
 {
     public function run()
     {
-        Unit::factory()
-            ->create([
+        Unit::query()
+            ->firstOrCreate(['name_en' => '7coin'], [
                          'type' => UnitType::COIN,
-                         'name_en' => '7coin',
                          'name_fa' => 'سکه',
                          'icon_code' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M24 0H0V24H24V0Z" fill="white"/>
@@ -30,10 +29,9 @@ class UnitTableSeeder extends Seeder
                          'access_for' => ['roles' => ['consult', 'student', 'teacher']],
                      ]);
 
-        Unit::factory()
-            ->create([
+        Unit::query()
+            ->firstOrCreate(['name_en' => 'xp'], [
                          'type' => UnitType::POINT,
-                         'name_en' => 'xp',
                          'name_fa' => 'تجربه',
                          'icon_code' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M15 22.75H9C3.57 22.75 1.25 20.43 1.25 15V9C1.25 3.57 3.57 1.25 9 1.25H15C20.43 1.25 22.75 3.57 22.75 9V15C22.75 20.43 20.43 22.75 15 22.75ZM9 2.75C4.39 2.75 2.75 4.39 2.75 9V15C2.75 19.61 4.39 21.25 9 21.25H15C19.61 21.25 21.25 19.61 21.25 15V9C21.25 4.39 19.61 2.75 15 2.75H9Z" fill="black"/>

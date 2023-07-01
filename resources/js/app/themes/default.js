@@ -1,6 +1,7 @@
 import '../../bootstrap';
 import {createApp, defineAsyncComponent} from 'vue';
 import VueCookies from 'vue-cookies';
+import CKEditor from '@ckeditor/ckeditor5-vue';
 import Toast, {useToast} from "vue-toastification";
 import "vue-toastification/dist/index.css";
 import PrimeVue from "primevue/config";
@@ -14,6 +15,7 @@ const app = createApp({
     components: {
         'v-career-path-form': defineAsyncComponent(() => import('@/modules/lms/js/career-path/form.vue')),
         'v-candidate-form': defineAsyncComponent(() => import('@/modules/survey/js/candidate/form.vue')),
+        'v-shop-product-form': defineAsyncComponent(() => import('@/modules/shop/js/product/form.vue')),
         'v-product-editor': defineAsyncComponent(() => import('@/modules/lms/js/product/editor.vue')),
         'v-survey-editor': defineAsyncComponent(() => import('@/modules/survey/js/survey-editor/index.vue')),
         'v-survey-form': defineAsyncComponent(() => import('@/pages/survey/js/form.vue')),
@@ -21,6 +23,7 @@ const app = createApp({
 });
 app.use(Toast, {});
 app.use(VueCookies);
+app.use(CKEditor);
 app.use(PrimeVue, {ripple: true});
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();

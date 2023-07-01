@@ -73,7 +73,7 @@ class PostFilter extends EntityFilter
 
     public function byCategory(int $category = null): static
     {
-        if (!empty($category))
+        if (!empty($category) and !is_null($category))
             $this->query->whereHas('terms', function (Builder $query) use ($category) {
                 $query->where('term_id', $category);
             });
@@ -87,5 +87,33 @@ class PostFilter extends EntityFilter
         if (!empty($end))
             $this->query->where($column, '<=', $end);
         return $this;
+    }
+
+    public function take(int $count): self
+    {
+        $this->query->take($count);
+
+        return $this;
+    }
+
+    public function isFeatured(?bool $isFeatured = false): self
+    {
+        if (is_null($isFeatured)) {
+            return $this;
+        }
+
+        $this->query->whereJsonContains('meta->is_featured', $isFeatured);
+
+        return $this;
+    }
+
+    public function customOrderBy(?string $orderBy = null)
+    {
+        return match ($orderBy) {
+            'asc' => $this->query->orderBy('id', 'asc'),
+            'desc' => $this->query->orderBy('id', 'desc'),
+            'most_commented' => $this->query->withCount('comments')->orderByDesc('comments_count'),
+            null => $this->query->orderByDesc('id'),
+        };
     }
 }

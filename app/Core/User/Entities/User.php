@@ -3,8 +3,12 @@
 namespace App\Core\User\Entities;
 
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -12,10 +16,12 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
+use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -36,42 +42,44 @@ use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 
 /**
- * @property-read int id
- * @property string email
- * @property string password
- * @property string mobile
- * @property string slug
- * @property string code
- * @property string real_name
- * @property string display_name
- * @property array roles
- * @property boolean is_blocked
- * @property FunnelStatus funnel_status
- * @property FunnelMeta funnel_meta
- * @property Badge badges
+ * @property-read int $id
+ * @property string $email
+ * @property string $username
+ * @property string $national_code
+ * @property string $password
+ * @property string $mobile
+ * @property string $slug
+ * @property string $code
+ * @property string $real_name
+ * @property string $display_name
+ * @property array $roles
+ * @property boolean $is_blocked
+ * @property FunnelStatus $funnel_status
+ * @property FunnelMeta $funnel_meta
+ * @property Badge $badges
  * @property UserAnswers $user_answer
  * @property \App\Core\User\Entities\Casts\PersonaMatch $persona_match
- * @property int wallet_balance
- * @property string gender
- * @property Carbon birth_date
- * @property int city
- * @property string activation_key
- * @property Meta $meta
- * @property int payment_count
- * @property int payment_sum
- * @property int payment_avg
- * @property Carbon last_payment_at
- * @property Carbon last_enrollment_at
- * @property Carbon last_login_at
- * @property Carbon created_at_fa
- * @property Carbon created_at
- * @property Carbon updated_at
+ * @property int $wallet_balance
+ * @property string $gender
+ * @property Carbon $birth_date
+ * @property int $city
+ * @property string $activation_key
+ * @property array $meta
+ * @property int $payment_count
+ * @property int $payment_sum
+ * @property int $payment_avg
+ * @property Carbon $last_payment_at
+ * @property Carbon $last_enrollment_at
+ * @property Carbon $last_login_at
+ * @property Carbon $created_at_fa
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * accessor
- * @property-read array permissions
- * @property-read int total_spent
- * @property-read string aff_id
- * @property-read string avatar
+ * @property-read array $permissions
+ * @property-read int $total_spent
+ * @property-read string $aff_id
+ * @property-read string $avatar
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -79,20 +87,26 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         HasApiTokens,
         MessengerReacts,
         MessengerReports,
-        Notifiable;
+        Notifiable,
+        HasAttachment;
 
     public const SYSTEM_ID = 7;
+
     public $timestamps = false;
-    protected $guarded = ['password'];
+
+    protected $guarded = [];
+
     protected $primaryKey = 'id';
+
     protected $dates = [
-        'user_registered'
+        'user_registered',
     ];
 
     protected $casts = [
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
         'last_active_at' => 'datetime',
+        'meta' => 'array',
     ];
 
     protected static function newFactory()
@@ -132,16 +146,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function getCrmUsers()
     {
-        return User::findByRole('crm_manager', 'crm_member');
-    }
-
-    public static function generateCode(): string
-    {
-        $randomGeneratedCode = Str::random(6);
-        if (self::findByCode($randomGeneratedCode)) {
-            self::generateCode();
-        }
-        return $randomGeneratedCode;
+        $position = Position::where('name_en', 'crm_manager')->first();
+        $employeeIds = Employee::where('position_id', $position->id)->pluck('id');
+        return User::findMany($employeeIds);
     }
 
     public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
@@ -163,6 +170,41 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return self::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 
+    public static function generateCodeWithId(int $id)
+    {
+        return strtolower(Str::random(4)).$id.strtolower(Str::random(6));
+    }
+
+    public function generateCode()
+    {
+        return static::generateCodeWithId($this->id);
+    }
+
+    public function getDefaultUsername()
+    {
+        return $this->id;
+    }
+
+    public function getDefaultDisplayName()
+    {
+        return "کاربر $this->id";
+    }
+
+    public function assignDefaultPosition()
+    {
+        $defaultPosition = setting('default_position', 'user');
+        $position = Position::query()
+            ->where('name_en', '=', $defaultPosition)
+            ->first();
+        Employee::query()->updateOrCreate(['user_id' => $this->id], [
+            'full_name' => $this->real_name ?? $this->display_name,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
+    }
+
     /*Scopes*/
     public function scopeAdmins($query)
     {
@@ -170,6 +212,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Relations*/
+    public function employee(): HasOne
+    {
+        return $this->hasOne(Employee::class);
+    }
+
     public function products()
     {
         return $this->hasMany(Product::class, 'creator_id');
@@ -215,11 +262,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Mentor::class, 'user_id');
     }
 
-    public function employee(): HasOne
-    {
-        return $this->hasOne(Employee::class);
-    }
-
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id');
@@ -230,7 +272,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Address::class);
     }
 
-
     public function bankAccounts()
     {
         return $this->hasMany(BankAccount::class);
@@ -240,12 +281,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
             ->withPivot([
-                'is_admin',
-                'permissions',
-                'status',
-                'latest_delivery_at',
-                'latest_seen_at',
-            ])
+                            'is_admin',
+                            'permissions',
+                            'status',
+                            'latest_delivery_at',
+                            'latest_seen_at',
+                        ])
             //->has('messages')
             ->using(ConversationUserPivot::class)
             ->withTimestamps();
@@ -259,7 +300,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     /*Methods*/
     public function regeneratePermissions()
     {
-
     }
 
     public function hasAccess(string $permission, string $module)
@@ -286,18 +326,18 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function mobileVerified(): bool
     {
-        return $this->getMetaAsArray()['mobile_verified'] ?? false;
+        return $this->meta['mobile_verified'] ?? false;
     }
 
     public function emailVerified(): bool
     {
-        return $this->getMetaAsArray()['email_verified'] ?? false;
+        return $this->meta['email_verified'] ?? false;
     }
 
     public function hasRole(string|array $role, $operator = 'or'): bool
     {
         if ($operator == 'or') {
-            foreach ((array)$role as $roleItem) {
+            foreach ((array) $role as $roleItem) {
                 if (in_array($roleItem, $this->roles)) {
                     return true;
                 }
@@ -306,8 +346,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return false;
         }
 
-        foreach ((array)$role as $roleItem) {
-            if (!in_array($roleItem, $this->roles)) {
+        foreach ((array) $role as $roleItem) {
+            if (! in_array($roleItem, $this->roles)) {
                 return false;
             }
         }
@@ -317,18 +357,28 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function verifyEmail()
     {
-        $meta = $this->getMetaAsArray();
-        $meta['email_verified'] = true;
-        $this->attributes['meta'] = json_encode($meta);
+        $this->addMeta('email_verified', true);
+
+        return $this;
+    }
+
+    public function unVerifyEmail()
+    {
+        $this->unsetMeta('email_verified');
 
         return $this;
     }
 
     public function verifyMobile()
     {
-        $meta = $this->getMetaAsArray();
-        $meta['mobile_verified'] = true;
-        $this->attributes['meta'] = json_encode($meta);
+        $this->addMeta('mobile_verified', true);
+
+        return $this;
+    }
+
+    public function unVerifyMobile()
+    {
+        $this->unsetMeta('mobile_verified');
 
         return $this;
     }
@@ -340,48 +390,73 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function otpExpired(): bool
     {
-        $otpExpiresAt = $this->getMetaAsArray()['otp_expires_at'] ?? null;
-        if (is_null($otpExpiresAt)) {
-            return true;
-        }
-        return Carbon::parse($this->getMetaAsArray()['otp_expires_at'])->lt(Carbon::now());
+        $otpExpiresAt = $this->meta['otp_expires_at'] ?? null;
+
+        return ! $otpExpiresAt || Carbon::parse($otpExpiresAt)->lt(Carbon::now());
+    }
+
+    public function canResetPassword()
+    {
+        return isset($this->meta['allow_to_password_reset']) && Carbon::parse($this->meta['allow_to_password_reset'])
+                ->gt(Carbon::now());
+    }
+
+    public function allowToPasswordReset()
+    {
+        $this->addMeta('allow_to_password_reset', now()->addHour()->format('Y-m-d h:i:s'));
+
+        return $this;
+    }
+
+    public function disallowToPasswordReset()
+    {
+        $this->unsetMeta('allow_to_password_reset');
+
+        return $this;
+    }
+
+    public function addResumeBanner(Attachment $attachment): self
+    {
+        $this->addMeta('resume_banner', Storage::url($attachment->url));
+
+        return $this;
+    }
+
+    public function addProfileImage(Attachment $attachment): self
+    {
+        $this->attributes['avatar_url'] = Storage::url($attachment->url);
+
+        return $this;
     }
 
     /*Accessors*/
-    public function setOTPAttribute(int $otp)
+    public function getAvatarAttribute()
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        if (isset($this->meta['avatar'])) {
+            return $this->meta['avatar'];
+        }
 
-        $meta['otp'] = $otp;
-
-        $this->attributes['meta'] = json_encode($meta);
+        return Gravatar::get($this->attributes['email']);
     }
 
-    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
+    public function setOtpAttribute(int $otp): void
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
-
-        $meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->addMeta('otp', $otp);
     }
 
-    public function setMobileVerifiedAttribute(bool $verified)
+    public function setOtpExpiresAtAttribute(Carbon $otpExpiresAt): void
     {
-        $meta = $this->getMetaAsArray();
-        $meta['mobile_verified'] = $verified;
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->addMeta('otp_expires_at', $otpExpiresAt->format('Y-m-d h:i:s'));
     }
 
     public function setRoles(array $newRoles): self
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (!Role::where('name_en', $role)->first()) {
+            if (! Role::where('name_en', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
-            if (!in_array($role, $roles)) {
+            if (! in_array($role, $roles)) {
                 $roles[] = $role;
             }
         }
@@ -393,30 +468,23 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function getResumeUrlAttribute()
     {
-        if ($this->hasRole('teacher'))
+        if ($this->hasRole('teacher')) {
             return site_url("teacher/{$this->user_login}");
-        elseif ($this->hasRole('mentor'))
+        } elseif ($this->hasRole('mentor')) {
             return site_url("mentor/{$this->user_login}");
-        else
+        } else {
             return site_url("cv/{$this->user_login}");
+        }
     }
 
-    public function getAvatarAttribute()
+    public function getOtpAttribute()
     {
-        $custom_avatar = $this->get_meta('u_avatar');
-        if (Validation::is_valid_url($custom_avatar))
-            return $custom_avatar;
-        return get_avatar_url($this->user_email);
+        return $this->meta['otp'] ?? '';
     }
 
-    public function getOTPAttribute()
+    public function getOtpExpiresAtAttribute(): Carbon
     {
-        return $this->getMetaAsArray()['otp'] ?? '';
-    }
-
-    public function getOTPExpiresAtAttribute(): Carbon
-    {
-        return Carbon::parse($this->getMetaAsArray()['otp_expires_at']);
+        return isset($this->meta['otp_expires_at']) ? Carbon::parse($this->meta['otp_expires_at']) : now()->subSecond();
     }
 
     public function getTotalSpentAttribute(): int
@@ -459,8 +527,29 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return sprintf("%s %s %s", $day, $month, $year);
     }
 
-    private function getMetaAsArray(): array
+    public function getAvatarUrlAttribute($value)
     {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        if (is_null($value)) {
+            return is_null($this->attributes['email']) ? $value : Gravatar::get($this->attributes['email']);
+        }
+
+        return $value;
+    }
+
+    public function addMeta($key, $value)
+    {
+        $meta = $this->meta ?? [];
+        $meta = array_merge($meta, [$key => $value]);
+        $this->meta = $meta;
+    }
+
+    public function unsetMeta($key)
+    {
+        $meta = $this->meta;
+        if (! isset($meta[$key])) {
+            return;
+        }
+        unset($meta[$key]);
+        $this->meta = $meta;
     }
 }

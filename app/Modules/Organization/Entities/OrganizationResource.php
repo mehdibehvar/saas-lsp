@@ -28,9 +28,12 @@ class OrganizationResource extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected $table = 'org_organization_resources';
+
     protected $guarded = ['id'];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Organization resource', 'منبع سازمان');
 	}
 

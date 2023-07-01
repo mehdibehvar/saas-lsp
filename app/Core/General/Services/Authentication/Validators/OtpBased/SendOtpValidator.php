@@ -2,23 +2,28 @@
 
 namespace App\Core\General\Services\Authentication\Validators\OtpBased;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
 
-class SendOtpValidator extends EntityValidator
+class SendOtpValidator extends LoginValidator
 {
-    public function rules(): array
-    {
-        return [
-            'input' => 'required',
-        ];
-    }
-
     public function hasCustomError(): bool
     {
-        if (!is_valid_email($this->requestData['input']) and !is_valid_mobile($this->requestData['input'])) {
-            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+        $input = $this->get('input');
 
-            return true;
+        if (is_valid_email($input)) {
+            if (! User::query()->where('email', '=', $input)->exists()) {
+                $this->setError('کاربری با این ایمیل یافت نشد!');
+
+                return true;
+            }
+        }
+
+        if (is_valid_mobile($input)) {
+            if (! User::query()->where('mobile', '=', $input)->exists()) {
+                $this->setError('کاربری با این شماره موبایل یافت نشد!');
+
+                return true;
+            }
         }
 
         return false;

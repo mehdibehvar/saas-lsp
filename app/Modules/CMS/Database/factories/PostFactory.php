@@ -23,10 +23,11 @@ class PostFactory extends Factory
         return [
             'slug' => Str::slug($name_en),
             'type' => $this->faker->randomElement(PostType::cases())->value,
-            'author_id' => 0,
+            'author_id' => 1,
+            'creator_id' => 1,
             'title' => $name_fa,
             'content' => $faker_fa->realText(800),
-            'thumbnail' => '/post-thumbnail.jpg',
+            'thumbnail' => null,
             'seo' => json_encode([]),
             'media' => json_encode([]),
             'meta' => json_encode([]),

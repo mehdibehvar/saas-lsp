@@ -16,7 +16,7 @@ class FacultyFactory extends Factory
     public function definition()
     {
         return [
-            'user_id' => User::query()->inRandomOrder()->first()->getKey(),
+            'user_id' => 0,
             'type' => $this->faker->randomElement(Type::cases())->value,
             'level' => $this->faker->randomElement(Level::cases())->value,
             'status' => $this->faker->randomElement(Status::cases())->value,

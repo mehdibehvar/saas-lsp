@@ -9,7 +9,7 @@ trait HasAttachment
 {
     public function attachments(): MorphToMany
     {
-        return $this->morphToMany(Attachment::class, 'entity', 'entity_has_attachment');
+        return $this->morphToMany(Attachment::class, 'entity', 'core_entity_has_attachment');
     }
 
     public function hasAttachment(): bool

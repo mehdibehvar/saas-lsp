@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\CMS\Http\Controllers\HookController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\CMS\Http\Controllers\PostController;
 
@@ -16,9 +17,30 @@ Route::prefix('cms/post')->name('cms.post.')->group(function () {
 
     Route::post('{post}/update', [PostController::class, 'update'])->name('update');
 
+    Route::post('{post}/featured', [PostController::class, 'featuredPost'])->name('featured');
+
+    Route::post('{post}/uploadMedia', [PostController::class, 'uploadMedia'])->name('upload.media');
+
+    Route::post('{attachment}/updateMediaStatus', [PostController::class, 'updateMediaStatus'])->name('update.media.status');
+
     Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 
     Route::post('{post}/delete', [PostController::class, 'delete'])->name('delete');
+});
+
+Route::prefix('cms/hook')->name('cms.hook.')->group(function () {
+
+    Route::get('list', [HookController::class, 'list'])->name('list');
+
+    Route::get('add', [HookController::class, 'add'])->name('add');
+
+    Route::post('create', [HookController::class, 'create'])->name('create');
+
+    Route::get('{hook}/edit', [HookController::class, 'edit'])->name('edit');
+
+    Route::post('{hook}/update', [HookController::class, 'update'])->name('update');
+
+    Route::post('{hook}/delete', [HookController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('cms')->name('cms.')->group(function () {
@@ -48,21 +70,6 @@ Route::prefix('core')->name('core.')->group(function () {
 //    Route::get('setting', function () {
 //        return view('modules.core.setting');
 //    })->name('setting');
-});
-
-Route::prefix('me')->name('me.')->group(function () {
-    Route::get('profile', function () {
-        return view('modules.me.profile.base');
-    })->name('profile');
-});
-
-Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
-    Route::get('list', function () {
-        return view('modules.me.enrollment.list');
-    })->name('list');
-    Route::get('/{id}/screen', function () {
-        return view('modules.me.enrollment.screen');
-    })->name('screen');
 });
 
 Route::prefix('me/income')->name('me.income.')->group(function () {

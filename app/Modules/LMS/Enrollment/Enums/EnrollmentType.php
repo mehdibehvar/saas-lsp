@@ -11,6 +11,7 @@ enum EnrollmentType: int
     case Product = 1;
     case Chapter = 2;
     case Session = 3;
+    case HlmsCourse = 4;
 
     public function toPersian(): string
     {
@@ -18,6 +19,7 @@ enum EnrollmentType: int
             self::Product => 'محصول',
             self::Chapter => 'سرفصل',
             self::Session => 'جلسه',
+            self::HlmsCourse => 'دوره آموزشی هاروارد',
         };
     }
 }

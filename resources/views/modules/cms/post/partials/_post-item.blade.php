@@ -7,11 +7,11 @@
                 <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">حذف برای همیشه</a>
                 @else
                     <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">افزودن به زباله‌دان</a>
                 @endif
                 <a href="#">پیش‌نمایش</a>

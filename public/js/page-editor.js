@@ -4,7 +4,7 @@ jQuery(document).ready(function () {
             data = _elm.data('e'),
             type = data.split(':')[0],
             key = data.split(':')[1],
-            html = '<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>';
+            html = '<div class="data-e page-editor-btn-icon" data-meta_type="' + type + '" data-key="' + key + '"></div>';
 
         if (type == 'image' || type == 'video') {
             _elm.after(html);
@@ -48,10 +48,19 @@ jQuery(document).on('click', '.data-e', function (e) {
         url: jQuery('meta[name=updateFormUrl]').attr('content'),
         data: data,
         method: 'POST',
+        headers: {
+            Authorization: 'Bearer ' + jQuery('meta[name=user_token]').attr('content'),
+        },
         success: function (response) {
             jQuery('#modal-editor').html(response.data.html);
             Utils.closeAllModals();
             modal.fadeIn(200).css('display', 'flex');
+            initCkeditor(
+                jQuery('meta[name=uploader_base_url]').attr('content'),
+                jQuery('meta[name=storage_jwt_token]').attr('content'),
+                jQuery('meta[name=attachment_storage_url]').attr('content'),
+                jQuery('meta[name=user_token]').attr('content'),
+            );
         },
         error: function (response) {
             alert(response.responseJSON.message);

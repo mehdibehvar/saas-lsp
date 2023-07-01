@@ -2,9 +2,12 @@
 
 namespace App\Core\Term\Entities;
 
+use App\Core\Attribute\Entities\Attribute;
 use App\Core\Term\Enums\TermModule;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Shop\Entities\Product as ShopProduct;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
@@ -31,9 +34,24 @@ class Term extends Model
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
     }
 
+    public function hooks()
+    {
+        return $this->morphedByMany(Hook::class, 'entity', 'termmables');
+    }
+
     public function products()
     {
         return $this->morphedByMany(Product::class, 'entity', 'termmables');
+    }
+
+    public function shopProducts()
+    {
+        return $this->morphedByMany(ShopProduct::class, 'entity', 'termmables');
+    }
+
+    public function attributes()
+    {
+        return $this->morphedByMany(Attribute::class, 'entity', 'termmables');
     }
 
     // relation for term children

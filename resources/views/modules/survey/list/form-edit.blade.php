@@ -76,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content">{!! $survey->content !!}</div>
+                                    <div class="mini-editor" name="content">{!! $survey->content !!}</div>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -86,7 +86,7 @@
                                         <div class="input-group">
                                             <label>کاندیدا</label>
                                             {{--TODO:fix magic select--}}
-                                            <select multiple name="candidates[]" class="select-js-candidate">
+                                            <select multiple name="candidates[]" class="select2">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"
                                                             @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
@@ -120,7 +120,7 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" multiple class="select-js-candidate">
+                                        <select name="allowed_roles[]" id="" multiple class="select2">
                                             @foreach($roles as $role)
                                                 <option
                                                     {{ in_array($role->name_en, is_null($survey->allowed_roles)?[]:$survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_en }}</option>
@@ -154,7 +154,6 @@
                                 <div class="col-12 mt-4">
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>
-                                <div class="ajax-response mt-4"></div>
                             </div>
                         </div>
                     </div>
@@ -175,20 +174,7 @@
     @relativeInclude('partials._modal-form-add-text')
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
+    @include('Script::ckeditor-mini')
     @include('Script::date-picker')
     @include('Script::vitejs')
-    <script>
-        $('.select-js-question').magicSuggest({
-            placeholder: 'سوالات ...',
-            cls: 'select-js w-100 sm',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-candidate').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

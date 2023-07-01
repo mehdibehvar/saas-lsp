@@ -35,7 +35,8 @@ $rand_type = $array[rand(0,2)];
             <div class="col-md-3 col-sm-6">
                 <div class="input-group">
                     <label class="min-w-fit">نوع</label>
-                    <select name="type" class="select-js-type">
+                    <select name="type" class="select2">
+                        <option></option>
                         <option value="personality">شخصیت</option>
                         <option value="soft_skill">مهارت نرم</option>
                         <option value="hard_skill">مهارت سخت</option>

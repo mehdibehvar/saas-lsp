@@ -46,8 +46,8 @@
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
                                     <label>جامعه تاپیک</label>
-                                    <select name="community" id="community">
-                                        <option value="">انتخاب کنید ...</option>
+                                    <select name="community" id="community" class="select2">
+                                        <option></option>
                                         @foreach($communities as $id => $slug)
                                             <option value="{{ $id }}">{{ $slug }}</option>
                                         @endforeach
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea name="content" rows="3" placeholder="متن تاپیک"></textarea>
+                                <textarea class="mini-editor" name="content" rows="3" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-lg-2 col-md-4 col-4">
                                 <label class="btn w-100 full position-relative" for="attachment">
@@ -89,6 +89,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
+    @include('Script::ckeditor-mini')
 @endsection

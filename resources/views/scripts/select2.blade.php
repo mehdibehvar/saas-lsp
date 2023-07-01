@@ -3,8 +3,16 @@
 
 <script>
     $(document).ready(function() {
-        $('.select2').select2();
-        // $('.select2-lg').select2().data('select2').$container.addClass("select-js-lg");
-        // $('.select2-sm').select2().data('select2').$container.addClass("select-js-sm");
+        $('.select2').select2({
+            placeholder: 'انتخاب کنید'
+        });
+        $('.select2-sm').select2({
+            placeholder: 'انتخاب کنید',
+            selectionCssClass: "sm"
+        });
+        $(".select2-tags").select2({
+            placeholder: 'تایپ کنید',
+            tags: true
+        });
     });
 </script>

@@ -27,8 +27,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * relations
- * @property \Illuminate\Database\Eloquent\Collection $topics
  * @property self $parent
+ * @property HasMany|Topic[] $topics
+ * @property HasMany|self[] $children
  */
 class Community extends Model
 {
@@ -43,6 +44,11 @@ class Community extends Model
     protected static function newFactory()
     {
         return CommunityFactory::new();
+    }
+
+    public static function findBySlug(string $slug): ?Community
+    {
+        return self::where('slug', $slug)->first();
     }
 
     public static function getForSelect($justActive = true): array

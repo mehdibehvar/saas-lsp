@@ -24,16 +24,16 @@ return new class extends Migration {
             $table->unsignedBigInteger('entity_id');
 
             $table->unsignedBigInteger('organization_id')->nullable();
-            $table->foreign('organization_id')->on('organizations')->references('id')->cascadeOnDelete();
+            $table->foreign('organization_id')->on('org_organizations')->references('id')->cascadeOnDelete();
 
             $table->text('description')->nullable();
             $table->unsignedBigInteger('pay_amount')->nullable();
 
             $table->unsignedBigInteger('cart_id')->nullable();
-            $table->foreign('cart_id')->on('carts')->references('id')->cascadeOnDelete();
+            $table->foreign('cart_id')->on('salesflow_carts')->references('id')->cascadeOnDelete();
 
             $table->unsignedTinyInteger('access_percent')->nullable();
-            $table->unsignedTinyInteger('progress_percent')->nullable();
+            $table->unsignedTinyInteger('progress_percent')->default(0)->nullable();
             $table->json('payload')->nullable();
             $table->boolean('is_active');
             $table->dateTime('expiration_date')->nullable();

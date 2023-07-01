@@ -3,6 +3,7 @@
 namespace App\Core\General\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 abstract class EntityFilter
 {
@@ -37,7 +38,7 @@ abstract class EntityFilter
         return clone $this->query;
     }
 
-    public function orderBy($column, $direction = 'asc')
+    public function orderBy($column, $direction = 'desc')
     {
         $this->query->orderBy($column, $direction);
 
@@ -51,7 +52,11 @@ abstract class EntityFilter
         }
 
         foreach ($keyValues as $column => $value) {
-            $this->query->where($column, $value);
+            if (method_exists($this, Str::camel($column))) {
+                $this->{Str::camel($column)}($value);
+            } else {
+                $this->query->where($column, $value);
+            }
         }
 
         return $this;
@@ -65,6 +70,9 @@ abstract class EntityFilter
         }
 
         foreach ($params as $param => $value) {
+            if (method_exists($this, Str::camel($param))) {
+                $this->{Str::camel($param)}($value);
+            }
             if ($param == 's') {
                 $this->search($value);
             } elseif (is_array($value)) {
@@ -74,6 +82,12 @@ abstract class EntityFilter
             }
         }
 
+        return $this;
+    }
+
+    public function select(array $columns = ['*']): self
+    {
+        $this->query->select($columns);
         return $this;
     }
 }

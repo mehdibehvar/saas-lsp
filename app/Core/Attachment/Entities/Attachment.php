@@ -2,19 +2,17 @@
 
 namespace App\Core\Attachment\Entities;
 
+use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\File;
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use App\Core\Attachment\Database\Factories\AttachmentFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -23,15 +21,19 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property string $stream_service
  * @property string $stream_id
  * @property string $url
+ * @property string $payload
  * @property int $size
  * @property int $duration
  * @property int $created_by
  * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
  */
 class Attachment extends Model
 {
-    use SoftDeletes,HasFactory;
+    use SoftDeletes, HasFactory;
+
+    protected $table = 'core_attachments';
 
     protected $guarded = ['id'];
 
@@ -43,9 +45,10 @@ class Attachment extends Model
     {
         return AttachmentFactory::new();
     }
-    public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
+
+    public static function createOrUpdate(?array $data, $title = null, ?self $attachment = null)
     {
-        if (! $data) {
+        if (!$data) {
             return;
         }
 
@@ -58,6 +61,7 @@ class Attachment extends Model
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
         $object->created_by = $data['user_id'] ?? UserService::userId();
+        $object->payload = json_encode($data['payload'] ?? []);
         $object->save();
 
         return $object;
@@ -80,9 +84,18 @@ class Attachment extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function personas(): MorphToMany
+    public function entities(): HasMany
     {
-        return $this->morphedByMany(Persona::class, 'entity', 'entity_has_attachment');
+        return $this->hasMany(HasAttachment::class, 'attachment_id');
+    }
+
+    public function getEntityFaNameAttribute()
+    {
+        if (!$this->entities->first()) {
+            return;
+        }
+
+        return EntityMap::toPersian($this->entities->first()->entity_type, 'namespace');
     }
 
     public function isMainVideo(): bool
@@ -94,12 +107,13 @@ class Attachment extends Model
     {
         return $this->isMP4() &&
             ($this->type->is(AttachmentType::MAIN_VIDEO)
-                || $this->type->is(AttachmentType::ANSWER));
+                || $this->type->is(AttachmentType::ANSWER)
+                || $this->type->is(AttachmentType::VIDEO));
     }
 
     public function isMp4(): bool
     {
-        if (! $this->attributes['local_file']) {
+        if (!$this->attributes['local_file']) {
             return false;
         }
 
@@ -156,7 +170,7 @@ class Attachment extends Model
         $seconds = $duration % 60;
         $minutes = ceil($duration / 60);
 
-        if (! $minutes) {
+        if (!$minutes) {
             return "$seconds ثانیه";
         }
 

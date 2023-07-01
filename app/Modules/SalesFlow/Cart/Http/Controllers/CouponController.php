@@ -37,7 +37,7 @@ class CouponController
                                      'is_grouped', 'expires_at', 'user_id',
                                      'available_count', 'min_cart_price',
                                      'applicable_entities', 'must_have_entities',
-                                     'applicable_users',
+                                     'applicable_users', 'apply_separately_to_all'
                                  ]);
 
         $coupon->creator_id = $user->id;
@@ -51,6 +51,7 @@ class CouponController
         $coupon->applicable_users = $data['applicable_users'] ?? null;
         $coupon->applicable_entities = $data['applicable_entities'] ?? null;
         $coupon->must_have_entities = $data['must_have_entities'] ?? null;
+        $coupon->apply_separately_to_all = isset($data['apply_separately_to_all']);
         $coupon->save();
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');

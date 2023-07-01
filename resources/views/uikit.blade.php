@@ -192,8 +192,7 @@
                             <label class="fw-600">برای تولید toast با زمینه دلخواه، کافیست از کلاس‌های سری <span
                                     class="text-primary">bg</span> استفاده کنید یا رنگ background را بصورت <span
                                     class="text-primary">inline</span> وارد کنید</label>
-                            <label class="fw-600">می‌توانید کلاس <span class="text-primary">ajax-response</span> را به
-                                toast پاس بدهید تا response های ajax خود را بصورت toast نمایش دهید</label>
+                            <label class="fw-600">دقت داشته باشید برای افزودن toast به درخواست های ajax نیازی به اضافه کردن تگی به فرم ندارید.</label>
                         </div>
                     </div>
                 </section>
@@ -255,7 +254,7 @@
                             <!-- action: [replace, refresh]-->
                             <a href="#" class="btn btn-primary sm ms-auto" data-jsc="ajax-request"
                                data-after-success="replace" data-target="#request-content"
-                               data-ajax='{"route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
+                               data-ajax='{"route": "{{ route('uikit.response') }}"}'>Run</a>
                         </div>
                         <div id="request-content">
                             <div class="screen-alert">
@@ -625,6 +624,407 @@
                     </div>
                 </div>
 
+                {{--Select2--}}
+                <section>
+                    <div class="header p-0 card-info sticky-header">
+                        <div class="item w-100">
+                            <div class="text">
+                                <span class="title justify-content-end">Select2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="row padding">
+                            <div class="col-lg-9">
+                                <label class="fw-600">استفاده از <span class="text-primary">select2</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2">
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <span class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-lg-9">
+                                <label class="fw-600">استفاده از <span class="text-primary">select2</span> سایز <span class="text-primary">sm</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2-sm">
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <span class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2-sm&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-lg-9 d-flex flex-column">
+                                <label class="fw-600"><span class="text-primary">placeholder</span> با استفاده از <span class="text-primary">data attribute</span></label>
+                                <span class="text-danger mt-2">برای استفاده از این خصوصیت حتما یک مقدار آپشن بدون value را قرار دهید</span>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2" data-placeholder="کاربر را انتخاب کن...">
+                                    <option></option>
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span> <span style="color: #0000CC">data-placeholder=</span><span style="background-color: #fff0f0">&quot;کاربر را انتخاب کن...&quot;</span><span style="color: #007700">&gt;</span>
+    <span style="color: #007700">&lt;option&gt;&lt;/option&gt;</span>
+    <span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;</span>other data<span style="color: #007700">&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-lg-8">
+                                <label class="fw-600">استفاده از <span class="text-primary">select2</span> در <span class="text-primary">input-group</span></label>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="input-group">
+                                    <label>کاربر</label>
+                                    <select name="" class="select2">
+                                        @for($i=0;$i<=10;$i++)
+                                            <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                        @endfor
+                                    </select>
+                                </div>
+                            </div>
+                            <span class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-lg-9">
+                                <label class="fw-600"><span class="text-primary">غیرفعال</span> کردن select: <span class="ltr text-primary">disabled</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2" disabled>
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <span class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span> <span style="color: #0000CC">disabled</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600"><span class="text-primary">غیرفعال</span> کردن برخی از option های درون select: <span class="ltr text-primary">disabled</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2">
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}" {{ $i % 2 == 0 ? 'disabled' : '' }}>{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span> <span style="color: #0000CC">disabled</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">انتخاب چندگزینه‌ای: <span class="text-primary">multiple</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2" multiple>
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span> <span style="color: #0000CC">multiple</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">تگ + <span class="text-primary">افزودن دیتای جدید</span> بصورت تایپ کردن</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2-tags" multiple>
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2-tags&quot;</span> <span style="color: #0000CC">multiple</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span> <span style="color: #0000CC">disabled</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">لود دیتا از آرایه</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2 js-example-data-array">
+
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">var</span> data <span style="color: #333333">=</span> [
+    {
+        id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">0</span>,
+        text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;میلاد بسحاق&#39;</span>
+    },
+    {
+        id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">1</span>,
+        text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;لقمان آوند&#39;</span>
+    },
+    {
+        id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">2</span>,
+        text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;محمد گازری&#39;</span>,
+        <span style="background-color: #fff0f0">&quot;disabled&quot;</span><span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">true</span>
+    },
+    {
+        id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">3</span>,
+        text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;امیر صالحی&#39;</span>
+    }
+];
+$(<span style="background-color: #fff0f0">&quot;.js-example-data-array&quot;</span>).select2({
+    data<span style="color: #333333">:</span> data
+});
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">لود دیتا بصورت Ajax</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class=" js-example-data-ajax" data-placeholder="کاربر...">
+                                    <option></option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%">$(<span style="background-color: #fff0f0">&#39;.js-example-data-ajax&#39;</span>).select2({
+    ajax<span style="color: #333333">:</span> {
+        url<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;/api/v1/users&#39;</span>,
+        dataType<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;json&#39;</span>,
+        data<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span> (params) {
+            <span style="color: #008800; font-weight: bold">return</span> {
+                s<span style="color: #333333">:</span> params.term,
+            };
+        },
+        processResults<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span> (data) {
+            <span style="color: #008800; font-weight: bold">let</span> results <span style="color: #333333">=</span> data.data.data.map(item <span style="color: #333333">=&gt;</span> {
+                <span style="color: #008800; font-weight: bold">return</span> {
+                    id<span style="color: #333333">:</span> item.id,
+                    text<span style="color: #333333">:</span> item.display_name,
+                };
+            });
+            <span style="color: #008800; font-weight: bold">return</span> {
+                results<span style="color: #333333">:</span> results,
+            };
+        }
+    }
+});
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">قالب اختصاصی ساده</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2_template"></select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">var</span> data_template <span style="color: #333333">=</span> [{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">0</span>,
+    text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div&gt;میلاد بسحاق&lt;/div&gt;&#39;</span>,
+    html<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div style=&quot;color:var(--primary)&quot;&gt;میلاد بسحاق&lt;/div&gt;&lt;div&gt;طراح رابط کاربری در مجموعه سون‌لرن&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;میلاد بسحاق&#39;</span>
+}, {
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">1</span>,
+    text<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div&gt;لقمان آوند&lt;/div&gt;&#39;</span>,
+    html<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div style=&quot;color:var(--primary)&quot;&gt;لقمان آوند&lt;/div&gt;&lt;div&gt;&lt;small&gt;مدیرعامل مجموعه سون‌لرن&lt;/small&gt;&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;لقمان آوند&#39;</span>
+}];
+
+$(<span style="background-color: #fff0f0">&quot;.select2_template&quot;</span>).select2({
+    data<span style="color: #333333">:</span> data_template,
+    escapeMarkup<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(markup) {
+        <span style="color: #008800; font-weight: bold">return</span> markup;
+    },
+    templateResult<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.html;
+    },
+    templateSelection<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.text;
+    }
+})
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">قالب اختصاصی برای رنگ‌ها</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2_template_color"></select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">var</span> data_template_color <span style="color: #333333">=</span> [{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">1</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #2679d5&quot;&gt;&lt;/small&gt; آبی&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #2679d5&quot;&gt;&lt;/small&gt; آبی&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;آبی&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">2</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #ff5971&quot;&gt;&lt;/small&gt; قرمز&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #ff5971&quot;&gt;&lt;/small&gt; قرمز&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;قرمز&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">3</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #05e293&quot;&gt;&lt;/small&gt; سبز&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #05e293&quot;&gt;&lt;/small&gt; سبز&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;سبز&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">4</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #d9b42d&quot;&gt;&lt;/small&gt; زرد&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #d9b42d&quot;&gt;&lt;/small&gt; زرد&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;زرد&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">5</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #a492e0&quot;&gt;&lt;/small&gt; بنفش&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;small class=&quot;color&quot; style=&quot;background: #a492e0&quot;&gt;&lt;/small&gt; بنفش&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;بنفش&#39;</span>
+},
+];
+$(<span style="background-color: #fff0f0">&quot;.select2_template_color&quot;</span>).select2({
+    data<span style="color: #333333">:</span> data_template_color,
+    escapeMarkup<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(markup) {
+        <span style="color: #008800; font-weight: bold">return</span> markup;
+    },
+    templateResult<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.result;
+    },
+    templateSelection<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.selection;
+    }
+})
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">قالب اختصاصی برای آیکون‌ها</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2_template_icon"></select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">var</span> data_template_icon <span style="color: #333333">=</span> [{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">1</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-play-circle&quot;&gt;&lt;/i&gt; si-play-circle&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-play-circle&quot;&gt;&lt;/i&gt; si-play-circle&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;si-play-circle&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">2</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-box&quot;&gt;&lt;/i&gt; si-box&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-box&quot;&gt;&lt;/i&gt; si-box&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;si-box&#39;</span>
+},{
+    id<span style="color: #333333">:</span> <span style="color: #0000DD; font-weight: bold">3</span>,
+    selection<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-user&quot;&gt;&lt;/i&gt; si-user&lt;/div&gt;&#39;</span>,
+    result<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;&lt;div class=&quot;select2-custom-option&quot;&gt;&lt;i class=&quot;icon si-user&quot;&gt;&lt;/i&gt; si-user&lt;/div&gt;&#39;</span>,
+    title<span style="color: #333333">:</span> <span style="background-color: #fff0f0">&#39;si-user&#39;</span>
+},
+];
+$(<span style="background-color: #fff0f0">&quot;.select2_template_icon&quot;</span>).select2({
+    data<span style="color: #333333">:</span> data_template_icon,
+    escapeMarkup<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(markup) {
+        <span style="color: #008800; font-weight: bold">return</span> markup;
+    },
+    templateResult<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.result;
+    },
+    templateSelection<span style="color: #333333">:</span> <span style="color: #008800; font-weight: bold">function</span>(data) {
+        <span style="color: #008800; font-weight: bold">return</span> data.selection;
+    }
+})
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-9">
+                                <label class="fw-600">قالب اختصاصی برای کاربر + آواتار با استفاده از blade</label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2_template_avatar"></select>
+                            </div>
+                            <div class="col-12">
+                                <span>
+                                    <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #888888">//View the codes of this section through the project source</span>
+</pre></div>
+
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div style="height: 400px"></div>
+
             </section>
         </div>
     </div>
@@ -672,5 +1072,183 @@
                     errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
                 },
             ])
+    </script>
+
+{{--    select2 js--}}
+    <script>
+        $(document).ready(function () {
+
+            //data from array
+            var data = [
+                {
+                    id: 0,
+                    text: 'میلاد بسحاق'
+                },
+                {
+                    id: 1,
+                    text: 'لقمان آوند'
+                },
+                {
+                    id: 2,
+                    text: 'محمد گازری',
+                    "disabled": true
+                },
+                {
+                    id: 3,
+                    text: 'امیر صالحی'
+                }
+            ];
+            $(".js-example-data-array").select2({
+                data: data
+            });
+
+            //data from ajax
+            $('.js-example-data-ajax').select2({
+                ajax: {
+                    url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            //template
+            var data_template = [{
+                id: 0,
+                text: '<div>میلاد بسحاق</div>',
+                html: '<div style="color:var(--primary)">میلاد بسحاق</div><div>طراح رابط کاربری در مجموعه سون‌لرن</div>',
+                title: 'میلاد بسحاق'
+            }, {
+                id: 1,
+                text: '<div>لقمان آوند</div>',
+                html: '<div style="color:var(--primary)">لقمان آوند</div><div><small>مدیرعامل مجموعه سون‌لرن</small></div>',
+                title: 'لقمان آوند'
+            }];
+            $(".select2_template").select2({
+                data: data_template,
+                escapeMarkup: function(markup) {
+                    return markup;
+                },
+                templateResult: function(data) {
+                    return data.html;
+                },
+                templateSelection: function(data) {
+                    return data.text;
+                }
+            });
+
+            //Color template
+            var data_template_color = [{
+                id: 1,
+                selection: '<div class="select2-custom-option"><small class="color" style="background: #2679d5"></small> آبی</div>',
+                result: '<div class="select2-custom-option"><small class="color" style="background: #2679d5"></small> آبی</div>',
+                title: 'آبی'
+            },{
+                id: 2,
+                selection: '<div class="select2-custom-option"><small class="color" style="background: #ff5971"></small> قرمز</div>',
+                result: '<div class="select2-custom-option"><small class="color" style="background: #ff5971"></small> قرمز</div>',
+                title: 'قرمز'
+            },{
+                id: 3,
+                selection: '<div class="select2-custom-option"><small class="color" style="background: #05e293"></small> سبز</div>',
+                result: '<div class="select2-custom-option"><small class="color" style="background: #05e293"></small> سبز</div>',
+                title: 'سبز'
+            },{
+                id: 4,
+                selection: '<div class="select2-custom-option"><small class="color" style="background: #d9b42d"></small> زرد</div>',
+                result: '<div class="select2-custom-option"><small class="color" style="background: #d9b42d"></small> زرد</div>',
+                title: 'زرد'
+            },{
+                id: 5,
+                selection: '<div class="select2-custom-option"><small class="color" style="background: #a492e0"></small> بنفش</div>',
+                result: '<div class="select2-custom-option"><small class="color" style="background: #a492e0"></small> بنفش</div>',
+                title: 'بنفش'
+            }];
+            $(".select2_template_color").select2({
+                data: data_template_color,
+                escapeMarkup: function(markup) {
+                    return markup;
+                },
+                templateResult: function(data) {
+                    return data.result;
+                },
+                templateSelection: function(data) {
+                    return data.selection;
+                }
+            })
+
+            //Color template
+            var data_template_icon = [{
+                id: 1,
+                selection: '<div class="select2-custom-option"><i class="icon si-play-circle"></i> si-play-circle</div>',
+                result: '<div class="select2-custom-option"><i class="icon si-play-circle"></i> si-play-circle</div>',
+                title: 'si-play-circle'
+            },{
+                id: 2,
+                selection: '<div class="select2-custom-option"><i class="icon si-box"></i> si-box</div>',
+                result: '<div class="select2-custom-option"><i class="icon si-box"></i> si-box</div>',
+                title: 'si-box'
+            },{
+                id: 3,
+                selection: '<div class="select2-custom-option"><i class="icon si-user"></i> si-user</div>',
+                result: '<div class="select2-custom-option"><i class="icon si-user"></i> si-user</div>',
+                title: 'si-user'
+            },
+            ];
+            $(".select2_template_icon").select2({
+                data: data_template_icon,
+                escapeMarkup: function(markup) {
+                    return markup;
+                },
+                templateResult: function(data) {
+                    return data.result;
+                },
+                templateSelection: function(data) {
+                    return data.selection;
+                }
+            })
+
+            //User template
+            var data_template_avatar = [
+                @for($i=0;$i<=20;$i++)
+                    <?php
+                        $full_name = FAKER('full_name');
+                        $avatar = $i+1;
+                        ?>
+                {
+                    id: {{ $i+1 }},
+                    selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                    result: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                    title: '{{ $full_name }}'
+                },
+                @endfor
+            ];
+            $(".select2_template_avatar").select2({
+                data: data_template_avatar,
+                escapeMarkup: function(markup) {
+                    return markup;
+                },
+                templateResult: function(data) {
+                    return data.result;
+                },
+                templateSelection: function(data) {
+                    return data.selection;
+                }
+            })
+        })
     </script>
 @endsection

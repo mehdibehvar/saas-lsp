@@ -1,4 +1,4 @@
-<form action="{{route('core.seo.create')}}" method="post"
+<form action="{{route('marketing.seo.create')}}" method="post"
       data-jsc="ajax-form">
     @csrf
     <input type="hidden" name="et" value="post">
@@ -36,7 +36,7 @@
         <div class="px-0">
             <div class="input-group">
                 <label>کیووردهای سئو</label>
-                <select id="ms-seo-keyboards" name="seo[keywords][]">
+                <select class="select2-tags" name="seo[keywords][]" multiple="multiple">
                     @foreach($post->seo['keywords'] ?? [] as $keyword)
                         <option value="{{ $keyword }}"
                                 selected="selected">{{ $keyword }}</option>
@@ -106,32 +106,6 @@
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
-            <div class="input-group">
-                <label>نوع صفحه</label>
-                <select name="seo[og][type]">
-                    @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
-                        <label>
-                            <option value="{{ $postType }}"
-                                    @if($postType->value == ($post->seo['og']['type'] ?? '')) checked="checked" @endif>
-                                {{ $postType->toPersian() }}
-                                <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
-                        </label>
-                    @endforeach
-                </select>
-            </div>
-        </div>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="input-group ltr">
-                <label>Url</label>
-                <input type="text" name="seo[og][url]"
-                       value="{{ $post->seo['og']['url'] ?? '' }}">
-            </div>
-        </div>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
             <div class="input">
                 <label>تصویر شاخص (سایز استاندارد لطفا)</label>
                 <input type="text" name="seo[og][image]" class="ltr"
@@ -147,8 +121,9 @@
             <div class="input-group max-w-fit">
                 <label>زبان محلی که برای آن محتوا نوشتید</label>
                 <select name="seo[og][locale]" id="">
-                    <option @if($post->seo['og']['locale'] ?? '' == 'fa') selected="selected"
-                            @endif value="fa">FA - فارسی
+                    <option value="">انتخاب کنید</option>
+                    <option @if($post->seo['og']['locale'] ?? '' == 'fa_IR') selected="selected"
+                            @endif value="fa_IR">FA_IR - فارسی
                     </option>
                     <option @if($post->seo['og']['locale'] ?? '' == 'en') selected="selected"
                             @endif value="en">EN - انگلیسی
@@ -164,62 +139,49 @@
         </div>
         <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
     </div>
-    <div class="line-separator">فیلدهای مقاله</div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="row">
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>زمان انتشار مقاله</label>
-                        <input type="text" name="seo[og][article:published_time]"
-                               class="datepicker ltr"
-                               value="{{ $post->seo['og']['article:published_time'] ?? '' }}">
-                    </div>
-                </div>
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>آخرین زمانی که مقاله را تغییر دادیم</label>
-                        <input type="text" name="seo[og][article:modified_time]"
-                               class="datepicker ltr"
-                               value="{{ $post->seo['og']['article:modified_time'] ?? '' }}">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="row">
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>نام نویسنده مقاله</label>
-                        <select name="seo[og][article:author]" id="">
-                            <option>لیست نویسنده ها</option>
-                            @foreach($authors as $author)
-                                <option
-                                    @if($post->seo['og']['article:author'] ?? '' == $author->id) selected="selected"
-                                    @endif
-                                    value="{{ $author->id }}">{{ $author->display_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>نام دسته بندی مقاله</label>
-                        <select name="seo[og][article:section]" id="">
-                            <option>لیست دسته بندی ها</option>
-                            @foreach($categories as $category)
-                                <option
-                                    @if($post->seo['og']['article:section'] ?? '' == $category->id) selected="selected"
-                                    @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {{--    <div class="line-separator">فیلدهای مقاله</div>--}}
+    {{--    <div class="card padding bg-secondary-3 mb-2">--}}
+    {{--        <div class="px-0">--}}
+    {{--            <div class="row">--}}
+    {{--                <div class="col-xxl-6 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>زمان انتشار مقاله</label>--}}
+    {{--                        <input type="text" name="seo[og][article:published_time]"--}}
+    {{--                               class="datepicker ltr"--}}
+    {{--                               value="{{ $post->seo['og']['article:published_time'] ?? '' }}">--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--                <div class="col-xxl-6 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>آخرین زمانی که مقاله را تغییر دادیم</label>--}}
+    {{--                        <input type="text" name="seo[og][article:modified_time]"--}}
+    {{--                               class="datepicker ltr"--}}
+    {{--                               value="{{ $post->seo['og']['article:modified_time'] ?? '' }}">--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--            </div>--}}
+    {{--        </div>--}}
+    {{--    </div>--}}
+    {{--    <div class="card padding bg-secondary-3 mb-2">--}}
+    {{--        <div class="px-0">--}}
+    {{--            <div class="row">--}}
+    {{--                <div class="col-xxl-12 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>نام نویسنده مقاله</label>--}}
+    {{--                        <select name="seo[og][article:author]" id="">--}}
+    {{--                            <option value="">لیست نویسنده ها</option>--}}
+    {{--                            @foreach($authors as $author)--}}
+    {{--                                <option--}}
+    {{--                                    @if($post->seo['og']['article:author'] ?? '' == $author->display_name) selected="selected"--}}
+    {{--                                    @endif--}}
+    {{--                                    value="{{ $author->display_name }}">{{ $author->display_name }}</option>--}}
+    {{--                            @endforeach--}}
+    {{--                        </select>--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--            </div>--}}
+    {{--        </div>--}}
+    {{--    </div>--}}
     <div class="line-separator">فیلدهای تصویر مقاله</div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
@@ -228,6 +190,7 @@
                     <div class="input-group">
                         <label>فرمت تصویر</label>
                         <select name="seo[og][image:type]" id="" class="ltr">
+                            <option value="">انتخاب کنید</option>
                             <option
                                 @if($post->seo['og']['image:type'] ?? '' == 'image/avif') selected="selected"
                                 @endif value="image/avif">image/avif

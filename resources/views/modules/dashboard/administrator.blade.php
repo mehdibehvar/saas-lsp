@@ -84,11 +84,11 @@
                         <div class="col-12 pb-5">
                             <div class="row">
                                 <div class="col-xl-2 col-md-3 col-sm-4">
-                                    <select name="" id="" class="select-js-sm-full">
+                                    <select name="" id="" class="select2 sm">
                                         <?php for ($i = 1;
                                                    $i <= 4;
                                                    $i++): ?>
-                                        <option value=""><?= FAKER('course') ?></option>
+                                        <option value="{{ $i }}"><?= FAKER('course') ?></option>
                                         <?php endfor; ?>
                                     </select>
                                 </div>
@@ -133,7 +133,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
     @include('Script::chartjs')
     <script>

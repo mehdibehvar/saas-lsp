@@ -1,10 +1,55 @@
 <?php
 
-use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Sanctum\PersonalAccessToken;
 use App\Core\Access\Enums\RoleLevel;
+
+
+if (!function_exists('convert_byte')) {
+    function convert_byte($bytes, $decimals = 2)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $persianUnits = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
+
+        $kilobytes = $bytes / 1024;
+        $megabytes = $kilobytes / 1024;
+
+        $selectedUnit = 0;
+        $formattedValue = $bytes;
+
+        if ($bytes >= 1024) {
+            while ($kilobytes >= 1024 && $selectedUnit < count($units) - 1) {
+                $kilobytes /= 1024;
+                $megabytes /= 1024;
+                $selectedUnit++;
+            }
+
+            $formattedValue = $selectedUnit === 1 ? round($kilobytes, $decimals) : round($megabytes, $decimals);
+        }
+
+        return [
+            'unit' => $persianUnits[$selectedUnit],
+            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+        ];
+    }
+}
+
+if (!function_exists('convert_seconds_to_persian_time')) {
+    function convert_seconds_to_persian_time($seconds)
+    {
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
+        $remainingSeconds = $seconds % 60;
+
+        if ($hours > 0) {
+            $time = \Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+        } else {
+            $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
+        }
+
+        return \App\Core\General\Utilities\Lang::toPersian($time);
+    }
+}
 
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
@@ -96,7 +141,7 @@ if (!function_exists('upload_file')) {
     function upload_file(\Illuminate\Http\UploadedFile $file, int $userId): array
     {
         $curl = curl_init();
-        curl_setopt_array($curl, [CURLOPT_URL => config('filesystems.disks.uploader.base_url'),
+        curl_setopt_array($curl, [CURLOPT_URL => base_storage_url(),
             CURLOPT_RETURNTRANSFER => true, CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10, CURLOPT_TIMEOUT => 0,
             CURLOPT_FOLLOWLOCATION => true, CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -650,6 +695,14 @@ if (!function_exists('FAKER')) {
                 "تم تابستان اسپلش",
                 "تم جزر و مد"
             ],
+            "icon" => [
+                "si-user-square",
+                "si-folder",
+                "si-image-3",
+                "si-video-library",
+                "si-email",
+                "si-comment",
+            ],
         ];
 
         return $array[$random][array_rand($array[$random], 1)];
@@ -659,7 +712,7 @@ if (!function_exists('FAKER')) {
 if (!function_exists('routes')) {
     function routes()
     {
-        return include_once __DIR__ . '/menu.php';
+        return include __DIR__ . '/menu.php';
     }
 }
 
@@ -736,9 +789,92 @@ if (!function_exists('setting')) {
     }
 }
 
-if (! function_exists('storage_url')) {
+if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
         return Storage::url($uri);
+    }
+}
+
+if (!function_exists('base_storage_url')) {
+    function base_storage_url()
+    {
+        return config('filesystems.disks.uploader.base_url');
+    }
+}
+
+if (! function_exists('get_cookie_domain')) {
+    function get_cookie_domain() {
+        $host = parse_url(config('app.url'))['host'] ?? null;
+        $array = explode(".", $host);
+
+        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "").".".$array[count($array) - 1];
+    }
+}
+
+if (! function_exists('get_user_login_fields')) {
+    function get_user_login_fields()
+    {
+        $userLoginFields = json_decode(setting('user_login_fields'), true);
+
+        return ! is_array($userLoginFields) || empty($userLoginFields)
+            ? config('platform.default_user_login_fields') : $userLoginFields;
+    }
+}
+
+if (! function_exists('get_registration_fields')) {
+    function get_registration_fields()
+    {
+        $registrationFields = json_decode(setting('registration_fields'), true);
+        if (! is_array($registrationFields) || empty($registrationFields)) {
+            $registrationFields = config('platform.default_registration_fields');
+        }
+        sort($registrationFields);
+
+        return $registrationFields;
+    }
+}
+
+if (! function_exists('get_required_registration_fields')) {
+    function get_required_registration_fields()
+    {
+        $requiredRegistrationFields = json_decode(setting('required_registration_fields'), true);
+
+        return ! is_array($requiredRegistrationFields) || empty($requiredRegistrationFields) ?
+            config('platform.default_required_registration_fields') : $requiredRegistrationFields;
+    }
+}
+
+if (! function_exists('get_verification_fields')) {
+    function get_verification_fields()
+    {
+        $verificationFields = json_decode(setting('verification_fields'), true);
+
+        return ! is_array($verificationFields) || empty($verificationFields)
+            ? config('platform.default_verification_fields') : $verificationFields;
+    }
+}
+
+if (! function_exists('auth_label')) {
+    function auth_label()
+    {
+        $userLoginFields = get_user_login_fields();
+        $usernameLabel = setting('username_label');
+        $availableUserLoginFields = config('platform.available_user_login_fields');
+        $text = '';
+        foreach ($userLoginFields as $field) {
+            if ($field == 'username') {
+                $trans = $usernameLabel ?? ($availableUserLoginFields[$field] ?? $field);
+            } else {
+                $trans = $availableUserLoginFields[$field] ?? $field;
+            }
+            if (empty($text)) {
+                $text .= $trans;
+                continue;
+            }
+            $text .= " یا $trans";
+        }
+
+        return $text;
     }
 }

@@ -24,12 +24,12 @@ return new class extends Migration{
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->foreign('updated_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->timestamps();
         });

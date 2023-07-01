@@ -2,7 +2,10 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class UpdateProductDTO
 {
@@ -19,7 +22,7 @@ class UpdateProductDTO
     private array $tags;
     private array $giftProducts;
     private int $estimatedTime;
-    private ?array $teachers;
+    private ?array $teachers = [];
     private int $price;
     private ?int $status;
     private ?int $prepayment;
@@ -27,7 +30,7 @@ class UpdateProductDTO
     private int $isOnSale;
     private array $interviewerIds;
     private bool $isProtected;
-    private array $freeAccess;
+    private ?array $freeAccess;
     private ?int $streamService;
     private ?string $streamId;
     private bool $isDownloadable;
@@ -47,20 +50,19 @@ class UpdateProductDTO
         $updateProduct->supportType = $data['support_type'];
         $updateProduct->supertype = $data['supertype'] ?? null;
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
-        $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
+        $updateProduct->categoryId = isset($data['categories']) ? intval($data['categories']) : null;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
-        $updateProduct->tags = $data['tags'] ?? [];
+        $updateProduct->tags = $data['tags'] ?? null;
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
-        $updateProduct->teachers = $data['teachers'] ?? [];
         $updateProduct->price = $data['price'] ?? 0;
         $updateProduct->status = $data['status'] ?? null;
         $updateProduct->prepayment = $data['prepayment'] ?? null;
         $updateProduct->installmentCount = $data['installment_count'] ?? null;
         $updateProduct->isOnSale = isset($data['is_on_sale']) ? 1 : 0;
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
-        $updateProduct->freeAccess = $data['free_access'] ?? null;
+        $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
         $updateProduct->streamId = $data['stream_id'] ?? null;
         $updateProduct->isDownloadable = $data['is_downloadable'] ?? 0;
@@ -68,6 +70,10 @@ class UpdateProductDTO
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
+
+        !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
+        !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
+        !isset($data['teacher3_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher3_id'], 'share' => $data['teacher3_share']];
 
         return $updateProduct;
     }
@@ -129,7 +135,17 @@ class UpdateProductDTO
 
     public function getGiftProducts(): array
     {
-        return $this->giftProducts;
+        $items = [];
+        foreach ($this->giftProducts as $item) {
+            [$id, $type] = explode('-', $item);
+            if ($type == 'product') {
+                $items['products'][] = $id;
+            } elseif ($type == 'product_item') {
+                $items['product_item'][] = $id;
+            }
+        }
+
+        return $items;
     }
 
     public function getEstimatedTime(): int
@@ -177,7 +193,7 @@ class UpdateProductDTO
         return $this->isProtected;
     }
 
-    public function getFreeAccess(): array
+    public function getFreeAccess(): array|null
     {
         return $this->freeAccess;
     }

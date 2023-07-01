@@ -2,10 +2,7 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\DashAuthMiddleware;
-use App\Http\Middleware\RedirectToLoginIfTokenIsExpired;
-use App\Http\Middleware\RouteModulesAuthorization;
-use App\Http\Middleware\TrackLastActiveAt;
+use App\Http\Middleware\CheckIfUserIsGod;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -40,15 +37,15 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            DashAuthMiddleware::class,
-            RouteModulesAuthorization::class,
+            \App\Http\Middleware\DashAuthMiddleware::class,
+//            RouteModulesAuthorization::class,
         ],
 
         'api' => [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            TrackLastActiveAt::class,
+            \App\Http\Middleware\TrackLastActiveAt::class,
         ],
     ];
 
@@ -70,7 +67,8 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'dash.auth' => DashAuthMiddleware::class,
-        'auth.sanctum.login' => RedirectToLoginIfTokenIsExpired::class,
+        'dash.auth' => \App\Http\Middleware\DashAuthMiddleware::class,
+        'auth.sanctum.login' => \App\Http\Middleware\RedirectToLoginIfTokenIsExpired::class,
+        'is.god' => CheckIfUserIsGod::class,
     ];
 }
