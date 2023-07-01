@@ -2,16 +2,16 @@
 
 namespace App\Core\Attachment\Enums;
 
-enum AttachmentType: int
+enum AttachmentType: string
 {
-    case MAIN_VIDEO = 1;
-    case VOICE = 2;
-    case ATTACHMENT = 3;
-    case ANSWER = 4;
-    case THUMBNAIL = 5;
-    case IMAGE = 6;
-    case AUDIO = 7;
-    case VIDEO = 8;
+    case MAIN_VIDEO = 'main_video';
+    case VOICE = 'voice';
+    case ATTACHMENT = 'attachment';
+    case ANSWER = 'answer';
+    case THUMBNAIL = 'thumbnail';
+    case IMAGE = 'image';
+    case AUDIO = 'audio';
+    case VIDEO = 'video';
 
     public static function getTypeByName($name)
     {
@@ -38,7 +38,7 @@ enum AttachmentType: int
         ];
     }
 
-    public static function valueToEnglish(int $value): string
+    public static function valueToEnglish(string $value): string
     {
         return match ($value) {
             self::MAIN_VIDEO->value => 'main_video',

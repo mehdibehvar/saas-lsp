@@ -27,6 +27,7 @@ class PostResource extends JsonResource
                 'likes' => $this->likes,
                 'dislikes' => $this->dislikes,
                 'rates' => $this->rates,
+                'attachments' => $this->postAttachments,
             ]
         );
     }
