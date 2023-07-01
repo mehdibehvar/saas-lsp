@@ -82,7 +82,7 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-                                            <select name="candidates[]" class="select2">
+                                            <select name="candidates[]" multiple class="select2">
                                                 <option></option>
                                                 @foreach($candidates as $candidate)
                                                     <option
