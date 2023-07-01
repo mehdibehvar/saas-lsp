@@ -1,7 +1,7 @@
 <template>
     <section>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#000'"/>
+                   :color="'#2196f3'"/>
         <div class="header p-0 card-info sticky-header">
             <div class="item active">
                 <i class="icon si-box"></i>
