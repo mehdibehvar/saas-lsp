@@ -6,6 +6,22 @@ use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
 
+if (!function_exists('user_has_position')) {
+    function user_has_position($positionName)
+    {
+        $user = \App\Core\User\Facades\UserService::user();
+
+        $position = \App\Modules\HR\Shared\Entities\Position::where('name_en', $positionName)->first();
+        $userAsEmployee = \App\Modules\HR\Shared\Entities\Employee::where('user_id', $user->id)->first();
+
+        if (!$position) {
+            return false;
+        }
+
+        return $userAsEmployee->position_id == $position->id;
+    }
+}
+
 if (!function_exists('convert_byte')) {
     function convert_byte($bytes, $decimals = 2)
     {
@@ -804,30 +820,31 @@ if (!function_exists('base_storage_url')) {
     }
 }
 
-if (! function_exists('get_cookie_domain')) {
-    function get_cookie_domain() {
+if (!function_exists('get_cookie_domain')) {
+    function get_cookie_domain()
+    {
         $host = parse_url(config('app.url'))['host'] ?? null;
         $array = explode(".", $host);
 
-        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "").".".$array[count($array) - 1];
+        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "") . "." . $array[count($array) - 1];
     }
 }
 
-if (! function_exists('get_user_login_fields')) {
+if (!function_exists('get_user_login_fields')) {
     function get_user_login_fields()
     {
         $userLoginFields = json_decode(setting('user_login_fields'), true);
 
-        return ! is_array($userLoginFields) || empty($userLoginFields)
+        return !is_array($userLoginFields) || empty($userLoginFields)
             ? config('platform.default_user_login_fields') : $userLoginFields;
     }
 }
 
-if (! function_exists('get_registration_fields')) {
+if (!function_exists('get_registration_fields')) {
     function get_registration_fields()
     {
         $registrationFields = json_decode(setting('registration_fields'), true);
-        if (! is_array($registrationFields) || empty($registrationFields)) {
+        if (!is_array($registrationFields) || empty($registrationFields)) {
             $registrationFields = config('platform.default_registration_fields');
         }
         sort($registrationFields);
@@ -836,27 +853,27 @@ if (! function_exists('get_registration_fields')) {
     }
 }
 
-if (! function_exists('get_required_registration_fields')) {
+if (!function_exists('get_required_registration_fields')) {
     function get_required_registration_fields()
     {
         $requiredRegistrationFields = json_decode(setting('required_registration_fields'), true);
 
-        return ! is_array($requiredRegistrationFields) || empty($requiredRegistrationFields) ?
+        return !is_array($requiredRegistrationFields) || empty($requiredRegistrationFields) ?
             config('platform.default_required_registration_fields') : $requiredRegistrationFields;
     }
 }
 
-if (! function_exists('get_verification_fields')) {
+if (!function_exists('get_verification_fields')) {
     function get_verification_fields()
     {
         $verificationFields = json_decode(setting('verification_fields'), true);
 
-        return ! is_array($verificationFields) || empty($verificationFields)
+        return !is_array($verificationFields) || empty($verificationFields)
             ? config('platform.default_verification_fields') : $verificationFields;
     }
 }
 
-if (! function_exists('auth_label')) {
+if (!function_exists('auth_label')) {
     function auth_label()
     {
         $userLoginFields = get_user_login_fields();
@@ -880,7 +897,7 @@ if (! function_exists('auth_label')) {
     }
 }
 
-if (! function_exists('do_shortcode')) {
+if (!function_exists('do_shortcode')) {
     function do_shortcode(string $content): string
     {
         return DoShortcode::parse($content);
