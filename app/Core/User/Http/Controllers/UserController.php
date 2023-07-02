@@ -4,6 +4,7 @@ namespace App\Core\User\Http\Controllers;
 
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -11,7 +12,12 @@ use App\Core\Access\Entities\Role;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
+use App\Core\User\Validators\UpdateDirectInfoValidator;
+use App\Core\User\Validators\UpdateEmailDirectlyValidator;
+use App\Core\User\Validators\UpdateMobileDirectlyValidator;
+use App\Core\User\Validators\UpdatePasswordDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordValidator;
+use App\Core\User\Validators\UpdatePositionValidator;
 use App\Core\User\Validators\UpdateUserInfoValidator;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -149,6 +155,56 @@ class UserController extends Controller
         }
 
         return JsonResponse::success('ذخیره شد');
+    }
+
+    public function updatePosition(Request $request)
+    {
+        $updatePositionValidator = UpdatePositionValidator::validateOrFail($request->all());
+
+        $position = Position::find($updatePositionValidator->get('position_id'));
+
+        Employee::where('user_id', $updatePositionValidator->get('user_id'))->update([
+            'position_id' => $position->id,
+        ]);
+
+        UserPositionUpdated::dispatch($updatePositionValidator->get('user_id'), $position->roles);
+
+        return JsonResponse::success('نقش کاربری تغییر یافت');
+    }
+
+    public function updateMobileDirectly(Request $request)
+    {
+        $updateMobileDirectlyValidator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
+
+        $user = User::find($updateMobileDirectlyValidator->get('user_id'));
+        $user->mobile = $updateMobileDirectlyValidator->get('mobile');
+        $user->verifyMobile();
+        $user->save();
+
+        return JsonResponse::success('بروزرسانی شد');
+    }
+
+    public function updatePasswordDirectly(Request $request)
+    {
+        $updatePasswordDirectly = UpdatePasswordDirectlyValidator::validateOrFail($request->all());
+
+        $user = User::find($updatePasswordDirectly->get('user_id'));
+        $user->password = Hash::make($updatePasswordDirectly->get('password'));
+        $user->save();
+
+        return JsonResponse::success('بروزرسانی شد');
+    }
+
+    public function updateEmailDirectly(Request $request)
+    {
+        $updateEmailDirectly = UpdateEmailDirectlyValidator::validateOrFail($request->all());
+
+        $user = User::find($updateEmailDirectly->get('user_id'));
+        $user->email = $updateEmailDirectly->get('email');
+        $user->verifyEmail();
+        $user->save();
+
+        return JsonResponse::success('بروزرسانی شد');
     }
 
     private function addPositionToUser(User $user, string $position)
