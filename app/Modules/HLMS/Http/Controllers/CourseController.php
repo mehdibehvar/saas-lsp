@@ -20,6 +20,12 @@ class CourseController
             ->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'products' => $courses,
+            ]);
+        }
+
         return WebResponse::view(
             'modules.hlms.course.list',
             compact('courses')
