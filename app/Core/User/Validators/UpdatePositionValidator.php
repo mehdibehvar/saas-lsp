@@ -14,15 +14,4 @@ class UpdatePositionValidator extends EntityValidator
             'position_id' => 'required|exists:hr_positions,id',
         ];
     }
-
-    public function hasCustomError(): bool
-    {
-        if (!Employee::where('user_id', $this->requestData['user_id'])->count()) {
-            $this->setError('کابران عضو کارمندان سازمان نمیباشد');
-
-            return true;
-        }
-
-        return false;
-    }
 }

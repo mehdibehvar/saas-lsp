@@ -112,6 +112,8 @@
                         </div>
                         <div class="footer collapse-content-role">
                             <form class="card-inline row ajax-form" method="post" action="{{ route('core.user.update-position') }}" data-jsc="ajax-form">
+                                <p>صرفا برای کارمندان سازمان نقشی غیر از نقش کاربر عادی را تعریف میکنید</p>
+
                                 @csrf
                                 @method('PUT')
                                 <div class="col-xl-2 col-md-3">

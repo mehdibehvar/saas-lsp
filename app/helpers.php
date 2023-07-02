@@ -7,14 +7,14 @@ use App\Core\Access\Enums\RoleLevel;
 
 
 if (!function_exists('user_has_position')) {
-    function user_has_position($positionName)
+    function user_has_position(string $positionName, \App\Core\User\Entities\User $user = null)
     {
-        $user = \App\Core\User\Facades\UserService::user();
+        $user = $user ?? \App\Core\User\Facades\UserService::user();
 
         $position = \App\Modules\HR\Shared\Entities\Position::where('name_en', $positionName)->first();
         $userAsEmployee = \App\Modules\HR\Shared\Entities\Employee::where('user_id', $user->id)->first();
 
-        if (!$position) {
+        if (!$position or !$userAsEmployee) {
             return false;
         }
 
