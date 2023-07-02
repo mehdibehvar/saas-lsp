@@ -94,27 +94,52 @@ export default {
         initialState() {
             return {
                 types: {
-                    1: {
+                    'main_video': {
                         'icon': 'si-play-circle',
                         'placeholder': 'ویدیو اصلی برای ',
                         'accept': "video/mp4,video/x-m4v,video/*",
                     },
-                    2: {
+                    'voice': {
                         'icon': 'si-mic-r',
                         'placeholder': 'فایل صوتی برای ',
                         'accept': 'audio/*',
                     },
-                    3: {
+                    'attachment': {
                         'icon': 'si-paperclip-2-r',
                         'placeholder': 'پیوست برای ',
                         'accept': '',
-                    }
+                    },
+                    'answer': {
+                        'icon': 'si-paperclip-2-r',
+                        'placeholder': 'پیوست پاسخ برای ',
+                        'accept': '',
+                    },
+                    'thumbnail': {
+                        'icon': 'si-image-2-r',
+                        'placeholder': 'تصویر شاخص برای ',
+                        'accept': 'image/*',
+                    },
+                    'audio': {
+                        'icon': 'si-paperclip-2-r',
+                        'placeholder': 'فایل صوتی برای ',
+                        'accept': '',
+                    },
+                    'video': {
+                        'icon': 'si-play-circle',
+                        'placeholder': 'پیوست برای ',
+                        'accept': '',
+                    },
+                    'image': {
+                        'icon': 'si-image-2-r',
+                        'placeholder': 'تصویر برای ',
+                        'accept': '',
+                    },
                 },
                 productItemId: null,
                 uploadPercent: 0,
                 attachment: {
                     title: '',
-                    type: 1,
+                    type: 'main_video',
                 },
                 attachments: [],
                 fields: {
@@ -209,7 +234,7 @@ export default {
             this.show();
             Object.assign(this.$data.fields, fields);
             this.getAttachments();
-            this.changeAttachmentType(1);
+            this.changeAttachmentType('main_video');
         },
         getAttachments() {
             let self = this;
