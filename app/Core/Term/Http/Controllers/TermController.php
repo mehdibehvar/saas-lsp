@@ -30,6 +30,7 @@ class TermController extends Controller
 
         $terms = (new TermFilter)
             ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'parent_id', 'slug'])
+            ->search($request->get('s'))
             ->byType($request->get('type'))
             ->with(['terms', 'term'])
             ->byModule($module)
