@@ -57,4 +57,21 @@ class TopicController extends Controller
 
         return JsonResponse::success('', $relatedTopics->toArray());
     }
+
+    public function participants(Request $request, Topic $topic)
+    {
+        $participants = $topic
+            ->replies()
+            ->pluck('replier_id')
+            ->unique()
+            ->toArray();
+
+        if (!in_array($topic->creator_id, $participants)) {
+            $participants[] = $topic->creator_id;
+        }
+
+        $participants = User::findMany($participants)->toArray();
+
+        return JsonResponse::success('', $participants);
+    }
 }
