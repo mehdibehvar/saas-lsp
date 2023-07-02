@@ -34,6 +34,7 @@ class TermController extends Controller
             ->byType($request->get('type'))
             ->with(['terms', 'term'])
             ->byModule($module)
+            ->isParent()
             ->latest()
             ->get();
 
