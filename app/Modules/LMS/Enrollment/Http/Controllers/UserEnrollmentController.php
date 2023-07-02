@@ -125,7 +125,7 @@ class UserEnrollmentController
         foreach ($chapter->items as $item) {
             $log = EnrollmentLog::where('user_id', UserService::userId())
                 ->where('product_item_id', $item->id)
-                ->where('enrollment_id', $enrollment->id)
+                ->where('enrollment_id', $enrollment?->id)
                 ->first();
 
             if (!is_null($log)) {
