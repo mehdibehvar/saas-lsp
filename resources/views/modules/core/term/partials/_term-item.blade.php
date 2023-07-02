@@ -18,14 +18,14 @@
                 </div>
             </div>
             @if($term->terms->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle" data-tooltip="فرزندها"></button>
             @endif
             <div class="d-flex align-items-center">
-                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
-                <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
-                @if(request()->get('module') == 'shop')
+                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>
+                <span class="row-icon btn-circle sm si-info" data-jsc="footer.info" data-tooltip="توضیحات"></span>
+                @if(request()->get('module') == 'shop' && request()->get('type') == 'category')
                     <a href="{{ route('core.attribute.list', ['entity' => 'shop_product', 'category_id' => $term->id, 'menu' => 'shop']) }}"
-                       class="row-icon btn-circle sm si-filter-2" data-tooltip="فیلترها"></a>
+                       class="row-icon btn-circle sm si-filter-2" data-tooltip="ویژگی‌ها"></a>
                 @endif
                 <a href="" class="row-icon ha-show btn-circle sm si-trash-2" data-tooltip="حدف با زیرمجموعه ها"
                    data-jsc="modal#action-modal"

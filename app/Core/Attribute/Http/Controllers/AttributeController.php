@@ -42,6 +42,7 @@ class AttributeController extends Controller
             ->get();
         $attributeTypes = AttributeType::persianList();
         $attributeEntities = AttributeEntity::persianList();
+        $category = $categories->where('id', request()->get('category_id'))->first();
 
         return WebResponse::view(
             'modules.core.attribute.list',
@@ -80,7 +81,7 @@ class AttributeController extends Controller
     private function checkEffectiveInPriceInCategory(Request $request)
     {
         $categories = $request->get('categories');
-        if ($request->filled('is_effective_in_price') && (bool) $request->get('is_effective_in_price')){
+        if ($request->filled('is_effective_in_price') && (bool)$request->get('is_effective_in_price')) {
             foreach ($categories as $categoryId) {
                 $query = Attribute::where('is_effective_in_price', true);
                 if ($request->filled('attribute_id')) {

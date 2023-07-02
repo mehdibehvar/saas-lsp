@@ -8,12 +8,19 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                <div class="col-10 d-flex align-items-center">
-                    @include('Component::search-box', ['parent_class' => 'position-relative search-js','input_class' => ''])
-                </div>
-                <div class="col-lg-2 col-sm-2 col-2 me-auto">
-                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
+            <div class="header p-0 card-info sticky-header">
+                <a class="item active">
+                    <i class="icon si-filter-2"></i>
+                    <div class="text">
+                        <span class="title">
+                            ویژگی‌های دسته بندی
+                            {{ $category->name_fa }}
+                        </span>
+                    </div>
+                </a>
+                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                <div class="col-lg-1 col-sm-1 col-1 px-2">
+                    <a class="btn-success sm" href="#" data-jsc="modal#createCommunity">افزودن</a>
                 </div>
             </div>
             <div class="content">
