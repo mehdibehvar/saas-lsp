@@ -16,6 +16,8 @@ class CommunityController
     {
         $selectCommunities = Community::getForSelect(false);
         $communities = (new CommunitiesFilter)
+            ->withCount('topics')
+            ->with('children')
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
             ->get();

@@ -2,9 +2,13 @@
 
 namespace App\Core\Comment\Http\Controllers\API;
 
+use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
+use App\Core\Comment\Events\CommentCreated;
 use App\Core\Comment\Http\Filters\CommentFilter;
+use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -27,5 +31,33 @@ class CommentController extends Controller
     public function find(Request $request, $id)
     {
 
+    }
+
+    public function create(Request $request)
+    {
+        $createCommentValidator = CreateCommentValidator::fromRequest($request->all());
+        if ($createCommentValidator->hasErrors() or $createCommentValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
+        }
+
+        $authorId = User::findByEmail($request->get('author_email'))?->id;
+
+        try {
+            $comment = Comment::create([
+                'author_name' => $createCommentValidator->get('author_name'),
+                'author_email' => $createCommentValidator->get('author_email'),
+                'content' => $createCommentValidator->get('content'),
+                'author_id' => $authorId,
+                'ip' => $createCommentValidator->get('ip'),
+                'entity_id' => $createCommentValidator->get('entity_id'),
+                'entity_type' => modules($createCommentValidator->get('entity_type'))->namespace
+            ]);
+
+            event(new CommentCreated($comment));
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
+        }
+
+        return JsonResponse::success('');
     }
 }

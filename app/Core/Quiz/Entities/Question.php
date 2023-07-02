@@ -96,7 +96,7 @@ class Question extends Model
             ++$i;
         }
         foreach ($this->answers->pluck('answer')->toArray() as $answer) {
-            isset($stats[$answer]) && ++$stats[$answer];
+            isset($stats[$answer]) && ++$stats[intval($answer)];
         }
 
         return $stats;

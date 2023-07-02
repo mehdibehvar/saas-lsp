@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
@@ -62,11 +63,11 @@ class Post extends Model
         $meta = $this->getMetaAsArray();
 
         match ($type) {
-            'visit' => isset($meta['visit']) ? $meta['visit'] += $value : $meta['visit'] = $value,
-            'rate' => isset($meta['rate']) ? $meta['rate'] += $value : $meta['rate'] = $value,
-            'like' => isset($meta['like']) ? $meta['like'] += $value : $meta['like'] = $value,
-            'dislike' => isset($meta['dislike']) ? $meta['dislike'] += $value : $meta['dislike'] = $value,
-            'bookmark' => isset($meta['bookmark']) ? $meta['bookmark'] += $value : $meta['bookmark'] = $value,
+            'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
+            'rates' => isset($meta['rates']) ? $meta['rates'] += $value : $meta['rates'] = $value,
+            'likes' => isset($meta['likes']) ? $meta['likes'] += $value : $meta['likes'] = $value,
+            'dislikes' => isset($meta['dislikes']) ? $meta['dislikes'] += $value : $meta['dislikes'] = $value,
+            'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
         $this->attributes['meta'] = json_encode($meta);
@@ -90,8 +91,27 @@ class Post extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
-
     /*Accessor*/
+    public function getViewsAttribute()
+    {
+        return $this->getMetaAsArray()['views'] ?? 0;
+    }
+
+    public function getRatesAttribute()
+    {
+        return $this->getMetaAsArray()['rates'] ?? 0;
+    }
+
+    public function getLikesAttribute()
+    {
+        return $this->getMetaAsArray()['likes'] ?? 0;
+    }
+
+    public function getDislikesAttribute()
+    {
+        return $this->getMetaAsArray()['dislikes'] ?? 0;
+    }
+
     public function getCreatedAtInPersianAttribute(): string
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
@@ -136,11 +156,6 @@ class Post extends Model
         return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
-    public function getMetaAsArray(): array
-    {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
-    }
-
     public function getCommentsWithChildrenAttribute()
     {
         $parents = $this->comments->where('parent_id', null);
@@ -164,5 +179,21 @@ class Post extends Model
         if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
             return true;
         return false;
+    }
+
+    public function getPostAttachmentsAttribute()
+    {
+        $attachments = $this->attachments()->whereIn('type', [
+            AttachmentType::AUDIO,
+            AttachmentType::VIDEO,
+            AttachmentType::IMAGE,
+            AttachmentType::ATTACHMENT,
+        ])->toBase()->latest()->get();
+        return $attachments->groupBy('type');
+    }
+
+    public function getMetaAsArray(): array
+    {
+        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }

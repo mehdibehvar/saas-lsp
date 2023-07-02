@@ -3,6 +3,7 @@
 namespace App\Core\Quiz\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Quiz\Entities\Quiz;
 
 class UserParticipateQuizValidator extends EntityValidator
 {
@@ -11,5 +12,23 @@ class UserParticipateQuizValidator extends EntityValidator
         return [
             'answers' => 'required|array',
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        /* @var Quiz $quiz */
+        $quiz = request()->route('quiz');
+        $questions = $quiz->questions;
+        $answers = $this->get('answers');
+        foreach ($questions as $question) {
+            $userAnswer = $answers[$question->id] ?? null;
+            if (!$userAnswer) {
+                $this->setError("به سوال \"{$question->question}\" پاسخی نداده اید!");
+
+                return true;
+            }
+        }
+
+        return false;
     }
 }

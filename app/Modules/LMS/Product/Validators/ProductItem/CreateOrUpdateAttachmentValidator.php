@@ -18,7 +18,7 @@ class CreateOrUpdateAttachmentValidator extends EntityValidator
             'url' => 'nullable|string',
             'size' => 'nullable|string',
             'duration' => 'nullable|numeric',
-            'type' => 'required|numeric',
+            'type' => 'required',
         ];
     }
 

@@ -26,7 +26,10 @@ class UserParticipateQuizController
 
         /* @var Question $question */
         foreach ($questions as $question) {
-            $userAnswer = $answers[$question->id] ?? [];
+            $userAnswer = $answers[$question->id] ?? null;
+            if (!$userAnswer) {
+                continue;
+            }
             Answer::query()
                 ->updateOrCreate([
                     'quiz_id' => $quiz->id,

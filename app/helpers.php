@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\General\Services\Shortcode\DoShortcode;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
@@ -876,5 +877,12 @@ if (! function_exists('auth_label')) {
         }
 
         return $text;
+    }
+}
+
+if (! function_exists('do_shortcode')) {
+    function do_shortcode(string $content): string
+    {
+        return DoShortcode::parse($content);
     }
 }

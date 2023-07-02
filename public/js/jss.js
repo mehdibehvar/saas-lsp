@@ -919,11 +919,12 @@ const Utils = {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
-                        if (redirect_to.split('#')[0] == window.location.href) {
+                        if (redirect_to.includes('#')) {
                             location.replace(redirect_to);
                             location.reload();
+                        }else {
+                            location.replace(redirect_to);
                         }
-                        location.replace(redirect_to);
                     }, 700)
                     break
                 case 'reset':
