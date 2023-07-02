@@ -162,12 +162,22 @@ class UserController extends Controller
         $updatePositionValidator = UpdatePositionValidator::validateOrFail($request->all());
 
         $position = Position::find($updatePositionValidator->get('position_id'));
+        $user = User::find($updatePositionValidator->get('user_id'));
 
-        Employee::where('user_id', $updatePositionValidator->get('user_id'))->update([
-            'position_id' => $position->id,
-        ]);
+        if (user_has_position('platform_owner', $user)) {
+            return JsonResponse::badRequest('امکان تغییر نقش کاربری این کاربر وجود ندارد');
+        }
 
-        UserPositionUpdated::dispatch($updatePositionValidator->get('user_id'), $position->roles);
+        $userAsEmployee = Employee::where('user_id', $user->id)->first();
+        if ($userAsEmployee) {
+            $userAsEmployee->update([
+                'position_id' => $position->id,
+            ]);
+            $userAsEmployee->save();
+            UserPositionUpdated::dispatch($updatePositionValidator->get('user_id'), $position->roles);
+        } else {
+            $this->addPositionToUser($user, $position->id);
+        }
 
         return JsonResponse::success('نقش کاربری تغییر یافت');
     }
@@ -207,7 +217,7 @@ class UserController extends Controller
         return JsonResponse::success('بروزرسانی شد');
     }
 
-    private function addPositionToUser(User $user, string $position)
+    private function addPositionToUser(User $user, string $positionId)
     {
         Employee::create([
             'user_id' => $user->id,
@@ -215,8 +225,9 @@ class UserController extends Controller
             'salary' => 0,
             'contract_type' => 'full_time',
             'status' => 'hired',
-            'position_id' => $position
+            'position_id' => $positionId
         ]);
-        UserPositionUpdated::dispatch($user->id, Position::find($position)->roles);
+
+        UserPositionUpdated::dispatch($user->id, Position::find($positionId)->roles);
     }
 }
