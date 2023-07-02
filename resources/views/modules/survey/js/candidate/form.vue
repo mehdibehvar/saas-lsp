@@ -36,7 +36,8 @@
                                 <AutoComplete
                                     dir="rtl"
                                     :option-label="entityLabelOption"
-                                    v-model="fields.entity_id"
+                                    v-model="selectedEntityId"
+                                    @item-select="selectEntityId"
                                     :suggestions="entityIds"
                                     @complete="searchEntity"
                                     class="w-100"/>
@@ -126,6 +127,7 @@ export default {
         users: Array,
         candidate: Object,
         candidateType: Object,
+        selectedEntity: Object,
     },
     data() {
         return {
@@ -136,6 +138,7 @@ export default {
             entities: [],
             entityIds: [],
             entityLabelOption: '',
+            selectedEntityId: null,
             fields: {
                 title: '',
                 video: '',
@@ -149,6 +152,8 @@ export default {
     mounted() {
         if (this.$props.actionForm === 'update') {
             this.fields = this.$props.candidate;
+            this.changeEntity();
+            this.selectedEntityId = this.$props.selectedEntity;
         } else {
             this.fields.entity_type = this.$props.candidateType[0].namespace;
             this.entityLabelOption = this.$props.candidateType[0].label;
@@ -217,12 +222,16 @@ export default {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         },
+        selectEntityId() {
+            this.fields.entity_id = this.selectedEntityId.id;
+        },
         changeEntity() {
             let self = this;
             let type = this.$props.candidateType.find(c => c.namespace === self.fields.entity_type);
             this.entityLabelOption = type.label;
             self.entityIds = [];
-            self.fields.entity_id = '';
+            self.selectedEntityId = null;
+            self.fields.entity_id = null;
         }
     }
 }
