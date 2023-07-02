@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
  * @property string $description
  * @property integer $order
  * @property boolean $is_active
+ * @property boolean $is_published
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -39,6 +40,7 @@ class Lesson extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_published' => 'boolean',
     ];
 
     protected static function newFactory()
