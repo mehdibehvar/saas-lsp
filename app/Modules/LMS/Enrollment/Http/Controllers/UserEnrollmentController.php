@@ -25,6 +25,7 @@ class UserEnrollmentController
     {
         $enrollments = Enrollment::with(['product'])
             ->where('user_id', $request->user()->id)
+            ->whereNotNull('refunded_at')
             ->get();
 
         $enrollments->each(function ($enrollment) {
@@ -116,7 +117,7 @@ class UserEnrollmentController
 
         $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
 
-        return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn','enrollments'));
+        return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn', 'enrollments'));
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
@@ -125,7 +126,7 @@ class UserEnrollmentController
         foreach ($chapter->items as $item) {
             $log = EnrollmentLog::where('user_id', UserService::userId())
                 ->where('product_item_id', $item->id)
-                ->where('enrollment_id', $enrollment?->id)
+                ->where('enrollment_id', $enrollment->id)
                 ->first();
 
             if (!is_null($log)) {
