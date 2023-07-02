@@ -51,7 +51,7 @@
                                                    value="{{$survey->max_selected_candidates}}">
                                         </div>
                                     </div>
-                                    <div class="col-xl-4">
+                                    <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>تاخیر در نمایش کاندیدا</label>
                                             <input type="number" name="delay_show_candidate"

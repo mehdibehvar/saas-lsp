@@ -5,6 +5,9 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product as LmsProduct;
+use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\HLMS\Entities\Course;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Http\Filters\CandidateFilter;
 use App\Modules\Survey\Validators\Admin\CreateCandidateValidator;
@@ -15,6 +18,32 @@ use Illuminate\Routing\Controller;
 
 class CandidateController extends Controller
 {
+    public array $candidateType;
+
+    public function __construct()
+    {
+        $this->candidateType = [
+            [
+                'name' => 'محصول آموزشی (ویدیویی)',
+                'namespace' => LmsProduct::class,
+                'route' => route('lms.product.list'),
+                'label' => 'title'
+            ],
+            [
+                'name' => 'دوره آموزشی (HLMS)',
+                'namespace' => Course::class,
+                'route' => route('hlms.course.list'),
+                'label' => 'name_fa',
+            ],
+            [
+                'name' => 'محصول فروشگاهی',
+                'namespace' => ShopProduct::class,
+                'route' => route('shop.product.list'),
+                'label' => 'title_fa',
+            ],
+        ];
+    }
+
     /**
      * Display a listing of the resource.
      * @return Renderable
@@ -33,6 +62,7 @@ class CandidateController extends Controller
     public function add()
     {
         $users = User::select(['id', 'display_name'])->latest()->get();
+        $candidateType = $this->candidateType;
         return WebResponse::view('modules.survey.candidate.form-add', get_defined_vars());
     }
 
@@ -48,6 +78,7 @@ class CandidateController extends Controller
     public function edit(Candidate $candidate)
     {
         $users = User::select(['id', 'display_name'])->latest()->get();
+        $candidateType = $this->candidateType;
         return WebResponse::view('modules.survey.candidate.form-edit', get_defined_vars());
     }
 

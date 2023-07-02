@@ -12,7 +12,7 @@
         </div>
         <div class="content padding">
             <div class="row justify-content-center">
-                <div class="col-lg-7 padding-y">
+                <div class="col-lg-12 padding-y">
                     <form class="row align-items-center">
                         <div class="col-12">
                             <div class="input-group">
@@ -23,21 +23,23 @@
                         <div class="col-6">
                             <div class="input-group">
                                 <label>نوع</label>
-                                <select class="select2">
-                                    <option></option>
-                                    <option value="1">محصول</option>
-                                    <option value="2">دوره</option>
+                                <select @change="changeEntity" class="select2" v-model="fields.entity_type">
+                                    <template v-for="type in candidateType">
+                                        <option :value="type.namespace">{{ type.name }}</option>
+                                    </template>
                                 </select>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="input-group">
                                 <label>انتخاب محصول</label>
-                                <select class="select2">
-                                    <option></option>
-                                    <option value="1">محصول</option>
-                                    <option value="2">دوره</option>
-                                </select>
+                                <AutoComplete
+                                    dir="rtl"
+                                    :option-label="entityLabelOption"
+                                    v-model="fields.entity_id"
+                                    :suggestions="entityIds"
+                                    @complete="searchEntity"
+                                    class="w-100"/>
                             </div>
                         </div>
                         <div class="col-12">
@@ -111,9 +113,11 @@ import {QuillEditor} from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
+import AutoComplete from "primevue/autocomplete";
 
 export default {
     components: {
+        AutoComplete,
         QuillEditor,
         'v-loading': Loading,
     },
@@ -121,6 +125,7 @@ export default {
         actionForm: String,
         users: Array,
         candidate: Object,
+        candidateType: Object,
     },
     data() {
         return {
@@ -128,17 +133,25 @@ export default {
             isLoading: false,
             voice_url: '',
             user_id: '',
+            entities: [],
+            entityIds: [],
+            entityLabelOption: '',
             fields: {
                 title: '',
                 video: '',
                 content: '',
                 custom_voices: [],
+                entity_type: '',
+                entity_id: '',
             }
         }
     },
     mounted() {
         if (this.$props.actionForm === 'update') {
             this.fields = this.$props.candidate;
+        } else {
+            this.fields.entity_type = this.$props.candidateType[0].namespace;
+            this.entityLabelOption = this.$props.candidateType[0].label;
         }
     },
     methods: {
@@ -194,6 +207,23 @@ export default {
         deleteCustomVoice(index) {
             this.fields.custom_voices.splice(index, 1)
         },
+        searchEntity(event) {
+            let self = this;
+            let query = event.query;
+            let type = this.$props.candidateType.find(c => c.namespace === self.fields.entity_type);
+            axios.get(type.route + `?s=${query}`).then(res => {
+                self.entityIds = res.data.data.products.data;
+            }, res => {
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        },
+        changeEntity() {
+            let self = this;
+            let type = this.$props.candidateType.find(c => c.namespace === self.fields.entity_type);
+            this.entityLabelOption = type.label;
+            self.entityIds = [];
+            self.fields.entity_id = '';
+        }
     }
 }
 </script>
