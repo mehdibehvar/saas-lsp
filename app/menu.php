@@ -46,10 +46,11 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'lms', 'menu' => 'lms'])],
     ],
     "hlms" => [
-        ["icon" => "si-video-queue-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
-        ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
-        ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => route('hlms.answersheet.list', ['type' => \App\Core\Quiz\Enums\QuestionType::Descriptive->value])],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
+        ["icon" => "si-video-queue-r", "title" => "دوره ها", "url" => route('hlms.course.list'), 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list'), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => route('hlms.answersheet.list', ['type' => \App\Core\Quiz\Enums\QuestionType::Descriptive->value]), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => '#', 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms']), 'min_access' => RoleLevel::Manager],
     ],
     "support" => [
         ["icon" => "si-comments-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],
