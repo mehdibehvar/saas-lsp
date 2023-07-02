@@ -44,7 +44,7 @@
         </div>
     </div>
     @if($term->terms->count() > 0)
-        @foreach($term->terms() as $child)
+        @foreach($term->terms as $child)
             @relativeInclude('_term-item', ['term' => $child])
         @endforeach
     @endif
