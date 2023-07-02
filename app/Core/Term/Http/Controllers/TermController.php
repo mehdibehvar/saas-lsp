@@ -28,30 +28,21 @@ class TermController extends Controller
 
         $module = $request->get('type') == TermType::Tag->value ? '' : $request->get('module');
 
-        $paginateTerms = (new TermFilter)
+        $terms = (new TermFilter)
+            ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module'])
             ->byType($request->get('type'))
+            ->with(['terms', 'term'])
             ->byModule($module)
-            ->search($request->get('s'))
-            ->with(['posts', 'term'])
-            ->latest()
-            ->paginate();
-
-        if ($request->ajax()) {
-            return JsonResponse::json('', 200, [
-                'terms' => $paginateTerms,
-            ]);
-        }
-
-        $allTerms = (new TermFilter)
-            ->select(['id', 'name_en', 'name_fa', 'type'])
-            ->byType($request->get('type'))
-            ->byModule($request->get('module'))
             ->latest()
             ->get();
 
-        $modules = TermModule::cases();
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'terms' => $terms,
+            ]);
+        }
 
-        return WebResponse::view('modules.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
+        return WebResponse::view('modules.core.term.list', compact('terms'));
     }
 
     public function create(Request $request)
