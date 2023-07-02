@@ -25,7 +25,7 @@ class UserEnrollmentController
     {
         $enrollments = Enrollment::with(['product'])
             ->where('user_id', $request->user()->id)
-            ->whereNotNull('refunded_at')
+            ->whereNull('refunded_at')
             ->get();
 
         $enrollments->each(function ($enrollment) {
