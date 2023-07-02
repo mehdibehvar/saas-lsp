@@ -28,6 +28,9 @@
                     </a>
                 @endif
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                <div class="col-lg-1 col-sm-1 col-1 px-2">
+                    <a class="btn-success sm" href="#" data-jsc="modal#createTerm">افزودن</a>
+                </div>
             </div>
             @relativeInclude('list-terms')
         </section>
@@ -35,7 +38,7 @@
 @endsection
 @section('modals')
     @include('Component::action-modal')
-    <div class="modal stable lg" id="createCommunity">
+    <div class="modal stable lg" id="createTerm">
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>
@@ -43,7 +46,7 @@
                 <i class="close si-cross-r"></i>
             </div>
             <div class="content">
-                {{--                @relativeInclude('partials._community-form', ['community' => null])--}}
+                @relativeInclude('partials._term-form', ['term' => null])
             </div>
         </div>
     </div>

@@ -16,7 +16,6 @@
                     <span class="text-secondary-20">مربوط به: </span>
                     {{ $term->module->toPersian() }}
                 </div>
-                <div class="list-col sm fw-700">{{ $term?->topics_count }}</div>
             </div>
             @if($term->terms->count() > 0)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
@@ -37,7 +36,7 @@
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">
                 <h4 class="mb-3">ویرایش دسته/برچسب</h4>
-
+                @relativeInclude('_term-form', compact('term'))
             </div>
         </div>
         <div class="footer info" style="display: none;">
@@ -45,7 +44,7 @@
         </div>
     </div>
     @if($term->terms->count() > 0)
-        @foreach($term->terms as $child)
+        @foreach($term->terms() as $child)
             @relativeInclude('_term-item', ['term' => $child])
         @endforeach
     @endif
