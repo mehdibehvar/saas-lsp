@@ -13,7 +13,7 @@
     </div>
     <div class="content padding">
         <div class="padding-x editor-content">
-            {!! $section->content !!}
+            {!! do_shortcode($section->content) !!}
         </div>
         @if($quiz)
             <div class="padding">
@@ -58,8 +58,7 @@
     </section>
     @push('scripts')
         <script>
-            function loadSection(data)
-            {
+            function loadSection(data) {
                 let _this = data.tag,
                     response = data.response;
 
