@@ -79,6 +79,7 @@ class CandidateController extends Controller
     {
         $users = User::select(['id', 'display_name'])->latest()->get();
         $candidateType = $this->candidateType;
+        $selectedEntity = $candidate->entity;
         return WebResponse::view('modules.survey.candidate.form-edit', get_defined_vars());
     }
 
@@ -89,7 +90,7 @@ class CandidateController extends Controller
 
         $candidate->update($updateCandidateValidators->validated());
 
-        return WebResponse::redirectWithParameter('survey.candidate.edit', $candidate->id);
+        return JsonResponse::success('کاندیدا با موفقیت ذخیره شد');
     }
 
 
