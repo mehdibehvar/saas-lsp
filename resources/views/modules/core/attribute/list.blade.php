@@ -13,14 +13,17 @@
                     <i class="icon si-filter-2"></i>
                     <div class="text">
                         <span class="title">
-                            ویژگی‌های دسته بندی
+                            ویژگی‌های
                             {{ $category->name_fa }}
                         </span>
                     </div>
                 </a>
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
-                <div class="col-lg-1 col-sm-1 col-1 px-2">
-                    <a class="btn-success sm" href="#" data-jsc="modal#createCommunity">افزودن</a>
+                <div class="col-lg-2 col-sm-2 col-2 px-2">
+                    <a class="btn-success w-100 sm" href="#" data-jsc="modal#createCommunity">
+                        <i class="icon si-plus-square-r"></i>
+                        افزودن ویژگی
+                        </a>
                 </div>
             </div>
             <div class="content">
@@ -30,7 +33,9 @@
                             @relativeInclude('partials._attribute-item', ['attribute' => $attribute])
                         @endforeach
                     @else
+                    <span class="mt-5">
                         آیتمی یافت نشد!
+                    </span>
                     @endif
                 </div>
             </div>
