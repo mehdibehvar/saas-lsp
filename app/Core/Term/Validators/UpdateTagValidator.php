@@ -15,7 +15,7 @@ class UpdateTagValidator extends EntityValidator
             'name_en' => 'required|min:2',
             'name_fa' => 'required|min:2',
             'related_keywords' => 'nullable',
-            'content' => 'required',
+            'content' => 'nullable',
             'media' => 'nullable',
             'meta' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('core_terms', 'id')->where('type', TermType::Tag->value)],
