@@ -22,7 +22,7 @@ class UserParticipateQuizValidator extends EntityValidator
         $answers = $this->get('answers');
         foreach ($questions as $question) {
             $userAnswer = $answers[$question->id] ?? null;
-            if (!$userAnswer && !$question->is_survey) {
+            if (!$userAnswer) {
                 $this->setError("به سوال \"{$question->question}\" پاسخی نداده اید!");
 
                 return true;
