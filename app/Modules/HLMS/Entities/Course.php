@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array $teachers
  * @property integer $price
  * @property CourseStatus $status
+ * @property boolean $is_sequential
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -41,6 +42,7 @@ class Course extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_sequential' => 'boolean',
         'teachers' => 'array',
         'status' => CourseStatus::class,
     ];
