@@ -17,4 +17,9 @@ class BookmarkPolicy
     {
         return AccessResponse::allow();
     }
+
+    public function update(User $user, Bookmark $bookmark)
+    {
+        return AccessResponse::allow();
+    }
 }

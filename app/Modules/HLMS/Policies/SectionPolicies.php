@@ -35,7 +35,7 @@ class SectionPolicies
 
     public function completed(User $user, Section $section, Course $course)
     {
-        $response = Gate::inspect('show', $course);
+        $response = Gate::inspect('show', [$course, $section->lesson]);
         if (!$response->allowed()) {
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
