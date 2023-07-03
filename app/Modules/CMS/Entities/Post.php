@@ -12,6 +12,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
+use App\Modules\HR\Shared\Entities\Employee;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
@@ -169,6 +170,12 @@ class Post extends Model
     {
         $comments->each(function ($comment) {
             $comment->avatar_url = asset('img/gravatar.jpeg');
+            $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
+            if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
+                $comment->from_support = true;
+            } else {
+                $comment->from_support = false;
+            }
             $children = $this->comments->where('parent_id', $comment->id);
             $children = $this->findChildren($children);
             $comment['children'] = $children;
