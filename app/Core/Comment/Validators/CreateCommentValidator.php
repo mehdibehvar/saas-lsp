@@ -20,6 +20,7 @@ class CreateCommentValidator extends EntityValidator
             'status' => ['nullable', Rule::in($validStatus)],
             'parent_id' => ['nullable', Rule::exists('core_comments', 'id')],
             'ip' => 'nullable|ipv4',
+            'rate' => 'nullable|numeric|min:0|max:5',
         ];
     }
 }
