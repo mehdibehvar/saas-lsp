@@ -191,7 +191,7 @@
                         @for($i=1;$i<=3;$i++)
                             <div class="col-lg-3">
                                 <div class="classic-card p-0 gap-0">
-                                    <div class="header with-padding">
+                                    <div class="header with-padding truncate">
                                         <span class="title">{{ FAKER('course') }}</span>
                                     </div>
                                     <div class="content pt-0">
