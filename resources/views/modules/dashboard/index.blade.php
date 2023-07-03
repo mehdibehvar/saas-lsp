@@ -16,10 +16,15 @@
         <section class="parent">
             <x-widget-list/>
 
-            <div class="card-add-section justify-content-center py-5"
-                 data-jsc="modal#widget-manager">
-                <i class="si-plus-r"></i><span class="title">افزودن</span>
-            </div>
+            @if(auth()->user()->hasPosition('platform_owner'))
+                <div class="card-add-section justify-content-center py-5"
+                     data-jsc="modal#widget-manager">
+                    <i class="si-plus-r"></i><span class="title">افزودن</span>
+                </div>
+            @endif
+
+
+
             <section class="transparent" data-jsc="tabs">
                 <ul class="classic-tabs mt-5 mb-4">
                     <li class="item">دوره‌های من</li>
