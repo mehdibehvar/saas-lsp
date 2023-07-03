@@ -106,6 +106,15 @@ class Post extends Model
         return $this->getMetaAsArray()['rates'] ?? 0;
     }
 
+    public function setRatesAttribute($value)
+    {
+        $meta = $this->getMetaAsArray();
+
+        $meta['rates'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
     public function getLikesAttribute()
     {
         return $this->getMetaAsArray()['likes'] ?? 0;
