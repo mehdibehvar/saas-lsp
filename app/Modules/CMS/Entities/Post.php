@@ -169,7 +169,9 @@ class Post extends Model
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
-            $comment->avatar_url = asset('img/gravatar.jpeg');
+            $user = User::find($comment->author_id);
+            $comment->avatar_url = $user?->avatar_url ?? asset('img/gravatar.jpeg');
+
             $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
             if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
                 $comment->from_support = true;
