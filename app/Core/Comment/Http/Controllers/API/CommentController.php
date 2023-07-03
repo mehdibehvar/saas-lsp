@@ -40,14 +40,14 @@ class CommentController extends Controller
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
 
-        $authorId = User::findByEmail($request->get('author_email'))?->id;
+        $author = User::findByCode($request->get('user_code'));
 
         try {
             $comment = Comment::create([
-                'author_name' => $createCommentValidator->get('author_name'),
-                'author_email' => $createCommentValidator->get('author_email'),
+                'author_name' => $author?->real_name ?? $createCommentValidator->get('author_name'),
+                'author_email' => $author?->email ?? $createCommentValidator->get('author_email'),
                 'content' => $createCommentValidator->get('content'),
-                'author_id' => $authorId,
+                'author_id' => $author?->id ?? null,
                 'ip' => $createCommentValidator->get('ip'),
                 'entity_id' => $createCommentValidator->get('entity_id'),
                 'entity_type' => modules($createCommentValidator->get('entity_type'))->namespace,
