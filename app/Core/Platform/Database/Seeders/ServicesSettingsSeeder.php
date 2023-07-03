@@ -15,40 +15,40 @@ class ServicesSettingsSeeder extends Seeder
     {
         Cache::forget('settings.all:' . App::getLocale());
         // SMS
-        Setting::query()->firstOrCreate(['key' => '_env_sms_provider'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sms_provider'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'type' => SettingType::Select,
             'title' => 'سرویس دهنده پیامک',
             'options' => ['kavenegar' => 'کاوه نگار', 'sms.ir' => 'sms.ir', 'mediana' => 'مدیانا'],
             'value' => 'kavenegar',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_sms_api_key'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sms_api_key'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'کلید api پیامک',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_sms_sender'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sms_sender'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'شماره ارسال کننده',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_sms_verification_code_pattern_key'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sms_verification_code_pattern_key'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'کلید اعتبارسنجی پیامک',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_sms_verification_code_length'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sms_verification_code_length'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Number,
@@ -62,8 +62,8 @@ class ServicesSettingsSeeder extends Seeder
 //            'username' => env('MAIL_USERNAME'),
 //            'password' => env('MAIL_PASSWORD'),
         // MAIL
-        Setting::query()->firstOrCreate(['key' => '_env_mail_provider'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_provider'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Select,
@@ -71,56 +71,56 @@ class ServicesSettingsSeeder extends Seeder
             'options' => ['sendinblue' => 'sendinblue', 'smtp2go' => 'smtp2go'],
             'value' => 'sendinblue',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_host'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_host'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'هاست mail',
             'value' => config('mail.mailers.smtp.host'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_port'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_port'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'پورت ایمیل',
             'value' => config('mail.mailers.smtp.port'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_username'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_username'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'نام کاربری سرویس ایمیل',
             'value' => config('mail.mailers.smtp.username'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_password'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_password'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'پسورد سرویس ایمیل',
             'value' => config('mail.mailers.smtp.password'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_encryption'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_encryption'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'رمزنگاری ایمیل',
             'value' => config('mail.mailers.smtp.encryption'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_from_address'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_from_address'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'آدرس ایمیل ارسالی',
             'value' => config('mail.mailers.from.address'),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_from_name'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_mail_from_name'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
@@ -128,8 +128,8 @@ class ServicesSettingsSeeder extends Seeder
             'value' => config('app.name'),
         ]);
         // Sentry
-        Setting::query()->firstOrCreate(['key' => '_env_sentry_laravel_dsn'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_sentry_laravel_dsn'], [
+            'module' => 'platform.services',
 
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -138,24 +138,24 @@ class ServicesSettingsSeeder extends Seeder
             'value' => config('sentry.dsn'),
         ]);
         // Link Shortener
-        Setting::query()->firstOrCreate(['key' => '_env_link_shortener_provider'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_link_shortener_provider'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'type' => SettingType::Select,
             'title' => 'سرویس دهنده کوتاه کننده لینک',
             'options' => ['zaya' => 'زایا'],
             'value' => 'zaya',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_link_shortener_api_key'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_link_shortener_api_key'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'کلید api کوتاه کننده لینک',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_link_shortener_default_short_domain'], [
-            'module' => 'platform',
+        Setting::query()->updateOrCreate(['key' => '_env_link_shortener_default_short_domain'], [
+            'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
