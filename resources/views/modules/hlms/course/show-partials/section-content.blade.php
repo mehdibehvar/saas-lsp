@@ -38,21 +38,50 @@
     <section class="bg-primary-15 p-2 end-section">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                @if(!$nextSection)
+                @if(!$nextSection || $nextSection->lesson_id != $section->lesson_id)
                     <span class="badge-primary-light bg-transparent px-3">
-                    <i class="si-check-circle fs-20"></i>
-                    این درس تکمیل شد
-                </span>
+                        <i class="si-check-circle fs-20"></i>
+                        <span>این درس تکمیل شد</span>
+                    </span>
                 @endif
             </div>
             <div class="col-lg-6 me-auto">
-                <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
-                        data-after-success="{{ $nextSection ? 'closure' : 'refresh' }}" data-fn="loadSection"
-                        data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
-                        <span
-                            data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
-                    <i class="si-arrow-left-r"></i>
-                </button>
+                @if($nextLesson)
+                    @if($nextLesson->isCompleted($logs))
+                        <a class="transparent float-start px-3 d-flex align-items-center" data-tooltip="{{ $nextLesson->name_fa }}"
+                           href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $nextLesson->id]) }}">
+                            <span class="ms-2">رفتن به درس بعدی</span><i class="si-arrow-left-r"></i>
+                        </a>
+                    @elseif($nextSection && $nextSection->lesson_id == $section->lesson_id)
+                        <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
+                                data-after-success="closure" data-fn="loadSection"
+                                data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                            <span data-tooltip="{{ $nextSection->name_fa }}">ادامه</span><i class="si-arrow-left-r"></i>
+                        </button>
+                    @elseif($nextLesson->is_published)
+                        <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
+                                data-after-success="refresh" data-fn="loadSection"
+                                data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                            <span data-tooltip="{{ $nextLesson->name_fa }}">رفتن به درس بعدی</span><i class="si-arrow-left-r"></i>
+                        </button>
+                    @else
+                        <div class="transparent float-start px-3">
+                            <span>درس بعد هنوز منتشر نشده است.</span>
+                        </div>
+                    @endif
+                @elseif($nextSection && $nextSection->lesson_id == $section->lesson_id)
+                    <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
+                            data-after-success="closure" data-fn="loadSection"
+                            data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                        <span data-tooltip="{{ $nextSection->name_fa }}">ادامه</span><i class="si-arrow-left-r"></i>
+                    </button>
+                @else
+                    <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
+                            data-after-success="refresh" data-fn="loadSection"
+                            data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                        <span>تکمیل دوره</span><i class="si-arrow-left-r"></i>
+                    </button>
+                @endif
             </div>
         </div>
     </section>

@@ -1,5 +1,5 @@
 @extends('layouts.base')
-@section('title', 'مشاهده دوره '.$course['name_fa'])
+@section('title', 'مشاهده دوره '.$course->name_fa)
 @section('content')
 
     <div class="dash-content flex-column p-stable">

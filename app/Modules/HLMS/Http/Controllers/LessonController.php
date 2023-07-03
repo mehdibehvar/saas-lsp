@@ -26,7 +26,7 @@ class LessonController
         $lesson->description = $data['description'] ?? null;
         $lesson->order = $lesson->order ?? Lesson::getNextOrder($data['module_id']);
         $lesson->is_active = isset($data['is_active']);
-        $lesson->is_published = isset($data['is_published']);
+        $lesson->is_published = isset($data['is_active']) && isset($data['is_published']);
         $lesson->save();
 
         $html = Course::getCourseContent($lesson->module->course, $lesson->module_id, $lesson->id);

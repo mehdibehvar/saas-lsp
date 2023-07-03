@@ -5,6 +5,7 @@ namespace App\Modules\HLMS\Entities;
 use App\Core\Quiz\Traits\HasQuiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\SectionFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +28,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Lesson $lesson
  * @property-read User $creator
+ * @property-read Collection|UserSection[] $userSections
  */
 class Section extends Model
 {

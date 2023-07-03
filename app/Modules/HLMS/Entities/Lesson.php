@@ -62,7 +62,7 @@ class Lesson extends Model
     public function isCompleted($logs): bool
     {
         foreach ($this->sections as $section) {
-            if (!$section->isCompleted($logs)) {
+            if (! $section->isCompleted($logs)) {
                 return false;
             }
         }
@@ -70,9 +70,23 @@ class Lesson extends Model
         return true;
     }
 
-    public function hrefId()
+    public function nextSection(?Section $section): ?Section
     {
-        return Str::lower(Str::replace(' ', '_', $this->name_en));
+        $nextSection = $this->sections
+            ->where('order', '>', $section->order ?? 0)->first();
+        if ($nextSection) {
+            return $nextSection;
+        }
+        $nextLesson = $section->lesson->module->nextLesson($section->lesson);
+
+        return $nextLesson?->sections->first();
+    }
+
+    public function previousSection(?Section $section): ?Section
+    {
+        return $this->sections
+            ->where('order', '<', $section->order ?? 0)
+            ->orderByDesc('order')->first();
     }
 
     public function module(): BelongsTo

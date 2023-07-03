@@ -129,14 +129,13 @@ Route::prefix('hlms')
     ->name('hlms.')
     ->group(function () {
         Route::get('{course}', [ShowCourseController::class, 'toShow'])
-            ->can('show', 'course')
             ->name('toShow');
 
         Route::get('{course}/completed', [ShowCourseController::class, 'courseCompleted'])
             ->name('completed');
 
         Route::get('{course}/{lesson}', [ShowCourseController::class, 'show'])
-            ->can('show', 'course')
+            ->can('show', Course::class.',course,lesson')
             ->name('show');
 
         Route::post('{course}/{section}', [ShowCourseController::class, 'completedSection'])

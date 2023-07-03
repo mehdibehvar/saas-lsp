@@ -1,5 +1,5 @@
 @extends('layouts.base')
-@section('title', 'مشاهده دوره')
+@section('title', 'مشاهده دوره '.$course->name_fa)
 @section('content')
     <div class="dash-content">
         <section>
@@ -9,6 +9,13 @@
                 <p class="text">
                     شما با موفقیت دوره <span class="text-success">{{ $course->name_fa }}</span> را تکمیل کردید.
                 </p>
+                @php($firstLesson = $course->firstModule()?->firstLesson())
+                @if($firstLesson)
+                    <a class="btn-primary mt-4" href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $firstLesson->id]) }}">
+                        <i class="si-refresh-ccw-r"></i>
+                        <span>مرور دوره</span>
+                    </a>
+                @endif
             </div>
         </section>
     </div>
