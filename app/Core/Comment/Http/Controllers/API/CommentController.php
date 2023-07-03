@@ -5,6 +5,7 @@ namespace App\Core\Comment\Http\Controllers\API;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Events\CommentCreated;
+use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -59,6 +60,7 @@ class CommentController extends Controller
             ]);
 
             event(new CommentCreated($comment));
+            event(new RateIsGiven($comment));
         } catch (\Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
