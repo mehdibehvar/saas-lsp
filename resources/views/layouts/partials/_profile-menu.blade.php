@@ -1,8 +1,8 @@
 <div class="btn-circle dropdown user left" data-jsc="dropdown">
-    <img src="{{ auth()->user()?->avatar }}" alt="" class="avatar">
+    <img src="{{ auth()->user()?->avatar }}>" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ route('me.profile') }}" class="header">
-            <img class="avatar xxl d-none d-md-flex" src="{{ auth()->user()?->avatar }}" alt="">
+            <img class="avatar xxl d-none d-md-flex" src="{{ auth()->user()?->avatar }}>" alt="{{ auth()->user()?->real_name }}">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
                     {{ auth()->user()?->real_name }}

@@ -14026,6 +14026,9 @@ a.badge-message:hover {
 [class^=btn-].sm.icon, [class^=btn-].sm i, [class^=btn-].sm .icon, [class*=" btn-"].sm.icon, [class*=" btn-"].sm i, [class*=" btn-"].sm .icon, button.sm.icon, button.sm i, button.sm .icon, .btn.sm.icon, .btn.sm i, .btn.sm .icon {
   font-size: var(--btn-icon-font-size-sm);
 }
+[class^=btn-].rounded, [class*=" btn-"].rounded, button.rounded, .btn.rounded {
+  border-radius: 50px;
+}
 [class^=btn-].transparent, [class*=" btn-"].transparent, button.transparent, .btn.transparent {
   --btn-bg: transparent !important;
   --btn-bg-hover: transparent !important;
@@ -16706,6 +16709,17 @@ table.fix-x, .table-responsive-all.fix-x {
   align-items: center;
   justify-content: center;
   transition: width 0.6s;
+}
+.progress.xl {
+  height: 34px;
+  border-radius: 17px;
+}
+.progress.xl > * {
+  border-radius: 0 17px 17px 0;
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 700;
+  padding-top: 2px;
 }
 .progress.lg {
   height: 24px;
