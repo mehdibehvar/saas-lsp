@@ -282,6 +282,13 @@ $(document).ready(function ($) {
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
     });
 
+    $(document).on('click', '.classic-accordions .classic-accordion .header', function () {
+        let _this = $(this);
+
+        _this.closest('.classic-accordion').toggleClass('expanded');
+        $('.classic-accordions .classic-accordion').not(_this.closest('.classic-accordion')).removeClass('expanded');
+    });
+
     $(document).on('click', '[data-jsc=checked-all]', function (e) {
         let _this = $(this),
             target = _this.parent().parent().parent().find('input[type=checkbox]');

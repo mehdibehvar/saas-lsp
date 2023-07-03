@@ -1,0 +1,22 @@
+@import "base";
+@media (max-width: 1599.98px) {
+    @import "xxxl";
+}
+@media (max-width: 1399.98px) {
+    @import "xxl";
+}
+@media (max-width: 1199.98px) {
+    @import "xl";
+}
+@media (max-width: 991.98px) {
+    @import "lg";
+}
+@media (max-width: 767.98px) {
+    @import "md";
+}
+@media (max-width: 575.98px) {
+    @import "sm";
+}
+@media (max-width: 399.98px) {
+    @import "xs";
+}
