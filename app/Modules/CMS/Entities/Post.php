@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -83,7 +84,9 @@ class Post extends Model
 
     public function comments(): MorphMany
     {
-        return $this->morphMany(Comment::class, 'entity')->orderByDesc('created_at');
+        return $this->morphMany(Comment::class, 'entity')
+            ->where('status', CommentStatus::Approved->value)
+            ->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
