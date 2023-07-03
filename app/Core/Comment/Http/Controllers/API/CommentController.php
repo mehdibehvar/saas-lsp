@@ -62,6 +62,6 @@ class CommentController extends Controller
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
 
-        return JsonResponse::success('');
+        return JsonResponse::success(sprintf("ممنون %s عزیز، نظر شما ثبت شد", ($author?->real_name ?? $createCommentValidator->get('author_name'))));
     }
 }
