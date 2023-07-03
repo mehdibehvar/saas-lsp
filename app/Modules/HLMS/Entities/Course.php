@@ -4,9 +4,11 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,13 +25,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array $teachers
  * @property integer $price
  * @property CourseStatus $status
+ * @property boolean $is_sequential
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read User $creator
- * @property-read HasMany|Module[] $modules
- * @property-read HasMany|Subscription[] $subscriptions
+ * @property-read Collection|Module[] $modules
+ * @property-read Collection|Subscription[] $subscriptions
+ * @property-read Collection|UserSection[] $userSections
  */
 class Course extends Model
 {
@@ -41,6 +45,7 @@ class Course extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_sequential' => 'boolean',
         'teachers' => 'array',
         'status' => CourseStatus::class,
     ];
@@ -84,20 +89,58 @@ class Course extends Model
         return true;
     }
 
-    public function modules(): HasMany
-    {
-        return $this->hasMany(Module::class, 'course_id')
-            ->orderBy('order');
-    }
-
     public function getRouteKeyName()
     {
-        return request()->routeIs(['hlms.show', 'hlms.completedSection', 'hlms.toShow', 'hlms.completed']) ? 'slug' : 'id';
+        return request()->routeIs([
+            'hlms.show', 'hlms.completedSection',
+            'hlms.toShow', 'hlms.show.bookmarks',
+            'hlms.completed'
+        ]) ? 'slug' : 'id';
     }
 
     public function isUserSubscribe(int $userId)
     {
         return in_array($userId, $this->activeSubscriptions()->pluck('user_id')->toArray());
+    }
+
+    public function loadActiveRelations()
+    {
+        $this->loadMissing([
+            'modules' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+            'modules.lessons' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+            'modules.lessons.sections' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+        ]);
+    }
+
+    public function firstModule()
+    {
+        return $this->modules->where('is_active', '=', 1)
+            ->sortBy('order')->first();
+    }
+
+    public function nextModule(?Module $currentModule): ?Module
+    {
+        return $this->modules
+            ->where('order', '>', $currentModule->order ?? 0)->first();
+    }
+
+    public function previousModule(?Module $currentModule): ?Module
+    {
+        return $this->modules
+            ->where('order', '<', $currentModule->order ?? 0)
+            ->sortByDesc('order')->first();
+    }
+
+    public function modules(): HasMany
+    {
+        return $this->hasMany(Module::class, 'course_id')
+            ->orderBy('order');
     }
 
     public function subscriptions(): HasMany
@@ -118,5 +161,11 @@ class Course extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function userSections(): HasMany
+    {
+        return $this->hasMany(UserSection::class, 'course_id')
+            ->where('user_id', '=', UserService::userId());
     }
 }

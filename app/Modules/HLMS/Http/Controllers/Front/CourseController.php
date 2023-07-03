@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\HLMS\Http\Controllers;
+namespace App\Modules\HLMS\Http\Controllers\Front;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -14,14 +14,11 @@ use App\Modules\HLMS\Entities\UserSection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
-class ShowCourseController
+class CourseController
 {
     public function toShow(Course $course)
     {
-        $logs = UserSection::query()
-            ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
-            ->get();
+        $logs = $course->userSections;
 
         // If the user has visited for the first time
         if ($logs->isEmpty()) {
@@ -39,11 +36,6 @@ class ShowCourseController
             );
         }
 
-        // if the user complete the course
-        if ($course->isCompleted($logs)) {
-            return WebResponse::redirectWithParameter('hlms.completed', ['course' => $course->slug]);
-        }
-
         /* @var ?UserSection $lastLog */
         $lastLog = $logs->sortByDesc('section_id')->first();
 
@@ -59,9 +51,8 @@ class ShowCourseController
         // If the lesson completed we should show next lesson.
         $module = $lastLog->module;
         if ($module && !$module->isCompleted($logs)) {
-            /* @var Lesson $lesson */
-            $lesson = $module->lessons->where('order', '>', $lesson->order)->first();
-
+            /* @var ?Lesson $lesson */
+            $lesson = $module->nextLesson($lesson);
             if ($lesson) {
                 return WebResponse::redirectWithParameter(
                     'hlms.show',
@@ -70,9 +61,14 @@ class ShowCourseController
             }
         }
 
+        // if the user complete the course
+        if ($course->isCompleted($logs)) {
+            return WebResponse::redirectWithParameter('hlms.completed', ['course' => $course->slug]);
+        }
+
         // If the module completed we should show next module.
         /* @var Module $nextModule */
-        $nextModule = $course->modules()->where('order', '>', ($module->order ?? 0))->first();
+        $nextModule = $course->nextModule($module);
         /* @var Lesson $lesson */
         $lesson = $nextModule->lessons->first();
 
@@ -84,7 +80,8 @@ class ShowCourseController
 
     public function show(Course $course, Lesson $lesson, Request $request)
     {
-        $course->load('modules', 'modules.lessons', 'modules.lessons.sections');
+        $course->loadActiveRelations();
+
         /* @var Subscription $subscription */
         $subscription = Subscription::query()
             ->where('user_id', '=', UserService::userId())
@@ -102,40 +99,34 @@ class ShowCourseController
 
         // get current section to show user
         // It will be null if the lesson is completed
-        $currentSection = $lesson->sections()
+        $currentSection = $lesson->sections
             ->whereNotIn('id', $sections->pluck('id')->toArray())
-            ->where('is_active', '=', 1)
-            ->orderBy('order')
             ->first();
+
+        $nextSection = null;
         if ($currentSection) {
             $sections->push($currentSection);
+            $nextSection = $lesson->nextSection($currentSection);
         }
 
-        // get next section load after completed current section
-        $nextSection = $lesson->sections()
-            ->whereNotIn('id', $sections->pluck('id')->toArray())
-            ->where('is_active', '=', 1)
-            ->orderBy('order')
-            ->first();
+        $nextLesson = $lesson->module->nextLesson($lesson);
 
         if ($subscription && $currentSection) {
             UserSection::visited($course, $currentSection, $subscription, $request->ip());
         }
 
-        $logs = UserSection::query()
-            ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
-            ->get();
+        $logs = $course->userSections;
 
         return WebResponse::view(
-            'modules.hlms.course.show',
-            compact('course', 'lesson', 'sections', 'nextSection', 'logs')
+            'modules.hlms.course.front.show',
+            compact('course', 'lesson', 'sections',
+                    'nextSection', 'logs', 'nextLesson')
         );
     }
 
     public function courseCompleted(Course $course)
     {
-        return WebResponse::view('modules.hlms.course.completed', compact('course'));
+        return WebResponse::view('modules.hlms.course.front.completed', compact('course'));
     }
 
     public function completedSection(Course $course, Section $section, Request $request)
@@ -151,39 +142,35 @@ class ShowCourseController
         UserSection::completed($course, $section, $subscription, $request->ip());
 
         $lesson = $section->lesson;
-        $completedSubscriptionIds = $lesson->sections()
+        $completedSectionIds = $lesson->sections()
             ->where('is_active', '=', 1)
             ->orderBy('order')
             ->whereHas('userSections', function (Builder $query) {
                 $query->where('user_id', '=', UserService::userId())
                     ->whereNotNull('completed_at');
             })
-            ->pluck('id');
+            ->pluck('id')->toArray();
 
         // get current section to show user
         // It will be null if the lesson is completed
-        $currentSection = $lesson->sections()
-            ->whereNotIn('id', $completedSubscriptionIds->toArray())
-            ->where('is_active', '=', 1)
-            ->orderBy('order')
+        $currentSection = $lesson->sections
+            ->whereNotIn('id', $completedSectionIds)
             ->first();
 
-        // when lesson is completed redirect user to next lesson.
+        // when current lesson is completed redirect user to next lesson.
         if (!$currentSection) {
             return JsonResponse::success('', ['backUrl' => route('hlms.toShow', ['course' => $course->slug])]);
         }
 
         UserSection::visited($course, $currentSection, $subscription, $request->ip());
 
-        $nextSection = $lesson->sections()
-            ->whereNotIn('id', $completedSubscriptionIds->push($currentSection->getKey())->toArray())
-            ->where('is_active', '=', 1)
-            ->orderBy('order')
-            ->first();
-
         $html = WebResponse::viewRender(
-            'modules.hlms.course.show-partials.section-content',
-            ['section' => $currentSection, 'nextSection' => $nextSection, 'course' => $course]
+            'modules.hlms.course.front.partials.section-content',
+            [
+                'section' => $currentSection, 'course' => $course, 'logs' => $course->userSections,
+                'nextSection' => $lesson->nextSection($currentSection),
+                'nextLesson' => $lesson->module->nextLesson($lesson),
+            ]
         );
 
         return JsonResponse::success('', ['html' => $html]);

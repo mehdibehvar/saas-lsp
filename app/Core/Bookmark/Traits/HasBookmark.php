@@ -3,8 +3,12 @@
 namespace App\Core\Bookmark\Traits;
 
 use App\Core\Bookmark\Entities\Bookmark;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
+/**
+ * @property-read Collection|Bookmark[] $bookmarks
+ */
 trait HasBookmark
 {
     public function bookmarks(): MorphMany
@@ -12,8 +16,8 @@ trait HasBookmark
         return $this->morphMany(Bookmark::class, 'entity');
     }
 
-    public function hasBookmark(): bool
+    public function currentUserMarked($userId)
     {
-        return (bool) $this->bookmarks->count();
+        return $this->bookmarks()->where('user_id', '=', $userId)->first();
     }
 }

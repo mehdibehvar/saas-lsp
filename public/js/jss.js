@@ -1085,6 +1085,7 @@ const Utils = {
                     return;
                 }
                 Utils.dumpErrors(response.responseJSON.message)
+                tag.removeClass('spinner-left');
             }
         })
     },
