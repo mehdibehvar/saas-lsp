@@ -54,7 +54,8 @@ class CommentController extends Controller
                 'ip' => $createCommentValidator->get('ip'),
                 'entity_id' => $createCommentValidator->get('entity_id'),
                 'entity_type' => modules($createCommentValidator->get('entity_type'))->namespace,
-                'meta' => json_encode(['rate' => $createCommentValidator->get('rate')])
+                'meta' => json_encode(['rate' => $createCommentValidator->get('rate')]),
+                'parent_id' => $createCommentValidator->get('parent_id'),
             ]);
 
             event(new CommentCreated($comment));
