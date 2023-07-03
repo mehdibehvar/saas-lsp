@@ -40,7 +40,10 @@ class CommentController extends Controller
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
 
-        $author = User::findByCode($request->get('user_code'));
+        $author = null;
+        if ($request->has('user_code') and !is_null($request->get('user_code'))) {
+            $author = User::findByCode($request->has('user_code'));
+        }
 
         try {
             $comment = Comment::create([
