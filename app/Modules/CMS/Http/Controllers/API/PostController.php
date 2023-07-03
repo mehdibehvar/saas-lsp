@@ -52,19 +52,21 @@ class PostController extends Controller
 
     public function param(Request $request)
     {
+        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category']) ?? [];
+        $customParams = $request->get('custom_params');
+        $columns = $customParams[0]['columns'] ?? ['*'];
+
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
             ->byCategory($request->get('by_category'))
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category']) ?? []);
+            ->queryParams($exceptsColumns);
 
         if ($request->has('order-by')) {
             $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
         }
-        $customParams = $request->get('custom_params');
-        $columns = $customParams['columns'] ?? ['*'];
 
         if ($request->has('count') and is_numeric($request->get('count'))) {
-            $posts = $posts->take($request->get('count'))->get();
+            $posts = $posts->take($request->get('count'))->get($columns);
         } else {
             $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }

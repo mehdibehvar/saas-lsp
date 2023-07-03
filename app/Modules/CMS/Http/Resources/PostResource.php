@@ -23,6 +23,7 @@ class PostResource extends JsonResource
                 'commentsCount' => $this->comments->count(),
                 'comments' => $this->commentsWithChildren,
                 'author' => UserService::find($this->author_id ?? 0),
+                'is_featured' => $this->is_featured,
                 'views' => $this->views,
                 'likes' => $this->likes,
                 'dislikes' => $this->dislikes,
