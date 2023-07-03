@@ -25,7 +25,7 @@ class ServicesSettingController extends Controller
         $sentrySettingKeys = ['_env_sentry_laravel_dsn'];
 
         $settings = Setting::query()
-            ->where('module', 'platform')
+            ->where('module', 'platform.services')
             ->whereIn('key', array_merge($smsSettingKeys, $mailSettingKeys, $linkShortenerSettingKeys, $sentrySettingKeys))
             ->get();
 
@@ -33,7 +33,8 @@ class ServicesSettingController extends Controller
         $mailSettings = $settings->whereIn('key', $mailSettingKeys);
         $linkShortenerSettings = $settings->whereIn('key', $linkShortenerSettingKeys);
         $sentrySettings = $settings->whereIn('key', $sentrySettingKeys);
-        $module = 'platform';
+        $module = 'platform.services';
+
         return WebResponse::view(
             'modules.core.platform.services.list_setting',
             compact('settings', 'module', 'smsSettings', 'mailSettings', 'linkShortenerSettings', 'sentrySettings')
