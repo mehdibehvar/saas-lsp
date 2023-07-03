@@ -17,7 +17,7 @@ class CheckIfUserIsGod
      */
     public function handle(Request $request, Closure $next)
     {
-        if (UserService::user()->email != 'god@loghman.solutions') {
+        if (!user_has_position('platform_owner')) {
             abort(403);
         }
 
