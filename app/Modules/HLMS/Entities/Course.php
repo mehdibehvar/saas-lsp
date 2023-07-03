@@ -91,7 +91,11 @@ class Course extends Model
 
     public function getRouteKeyName()
     {
-        return request()->routeIs(['hlms.show', 'hlms.completedSection', 'hlms.toShow', 'hlms.completed']) ? 'slug' : 'id';
+        return request()->routeIs([
+            'hlms.show', 'hlms.completedSection',
+            'hlms.toShow', 'hlms.show.bookmarks',
+            'hlms.completed'
+        ]) ? 'slug' : 'id';
     }
 
     public function isUserSubscribe(int $userId)
@@ -102,16 +106,16 @@ class Course extends Model
     public function loadActiveRelations()
     {
         $this->loadMissing([
-                                 'modules' => function($query) {
-                                     $query->where('is_active', '=', 1);
-                                 },
-                                 'modules.lessons' => function($query) {
-                                     $query->where('is_active', '=', 1);
-                                 },
-                                 'modules.lessons.sections' => function($query) {
-                                     $query->where('is_active', '=', 1);
-                                 },
-                             ]);
+            'modules' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+            'modules.lessons' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+            'modules.lessons.sections' => function ($query) {
+                $query->where('is_active', '=', 1);
+            },
+        ]);
     }
 
     public function firstModule()

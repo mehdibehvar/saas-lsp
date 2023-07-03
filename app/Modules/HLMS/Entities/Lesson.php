@@ -5,6 +5,7 @@ namespace App\Modules\HLMS\Entities;
 use App\Core\Bookmark\Traits\HasBookmark;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,7 +29,7 @@ use Illuminate\Support\Str;
  *
  * @property-read Module $module
  * @property-read User $creator
- * @property-read HasMany|Section[] $sections
+ * @property-read Collection|Section[] $sections
  */
 class Lesson extends Model
 {

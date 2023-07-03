@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\HLMS\Http\Controllers;
+namespace App\Modules\HLMS\Http\Controllers\Front;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -14,7 +14,7 @@ use App\Modules\HLMS\Entities\UserSection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
-class ShowCourseController
+class CourseController
 {
     public function toShow(Course $course)
     {
@@ -118,7 +118,7 @@ class ShowCourseController
         $logs = $course->userSections;
 
         return WebResponse::view(
-            'modules.hlms.course.show',
+            'modules.hlms.course.front.show',
             compact('course', 'lesson', 'sections',
                     'nextSection', 'logs', 'nextLesson')
         );
@@ -126,7 +126,7 @@ class ShowCourseController
 
     public function courseCompleted(Course $course)
     {
-        return WebResponse::view('modules.hlms.course.completed', compact('course'));
+        return WebResponse::view('modules.hlms.course.front.completed', compact('course'));
     }
 
     public function completedSection(Course $course, Section $section, Request $request)
@@ -165,7 +165,7 @@ class ShowCourseController
         UserSection::visited($course, $currentSection, $subscription, $request->ip());
 
         $html = WebResponse::viewRender(
-            'modules.hlms.course.show-partials.section-content',
+            'modules.hlms.course.front.partials.section-content',
             [
                 'section' => $currentSection, 'course' => $course, 'logs' => $course->userSections,
                 'nextSection' => $lesson->nextSection($currentSection),

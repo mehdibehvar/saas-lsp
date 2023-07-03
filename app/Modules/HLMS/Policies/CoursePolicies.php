@@ -43,16 +43,16 @@ class CoursePolicies
 
     public function show(User $user, Course $course, Lesson $lesson)
     {
-        $course->loadActiveRelations();
-
         if (! $course->isUserSubscribe($user->id) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
             return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
         }
         if (!$lesson->module->is_active || !$lesson->is_published || !$lesson->is_active) {
             return AccessResponse::deny('این درس هنوز منتشر نشده است.');
         }
-        $logs = $course->userSections;
+
         if ($course->is_sequential) {
+            $course->loadActiveRelations();
+            $logs = $course->userSections;
             $currentModule = $lesson->module;
             /* @var ?Lesson $previousLesson */
             $previousLesson = $currentModule->previousLesson($lesson);
@@ -81,5 +81,14 @@ class CoursePolicies
 
         return $course->isCompleted($logs) ?
             AccessResponse::allow() : AccessResponse::deny('شما هنوز این دوره را به اتمام نرسانده اید.');
+    }
+
+    public function bookmarks(User $user, Course $course)
+    {
+        if (! $course->isUserSubscribe($user->id) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
+            return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
+        }
+
+        return AccessResponse::allow();
     }
 }
