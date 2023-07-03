@@ -164,6 +164,34 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'lms_reader']),
         ]);
 
+        // hlms
+        Position::query()->firstOrCreate(['name_en' => 'hlms_educational_manager'], [
+            'name_fa' => 'مدیر آموزش (hlms)',
+            'name_en' => 'hlms_educational_manager',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'hlms_manager', 'support_author', 'cms_author']),
+        ]);
+
+        Position::query()->firstOrCreate(['name_en' => 'hlms_coach'], [
+            'name_fa' => 'کوچ آموزش (hlms)',
+            'name_en' => 'hlms_coach',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['hlms_supervisor']),
+        ]);
+
+        Position::query()->firstOrCreate(['name_en' => 'hlms_webmaster'], [
+            'name_fa' => 'وب‌مستر آموزش (hlms)',
+            'name_en' => 'hlms_webmaster',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['hlms_webmaster']),
+        ]);
+
         // marketing
         Position::query()->firstOrCreate(['name_en' => 'marketing_manager'], [
             'name_fa' => 'مدیر مارکتینگ',

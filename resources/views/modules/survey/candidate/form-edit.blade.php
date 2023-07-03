@@ -5,6 +5,8 @@
         <v-candidate-form action-form="update"
                           :users='@json($users)'
                           :candidate='@json($candidate)'
+                          :candidate-type='@json($candidateType)'
+                          :selected-entity='@json($selectedEntity)'
         ></v-candidate-form>
     </div>
 @endsection

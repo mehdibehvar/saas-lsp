@@ -14,7 +14,7 @@
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
-            <x-widget-list />
+            <x-widget-list/>
 
             <div class="card-add-section justify-content-center py-5"
                  data-jsc="modal#widget-manager">
@@ -228,9 +228,11 @@
     </div>
 @endsection
 
-@section('modals')
-    <x-widget-manager />
-@endsection
+@if(auth()->user()->hasPosition('platform_owner'))
+    @section('modals')
+        <x-widget-manager/>
+    @endsection
+@endif
 
 @section('footer')
     @include('Script::date-picker')

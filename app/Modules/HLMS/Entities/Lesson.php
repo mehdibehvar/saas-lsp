@@ -5,6 +5,7 @@ namespace App\Modules\HLMS\Entities;
 use App\Core\Bookmark\Traits\HasBookmark;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,13 +22,14 @@ use Illuminate\Support\Str;
  * @property string $description
  * @property integer $order
  * @property boolean $is_active
+ * @property boolean $is_published
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read Module $module
  * @property-read User $creator
- * @property-read HasMany|Section[] $sections
+ * @property-read Collection|Section[] $sections
  */
 class Lesson extends Model
 {
@@ -39,6 +41,7 @@ class Lesson extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_published' => 'boolean',
     ];
 
     protected static function newFactory()
@@ -60,7 +63,7 @@ class Lesson extends Model
     public function isCompleted($logs): bool
     {
         foreach ($this->sections as $section) {
-            if (!$section->isCompleted($logs)) {
+            if (! $section->isCompleted($logs)) {
                 return false;
             }
         }
@@ -68,9 +71,23 @@ class Lesson extends Model
         return true;
     }
 
-    public function hrefId()
+    public function nextSection(?Section $section): ?Section
     {
-        return Str::lower(Str::replace(' ', '_', $this->name_en));
+        $nextSection = $this->sections
+            ->where('order', '>', $section->order ?? 0)->first();
+        if ($nextSection) {
+            return $nextSection;
+        }
+        $nextLesson = $section->lesson->module->nextLesson($section->lesson);
+
+        return $nextLesson?->sections->first();
+    }
+
+    public function previousSection(?Section $section): ?Section
+    {
+        return $this->sections
+            ->where('order', '<', $section->order ?? 0)
+            ->orderByDesc('order')->first();
     }
 
     public function module(): BelongsTo

@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="<?= asset('img/demo/avatar').'/'.FAKER('avatar') ?>"
+            <img class="avatar lg" src="{{ Gravatar::get($user?->email) }}"
                  alt="{{ $user->real_name }}">
             <div class="list-col">
                 <span class="title">{{ $user->real_name }}</span>

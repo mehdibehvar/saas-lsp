@@ -14,6 +14,7 @@ class LessonValidator extends EntityValidator
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',
             'is_active' => 'nullable|in:on',
+            'is_published' => 'nullable|in:on',
         ];
     }
 }

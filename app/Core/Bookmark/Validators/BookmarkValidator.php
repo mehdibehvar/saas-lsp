@@ -3,6 +3,7 @@
 namespace App\Core\Bookmark\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use Exception;
 
 class BookmarkValidator extends EntityValidator
 {
@@ -11,6 +12,7 @@ class BookmarkValidator extends EntityValidator
         return [
             'entity_type' => 'required|string',
             'entity_id' => 'required|numeric',
+            'note' => 'nullable|string',
         ];
     }
 
@@ -26,7 +28,7 @@ class BookmarkValidator extends EntityValidator
         }
         try {
             $entity = $entityType::query()->find($entityId);
-        }catch (\Exception $e) {
+        }catch (Exception $e) {
             $this->setError('موجودیت مورد نظر یافت نشد!');
 
             return true;

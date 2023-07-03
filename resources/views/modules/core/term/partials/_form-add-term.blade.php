@@ -27,7 +27,7 @@
                 <label>انتخاب والد</label>
                 <select name="parent_id" id="">
                     <option value="">پدر</option>
-                    @foreach($allTerms as $term)
+                    @foreach($terms as $term)
                         <option value="{{ $term->id }}">{{ $term->name_fa }} - {{ $term->name_en }}</option>
                     @endforeach
                 </select>
