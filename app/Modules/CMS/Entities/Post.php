@@ -83,7 +83,7 @@ class Post extends Model
 
     public function comments(): MorphMany
     {
-        return $this->morphMany(Comment::class, 'entity');
+        return $this->morphMany(Comment::class, 'entity')->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
