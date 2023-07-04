@@ -162,5 +162,22 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'دامنه کوتاه شده',
             'value' => null,
         ]);
+        // Video Streaming Service
+        Setting::query()->firstOrCreate(['key' => '_env_video_streaming_provider'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'type' => SettingType::Select,
+            'title' => 'سرویس دهنده استریم ویدیو',
+            'options' => ['kavimo' => 'کاویمو', 'arvan' => 'ابر آروان'],
+            'value' => 'kavimo',
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_video_streaming_api_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید api سرویس دهنده ویدیو',
+            'value' => null,
+        ]);
     }
 }
