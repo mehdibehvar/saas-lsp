@@ -76,7 +76,7 @@
                                     </div>
 
                                     <div class="col-md-1">
-                                        @if(!is_null($product->banner_url))
+                                        @if(!empty($product->banner_url))
                                             <a class="btn-success w-100 sm" target="_blank"
                                                href="{{ $product->banner_url }}">دانلود</a>
                                         @else
@@ -132,7 +132,7 @@
                                     </div>
 
                                     <div class="col-md-1">
-                                        @if(!is_null($product->intro_video))
+                                        @if(!empty($product->intro_video))
                                             <a class="btn-success w-100 sm" target="_blank"
                                                href="{{ $product->intro_video }}">دانلود</a>
                                         @else
@@ -140,7 +140,7 @@
                                             </button>
                                         @endif
                                     </div>
-                                    @if(!is_null($product->intro_video))
+                                    @if(!empty($product->intro_video))
                                         <div>
                                             <video controls class="img-fluid" width="100%" height="100%"
                                                    src="{{ $product?->intro_video }}" type="video/mp4"></video>
