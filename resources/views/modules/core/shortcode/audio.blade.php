@@ -1,5 +1,5 @@
 @php(extract($attributes))
 
-<audio class='{{ $class ?? '' }}' controls style='width: {{ $width ?? '' }}; border-radius: 15px;'>
+<audio class='{{ $class ?? '' }}' controls style='{{ isset($width) ? "width:$width" : '' }};{{ isset($height) ? "height:$height" : '' }}'>
     <source src="{{ $url }}" type='audio/mpeg'>
 </audio>

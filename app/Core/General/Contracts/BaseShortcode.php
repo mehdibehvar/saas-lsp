@@ -12,9 +12,7 @@ abstract class BaseShortcode
 
     public function parseContent(): array
     {
-        $content = $this->data[5];
-
-        return array_filter(explode('\n', $content));
+        return $this->data[5];
     }
 
     public function attributes(): array
