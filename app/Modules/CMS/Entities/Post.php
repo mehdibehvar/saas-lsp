@@ -180,7 +180,11 @@ class Post extends Model
     {
         $comments->each(function ($comment) {
             $user = User::find($comment->author_id);
-            $comment->avatar_url = $user?->avatar_url ?? asset('img/gravatar.jpeg');
+            if (!is_null($user)) {
+                $comment->avatar_url = $user->avatar_url;
+            } else {
+                $comment->avatar_url = asset('img/gravatar.jpeg');
+            }
 
             $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
             if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
