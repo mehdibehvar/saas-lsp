@@ -19,7 +19,8 @@
     </div>
 
     <div class="col-12">
-        <textarea name="content" class="editor">{!! $section->content ?? '' !!}</textarea>
+        <textarea name="content" class="editor" data-ei="{{ $section->id ?? '' }}"
+                  data-et="{{ base64_encode(\App\Modules\HLMS\Entities\Section::class) }}">{!! $section->content ?? '' !!}</textarea>
     </div>
 
     <div class="col-12 mt-3">
