@@ -140,6 +140,12 @@
                                             </button>
                                         @endif
                                     </div>
+                                    @if(!is_null($product->intro_video))
+                                        <div>
+                                            <video controls class="img-fluid" width="100%" height="100%"
+                                                   src="{{ $product?->intro_video }}" type="video/mp4"></video>
+                                        </div>
+                                    @endif
                                 </div>
 
                             </div>
