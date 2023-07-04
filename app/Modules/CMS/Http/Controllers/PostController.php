@@ -17,6 +17,7 @@ use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostDeleted;
 use App\Modules\CMS\Events\PostPublished;
 use App\Modules\CMS\Events\PostUpdated;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -185,6 +186,11 @@ class PostController extends Controller
             $post->attachments()->attach($attachmentThumbnail);
         }
 
+        $published_at = $post->published_at;
+        if ($post->status->value != PostStatus::Published->value and $request->get('status') == PostStatus::Published->value) {
+            $published_at = now();
+            event(new PostPublished($post));
+        }
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
             $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
             $returnHtml = ['html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>$text</div>"];
@@ -193,7 +199,10 @@ class PostController extends Controller
         $post->update(
             array_merge(
                 $request->all(),
-                ['thumbnail' => $thumbnailFullUrl ?? $post->thumbnail]
+                [
+                    'thumbnail' => $thumbnailFullUrl ?? $post->thumbnail,
+                    'published_at' => $published_at
+                ]
             )
         );
 
@@ -204,8 +213,6 @@ class PostController extends Controller
         }
 
         event(new PostUpdated($post));
-
-        if ($post->status->value == 'published') event(new PostPublished($post));
 
         // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);

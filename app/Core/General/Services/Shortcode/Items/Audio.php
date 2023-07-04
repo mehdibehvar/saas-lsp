@@ -12,8 +12,7 @@ class Audio extends BaseShortcode
     public function toHml()
     {
         $attributes = $this->attributes();
-        $urls = $this->parseContent();
-        $url = $urls[0];
+        $url = $this->parseContent();
 
         return WebResponse::viewRender(
             'modules.core.shortcode.audio',

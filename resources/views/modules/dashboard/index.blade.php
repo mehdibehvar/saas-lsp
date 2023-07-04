@@ -27,40 +27,76 @@
 
             <section class="transparent" data-jsc="tabs">
                 <ul class="classic-tabs mt-5 mb-4">
-                    <li class="item">دوره‌های من</li>
+                    <li class="item active">دوره‌های من</li>
                     <li class="item">پیشرفت من</li>
                     <li class="item">مدارک (الزامی)</li>
                     <li class="item">تقویم من</li>
-                    <li class="item active">دوره‌های من</li>
                 </ul>
-                <div class="classic-card tab-content">
-                    <div class="header">
-                        اطلاعیه ها
-                    </div>
-                    <ul class="classic-accordions">
-                        @for($i=0;$i<=10;$i++)
-                            @php
-                                $title = 'ماژول '.PERSIAN_NUMBER(rand(1,10)).'، ددلاین بخش '.PERSIAN_NUMBER(rand(1,10)).'، '.FAKER('date').'، ساعت '.PERSIAN_NUMBER(rand(1,24)).':۰۰';
-                            @endphp
-                            <li class="classic-accordion">
-                                <div class="header">
-                                    <i class="icon {{ $i % 2 == 0 ? 'si-bell' : '' }}"></i>
-                                    <div class="text">
-                                        <span class="title">{{ $title }}</span>
-                                        <small class="subtitle">جمعه ساعت ۱۰ صبح</small>
+                <div class="tab-content active d-flex flex-column">
+                    <div class="classic-card mb-4">
+                        <div class="header">
+                            اطلاعیه ها
+                        </div>
+                        <ul class="classic-accordions classic-overflow-scroll">
+                            @for($i=0;$i<=10;$i++)
+                                @php
+                                    $title = 'ماژول '.PERSIAN_NUMBER(rand(1,10)).'، ددلاین بخش '.PERSIAN_NUMBER(rand(1,10)).'، '.FAKER('date').'، ساعت '.PERSIAN_NUMBER(rand(1,24)).':۰۰';
+                                @endphp
+                                <li class="classic-accordion">
+                                    <div class="header">
+                                        <i class="icon {{ $i % 2 == 0 ? 'si-bell' : '' }}"></i>
+                                        <div class="text">
+                                            <span class="title">{{ $title }}</span>
+                                            <small class="subtitle">جمعه ساعت ۱۰ صبح</small>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="content">
+                                    <div class="content">
                                     <span class="title">
                                         {{ 'این یک یادآور برای '.$title }}
                                     </span>
-                                    <p class="paragraph">
-                                        ماژول ها باید در مهلت های مربوطه تکمیل شوند. در حالی که شما انعطاف زیادی برای کار بر روی ماژول ها در زمان خود خواهید داشت، ما بسیار قاطع هستیم که تمام کارها در یک ماژول معین باید تا مهلت آن تکمیل شود. اگر این مهلت ها را رعایت نکنید، واجد شرایط دریافت گواهی پایان دوره در دوره نخواهید بود. لطفاً برای اطلاعات دقیق مهلت، برگه تقویم را مرور کنید.
-                                    </p>
+                                        <p class="paragraph">
+                                            ماژول ها باید در مهلت های مربوطه تکمیل شوند. در حالی که شما انعطاف زیادی برای کار بر روی ماژول ها در زمان خود خواهید داشت، ما بسیار قاطع هستیم که تمام کارها در یک ماژول معین باید تا مهلت آن تکمیل شود. اگر این مهلت ها را رعایت نکنید، واجد شرایط دریافت گواهی پایان دوره در دوره نخواهید بود. لطفاً برای اطلاعات دقیق مهلت، برگه تقویم را مرور کنید.
+                                        </p>
+                                    </div>
+                                </li>
+                            @endfor
+                        </ul>
+                    </div>
+                    <div class="row mt-5">
+                        @for($i=1;$i<=3;$i++)
+                            <div class="col-lg-3">
+                                <div class="classic-card p-0 gap-0">
+                                    <div class="header with-padding truncate">
+                                        <span class="title">{{ FAKER('course') }}</span>
+                                    </div>
+                                    <div class="content pt-0">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <a href="#" class="btn w-100" style="--btn-border: var(--secondary);--btn-color: var(--secondary)">سرفصل‌ها</a>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <a href="#" class="btn-primary w-100">ادامه</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <section class="bg-secondary-85 no-header mt-2 border-radius-0">
+                                        <div class="content padding-x bg-secondary-85 mb-neg-10">
+                                            <span class="title text-white padding-bottom fw-500">میزان پیشرفت من</span>
+                                            <div class="progress xl bg-white">
+                                                <span style="width: 57%" class="border-radius-0">۵۷٪</span>
+                                            </div>
+                                        </div>
+                                        <div class="content padding-x pt-0 bg-secondary-85">
+                                            <span class="title text-white padding-bottom fw-500">میانگین پیشرفت دانش‌پذیران</span>
+                                            <div class="progress xl bg-white">
+                                                <span style="width: 78%" class="border-radius-0">۷۸٪</span>
+                                            </div>
+                                        </div>
+                                    </section>
                                 </div>
-                            </li>
+                            </div>
                         @endfor
-                    </ul>
+                    </div>
                 </div>
                 <div class="classic-card p-0 gap-0 tab-content">
                     <div class="header lg with-padding bg-secondary-5">اجرای استراتژی</div>
@@ -190,43 +226,6 @@
                 </div>
                 <div class="classic-card tab-content">
                     <img src="{{ asset('img/demo/calendar.png') }}" alt="" class="w-100 padding-top">
-                </div>
-                <div class="tab-content active">
-                    <div class="row">
-                        @for($i=1;$i<=3;$i++)
-                            <div class="col-lg-3">
-                                <div class="classic-card p-0 gap-0">
-                                    <div class="header with-padding truncate">
-                                        <span class="title">{{ FAKER('course') }}</span>
-                                    </div>
-                                    <div class="content pt-0">
-                                        <div class="row">
-                                            <div class="col-lg-6">
-                                                <a href="#" class="btn w-100" style="--btn-border: var(--secondary);--btn-color: var(--secondary)">سرفصل‌ها</a>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <a href="#" class="btn-primary w-100">ادامه</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <section class="bg-secondary-85 no-header mt-2 border-radius-0">
-                                        <div class="content padding-x bg-secondary-85 mb-neg-10">
-                                            <span class="title text-white padding-bottom fw-500">میزان پیشرفت من</span>
-                                            <div class="progress xl bg-white">
-                                                <span style="width: 57%" class="border-radius-0">۵۷٪</span>
-                                            </div>
-                                        </div>
-                                        <div class="content padding-x pt-0 bg-secondary-85">
-                                            <span class="title text-white padding-bottom fw-500">میانگین پیشرفت دانش‌پذیران</span>
-                                            <div class="progress xl bg-white">
-                                                <span style="width: 78%" class="border-radius-0">۷۸٪</span>
-                                            </div>
-                                        </div>
-                                    </section>
-                                </div>
-                            </div>
-                            @endfor
-                    </div>
                 </div>
             </section>
         </section>
