@@ -4,7 +4,11 @@ namespace App\Core\General\Services\Kavimo;
 
 class KavimoService
 {
-    const API_KEY = 'pRLrb2Ir44XSYDoVRGsQm6JFKKdbzw6Y';
+
+    public static function api_key()
+    {
+        return config('services.video_streaming.api_key');
+    }
 
     public static function auth()
     {
@@ -127,7 +131,7 @@ class KavimoService
     public static function request($http_verb, $uri, $data = [])
     {
         $uri = trim($uri, '/');
-        $endpoint = "https://stream.7learn.com/api/v1/$uri/?access-token=" . self::API_KEY;
+        $endpoint = "https://stream.7learn.com/api/v1/$uri/?access-token=" . self::api_key();
         $crl = curl_init();
 
         curl_setopt($crl, CURLOPT_URL, $endpoint);

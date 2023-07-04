@@ -37,7 +37,6 @@ class UserController extends Controller
     public function list(Request $request)
     {
         $usersFilter = new UsersFilter();
-//        $usersFilter->with(['enrollments.product']);
 
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
 
@@ -187,6 +186,11 @@ class UserController extends Controller
         $updateMobileDirectlyValidator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));
+
+        if (user_has_position('platform_owner', $user)) {
+            return JsonResponse::badRequest('امکان تغییر شماره موبایل این کاربر وجود ندارد');
+        }
+
         $user->mobile = $updateMobileDirectlyValidator->get('mobile');
         $user->verifyMobile();
         $user->save();
@@ -199,6 +203,11 @@ class UserController extends Controller
         $updatePasswordDirectly = UpdatePasswordDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updatePasswordDirectly->get('user_id'));
+
+        if (user_has_position('platform_owner', $user)) {
+            return JsonResponse::badRequest('امکان تغییر رمز عبور این کاربر وجود ندارد');
+        }
+
         $user->password = Hash::make($updatePasswordDirectly->get('password'));
         $user->save();
 
@@ -210,6 +219,11 @@ class UserController extends Controller
         $updateEmailDirectly = UpdateEmailDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updateEmailDirectly->get('user_id'));
+
+        if (user_has_position('platform_owner', $user)) {
+            return JsonResponse::badRequest('امکان تغییر ایمیل این کاربر وجود ندارد');
+        }
+
         $user->email = $updateEmailDirectly->get('email');
         $user->verifyEmail();
         $user->save();

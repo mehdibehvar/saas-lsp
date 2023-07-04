@@ -36,6 +36,7 @@ class CommentController extends Controller
 
     public function create(Request $request)
     {
+        //TODO: Must not be able to reply another replye
         $createCommentValidator = CreateCommentValidator::fromRequest($request->all());
         if ($createCommentValidator->hasErrors() or $createCommentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
