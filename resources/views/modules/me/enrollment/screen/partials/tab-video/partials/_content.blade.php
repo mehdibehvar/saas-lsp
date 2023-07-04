@@ -5,11 +5,12 @@
                 تکمیل شده
                 <i class="si-check-circle d-none d-sm-flex"></i>
             </div>
-            @else
-            <form method="post" action="{{ route('me.enrollment.complete-item', [$product->id, $item->id]) }}" class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
+        @else
+            <form method="post" action="{{ route('me.enrollment.complete-item', [$product->id, $item->id]) }}"
+                  class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 @method('put')
-                <button type="submit" class="btn-outline-primary">
+                <button type="submit" class="btn-outline-primary sm">
                     تکمیل جلسه
                     <i class="si-check-r d-none d-sm-flex"></i>
                 </button>
@@ -17,16 +18,18 @@
         @endif
     </div>
     <div class="col-6 d-flex justify-content-end">
-        @if(!is_null($item->prev()))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->prev()->id]) }}" class="btn sm transparent light pe-0 ps-2 ps-sm-4" data-tooltip="{{ $item->prev()->title }}">
-                <i class="si-chevron-right-r d-none d-sm-flex"></i>
-                جلسه قبل
-            </a>
-        @endif
         @if(!is_null($item->next()))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->next()->id]) }}" class="btn sm transparent light ps-0 pe-2 pe-sm-4" data-tooltip="{{ $item->next()->title }}">
+            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->next()->id]) }}"
+               class="btn sm transparent light  pe-0 ps-2 pe-sm-4" data-tooltip="{{ $item->next()->title }}">
                 جلسه بعد
                 <i class="si-chevron-left-r d-none d-sm-flex"></i>
+            </a>
+        @endif
+        @if(!is_null($item->prev()))
+            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->prev()->id]) }}"
+               class="btn sm transparent light  ps-0 pe-2  ps-sm-4" data-tooltip="{{ $item->prev()->title }}">
+                <i class="si-chevron-right-r d-none d-sm-flex"></i>
+                جلسه قبل
             </a>
         @endif
     </div>
