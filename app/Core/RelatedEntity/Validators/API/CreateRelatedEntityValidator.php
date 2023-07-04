@@ -15,4 +15,15 @@ class CreateRelatedEntityValidator extends EntityValidator
             'related_entity_ids' => 'required|array',
         ];
     }
+
+    public function hasCustomError(): bool
+    {
+        if (!modules($this->requestData['entity_type'])) {
+            $this->setError('entity type وجود ندارد');
+
+            return true;
+        }
+
+        return false;
+    }
 }

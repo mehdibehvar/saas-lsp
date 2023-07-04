@@ -27,17 +27,29 @@ class RelatedEntity extends Model
 
     public static function new(string $entityType, int $entityId, string $relatedEntity, array $relatedEntityIds): self
     {
-        $entity = Platform::where('namespace', $relatedEntity)->first();
+        $entity = modules($relatedEntity);
         if (!$entity) {
             throw RelatedEntityApplicationException::entityTypeDoesNotExists();
         }
 
-        $relatedEntity = new self();
-        $relatedEntity->entity_type = $entityType;
-        $relatedEntity->entity_id = $entityId;
-        $relatedEntity->related_entities = [$entity->slug => $relatedEntityIds];
+        $existEntity = self::query()
+            ->where('entity_type', modules($entityType)->namespace)
+            ->where('entity_id', $entityId)
+            ->first();
 
-        return $relatedEntity;
+
+        if ($existEntity) {
+            $existEntity->updateRelatedEntity(modules($relatedEntity)->namespace, $relatedEntityIds);
+
+            return $existEntity;
+        } else {
+            $relatedEntity = new self();
+            $relatedEntity->entity_type = modules($entityType)->namespace;
+            $relatedEntity->entity_id = $entityId;
+            $relatedEntity->related_entities = [$entity->slug => $relatedEntityIds];
+
+            return $relatedEntity;
+        }
     }
 
     public static function findByEntityTypeAndEntityId(string $entityType, int $entityId): self
@@ -51,8 +63,7 @@ class RelatedEntity extends Model
         if (!$entity) {
             throw RelatedEntityApplicationException::entityTypeDoesNotExists();
         }
-
-        $relatedEntities = $this->related_entities;
+        $relatedEntities = json_decode($this->attributes['related_entities'] ?? '', true) ?? [];
 
         $relatedEntities[$entity->slug] = $relatedEntityIds;
 
@@ -61,13 +72,17 @@ class RelatedEntity extends Model
         return $this;
     }
 
-    public function getRelatedEntitiesAttribute()
+    public function getRelatedEntitiesObjectsAttribute()
     {
-        $relatedEntities = $this->related_entities;
+        $relatedEntities = json_decode($this->attributes['related_entities'] ?? '', true) ?? [];
 
-        foreach ($relatedEntities as $relatedEntity) {
-
+        $entities = [];
+        foreach ($relatedEntities as $entity => $relatedEntity) {
+            $model =  Platform::where('slug', $entity)->where('type', 'entity')->first()->namespace;
+            $entities[$entity] = $model::findMany($relatedEntity);
         }
+
+        return $entities;
     }
 
 }

@@ -11,7 +11,10 @@ class RelatedEntityController
 {
     public function store(Request $request)
     {
-        $createRelatedEntityValidator = CreateRelatedEntityValidator::validateOrFail($request->all());
+        $createRelatedEntityValidator = CreateRelatedEntityValidator::fromRequest($request->all());
+        if ($createRelatedEntityValidator->hasErrors() or $createRelatedEntityValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($createRelatedEntityValidator->errorsForApi()[0]);
+        }
 
         try {
             RelatedEntity::new(
@@ -43,9 +46,8 @@ class RelatedEntityController
             return JsonResponse::unprocessableEntity('entity does not exists');
         }
 
-
         $relatedEntity = RelatedEntity::findByEntityTypeAndEntityId($entity->namespace, $request->get('entity_id'));
 
-
+        return JsonResponse::success('', $relatedEntity->related_entities_objects);
     }
 }
