@@ -3,6 +3,7 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\General\Services\EntityMap\Facades\EntityMap;
+use App\Core\General\Services\Kavimo\KavimoService;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\File;
@@ -175,5 +176,23 @@ class Attachment extends Model
         }
 
         return "$minutes دقیقه";
+    }
+
+    public function getFullUrlAttribute(): string
+    {
+        return config('filesystems.disks.uploader.base_url') . $this->attributes['url'];
+    }
+
+    public function getStreamEmbedScriptAttribute(): ?string
+    {
+        $mediaId = $this->attributes['stream_id'];
+        if (!is_null($mediaId)) {
+            $kavimoMedia = KavimoService::get_media($mediaId);
+            if ($kavimoMedia->progress->ready_to_play) {
+                return $kavimoMedia->embed_script;
+            }
+            return null;
+        }
+        return null;
     }
 }
