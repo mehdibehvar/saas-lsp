@@ -24,7 +24,8 @@
                     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
                         @if(! empty($subModuleSlug))
-                            <div class="line-separator {{ $loop->first ? 'first' : '' }}">{{ $modules[$subModuleSlug] ?? '' }}</div>
+                            <div
+                                class="line-separator {{ $loop->first ? 'first' : '' }}">{{ $modules[$subModuleSlug] ?? '' }}</div>
                         @endif
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
@@ -33,7 +34,7 @@
                                 </div>
                                 @if($setting->type->isText() || $setting->type->isNumber() || $setting->type->isEmail())
                                     <div
-                                            class="col-sm-{{ $setting->type == 'number' ? '2' : '4' }}">
+                                        class="col-sm-{{ $setting->type == 'number' ? '2' : '4' }}">
                                         <div class="input">
                                             <input type="{{ $setting->type }}" name="{{ $setting->key }}"
                                                    value="{{ $setting->value }}" placeholder="{{ $setting->title }}"
@@ -60,13 +61,14 @@
                                 @elseif($setting->type->isSelect())
                                     <div class="col-sm-4">
                                         <select
-                                                class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
-                                                {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
+                                            class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
+                                            {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
                                             @if($setting->options)
                                                 @foreach($setting->options as $key => $value)
                                                     @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
-                                                    <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
+                                                    <option
+                                                        value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
                                                 @endforeach
                                             @endif
                                         </select>
@@ -121,9 +123,23 @@
                                             {{ $setting->title }}
                                         </label>
                                     </div>
+                                @elseif($setting->type->isEnum() && isset($setting->payload->namespace) && method_exists($setting->payload->namespace, 'cases'))
+                                    <div class="col-sm-4">
+                                        <select class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
+                                                {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
+                                                name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
+                                            <option>انتخاب کنید ...</option>
+                                            @foreach($setting->payload->namespace::cases() as $case)
+                                                @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($case->value, json_decode($setting->value, true)) : $case->value == $setting->value)
+                                                <option
+                                                    value="{{ $case->value }}" {{ $isSelected ? 'selected' : '' }}>{{ method_exists($case, 'toPersian') ? $case->toPersian() : $case->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 @endif
                                 @if($setting->description)
-                                    <div class="col-sm-4 {{ strlen($setting->description) == strlen(utf8_decode($setting->description)) ? 'ltr' : '' }}">
+                                    <div
+                                        class="col-sm-4 {{ strlen($setting->description) == strlen(utf8_decode($setting->description)) ? 'ltr' : '' }}">
                                         <p class="fs-14 text-secondary-85">{!! $setting->description !!}</p>
                                     </div>
                                 @endif

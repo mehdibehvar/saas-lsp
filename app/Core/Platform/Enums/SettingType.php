@@ -16,6 +16,7 @@ enum SettingType: string
     case CheckBox = 'checkbox';
     case Email = 'email';
     case File = 'file';
+    case Enum = 'enum';
 
     public function toPersian(): string
     {
@@ -31,6 +32,7 @@ enum SettingType: string
             self::CheckBox => 'چک باکس',
             self::Email => 'ایمیل',
             self::File => 'فایل',
+            self::Enum => 'اینام',
         };
     }
 
@@ -87,6 +89,11 @@ enum SettingType: string
     public function isFile()
     {
         return $this == self::File;
+    }
+
+    public function isEnum()
+    {
+        return $this == self::Enum;
     }
 
     public static function list(): array
