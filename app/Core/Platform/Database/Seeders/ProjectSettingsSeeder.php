@@ -130,9 +130,9 @@ class ProjectSettingsSeeder extends Seeder
         Setting::query()->firstOrCreate(['key' => 'default_position'], [
             'module' => 'platform',
             'hidden' => 1,
-            'type' => SettingType::Select,
+            'type' => SettingType::Entity,
             'title' => 'نقش کاربری پیشفرض',
-            'options' => Position::getForSelect(),
+            'payload' => ['entity' => Position::class, 'method' => 'getForSelect'],
             'value' => "user",
         ]);
         Setting::query()->firstOrCreate(['key' => 'username_label'], [
