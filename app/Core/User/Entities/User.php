@@ -205,6 +205,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
+    public function hasPosition($positionName)
+    {
+        return $this->position && $this->position->name_en == $positionName;
+    }
+
     /*Scopes*/
     public function scopeAdmins($query)
     {

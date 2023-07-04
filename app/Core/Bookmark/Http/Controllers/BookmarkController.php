@@ -13,7 +13,7 @@ class BookmarkController
     public function mark(Request $request)
     {
         $validator = BookmarkValidator::validateOrFail($request->all());
-        $data = $validator->only(['entity_id', 'entity_type']);
+        $data = $validator->only(['entity_id', 'entity_type', 'note']);
 
         Bookmark::withTrashed()
             ->updateOrCreate([
@@ -22,7 +22,7 @@ class BookmarkController
                 'user_id' => UserService::userId(),
             ], [
                 'ip' => $request->ip(),
-                'note' => $request->get('note'),
+                'note' => $data['note'],
                 'deleted_at' => null
             ]);
 
@@ -32,6 +32,15 @@ class BookmarkController
     public function unmark(Bookmark $bookmark)
     {
         $bookmark->delete();
+
+        return JsonResponse::success('آیتم مورد نظر از لیست بوکمارک حذف شد.');
+    }
+
+    public function update(Bookmark $bookmark, Request $request)
+    {
+        $request->validate(['note' => 'nullable|string']);
+        $bookmark->note = $request->get('note');
+        $bookmark->save();
 
         return JsonResponse::success('آیتم مورد نظر از لیست بوکمارک حذف شد.');
     }

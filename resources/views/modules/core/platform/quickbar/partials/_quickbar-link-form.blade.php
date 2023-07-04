@@ -16,7 +16,7 @@
                                 @continue
                             @endif
                             @isset($item['sub_module'])
-                                @if(! modules($item['sub_module'])->is_active)
+                                @if(! modules($item['sub_module'])?->is_active)
                                     @continue
                                 @endif
                             @endif

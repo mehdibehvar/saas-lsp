@@ -1,6 +1,7 @@
 @include('layouts.header')
-<body class="dash-base {{ request()->routeIs('hlms.show') ? 'sidebar-expanded' : '' }}">
-<x-quickbar-links />
+<body
+    class="dash-base {{ request()->routeIs(['hlms.show','me.enrollment.screen']) ? 'sidebar-expanded' : '' }}">
+<x-quickbar-links/>
 <div class="dash-screen">
     @include('layouts.navbar')
     @include('layouts.sidebar')

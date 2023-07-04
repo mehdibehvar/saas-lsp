@@ -5,6 +5,7 @@ namespace App\Core\Comment\Http\Controllers\API;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Events\CommentCreated;
+use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -40,24 +41,30 @@ class CommentController extends Controller
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
 
-        $authorId = User::findByEmail($request->get('author_email'))?->id;
+        $author = null;
+        if ($request->has('user_code') and !is_null($request->get('user_code'))) {
+            $author = User::findByCode($request->has('user_code'));
+        }
 
         try {
             $comment = Comment::create([
-                'author_name' => $createCommentValidator->get('author_name'),
-                'author_email' => $createCommentValidator->get('author_email'),
+                'author_name' => $author?->real_name ?? $createCommentValidator->get('author_name'),
+                'author_email' => $author?->email ?? $createCommentValidator->get('author_email'),
                 'content' => $createCommentValidator->get('content'),
-                'author_id' => $authorId,
+                'author_id' => $author?->id ?? null,
                 'ip' => $createCommentValidator->get('ip'),
                 'entity_id' => $createCommentValidator->get('entity_id'),
-                'entity_type' => modules($createCommentValidator->get('entity_type'))->namespace
+                'entity_type' => modules($createCommentValidator->get('entity_type'))->namespace,
+                'meta' => json_encode(['rate' => $createCommentValidator->get('rate')]),
+                'parent_id' => $createCommentValidator->get('parent_id'),
             ]);
 
             event(new CommentCreated($comment));
+            event(new RateIsGiven($comment));
         } catch (\Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
 
-        return JsonResponse::success('');
+        return JsonResponse::success(sprintf("ممنون %s عزیز، نظر شما ثبت شد", ($author?->real_name ?? $createCommentValidator->get('author_name'))));
     }
 }
