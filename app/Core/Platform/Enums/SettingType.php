@@ -17,6 +17,7 @@ enum SettingType: string
     case Email = 'email';
     case File = 'file';
     case Enum = 'enum';
+    case Entity = 'entity';
 
     public function toPersian(): string
     {
@@ -33,6 +34,7 @@ enum SettingType: string
             self::Email => 'ایمیل',
             self::File => 'فایل',
             self::Enum => 'اینام',
+            self::Entity => 'موجودیت',
         };
     }
 
@@ -94,6 +96,11 @@ enum SettingType: string
     public function isEnum()
     {
         return $this == self::Enum;
+    }
+
+    public function isEntity()
+    {
+        return $this == self::Entity;
     }
 
     public static function list(): array
