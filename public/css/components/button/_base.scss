@@ -49,6 +49,10 @@
         }
     }
 
+    &.rounded{
+        border-radius: 50px;
+    }
+
     &.transparent {
         --btn-bg: transparent !important;
         --btn-bg-hover: transparent !important;

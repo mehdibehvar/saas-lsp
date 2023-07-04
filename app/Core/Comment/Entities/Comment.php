@@ -48,6 +48,12 @@ class Comment extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    public function getRateAttribute()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['rate'] ?? null;
+    }
 
     public function getProfileImageAttribute()
     {

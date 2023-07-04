@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\ModuleFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Course $course
  * @property-read User $creator
- * @property-read HasMany|Lesson[] $lessons
+ * @property-read Collection|Lesson[] $lessons
  */
 class Module extends Model
 {
@@ -60,12 +61,37 @@ class Module extends Model
     public function isCompleted($logs): bool
     {
         foreach ($this->lessons as $lesson) {
-            if (!$lesson->isCompleted($logs)) {
+            if (! $lesson->isCompleted($logs)) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    public function firstLesson()
+    {
+        return $this->lessons->where('is_active', '=', 1)
+            ->sortBy('order')->first();
+    }
+
+    public function nextLesson(?Lesson $lesson): ?Lesson
+    {
+        $nextLesson = $this->lessons
+            ->where('order', '>', $lesson->order ?? 0)->first();
+        if ($nextLesson) {
+            return $nextLesson;
+        }
+        $nextModule = $lesson->module->course->nextModule($lesson->module);
+
+        return $nextModule?->lessons->first();
+    }
+
+    public function previousLesson(?Lesson $lesson): ?Lesson
+    {
+        return $this->lessons
+            ->where('order', '<', $lesson->order ?? 0)
+            ->sortByDesc('order')->first();
     }
 
     public function course(): BelongsTo

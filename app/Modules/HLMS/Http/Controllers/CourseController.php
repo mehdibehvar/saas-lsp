@@ -46,7 +46,7 @@ class CourseController
     {
         $validator = CourseValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'slug', 'name_en', 'name_fa',
+            'slug', 'name_en', 'name_fa', 'is_sequential',
             'description', 'teachers', 'price', 'status',
         ]);
 
@@ -58,6 +58,7 @@ class CourseController
         $course->teachers = $data['teachers'] ?? null;
         $course->price = $data['price'];
         $course->status = $data['status'];
+        $course->is_sequential = isset($data['is_sequential']);
         $course->save();
 
         return JsonResponse::success('دوره مورد نظر با موفقیت ذخیره شد.');

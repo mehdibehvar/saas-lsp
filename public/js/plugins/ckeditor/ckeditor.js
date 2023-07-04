@@ -23,7 +23,9 @@ class CKEditorUploadAdapter {
 
                 await this.storeAttachment({
                     file: response.data.data,
-                    title: file.name
+                    title: file.name,
+                    entity_type: this.options.entity_type,
+                    entity_id: this.options.entity_id,
                 }).then(null, function () {
                     reject('اطلاعات فایل ذخیره نشد!')
                 });
@@ -38,8 +40,6 @@ class CKEditorUploadAdapter {
             let formData = new FormData();
             formData.append('file', file);
             formData.append('api_key', this.options.uploaderApiKey)
-            formData.append('entity_type', this.options.entity_type)
-            formData.append('entity_id', this.options.entity_id)
 
             $.ajax({
                 url: this.options.uploaderUrl + '/process.php',

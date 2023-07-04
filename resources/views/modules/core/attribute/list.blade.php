@@ -8,12 +8,22 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                <div class="col-10 d-flex align-items-center">
-                    @include('Component::search-box', ['parent_class' => 'position-relative search-js','input_class' => ''])
-                </div>
-                <div class="col-lg-2 col-sm-2 col-2 me-auto">
-                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
+            <div class="header p-0 card-info sticky-header">
+                <a class="item active">
+                    <i class="icon si-filter-2"></i>
+                    <div class="text">
+                        <span class="title">
+                            ویژگی‌های
+                            {{ $category->name_fa }}
+                        </span>
+                    </div>
+                </a>
+                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                <div class="col-lg-2 col-sm-2 col-2 px-2">
+                    <a class="btn-success w-100 sm" href="#" data-jsc="modal#createCommunity">
+                        <i class="icon si-plus-square-r"></i>
+                        افزودن ویژگی
+                        </a>
                 </div>
             </div>
             <div class="content">
@@ -23,7 +33,9 @@
                             @relativeInclude('partials._attribute-item', ['attribute' => $attribute])
                         @endforeach
                     @else
+                    <span class="mt-5">
                         آیتمی یافت نشد!
+                    </span>
                     @endif
                 </div>
             </div>

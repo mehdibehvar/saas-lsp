@@ -1,7 +1,9 @@
 @extends('layouts.base')
 @section('title', 'داشبورد منتور')
 @section('breadcrumb')
-    @include('layouts.partials._dashboard-menu')
+    @component('Component::breadcrumbs', ['withoutDashboard'=>true])
+        @slot('items', ['داشبورد منتور'])
+    @endcomponent
 @endsection
 @section('content')
     <div class="dash-content p-stable">

@@ -13,6 +13,7 @@ class CreateCommentValidator extends EntityValidator
         $validStatus = collect(CommentStatus::cases())->pluck('value')->toArray();
         return [
             'author_id' => ['nullable', Rule::exists('users', 'id')],
+            'user_code' => ['nullable', Rule::exists('users', 'code')],
             'author_email' => 'required|email',
             'author_name' => 'required|min:3',
             'content' => 'required',
@@ -20,6 +21,7 @@ class CreateCommentValidator extends EntityValidator
             'status' => ['nullable', Rule::in($validStatus)],
             'parent_id' => ['nullable', Rule::exists('core_comments', 'id')],
             'ip' => 'nullable|ipv4',
+            'rate' => 'nullable|numeric|min:0|max:5',
         ];
     }
 }

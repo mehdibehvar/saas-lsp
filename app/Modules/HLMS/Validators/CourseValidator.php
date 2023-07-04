@@ -21,6 +21,7 @@ class CourseValidator extends EntityValidator
             'teachers.*' => 'numeric|exists:users,id',
             'price' => 'nullable|numeric',
             'status' => 'required|in:'.implode(',', array_column(CourseStatus::cases(), 'value')),
+            'is_sequential' => 'nullable|in:on',
         ];
     }
 }

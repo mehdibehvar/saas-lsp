@@ -42,9 +42,19 @@
     <div class="col-12">
         <textarea name="description" rows="3" placeholder="توضیحات">{!! $course->description ?? '' !!}</textarea>
     </div>
-    <div class="col-12 d-flex">
-        <button type="submit" class="btn-primary px-5 me-auto">ذخیره
-            <i class="si-arrow-left-r"></i>
-        </button>
+    <div class="col-12 mt-4">
+        <div class="row d-flex align-items-center">
+            <div class="col-sm-8">
+                <label>
+                    <input class="switch" type="checkbox" name="is_sequential" {{ !isset($course) || $course->is_sequential ? 'checked' : '' }}>
+                    حتما درس ها به ترتیب مشاهده شوند
+                </label>
+            </div>
+            <div class="col-4 d-flex">
+                <button type="submit" class="btn-primary px-5 me-auto">ذخیره
+                    <i class="si-arrow-left-r"></i>
+                </button>
+            </div>
+        </div>
     </div>
 </form>

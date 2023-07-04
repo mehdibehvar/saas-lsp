@@ -16,7 +16,7 @@
         </a>
     @endforeach
 </div>
-@if(!is_null($chapter->prev()) || !is_null($chapter->next()))
+@if(isset($chapter) and (!is_null($chapter->prev()) || !is_null($chapter->next())))
     <div class="d-flex bg-primary-15 padding-x py-1 py-sm-2 py-md-3 flex-row justify-content-between w-100">
         @if(!is_null($chapter->prev()))
             <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->prev()->id,$item->id]) }}" class="btn sm transparent ms-auto pe-0" data-tooltip="{{ $chapter->prev()->title }}">
