@@ -53,11 +53,15 @@
                                     <small class="subtitle">google</small>
                                 </div>
                             </div>
-                            <a href="{{ route('core.user.login-as', $user->id) }}"
-                               class="row-icon btn-circle sm si-user-arrow-right"
-                               title="ورود به اکانت {{ $user->real_name }}"></a>
-                            <span class="row-icon btn-circle sm si-shield-check"  data-jsc="footer.collapse-content-role"></span>
-                            <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content-info"></span>
+                            @if(!user_has_position('platform_owner', $user))
+                                <a href="{{ route('core.user.login-as', $user->id) }}"
+                                   class="row-icon btn-circle sm si-user-arrow-right"
+                                   title="ورود به اکانت {{ $user->real_name }}"></a>
+                            @endif
+                            <span class="row-icon btn-circle sm si-shield-check"
+                                  data-jsc="footer.collapse-content-role"></span>
+                            <span class="row-icon btn-circle sm si-edit-3"
+                                  data-jsc="footer.collapse-content-info"></span>
                         </div>
                         {{--                    active--}}
                         <div class="footer">
@@ -111,7 +115,8 @@
                             </div>
                         </div>
                         <div class="footer collapse-content-role">
-                            <form class="card-inline row ajax-form" method="post" action="{{ route('core.user.update-position') }}" data-jsc="ajax-form">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-position') }}" data-jsc="ajax-form">
                                 <p>صرفا برای کارمندان سازمان نقشی غیر از نقش کاربر عادی را تعریف میکنید</p>
 
                                 @csrf
@@ -136,7 +141,8 @@
                         </div>
 
                         <div class="footer collapse-content-info">
-                            <form class="card-inline row ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}" data-jsc="ajax-form">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-mobile-directly') }}" data-jsc="ajax-form">
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -158,7 +164,8 @@
                                         و پیامکی برای شما ارسال نماید.</p>
                                 </div>
                             </form>
-                            <form class="card-inline row ajax-form" method="post" action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -192,7 +199,8 @@
                                         از فرم های زیر تغیر دهید:</p>
                                 </div>
                             </form>
-                            <form class="card-inline row ajax-form" method="post" action="{{ route('core.user.update-email-directly') }}" data-jsc="ajax-form">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-email-directly') }}" data-jsc="ajax-form">
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">

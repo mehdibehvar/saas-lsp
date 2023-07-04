@@ -37,7 +37,6 @@ class UserController extends Controller
     public function list(Request $request)
     {
         $usersFilter = new UsersFilter();
-//        $usersFilter->with(['enrollments.product']);
 
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
 
