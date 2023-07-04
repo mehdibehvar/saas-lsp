@@ -57,4 +57,9 @@ return [
 //        'url' => 'https://s.madamcakes.com',
         'url' => 'https://storage.7learn.com',
     ],
+
+    'video_streaming' => [
+        'provider' => env('video_streaming_provider', 'kavimo'),
+        'api_key' => env('video_streaming_api_key')
+    ]
 ];

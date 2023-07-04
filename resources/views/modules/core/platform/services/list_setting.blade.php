@@ -22,6 +22,12 @@
                     </div>
                 </div>
                 <div class="tab item">
+                    <i class="icon si-video-library"></i>
+                    <div class="text">
+                        <span class="title">سرویس‌دهنده ویدیو</span>
+                    </div>
+                </div>
+                <div class="tab item">
                     <i class="icon si-link-1-r"></i>
                     <div class="text">
                         <span class="title">کوتاه کننده لینک</span>
@@ -44,6 +50,12 @@
                 @relativeInclude('partials._settings_render', [
                     'module' => $module,
                     'settings' => $mailSettings
+                ])
+            </div>
+            <div class="content padding tab-content">
+                @relativeInclude('partials._settings_render', [
+                    'module' => $module,
+                    'settings' => $videoStreamingSettings
                 ])
             </div>
             <div class="content padding tab-content">
