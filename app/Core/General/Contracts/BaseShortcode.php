@@ -10,7 +10,7 @@ abstract class BaseShortcode
 
     abstract public function toHml();
 
-    public function parseContent(): array
+    public function parseContent()
     {
         return $this->data[5];
     }
