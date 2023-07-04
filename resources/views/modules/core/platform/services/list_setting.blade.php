@@ -28,7 +28,7 @@
                     </div>
                 </div>
                 <div class="tab item">
-                    <i class="icon si-link-1-r"></i>
+                    <i class="icon si-cut"></i>
                     <div class="text">
                         <span class="title">کوتاه کننده لینک</span>
                     </div>
