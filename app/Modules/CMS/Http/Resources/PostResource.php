@@ -18,6 +18,7 @@ class PostResource extends JsonResource
         return array_merge(
             $this->resource->toArray(),
             [
+                'content' => do_shortcode($this->content),
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->count(),
