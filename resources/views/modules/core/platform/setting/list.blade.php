@@ -136,6 +136,20 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                @elseif($setting->type->isEntity() && isset($setting->payload->entity) &&
+                                         isset($setting->payload->method) && method_exists($setting->payload->entity, $setting->payload->method))
+                                    <div class="col-sm-4">
+                                        <select class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
+                                                {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
+                                                name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
+                                            <option>انتخاب کنید ...</option>
+                                            @foreach($setting->payload->entity::{$setting->payload->method}() as $value => $label)
+                                                @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($value, json_decode($setting->value, true)) : $value == $setting->value)
+                                                <option
+                                                    value="{{ $value }}" {{ $isSelected ? 'selected' : '' }}>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 @endif
                                 @if($setting->description)
                                     <div
