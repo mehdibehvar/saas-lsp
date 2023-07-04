@@ -20,49 +20,6 @@
                         <div class="col-lg-10 padding-y">
                             @include("modules.survey.list.partials._errors")
                             <div class="row">
-                                @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->toInt())
-                                    <div class="col-xl-4">
-                                        <div class="input-group">
-                                            <label>درصد قبولی</label>
-                                            <input type="number" name="quiz_success_percent"
-                                                   value="{{$survey->quiz_success_percent}}">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-5">
-                                        <div class="input-group">
-                                            <label>حداکثر زمان پاسخدهی</label>
-                                            <input type="number" name="max_answer_time"
-                                                   value="{{$survey->max_answer_time}}">
-                                            <label class="min-w-fit">دقیقه</label>
-                                        </div>
-                                    </div>
-                                @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
-                                    <div class="col-xl-4">
-                                        <div class="input-group">
-                                            <label>تعداد پیشنهادات</label>
-                                            <input type="number" name="max_recommendations"
-                                                   value="{{$survey->max_recommendations}}">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-8">
-                                        <div class="input-group">
-                                            <label>تعداد کاندید های قابل انتخاب توسط کاربر</label>
-                                            <input type="number" name="max_selected_candidates"
-                                                   value="{{$survey->max_selected_candidates}}">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>تاخیر در نمایش کاندیدا</label>
-                                            <input type="number" name="delay_show_candidate"
-                                                   value="{{$survey->delay_show_candidate}}">
-                                            <label class="min-w-fit">ساعت</label>
-                                        </div>
-                                    </div>
-                                @endif
-                                <div class="col-12">
-                                    <div class="line-separator first empty"></div>
-                                </div>
                                 <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>عنوان</label>
@@ -95,19 +52,38 @@
                                         </div>
                                     </div>
                                 @endisset
-                                <div class="col-lg-6">
-                                    <div class="input-group">
-                                        <label>نحوه نمایش</label>
-                                        <select name="show_type">
-                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
-                                                <option
-                                                    @if($surveyShowType->value == $survey->show_type) selected="selected"
-                                                    @endif
-                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
-                                            @endforeach
-                                        </select></div>
-                                </div>
-                                <div class="col-lg-6">
+                                @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->toInt())
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>درصد قبولی آزمون</label>
+                                            <input type="number" name="quiz_success_percent"
+                                                   value="{{$survey->quiz_success_percent}}">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>حداکثر زمان پاسخدهی (دقیقه)</label>
+                                            <input type="number" name="max_answer_time"
+                                                   value="{{$survey->max_answer_time}}">
+                                        </div>
+                                    </div>
+                                @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>تعداد پیشنهادات</label>
+                                            <input type="number" name="max_recommendations"
+                                                   value="{{$survey->max_recommendations}}">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>تاخیر در نمایش کاندیدا (دقیقه)</label>
+                                            <input type="number" name="delay_show_candidate"
+                                                   value="{{$survey->delay_show_candidate}}">
+                                        </div>
+                                    </div>
+                                @endif
+                                <div class="col-lg-12">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
                                         <input value="{{$survey->banner}}" type="text" name="banner" id="banner_file"
@@ -116,15 +92,15 @@
                                            target="_blank"></a>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
+                                <div class="col-lg-12">
                                     <div class="input-group">
-                                        <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" multiple class="select2">
-                                            @foreach($roles as $role)
-                                                <option
-                                                    {{ in_array($role->name_en, is_null($survey->allowed_roles)?[]:$survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_en }}</option>
-                                            @endforeach
-                                        </select>
+                                        <label>فعال در بازه زمانی</label>
+                                        <input value="{{$survey->starts_at->format('Y-m-d H:i:s')}}" type="text"
+                                               name="starts_at"
+                                               class="datepicker-start ltr">
+                                        <label class="min-w-fit">تا</label>
+                                        <input value="{{$survey->ends_at->format('Y-m-d H:i:s')}}" type="text" name="ends_at"
+                                               class="datepicker-end ltr">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
@@ -138,16 +114,27 @@
                                             @endforeach
                                         </select></div>
                                 </div>
-
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label>فعال در بازه زمانی</label>
-                                        <input value="{{$survey->starts_at->format('Y-m-d')}}" type="text"
-                                               name="starts_at"
-                                               class="datepicker ltr">
-                                        <label class="min-w-fit">تا</label>
-                                        <input value="{{$survey->ends_at->format('Y-m-d')}}" type="text" name="ends_at"
-                                               class="datepicker ltr">
+                                        <label>نحوه نمایش</label>
+                                        <select name="show_type">
+                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
+                                                <option
+                                                    @if($surveyShowType->value == $survey->show_type) selected="selected"
+                                                    @endif
+                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
+                                            @endforeach
+                                        </select></div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="input-group">
+                                        <label>فعال برای نقش‌های</label>
+                                        <select name="allowed_roles[]" id="" multiple class="select2">
+                                            @foreach($roles as $role)
+                                                <option
+                                                    {{ in_array($role->name_en, is_null($survey->allowed_roles)?[]:$survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-12 mt-4">
