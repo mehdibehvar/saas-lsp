@@ -1,8 +1,15 @@
 <div class="list-row">
     <div class="content">
-        <div class="list-col md">
-            <a class="text-primary" href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $bookmark->entity->id]) }}">{{ $bookmark->entity->name_fa }}</a>
+        <div class="list-col md flex-row align-items-center">
+            <span>{{ $bookmark->entity->name_fa }}</span>
+            <a class="text-primary si-external-link-r me-auto fs-20 fw-700" target="_blank"
+               href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $bookmark->entity->id]) }}"></a>
         </div>
+
+        <div class="list-col md">
+            <span>{{ $bookmark->entity->module->name_fa }}</span>
+        </div>
+
         <div class="scrollable">
             <div class="list-col full">{{ $bookmark->note }}</div>
         </div>
