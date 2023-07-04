@@ -26,3 +26,7 @@
         </section>
     </div>
 @endsection
+
+@section('modals')
+    @include('Component::action-modal')
+@endsection
