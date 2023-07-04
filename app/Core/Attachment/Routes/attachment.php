@@ -12,7 +12,7 @@ Route::prefix('core/file-manager')
             ->name('list');
 
         Route::post('add', [AttachmentController::class, 'createOrUpdate'])
-            ->ca n('create', Attachment::class)
+            ->can('create', Attachment::class)
             ->name('store');
 
         Route::get('{attachment}/edit', [AttachmentController::class, 'edit'])
