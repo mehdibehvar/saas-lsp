@@ -6,6 +6,7 @@ use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
+use App\Modules\HLMS\Http\Controllers\EnrollmentController;
 use App\Modules\HLMS\Http\Controllers\Front\BookmarkCourseController;
 use App\Modules\HLMS\Http\Controllers\Front\CourseController as FrontCourseController;
 use App\Modules\HLMS\Http\Controllers\HlmsAnswersController;
@@ -95,7 +96,7 @@ Route::prefix('hlms/section')
 Route::prefix('hlms/subscription')
     ->name('hlms.subscription.')
     ->group(function () {
-        Route::get('list', [SubscriptionController::class, 'list'])
+        Route::get('list', [EnrollmentController::class, 'list'])
             ->can('viewAny', Subscription::class)
             ->name('list');
 
@@ -103,12 +104,12 @@ Route::prefix('hlms/subscription')
             ->can('viewAny', Subscription::class)
             ->name('getForSelect');
 
-        Route::post('add', [SubscriptionController::class, 'createOrUpdate'])
+        Route::post('add', [EnrollmentController::class, 'createOrUpdate'])
             ->can('create', Subscription::class)
             ->name('store');
 
-        Route::post('{subscription}/edit', [SubscriptionController::class, 'createOrUpdate'])
-            ->can('update', 'subscription')
+        Route::post('{enrollment}/edit', [EnrollmentController::class, 'createOrUpdate'])
+//            ->can('update', 'enrollment')
             ->name('update');
 
         Route::post('{subscription}/delete', [SubscriptionController::class, 'delete'])

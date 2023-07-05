@@ -10,7 +10,7 @@ use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Filters\SubscriptionFilter;
-use App\Modules\HLMS\Validators\SubscriptionValidator;
+use App\Modules\HLMS\Validators\EnrollmentValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -48,7 +48,7 @@ class SubscriptionController
 
     public function createOrUpdate(Request $request, Subscription $subscription)
     {
-        $validator = SubscriptionValidator::validateOrFail($request->all());
+        $validator = EnrollmentValidator::validateOrFail($request->all());
         $data = $validator->only([
             'created_by', 'user_id', 'course_id', 'expires_at',
             'pay_amount', 'payload', 'is_active',
