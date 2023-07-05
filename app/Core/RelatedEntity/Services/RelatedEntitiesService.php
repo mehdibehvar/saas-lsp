@@ -20,7 +20,7 @@ class RelatedEntitiesService
         $relatedEntities = $relatedEntityService->getRelatedEntities($entity);
 
         $updateFrequencyNumber = $relatedEntityService->getRelatedContentsUpdateFrequencyNumberFromSetting();
-        if (!empty($relatedEntities->toArray()) and rand(1, 1000) > $updateFrequencyNumber) {
+        if (!empty($relatedEntities?->toArray()) and rand(1, 1000) > $updateFrequencyNumber) {
             return;
         }
 
