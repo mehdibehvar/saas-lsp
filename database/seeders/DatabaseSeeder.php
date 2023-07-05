@@ -28,6 +28,7 @@ use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\Marketing\Database\Seeders\MarketingDatabaseSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
+use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
 use App\Modules\Survey\Database\Seeders\SurveySeeder;
@@ -72,6 +73,7 @@ class DatabaseSeeder extends Seeder
             MarketingDatabaseSeeder::class,
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
+            GatewaySeeder::class,
         ]);
     }
 }
