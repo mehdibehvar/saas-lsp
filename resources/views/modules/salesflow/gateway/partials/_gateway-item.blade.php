@@ -10,7 +10,7 @@
         <div class="list-col md {{ $gateway->is_active ? 'text-success' : 'text-danger' }}">{{ $gateway->is_active ? 'فعال' : 'غیرفعال' }}</div>
         <div class="d-flex align-items-center">
             @if(! $gateway->is_default)
-                <span class="row-icon btn-circle sm si-check-circle" data-jsc="modal#action-modal"
+                <span class="row-icon btn-circle sm si-check-circle" data-jsc="modal#action-modal" data-tooltip="تنظیم به عنوان درگاه پیشفرض"
                       data-modal='{"action":"{{ route('salesflow.gateway.selectDefault', $gateway->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این درگاه را به عنوان درگاه پیشفرض انتخاب کنید؟","btn":"ذخیره"}'></span>
             @else
                 <i class="row-icon btn-circle sm si-check-circle text-success"></i>
@@ -22,7 +22,7 @@
     </div>
     <div class="footer edit-form" style="display: none;">
         <div class="mt-3">
-            <h4 class="mb-3">ویرایش کدتخفیف</h4>
+            <h4 class="mb-3">ویرایش درگاه</h4>
             @relativeInclude('form', ['gateway' => $gateway])
         </div>
     </div>

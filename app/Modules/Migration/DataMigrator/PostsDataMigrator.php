@@ -2,8 +2,9 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\Term\Entities\Term;
+use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Enums\PostType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -42,6 +43,8 @@ class PostsDataMigrator extends Command
 
                 $this->persistDataToNewSchema($post);
 
+                $this->insertTermsForPost($post);
+
                 $progressBar->advance();
             }
         });
@@ -60,8 +63,50 @@ class PostsDataMigrator extends Command
             'thumbnail' => $this->getThumbnail($post->ID),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
             'published_at' => $post->post_date,
+            'deadline' => $post->post_date,
+            'meta' => json_encode([
+                'is_featured' => false,
+            ]),
+            'created_at' => $post->post_date,
             'updated_at' => $post->post_modified,
         ];
+    }
+
+    public function insertTermsForPost($post)
+    {
+        $termTaxonomyIds = DB::connection('migration_source_db')
+            ->table('lo7l_term_relationships')
+            ->where('object_id', $post['id'])
+            ->pluck('term_taxonomy_id')
+            ->toArray();
+
+        $termIds = DB::connection('migration_source_db')
+            ->table('lo7l_term_taxonomy')
+            ->whereIn('term_taxonomy_id', $termTaxonomyIds)
+            ->whereIn('taxonomy', ['post_tag', 'category'])
+            ->pluck('term_id')
+            ->toArray();
+
+        $terms = DB::connection('migration_source_db')
+            ->table('lo7l_terms')
+            ->whereIn('term_id', $termIds)
+            ->get();
+
+        foreach ($terms as $term) {
+            $fromTermTable = Term::where('slug', $term->slug)->first();
+            if (is_null($fromTermTable)) {
+                return;
+            }
+
+            DB::table('termmables')
+                ->insert([
+                    'entity_type' => Post::class,
+                    'entity_id' => $post['id'],
+                    'term_id' => $fromTermTable->id,
+                    'term_type' => $fromTermTable->type,
+                    'is_main' => ($fromTermTable->type == 'category') ? 1 : 0,
+                ]);
+        }
     }
 
     public function persistDataToNewSchema($post): void
@@ -85,12 +130,10 @@ class PostsDataMigrator extends Command
 
     private function getThumbnail($postId)
     {
-//        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
-
         $attachment = DB::connection('migration_source_db')->table('lo7l_posts')
             ->where('post_parent', $postId)
             ->where('post_type', 'attachment')
-            ->orderByDesc('ID')
+            ->orderBy('ID', 'asc')
             ->first();
 
         if (is_null($attachment)) {
