@@ -34,6 +34,7 @@ class EnrollmentController extends Controller
         $enrollments = $enrollmentFilter->
         with($apiDto->getWith())
             ->cloneQuery()
+            ->whereNull('refunded_at')
             ->find($id);
 
         return JsonResponse::success('', ($enrollments?->toArray() ?? []));

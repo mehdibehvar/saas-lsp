@@ -91,6 +91,19 @@ class Topic extends Model implements HasAttachmentContract
         return $this->replies->count();
     }
 
+    public function getUriAttribute()
+    {
+        $uri = '';
+        $firstCommunity = $this->community;
+        $uri .= sprintf("/%s/", $firstCommunity->slug);
+
+        if (!is_null($firstCommunity->parent)) {
+            $uri = '/' . $firstCommunity->parent->slug . $uri;
+        }
+
+        return $uri . $this->id . '-' . $this->attributes['slug'];
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
@@ -115,7 +128,6 @@ class Topic extends Model implements HasAttachmentContract
     {
         return $this->belongsTo(User::class, 'resolved_by');
     }
-
 
     public function markAsReplied(Reply $reply): self
     {

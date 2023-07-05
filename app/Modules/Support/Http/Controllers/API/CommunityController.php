@@ -3,22 +3,46 @@
 namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
+use App\Modules\Support\Services\CommunityService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Support\Str;
 
 class CommunityController extends Controller
 {
+    public function rich(Request $request)
+    {
+        $communityService = new CommunityService();
+
+        $methods = $request->get('methods');
+
+        if (is_null($methods)) {
+            return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
+        }
+
+        foreach ($methods as $methodName => $methodArgs) {
+            if (method_exists($communityService, Str::camel($methodArgs))) {
+                $communityService->{Str::camel($methodArgs)}();
+            }
+
+            if (method_exists($communityService, Str::camel($methodName))) {
+                $communityService->{Str::camel($methodName)}(json_decode($methodArgs, true));
+            }
+        }
+
+        return JsonResponse::success('', $communityService->result());
+    }
+
     public function list(Request $request)
     {
         $communities = (new CommunitiesFilter)
+            ->withCount($request->get('withCount'))
+            ->with($request->get('with'))
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
             ->get()
@@ -102,6 +126,9 @@ class CommunityController extends Controller
                 ->paginate(($request->get('per_page') ?? config('pagination.default_per_page')), ['*'], 'page', $request->get('page'));
         }
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
 
         return JsonResponse::success('', $topics->toArray());
     }
@@ -141,23 +168,20 @@ class CommunityController extends Controller
             ->take(5)
             ->get();
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', $topics->toArray());
     }
 
     public function randomUsers(Request $request)
     {
-        $randomActiveCommunityUsers = Reply::query()
-            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
-            ->join('users', 'users.id', '=', 'support_replies.replier_id')
-            ->selectRaw('users.real_name, users.display_name, users.avatar_url, users.slug')
-            ->whereNotNull('support_topics.community_id')
-            ->whereNotNull('users.avatar_url')
-            ->inRandomOrder()
-            ->take(($request->get('users_count') ?? 5))
-            ->groupBy('users.id')
-            ->get()
-            ->toArray();
+        $communityService = new CommunityService();
+        $communityService->randomUsers([
+            'users_count' => $request->get('users_count') ?? 5,
+        ]);
 
-        return JsonResponse::success('', $randomActiveCommunityUsers);
+        return JsonResponse::success('', $communityService->result());
     }
 }

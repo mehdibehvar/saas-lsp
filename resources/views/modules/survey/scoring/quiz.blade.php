@@ -11,7 +11,9 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="{{route('survey.scoring.update',$survey->id)}}">
+            <form class="content" novalidate
+                  data-jsc="ajax-form" data-after-success="replace"
+                  method="post" action="{{route('survey.scoring.update',$survey->id)}}">
                 @csrf
                 @forelse($survey->itemsByScore()->get() as $item)
                     @relativeInclude('partials._quiz-item',$item)

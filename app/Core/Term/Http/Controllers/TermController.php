@@ -4,6 +4,7 @@ namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
 use App\Core\Term\Events\TermCreated;
 use App\Core\Term\Events\TermDeleted;
 use App\Core\Term\Events\TermUpdated;
@@ -25,30 +26,25 @@ class TermController extends Controller
         if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module')))
             abort(401);
 
-        $paginateTerms = (new TermFilter)
-            ->byType($request->get('type'))
-            ->byModule($request->get('module'))
+        $module = $request->get('type') == TermType::Tag->value ? '' : $request->get('module');
+
+        $terms = (new TermFilter)
+            ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'parent_id', 'slug'])
             ->search($request->get('s'))
-            ->with(['posts', 'term'])
-            ->latest()
-            ->paginate();
+            ->byType($request->get('type'))
+            ->with(['terms', 'term'])
+            ->byModule($module)
+            ->latest();
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
-                'terms' => $paginateTerms,
+                'terms' => $terms->get(),
             ]);
         }
 
-        $allTerms = (new TermFilter)
-            ->select(['id', 'name_en', 'name_fa', 'type'])
-            ->byType($request->get('type'))
-            ->byModule($request->get('module'))
-            ->latest()
-            ->get();
+        $terms = $terms->isParent()->get();
 
-        $modules = TermModule::cases();
-
-        return WebResponse::view('modules.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
+        return WebResponse::view('modules.core.term.list', compact('terms'));
     }
 
     public function create(Request $request)

@@ -2,37 +2,83 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
-use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
-use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
+use App\Modules\HLMS\Entities\Course as HLMSCourse;
+use App\Modules\LMS\Product\Entities\Product as LSMProduct;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
+use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
+use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CartController extends Controller
 {
-    public function list(Request $request)
+    public function screen()
     {
-        $apiDto = APIDTO::fromRequest($request);
-        $carts = $apiDto->filterInstance(new CartFilter());
+        /* @var Cart $cart */
+        $cart = Cart::query()
+            ->with('coupon')
+            ->where('user_id', '=', UserService::userId())
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
+            ->orderBy('created_at', 'DESC')
+            ->first();
 
-        if ($request->has('order_by')) {
-            $carts = $carts->orderBy('id', $request->get('order_by'));
-        }
+        $items = CartItem::query()
+            ->with(['coupon'])
+            ->where('cart_id', '=', $cart->id)
+            ->get();
 
-        $carts = $carts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $items->where('entity_type', '=', LSMProduct::class)
+            ->load(['entity' => function ($query) {
+                $query->select('id','slug','title','price','meta')->withCount('items');
+            }]);
 
-        return JsonResponse::success('', ($carts?->toArray() ?? []));
+        $items->where('entity_type', '=', HLMSCourse::class)
+            ->load('entity:id,slug,name_fa,name_en,description,price');
+
+        // TODO: add Shop product to cart
+
+        $data = array_merge($cart->toArray(), ['items' => $items->toArray()]);
+
+        return JsonResponse::success('', $data);
     }
 
-    public function find(Request $request, $id)
+    public function addItem(Request $request)
     {
-        $apiDTO = APIDTO::fromRequest($request);
-        $cartFilter = new CartFilter();
-        $cart = $cartFilter
-            ->with($apiDTO->getWith())
-            ->cloneQuery()
-            ->find($id);
+        $validator = AddToCartValidator::fromRequest($request->all());
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
 
-        return JsonResponse::success('', ($cart?->toArray() ?? []));
+        $et = base64_decode($request->get('entity_type'));
+        $ei = $request->get('entity_id');
+        $ip = $request->get('ip');
+        $user = UserService::user();
+
+        $entity = $et::query()->find($ei);
+        $response = Gate::inspect('add', [Cart::class, $entity]);
+        if ($response->denied()) {
+            return JsonResponse::unprocessableEntity($response->message());
+        }
+
+        $cart = Cart::init($user, $ip);
+        $cartItem = CartItem::newItem($cart, $entity);
+
+        event(new AddedItemToCart($cart, $cartItem, $user));
+
+        return JsonResponse::success('آیتم مورد نظر به سبد افزوده شد.');
+    }
+
+    public function deleteItem(CartItem $cartItem)
+    {
+        $cartItem->delete();
+        event(new CartItemDeleted($cartItem, $cartItem->cart, UserService::user()));
+
+        return JsonResponse::success('آیتم مورد نظر حذف شد.');
     }
 }

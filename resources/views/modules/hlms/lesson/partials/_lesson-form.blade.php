@@ -26,10 +26,15 @@
     <div class="col-12 mt-4">
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
-                <label>
+                <label class="ms-3">
                     <input class="switch" type="checkbox"
                            name="is_active" {{ isset($lesson) && $lesson->is_active ? 'checked' : '' }}>
                     وضعیت فعال
+                </label>
+                <label>
+                    <input class="switch" type="checkbox"
+                           name="is_published" {{ isset($lesson) && $lesson->is_published ? 'checked' : '' }}>
+                    منتشر شده
                 </label>
             </div>
             <div class="col-4 d-flex">

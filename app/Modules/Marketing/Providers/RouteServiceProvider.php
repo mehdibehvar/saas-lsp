@@ -24,7 +24,8 @@ class RouteServiceProvider extends ServiceProvider
     {
         $routes = [
             'Routes/web.php',
-            'Banner/Routes/web.php'
+            'Banner/Routes/web.php',
+            'Seo/Routes/web.php',
         ];
         foreach ($routes as $route)
             Route::middleware('web')
@@ -35,7 +36,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api')
             ->middleware('api')
-            ->group(module_path('Marketing', '/Routes/api.php'));
+            ->group(module_path('Marketing', '/Routes/web.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

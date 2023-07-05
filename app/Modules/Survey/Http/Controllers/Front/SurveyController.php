@@ -25,7 +25,7 @@ class SurveyController extends Controller
             $surveyItemType = SurveyItemType::englishList();
             return WebResponse::view('pages.survey.form', get_defined_vars());
         }
-        $survey->load('itemsSortByOrd.options');
+        $survey->load(['itemsSortByOrd.options', 'candidates']);
         return SurveyResource::make($survey);
     }
 
@@ -49,11 +49,15 @@ class SurveyController extends Controller
     public function next(Request $request, $slug)
     {
         $survey = Survey::active($slug)->firstOrFail();
-        //$user = auth()->user();
-        $user = User::first();
+        $user = null;
+        if (auth()->check()) {
+            $user = auth()->user();
+        } else if ($request->filled('uid')) {
+            $user = User::where('code', $request->get('uid'))->first();
+        }
         $answersheet = SurveyAnswersheet::firstOrNew([
             'survey_id' => $survey->id,
-            'user_id' => $user->id,
+            'user_id' => $user?->id,
         ], [
             'last_answer_at' => now(),
             'starts_at' => now(),

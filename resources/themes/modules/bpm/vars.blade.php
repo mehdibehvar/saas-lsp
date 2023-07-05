@@ -11,13 +11,15 @@
 
 @if(!empty($workflow->vars))
 
-    <form action="{{ route('bpm.workflow.tasks.vars.save', $workflow->id) }}" method="post">
+    <form action="{{ route('bpms.workflow.tasks.vars.save', $workflow->id) }}" method="post">
         @method('post')
         @csrf
         @foreach($workflow->vars as $var)
             <div>
                 <label for="{{$var['name']}}">{{ $var['name_fa'] }}</label>
-                <input type="{{ \App\Modules\BPM\Enums\VarType::from($var['type'])->toHtmlInputType()  }}" name="{{ $var['name'] }}" id="{{$var['name']}}">
+                <input type="{{ \BPM\Shared\Enums\VarType::from($var['type'])->toHtmlInputType()  }}"
+                       name="{{ $var['name'] }}"
+                       id="{{$var['name']}}">
             </div>
             <br>
         @endforeach

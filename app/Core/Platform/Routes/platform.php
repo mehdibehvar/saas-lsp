@@ -1,16 +1,17 @@
 <?php
 
 use App\Core\Platform\Entities\Theme;
+use App\Core\Platform\Http\Controllers\ServicesSettingController;
 use App\Core\Platform\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
 use App\Core\Platform\Http\Controllers\SettingController;
 
-Route::get('core/setting/{module}', [SettingController::class, 'list'])
+Route::middleware('is.god')->get('core/setting/{module}', [SettingController::class, 'list'])
     ->name('core.setting');
 
-Route::prefix('platform/setting')
+Route::middleware('is.god')->prefix('platform/setting')
     ->name('platform.setting.')
     ->group(function () {
         Route::get('manage', [SettingController::class, 'management'])
@@ -30,7 +31,7 @@ Route::prefix('platform/setting')
             ->name('flush');
     });
 
-Route::prefix('platform/theme')
+Route::middleware('is.god')->prefix('platform/theme')
     ->name('platform.theme.')
     ->group(function () {
         Route::get('list', [ThemeController::class, 'list'])
@@ -64,7 +65,7 @@ Route::prefix('platform/theme')
             ->name('delete');
     });
 
-Route::prefix('platform/module')
+Route::middleware('is.god')->prefix('platform/module')
     ->name('platform.module.')
     ->group(function () {
 
@@ -80,6 +81,9 @@ Route::prefix('platform/module')
             ->name('delete');
     });
 
-Route::prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
+Route::middleware('is.god')->prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
     Route::get('manage', [MonitoringController::class, 'management'])->name('management');
 });
+
+Route::middleware('is.god')->get('platform/services/setting', [ServicesSettingController::class, 'list'])
+    ->name('platform.services.setting');

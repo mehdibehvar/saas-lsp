@@ -28,7 +28,7 @@
             </div>
         </div>
         <span class="title d-none d-xl-flex fs-14 {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
-        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>
+{{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
         @if($cart->payments->count() > 0)
             <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card"></span>
         @endif

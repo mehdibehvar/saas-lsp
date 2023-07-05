@@ -4,23 +4,23 @@
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
+        @php($item = modules($menuTitle))
+        @if($menuTitle == 'platform' and !user_has_position('platform_owner'))
+            @continue
+        @endif
         <div
             class="accordion @if(
                                 !request()->has('module') && !request()->has('menu') && request()->segment(1) == ($menuTitle ?? '') ||
                                 request()->get('module') == ($menuTitle ?? '') ||
                                 request()->get('menu') == ($menuTitle ?? '') ||
-                                modules($menuTitle)->is_expanded) expanded @endif">
+                                ($item && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
             {{--            @if(isset($subMenus[0]['module']))--}}
-            @if(
-                has_access('menu', $menuTitle) and
-                !is_null(modules($menuTitle)) and
-                modules($menuTitle)->is_active
-                )
+            @if(has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
 
                 <div class="label">
                     <i class="icon {{ FAKER('icon').'-r' }}"></i>
-                    <span class="text"><?= modules($menuTitle)->name_fa ?></span>
+                    <span class="text"><?=$item->name_fa?></span>
                 </div>
 
                 @foreach($subMenus as $menu)
@@ -29,7 +29,7 @@
                     @endif
 
                     @isset($menu['sub_module'])
-                        @if(! modules($menu['sub_module'])->is_active)
+                        @if(is_null(modules($menu['sub_module'])) || ! modules($menu['sub_module'])->is_active)
                             @continue;
                         @endif
                     @endif
@@ -49,7 +49,7 @@
                            class="active"
                         @endif ><i
                             class="icon <?=$menu['icon'] ?>"></i>
-                        <span class="text"><?= $menu['title'] ?></span>
+                        <span class="text"><?=$menu['title']?></span>
                     </a>
                 @endforeach
 

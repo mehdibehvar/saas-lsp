@@ -1,4 +1,5 @@
- $ = window.jQuery || window.$
+$ = window.jQuery || window.$
+
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
@@ -279,6 +280,13 @@ $(document).ready(function ($) {
 
         _this.closest('.accordion').toggleClass('expanded');
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+
+    $(document).on('click', '.classic-accordions .classic-accordion .header', function () {
+        let _this = $(this);
+
+        _this.closest('.classic-accordion').toggleClass('expanded');
+        $('.classic-accordions .classic-accordion').not(_this.closest('.classic-accordion')).removeClass('expanded');
     });
 
     $(document).on('click', '[data-jsc=checked-all]', function (e) {
@@ -918,11 +926,12 @@ const Utils = {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
-                        if (redirect_to.split('#')[0] == window.location.href) {
+                        if (redirect_to.includes('#')) {
                             location.replace(redirect_to);
                             location.reload();
+                        }else {
+                            location.replace(redirect_to);
                         }
-                        location.replace(redirect_to);
                     }, 700)
                     break
                 case 'reset':
@@ -961,7 +970,7 @@ const Utils = {
             method = tag.data('method') ?? 'post',
             action = tag.data('after-success');
 
-        if (tag.data('jsc') == 'ajax-request-onChange') {
+        if (tag.data('jsc') == 'ajax-request-onChange' || tag.data('jsc') == 'ajax-request-onkeyup') {
             let name = tag.attr('name');
             data[name] = tag.val();
         }
@@ -993,7 +1002,10 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5);
+
+        if (tag.attr('data-stable') !== 'true') {
+            tag.css('opacity', 0.5);
+        }
 
         if (!data._token) {
             data._token = Utils.getCsrfToken();
@@ -1080,6 +1092,7 @@ const Utils = {
                     return;
                 }
                 Utils.dumpErrors(response.responseJSON.message)
+                tag.removeClass('spinner-left');
             }
         })
     },

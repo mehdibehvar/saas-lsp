@@ -69,7 +69,7 @@ class CommentController extends Controller
 
         event(new CommentUpdated($comment));
 
-        if ($comment->status == 'approved') return event(new CommentApproved($comment));
+        if ($comment->status == 'approved') event(new CommentApproved($comment));
 
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

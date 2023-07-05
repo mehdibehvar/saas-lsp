@@ -1,8 +1,8 @@
 <div class="btn-circle dropdown user left" data-jsc="dropdown">
-    <img src="<?=asset('img/demo/avatar/6.png')?>" alt="" class="avatar">
+    <img src="{{ auth()->user()?->avatar_url }}" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ route('me.profile') }}" class="header">
-            <img class="avatar xxl d-none d-md-flex" src="<?=asset('img/demo/avatar/6.png')?>" alt="">
+            <img class="avatar xxl d-none d-md-flex" src="{{ auth()->user()?->avatar_url }}" alt="{{ auth()->user()?->real_name }}">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
                     {{ auth()->user()?->real_name }}
@@ -15,10 +15,10 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm.task.list') }}">
-            <i class="icon si-chart-bar"></i>
-            وظایف من
-        </a>
+        {{--        <a href="{{ route('bpms.task.list') }}">--}}
+        {{--            <i class="icon si-chart-bar"></i>--}}
+        {{--            وظایف من--}}
+        {{--        </a>--}}
         <a href="{{ route('me.enrollment.list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
@@ -38,10 +38,10 @@
             </a>
         @endif
 
-{{--        <a href="{{ route('auth.logout') }}" class="text-danger">--}}
-{{--            <i class="icon si-sign-out text-danger"></i>--}}
-{{--            خروج از سایت--}}
-{{--        </a>--}}
+        {{--        <a href="{{ route('auth.logout') }}" class="text-danger">--}}
+        {{--            <i class="icon si-sign-out text-danger"></i>--}}
+        {{--            خروج از سایت--}}
+        {{--        </a>--}}
         <form action="{{ route('auth.logout') }}" class="ajax-form" method="get" data-jsc="ajax-form"
               data-after-success="refresh">
             @csrf

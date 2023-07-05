@@ -11,10 +11,14 @@ Route::prefix('me')->name('me.')->group(function () {
 Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('list');
     Route::post('create', [UserController::class, 'create'])->name('create');
-    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('login-as');
+    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->middleware('login-as.is-not.platform-owner')->name('login-as');
     Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('login-as-yourself');
     Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
     Route::put('update-info', [UserController::class, 'updateInfo'])->name('update-info');
+    Route::put('update-position', [UserController::class, 'updatePosition'])->name('update-position');
+    Route::put('update-mobile-directly', [UserController::class, 'updateMobileDirectly'])->name('update-mobile-directly');
+    Route::put('update-password-directly', [UserController::class, 'updatePasswordDirectly'])->name('update-password-directly');
+    Route::put('update-email-directly', [UserController::class, 'updateEmailDirectly'])->name('update-email-directly');
 });
 
 Route::name('auth.')->group(function () {

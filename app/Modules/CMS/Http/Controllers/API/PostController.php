@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
@@ -19,13 +20,8 @@ class PostController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $postsFilter = (new PostFilter());
+        $postsFilter->customOrderBy($request->get('order_by'));
         $posts = $apiDTO->filterInstance($postsFilter);
-
-        if ($request->has('order_by')) {
-            $posts = $posts->orderBy('id', $request->get('order_by'));
-        } else {
-            $posts = $posts->orderByDesc('id');
-        }
 
         $posts = $posts->where('status', PostStatus::Published)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
@@ -51,29 +47,36 @@ class PostController extends Controller
             return JsonResponse::notFound('');
         }
 
+        RelatedEntitiesService::update($post);
+
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => '']);
     }
 
     public function param(Request $request)
     {
+        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category']) ?? [];
+        $customParams = $request->get('custom_params');
+        $columns = $customParams[0]['columns'] ?? ['*'];
+
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count']) ?? []);
+            ->byCategory($request->get('by_category'))
+            ->queryParams($exceptsColumns);
 
         if ($request->has('order-by')) {
             $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
         }
 
         if ($request->has('count') and is_numeric($request->get('count'))) {
-            $posts = $posts->take($request->get('count'))->get();
+            $posts = $posts->take($request->get('count'))->get($columns);
         } else {
-            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }
 
         PostResource::collection($posts);
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return JsonResponse::success('', ($posts?->toArray($request) ?? []));
     }
 
     public function signal(Request $request, Post $post)

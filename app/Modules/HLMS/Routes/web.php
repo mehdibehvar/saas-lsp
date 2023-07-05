@@ -6,11 +6,12 @@ use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
+use App\Modules\HLMS\Http\Controllers\Front\BookmarkCourseController;
+use App\Modules\HLMS\Http\Controllers\Front\CourseController as FrontCourseController;
 use App\Modules\HLMS\Http\Controllers\HlmsAnswersController;
 use App\Modules\HLMS\Http\Controllers\LessonController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
-use App\Modules\HLMS\Http\Controllers\ShowCourseController;
 use App\Modules\HLMS\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
@@ -128,18 +129,21 @@ Route::prefix('hlms/answersheet')
 Route::prefix('hlms')
     ->name('hlms.')
     ->group(function () {
-        Route::get('{course}', [ShowCourseController::class, 'toShow'])
-            ->can('show', 'course')
+        Route::get('{course}', [FrontCourseController::class, 'toShow'])
             ->name('toShow');
 
-        Route::get('{course}/completed', [ShowCourseController::class, 'courseCompleted'])
+        Route::get('{course}/completed', [FrontCourseController::class, 'courseCompleted'])
             ->name('completed');
 
-        Route::get('{course}/{lesson}', [ShowCourseController::class, 'show'])
-            ->can('show', 'course')
+        Route::get('{course}/bookmarks', [BookmarkCourseController::class, 'list'])
+            ->can('bookmarks', Course::class.',course')
+            ->name('show.bookmarks');
+
+        Route::get('{course}/{lesson}', [FrontCourseController::class, 'show'])
+            ->can('show', Course::class.',course,lesson')
             ->name('show');
 
-        Route::post('{course}/{section}', [ShowCourseController::class, 'completedSection'])
+        Route::post('{course}/{section}', [FrontCourseController::class, 'completedSection'])
             ->can('completed', Section::class.',section,course')
             ->name('completedSection');
     });

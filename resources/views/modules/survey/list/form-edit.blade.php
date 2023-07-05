@@ -44,7 +44,14 @@
                                                    value="{{$survey->max_recommendations}}">
                                         </div>
                                     </div>
-                                    <div class="col-xl-4">
+                                    <div class="col-xl-8">
+                                        <div class="input-group">
+                                            <label>تعداد کاندید های قابل انتخاب توسط کاربر</label>
+                                            <input type="number" name="max_selected_candidates"
+                                                   value="{{$survey->max_selected_candidates}}">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>تاخیر در نمایش کاندیدا</label>
                                             <input type="number" name="delay_show_candidate"
@@ -69,7 +76,9 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="mini-editor" name="content">{!! $survey->content !!}</div>
+                                    <textarea class="mini-editor"
+                                              data-et="{{ base64_encode(get_class($survey)) }}" data-ei="{{ $survey->id }}"
+                                              name="content">{!! $survey->content !!}</textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -78,7 +87,6 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-                                            {{--TODO:fix magic select--}}
                                             <select multiple name="candidates[]" class="select2">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"

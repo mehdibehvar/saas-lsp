@@ -375,7 +375,7 @@
                                     <select name="status" id="">
                                         @foreach($productStatuses as $key => $value)
                                             <option
-                                                value="{{ $key }}" {{ $key == $product->status  ? 'selected' : '' }}>{{ $value }}</option>
+                                                value="{{ $key }}" {{ $key == $product->status?->value  ? 'selected' : '' }}>{{ $value }}</option>
                                         @endforeach
                                     </select>
                                 </div>

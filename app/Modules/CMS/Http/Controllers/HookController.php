@@ -16,7 +16,7 @@ use App\Modules\CMS\Events\Hooks\HookDeleted;
 use App\Modules\CMS\Events\Hooks\HookPublished;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Http\Filters\HookFilter;
-use App\Modules\CMS\Validators\CreateBannerValidator;
+use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -64,7 +64,7 @@ class HookController extends Controller
 
     public function create(Request $request)
     {
-        CreateBannerValidator::validateOrFail($request->all());
+        CreateHookValidator::validateOrFail($request->all());
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
         $hook = Hook::create(array_merge(
             $request->all(),
@@ -182,10 +182,11 @@ class HookController extends Controller
      */
     public function syncTerms(Request $request, Hook $hook): void
     {
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
-            $hook->terms()->sync($this->terms);
-        }
+        $categories = $request->get('categories');
+        if (!in_array($request->main_category, $request->categories ?? []))
+            $categories[] = $request->main_category;
+        $this->prepareTerms(TermType::Category, $categories, $request->get('main_category'));
+        $this->prepareTerms(TermType::Tag, $request->get('tags') ?? []);
+        $hook->terms()->sync($this->terms);
     }
 }

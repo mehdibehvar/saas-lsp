@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read User $creator
  * @property-read Model $entity
- * @property-read Collection $questions
+ * @property-read Collection|Question[] $questions
  * @property-read Collection $answersheets
  */
 class Quiz extends Model

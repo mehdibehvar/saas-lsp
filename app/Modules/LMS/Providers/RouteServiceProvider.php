@@ -114,6 +114,6 @@ class RouteServiceProvider extends ServiceProvider
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->sharedNamespace)
-            ->group(module_path('LMS', 'Shared/Routes/api.php'));
+            ->group(module_path('LMS', 'Shared/Routes/web.php'));
     }
 }

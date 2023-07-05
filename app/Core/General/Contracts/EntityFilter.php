@@ -52,9 +52,9 @@ abstract class EntityFilter
         }
 
         foreach ($keyValues as $column => $value) {
-            if(method_exists($this, Str::camel($column))){
+            if (method_exists($this, Str::camel($column))) {
                 $this->{Str::camel($column)}($value);
-            }else{
+            } else {
                 $this->query->where($column, $value);
             }
         }
@@ -70,6 +70,9 @@ abstract class EntityFilter
         }
 
         foreach ($params as $param => $value) {
+            if (method_exists($this, Str::camel($param))) {
+                $this->{Str::camel($param)}($value);
+            }
             if ($param == 's') {
                 $this->search($value);
             } elseif (is_array($value)) {
@@ -79,6 +82,12 @@ abstract class EntityFilter
             }
         }
 
+        return $this;
+    }
+
+    public function select(array $columns = ['*']): self
+    {
+        $this->query->select($columns);
         return $this;
     }
 }

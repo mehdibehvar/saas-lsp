@@ -53,6 +53,12 @@ class ProductController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate($request->query->get('page_size') ?? 10);
 
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'products' => $products,
+            ]);
+        }
+
         return WebResponse::view('modules.lms.product.list', compact('products'));
     }
 

@@ -5,7 +5,6 @@ namespace App\Modules\Support\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
@@ -25,6 +24,10 @@ class TopicController extends Controller
             ->status($request->get('status'))
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', [$topics->toArray()]);
     }
 
@@ -39,6 +42,8 @@ class TopicController extends Controller
             return JsonResponse::notFound('');
         }
 
+        $topic->uri = $topic->uri;
+
         return JsonResponse::success('', $topic->toArray());
     }
 
@@ -46,6 +51,27 @@ class TopicController extends Controller
     {
         $relatedTopics = Topic::where('community_id', $topic->community_id)->take(5)->get();
 
+        $relatedTopics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', $relatedTopics->toArray());
+    }
+
+    public function participants(Request $request, Topic $topic)
+    {
+        $participants = $topic
+            ->replies()
+            ->pluck('replier_id')
+            ->unique()
+            ->toArray();
+
+        if (!in_array($topic->creator_id, $participants)) {
+            $participants[] = $topic->creator_id;
+        }
+
+        $participants = User::findMany($participants)->toArray();
+
+        return JsonResponse::success('', $participants);
     }
 }

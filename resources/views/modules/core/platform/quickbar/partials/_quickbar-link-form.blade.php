@@ -10,13 +10,13 @@
 
             <select name="menu_item" class="select2">
                 @foreach(routes() as $key => $items)
-                    <optgroup label="{{ modules($key)->name_fa }}">
+                    <optgroup label="{{ modules($key) ? modules($key)->name_fa : '' }}">
                         @foreach($items as $id => $item)
                             @if(!isset($item['url']))
                                 @continue
                             @endif
                             @isset($item['sub_module'])
-                                @if(! modules($item['sub_module'])->is_active)
+                                @if(! modules($item['sub_module'])?->is_active)
                                     @continue
                                 @endif
                             @endif

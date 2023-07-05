@@ -1,5 +1,6 @@
 $prefix: 'page-editor-';
 :root{
+    --base-gutter: 1rem !important;
     --#{$prefix}color-primary: #1273EB;
     --#{$prefix}color-primary-85: #3688ee;
     --#{$prefix}color-primary-70: #599df1;

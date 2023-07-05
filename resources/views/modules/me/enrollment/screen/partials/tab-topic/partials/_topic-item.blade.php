@@ -24,10 +24,9 @@
                                     src="{{ $topic['resolver']['avatar_url'] }}" title="{{ $topic['resolver']['display_name'] != null ? $topic['resolver']['display_name'] : $topic['resolver']['real_name'] }}">
         </span>
         @elseif($topic['last_replier'] != null)
-
-            <span class="subtitle d-none d-lg-flex" title="{{ $topic['last_replier']['display_name'] != null ? 'آخرین پاسخ توسط '.$topic['resolver']['display_name'] : 'آخرین پاسخ توسط '.$topic['last_replier']['real_name'] }}">
-            {{ $topic['last_replier']['display_name'] != null ? 'آخرین پاسخ توسط '.$topic['resolver']['display_name'] : 'آخرین پاسخ توسط '.$topic['last_replier']['real_name'] }}
-                <img class="avatar sm left" src="{{ $topic['last_replier']['avatar_url'] }}" title="{{ $topic['last_replier']['display_name'] != null ? $topic['last_replier']['display_name'] : $topic['last_replier']['real_name'] }}">
+            <span class="subtitle d-none d-lg-flex" title="{{ !is_null($topic['last_replier']?->display_name) ? 'آخرین پاسخ توسط '.$topic['last_replier']?->display_name : 'آخرین پاسخ توسط '.($topic['last_replier']->real_name ?? '') }}">
+            {{ !is_null($topic['last_replier']?->display_name ?? null) ? 'آخرین پاسخ توسط '.$topic['resolver']?->display_name : 'آخرین پاسخ توسط '.$topic['last_replier']?->real_name }}
+                <img class="avatar sm left" src="{{ $topic['last_replier']->avatar_url }}" title="{{ $topic['last_replier']?->display_name != null ? $topic['last_replier']->display_name : $topic['last_replier']->real_name }}">
         </span>
 
 

@@ -7,7 +7,7 @@
                 <div class="item active">
                     <div class="text">
                         <span
-                                class="title">{{ 'پاسخنامه '.$answersheet->user->display_name.' برای '.$answersheet->survey->type_in_persian ." ". $answersheet->survey->title}}</span>
+                            class="title">{{ 'پاسخنامه '.$answersheet->user->display_name.' برای '.$answersheet->survey->type_in_persian ." ". $answersheet->survey->title}}</span>
                     </div>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                                 {{$loop->iteration . ") ".$answer['title']}}
                                 @if($answersheet->survey->is_quiz)
                                     - <span
-                                            class="{{isset($answer['is_correct']) && $answer['is_correct']? 'text-success': ''}}">{{$answersheet->survey->is_quiz ? "نمره : ".$answer['score']:""}}</span>
+                                        class="{{isset($answer['is_correct']) && $answer['is_correct']? 'text-success': ''}}">{{$answersheet->survey->is_quiz ? "نمره : ".$answer['score']:""}}</span>
                                 @endif
                             </h3>
                             @if($answersheet->survey->is_quiz &&
@@ -29,7 +29,7 @@
                                 <div class="list-col ms">
                                     <div class="input-group primary bg-white">
                                         <span
-                                                class="max-w-fit badge-primary-light">{{$answer['corrective_score']??0}}</span>
+                                            class="max-w-fit badge-primary-light">{{$answer['corrective_score']??0}}</span>
                                         <input name="items[{{$answer['id']}}]" class="item-score" type="range" min="0"
                                                max="{{$answer['score']}}" step="1"
                                                value="{{$answer['corrective_score']??0}}">
@@ -41,7 +41,9 @@
                             <div class="d-flex flex-column gap-2">
                                 @forelse($answer['options'] as $option)
                                     <label
-                                            class="{{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? 'text-success':''}}">
+                                            class="{{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? 'text-success':''}}
+                                            {{isset($answer['correct_option_id']) && $answer['correct_option_id'] != $answer['value'] && $option['id'] == $answer['value'] ? 'text-danger':''}}
+                                            ">
                                         <input type="radio"
                                                disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
                                         {{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? '- گزینه صحیح':''}}
@@ -70,7 +72,7 @@
                         <i class="si-star-r"></i>
                         نمره
                         <span class="info"><span id="from">{{$answersheet->score}}</span> از <span
-                                    id="to">{{$answersheet->max_score}}</span>
+                                id="to">{{$answersheet->max_score}}</span>
                         </span>
                                 </span>
                             </div>
@@ -96,14 +98,14 @@
                         <i class="si-star-r"></i>
                         نمره
                         <span class="info"><span id="from">{{$answersheet->score}}</span>از <span
-                                    id="to">{{$answersheet->max_score}}</span></span>
+                                id="to">{{$answersheet->max_score}}</span></span>
                     </span>
                             @if(!is_null($answersheet->is_passed))
                                 <span>
                         <i class="si-award-r"></i>
                         وضعیت
                         <span
-                                class="info {{$answersheet->is_passed ? "text-success":'text-danger'}}">{{$answersheet->status_in_persian}}</span>
+                            class="info {{$answersheet->is_passed ? "text-success":'text-danger'}}">{{$answersheet->status_in_persian}}</span>
                     </span>
                             @endif
                         @endif
@@ -129,13 +131,13 @@
                             @forelse($answersheet->candidate_scores as $candidate)
                                 <label>
                                     <a target="_blank" href="{{route('survey.candidate.edit',$candidate['id'])}}"><span
-                                                class="d-flex align-items-center gap-2 truncate {{ $candidate['is_recommend'] ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
-                                                    class="si-link-2-r"></i>{{$candidate['title']}}</span></a>
+                                            class="d-flex align-items-center gap-2 truncate {{ $candidate['is_recommend'] ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
+                                                class="si-link-2-r"></i>{{$candidate['title']}}</span></a>
 
                                     <small
-                                            class="info gap-1 {{ $candidate['is_recommend'] ? 'text-primary' : 'text-secondary-50' }}"><span
-                                                class="position-relative top-pos-2">{{$candidate['score']}}</span><i
-                                                class="si-star"></i></small>
+                                        class="info gap-1 {{ $candidate['is_recommend'] ? 'text-primary' : 'text-secondary-50' }}"><span
+                                            class="position-relative top-pos-2">{{$candidate['score']}}</span><i
+                                            class="si-star"></i></small>
                                 </label>
                             @empty
                             @endforelse
@@ -151,7 +153,6 @@
     <script>
         $(function () {
             let score = @json($answersheet->score);
-            console.log(score);
             $('.item-score').change(function () {
                 let score = $(this).val();
                 $(this).parent().find('span:first').text(score);
@@ -159,4 +160,12 @@
             });
         })
     </script>
+@endsection
+@section('header')
+    <style>
+        input[type=checkbox]:checked, input[type=radio]:checked {
+            background-color: var(--input-theme-focus) !important;
+            border-color: var(--input-theme-focus) !important;
+        }
+    </style>
 @endsection

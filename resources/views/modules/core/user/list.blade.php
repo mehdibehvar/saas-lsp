@@ -20,9 +20,11 @@
                     </select>
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
-                <div class="col-xl-2 col-sm-4 col-6 me-auto">
-                    <a href="{{ route('core.role.list') }}" class="btn-primary sm w-100">نقش‌های کاربری</a>
-                </div>
+                @if(user_has_position('platform_owner'))
+                    <div class="col-xl-2 col-sm-4 col-6 me-auto">
+                        <a href="{{ route('core.role.list') }}" class="btn-primary sm w-100">نقش‌های کاربری</a>
+                    </div>
+                @endif
             </div>
             <div class="content">
                 @foreach($users as $user)
@@ -40,7 +42,7 @@
                                 <div class="separator"></div>
                                 <div class="list-col">
                                     <span class="title">نقش کاربری:</span>
-                                    <small class="subtitle">{{ $user->role_in_string }}</small>
+                                    <small class="subtitle">{{ $user->position?->name_fa }}</small>
                                 </div>
                                 <div class="list-col">
                                     <span class="title">{{ $user->mobile }}</span>
@@ -51,12 +53,15 @@
                                     <small class="subtitle">google</small>
                                 </div>
                             </div>
-                            <a href="{{ route('core.user.login-as', $user->id) }}"
-                               class="row-icon btn-circle sm si-user-arrow-right"
-                               title="ورود به اکانت {{ $user->real_name }}"></a>
-                            <a href="" class="row-icon active btn-circle sm si-credit-card"></a>
-                            <a href="" class="row-icon btn-circle sm si-shield-check"></a>
-                            <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+                            @if(!user_has_position('platform_owner', $user))
+                                <a href="{{ route('core.user.login-as', $user->id) }}"
+                                   class="row-icon btn-circle sm si-user-arrow-right"
+                                   title="ورود به اکانت {{ $user->real_name }}"></a>
+                            @endif
+                            <span class="row-icon btn-circle sm si-shield-check"
+                                  data-jsc="footer.collapse-content-role"></span>
+                            <span class="row-icon btn-circle sm si-edit-3"
+                                  data-jsc="footer.collapse-content-info"></span>
                         </div>
                         {{--                    active--}}
                         <div class="footer">
@@ -109,48 +114,61 @@
                                 </table>
                             </div>
                         </div>
-                        {{--                    active--}}
-                        <div class="footer">
-                            <div class="card-inline row">
+                        <div class="footer collapse-content-role">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-position') }}" data-jsc="ajax-form">
+                                <p>صرفا برای کارمندان سازمان نقشی غیر از نقش کاربر عادی را تعریف میکنید</p>
+
+                                @csrf
+                                @method('PUT')
                                 <div class="col-xl-2 col-md-3">
                                     <span class="card-title">نقش های فعلی</span>
                                 </div>
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <div class="col-xl-3 col-md-4 col-8">
-                                    <select name="" id="" class="select2" data-placeholder="انتخاب نقش‌ها">
+                                    <select name="position_id" id="" class="select2" data-placeholder="انتخاب نقش‌ها">
                                         <option></option>
-                                        @foreach($roles as $role)
+                                        @foreach($positions as $position)
                                             <option
-                                                value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
+                                                value="{{ $position->id }}" {{ $user->position?->id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-4">
                                     <button class="btn-primary w-100">ذخیره</button>
                                 </div>
-                            </div>
+                            </form>
                         </div>
-                        {{--                    active--}}
-                        <div class="footer">
-                            <div class="card-inline row">
+
+                        <div class="footer collapse-content-info">
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-mobile-directly') }}" data-jsc="ajax-form">
+                                @csrf
+                                @method('PUT')
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <div class="col-xl-2 col-md-3">
-                                    <span class="card-title"><i class="si-info"></i> تایید شماره موبایل:</span>
+                                    <span class="card-title"><i class="si-info"></i> تغییر شماره موبایل:</span>
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-8">
                                     <div class="input">
-                                        <input type="text" name="" class="ltr" value="{{ $user->mobile }}">
+                                        <input type="text" name="mobile" class="ltr" value="{{ $user->mobile }}">
                                         <label>شماره موبایل</label>
                                     </div>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-4">
-                                    <button class="btn-primary w-100">تایید</button>
+                                    <button class="btn-primary w-100">ذخیره</button>
                                 </div>
                                 <div class="col-12">
                                     <p class="card-text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
                                         مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
                                         و پیامکی برای شما ارسال نماید.</p>
                                 </div>
-                            </div>
-                            <div class="card-inline row">
+                            </form>
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
+                                @csrf
+                                @method('PUT')
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <div class="col-xl-2 col-md-3">
                                 <span class="card-title">
                                 <i class="si-info"></i>
@@ -158,18 +176,18 @@
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-sm-7 col-7">
                                     <div class="input">
-                                        <input type="text" name="" class="ltr" value="{{ $user->password }}">
+                                        <input type="text" name="password" class="ltr" value="{{ $user->password }}">
                                         <label>رمز عبور</label>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-md-3 col-sm-3 col-5">
                                     <label class="me-3 me-sm-0">
-                                        <input type="checkbox" name="" value="">
+                                        <input type="checkbox" name="check">
                                         مطمئنم
                                     </label>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-sm-2">
-                                    <button class="btn-primary w-100">تایید</button>
+                                    <button class="btn-primary w-100">ذخیره</button>
                                 </div>
                                 <div class="col-12">
                                     <p class="card-text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
@@ -180,29 +198,33 @@
                                         از این کار می توانید ایمیل یا رمز او را
                                         از فرم های زیر تغیر دهید:</p>
                                 </div>
-                            </div>
-                            <div class="card-inline row">
+                            </form>
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-email-directly') }}" data-jsc="ajax-form">
+                                @csrf
+                                @method('PUT')
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <div class="col-xl-2 col-md-3">
                                 <span class="card-title">
                                 <i class="si-info"></i>
-                                تغیر ایمیل :</span>
+                                تغییر ایمیل :</span>
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-sm-7 col-7">
                                     <div class="input">
-                                        <input type="text" name="" class="ltr" value="{{ $user->email }}">
+                                        <input type="text" name="email" class="ltr" value="{{ $user->email }}">
                                         <label>ایمیل</label>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-md-3 col-sm-3 col-5">
                                     <label>
-                                        <input type="checkbox" name="" value="">
+                                        <input type="checkbox" name="check">
                                         مطمئنم
                                     </label>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-sm-2">
-                                    <button class="btn-primary w-100">تایید</button>
+                                    <button class="btn-primary w-100">ذخیره</button>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
                     {{--                    @relativeInclude('partials._user-item')--}}

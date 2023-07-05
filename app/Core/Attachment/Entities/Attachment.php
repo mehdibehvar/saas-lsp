@@ -3,6 +3,7 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\General\Services\EntityMap\Facades\EntityMap;
+use App\Core\General\Services\Kavimo\KavimoService;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\File;
@@ -21,6 +22,7 @@ use App\Core\Attachment\Database\Factories\AttachmentFactory;
  * @property string $stream_service
  * @property string $stream_id
  * @property string $url
+ * @property string $payload
  * @property int $size
  * @property int $duration
  * @property int $created_by
@@ -60,6 +62,7 @@ class Attachment extends Model
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
         $object->created_by = $data['user_id'] ?? UserService::userId();
+        $object->payload = json_encode($data['payload'] ?? []);
         $object->save();
 
         return $object;
@@ -105,7 +108,8 @@ class Attachment extends Model
     {
         return $this->isMP4() &&
             ($this->type->is(AttachmentType::MAIN_VIDEO)
-                || $this->type->is(AttachmentType::ANSWER));
+                || $this->type->is(AttachmentType::ANSWER)
+                || $this->type->is(AttachmentType::VIDEO));
     }
 
     public function isMp4(): bool
@@ -172,5 +176,23 @@ class Attachment extends Model
         }
 
         return "$minutes دقیقه";
+    }
+
+    public function getFullUrlAttribute(): string
+    {
+        return config('filesystems.disks.uploader.base_url') . $this->attributes['url'];
+    }
+
+    public function getStreamEmbedScriptAttribute(): ?string
+    {
+        $mediaId = $this->attributes['stream_id'];
+        if (!is_null($mediaId)) {
+            $kavimoMedia = KavimoService::get_media($mediaId);
+            if ($kavimoMedia->progress->ready_to_play) {
+                return $kavimoMedia->embed_script;
+            }
+            return null;
+        }
+        return null;
     }
 }

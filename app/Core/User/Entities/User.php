@@ -146,7 +146,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function getCrmUsers()
     {
-        return User::findByRole('crm_manager', 'crm_member');
+        $position = Position::where('name_en', 'crm_manager')->first();
+        $employeeIds = Employee::where('position_id', $position->id)->pluck('id');
+        return User::findMany($employeeIds);
     }
 
     public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
@@ -170,7 +172,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function generateCodeWithId(int $id)
     {
-        return strtolower(Str::random(4)).$id.strtolower(Str::random(6));
+        return strtolower(Str::random(4)) . $id . strtolower(Str::random(6));
     }
 
     public function generateCode()
@@ -201,6 +203,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
         ]);
+    }
+
+    public function hasPosition($positionName)
+    {
+        return $this->position && $this->position->name_en == $positionName;
     }
 
     /*Scopes*/
@@ -279,12 +286,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
             ->withPivot([
-                            'is_admin',
-                            'permissions',
-                            'status',
-                            'latest_delivery_at',
-                            'latest_seen_at',
-                        ])
+                'is_admin',
+                'permissions',
+                'status',
+                'latest_delivery_at',
+                'latest_seen_at',
+            ])
             //->has('messages')
             ->using(ConversationUserPivot::class)
             ->withTimestamps();
@@ -335,7 +342,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function hasRole(string|array $role, $operator = 'or'): bool
     {
         if ($operator == 'or') {
-            foreach ((array) $role as $roleItem) {
+            foreach ((array)$role as $roleItem) {
                 if (in_array($roleItem, $this->roles)) {
                     return true;
                 }
@@ -344,8 +351,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return false;
         }
 
-        foreach ((array) $role as $roleItem) {
-            if (! in_array($roleItem, $this->roles)) {
+        foreach ((array)$role as $roleItem) {
+            if (!in_array($roleItem, $this->roles)) {
                 return false;
             }
         }
@@ -390,7 +397,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         $otpExpiresAt = $this->meta['otp_expires_at'] ?? null;
 
-        return ! $otpExpiresAt || Carbon::parse($otpExpiresAt)->lt(Carbon::now());
+        return !$otpExpiresAt || Carbon::parse($otpExpiresAt)->lt(Carbon::now());
     }
 
     public function canResetPassword()
@@ -428,10 +435,19 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Accessors*/
+    public function getPositionAttribute()
+    {
+        return $this->employee?->position;
+    }
+
     public function getAvatarAttribute()
     {
         if (isset($this->meta['avatar'])) {
             return $this->meta['avatar'];
+        }
+
+        if (is_null($this->attributes['email']) or !Gravatar::exists($this->attributes['email'])) {
+            return asset('img/gravatar.jpeg');
         }
 
         return Gravatar::get($this->attributes['email']);
@@ -451,10 +467,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (! Role::where('name_en', $role)->first()) {
+            if (!Role::where('name_en', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
-            if (! in_array($role, $roles)) {
+            if (!in_array($role, $roles)) {
                 $roles[] = $role;
             }
         }
@@ -528,7 +544,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
-            return is_null($this->attributes['email']) ? $value : Gravatar::get($this->attributes['email']);
+            return is_null($this->attributes['email']) ? asset('img/gravatar.jpeg') : Gravatar::get($this->attributes['email']);
         }
 
         return $value;
@@ -544,7 +560,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function unsetMeta($key)
     {
         $meta = $this->meta;
-        if (! isset($meta[$key])) {
+        if (!isset($meta[$key])) {
             return;
         }
         unset($meta[$key]);
