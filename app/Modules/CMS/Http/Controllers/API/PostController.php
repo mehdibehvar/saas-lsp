@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
@@ -45,6 +46,8 @@ class PostController extends Controller
         if (is_null($post)) {
             return JsonResponse::notFound('');
         }
+
+        RelatedEntitiesService::update($post);
 
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => '']);
