@@ -36,7 +36,7 @@ class GatewayController
         $gateway->name_fa = $data['name_fa'];
         $gateway->driver = $data['driver'];
         $gateway->is_active = isset($data['is_active']);
-        $gateway->auth_info = Gateway::deserializeAuthInfo($data['auth_info']);
+        $gateway->auth_info = $data['auth_info'];
         $gateway->save();
 
         return JsonResponse::success('درگاه با موفقیت ذخیره شد.');
