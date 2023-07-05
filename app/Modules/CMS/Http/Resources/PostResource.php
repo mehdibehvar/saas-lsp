@@ -2,7 +2,9 @@
 
 namespace App\Modules\CMS\Http\Resources;
 
+use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\User\Facades\UserService;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PostResource extends JsonResource
@@ -30,7 +32,17 @@ class PostResource extends JsonResource
                 'dislikes' => $this->dislikes,
                 'rates' => $this->rates,
                 'attachments' => $this->postAttachments,
+                'related_posts' => $this->getRelatedEntities($this->id),
             ]
         );
+    }
+
+    private function getRelatedEntities($postId)
+    {
+        return RelatedEntity::query()
+            ->where('entity_type', Post::class)
+            ->where('entity_id', $postId)
+            ->first()
+            ?->related_entities_objects['post'];
     }
 }
