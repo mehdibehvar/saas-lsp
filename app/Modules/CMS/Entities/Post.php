@@ -214,7 +214,7 @@ class Post extends Model
             AttachmentType::VIDEO,
             AttachmentType::IMAGE,
             AttachmentType::ATTACHMENT,
-        ])->toBase()->latest()->get();
+        ])->toBase()->get();
         return $attachments->groupBy('type');
     }
 
