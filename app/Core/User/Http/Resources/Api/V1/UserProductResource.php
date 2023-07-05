@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Resources\Api\V1;
 
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Entities\Product;
