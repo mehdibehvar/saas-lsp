@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
+use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property boolean $is_active
  * @property boolean $is_default
  *
- * @property array $auth_info
+ * @property KeyValueCast $auth_info
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -33,7 +34,7 @@ class Gateway extends Model
     protected $casts = [
         'is_active' => 'boolean',
         'is_default' => 'boolean',
-        'auth_info' => 'array',
+        'auth_info' => KeyValueCast::class,
     ];
 
     public static function getCurrent($name = null)
@@ -58,30 +59,6 @@ class Gateway extends Model
         }
 
         return $gateway;
-    }
-
-    public static function deserializeAuthInfo(string $info)
-    {
-        $data = [];
-        foreach (preg_split('/\n|\r/', $info, -1, PREG_SPLIT_NO_EMPTY) as $item) {
-            if (empty($item)) {
-                continue;
-            }
-            $configure = explode(':', $item);
-            $data[$configure[0]] = $configure[1];
-        }
-
-        return $data;
-    }
-
-    public function serializeAuthInfo()
-    {
-        $str = '';
-        foreach ($this->auth_info as $key => $value) {
-            $str .= "$key:$value\n";
-        }
-
-        return $str;
     }
 
     public function payments(): HasMany
