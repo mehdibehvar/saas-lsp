@@ -28,38 +28,37 @@
                                 class="line-separator {{ $loop->first ? 'first' : '' }}">{{ $modules[$subModuleSlug] ?? '' }}</div>
                         @endif
                         @foreach($subModuleSettings as $setting)
-                            <div class="row mb-3 align-items-center">
+                            <div class="row mb-4 align-items-center">
                                 <div class="col-sm-4">
-                                    <label class="fs-20 fw-700 d-block">{{ $setting->title }}</label>
+                                    <label class="fs-17 fw-700 d-block">{{ $setting->title }}</label>
+                                    @if($setting->description)
+                                        <div class="{{ strlen($setting->description) == strlen(utf8_decode($setting->description)) ? 'ltr' : '' }}">
+                                            <p class="fs-14 text-secondary-85">{!! $setting->description !!}</p>
+                                        </div>
+                                    @endif
                                 </div>
-                                @if($setting->type->isText() || $setting->type->isNumber() || $setting->type->isEmail())
-                                    <div
-                                        class="col-sm-{{ $setting->type == 'number' ? '2' : '4' }}">
+                                <div class="col-sm-8">
+                                    @if($setting->type->isText() || $setting->type->isNumber() || $setting->type->isEmail())
                                         <div class="input">
                                             <input type="{{ $setting->type }}" name="{{ $setting->key }}"
                                                    value="{{ $setting->value }}" placeholder="{{ $setting->title }}"
                                                    class="@if($setting->payload?->is_ltr) ltr @endif">
                                         </div>
-                                    </div>
-                                @elseif($setting->type->isDate())
-                                    <div class="col-sm-4">
+                                    @elseif($setting->type->isDate())
                                         <div class="input">
                                             <input type="text" name="{{ $setting->key }}"
                                                    placeholder="{{ $setting->title }}"
                                                    value="{{ $setting->value }}" class="datepicker ltr pdp-el">
                                         </div>
-                                    </div>
-                                @elseif($setting->type->isTextarea() || $setting->type->isJson())
-                                    <div class="col-sm-4">
+                                    @elseif($setting->type->isTextarea() || $setting->type->isJson())
                                         <div class="input textarea">
-                                            <textarea class="{{ $setting->type->isJson() ? 'pretty-json' : '' }} @if($setting->payload?->is_ltr) ltr @endif"
-                                                      name="{{ $setting->key }}" id="" cols="30"
-                                                      placeholder="{{ $setting->title }}"
-                                                      rows="3">{!! $setting->value !!}</textarea>
+                                            <textarea
+                                                class="{{ $setting->type->isJson() ? 'pretty-json' : '' }} @if($setting->payload?->is_ltr) ltr @endif"
+                                                name="{{ $setting->key }}" id="" cols="30"
+                                                placeholder="{{ $setting->title }}"
+                                                rows="3">{!! $setting->value !!}</textarea>
                                         </div>
-                                    </div>
-                                @elseif($setting->type->isSelect())
-                                    <div class="col-sm-4">
+                                    @elseif($setting->type->isSelect())
                                         <select
                                             class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
                                             {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
@@ -72,35 +71,26 @@
                                                 @endforeach
                                             @endif
                                         </select>
-                                    </div>
-                                @elseif($setting->type->isRadio())
-                                    <div class="col-sm-4">
-                                        @if($setting->options)
-                                            @foreach($setting->options as $key => $value)
-                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}"
-                                                           value="{{ $key }}"
-                                                           @if($key == $setting->value) checked="checked" @endif>
-                                                    {{ $value }}
-                                                </label>
-                                            @endforeach
-                                        @endif
-                                    </div>
-                                @elseif($setting->type->isCheckbox())
-                                    <div class="col-sm-4">
-                                        @if($setting->options)
-                                            @foreach($setting->options as $key => $value)
-                                                <label class="ms-3 @if($setting->payload->is_ltr ?? false) ltr @endif">
-                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
-                                                           value="{{ $key }}"
-                                                           @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
-                                                    {{ $value }}
-                                                </label>
-                                            @endforeach
-                                        @endif
-                                    </div>
-                                @elseif($setting->type->isFile())
-                                    <div class="col-sm-4">
+                                    @elseif($setting->type->isRadio() && $setting->options)
+                                        @foreach($setting->options as $key => $value)
+                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                <input type="{{$setting->type}}" name="{{ $setting->key }}"
+                                                       value="{{ $key }}"
+                                                       @if($key == $setting->value) checked="checked" @endif>
+                                                {{ $value }}
+                                            </label>
+                                        @endforeach
+                                    @elseif($setting->type->isCheckbox() && $setting->options)
+                                        @foreach($setting->options as $key => $value)
+                                            <label
+                                                class="ms-3 @if($setting->payload->is_ltr ?? false) ltr @endif">
+                                                <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
+                                                       value="{{ $key }}"
+                                                       @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
+                                                {{ $value }}
+                                            </label>
+                                        @endforeach
+                                    @elseif($setting->type->isFile())
                                         <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
                                             <i class="{{ $setting->payload?->icon }}"></i>
                                             <span>{{ $setting->title }}</span>
@@ -111,9 +101,7 @@
                                             <a target="_blank" href="{{ $setting->value }}"
                                                class="fs-13 text-secondary-70">{{ $setting->value }}</a>
                                         @endif
-                                    </div>
-                                @elseif($setting->type->isBoolean())
-                                    <div class="col-sm-4">
+                                    @elseif($setting->type->isBoolean())
                                         <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
                                             <input type="hidden" name="{{ $setting->key }}" value="0"
                                                    @if($setting->value) checked="checked" @endif>
@@ -122,12 +110,11 @@
                                                    @if($setting->value) checked="checked" @endif>
                                             {{ $setting->title }}
                                         </label>
-                                    </div>
-                                @elseif($setting->type->isEnum() && isset($setting->payload->namespace) && method_exists($setting->payload->namespace, 'cases'))
-                                    <div class="col-sm-4">
-                                        <select class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
-                                                {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
-                                                name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
+                                    @elseif($setting->type->isEnum() && isset($setting->payload->namespace) && method_exists($setting->payload->namespace, 'cases'))
+                                        <select
+                                            class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
+                                            {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
+                                            name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
                                             @foreach($setting->payload->namespace::cases() as $case)
                                                 @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($case->value, json_decode($setting->value, true)) : $case->value == $setting->value)
@@ -135,13 +122,13 @@
                                                     value="{{ $case->value }}" {{ $isSelected ? 'selected' : '' }}>{{ method_exists($case, 'toPersian') ? $case->toPersian() : $case->name }}</option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                @elseif($setting->type->isEntity() && isset($setting->payload->entity) &&
-                                         isset($setting->payload->method) && method_exists($setting->payload->entity, $setting->payload->method))
-                                    <div class="col-sm-4">
-                                        <select class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
-                                                {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
-                                                name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
+                                    @elseif($setting->type->isEntity() && isset($setting->payload->entity) &&
+                                             isset($setting->payload->method) &&
+                                              method_exists($setting->payload->entity, $setting->payload->method))
+                                        <select
+                                            class="select2 {{ ($setting->payload->is_ltr ?? false) ? 'ltr' : '' }}"
+                                            {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }}
+                                            name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
                                             @foreach($setting->payload->entity::{$setting->payload->method}() as $value => $label)
                                                 @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($value, json_decode($setting->value, true)) : $value == $setting->value)
@@ -149,14 +136,8 @@
                                                     value="{{ $value }}" {{ $isSelected ? 'selected' : '' }}>{{ $label }}</option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                @endif
-                                @if($setting->description)
-                                    <div
-                                        class="col-sm-4 {{ strlen($setting->description) == strlen(utf8_decode($setting->description)) ? 'ltr' : '' }}">
-                                        <p class="fs-14 text-secondary-85">{!! $setting->description !!}</p>
-                                    </div>
-                                @endif
+                                    @endif
+                                </div>
                             </div>
                         @endforeach
                     @endforeach
