@@ -27,24 +27,26 @@ class RelatedEntity extends Model
 
     public static function new(string $entityType, int $entityId, string $relatedEntity, array $relatedEntityIds): self
     {
-        $entity = modules($relatedEntity);
+        $entity = Platform::where('namespace', $relatedEntity)->first();
         if (!$entity) {
             throw RelatedEntityApplicationException::entityTypeDoesNotExists();
         }
 
+        $entityType = Platform::where('namespace', $entityType)->first();
+
         $existEntity = self::query()
-            ->where('entity_type', modules($entityType)->namespace)
+            ->where('entity_type', $entityType->namespace)
             ->where('entity_id', $entityId)
             ->first();
 
 
         if ($existEntity) {
-            $existEntity->updateRelatedEntity(modules($relatedEntity)->namespace, $relatedEntityIds);
+            $existEntity->updateRelatedEntity($entity->namespace, $relatedEntityIds);
 
             return $existEntity;
         } else {
             $relatedEntity = new self();
-            $relatedEntity->entity_type = modules($entityType)->namespace;
+            $relatedEntity->entity_type = $entityType->namespace;
             $relatedEntity->entity_id = $entityId;
             $relatedEntity->related_entities = [$entity->slug => $relatedEntityIds];
 
@@ -78,7 +80,7 @@ class RelatedEntity extends Model
 
         $entities = [];
         foreach ($relatedEntities as $entity => $relatedEntity) {
-            $model =  Platform::where('slug', $entity)->where('type', 'entity')->first()->namespace;
+            $model = Platform::where('slug', $entity)->where('type', 'entity')->first()->namespace;
             $entities[$entity] = $model::findMany($relatedEntity);
         }
 
