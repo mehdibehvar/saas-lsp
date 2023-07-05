@@ -4,7 +4,9 @@ namespace App\Core\RelatedEntity\Services;
 
 
 use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Entities\Setting;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
+use App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +19,8 @@ class RelatedEntitiesService
         $type = $relatedEntityService->getEntityType($entity);
         $relatedEntities = $relatedEntityService->getRelatedEntities($entity);
 
-        if (!empty($relatedEntities->toArray()) and rand(1, 1000) > 1) {
+        $updateFrequencyNumber = $relatedEntityService->getRelatedContentsUpdateFrequencyNumberFromSetting();
+        if (!empty($relatedEntities->toArray()) and rand(1, 1000) > $updateFrequencyNumber) {
             return;
         }
 
@@ -29,30 +32,7 @@ class RelatedEntitiesService
 
     public function findPostRelatedEntities(Post $post, ?RelatedEntity $relatedEntity = null): void
     {
-        $categoryIds = $post->terms->where('type', 'category')->pluck('id')->toArray();
-
-        $relatedPostEntities = DB::table('termmables')
-            ->where('entity_type', get_class($post))
-            ->where('entity_id', '!=', $post->id)
-            ->where('term_type', 'category')
-            ->whereIn('term_id', $categoryIds)
-            ->take(10)
-            ->pluck('entity_id')
-            ->unique()
-            ->toArray();
-
-        if (is_null($relatedEntity)) {
-            RelatedEntity::new(
-                get_class($post),
-                $post->id,
-                get_class($post),
-                array_values($relatedPostEntities),
-            )->save();
-        } else {
-            $relatedEntity
-                ->updateRelatedEntity(get_class($post), array_values($relatedPostEntities))
-                ->save();
-        }
+        FindPostRelatedEntitiesJob::dispatch($post, $relatedEntity);
     }
 
     public function getRelatedEntities(Model $entity)
@@ -68,5 +48,10 @@ class RelatedEntitiesService
         $entity = Platform::where('namespace', get_class($entity))->first();
 
         return $entity->slug;
+    }
+
+    private function getRelatedContentsUpdateFrequencyNumberFromSetting(): int
+    {
+        return Setting::query()->where('key', 'related_contents_update_frequency')->first()?->value ?? 1;
     }
 }
