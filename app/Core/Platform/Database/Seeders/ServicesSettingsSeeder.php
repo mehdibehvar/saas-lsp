@@ -8,6 +8,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class ServicesSettingsSeeder extends Seeder
 {
@@ -178,6 +179,56 @@ class ServicesSettingsSeeder extends Seeder
             'type' => SettingType::Text,
             'title' => 'کلید api سرویس دهنده ویدیو',
             'value' => null,
+        ]);
+
+        // Client
+        Setting::query()->firstOrCreate(['key' => '_env_client_web_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت وب',
+            'value' => Str::random(32),
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_flutter_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت فلاتر',
+            'value' => Str::random(32),
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_ios_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت آی‌او‌اس',
+            'value' => Str::random(32),
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_android_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت اندروید',
+            'value' => Str::random(32),
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_apple_tv_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت اپل تی‌وی',
+            'value' => Str::random(32),
+        ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_android_tv_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت تلوزیون اندروید',
+            'value' => Str::random(32),
         ]);
     }
 }
