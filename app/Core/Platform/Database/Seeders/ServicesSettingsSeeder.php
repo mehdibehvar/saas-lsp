@@ -190,6 +190,14 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت وب',
             'value' => Str::random(32),
         ]);
+        Setting::query()->firstOrCreate(['key' => '_env_client_pwa_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید کلاینت pwa',
+            'value' => Str::random(32),
+        ]);
         Setting::query()->firstOrCreate(['key' => '_env_client_flutter_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
