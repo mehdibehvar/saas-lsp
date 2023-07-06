@@ -211,7 +211,7 @@ class ServicesSettingsSeeder extends Seeder
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
-            'title' => 'کلید کلاینت آی‌او‌اس',
+            'title' => 'کلید کلاینت ios',
             'value' => Str::random(32),
         ]);
         Setting::query()->firstOrCreate(['key' => '_env_client_android_key'], [
@@ -222,20 +222,12 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت اندروید',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_apple_tv_key'], [
+        Setting::query()->firstOrCreate(['key' => '_env_client_tv_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
-            'title' => 'کلید کلاینت اپل تی‌وی',
-            'value' => Str::random(32),
-        ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_android_tv_key'], [
-            'module' => 'platform.services',
-            'hidden' => 1,
-            'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
-            'title' => 'کلید کلاینت تلوزیون اندروید',
+            'title' => 'کلید کلاینت تلوزیون',
             'value' => Str::random(32),
         ]);
     }
