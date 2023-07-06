@@ -12,25 +12,25 @@
                 <div class="tab item active">
                     <i class="icon si-comment-text"></i>
                     <div class="text">
-                        <span class="title">سرویس دهنده پیامک</span>
+                        <span class="title">پیامک</span>
                     </div>
                 </div>
                 <div class="tab item">
                     <i class="icon si-email"></i>
                     <div class="text">
-                        <span class="title">سرویس دهنده ایمیل</span>
+                        <span class="title">ایمیل</span>
                     </div>
                 </div>
                 <div class="tab item">
                     <i class="icon si-video-library"></i>
                     <div class="text">
-                        <span class="title">سرویس‌دهنده ویدیو</span>
+                        <span class="title">استریم ویدیو</span>
                     </div>
                 </div>
                 <div class="tab item">
                     <i class="icon si-cut"></i>
                     <div class="text">
-                        <span class="title">کوتاه کننده لینک</span>
+                        <span class="title">لینک شورتنر</span>
                     </div>
                 </div>
                 <div class="tab item">
