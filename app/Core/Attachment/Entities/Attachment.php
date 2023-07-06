@@ -75,11 +75,6 @@ class Attachment extends Model
         return $folder ? "$folder/$baseFolder" : "$baseFolder";
     }
 
-    public function getRouteKeyName()
-    {
-        return 'id';
-    }
-
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
