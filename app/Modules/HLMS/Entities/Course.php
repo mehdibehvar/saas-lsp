@@ -122,7 +122,7 @@ class Course extends Model
 
     public function firstLesson(): ?Lesson
     {
-        /* @var Module $module */
+        /* @var ?Module $module */
         $module = $this->modules()->first();
 
         return $module?->lessons()->first();
@@ -131,6 +131,9 @@ class Course extends Model
     public function averageSubscriptionProgress()
     {
         $totalSections = $this->getTotalSectionsCount();
+        if ($totalSections == 0) {
+            return 0;
+        }
         $usersStats = DB::select("SELECT COUNT(*) as count, user_id FROM `hlms_user_sections` where course_id = $this->id and completed_at is not null GROUP BY user_id");
         $countCompletedSections = array_column($usersStats, 'count');
         $countCompletedSections = array_filter($countCompletedSections);
@@ -142,6 +145,9 @@ class Course extends Model
     public function userProgress(int $userId)
     {
         $totalSections = $this->getTotalSectionsCount();
+        if ($totalSections == 0) {
+            return 0;
+        }
         $completedSections = UserSection::query()
             ->where('user_id', '=', $userId)
             ->where('course_id', '=', $this->id)

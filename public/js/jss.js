@@ -156,10 +156,10 @@ $(document).ready(function ($) {
         e.preventDefault();
 
         let parent = $(this).closest("[data-jsc=tabs]");
-        parent.find('.item').removeClass('active');
+        parent.find('> * > .item').removeClass('active');
         $(this).addClass('active');
-        parent.find(".tab-content").removeClass('active');
-        parent.find(".tab-content:eq(" + $(this).index() + ")").addClass('active');
+        parent.find("> .tab-content").removeClass('active');
+        parent.find("> .tab-content:eq(" + $(this).index() + ")").addClass('active');
     });
 
     // Modal

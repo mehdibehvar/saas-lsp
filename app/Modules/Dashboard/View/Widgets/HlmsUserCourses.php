@@ -11,23 +11,23 @@ use Illuminate\View\Component;
 
 class HlmsUserCourses extends Component
 {
+    private static string $cacheResult = '';
+
     public function render()
     {
+        if (self::$cacheResult != '') {
+            return self::$cacheResult;
+        }
+
         /* @var User $user */
         $user = UserService::user();
-        $courses = Course::query()
-            ->whereHas('subscriptions', function (Builder $query) use ($user) {
-                $query->where('user_id', '=', $user->id);
-            })
-            ->with(['logs' => function($query) use ($user) {
-                $query->where('user_id', '=', $user->id);
-            }])
-            ->select(['id', 'name_en', 'name_fa', 'slug'])
-            ->get();
+        $courses = $user->hlmsCourses();
 
-        return WebResponse::view(
+        self::$cacheResult = WebResponse::view(
             'modules.dashboard.widgets.hlms-user-courses',
             compact('courses', 'user')
         );
+
+        return self::$cacheResult;
     }
 }
