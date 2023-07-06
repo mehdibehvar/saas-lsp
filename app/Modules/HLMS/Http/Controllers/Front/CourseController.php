@@ -18,7 +18,8 @@ class CourseController
 {
     public function toShow(Course $course)
     {
-        $logs = $course->userSections;
+        $course->loadUserLogs(UserService::userId());
+        $logs = $course->logs;
 
         // If the user has visited for the first time
         if ($logs->isEmpty()) {
@@ -115,12 +116,12 @@ class CourseController
             UserSection::visited($course, $currentSection, $subscription, $request->ip());
         }
 
-        $logs = $course->userSections;
+        $logs = $course->logs;
 
         return WebResponse::view(
             'modules.hlms.course.front.show',
             compact('course', 'lesson', 'sections',
-                    'nextSection', 'logs', 'nextLesson')
+                'nextSection', 'logs', 'nextLesson')
         );
     }
 
@@ -131,6 +132,8 @@ class CourseController
 
     public function completedSection(Course $course, Section $section, Request $request)
     {
+        $course->loadUserLogs(UserService::userId());
+
         /* @var Subscription $subscription */
         $subscription = Subscription::query()
             ->where('user_id', '=', UserService::userId())
@@ -165,9 +168,9 @@ class CourseController
         UserSection::visited($course, $currentSection, $subscription, $request->ip());
 
         $html = WebResponse::viewRender(
-            'modules.hlms.course.front.partials.section-content',
+            'modules.hlms.course.front.partials._show-section-content',
             [
-                'section' => $currentSection, 'course' => $course, 'logs' => $course->userSections,
+                'section' => $currentSection, 'course' => $course, 'logs' => $course->logs,
                 'nextSection' => $lesson->nextSection($currentSection),
                 'nextLesson' => $lesson->module->nextLesson($lesson),
             ]
