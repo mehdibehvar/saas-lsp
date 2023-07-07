@@ -6,7 +6,6 @@ use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Cache;
 
 class EntityMap
@@ -21,11 +20,6 @@ class EntityMap
                 ->where('is_active', '=', 1)
                 ->get(['slug', 'name_fa', 'name_en', 'namespace']);
         });
-    }
-
-    public function enforceMorphMap()
-    {
-        Relation::enforceMorphMap($this->map->pluck('namespace', 'name_en')->toArray());
     }
 
     public function exists(?string $key, string $type = 'name_en'): bool

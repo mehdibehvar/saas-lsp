@@ -4,6 +4,7 @@ namespace App\Core\Providers;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
+use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
@@ -34,7 +35,6 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
-        // TODO: Fix bug in module:persist-to-table
 //        $this->app->register(MorphMapServiceProvider::class);
 
         $this->app->singleton('setting', function () {
@@ -45,7 +45,7 @@ class CoreServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->LoadMigrations();
-        $this->commands(FetchEvents::class);
+        $this->commands([FetchEvents::class, FetchEntitiesMap::class]);
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
@@ -84,6 +84,7 @@ class CoreServiceProvider extends ServiceProvider
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
+            'Platform/EntitiesMap/Database/Migrations',
             'Platform/Icon/Database/Migrations',
             'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',

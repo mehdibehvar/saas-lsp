@@ -7,6 +7,7 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
+use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
@@ -76,6 +77,7 @@ class ProductionSeeder extends Seeder
             SettingsTableSeeder::class,
             ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
+            EntitiesMapTableSeeder::class,
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
