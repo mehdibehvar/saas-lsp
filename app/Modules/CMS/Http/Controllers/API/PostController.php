@@ -62,7 +62,7 @@ class PostController extends Controller
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
             ->byCategory($request->get('by_category'))
-            ->filter(['is_featured' => $request->get('is_featured')])
+//            ->filter(['is_featured' => $request->get('is_featured')])
             ->queryParams($exceptsColumns);
 
         if ($request->has('order-by')) {
