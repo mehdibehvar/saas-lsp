@@ -25,6 +25,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property TopicSection $section
  * @property boolean $hide_in_community
  * @property string $title
+ * @property string $slug
  * @property string $content
  * @property string $entity_type
  * @property int $entity_id
