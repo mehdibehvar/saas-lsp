@@ -21,6 +21,7 @@ use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\Organization\Entities\OrganizationResource;
+use Illuminate\Support\Str;
 
 class TopicController
 {
@@ -103,6 +104,7 @@ class TopicController
             $topic->creator()->associate($user);
         }
         $topic->title = $data['title'];
+        $topic->slug = Str::slug($data['title']);
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);

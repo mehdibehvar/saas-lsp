@@ -101,8 +101,8 @@ class PostFilter extends EntityFilter
         if (is_null($isFeatured)) {
             return $this;
         }
-
-        $this->query->whereJsonContains('meta->is_featured', $isFeatured);
+        $q = $isFeatured == true ? "true" : "false";
+        $this->query->whereJsonContains('meta->is_featured', $q);
 
         return $this;
     }
