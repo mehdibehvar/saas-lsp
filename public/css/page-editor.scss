@@ -245,6 +245,14 @@ $prefix: 'page-editor-';
     left: 15px;
     top: 15px;
 }
+.btn-edit-mod{
+    position: fixed !important;
+    width: fit-content !important;
+    left: 24px !important;
+    bottom: 24px !important;
+    z-index: 10000000000000000000000000000 !important;
+}
+
 //spinner
 [class^="#{$prefix}spinner-"], [class*=" #{$prefix}spinner-"]{
     position: relative !important;
