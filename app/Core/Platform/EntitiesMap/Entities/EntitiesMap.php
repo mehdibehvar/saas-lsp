@@ -24,7 +24,7 @@ class EntitiesMap extends Model
         'payload' => 'array',
     ];
 
-    public $dates = false;
+    public $timestamps = false;
 
     public function metadata(): EntityMetadata
     {
