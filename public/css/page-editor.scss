@@ -248,8 +248,8 @@ $prefix: 'page-editor-';
 .btn-edit-mode{
     position: fixed !important;
     width: fit-content !important;
-    left: var(--base-gutter) !important;
-    bottom: var(--base-gutter) !important;
+    left: calc(var(--base-gutter) * 2) !important;
+    bottom: calc(var(--base-gutter) * 2) !important;
     z-index: 10000000000000000000000000000 !important;
 }
 
