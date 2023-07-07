@@ -2,15 +2,14 @@
 
 namespace App\Core\Providers;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
+use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
-use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
@@ -21,7 +20,6 @@ use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
-use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -52,6 +50,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->enforceMorphMap();
         $this->LoadMigrations();
         $this->commands([FetchEvents::class, FetchEntitiesMap::class]);
+        $this->commands([FetchEvents::class, UpdateEntityTypeColumns::class]);
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
