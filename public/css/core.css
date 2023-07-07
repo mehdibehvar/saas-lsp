@@ -1,0 +1,9 @@
+.btn-edit-mod {
+  position: fixed !important;
+  width: fit-content !important;
+  left: 24px !important;
+  bottom: 24px !important;
+  z-index: 10000000000000000000000000000 !important;
+}
+
+/*# sourceMappingURL=core.css.map */
