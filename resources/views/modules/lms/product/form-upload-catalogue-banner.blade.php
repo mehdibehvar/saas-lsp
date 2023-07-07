@@ -8,7 +8,7 @@
                 <div class="item">
                     <i class="icon si-edit-3"></i>
                     <div class="text">
-                        <span class="title">ویرایش متای محصول آموزشی</span>
+                        <span class="title">ویرایش اطلاعات:  {{ $product->title }}</span>
                     </div>
                 </div>
             </div>
@@ -36,6 +36,12 @@
                         <i class="icon si-brush"></i>
                         <div class="text">
                             <span class="title">رنگ و آیکون</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-trash-2"></i>
+                        <div class="text">
+                            <span class="title">حذف دوره</span>
                         </div>
                     </a>
                 </div>
@@ -315,6 +321,34 @@
                         </div>
                     </div>
                 </form>
+                <div class="content tab-content padding-x col-12">
+                    <h4 class="mt-4">
+                        وضعیت دوره‌:
+                        <span class="text-primary">
+                            {{ $product->status->toPersian() }}
+                        </span>
+                    </h4>
+                    <form action="{{ route('lms.product.delete', $product->id) }}" method="post" class="mt-4"
+                          data-jsc="ajax-form"
+                          data-after-success="refresh">
+                        @csrf
+                        <input type="hidden" name="delete_code" value="{{ $deleteCode }}">
+                        <div class="row row align-items-center">
+                            <div class="col-6">
+                                <p class="title">برای حذف دوره کد تایید را وارد نمایید.</p>
+                                <span class="t-subtitle">کد: {{ $deleteCode }}</span>
+                            </div>
+                            <div class="col-4 d-flex">
+                                <input class="text-center" type="text" name="delete_code_confirmation"
+                                       placeholder="کد تایید حذف دوره را وارد نمایید">
+                            </div>
+                            <div class="col-2">
+                                <button type="submit" class="btn-danger px-5"><i class="icon si-trash-2-r"></i>حذف دوره
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </section>
         </section>
     </div>
