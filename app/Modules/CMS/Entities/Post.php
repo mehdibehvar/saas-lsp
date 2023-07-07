@@ -30,12 +30,14 @@ class Post extends Model
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
-    protected $guarded = [];
+//    protected $guarded = [];
     protected $casts = [
         'seo' => 'array',
         'type' => PostType::class,
-        'status' => PostStatus::class
+        'status' => PostStatus::class,
+        'meta' => 'array'
     ];
+
     protected $fillable = [
         'slug',
         'type',
