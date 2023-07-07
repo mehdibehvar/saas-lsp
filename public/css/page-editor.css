@@ -238,11 +238,11 @@
   top: 15px;
 }
 
-.btn-edit-mod {
+.btn-edit-mode {
   position: fixed !important;
   width: fit-content !important;
-  left: 24px !important;
-  bottom: 24px !important;
+  left: var(--base-gutter) !important;
+  bottom: var(--base-gutter) !important;
   z-index: 10000000000000000000000000000 !important;
 }
 
