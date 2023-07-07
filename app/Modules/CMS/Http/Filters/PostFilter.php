@@ -102,7 +102,7 @@ class PostFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->whereJsonContains('meta->is_featured', $isFeatured);
+        $this->query->whereRaw('json_contains(`meta`, ' . '"'. $isFeatured .'"' . ', \'$."is_featured"\')');
 
         return $this;
     }
