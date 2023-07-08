@@ -5,6 +5,7 @@ namespace App\Core\Attachment\Entities;
 use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\General\Services\Kavimo\KavimoService;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\File;
 use App\Core\User\Facades\UserService;
@@ -29,6 +30,8 @@ use App\Core\Attachment\Database\Factories\AttachmentFactory;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
+ *
+ * @property Collection|HasAttachment[] $entities
  */
 class Attachment extends Model
 {

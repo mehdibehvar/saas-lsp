@@ -23,8 +23,15 @@
                 <a href="{{ Storage::url($attachment->url) }}" target="_blank">نمایش</a>
             </div>
         </div>
+        @php($entity = $attachment->entities->first()?->entity)
+
         <div class="list-col md">
-            <span class="subtitle text-primary-dark">{{ $attachment->entity_fa_name ?? 'نامشخص' }}</span>
+            @if($entity)
+                <span>{{ $entity->getTable() }}:{{ $entity->id }}</span>
+                <span class="subtitle text-primary-dark">{{ $entity->name_fa ?? ($entity->name ?? ($entity->title ?? 'نامشخص')) }}</span>
+            @else
+                نامشخص
+            @endif
         </div>
         <div class="list-col sm align-items-center">
             <span class="subtitle">
