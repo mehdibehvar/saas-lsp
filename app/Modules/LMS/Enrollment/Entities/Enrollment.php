@@ -8,6 +8,8 @@ use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
@@ -416,15 +418,19 @@ class Enrollment extends Model
         return $this->belongsTo(Cart::class, 'cart_id');
     }
 
-    public function product(): BelongsTo
+    public function product(): MorphTo
     {
-        return $this->belongsTo(Product::class, 'entity_id', 'id');
+        $entity = $this->entity();
+        if ($entity->getModel()->getTable() == 'lms_products') {
+            return $entity;
+        }
+
+        return $this->morphTo();
     }
 
-    public function entity(): BelongsTo
+    public function entity(): MorphTo
     {
-        $entity = $this->type == EnrollmentType::Product ? Product::class : ProductItem::class;
-        return $this->belongsTo($entity, 'entity_id', 'id');
+        return $this->morphTo('entity');
     }
 
     public function user(): BelongsTo
