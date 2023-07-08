@@ -10,12 +10,14 @@ class WidgetController
 {
     public function manage(Request $request)
     {
+        $widgets = $request->get('widgets');
+
         Widget::query()
-            ->whereIn('id', $request->get('widgets'))
+            ->whereIn('id', $widgets ?? [])
             ->update(['is_active' => 1]);
 
         Widget::query()
-            ->whereNotIn('id', $request->get('widgets'))
+            ->whereNotIn('id', $widgets ?? [])
             ->update(['is_active' => 0]);
 
         return JsonResponse::success('ذخیره شد.');

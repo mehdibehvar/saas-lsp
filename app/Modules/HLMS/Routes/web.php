@@ -6,10 +6,12 @@ use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
+use App\Modules\HLMS\Http\Controllers\EnrollmentController;
 use App\Modules\HLMS\Http\Controllers\Front\BookmarkCourseController;
 use App\Modules\HLMS\Http\Controllers\Front\CourseController as FrontCourseController;
 use App\Modules\HLMS\Http\Controllers\HlmsAnswersController;
 use App\Modules\HLMS\Http\Controllers\LessonController;
+use App\Modules\HLMS\Http\Controllers\MetadataCourseController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
 use App\Modules\HLMS\Http\Controllers\SubscriptionController;
@@ -37,6 +39,26 @@ Route::prefix('hlms/course')
         Route::post('{course}/delete', [CourseController::class, 'delete'])
             ->can('delete', 'course')
             ->name('delete');
+
+        Route::get('{course}/metadata', [MetadataCourseController::class, 'edit'])
+            ->can('update', 'course')
+            ->name('metadata');
+
+        Route::put('{course}/catalogue', [MetadataCourseController::class, 'uploadCatalogue'])
+            ->can('update', 'course')
+            ->name('update-catalogue');
+
+        Route::put('{course}/banner', [MetadataCourseController::class, 'uploadBanner'])
+            ->can('update', 'course')
+            ->name('update-banner');
+
+        Route::put('{course}/intro-video', [MetadataCourseController::class, 'uploadIntroVideo'])
+            ->can('update', 'course')
+            ->name('intro-video.upload');
+
+        Route::put('{course}/color', [MetadataCourseController::class, 'setColor'])
+            ->can('update', 'course')
+            ->name('set-color.upload');
     });
 
 Route::prefix('hlms/module')
@@ -95,7 +117,7 @@ Route::prefix('hlms/section')
 Route::prefix('hlms/subscription')
     ->name('hlms.subscription.')
     ->group(function () {
-        Route::get('list', [SubscriptionController::class, 'list'])
+        Route::get('list', [EnrollmentController::class, 'list'])
             ->can('viewAny', Subscription::class)
             ->name('list');
 
@@ -103,12 +125,12 @@ Route::prefix('hlms/subscription')
             ->can('viewAny', Subscription::class)
             ->name('getForSelect');
 
-        Route::post('add', [SubscriptionController::class, 'createOrUpdate'])
+        Route::post('add', [EnrollmentController::class, 'createOrUpdate'])
             ->can('create', Subscription::class)
             ->name('store');
 
-        Route::post('{subscription}/edit', [SubscriptionController::class, 'createOrUpdate'])
-            ->can('update', 'subscription')
+        Route::post('{enrollment}/edit', [EnrollmentController::class, 'createOrUpdate'])
+//            ->can('update', 'enrollment')
             ->name('update');
 
         Route::post('{subscription}/delete', [SubscriptionController::class, 'delete'])
@@ -129,21 +151,21 @@ Route::prefix('hlms/answersheet')
 Route::prefix('hlms')
     ->name('hlms.')
     ->group(function () {
-        Route::get('{course}', [FrontCourseController::class, 'toShow'])
+        Route::get('{course:slug}', [FrontCourseController::class, 'toShow'])
             ->name('toShow');
 
-        Route::get('{course}/completed', [FrontCourseController::class, 'courseCompleted'])
+        Route::get('{course:slug}/completed', [FrontCourseController::class, 'courseCompleted'])
             ->name('completed');
 
-        Route::get('{course}/bookmarks', [BookmarkCourseController::class, 'list'])
+        Route::get('{course:slug}/bookmarks', [BookmarkCourseController::class, 'list'])
             ->can('bookmarks', Course::class.',course')
             ->name('show.bookmarks');
 
-        Route::get('{course}/{lesson}', [FrontCourseController::class, 'show'])
+        Route::get('{course:slug}/{lesson}', [FrontCourseController::class, 'show'])
             ->can('show', Course::class.',course,lesson')
             ->name('show');
 
-        Route::post('{course}/{section}', [FrontCourseController::class, 'completedSection'])
+        Route::post('{course:slug}/{section}', [FrontCourseController::class, 'completedSection'])
             ->can('completed', Section::class.',section,course')
             ->name('completedSection');
     });

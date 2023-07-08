@@ -37,5 +37,5 @@
 <svg viewBox="0 0 20 20" class="progress-circle d-none d-md-flex {{ $margin ?? 'ms-3' }} {{ $size ?? 'sm' }}">
     <circle cx="10" cy="10" r="8" class="bg" {!! $stroke !!}></circle>
     <circle cx="10" cy="10" r="8" class="percent" stroke="{{ $stroke_theme }}" fill="none" stroke-dasharray="{{3.14*(8*2)}}" stroke-dashoffset="{{3.14*(8*2) * (1 - $percent/100)}}"></circle>
-    <text x="50%" y="61%" style="{!! $color,$fw !!}"><?=PERSIAN_NUMBER($percent).'٪'?></text>
+    <text class="fa-number" x="50%" y="61%" style="{!! $color,$fw !!}"><?=$percent.'٪'?></text>
 </svg>

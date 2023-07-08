@@ -33,9 +33,4 @@ class Persona extends Model
     {
         return PersonaFactory::new();
     }
-
-    public function getRouteKeyName(): string
-    {
-        return 'id';
-    }
 }
