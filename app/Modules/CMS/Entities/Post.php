@@ -178,7 +178,7 @@ class Post extends Model
 
     public function findChildren($comments)
     {
-        $comments->orderBy('created_at')->each(function ($comment) {
+        $comments->each(function ($comment) {
             $user = User::findByEmail($comment->author_email);
             if (!is_null($user)) {
                 $comment->avatar_url = $user->avatar_url;
