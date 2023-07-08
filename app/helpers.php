@@ -454,7 +454,7 @@ if (!function_exists('FAKER')) {
             ],
             "department_en" => [
                 "Education",
-                "Sale",
+                "SaleTasks",
                 "Support",
                 "Marketing",
                 "Content production",
