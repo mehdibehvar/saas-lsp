@@ -4,6 +4,7 @@ namespace App\Core\Bookmark\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use Exception;
+use Illuminate\Support\Facades\DB;
 
 class BookmarkValidator extends EntityValidator
 {
@@ -18,21 +19,8 @@ class BookmarkValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        $entityId = $this->get('entity_id');
-        $entityType = base64_decode($this->get('entity_type'));
-
-        if (!method_exists($entityType, 'query')) {
-            $this->setError('موجودیت مورد نظر یافت نشد!');
-
-            return true;
-        }
-        try {
-            $entity = $entityType::query()->find($entityId);
-        }catch (Exception $e) {
-            $this->setError('موجودیت مورد نظر یافت نشد!');
-
-            return true;
-        }
+        $et = $this->get('entity_type');
+        $entity = DB::table($et)->find($this->get('entity_id'));
 
         if (! $entity) {
             $this->setError('موجودیت مورد نظر یافت نشد!');

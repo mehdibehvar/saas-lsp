@@ -14,7 +14,7 @@ class PersonaQuizSeeder extends Seeder
     public function run()
     {
         $quiz = Quiz::query()
-            ->firstOrCreate(['entity_type' => 'Persona'], [
+            ->firstOrCreate(['entity_type' => 'core_persona'], [
                 'created_by' => SevenGuysSeeder::getRandomUserId(),
                 'type' => QuizType::MultiChoice,
                 'entity_id' => null,

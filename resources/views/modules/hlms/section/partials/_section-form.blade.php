@@ -20,7 +20,7 @@
 
     <div class="col-12">
         <textarea name="content" class="editor" data-ei="{{ $section->id ?? '' }}"
-                  data-et="{{ isset($section) ? base64_encode(get_class($section)) : '' }}">{!! $section->content ?? '' !!}</textarea>
+                  data-et="{{ isset($section) ? $section->getTable() : '' }}">{!! $section->content ?? '' !!}</textarea>
     </div>
 
     <div class="col-12 mt-3">

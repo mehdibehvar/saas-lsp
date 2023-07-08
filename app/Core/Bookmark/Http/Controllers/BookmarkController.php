@@ -17,7 +17,7 @@ class BookmarkController
 
         Bookmark::withTrashed()
             ->updateOrCreate([
-                'entity_type' => base64_decode($data['entity_type']),
+                'entity_type' => $data['entity_type'],
                 'entity_id' => $data['entity_id'],
                 'user_id' => UserService::userId(),
             ], [

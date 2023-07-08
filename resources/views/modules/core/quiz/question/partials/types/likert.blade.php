@@ -1,6 +1,6 @@
 <div class="col-lg-8">
     <textarea name="question" class="editor" placeholder="متن سوال"
-              data-et="{{ isset($question) ? base64_encode(get_class($question)) : '' }}"
+              data-et="{{ isset($question) ? $question->getTable() : '' }}"
               data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
 

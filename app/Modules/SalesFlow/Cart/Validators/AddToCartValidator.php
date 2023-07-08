@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Support\Facades\DB;
 
 class AddToCartValidator extends EntityValidator
 {
@@ -30,13 +31,8 @@ class AddToCartValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        $et = base64_decode($this->get('entity_type'));
-        if (! method_exists($et, 'query')) {
-            $this->setError('آيتم مورد نظر یافت نشد.');
-
-            return true;
-        }
-        $entity = $et::query()->find($this->get('entity_id'));
+        $et = $this->get('entity_type');
+        $entity = DB::table($et)->find($this->get('entity_id'));
         if (! $entity) {
             $this->setError('آيتم مورد نظر یافت نشد.');
 

@@ -14,6 +14,7 @@ use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class CartController extends Controller
@@ -55,12 +56,13 @@ class CartController extends Controller
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $et = base64_decode($request->get('entity_type'));
-        $ei = $request->get('entity_id');
         $ip = $request->get('ip');
         $user = UserService::user();
 
-        $entity = $et::query()->find($ei);
+        $et = $request->get('entity_type');
+        $ei = $request->get('entity_id');
+        $entity = DB::table($et)->find($ei);
+
         $response = Gate::inspect('add', [Cart::class, $entity]);
         if ($response->denied()) {
             return JsonResponse::unprocessableEntity($response->message());

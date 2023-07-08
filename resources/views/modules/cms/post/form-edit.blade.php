@@ -51,7 +51,7 @@
                             </div>
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10"
-                                          data-et="{{ base64_encode(get_class($post)) }}" data-ei="{{ $post->id }}"
+                                          data-et="{{ $post->getTable() }}" data-ei="{{ $post->id }}"
                                           style="min-height: 650px">
                                     {{ $post->content }}
                                 </textarea>

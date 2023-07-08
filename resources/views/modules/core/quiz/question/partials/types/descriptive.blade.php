@@ -1,6 +1,6 @@
 <div class="col-12">
     <textarea name="question" class="editor" placeholder="متن سوال"
-              data-et="{{ isset($question) ? base64_encode(get_class($question)) : '' }}"
+              data-et="{{ isset($question) ? $question->getTable() : '' }}"
               data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
 
@@ -28,7 +28,7 @@
 <div class="col-12 d-none answer">
     <p class="mt-3">درصورتی که پاسخ صحیح را بصورت ویدئویی ضبط کرده‌اید آن را از آیکون آپلود ویدئو در نوار بالای ادیتور در متن قرار دهید.</p>
     <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید"
-              data-et="{{ isset($question) ? base64_encode(get_class($question)) : '' }}"
+              data-et="{{ isset($question) ? $question->getTable() : '' }}"
               data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->answer_description ?? '' !!}</textarea>
     <div class="col-lg-6 col-12 mt-3">
         <div class="input-group">
