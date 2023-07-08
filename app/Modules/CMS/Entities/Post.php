@@ -197,7 +197,7 @@ class Post extends Model
                 $comment->from_support = false;
             }
             $children = $this->comments()
-                ->orderBy('created_at')
+                ->orderBy('id')
                 ->where('status', CommentStatus::Approved->value)
                 ->where('parent_id', $comment->id)
                 ->get();
