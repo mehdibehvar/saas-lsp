@@ -20,7 +20,7 @@ class SevenGuysEmployeeSeeder extends Seeder
         (new InitRolesCommand())->runInline();
         $users = SevenGuysSeeder::getAllUsers();
 
-        $position = Position::query()->firstOrCreate(['name_en' => 'manager'], [
+        $position = Position::query()->updateOrCreate(['name_en' => 'manager'], [
             'name_fa' => 'مدیر عامل',
             'is_hiring' => 0,
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
@@ -28,7 +28,7 @@ class SevenGuysEmployeeSeeder extends Seeder
         ]);
 
         $god = $users->where('mobile', '=', '09129619077')->first();
-        $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,

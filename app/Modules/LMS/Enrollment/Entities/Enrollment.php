@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\General\Utilities\PercentageCalculation;
-use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -420,17 +419,17 @@ class Enrollment extends Model
         return $this->belongsTo(Cart::class, 'cart_id');
     }
 
-    public function entity(): MorphTo
-    {
-        return $this->morphTo('entity');
-    }
-
     public function product(): MorphTo
     {
-        return $this->morphTo('entity');
+        $entity = $this->entity();
+        if ($entity->getModel()->getTable() == 'lms_products') {
+            return $entity;
+        }
+
+        return $this->morphTo();
     }
 
-    public function hlmsCourse(): MorphTo
+    public function entity(): MorphTo
     {
         return $this->morphTo('entity');
     }

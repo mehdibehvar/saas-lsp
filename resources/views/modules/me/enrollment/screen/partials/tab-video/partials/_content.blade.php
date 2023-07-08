@@ -21,15 +21,15 @@
         @if(!is_null($item->next()))
             <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->next()->id]) }}"
                class="btn sm transparent light  pe-0 ps-2 pe-sm-4" data-tooltip="{{ $item->next()->title }}">
+                <i class="si-chevron-right-r d-none d-sm-flex"></i>
                 جلسه بعد
-                <i class="si-chevron-left-r d-none d-sm-flex"></i>
             </a>
         @endif
         @if(!is_null($item->prev()))
             <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->prev()->id]) }}"
                class="btn sm transparent light  ps-0 pe-2  ps-sm-4" data-tooltip="{{ $item->prev()->title }}">
-                <i class="si-chevron-right-r d-none d-sm-flex"></i>
                 جلسه قبل
+                <i class="si-chevron-left-r d-none d-sm-flex"></i>
             </a>
         @endif
     </div>
