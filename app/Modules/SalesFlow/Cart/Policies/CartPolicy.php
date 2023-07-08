@@ -37,13 +37,13 @@ class CartPolicy
                         CartStatus::FAILED->value, CartStatus::PAID->value
                     ]);
             })
-            ->where('entity_type', '=', get_class($entity))
+            ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->getKey())
             ->exists()) {
             return AccessResponse::deny('این محصول در سبد شما وجود دارد یا قبلا توسط شما خریداری شده است.');
         }
 
-        if (in_array(get_class($entity), [HLMSCourse::class, LMSProduct::class]) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
+        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_product']) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
             return AccessResponse::deny('این محصول قبلا به شما تعلق گرفته است.');
         }
 

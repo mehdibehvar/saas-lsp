@@ -2,7 +2,6 @@
 
 namespace App\Core\Attachment\Entities;
 
-use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\General\Services\Kavimo\KavimoService;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -86,15 +85,6 @@ class Attachment extends Model
     public function entities(): HasMany
     {
         return $this->hasMany(HasAttachment::class, 'attachment_id');
-    }
-
-    public function getEntityFaNameAttribute()
-    {
-        if (!$this->entities->first()) {
-            return;
-        }
-
-        return EntityMap::toPersian($this->entities->first()->entity_type, 'namespace');
     }
 
     public function isMainVideo(): bool

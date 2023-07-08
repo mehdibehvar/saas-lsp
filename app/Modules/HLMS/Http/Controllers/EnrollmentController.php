@@ -47,7 +47,7 @@ class EnrollmentController
         $enrollment->type = EnrollmentType::HlmsCourse;
         $enrollment->pay_amount = $data['pay_amount'];
         $enrollment->user_id = $data['user_id'];
-        $enrollment->entity_type = Course::class;
+        $enrollment->entity_type = 'hlms_courses';
         $enrollment->entity_id = $data['course_id'];
         $enrollment->access_percent = 100;
         $enrollment->is_active = isset($data['is_active']);

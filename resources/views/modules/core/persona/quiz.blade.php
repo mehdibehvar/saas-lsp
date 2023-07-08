@@ -36,7 +36,7 @@
                                     @else
                                         <div class="mt-4 col-12">
                                             <textarea class="mini-editor" name="answers[{{ $question->id }}]" id="" cols="25"
-                                                      data-ei="{{ $question->id }}" data-et="{{ $question->getTable() }}"
+                                                      data-ei="{{ $question->id }}" data-et="{{ $question->getMorphClass() }}"
                                                       rows="4">{!! $answers[$question->id]['text'] ?? null !!}</textarea>
                                         </div>
                                     @endif

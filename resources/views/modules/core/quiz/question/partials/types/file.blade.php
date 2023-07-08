@@ -34,6 +34,6 @@
 
 <div class="col-12 mb-5">
         <textarea name="question" class="editor" placeholder="متن سوال"
-                  data-et="{{ isset($question) ? $question->getTable() : '' }}"
+                  data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
                   data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>

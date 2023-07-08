@@ -20,7 +20,7 @@
 
     <div class="col-12">
         <textarea name="content" class="editor" data-ei="{{ $section->id ?? '' }}"
-                  data-et="{{ isset($section) ? $section->getTable() : '' }}">{!! $section->content ?? '' !!}</textarea>
+                  data-et="{{ isset($section) ? $section->getMorphClass() : '' }}">{!! $section->content ?? '' !!}</textarea>
     </div>
 
     <div class="col-12 mt-3">
@@ -35,7 +35,7 @@
             <div class="col-8 d-flex">
                 <div class="me-auto">
                     @if($section)
-                        <a href="{{ route('core.quiz.manager', ['et' => 'Section', 'ei' => $section->id, 'is_wrapper' => 1]) }}"
+                        <a href="{{ route('core.quiz.manager', ['entity_type' => $section->getMorphClass(), 'entity_id' => $section->id, 'is_wrapper' => 1]) }}"
                            target="_blank" class="btn-light-primary px-4 ms-2">
                             <i class="si-question-r"></i>
                             <span>مدیریت و ویرایش سوالات</span>

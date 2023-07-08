@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\EntitiesMap\Entities;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
@@ -17,6 +18,8 @@ class EntitiesMap extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected static Collection $entitiesMap;
+
     protected $table = 'core_entities_map';
 
     protected $guarded = ['id'];
@@ -27,25 +30,37 @@ class EntitiesMap extends Model
 
     public $timestamps = false;
 
+    public static function allCached()
+    {
+        return Cache::remember('entities_map', 60 * 60 * 24 * 7, function () {
+            return self::all();
+        });
+    }
+
     public static function getMap()
     {
-        return Cache::remember('morph-map-relations', 60 * 60 * 24 * 365, function () {
+        return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, function () {
             return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();
         });
     }
 
-    public static function getTableName(string $modelNamespace)
+    public static function allTableName()
     {
         $map = self::getMap();
 
-        return array_search($modelNamespace, $map) ?: null;
+        return array_keys($map);
     }
 
-    public static function getModelNameSpace(string $tableName)
+    public static function toPersian($tableName): string
     {
-        $map = self::getMap();
+        if (self::$entitiesMap === null) {
+            self::$entitiesMap = EntitiesMap::allCached();
+        }
 
-        return $map[$tableName] ?? null;
+        /* @var self $item*/
+        $item = self::$entitiesMap->where('table_name', '=', $tableName)->first();
+
+        return $item->payload['toPersian'] ?? '';
     }
 
     public function metadata(): EntityMetadata

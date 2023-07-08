@@ -27,7 +27,7 @@
 
         <div class="list-col md">
             @if($entity)
-                <span>{{ $entity->getTable() }}:{{ $entity->id }}</span>
+                <span>{{ $entity->getMorphClass() }}:{{ $entity->id }}</span>
                 <span class="subtitle text-primary-dark">{{ $entity->name_fa ?? ($entity->name ?? ($entity->title ?? 'نامشخص')) }}</span>
             @else
                 نامشخص

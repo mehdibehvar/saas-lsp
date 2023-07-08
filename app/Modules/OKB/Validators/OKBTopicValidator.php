@@ -3,19 +3,18 @@
 namespace App\Modules\OKB\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class OKBTopicValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $model_map = config('support.model_map');
-        $models = implode(',', array_keys($model_map));
         $entity_type = $this->get('entity_type');
         $required = request()->route('topic') ? 'nullable' : 'required';
 
         return [
-            'entity_type' => "nullable|string|in:$models",
-            'entity_id' => "nullable|exists:$entity_type,id",
+            'entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_id' => "nullable|numeric|exists:$entity_type,id",
             'super_type' => "$required|exists:super_types,id",
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',

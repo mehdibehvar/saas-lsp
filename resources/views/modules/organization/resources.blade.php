@@ -16,9 +16,9 @@
                     <form action="" id="filter-type">
                         <select name="type" id="" class="type">
                             <option value="">انتخاب نوع منبع</option>
-                            @foreach($types as $type)
-                                @php($typeName = \App\Modules\Organization\Entities\OrganizationResource::typeName($type))
-                                <option {{ $typeName == request('type') ? 'selected' : '' }} value="{{ $typeName }}">{{ \App\Modules\Organization\Entities\OrganizationResource::typeToPersian($type) }}</option>
+                            @foreach($types as $tableName)
+                                <option {{ $tableName == request('type') ? 'selected' : '' }}
+                                        value="{{ $tableName }}">{{ \App\Core\Platform\EntitiesMap\Entities\EntitiesMap::toPersian($tableName) }}</option>
                             @endforeach
                         </select>
                     </form>

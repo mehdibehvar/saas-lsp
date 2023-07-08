@@ -46,7 +46,7 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-    public function entityItem($entityId, $entityType): self
+    public function entityItem($entityType, $entityId): self
     {
         $this->query->when($entityId, function (Builder $query) use ($entityId, $entityType) {
             $query->where('entity_id', '=', $entityId)

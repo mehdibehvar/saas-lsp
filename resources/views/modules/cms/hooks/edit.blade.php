@@ -88,7 +88,7 @@
                         </div>
                         <div class="col-12 mt-3">
                                 <textarea class="mini-editor" name="description"
-                                          data-ei="{{ $hook->id }}" data-et="{{ $hook->getTable() }}"
+                                          data-ei="{{ $hook->id }}" data-et="{{ $hook->getMorphClass() }}"
                                           placeholder="توضیحات قلاب را وارد کنید">{{ $hook->description }}</textarea>
                         </div>
                         <div class="row mt-4">

@@ -5,8 +5,6 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
-use App\Modules\HLMS\Entities\Course as HLMSCourse;
-use App\Modules\LMS\Product\Entities\Product as LSMProduct;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -34,12 +32,12 @@ class CartController extends Controller
             ->where('cart_id', '=', $cart->id)
             ->get();
 
-        $items->where('entity_type', '=', LSMProduct::class)
+        $items->where('entity_type', '=', 'lms_products')
             ->load(['entity' => function ($query) {
                 $query->select('id','slug','title','price','meta')->withCount('items');
             }]);
 
-        $items->where('entity_type', '=', HLMSCourse::class)
+        $items->where('entity_type', '=', 'hlms_courses')
             ->load('entity:id,slug,name_fa,name_en,description,price');
 
         // TODO: add Shop product to cart

@@ -4,7 +4,6 @@ namespace App\Core\Quiz\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Quiz\Enums\DifficultyLevel;
-use App\Core\Quiz\Enums\QuizType;
 
 class QuizValidator extends EntityValidator
 {

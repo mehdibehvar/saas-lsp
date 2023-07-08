@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\EntitiesMap\Listeners;
 
+use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,11 @@ class FetchEntitiesMap
     {
         Cache::forget('morph-map-relations');
         $autoloader = ComposerJson::make(base_path())->readAutoload();
+        $dataEntities = Platform::query()
+            ->where('type', '=', 'entity')
+            ->select(['namespace', 'name_fa'])
+            ->pluck( 'name_fa', 'namespace')
+            ->toArray();
 
         $entities = [];
         foreach ($autoloader as $path => $autoload) {
@@ -34,7 +40,8 @@ class FetchEntitiesMap
                     if (class_exists($classNamespace) && is_subclass_of($classNamespace, Model::class)) {
                         $entities[] = [
                             'namespace' => $classNamespace,
-                            'table_name' => (new $classNamespace)->getTable()
+                            'table_name' => (new $classNamespace)->getTable(),
+                            'payload' => json_encode(['toPersian' => $dataEntities[$classNamespace] ?? ''], JSON_UNESCAPED_UNICODE)
                         ];
                     }
                 }
