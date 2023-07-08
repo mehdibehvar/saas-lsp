@@ -27,19 +27,26 @@
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-12">
                         <div class="row mt-2 mb-3 align-items-center">
-                            <div class="col-lg-6 col-12">
+                            <div class="col-lg-5 col-12">
                                 <div class="input-group">
                                     <label>عنوان پرسونا</label>
                                     <input type="text" name="name" value="{{ $persona->name ?? '' }}">
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-12">
+                            <div class="col-lg-5 col-12">
+                                <div class="input-group">
+                                    <label>عنوان عمومی</label>
+                                    <input type="text" name="public_name" value="{{ $persona->public_name ?? '' }}"
+                                           placeholder="نام نمایش عمومی را وارد نمایید">
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-12">
                                 <div class="input-group">
                                     <label
                                         style="min-width: auto">{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
                                     <label class="btn primary full position-relative" for="file-image">
-                                        <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span
-                                            class="d-none d-sm-inline-flex"> پرسونا</span>
+                                        آپلود<span
+                                            class="d-none d-sm-inline-flex"> تصویر</span>
                                         <input type="file" name="image" id="file-image" class="d-none">
                                     </label>
                                 </div>
