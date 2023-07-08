@@ -7,7 +7,7 @@
                                 <span class="title">{{ $course['name_fa'] }}</span>
                             </span>
             </div>
-            @include('Component::progress-circle', ['percent' => rand(1,100)])
+            @include('Component::progress-circle', ['percent' => $course->userProgress(auth()->id())])
         </div>
         <div class="accordions hoverable-accordions">
 

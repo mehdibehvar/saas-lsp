@@ -53,7 +53,6 @@ class Review extends Model
     {
         $reviews = self::query()
             ->with($with)
-            ->orderBy('rate')
             ->where('item_id', $itemId);
         if (is_null($status)) {
             $reviews = $reviews->where('status', ReviewStatus::PublicReview);

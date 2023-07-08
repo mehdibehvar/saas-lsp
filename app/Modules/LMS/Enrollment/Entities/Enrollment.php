@@ -8,6 +8,7 @@ use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
@@ -22,28 +23,30 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 
 /**
- * @property-read int id
- * @property-read string hash
- * @property-read EnrollmentType type
- * @property-read int user_id
- * @property-read string entity_type
- * @property-read int entity_id
- * @property-read int organization_id
+ * @property int id
+ * @property string hash
+ * @property EnrollmentType type
+ * @property int user_id
+ * @property int $created_by
+ * @property string entity_type
+ * @property int entity_id
+ * @property int organization_id
  * @property string description
- * @property-read int pay_amount
- * @property-read int cart_id
- * @property-read int access_percent
- * @property-read int progress_percent
- * @property-read array payload
- * @property-read bool is_active
- * @property-read Carbon|null expiration_date
- * @property-read Carbon|null support_expiration_date
- * @property-read Carbon|null refunded_at
+ * @property int pay_amount
+ * @property int cart_id
+ * @property int access_percent
+ * @property int progress_percent
+ * @property array payload
+ * @property bool is_active
+ * @property Carbon|null expiration_date
+ * @property Carbon|null support_expiration_date
+ * @property Carbon|null refunded_at
  *
  * relations
  * @property-read Product product
  * @property-read Cart|null cart
  * @property-read User user
+ * @property-read User $creator
  *
  * accessor
  * @property-read int remained_amount
@@ -54,7 +57,7 @@ class Enrollment extends Model
 
     public $table = 'lms_enrollments';
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $attributes = [
         'access_percent' => 0,
@@ -416,20 +419,29 @@ class Enrollment extends Model
         return $this->belongsTo(Cart::class, 'cart_id');
     }
 
-    public function product(): BelongsTo
+    public function product(): MorphTo
     {
-        return $this->belongsTo(Product::class, 'entity_id', 'id');
+        $entity = $this->entity();
+        if ($entity->getModel()->getTable() == 'lms_products') {
+            return $entity;
+        }
+
+        return $this->morphTo();
     }
 
-    public function entity(): BelongsTo
+    public function entity(): MorphTo
     {
-        $entity = $this->type == EnrollmentType::Product ? Product::class : ProductItem::class;
-        return $this->belongsTo($entity, 'entity_id', 'id');
+        return $this->morphTo('entity');
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function affiliateAgent(): BelongsTo

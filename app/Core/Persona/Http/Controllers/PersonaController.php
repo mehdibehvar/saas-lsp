@@ -46,6 +46,7 @@ class PersonaController
         $personaValidator = PersonaValidator::validateOrFail($request->all());
 
         $persona->name = $personaValidator->get('name');
+        $persona->public_name = $personaValidator->get('public_name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
         $persona->save();

@@ -38,7 +38,7 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="expires_at">تاریخ انقضا</label>
-            <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
+            <input type="text" name="expiration_date" id="expires_at" class="datepicker-end"
                    value="{{ isset($subscription->expires_at) ? $subscription->expires_at->format('Y-m-d') : '' }}">
         </div>
     </div>
