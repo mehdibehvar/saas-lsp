@@ -2,6 +2,8 @@
 
 namespace App\Core\Platform\EntitiesMap\Commands;
 
+ini_set('memory_limit', '-1');
+
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -25,10 +27,11 @@ class UpdateEntityTypeColumns extends Command
             'persona' => 'core_personas',
             'Section' => 'hlms_sections',
             'section' => 'hlms_sections',
-            ]);
-        $allTablesHasEntityTypeColumns = collect(
-            DB::select("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'entity_type'")
-        )->pluck('TABLE_NAME');
+        ]);
+        $allTablesHasEntityTypeColumns = array_column(
+            DB::select("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'entity_type'"),
+            'TABLE_NAME'
+        );
 
         foreach ($allTablesHasEntityTypeColumns as $tableName) {
             $types = DB::table($tableName)->select('entity_type')

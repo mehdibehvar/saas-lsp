@@ -2,6 +2,8 @@
 
 namespace App\Core\Persona\Database\Seeders;
 
+use App\Core\Persona\Entities\Persona;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuestionType;
@@ -14,7 +16,7 @@ class PersonaQuizSeeder extends Seeder
     public function run()
     {
         $quiz = Quiz::query()
-            ->firstOrCreate(['entity_type' => 'core_persona'], [
+            ->firstOrCreate(['entity_type' => EntitiesMap::getTableName(Persona::class)], [
                 'created_by' => SevenGuysSeeder::getRandomUserId(),
                 'type' => QuizType::MultiChoice,
                 'entity_id' => null,

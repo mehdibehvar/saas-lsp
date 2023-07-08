@@ -13,6 +13,7 @@ class FetchEntitiesMap extends Command
 
     public function handle()
     {
+        $this->info(' ');
         $this->info('Starting ...');
         FetchEntitiesMapListener::dispatch();
         $this->info('DONE!');

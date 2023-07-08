@@ -62,10 +62,7 @@ class CoreServiceProvider extends ServiceProvider
 
     private function enforceMorphMap()
     {
-        $map = Cache::remember('morph-map-relations', 60 * 60 * 24 * 365, function () {
-            return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();
-        });
-        Relation::enforceMorphMap($map);
+        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 
     private function registerConfigs(): void
