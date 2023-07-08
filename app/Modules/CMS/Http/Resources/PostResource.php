@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Resources;
 
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Post;
@@ -23,7 +24,7 @@ class PostResource extends JsonResource
                 'content' => do_shortcode($this->content),
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
-                'commentsCount' => $this->comments->count(),
+                'commentsCount' => $this->comments->where('status', CommentStatus::Approved->value)->count(),
                 'comments' => $this->commentsWithChildren,
                 'author' => UserService::find($this->author_id ?? 0),
                 'is_featured' => $this->is_featured,
