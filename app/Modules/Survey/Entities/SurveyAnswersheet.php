@@ -37,7 +37,7 @@ class SurveyAnswersheet extends Model
         if (is_null($startsAt)){
             return null;
         }
-        return DateTime::toPersianDate($startsAt, 'Y-m-d H:i:s');
+        return DateTime::toPersianDate($startsAt, '%d %B %Y، H:i');
     }
 
     public function getEndsAtInPersianAttribute(): ?string
@@ -46,7 +46,7 @@ class SurveyAnswersheet extends Model
         if (is_null($endAt)){
             return null;
         }
-        return DateTime::toPersianDate($endAt, 'Y-m-d H:i:s');
+        return DateTime::toPersianDate($endAt, '%d %B %Y، H:i');
     }
 
     public function getRealAnswersAttribute(): array
