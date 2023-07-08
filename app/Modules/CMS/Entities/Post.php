@@ -192,7 +192,7 @@ class Post extends Model
             } else {
                 $comment->from_support = false;
             }
-            $children = $this->comments->where('parent_id', $comment->id);
+            $children = $this->comments()->orderByDesc('created_at')->where('parent_id', $comment->id)->get();
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });
