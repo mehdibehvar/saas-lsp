@@ -128,7 +128,7 @@ class Course extends Model
         $usersStats = DB::select("SELECT COUNT(*) as count, user_id FROM `hlms_user_sections` where course_id = $this->id and completed_at is not null GROUP BY user_id");
         $countCompletedSections = array_column($usersStats, 'count');
         $countCompletedSections = array_filter($countCompletedSections);
-        $averageCompletedSections = array_sum($countCompletedSections)/count($countCompletedSections);
+        $averageCompletedSections = count($countCompletedSections) > 0 ? array_sum($countCompletedSections) / count($countCompletedSections) : 0;
 
         return ceil(($averageCompletedSections * 100) / $totalSections);
     }
@@ -145,7 +145,7 @@ class Course extends Model
             ->whereNotNull('completed_at')
             ->count();
 
-        return ceil(($completedSections * 100) / $totalSections);
+        return $totalSections > 0 ? ceil(($completedSections * 100) / $totalSections) : 0;
     }
 
     public function loadUserLogs(int $userId)
