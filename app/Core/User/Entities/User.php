@@ -546,7 +546,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
-            return is_null($this->attributes['email']) ? asset('img/gravatar.jpeg') : Gravatar::get($this->attributes['email']);
+            return (!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))
+                ? Gravatar::get($this->attributes['email'])
+                : asset('img/gravatar.jpeg');
         }
 
         return $value;
