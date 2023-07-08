@@ -10,6 +10,7 @@ use App\Core\Persona\Database\Factories\PersonaFactory;
 
 /**
  * @property string $name
+ * @property string $public_name
  * @property string $image
  * @property string $description
  * @property json $persona_answers
