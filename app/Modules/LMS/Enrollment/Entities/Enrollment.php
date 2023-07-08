@@ -421,7 +421,7 @@ class Enrollment extends Model
     public function product(): MorphTo
     {
         $entity = $this->entity();
-        if ($entity->getModel()->getTable() == (new Product())->getTable()) {
+        if ($entity->getModel()->getTable() == 'lms_products') {
             return $entity;
         }
 
