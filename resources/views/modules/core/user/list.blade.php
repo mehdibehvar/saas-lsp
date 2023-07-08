@@ -37,6 +37,7 @@
                                      alt="{{ $user->real_name }}">
                                 <div class="list-col">
                                     <span class="title">{{ $user->real_name }}</span>
+                                    <span class="subtitle">{{ $user->display_name }}</span>
                                     <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
                                 </div>
                                 <div class="separator"></div>
@@ -48,10 +49,10 @@
                                     <span class="title">{{ $user->mobile }}</span>
                                     <small class="subtitle">{{ $user->email }}</small>
                                 </div>
-                                <div class="list-col">
-                                    <small class="title">seo</small>
-                                    <small class="subtitle">google</small>
-                                </div>
+                                {{--                                <div class="list-col">--}}
+                                {{--                                    <small class="title">seo</small>--}}
+                                {{--                                    <small class="subtitle">google</small>--}}
+                                {{--                                </div>--}}
                             </div>
                             @if(!user_has_position('platform_owner', $user))
                                 <a href="{{ route('core.user.login-as', $user->id) }}"
