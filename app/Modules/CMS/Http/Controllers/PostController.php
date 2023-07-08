@@ -238,9 +238,8 @@ class PostController extends Controller
 
     public function featuredPost(Request $request, Post $post)
     {
-        $meta = json_decode($post->meta, true);
         $meta['is_featured'] = $request->get('is_featured');
-        $post->update(['meta' => json_encode($meta)]);
+        $post->update(['meta' => $meta]);
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 
