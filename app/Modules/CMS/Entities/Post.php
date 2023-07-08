@@ -13,7 +13,6 @@ use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
 use App\Modules\HR\Shared\Entities\Employee;
-use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -30,12 +29,11 @@ class Post extends Model
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
-//    protected $guarded = [];
     protected $casts = [
         'seo' => 'array',
         'type' => PostType::class,
         'status' => PostStatus::class,
-        'meta' => 'array'
+        'meta' => 'array',
     ];
 
     protected $fillable = [
