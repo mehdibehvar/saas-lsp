@@ -419,15 +419,20 @@ class Enrollment extends Model
         return $this->belongsTo(Cart::class, 'cart_id');
     }
 
-    public function product(): MorphTo
+    public function product(): BelongsTo
     {
-        $entity = $this->entity();
-        if ($entity->getModel()->getTable() == 'lms_products') {
-            return $entity;
-        }
-
-        return $this->morphTo();
+        return $this->belongsTo(Product::class, 'entity_id');
     }
+
+//    public function product(): MorphTo
+//    {
+//        $entity = $this->entity();
+//        if ($entity->getModel()->getTable() == 'lms_products') {
+//            return $entity;
+//        }
+//
+//        return $this->morphTo();
+//    }
 
     public function entity(): MorphTo
     {
