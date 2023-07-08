@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\ModuleFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -56,6 +57,35 @@ class Module extends Model
     protected static function newFactory()
     {
         return ModuleFactory::new();
+    }
+
+    public function getTotalSectionsCount()
+    {
+        if (isset($this->relations['total_sections_count']) && $this->relations['total_sections_count']) {
+            return $this->relations['total_sections_count'];
+        }
+
+        $this->relations['total_sections_count'] = Section::query()
+            ->whereHas('lesson', function (Builder $query) {
+                $query->where('module_id', $this->id);
+            })->count();
+
+        return $this->relations['total_sections_count'];
+    }
+
+    public function userProgress(int $userId)
+    {
+        $totalSections = $this->getTotalSectionsCount();
+        if ($totalSections == 0) {
+            return 0;
+        }
+        $completedSections = UserSection::query()
+            ->where('user_id', '=', $userId)
+            ->where('module_id', '=', $this->id)
+            ->whereNotNull('completed_at')
+            ->count();
+
+        return $totalSections > 0 ? ceil(($completedSections * 100) / $totalSections) : 0;
     }
 
     public function isCompleted($logs): bool

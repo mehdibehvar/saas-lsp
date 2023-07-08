@@ -5,7 +5,7 @@
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
         @php($item = modules($menuTitle))
-        @if($menuTitle == 'platform' and \App\Core\User\Facades\UserService::user()->email != 'god@loghman.solutions')
+        @if($menuTitle == 'platform' and !user_has_position('platform_owner'))
             @continue
         @endif
         <div

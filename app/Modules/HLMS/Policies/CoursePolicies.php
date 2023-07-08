@@ -52,7 +52,7 @@ class CoursePolicies
 
         if ($course->is_sequential) {
             $course->loadActiveRelations();
-            $logs = $course->userSections;
+            $logs = $course->logs;
             $currentModule = $lesson->module;
             /* @var ?Lesson $previousLesson */
             $previousLesson = $currentModule->previousLesson($lesson);
@@ -77,7 +77,8 @@ class CoursePolicies
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
 
-        $logs = $course->userSections;
+        $course->loadUserLogs(UserService::userId());
+        $logs = $course->logs;
 
         return $course->isCompleted($logs) ?
             AccessResponse::allow() : AccessResponse::deny('شما هنوز این دوره را به اتمام نرسانده اید.');

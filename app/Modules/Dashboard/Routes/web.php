@@ -1,12 +1,13 @@
 <?php
 
 use App\Modules\Dashboard\Entities\Widget;
+use App\Modules\Dashboard\Http\Controllers\DashboardController;
 use App\Modules\Dashboard\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('dashboard')
     ->group(function () {
-        Route::view('/', 'modules.dashboard.index')
+        Route::get('/', [DashboardController::class, 'index'])
             ->name('dashboard');
 
         Route::view('subscriber', 'modules.dashboard.subscriber')
