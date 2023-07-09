@@ -25,19 +25,19 @@ class CandidateController extends Controller
         $this->candidateType = [
             [
                 'name' => 'محصول آموزشی (ویدیویی)',
-                'namespace' => LmsProduct::class,
+                'namespace' => (new LmsProduct())->table,
                 'route' => route('lms.product.list'),
                 'label' => 'title'
             ],
             [
                 'name' => 'دوره آموزشی (HLMS)',
-                'namespace' => Course::class,
+                'namespace' => (new Course())->table,
                 'route' => route('hlms.course.list'),
                 'label' => 'name_fa',
             ],
             [
                 'name' => 'محصول فروشگاهی',
-                'namespace' => ShopProduct::class,
+                'namespace' => (new ShopProduct())->table,
                 'route' => route('shop.product.list'),
                 'label' => 'title_fa',
             ],
