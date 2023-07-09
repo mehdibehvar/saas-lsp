@@ -229,3 +229,9 @@
     @import "custom/survey-modal/xs";
     @import "custom/page-survey/xs";
 }
+
+
+@media (min-width: 992px) {
+    //components
+    @import "components/base/lg-min";
+}
