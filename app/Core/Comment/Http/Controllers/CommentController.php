@@ -34,7 +34,7 @@ class CommentController extends Controller
 
         $commentsCount = Comment::groupBy('status')->select('status', DB::raw('count(*) as total'));
         if (!empty($request->get('et')))
-            $commentsCount->where('entity_type', 'LIKE', '%Post');
+            $commentsCount->where('entity_type', 'LIKE', $request->get('et'));
         if (!empty($request->get('ei')))
             $commentsCount->where('entity_id', $request->get('ei'));
         $commentsCount = $commentsCount->get();

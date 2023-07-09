@@ -18,7 +18,7 @@ class CommentTableSeeder extends Seeder
             $user = $users->random();
             Comment::factory()
                 ->create([
-                    'entity_type' => Post::class,
+                    'entity_type' => 'cms_posts',
                     'entity_id' => $postId,
                     'author_id' => $user->id,
                     'author_email' => $user->email,
