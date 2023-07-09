@@ -7,12 +7,15 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
@@ -23,22 +26,23 @@ use Illuminate\Support\Facades\DB;
  * @property string $name_en
  * @property string $name_fa
  * @property string $description
- * @property array $teachers
  * @property integer $price
  * @property CourseStatus $status
  * @property boolean $is_sequential
+ *
+ * @property array $teachers
+ * @property array $payload
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read User $creator
  * @property-read Collection|Module[] $modules
- * @property-read Collection|Subscription[] $subscriptions
  * @property-read Collection|UserSection[] $logs
  */
 class Course extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasEnrollment;
 
     protected $table = 'hlms_courses';
 
@@ -48,6 +52,7 @@ class Course extends Model
         'is_active' => 'boolean',
         'is_sequential' => 'boolean',
         'teachers' => 'array',
+        'payload' => 'array',
         'status' => CourseStatus::class,
     ];
 
@@ -106,11 +111,6 @@ class Course extends Model
         return true;
     }
 
-    public function isUserSubscribe(int $userId)
-    {
-        return in_array($userId, $this->activeSubscriptions()->pluck('user_id')->toArray());
-    }
-
     public function firstLesson(): ?Lesson
     {
         /* @var ?Module $module */
@@ -119,7 +119,7 @@ class Course extends Model
         return $module?->lessons()->first();
     }
 
-    public function averageSubscriptionProgress()
+    public function averageEnrollmentProgress()
     {
         $totalSections = $this->getTotalSectionsCount();
         if ($totalSections == 0) {
@@ -198,21 +198,6 @@ class Course extends Model
     {
         return $this->hasMany(Module::class, 'course_id')
             ->orderBy('order');
-    }
-
-    public function subscriptions(): HasMany
-    {
-        return $this->hasMany(Subscription::class, 'course_id');
-    }
-
-    public function activeSubscriptions(): HasMany
-    {
-        return $this->hasMany(Subscription::class, 'course_id')
-            ->where('is_active', '=', 1)
-            ->where(function (Builder $query) {
-                $query->whereNull('expires_at')
-                    ->orWhereDate('expires_at', '>=', now());
-            });
     }
 
     public function creator(): BelongsTo
