@@ -28,6 +28,8 @@ class UpdateEntityTypeColumns extends Command
             'persona' => 'core_personas',
             'Section' => 'hlms_sections',
             'section' => 'hlms_sections',
+            'ProductItem' => 'lms_product_items',
+            'CMS' => 'cms_posts'
         ]);
         $allTablesHasEntityTypeColumns = array_column(
             DB::select("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'entity_type'"),
