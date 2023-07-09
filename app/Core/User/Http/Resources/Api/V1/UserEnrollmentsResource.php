@@ -35,7 +35,7 @@ class UserEnrollmentsResource extends JsonResource
             'refunded_at' => $this->refunded_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'product' => (new UserProductResource($this->product)),
+            'product' => (new UserProductResource($this->entity)),
         ];
     }
 }

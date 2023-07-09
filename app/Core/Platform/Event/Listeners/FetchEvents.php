@@ -54,6 +54,9 @@ class FetchEvents
                 foreach (Finder::create()->files()->name('*.php')->in($path) as $file) {
                     $classNamespace = str_replace('/', '\\', $namespace.$file->getRelativePathname());
                     $classNamespace = str_replace('.php', '', $classNamespace);
+                    if (str_contains($classNamespace, 'menu')) {
+                        continue;
+                    }
                     if (class_exists($classNamespace) && $this->checkClassImplementInterface($classNamespace, $interface)) {
                         $events[] = $classNamespace;
                     }

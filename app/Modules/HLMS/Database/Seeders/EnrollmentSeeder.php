@@ -21,7 +21,7 @@ class EnrollmentSeeder extends Seeder
                         'type' => EnrollmentType::HlmsCourse->value,
                         'user_id' => $userId,
                         'created_by' => $creatorId,
-                        'entity_type' => Course::class,
+                        'entity_type' => 'hlms_courses',
                         'entity_id' => $courseId,
                     ])
             )

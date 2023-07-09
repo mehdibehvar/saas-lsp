@@ -44,8 +44,7 @@ class SuperTypeController
     public function createOrUpdate(Request $request, SuperType $superType)
     {
         $validator = SuperTypeValidator::validateOrFail($request->all());
-        $data = $validator->only(['name_en', 'name_fa', 'entity', 'description']);
-        $map = config('superType.model_map', []);
+        $data = $validator->only(['name_en', 'name_fa', 'entity_type', 'description']);
         $values = $validator->get('values');
         $keys = $validator->get('keys');
         $payload = array_filter(array_combine($keys, $values));
@@ -55,7 +54,7 @@ class SuperTypeController
         $superType->creator_id = UserService::userId();
         $superType->name_en = $data['name_en'];
         $superType->name_fa = $data['name_fa'];
-        $superType->entity = $map[$data['entity']];
+        $superType->entity_type = $data['entity_type'];
         $superType->description = $data['description'];
         $superType->payload = $payload;
         $superType->save();

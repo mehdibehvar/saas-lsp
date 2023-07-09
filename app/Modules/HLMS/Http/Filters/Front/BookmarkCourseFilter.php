@@ -19,7 +19,7 @@ class BookmarkCourseFilter extends EntityFilter
             })->pluck('id')->toArray();
 
         $this->query = Bookmark::query()
-            ->where('entity_type', '=', Lesson::class)
+            ->where('entity_type', '=', 'hlms_lessons')
             ->whereIn('entity_id', $courseLessonIds)
             ->where('user_id', '=', UserService::userId());
     }

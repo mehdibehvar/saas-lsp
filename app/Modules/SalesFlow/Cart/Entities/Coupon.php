@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
@@ -45,10 +46,6 @@ class Coupon extends Model
 {
     use HasFactory, HasAttachment, SoftDeletes;
 
-    public static array $tableEntityMap = [
-        'lms_products' => Product::class,
-    ];
-
     protected $table = 'salesflow_coupons';
 
     protected $guarded = ['id'];
@@ -90,18 +87,17 @@ class Coupon extends Model
             return true;
         }
 
-        $map = self::$tableEntityMap;
         foreach ($this->applicable_entities as $table => $ids) {
             if (!$ids) {
                 continue;
             }
 
-            if (! in_array($table, array_keys($map))) {
+            if (! in_array($table, EntitiesMap::allTableName())) {
                 continue;
             }
 
             if (! $cart->items()
-                ->where('entity_type', '=', $map[$table])
+                ->where('entity_type', '=', $table)
                 ->whereIn('entity_id', $ids)
                 ->exists()) {
                 return false;
@@ -132,13 +128,12 @@ class Coupon extends Model
             return true;
         }
 
-        $map = self::$tableEntityMap;
         foreach ($this->must_have_entities as $table => $ids) {
             if (!$ids) {
                 continue;
             }
 
-            if (! in_array($table, array_keys($map))) {
+            if (! in_array($table, EntitiesMap::allTableName())) {
                 continue;
             }
 
@@ -146,7 +141,7 @@ class Coupon extends Model
             if (! Enrollment::query()
                 ->where('user_id', '=', $user->id)
                 ->whereIn('entity_id', $ids)
-                ->where('entity_type', $map[$table])
+                ->where('entity_type', $table)
                 ->exists()) {
                 return false;
             }

@@ -10,6 +10,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -68,6 +69,7 @@ class Product extends Model
     use HasFactory, HasAttachment;
 
     public $table = 'lms_products';
+    public $perPage = 100;
 
     protected $casts = [
         'pre_reqs' => 'array',
@@ -401,7 +403,7 @@ class Product extends Model
         $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
 
         $attachmentIds = HasAttachmentEntity::query()
-            ->where('entity_type', ProductItem::class)
+            ->where('entity_type', $this->getMorphClass())
             ->whereIn('entity_id', $itemIds)
             ->pluck('attachment_id');
 
@@ -642,7 +644,7 @@ class Product extends Model
 
     public function getEnrollmentsCountAttribute(): int
     {
-        return Enrollment::where('entity_type', Product::class)->where('entity_id', $this->id)->count();
+        return Enrollment::where('entity_type', 'lms_products')->where('entity_id', $this->id)->count();
     }
 
     public function getEnrollmentsCountInPersianAttribute(): string
@@ -735,9 +737,9 @@ class Product extends Model
         return $this->hasMany(ProductItem::class);
     }
 
-    public function enrollments(): HasMany
+    public function enrollments(): MorphMany
     {
-        return $this->hasMany(Enrollment::class);
+        return $this->morphMany(Enrollment::class, 'entity');
     }
 
     public function comments()

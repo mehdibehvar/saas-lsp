@@ -169,6 +169,10 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'entity_type' => 'نوع موجودیت',
+        'entity_id' => 'شناسه موجودیت',
+        'ip' => 'آی پی',
+    ],
 
 ];

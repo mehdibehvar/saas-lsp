@@ -1,6 +1,6 @@
 @php
     /*TODO: replace query with relations*/
-    $quiz = \App\Core\Quiz\Entities\Quiz::query()->where('entity_type', '=', 'Section')
+    $quiz = \App\Core\Quiz\Entities\Quiz::query()->where('entity_type', '=', 'hlms_sections')
     ->where('entity_id', '=', $section->id)->first();
 @endphp
 <section>

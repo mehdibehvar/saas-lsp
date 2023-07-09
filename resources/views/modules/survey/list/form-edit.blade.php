@@ -34,7 +34,7 @@
                                 </div>
                                 <div class="col-12">
                                     <textarea class="mini-editor"
-                                              data-et="{{ base64_encode(get_class($survey)) }}" data-ei="{{ $survey->id }}"
+                                              data-et="{{ $survey->getMorphClass() }}" data-ei="{{ $survey->id }}"
                                               name="content">{!! $survey->content !!}</textarea>
                                 </div>
                                 <div class="col-12">

@@ -3,43 +3,18 @@
 namespace App\Core\Bookmark\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use Exception;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class BookmarkValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $entity_type = $this->get('entity_type');
+
         return [
-            'entity_type' => 'required|string',
-            'entity_id' => 'required|numeric',
+            'entity_type' => 'required|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_id' => "required|numeric|exists:$entity_type,id",
             'note' => 'nullable|string',
         ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        $entityId = $this->get('entity_id');
-        $entityType = base64_decode($this->get('entity_type'));
-
-        if (!method_exists($entityType, 'query')) {
-            $this->setError('موجودیت مورد نظر یافت نشد!');
-
-            return true;
-        }
-        try {
-            $entity = $entityType::query()->find($entityId);
-        }catch (Exception $e) {
-            $this->setError('موجودیت مورد نظر یافت نشد!');
-
-            return true;
-        }
-
-        if (! $entity) {
-            $this->setError('موجودیت مورد نظر یافت نشد!');
-
-            return true;
-        }
-
-        return false;
     }
 }

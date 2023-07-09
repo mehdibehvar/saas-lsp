@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Event\Commands;
 
+use App\Core\Platform\Event\Listeners\FetchEvents as FetchEventsListener;
 use Illuminate\Console\Command;
 
 class FetchEvents extends Command
@@ -13,7 +14,7 @@ class FetchEvents extends Command
     public function handle()
     {
         $this->info('Starting ...');
-        \App\Core\Platform\Event\Listeners\FetchEvents::dispatch();
+        FetchEventsListener::dispatch();
         $this->info('DONE!');
     }
 }
