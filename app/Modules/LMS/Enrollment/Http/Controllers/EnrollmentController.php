@@ -125,7 +125,7 @@ class EnrollmentController extends Controller
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
-        $enrollments = Enrollment::where('entity_id', $enrollGiftsValidator->get('src_product_id'))->where('entity_type', Product::class)->whereNull('refunded_at')->get();
+        $enrollments = Enrollment::where('entity_id', $enrollGiftsValidator->get('src_product_id'))->where('entity_type', 'lms_products')->whereNull('refunded_at')->get();
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
