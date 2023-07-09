@@ -7,6 +7,7 @@ ini_set('memory_limit', '-1');
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class UpdateEntityTypeColumns extends Command
 {
@@ -34,6 +35,9 @@ class UpdateEntityTypeColumns extends Command
         );
 
         foreach ($allTablesHasEntityTypeColumns as $tableName) {
+            if (!Schema::hasTable($tableName)) {
+                continue;
+            }
             $types = DB::table($tableName)->select('entity_type')
                 ->groupBy('entity_type')->pluck('entity_type')->toArray();
             $types = array_filter($types);

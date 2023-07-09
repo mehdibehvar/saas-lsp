@@ -18,8 +18,9 @@
                         <span class="title">برچسب‌ها</span>
                     </div>
                 </a>
-                @if(array_key_exists(request()->get('module'), config('superType.model_map', [])))
-                    <a href="{{ route('core.superTypes.list', ['et' => request()->get('module'), 'menu' => request()->get('menu')]) }}"
+                @php($modelMap = config('superType.model_map', []))
+                @if(array_key_exists(request()->get('module'), $modelMap))
+                    <a href="{{ route('core.superTypes.list', ['et' => request()->get('et'), 'module' => request()->get('module'), 'menu' => request()->get('menu')]) }}"
                        class="item">
                         <i class="icon si-elements-5"></i>
                         <div class="text">
