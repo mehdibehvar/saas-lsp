@@ -71,7 +71,7 @@ class TopicAndReplyDataMigrator extends Command
             'title' => $topic->title,
             'slug' => Str::slug($topic->title),
             'content' => $topic->content,
-            'entity_type' => 'lms_product_item',
+            'entity_type' => 'lms_product_items',
             'entity_id' => $topic->product_item_id,
             'status' => $this->convertTopicStatus($topic->status),
             'second' => $topic->second,
