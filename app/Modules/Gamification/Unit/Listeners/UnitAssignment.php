@@ -64,7 +64,7 @@ class UnitAssignment implements ShouldQueue
             ->where('event_id', '=', $currentEvent->id)
             ->where('to_id', '=', $targetUser->id)
             ->where('unit_id', '=', $assignmentCondition->unit_id)
-            ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
+            ->where('entity_type', '=', $gamificationEvent->$entityVarName->getMorphClass())
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
             ->where('actor_id', '=', $gamificationEvent->user->id)
             ->exists();
@@ -81,7 +81,7 @@ class UnitAssignment implements ShouldQueue
         $userUnit->to_id = $targetUser->id;
         $userUnit->unit_id = $assignmentCondition->unit_id;
         $userUnit->count = $assignmentCondition->count;
-        $userUnit->entity_type = get_class($gamificationEvent->$entityVarName);
+        $userUnit->entity_type = $gamificationEvent->$entityVarName->getMorphClass();
         $userUnit->entity_id = $gamificationEvent->$entityVarName->id;
         $userUnit->payload = ['description' => $gamificationEvent::toPersian()];
         $userUnit->save();
@@ -115,7 +115,7 @@ class UnitAssignment implements ShouldQueue
             ->where('type', '=', UserUnitType::EARN->value)
             ->whereNull('from_id')
             ->where('event_id', '=', $antiEvent->getKey())
-            ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
+            ->where('entity_type', '=', $gamificationEvent->$entityVarName->getMorphClass())
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
             ->delete();
     }

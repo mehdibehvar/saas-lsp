@@ -14,7 +14,7 @@ class NotificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         try {
-            $events = Cache::remember('business-events', 60 * 60 * 24 * 7, function () {
+            $events = Cache::remember('notification-business-events', 60 * 60 * 24 * 365, function () {
                 return Event::query()
                     ->where('interface', '=', BusinessEvent::class)
                     ->pluck('event')

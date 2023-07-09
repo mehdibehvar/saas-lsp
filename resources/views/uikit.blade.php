@@ -292,7 +292,7 @@
                                         </div>
                                         <input type="hidden" name="api_key"
                                                value="eyJ0eXBlIjoiSldUIiwiYWxnIjoiU0hBMjU2In0.eyJpZCI6bnVsbCwiZXhwIjoxNjcyMDAwMzY0fQ.HoXAARZusFhnqQ-5L7oPHXdK57zJ90fKGb3LXmq7jd4">
-                                        <input type="hidden" name="entity_type" value="persona">
+                                        <input type="hidden" name="entity_type" value="core_personas">
                                         <input type="hidden" name="entity_id" value="9">
                                         <div class="col-12">
                                             <div class="input-group">

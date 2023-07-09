@@ -9,8 +9,8 @@ use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Entities\UserSection;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -18,7 +18,8 @@ class CourseController
 {
     public function toShow(Course $course)
     {
-        $logs = $course->userSections;
+        $course->loadUserLogs(UserService::userId());
+        $logs = $course->logs;
 
         // If the user has visited for the first time
         if ($logs->isEmpty()) {
@@ -82,10 +83,11 @@ class CourseController
     {
         $course->loadActiveRelations();
 
-        /* @var Subscription $subscription */
-        $subscription = Subscription::query()
+        /* @var Enrollment $enrollment */
+        $enrollment = Enrollment::query()
+            ->where('entity_type', '=', 'hlms_courses')
+            ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
             ->first();
 
         $sections = $lesson->sections()
@@ -111,16 +113,16 @@ class CourseController
 
         $nextLesson = $lesson->module->nextLesson($lesson);
 
-        if ($subscription && $currentSection) {
-            UserSection::visited($course, $currentSection, $subscription, $request->ip());
+        if ($enrollment && $currentSection) {
+            UserSection::visited($course, $currentSection, $enrollment, $request->ip());
         }
 
-        $logs = $course->userSections;
+        $logs = $course->logs;
 
         return WebResponse::view(
             'modules.hlms.course.front.show',
             compact('course', 'lesson', 'sections',
-                    'nextSection', 'logs', 'nextLesson')
+                'nextSection', 'logs', 'nextLesson')
         );
     }
 
@@ -131,15 +133,19 @@ class CourseController
 
     public function completedSection(Course $course, Section $section, Request $request)
     {
-        /* @var Subscription $subscription */
-        $subscription = Subscription::query()
+        $course->loadUserLogs(UserService::userId());
+
+        /* @var Enrollment $enrollment */
+        $enrollment = Enrollment::query()
+            ->where('entity_type', '=', 'hlms_courses')
+            ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
             ->first();
-        if (!$subscription) {
+
+        if (!$enrollment) {
             return JsonResponse::forbidden('شما به عنوان مدیر وارد شده اید لطفا دوره را برای حساب خود فعال کنید.');
         }
-        UserSection::completed($course, $section, $subscription, $request->ip());
+        UserSection::completed($course, $section, $enrollment, $request->ip());
 
         $lesson = $section->lesson;
         $completedSectionIds = $lesson->sections()
@@ -162,12 +168,12 @@ class CourseController
             return JsonResponse::success('', ['backUrl' => route('hlms.toShow', ['course' => $course->slug])]);
         }
 
-        UserSection::visited($course, $currentSection, $subscription, $request->ip());
+        UserSection::visited($course, $currentSection, $enrollment, $request->ip());
 
         $html = WebResponse::viewRender(
-            'modules.hlms.course.front.partials.section-content',
+            'modules.hlms.course.front.partials._show-section-content',
             [
-                'section' => $currentSection, 'course' => $course, 'logs' => $course->userSections,
+                'section' => $currentSection, 'course' => $course, 'logs' => $course->logs,
                 'nextSection' => $lesson->nextSection($currentSection),
                 'nextLesson' => $lesson->module->nextLesson($lesson),
             ]

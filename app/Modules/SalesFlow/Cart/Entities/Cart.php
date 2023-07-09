@@ -70,7 +70,7 @@ class Cart extends Model
     public function findItem(Model $entity): ?CartItem
     {
         return $this->items()
-            ->where('entity_type', '=', get_class($entity))
+            ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->id)
             ->first();
     }

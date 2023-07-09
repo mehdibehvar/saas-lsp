@@ -7,6 +7,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -88,7 +89,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         MessengerReacts,
         MessengerReports,
         Notifiable,
-        HasAttachment;
+        HasAttachment,
+        HasHlmsCourse;
 
     public const SYSTEM_ID = 7;
 

@@ -23,7 +23,7 @@ class UserEnrollmentController
 {
     public function list(Request $request)
     {
-        $enrollments = Enrollment::with(['product'])
+        $enrollments = Enrollment::query()->where('entity_type', Product::class)->with(['product'])
             ->where('user_id', $request->user()->id)
             ->whereNull('refunded_at')
             ->get();
@@ -62,7 +62,7 @@ class UserEnrollmentController
         }
 
         $topics = (new TopicsFilter())
-            ->entityItem($item->id, ProductItem::class)
+            ->entityItem($item->getMorphClass(), $item->id)
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);

@@ -1,8 +1,7 @@
 <form method="POST" action="{{ route('core.bookmark.mark') }}"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="entity_type"
-           value="{{ base64_encode(\App\Modules\HLMS\Entities\Lesson::class) }}">
+    <input type="hidden" name="entity_type" value="{{ $lesson->getMorphClass() }}">
     <input type="hidden" name="entity_id" value="{{ $lesson->id }}">
 
     <div class="card mb-0">

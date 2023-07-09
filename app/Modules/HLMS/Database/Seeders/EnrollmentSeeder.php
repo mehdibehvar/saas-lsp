@@ -4,10 +4,11 @@ namespace App\Modules\HLMS\Database\Seeders;
 
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\HLMS\Entities\Course;
-use App\Modules\HLMS\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use Illuminate\Database\Seeder;
 
-class SubscriptionSeeder extends Seeder
+class EnrollmentSeeder extends Seeder
 {
     public function run()
     {
@@ -15,12 +16,13 @@ class SubscriptionSeeder extends Seeder
         $courses = Course::query()->pluck('created_by', 'id');
         $users->each(
             fn($userId) => $courses->each(
-                fn($creatorId, $courseId) => Subscription::factory()
+                fn($creatorId, $courseId) => Enrollment::factory()
                     ->create([
+                        'type' => EnrollmentType::HlmsCourse->value,
                         'user_id' => $userId,
                         'created_by' => $creatorId,
-                        'course_id' => $courseId,
-                        'is_active' => 1,
+                        'entity_type' => 'hlms_courses',
+                        'entity_id' => $courseId,
                     ])
             )
         );

@@ -2,7 +2,6 @@
 
 namespace App\Core\Platform\Http\Controllers;
 
-use App\Core\General\Services\EntityMap\EntityMap;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Enums\PlatformType;
@@ -10,7 +9,6 @@ use App\Core\Platform\Http\Filters\ModuleFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
