@@ -24,6 +24,7 @@ class UpdateSurveyValidator extends EntityValidator
             'allowed_roles' => 'nullable|array',
             'starts_at' => 'required|date',
             'ends_at' => 'required|date|after_or_equal:start_date',
+            'required_login' => 'required|boolean',
         ];
 
         if ($this->get('type') == SurveyType::SmartForm->value) {

@@ -16,6 +16,7 @@ class UpdateSurveyDTO
     private ?string $banner;
     private Carbon $starts_at;
     private Carbon $ends_at;
+    private bool $required_login;
     private ?array $allowed_roles;
     private ?array $candidates;
     private ?int $max_recommendations;
@@ -42,6 +43,7 @@ class UpdateSurveyDTO
         $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
         $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
         $updateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        $updateSurveyDTO->required_login = $data['required_login'];
         return $updateSurveyDTO;
     }
 
@@ -62,6 +64,7 @@ class UpdateSurveyDTO
             'delay_show_candidate' => $this->getDelayShowCandidate(),
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
+            'required_login' => $this->getRequiredLogin(),
         ];
     }
 
@@ -184,6 +187,14 @@ class UpdateSurveyDTO
     public function getQuizSuccessPercent(): ?int
     {
         return $this->quiz_success_percent;
+    }
+
+    /**
+     * @return bool
+     */
+    public function getRequiredLogin(): bool
+    {
+        return $this->required_login;
     }
 
 }

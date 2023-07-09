@@ -129,6 +129,15 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="required_login" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="required_login">
+                                        لاگین کاربر ضروری است
+                                    </label>
+                                </div>
                             </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-12 mt-4">

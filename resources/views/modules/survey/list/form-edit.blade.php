@@ -128,7 +128,7 @@
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="input-group">
-                                        <label>فعال برای نقش‌های</label>
+                                        <label>فعال برای نقش های خاص</label>
                                         <select name="allowed_roles[]" id="" multiple class="select2">
                                             @foreach($roles as $role)
                                                 <option
@@ -136,6 +136,15 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="required_login" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="required_login" {{ isset($survey) && $survey->required_login ? 'checked' : '' }}>
+                                        لاگین کاربر ضروری است
+                                    </label>
                                 </div>
                                 <div class="col-12 mt-4">
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
