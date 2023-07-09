@@ -100,7 +100,7 @@ class Enrollment extends Model
         $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = get_class($entity);
+        $enrollment->entity_type = $entity->getMorphClass();
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
@@ -119,7 +119,7 @@ class Enrollment extends Model
         $enrollment = new self;
         $enrollment->pay_amount = $product->price;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = Product::class;
+        $enrollment->entity_type = 'lms_products';
         $enrollment->entity_id = $product->id;
         $enrollment->category_id = $product->category_id;
         $enrollment->gifted_because_of = $giftedBy->id;
@@ -136,7 +136,7 @@ class Enrollment extends Model
         return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
     }
 
-    public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
+    public static function exists(int $userId, int $entityId, $entityType = 'lms_products'): bool
     {
         return self::query()
             ->where('user_id', $userId)
@@ -150,7 +150,7 @@ class Enrollment extends Model
     {
         return Enrollment::query()
             ->where('user_id', $userId)
-            ->where('entity_type', Product::class)
+            ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
             ->where('refunded_at', null)
             ->first();
@@ -162,7 +162,7 @@ class Enrollment extends Model
             ->whereNotNull('published_at')
             ->count();
 
-        Enrollment::where(['entity_id' => $product->id, 'entity_type' => Product::class])->update(['main_items_count' => $count]);
+        Enrollment::where(['entity_id' => $product->id, 'entity_type' => 'lms_products'])->update(['main_items_count' => $count]);
     }
 
     /*Functions*/
@@ -390,7 +390,7 @@ class Enrollment extends Model
 
     public function scopeForEntity($query, Product|ProductItem|HlmsCourse $entity)
     {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', $entity->getMorphClass());
     }
 
     public function scopeNotRefunded($query)
@@ -417,25 +417,9 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Cart::class, 'cart_id');
     }
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class, 'entity_id');
-    }
-
-//    public function product(): MorphTo
-//    {
-//        $entity = $this->entity();
-//        if ($entity->getModel()->getTable() == 'lms_products') {
-//            return $entity;
-//        }
-//
-//        return $this->morphTo();
-//    }
-
     public function entity(): MorphTo
     {
-        return $this->morphTo('entity');
+        return $this->morphTo('entity', 'entity_type', 'entity_id');
     }
 
     public function user(): BelongsTo
