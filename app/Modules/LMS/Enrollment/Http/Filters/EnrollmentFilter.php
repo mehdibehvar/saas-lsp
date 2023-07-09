@@ -21,7 +21,7 @@ class EnrollmentFilter extends EntityFilter
         }
 
         //TODO: add affiliate_agent, utm_log tables ->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress])
-        $this->query = Enrollment::with(['user', 'product']);
+        $this->query = Enrollment::with(['user', 'entity']);
 
         return $this;
     }
