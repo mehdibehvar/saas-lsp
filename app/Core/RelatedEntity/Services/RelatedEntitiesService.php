@@ -38,7 +38,7 @@ class RelatedEntitiesService
     public function getRelatedEntities(Model $entity)
     {
         return RelatedEntity::query()
-            ->where('entity_type', get_class($entity))
+            ->where('entity_type', $entity->getMorphClass())
             ->where('entity_id', $entity->id)
             ->first();
     }

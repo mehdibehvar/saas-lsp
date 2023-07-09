@@ -43,7 +43,7 @@ class ApplyRateToEntityType
         $commentCount = 0;
         Comment::query()
             ->where('entity_id', $post->id)
-            ->where('entity_type', Post::class)->each(function ($comment) use (&$rate, &$commentCount) {
+            ->where('entity_type', 'cms_posts')->each(function ($comment) use (&$rate, &$commentCount) {
                 $commentRate = $comment->rate;
                 if (!is_null($commentRate)) {
                     $rate += $comment->rate;

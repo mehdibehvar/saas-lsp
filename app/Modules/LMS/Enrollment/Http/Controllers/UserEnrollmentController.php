@@ -24,7 +24,7 @@ class UserEnrollmentController
     public function list(Request $request)
     {
         $enrollments = Enrollment::query()
-            ->where('entity_type', Product::class)
+            ->where('entity_type', 'lms_products')
             ->with(['entity'])
             ->where('user_id', $request->user()->id)
             ->whereNull('refunded_at')
