@@ -158,7 +158,11 @@ class Product extends Model
     /*Functions*/
     public function scopeCourses($query)
     {
-        return $query->whereIn('type', [ProductType::OnlineCourse, ProductType::OnlineWebinar, ProductType::SubscriptionCourse]);
+        return $query->whereIn('type', [
+            ProductType::OnlineCourse,
+            ProductType::OnlineWebinar,
+            ProductType::SubscriptionChannel
+        ]);
     }
 
     public function scopeNotDraft($query)

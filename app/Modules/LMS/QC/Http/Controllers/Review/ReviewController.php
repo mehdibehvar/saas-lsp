@@ -30,9 +30,8 @@ class ReviewController extends Controller
         $products = Product::courses()->get();
         $reviewRate = ReviewRate::cases();
         $reviewStatus = ReviewStatus::cases();
-        $users = User::all()->take(10);
 
-        return WebResponse::view('modules.lms.review.list', compact('reviews', 'products', 'reviewRate', 'reviewStatus', 'users'));
+        return WebResponse::view('modules.lms.review.list', compact('reviews', 'products', 'reviewRate', 'reviewStatus'));
     }
 
     public function add(Request $request)

@@ -10,12 +10,8 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="input-group">
-                        <label class="min-w-fit">کاربر</label>
-                        <select name="user_id" id="" class="select2">
-                            <option></option>
-                            @foreach($users as $user)
-                                <option value="{{ $user->id }}">{{ $user->real_name }}</option>
-                            @endforeach
+                        <label>کاربر</label>
+                        <select name="user_id" class="select2" id="users_list">
                         </select>
                     </div>
                 </div>
