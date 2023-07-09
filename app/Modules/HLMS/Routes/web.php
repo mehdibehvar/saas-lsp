@@ -38,14 +38,19 @@ Route::prefix('hlms/course')
         Route::post('{course}/delete', [CourseController::class, 'delete'])
             ->can('delete', 'course')
             ->name('delete');
+    });
 
+// Course metadata
+Route::prefix('hlms/course')
+    ->name('hlms.course.')
+    ->group(function () {
         Route::get('{course}/metadata', [MetadataCourseController::class, 'edit'])
             ->can('update', 'course')
             ->name('metadata');
 
-        Route::put('{course}/catalogue', [MetadataCourseController::class, 'uploadCatalogue'])
+        Route::put('{course}/calendar', [MetadataCourseController::class, 'uploadCalendar'])
             ->can('update', 'course')
-            ->name('update-catalogue');
+            ->name('update-calendar');
 
         Route::put('{course}/banner', [MetadataCourseController::class, 'uploadBanner'])
             ->can('update', 'course')
@@ -53,11 +58,15 @@ Route::prefix('hlms/course')
 
         Route::put('{course}/intro-video', [MetadataCourseController::class, 'uploadIntroVideo'])
             ->can('update', 'course')
-            ->name('intro-video.upload');
+            ->name('update-intro-video');
+
+        Route::put('{course}/catalogue', [MetadataCourseController::class, 'uploadCatalogue'])
+            ->can('update', 'course')
+            ->name('update-catalogue');
 
         Route::put('{course}/color', [MetadataCourseController::class, 'setColor'])
             ->can('update', 'course')
-            ->name('set-color.upload');
+            ->name('update-icon-color');
     });
 
 Route::prefix('hlms/module')

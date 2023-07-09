@@ -26,10 +26,12 @@ use Illuminate\Support\Facades\DB;
  * @property string $name_en
  * @property string $name_fa
  * @property string $description
- * @property array $teachers
  * @property integer $price
  * @property CourseStatus $status
  * @property boolean $is_sequential
+ *
+ * @property array $teachers
+ * @property array $payload
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -50,6 +52,7 @@ class Course extends Model
         'is_active' => 'boolean',
         'is_sequential' => 'boolean',
         'teachers' => 'array',
+        'payload' => 'array',
         'status' => CourseStatus::class,
     ];
 

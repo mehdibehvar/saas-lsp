@@ -25,5 +25,4 @@ class UploadBannerValidator extends EntityValidator
         }
         return false;
     }
-
 }
