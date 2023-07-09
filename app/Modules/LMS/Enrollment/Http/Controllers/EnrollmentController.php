@@ -73,7 +73,7 @@ class EnrollmentController extends Controller
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
         if (Enrollment::exists($newUser->id, $enrollment->entity_id)) {
-            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->product->title));
+            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->entity->title));
         }
 
         $updatedEnrollment = Enrollment::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
@@ -86,7 +86,7 @@ class EnrollmentController extends Controller
     public function mine(Request $request)
     {
         $user = UserService::user();
-        $enrollments = Enrollment::with('product', 'invoices')
+        $enrollments = Enrollment::with('entity', 'invoices')
             ->where('user_id', $user->id)
             ->where('refunded_at', null)
             ->get();

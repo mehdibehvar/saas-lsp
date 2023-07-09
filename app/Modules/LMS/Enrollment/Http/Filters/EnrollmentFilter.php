@@ -51,7 +51,9 @@ class EnrollmentFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('product_id', $id);
+        $this->query
+            ->where('entity_type', 'lms_products')
+            ->where('entity_id', $id);
 
         return $this;
     }
