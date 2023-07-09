@@ -9,8 +9,8 @@ use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Entities\UserSection;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -83,10 +83,11 @@ class CourseController
     {
         $course->loadActiveRelations();
 
-        /* @var Subscription $subscription */
-        $subscription = Subscription::query()
+        /* @var Enrollment $enrollment */
+        $enrollment = Enrollment::query()
+            ->where('entity_type', '=', Course::class)
+            ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
             ->first();
 
         $sections = $lesson->sections()
@@ -112,8 +113,8 @@ class CourseController
 
         $nextLesson = $lesson->module->nextLesson($lesson);
 
-        if ($subscription && $currentSection) {
-            UserSection::visited($course, $currentSection, $subscription, $request->ip());
+        if ($enrollment && $currentSection) {
+            UserSection::visited($course, $currentSection, $enrollment, $request->ip());
         }
 
         $logs = $course->logs;
@@ -134,15 +135,17 @@ class CourseController
     {
         $course->loadUserLogs(UserService::userId());
 
-        /* @var Subscription $subscription */
-        $subscription = Subscription::query()
+        /* @var Enrollment $enrollment */
+        $enrollment = Enrollment::query()
+            ->where('entity_type', '=', Course::class)
+            ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
-            ->where('course_id', '=', $course->id)
             ->first();
-        if (!$subscription) {
+
+        if (!$enrollment) {
             return JsonResponse::forbidden('شما به عنوان مدیر وارد شده اید لطفا دوره را برای حساب خود فعال کنید.');
         }
-        UserSection::completed($course, $section, $subscription, $request->ip());
+        UserSection::completed($course, $section, $enrollment, $request->ip());
 
         $lesson = $section->lesson;
         $completedSectionIds = $lesson->sections()
@@ -165,7 +168,7 @@ class CourseController
             return JsonResponse::success('', ['backUrl' => route('hlms.toShow', ['course' => $course->slug])]);
         }
 
-        UserSection::visited($course, $currentSection, $subscription, $request->ip());
+        UserSection::visited($course, $currentSection, $enrollment, $request->ip());
 
         $html = WebResponse::viewRender(
             'modules.hlms.course.front.partials._show-section-content',

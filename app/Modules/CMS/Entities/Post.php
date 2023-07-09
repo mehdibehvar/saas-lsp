@@ -86,9 +86,9 @@ class Post extends Model
 
     public function comments(): MorphMany
     {
-        return $this->morphMany(Comment::class, 'entity')
-            ->where('status', CommentStatus::Approved->value)
-            ->orderByDesc('created_at');
+        return $this->morphMany(Comment::class, 'entity');
+//            ->where('status', CommentStatus::Approved->value)
+//            ->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
@@ -172,7 +172,11 @@ class Post extends Model
 
     public function getCommentsWithChildrenAttribute()
     {
-        $parents = $this->comments->where('parent_id', null);
+        $parents = $this->comments()
+            ->orderByDesc('created_at')
+            ->where('status', CommentStatus::Approved->value)
+            ->where('parent_id', null)
+            ->get();
         return $this->findChildren($parents);
     }
 
@@ -192,7 +196,11 @@ class Post extends Model
             } else {
                 $comment->from_support = false;
             }
-            $children = $this->comments()->orderByDesc('created_at')->where('parent_id', $comment->id)->get();
+            $children = $this->comments()
+                ->orderBy('id')
+                ->where('status', CommentStatus::Approved->value)
+                ->where('parent_id', $comment->id)
+                ->get();
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });

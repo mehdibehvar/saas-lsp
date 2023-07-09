@@ -22,7 +22,7 @@
             <select name="course_id" class="select2">
                 <option></option>
                 @foreach($courses as $id => $name_fa)
-                    <option value="{{ $id }}" {{ isset($subscription->course_id) && $id == $subscription->course_id ? 'selected' : '' }}>{{ $name_fa }}</option>
+                    <option value="{{ $id }}" {{ isset($subscription->entity_id) && $id == $subscription->entity_id ? 'selected' : '' }}>{{ $name_fa }}</option>
                 @endforeach
             </select>
         </div>
@@ -39,7 +39,7 @@
         <div class="input-group">
             <label for="expires_at">تاریخ انقضا</label>
             <input type="text" name="expiration_date" id="expires_at" class="datepicker-end"
-                   value="{{ isset($subscription->expires_at) ? $subscription->expires_at->format('Y-m-d') : '' }}">
+                   value="{{ isset($subscription->expiration_date) ? $subscription->expiration_date->format('Y-m-d') : '' }}">
         </div>
     </div>
 

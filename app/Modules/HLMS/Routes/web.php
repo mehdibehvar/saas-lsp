@@ -4,7 +4,6 @@ use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
 use App\Modules\HLMS\Http\Controllers\EnrollmentController;
 use App\Modules\HLMS\Http\Controllers\Front\BookmarkCourseController;
@@ -14,7 +13,7 @@ use App\Modules\HLMS\Http\Controllers\LessonController;
 use App\Modules\HLMS\Http\Controllers\MetadataCourseController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
-use App\Modules\HLMS\Http\Controllers\SubscriptionController;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('hlms/course')
@@ -39,14 +38,19 @@ Route::prefix('hlms/course')
         Route::post('{course}/delete', [CourseController::class, 'delete'])
             ->can('delete', 'course')
             ->name('delete');
+    });
 
+// Course metadata
+Route::prefix('hlms/course')
+    ->name('hlms.course.')
+    ->group(function () {
         Route::get('{course}/metadata', [MetadataCourseController::class, 'edit'])
             ->can('update', 'course')
             ->name('metadata');
 
-        Route::put('{course}/catalogue', [MetadataCourseController::class, 'uploadCatalogue'])
+        Route::put('{course}/calendar', [MetadataCourseController::class, 'uploadCalendar'])
             ->can('update', 'course')
-            ->name('update-catalogue');
+            ->name('update-calendar');
 
         Route::put('{course}/banner', [MetadataCourseController::class, 'uploadBanner'])
             ->can('update', 'course')
@@ -54,11 +58,15 @@ Route::prefix('hlms/course')
 
         Route::put('{course}/intro-video', [MetadataCourseController::class, 'uploadIntroVideo'])
             ->can('update', 'course')
-            ->name('intro-video.upload');
+            ->name('update-intro-video');
+
+        Route::put('{course}/catalogue', [MetadataCourseController::class, 'uploadCatalogue'])
+            ->can('update', 'course')
+            ->name('update-catalogue');
 
         Route::put('{course}/color', [MetadataCourseController::class, 'setColor'])
             ->can('update', 'course')
-            ->name('set-color.upload');
+            ->name('update-icon-color');
     });
 
 Route::prefix('hlms/module')
@@ -118,23 +126,23 @@ Route::prefix('hlms/subscription')
     ->name('hlms.subscription.')
     ->group(function () {
         Route::get('list', [EnrollmentController::class, 'list'])
-            ->can('viewAny', Subscription::class)
+            ->can('viewAny', Enrollment::class)
             ->name('list');
 
-        Route::get('get-for-select', [SubscriptionController::class, 'getForSelect'])
-            ->can('viewAny', Subscription::class)
+        Route::get('get-for-select', [EnrollmentController::class, 'getForSelect'])
+            ->can('viewAny', Enrollment::class)
             ->name('getForSelect');
 
         Route::post('add', [EnrollmentController::class, 'createOrUpdate'])
-            ->can('create', Subscription::class)
+            ->can('create', Enrollment::class)
             ->name('store');
 
         Route::post('{enrollment}/edit', [EnrollmentController::class, 'createOrUpdate'])
-//            ->can('update', 'enrollment')
+            ->can('update', 'enrollment')
             ->name('update');
 
-        Route::post('{subscription}/delete', [SubscriptionController::class, 'delete'])
-            ->can('delete', 'subscription')
+        Route::post('{enrollment}/delete', [EnrollmentController::class, 'delete'])
+            ->can('delete', 'enrollment')
             ->name('delete');
     });
 
