@@ -21,7 +21,7 @@ class PostResource extends JsonResource
         return array_merge(
             $this->resource->toArray(),
             [
-                'content' => do_shortcode($this->content),
+                'content' => is_null($this->content) ? '' : do_shortcode($this->content),
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->where('status', CommentStatus::Approved->value)->count(),
