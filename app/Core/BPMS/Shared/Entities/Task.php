@@ -95,7 +95,7 @@ class Task extends Model
         $newTask->source = $source;
         $newTask->owner_id = $ownerId;
         $newTask->creator_id = $creatorId;
-        $newTask->entity_type = Product::class;
+        $newTask->entity_type = 'lms_products';
         $newTask->entity_id = $productId;
         $newTask->user_id = $user->id;
         $newTask->email = $user->email;
@@ -123,7 +123,7 @@ class Task extends Model
             $workflow = Workflow::find(1);
 
         return self::where('workflow_id', $workflow->id)
-            ->where('entity_type', 'product')
+            ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);

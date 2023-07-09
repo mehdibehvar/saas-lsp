@@ -41,7 +41,7 @@ class PostResource extends JsonResource
     private function getRelatedEntities($postId)
     {
         return RelatedEntity::query()
-            ->where('entity_type', Post::class)
+            ->where('entity_type', 'cms_posts')
             ->where('entity_id', $postId)
             ->first()
             ?->related_entities_objects['post'];

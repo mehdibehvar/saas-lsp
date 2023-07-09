@@ -28,7 +28,7 @@ class FindPostRelatedEntitiesJob implements ShouldQueue
         $categoryIds = $this->post->terms->where('type', 'category')->pluck('id')->toArray();
 
         $relatedPostEntities = DB::table('termmables')
-            ->where('entity_type', get_class($this->post))
+            ->where('entity_type', $this->post->getMorphClass())
             ->where('entity_id', '!=', $this->post->id)
             ->where('term_type', 'category')
             ->whereIn('term_id', $categoryIds)
