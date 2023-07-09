@@ -7,9 +7,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
-use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Entities\UserSection;
 use Illuminate\Support\Facades\Gate;
 
 // TODO: develop CoursePolicies.
@@ -43,7 +41,7 @@ class CoursePolicies
 
     public function show(User $user, Course $course, Lesson $lesson)
     {
-        if (! $course->isUserSubscribe($user->id) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
+        if (! $course->haveAlreadyEnrolled($user) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
             return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
         }
         if (!$lesson->module->is_active || !$lesson->is_published || !$lesson->is_active) {
@@ -86,7 +84,7 @@ class CoursePolicies
 
     public function bookmarks(User $user, Course $course)
     {
-        if (! $course->isUserSubscribe($user->id) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
+        if (! $course->haveAlreadyEnrolled($user) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
             return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
         }
 

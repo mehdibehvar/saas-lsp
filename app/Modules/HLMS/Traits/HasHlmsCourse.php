@@ -14,7 +14,7 @@ trait HasHlmsCourse
         }
 
         $this->relations['hlmsCourses'] = Course::query()
-            ->whereHas('subscriptions', function (Builder $query) {
+            ->whereHas('enrollments', function (Builder $query) {
                 $query->where('user_id', '=', $this->id);
             })->get();
 

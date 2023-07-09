@@ -37,8 +37,8 @@
                             <div class="content padding-x pt-0 bg-secondary-85">
                                 <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
                                 <div class="progress lg">
-                                    @php($averageSubscriptionProgress = $course->averageSubscriptionProgress($user->id))
-                                    <span style="width: {{ $averageSubscriptionProgress }}%" class="bg-success fa-number">{{ $averageSubscriptionProgress }}٪</span>
+                                    @php($averageEnrollmentProgress = $course->averageEnrollmentProgress($user->id))
+                                    <span style="width: {{ $averageEnrollmentProgress }}%" class="bg-success fa-number">{{ $averageEnrollmentProgress }}٪</span>
                                 </div>
                             </div>
                         </section>

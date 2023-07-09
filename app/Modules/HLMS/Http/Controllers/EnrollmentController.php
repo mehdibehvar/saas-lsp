@@ -6,9 +6,9 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Filters\EnrollmentFilter;
-use App\Modules\HLMS\Http\Filters\SubscriptionFilter;
 use App\Modules\HLMS\Validators\EnrollmentValidator;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
@@ -35,6 +35,20 @@ class EnrollmentController
         );
     }
 
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $subscriptionUsersId = Enrollment::query()
+            ->where('entity_type', '=', Course::class)
+            ->pluck('user_id')->toArray();
+        $query = User::query()->whereIn('id', $subscriptionUsersId);
+        $users = (new UsersFilter($query))
+            ->search($searchKey)
+            ->get(['id', 'email', 'display_name']);
+
+        return JsonResponse::success('', ['data' => $users]);
+    }
+
     public function createOrUpdate(Request $request, Enrollment $enrollment)
     {
         $validator = EnrollmentValidator::validateOrFail($request->all());
@@ -57,5 +71,12 @@ class EnrollmentController
         $enrollment->save();
 
         return JsonResponse::success('کاربر مورد نظر به لیست دانش پذیران این دوره اضافه شد.');
+    }
+
+    public function delete(Enrollment $enrollment)
+    {
+        $enrollment->delete();
+
+        return JsonResponse::success('اشتراک مورد نظر با موفقیت حذف شد.');
     }
 }
