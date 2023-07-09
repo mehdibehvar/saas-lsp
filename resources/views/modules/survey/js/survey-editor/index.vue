@@ -102,6 +102,13 @@
                             صفحه تشکر
                         </button>
                     </div>
+                    <div v-if="surveyType === 'smart_form'" class="col-lg-12">
+                        <button @click="create('selectCandidate')" class="w-100 justify-content-start"
+                                style="--border: white">
+                            <i class="square me-neg-8 si-star-r" style="background: #f589af"></i>
+                            پیشنهاد کاندیدا
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -150,6 +157,7 @@
     <cp-page ref="page" @store-item="storeItem" @update-item="updateItem"/>
     <cp-welcome-page ref="welcomePage" @store-item="storeItem" @update-item="updateItem"/>
     <cp-thanks-page ref="thanksPage" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-select-candidate-page ref="selectCandidate" @store-item="storeItem" @update-item="updateItem"/>
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
@@ -169,6 +177,7 @@ import file from './components/file.vue';
 import page from './components/page.vue';
 import welcomePage from './components/welcome-page.vue';
 import thanksPage from './components/thanks-page.vue';
+import selectCandidate from './components/select-candidate.vue';
 import draggable from 'vuedraggable'
 
 
@@ -192,6 +201,7 @@ export default {
         'cp-page': page,
         'cp-welcome-page': welcomePage,
         'cp-thanks-page': thanksPage,
+        'cp-select-candidate-page': selectCandidate,
         'v-loading': Loading,
         draggable,
         ConfirmDialog,
@@ -277,6 +287,12 @@ export default {
                     icon: 'si-laptop-r',
                     color: '#c1f589',
                     ref: 'thanksPage',
+                    draggableClass: 'ignore',
+                },
+                '14': {
+                    icon: 'si-star-r',
+                    color: '#c1f589',
+                    ref: 'selectCandidate',
                     draggableClass: 'ignore',
                 },
             }
