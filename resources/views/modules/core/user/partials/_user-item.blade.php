@@ -16,10 +16,10 @@
                 <span class="title">{{ $user->mobile }}</span>
                 <small class="subtitle">{{ $user->email }}</small>
             </div>
-            <div class="list-col">
-                <small class="title">seo</small>
-                <small class="subtitle">google</small>
-            </div>
+            {{--            <div class="list-col">--}}
+            {{--                <small class="title">seo</small>--}}
+            {{--                <small class="subtitle">google</small>--}}
+            {{--            </div>--}}
         </div>
         <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $user->real_name }}"></a>
         <a href="" class="row-icon btn-circle sm si-credit-card"></a>

@@ -4,6 +4,8 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Modules\HLMS\Database\Factories\UserSectionFactory;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,14 +29,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Course $course
  * @property-read User $user
- * @property-read Subscription $subscription
  * @property-read Module $module
  * @property-read Lesson $lesson
  * @property-read Section $section
  */
 class UserSection extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasEnrollment;
 
     protected $table = 'hlms_user_sections';
 
@@ -51,12 +52,12 @@ class UserSection extends Model
         return UserSectionFactory::new();
     }
 
-    public static function visited(Course $course, Section $section, Subscription $subscription, $userIp)
+    public static function visited(Course $course, Section $section, Enrollment $enrollment, $userIp)
     {
         UserSection::query()
             ->updateOrCreate([
-                'user_id' => $subscription->user_id,
-                'subscription_id' => $subscription->id,
+                'user_id' => $enrollment->user_id,
+                'enrollment_id' => $enrollment->id,
                 'lesson_id' => $section->lesson_id,
                 'module_id' => $section->lesson->module_id,
                 'section_id' => $section->id,
@@ -67,12 +68,12 @@ class UserSection extends Model
             ]);
     }
 
-    public static function completed(Course $course, Section $section, Subscription $subscription, $userIp)
+    public static function completed(Course $course, Section $section, Enrollment $enrollment, $userIp)
     {
         UserSection::query()
             ->updateOrCreate([
-                'user_id' => $subscription->user_id,
-                'subscription_id' => $subscription->id,
+                'user_id' => $enrollment->user_id,
+                'enrollment_id' => $enrollment->id,
                 'lesson_id' => $section->lesson->id,
                 'module_id' => $section->lesson->module->id,
                 'section_id' => $section->id,
@@ -91,11 +92,6 @@ class UserSection extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class, 'course_id');
-    }
-
-    public function subscription(): BelongsTo
-    {
-        return $this->belongsTo(Subscription::class, 'subscription_id');
     }
 
     public function lesson(): BelongsTo

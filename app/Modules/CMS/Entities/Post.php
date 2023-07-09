@@ -13,7 +13,6 @@ use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
 use App\Modules\HR\Shared\Entities\Employee;
-use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -30,12 +29,11 @@ class Post extends Model
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
-//    protected $guarded = [];
     protected $casts = [
         'seo' => 'array',
         'type' => PostType::class,
         'status' => PostStatus::class,
-        'meta' => 'array'
+        'meta' => 'array',
     ];
 
     protected $fillable = [
@@ -88,9 +86,9 @@ class Post extends Model
 
     public function comments(): MorphMany
     {
-        return $this->morphMany(Comment::class, 'entity')
-            ->where('status', CommentStatus::Approved->value)
-            ->orderByDesc('created_at');
+        return $this->morphMany(Comment::class, 'entity');
+//            ->where('status', CommentStatus::Approved->value)
+//            ->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
@@ -174,14 +172,18 @@ class Post extends Model
 
     public function getCommentsWithChildrenAttribute()
     {
-        $parents = $this->comments->where('parent_id', null);
+        $parents = $this->comments()
+            ->orderByDesc('created_at')
+            ->where('status', CommentStatus::Approved->value)
+            ->where('parent_id', null)
+            ->get();
         return $this->findChildren($parents);
     }
 
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
-            $user = User::find($comment->author_id);
+            $user = User::findByEmail($comment->author_email);
             if (!is_null($user)) {
                 $comment->avatar_url = $user->avatar_url;
             } else {
@@ -194,7 +196,11 @@ class Post extends Model
             } else {
                 $comment->from_support = false;
             }
-            $children = $this->comments->where('parent_id', $comment->id);
+            $children = $this->comments()
+                ->orderBy('id')
+                ->where('status', CommentStatus::Approved->value)
+                ->where('parent_id', $comment->id)
+                ->get();
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });

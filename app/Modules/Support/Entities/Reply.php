@@ -68,11 +68,6 @@ class Reply extends Model
         return ReplyFactory::new();
     }
 
-    public function getRouteKeyName(): string
-    {
-        return 'id';
-    }
-
     /**
      * @throws ReplyVerificationException
      */

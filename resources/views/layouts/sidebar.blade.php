@@ -15,12 +15,12 @@
                                 request()->get('menu') == ($menuTitle ?? '') ||
                                 ($item && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
-            {{--            @if(isset($subMenus[0]['module']))--}}
+{{--                        @if(isset($subMenus[0]['module']))--}}
             @if(has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
 
                 <div class="label">
                     <i class="icon {{ FAKER('icon').'-r' }}"></i>
-                    <span class="text"><?=$item->name_fa?></span>
+                    <span class="text"><?= $item->name_fa ?></span>
                 </div>
 
                 @foreach($subMenus as $menu)
@@ -49,7 +49,7 @@
                            class="active"
                         @endif ><i
                             class="icon <?=$menu['icon'] ?>"></i>
-                        <span class="text"><?=$menu['title']?></span>
+                        <span class="text"><?= $menu['title'] ?></span>
                     </a>
                 @endforeach
 
