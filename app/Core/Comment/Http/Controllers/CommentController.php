@@ -53,7 +53,7 @@ class CommentController extends Controller
         $comment = Comment::create(
             array_merge($request->all(), [
                 'entity_id' => $request->get('ei'),
-                'entity_type' => modules($request->get('et'))->namespace
+                'entity_type' => $request->get('et')
             ])
         );
 
