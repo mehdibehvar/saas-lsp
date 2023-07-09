@@ -3,6 +3,7 @@
 namespace App\Core\SuperType\Validator;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class SuperTypeValidator extends EntityValidator
 {
@@ -10,7 +11,7 @@ class SuperTypeValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'entity' => 'required|string|in:' . implode(',', array_keys(config('superType.model_map'))),
+            'entity_type' => 'required|string|in:' . implode(',', EntitiesMap::allTableName()),
             'name_en' => 'required|string|max:255',
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',
