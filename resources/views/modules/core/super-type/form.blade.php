@@ -23,8 +23,8 @@
                   action="{{ isset($superType) ? route('core.superTypes.update', $superType->id) : route('core.superTypes.store') }}">
                 @csrf
                 <input type="hidden" name="backurl"
-                       value="{{ route('core.superTypes.list', ['et' => request('et')]) }}">
-                <input type="hidden" name="entity" value="{{ request('et') }}">
+                       value="{{ route('core.superTypes.list', request()->all()) }}">
+                <input type="hidden" name="entity_type" value="{{ request('et') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-lg-9">

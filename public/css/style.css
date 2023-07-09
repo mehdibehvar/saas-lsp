@@ -12343,15 +12343,6 @@ body {
   overflow-x: hidden;
   background: var(--base-bg);
 }
-.dash-base.sidebar-expanded .dash-sidebar {
-  width: 0 !important;
-  padding-right: 0;
-  padding-left: 1px;
-  opacity: 0;
-}
-.dash-base.sidebar-expanded .dash-sidebar .accordion {
-  width: 0;
-}
 .dash-stickybar {
   background: var(--stickybar-bg);
   width: var(--stickybar-width);
@@ -18431,7 +18422,16 @@ tool-tip {
   .hover-action .ha-show {
     opacity: 1 !important;
   }
-  .dash-base:not(.sidebar-expanded) .dash-sidebar:before {
+  .dash-base:not(.sidebar-expanded) .dash-sidebar {
+    width: 0 !important;
+    padding-right: 0;
+    padding-left: 1px;
+    opacity: 0;
+  }
+  .dash-base:not(.sidebar-expanded) .dash-sidebar .accordion {
+    width: 0;
+  }
+  .dash-base.sidebar-expanded .dash-sidebar:before {
     position: fixed;
     content: "";
     background: rgb(2, 0, 36);
@@ -18439,9 +18439,14 @@ tool-tip {
     top: 0;
     width: 240px;
     height: 85px;
+    margin-right: calc(var(--base-gutter) * -1);
   }
-  .dash-base:not(.sidebar-expanded) .dash-sidebar > .header {
+  .dash-base.sidebar-expanded .dash-sidebar > .header {
     display: inline-flex;
+  }
+  .dash-base.sidebar-expanded .dash-sidebar > .header .navbar-brand {
+    top: 4px;
+    position: relative;
   }
   .dash-navbar .navbar-brand {
     display: none;
@@ -19070,6 +19075,17 @@ tool-tip {
     min-width: calc(100vw - var(--base-gutter) * 2) !important;
     max-width: calc(100vw - var(--base-gutter) * 2) !important;
     left: calc((100vw + var(--base-gutter) * 2) * -1);
+  }
+}
+@media (min-width: 992px) {
+  .dash-base.sidebar-expanded .dash-sidebar {
+    width: 0 !important;
+    padding-right: 0;
+    padding-left: 1px;
+    opacity: 0;
+  }
+  .dash-base.sidebar-expanded .dash-sidebar .accordion {
+    width: 0;
   }
 }
 
