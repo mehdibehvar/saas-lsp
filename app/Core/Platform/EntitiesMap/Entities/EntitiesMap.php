@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -39,9 +40,13 @@ class EntitiesMap extends Model
 
     public static function getMap()
     {
-        return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, function () {
-            return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();
-        });
+        try {
+            return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, function () {
+                return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();
+            });
+        } catch (Exception|QueryException $e) {
+            return [];
+        }
     }
 
     public static function allTableName()
@@ -57,7 +62,7 @@ class EntitiesMap extends Model
             self::$entitiesMap = EntitiesMap::allCached();
         }
 
-        /* @var self $item*/
+        /* @var self $item */
         $item = self::$entitiesMap->where('table_name', '=', $tableName)->first();
 
         return $item->payload['toPersian'] ?? '';

@@ -34,6 +34,9 @@ class UpdateEntityTypeColumns extends Command
         );
 
         foreach ($allTablesHasEntityTypeColumns as $tableName) {
+            if (!DB::table($tableName)->exists()) {
+                continue;
+            }
             $types = DB::table($tableName)->select('entity_type')
                 ->groupBy('entity_type')->pluck('entity_type')->toArray();
             $types = array_filter($types);
