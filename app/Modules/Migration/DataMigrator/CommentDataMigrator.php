@@ -52,7 +52,7 @@ class CommentDataMigrator extends Command
         return [
             'id' => $comment->comment_ID,
             'entity_id' => $comment->comment_post_ID,
-            'entity_type' => Post::class,
+            'entity_type' => 'cms_posts',
             'author_id' => $comment->user_id,
             'author_email' => $comment->comment_author_email,
             'author_name' => $comment->comment_author,

@@ -12,7 +12,7 @@
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2','input_class' => 'start'])
                 <div class="col-lg-9 col-sm-11 col-10 d-flex">
                     <div class="me-auto">
-                        <a href="{{ route('core.quiz.manager', ['et' => 'Persona', 'type' => \App\Core\Quiz\Enums\QuizType::Hybrid->value]) }}"
+                        <a href="{{ route('core.quiz.manager', ['entity_type' => 'core_personas', 'type' => \App\Core\Quiz\Enums\QuizType::Hybrid->value]) }}"
                            class="btn-primary sm px-5">
                             <i class="si-question-r"></i>
                             سوالات پرسونا

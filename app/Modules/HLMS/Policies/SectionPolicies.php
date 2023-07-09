@@ -40,7 +40,7 @@ class SectionPolicies
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
 
-        $quiz = Quiz::query()->where('entity_type', '=', 'Section')
+        $quiz = Quiz::query()->where('entity_type', '=', 'hlms_sections')
             ->where('entity_id', '=', $section->id)->first();
         if (!$quiz) {
             return AccessResponse::allow();

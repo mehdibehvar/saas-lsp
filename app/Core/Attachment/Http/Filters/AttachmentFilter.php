@@ -11,7 +11,7 @@ class AttachmentFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Attachment::query()
-            ->with(['entities', 'creator']);
+            ->with(['entities', 'entities.entity', 'creator']);
     }
 
     public function latest(): static

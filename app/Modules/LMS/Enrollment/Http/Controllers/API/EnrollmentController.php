@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
@@ -43,7 +44,8 @@ class EnrollmentController extends Controller
 
     public function getEnrollments(Request $request)
     {
-        $enrollments = Enrollment::with(['product.items'])
+        $enrollments = Enrollment
+            ::with(['entity', 'entity.items'])
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));

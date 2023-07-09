@@ -21,7 +21,7 @@ class PostResource extends JsonResource
         return array_merge(
             $this->resource->toArray(),
             [
-                'content' => do_shortcode($this->content),
+                'content' => is_null($this->content) ? '' : do_shortcode($this->content),
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->where('status', CommentStatus::Approved->value)->count(),
@@ -41,7 +41,7 @@ class PostResource extends JsonResource
     private function getRelatedEntities($postId)
     {
         return RelatedEntity::query()
-            ->where('entity_type', Post::class)
+            ->where('entity_type', 'cms_posts')
             ->where('entity_id', $postId)
             ->first()
             ?->related_entities_objects['post'];

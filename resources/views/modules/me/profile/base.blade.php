@@ -7,19 +7,19 @@
                 <div class="item tab active">
                     <i class="icon si-user"></i>
                     <div class="text">
-                        <span class="title">نام کامل و نمایشی شما</span>
+                        <span class="title">ویرایش نام</span>
                     </div>
                 </div>
                 <div class="item tab">
                     <i class="icon si-smartphone"></i>
                     <div class="text">
-                        <span class="title">ثبت شماره موبایل</span>
+                        <span class="title">موبایل</span>
                     </div>
                 </div>
                 <div class="item tab">
                     <i class="icon si-shield-cross"></i>
                     <div class="text">
-                        <span class="title">تغیر رمز عبور</span>
+                        <span class="title">رمز عبور</span>
                     </div>
                 </div>
             </div>
@@ -61,7 +61,8 @@
                     </div>
                     <div class="col-xl-4 col-md-6">
                         <div class="input-group" id="mobile-number">
-                            <input type="text" name="mobile" class="ltr" style="letter-spacing: 2px;" value="09168167426"
+                            <input type="text" name="mobile" class="ltr" style="letter-spacing: 2px;"
+                                   value="09168167426"
                                    placeholder="۰۹-- --- ----">
                             <i class="si-smartphone max-w-fit"></i>
                         </div>

@@ -51,7 +51,7 @@ class Authenticator
         $user->national_code = $data['national_code'] ?? null;
         $user->username = $data['username'] ?? null;
         $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
-        $user->real_name = $data['name'] ?? ($data['real_name'] ?? $data['display_name'] ?? null);
+        $user->real_name = $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null);
         $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
         $user->save();
         $this->user = $user;

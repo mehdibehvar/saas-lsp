@@ -85,7 +85,7 @@ class CourseController
 
         /* @var Enrollment $enrollment */
         $enrollment = Enrollment::query()
-            ->where('entity_type', '=', Course::class)
+            ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
             ->first();
@@ -137,7 +137,7 @@ class CourseController
 
         /* @var Enrollment $enrollment */
         $enrollment = Enrollment::query()
-            ->where('entity_type', '=', Course::class)
+            ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)
             ->where('user_id', '=', UserService::userId())
             ->first();

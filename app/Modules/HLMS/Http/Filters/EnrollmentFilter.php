@@ -12,7 +12,7 @@ class EnrollmentFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Enrollment::query()
-            ->where('entity_type', '=', Course::class)
+            ->where('entity_type', '=', 'hlms_courses')
             ->with(['user', 'entity']);
     }
 
@@ -36,7 +36,7 @@ class EnrollmentFilter extends EntityFilter
         $this->query->when($courseId, function (Builder $query) use ($courseId) {
             $query->whereHas('entity', function (Builder $query) use ($courseId) {
                 $query->where('id', '=', $courseId)
-                    ->where('entity_type', '=', Course::class);
+                    ->where('entity_type', '=', 'hlms_courses');
             });
         });
 

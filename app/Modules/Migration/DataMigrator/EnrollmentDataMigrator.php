@@ -54,7 +54,7 @@ class EnrollmentDataMigrator extends Command
             'hash' => $enrollment->hash,
             'type' => $this->convertOldType($enrollment->type),
             'user_id' => $enrollment->user_id,
-            'entity_type' => Product::class,
+            'entity_type' => 'lms_products',
             'entity_id' => $enrollment->product_id,
             'organization_id' => $enrollment->company_id,
             'description' => $enrollment->description,

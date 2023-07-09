@@ -153,7 +153,7 @@ class ProductController extends Controller
 
             foreach ($chapter['items'] as $itemKey => $item) {
 
-                $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
+                $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', 'lms_product_items')
                     ->where('entity_id', $item['id'])
                     ->pluck('attachment_id')->toArray();
 
@@ -543,7 +543,7 @@ class ProductController extends Controller
     {
         $bestSell = Enrollment::query()
             ->join('lms_products', 'lms_products.id', '=', 'lms_enrollments.entity_id')
-            ->where('lms_enrollments.entity_type', Product::class)
+            ->where('lms_enrollments.entity_type', 'lms_products')
             ->selectRaw('lms_enrollments.entity_id, count(lms_enrollments.entity_id) as product_enrollment_count')
             ->orderBy('product_enrollment_count', 'desc')
             ->groupBy('lms_enrollments.entity_id')

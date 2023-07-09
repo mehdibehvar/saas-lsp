@@ -3,7 +3,7 @@
         @if($comment->status == 'pending')
             <span class="status bg-warning"></span>
         @endif
-        <input type="checkbox" name="" class="ms-3 ms-sm-4">
+        {{--        <input type="checkbox" name="" class="ms-3 ms-sm-4">--}}
         <img class="avatar lg position-sm-absolute start-pos-8"
              src="{{ $comment->profileImage }}">
         <div class="list-col md">

@@ -20,7 +20,7 @@ class EnrollmentFactory extends Factory
             'hash' => EnrollmentHashGenerator::generate(),
             'type' => EnrollmentType::Product->value,
             'user_id' => rand(1, 4),
-            'entity_type' => Product::class,
+            'entity_type' => 'lms_products',
             'entity_id' => rand(1, 2),
             'pay_amount' => rand(1000000, 3000000),
             'is_active' => 1,

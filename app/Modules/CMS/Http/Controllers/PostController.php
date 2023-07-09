@@ -150,7 +150,7 @@ class PostController extends Controller
             ->where('cms_hooks.deleted_at', null)
             ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
             ->whereIn('termmables.term_id', $postTerms)
-            ->where('termmables.entity_type', Hook::class)
+            ->where('termmables.entity_type', 'cms_hooks')
             ->groupBy('cms_hooks.id')
             ->orderBy('created_at', 'DESC')
             ->get();

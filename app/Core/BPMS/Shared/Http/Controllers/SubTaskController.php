@@ -38,7 +38,7 @@ class SubTaskController extends Controller
                 'owner_id' => $newSubTaskDTO->getReferTo(),
                 'priority' => $newSubTaskDTO->getPriority(),
                 'workflow_id' => $newSubTaskDTO->getWorkflow()->id,
-                'entity_type' => 'product',
+                'entity_type' => 'lms_products',
                 'entity_id' => $newSubTaskDTO->getProductId(),
             ]);
 

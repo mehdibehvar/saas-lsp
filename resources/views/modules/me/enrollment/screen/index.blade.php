@@ -13,34 +13,41 @@
                     <div class="item tab active">
                         <span class="title">ویدیو</span>
                     </div>
-                    <div class="item tab">
-                        <span class="title">سوالات</span>
-                    </div>
+                    @if($enrollment->product->support_type != 'no-support')
+                        <div class="item tab">
+                            <span class="title">سوالات</span>
+                        </div>
+                    @endif
                     <div class="item tab ms-auto">
-                        <span class="title">نظرات</span>
+                        <span class="title">فیدبک‌ها</span>
                     </div>
                     <div class="tab p-0 ps-2 d-flex d-xl-none">
-                        <button class="btn-circle sm si-menu-r" onclick="toggleClass(this, '.section-chapters', 'show')"></button>
+                        <button class="btn-circle sm si-menu-r"
+                                onclick="toggleClass(this, '.section-chapters', 'show')"></button>
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')
-                @relativeInclude('partials.tab-topic.index')
+                @if($enrollment->product->support_type != 'no-support')
+                    @relativeInclude('partials.tab-topic.index')
+                @endif
                 @relativeInclude('partials.tab-review.index')
             </section>
             @relativeInclude('partials.sidebar.index')
         @elseif(sizeof($chapters) > 0)
-        <section>
-            <div class="screen-alert">
-                <i class="si-alert-circle-r icon"></i>
-                <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
-            </div>        </section>
-        @relativeInclude('partials.sidebar.index')
+            <section>
+                <div class="screen-alert">
+                    <i class="si-alert-circle-r icon"></i>
+                    <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
+                </div>
+            </section>
+            @relativeInclude('partials.sidebar.index')
         @else
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
                     <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
-                </div>        </section>
+                </div>
+            </section>
         @endif
     </div>
 @endsection

@@ -3,46 +3,20 @@
 namespace App\Core\Quiz\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\General\Services\EntityMap\Facades\EntityMap;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Enums\QuizType;
 
 class QuizManagerValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $entity_type = $this->get('entity_type');
+
         return [
-            'et' => 'required|string',
-            'ei' => 'nullable|numeric',
+            'entity_type' => 'required|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_id' => "nullable|numeric|exists:$entity_type,id",
             'is_wrapper' => 'nullable|in:0,1',
             'type' => 'nullable|in:' . implode(',', array_column(QuizType::cases(), 'value')),
-        ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        $entityType = $this->get('et');
-        $entityId = $this->get('ei');
-
-        if (!EntityMap::exists($entityType)) {
-            $this->setError('مقادیر صحیح نمی باشند.');
-
-            return true;
-        }
-
-        if ($entityId && !EntityMap::getEntity($entityType, $entityId)) {
-            $this->setError('مقادیر صحیح نمی باشند.');
-
-            return true;
-        }
-
-        return false;
-    }
-
-    public function attributes(): array
-    {
-        return  [
-            'et' => 'پارامتر نوع',
-            'ei' => 'پارامتر id',
         ];
     }
 }

@@ -12,6 +12,7 @@ use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
 {
@@ -42,7 +43,7 @@ class OKBTopicController
 
         $relatedTopics = OKBTopic::query()
             ->where('id', '!=', $topic->id)
-            ->where('entity_type', '=', $topic->entity ? get_class($topic->entity) : null)
+            ->where('entity_type', '=', $topic->entity?->getMorphClass())
             ->where('entity_id', '=', $topic->entity->id ?? null)
             ->select(['id', 'title', 'likes'])
             ->orderByDesc('updated_at')
@@ -76,8 +77,7 @@ class OKBTopicController
         }
 
         if (!$topic->exists && isset($data['entity_type'])) {
-            $modelData = config('support.model_map.' . $data['entity_type']);
-            $entity = $modelData['model']::query()->find($data['entity_id']);
+            $entity = DB::table($data['entity_type'])->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 

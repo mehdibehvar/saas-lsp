@@ -55,14 +55,15 @@ class PostController extends Controller
 
     public function param(Request $request)
     {
-        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category', 'is_featured', 'route']) ?? [];
+        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category', 'is_featured', 'route', 'type', 'status']) ?? [];
         $customParams = $request->get('custom_params');
         $columns = $customParams[0]['columns'] ?? ['*'];
-
         $posts = (new PostFilter())
-            ->with($request->get('with') ?? [])
+            ->with(($request->get('with') ?? []))
             ->byCategory($request->get('by_category'))
             ->isFeatured($request->get('is_featured'))
+            ->byType($request->get('type'))
+            ->byStatus($request->get('status'))
             ->queryParams($exceptsColumns);
 
         if ($request->has('order-by')) {

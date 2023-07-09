@@ -1,4 +1,4 @@
-<div class="btn-circle dropdown user left" data-jsc="dropdown">
+<div class="btn-circle dropdown user left me-auto me-lg-0" data-jsc="dropdown">
     <img src="{{ auth()->user()?->avatar_url }}" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ route('me.profile') }}" class="header">
