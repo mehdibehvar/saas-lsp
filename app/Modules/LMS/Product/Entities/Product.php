@@ -68,6 +68,7 @@ class Product extends Model
     use HasFactory, HasAttachment;
 
     public $table = 'lms_products';
+    public $perPage = 100;
 
     protected $casts = [
         'pre_reqs' => 'array',
