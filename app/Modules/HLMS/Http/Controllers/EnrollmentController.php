@@ -39,7 +39,7 @@ class EnrollmentController
     {
         $searchKey = $request->get('s');
         $subscriptionUsersId = Enrollment::query()
-            ->where('entity_type', '=', Course::class)
+            ->where('entity_type', '=', 'hlms_courses')
             ->pluck('user_id')->toArray();
         $query = User::query()->whereIn('id', $subscriptionUsersId);
         $users = (new UsersFilter($query))
