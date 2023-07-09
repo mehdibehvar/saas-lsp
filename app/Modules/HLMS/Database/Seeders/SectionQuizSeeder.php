@@ -25,7 +25,7 @@ class SectionQuizSeeder extends Seeder
 
         /* @var Quiz $quiz */
         $quiz = Quiz::query()
-            ->firstOrCreate(['entity_type' => 'Section'], [
+            ->firstOrCreate(['entity_type' => 'hlms_sections'], [
                 'created_by' => $section->created_by,
                 'entity_id' => $section->id,
                 'is_wrapper' => 1,

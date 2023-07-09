@@ -4,7 +4,7 @@
     data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}">
+           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id]) }}">
     <input type="hidden" name="type" value="{{ $type->value }}">
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 

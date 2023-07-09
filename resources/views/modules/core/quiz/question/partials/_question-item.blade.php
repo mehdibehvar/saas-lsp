@@ -21,7 +21,7 @@
 
         <span data-jsc="footer.footer-edit" class="row-icon btn-circle sm si-edit-3"></span>
         <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('core.quiz.question.delete', $question->id) }}","backurl":"{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}","header":"حذف سوال","message":"آیا قصد دارید این سوال را حذف کنید؟","btn":"حذف"}'></a>
+           data-modal='{"action":"{{ route('core.quiz.question.delete', $question->id) }}","backurl":"{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id]) }}","header":"حذف سوال","message":"آیا قصد دارید این سوال را حذف کنید؟","btn":"حذف"}'></a>
     </div>
     <div class="footer footer-edit">
         <div class="mt-3">

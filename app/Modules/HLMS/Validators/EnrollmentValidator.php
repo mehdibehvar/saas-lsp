@@ -17,7 +17,7 @@ class EnrollmentValidator extends EntityValidator
             'course_id' => [
                 'required', 'exists:hlms_courses,id',
                 Rule::unique('lms_enrollments', 'entity_id')
-                    ->where('entity_type', Course::class)
+                    ->where('entity_type', 'hlms_courses')
                     ->where('user_id', $this->get('user_id'))
                     ->ignore($enrollment->id ?? null)
             ],

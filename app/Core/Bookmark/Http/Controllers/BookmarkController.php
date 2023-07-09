@@ -13,11 +13,11 @@ class BookmarkController
     public function mark(Request $request)
     {
         $validator = BookmarkValidator::validateOrFail($request->all());
-        $data = $validator->only(['entity_id', 'entity_type', 'note']);
+        $data = $validator->only(['entity_type', 'entity_id', 'note']);
 
         Bookmark::withTrashed()
             ->updateOrCreate([
-                'entity_type' => base64_decode($data['entity_type']),
+                'entity_type' => $data['entity_type'],
                 'entity_id' => $data['entity_id'],
                 'user_id' => UserService::userId(),
             ], [

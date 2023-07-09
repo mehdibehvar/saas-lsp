@@ -7,9 +7,9 @@ use App\Modules\LMS\Product\Entities\Product;
 
 enum AccountRelatedEntity: string
 {
-    case User = 'user';
-    case LmsProduct = 'lms_product';
-    case ShopProduct = 'shop_product';
+    case User = 'users';
+    case LmsProduct = 'lms_products';
+    case ShopProduct = 'shop_products';
 
     public function toPersian()
     {
