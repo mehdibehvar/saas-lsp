@@ -17,6 +17,7 @@ class UpdateSurveyDTO
     private Carbon $starts_at;
     private Carbon $ends_at;
     private bool $required_login;
+    private bool $is_one_time_submission;
     private ?array $allowed_roles;
     private ?array $candidates;
     private ?int $max_recommendations;
@@ -44,6 +45,7 @@ class UpdateSurveyDTO
         $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
         $updateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
         $updateSurveyDTO->required_login = $data['required_login'];
+        $updateSurveyDTO->is_one_time_submission = $data['is_one_time_submission'];
         return $updateSurveyDTO;
     }
 
@@ -65,6 +67,7 @@ class UpdateSurveyDTO
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
             'required_login' => $this->getRequiredLogin(),
+            'is_one_time_submission' => $this->getIsOneTimeSubmission(),
         ];
     }
 
@@ -197,4 +200,8 @@ class UpdateSurveyDTO
         return $this->required_login;
     }
 
+    public function getIsOneTimeSubmission(): bool
+    {
+        return $this->is_one_time_submission;
+    }
 }

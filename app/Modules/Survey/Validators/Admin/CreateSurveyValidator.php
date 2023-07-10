@@ -27,6 +27,7 @@ class CreateSurveyValidator extends EntityValidator
             'starts_at' => 'required|date',
             'ends_at' => 'required|date|after_or_equal:start_date',
             'required_login' => 'required|boolean',
+            'is_one_time_submission' => 'required|boolean',
         ];
         if ($this->get('type') == SurveyType::SmartForm->value) {
             $validators['max_recommendations'] = 'required|integer|min:0|max:100';

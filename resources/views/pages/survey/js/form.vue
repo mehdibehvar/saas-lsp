@@ -130,25 +130,28 @@
                     <!--End Inputs-->
                     <!--Buttons-->
                     <template v-if="isHasSelectCandidatePage">
-                        <div v-if="isLatestPage"></div>
-                        <button v-if="isOneLeftToLastPage"
-                                @click="submit()"
+                        <button v-if="isLatestPage && isHasDelaySurveyResult"
+                                @click="submitCandidate"
+                                class="btn-primary">ثبت و ارسال نهایی
+                        </button>
+                        <button v-else-if="isOneLeftToLastPage"
+                                @click="submit('candidate')"
                                 class="btn-primary">پایان و ذخیره
                         </button>
-                        <button v-else-if="!isLatestPage"
+                        <button v-else
                                 @click="nextItem(index)"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
-                    <template v-if="isHasThanksPage">
+                    <template v-else-if="isHasThanksPage">
                         <div v-if="isLatestPage"></div>
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit()"
                                 class="btn-primary">پایان و ذخیره
                         </button>
-                        <button v-else-if="!isLatestPage"
-                                @click="nextItem(index)"
-                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        <button
+                            @click="nextItem(index)"
+                            class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
                     <template v-else>
@@ -280,7 +283,7 @@ export default {
                 });
             }
         },
-        submit(type = null, item = null) {
+        submit(type) {
             let self = this;
             let surveySlug = this.$props.surveySlug;
             let showCandidatePage = false;
@@ -296,9 +299,6 @@ export default {
             };
             if (type === 'candidate') {
                 data['return_candidate_score'] = true;
-                console.log(item);
-                self.candidatePage.description_text = item.payload.description_text;
-                self.candidatePage.question_text = item.payload.question_text;
                 showCandidatePage = true;
             }
             self.isLoading = true;
@@ -307,8 +307,8 @@ export default {
                 if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
                 } else if (showCandidatePage) {
-                    self.showType = 'candidate';
                     self.candidateScores = res.data.data.candidate_scores;
+                    self.nextItem(self.currentIndex);
                 } else {
                     self.showType = 'finish';
                 }
@@ -336,7 +336,6 @@ export default {
                 self.isLoading = false;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
-
         },
         validate(index) {
             let self = this;

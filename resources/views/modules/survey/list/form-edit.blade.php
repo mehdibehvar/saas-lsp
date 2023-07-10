@@ -146,6 +146,15 @@
                                         لاگین کاربر ضروری است
                                     </label>
                                 </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="is_one_time_submission" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="is_one_time_submission" {{ isset($survey) && $survey->is_one_time_submission ? 'checked' : '' }}>
+                                        فقط یکبار پاسخدهی به ازای هر کاربر
+                                    </label>
+                                </div>
                                 <div class="col-12 mt-4">
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>

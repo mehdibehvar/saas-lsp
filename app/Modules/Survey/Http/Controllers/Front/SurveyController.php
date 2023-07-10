@@ -48,7 +48,8 @@ class SurveyController extends Controller
         }
 
         if ($request->filled('return_candidate_score') && $request->return_candidate_score) {
-            $data['candidate_scores'] = $answersheetItem->candidate_scores;
+            // Limit Recommendation Candidates
+            $data['candidate_scores'] = collect($answersheetItem->candidate_scores)->take($survey->max_recommendations);
         }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', $data);
     }

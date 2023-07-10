@@ -138,6 +138,15 @@
                                         لاگین کاربر ضروری است
                                     </label>
                                 </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="is_one_time_submission" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="is_one_time_submission" checked>
+                                        فقط یکبار پاسخدهی به ازای هر کاربر
+                                    </label>
+                                </div>
                             </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-12 mt-4">
