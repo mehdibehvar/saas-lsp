@@ -25,6 +25,9 @@ class SurveyController extends Controller
             $surveyItemType = SurveyItemType::englishList();
             return WebResponse::view('pages.survey.form', get_defined_vars());
         }
+        if ($survey->required_login && !auth()->check()) {
+            abort(404);
+        }
         $survey->load(['itemsSortByOrd.options', 'candidates']);
         return SurveyResource::make($survey);
     }
@@ -37,13 +40,17 @@ class SurveyController extends Controller
         $updateAnswersheetDTO = UpdateSurveyAnwsersheetDTO::fromRequest($answersheetValidator->validated());
         $answersheetItem = SurveyAnswersheet::find($answersheetValidator->get('answersheet_id'));
         $answersheetItem->update($updateAnswersheetDTO->getUpdateData());
-
+        $data = [];
         if ($survey->is_smart_form) {
-            SmartFormCorrection::dispatch($survey, $answersheetItem);
+            SmartFormCorrection::dispatchSync($survey, $answersheetItem);
         } else if ($survey->is_quiz) {
             QuizCorrection::dispatch($survey, $answersheetItem);
         }
-        return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', []);
+
+        if ($request->filled('return_candidate_score') && $request->return_candidate_score) {
+            $data['candidate_scores'] = $answersheetItem->candidate_scores;
+        }
+        return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', $data);
     }
 
     public function next(Request $request, $slug)
@@ -66,6 +73,23 @@ class SurveyController extends Controller
         if ($answersheet->exists()) {
             $answersheet->last_answer_at = now();
         }
+        $answersheet->save();
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
+            'answersheet_id' => $answersheet->id,
+        ]);
+    }
+
+
+    public function result(Request $request, $hash)
+    {
+        $answersheet = SurveyAnswersheet::whereHash($hash)->firstOrFail();
+        return WebResponse::view('pages.survey.form', get_defined_vars());
+    }
+
+    public function candidate(Request $request, $id)
+    {
+        $answersheet = SurveyAnswersheet::findOrFail($id);
+        $answersheet->selected_candidates = [$request->get('selected_candidate')];
         $answersheet->save();
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
             'answersheet_id' => $answersheet->id,

@@ -2,32 +2,32 @@
     <v-loading v-model:active="isLoading" :can-cancel="false" opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
-    <div v-if="isShowSurveyBox" class="survey-screen">
+    <div v-if="showType === 'survey'" class="survey-screen">
         <div class="content-parent">
             <template v-for="(item,index) in fields.items">
                 <div class="content"
                      :class="{
                     'active' : currentIndex === index,
                     'passed' : currentIndex !==index,
-                    'align-items-center': item.type === surveyItemType['WelcomePage'] || item.type === surveyItemType['ThanksPage'],
-                     'text-center': item.type === surveyItemType['WelcomePage'] || item.type === surveyItemType['ThanksPage'],
+                    'align-items-center': isNotInputtable(item),
+                     'text-center': isNotInputtable(item),
                     }">
+                    <!--Show the video of each item-->
                     <video v-if="item.video !== null" width="600" controls>
-                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        <source :src="item.video" type="video/mp4">
                     </video>
-                    <div class="header">
-                    <span class="title">
-                        {{ item.title }}
-                        </span>
-                        <p class="paragraph" v-html="item.description"></p>
-                    </div>
-                    <!--Start Inputs-->
+                    <!--Display the title and description of each page except the result display pages-->
+                    <template v-if="isNotResultPage(item)">
+                        <div class="header">
+                            <span class="title">
+                                {{ item.title }}
+                            </span>
+                            <p class="paragraph" v-html="item.description"></p>
+                        </div>
+                    </template>
+
                     <!--TextFields-->
-                    <div v-if="
-item.type === surveyItemType['ShortText']
-|| item.type === surveyItemType['Email']
-|| item.type === surveyItemType['Number']
-|| item.type === surveyItemType['Url']" class="input">
+                    <div v-if="isHasTextInput(item)" class="input">
                         <input type="text" v-model="answers[index].value">
                     </div>
                     <!--TextFields-->
@@ -99,38 +99,61 @@ item.type === surveyItemType['ShortText']
                         ></star-rating>
                     </div>
                     <!--Rating-->
+                    <!--SelectCandidate-->
+                    <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
+                    <div v-else-if="item.type === surveyItemType['SelectCandidate']">
+                        <div v-if="isHasDelaySurveyResult" class="header">
+                            <span class="title">{{ item.payload?.description_text }}</span>
+                            <p class="paragraph">{{ item.payload?.question_text }}</p>
+                        </div>
+                        <div v-else class="header">
+                            <span class="title">{{ item.title }}</span>
+                            <p class="paragraph">{{ item.description }}</p>
+                        </div>
+                        <template v-for="(candidate,i) in candidateScores">
+                            <div class="card-checked simple mb-1">
+                                <div class="header">
+                                            <span style="font-size : 20px;" class="title"><button
+                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
+                                                    i + 1
+                                                }}</button>{{ candidate.title }}</span>
+                                </div>
+                                <input class="hide" type="radio" v-model="selectedCandidate"
+                                       name="candidate" :value="candidate.id">
+                            </div>
+                        </template>
+                    </div>
+                    <!--SelectCandidate-->
                     <!--End Inputs-->
                     <template v-if="isHasThanksPage">
-                        <div v-if="currentIndex+1 === fields.items.length"></div>
-                        <button v-else-if="currentIndex + 1 === fields.items.length-1"
+                        <div v-if="currentNumber === fields.items.length"></div>
+                        <button v-else-if="currentNumber === fields.items.length-1"
                                 @click="submit()"
                                 class="btn-primary">پایان و ذخیره
                         </button>
-                        <button v-else-if="currentIndex + 1 !== fields.items.length"
+                        <button v-else-if="currentNumber !== fields.items.length"
                                 @click="nextItem(index)"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
                     <template v-else>
-                        <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
+                        <button v-if="currentNumber !== fields.items.length" @click="nextItem(index)"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                         <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
                     </template>
-
                 </div>
             </template>
         </div>
-
-
+        <!--Footer-->
         <div class="footer justify-content-center justify-content-md-start">
             <!--Controls Items-->
-            <button v-if="currentIndex+1 !== fields?.items?.length" @click="nextItem(currentIndex)"
+            <button v-if="currentNumber !== fields?.items?.length" @click="nextItem(currentIndex)"
                     class="btn-circle sm btn-light-primary si-chevron-up-r"></button>
-            <button v-if="currentIndex !== 0" @click="previousItem()"
+            <button v-if="currentIndex !==0" @click="previousItem()"
                     class="btn-circle sm btn-light-primary si-chevron-down-r"></button>
             <span class="number">
-                            <span>{{ currentIndex + 1 }}</span> از <span>{{ fields?.items?.length }}</span> پرسش
+                            <span>{{ currentNumber }}</span> از <span>{{ fields?.items?.length }}</span> پرسش
             </span>
             <!--Controls Items-->
             <!--Footer Message-->
@@ -143,8 +166,9 @@ item.type === surveyItemType['ShortText']
             <div class="progress-survey" :style="{width: progressBarPercent}"></div>
             <!--ProgressBar-->
         </div>
+        <!--Footer-->
     </div>
-    <div v-else class="survey-screen">
+    <div v-else-if="showType ==='finish'" class="survey-screen">
         <div class="content-parent">
             <div class="content align-items-center text-center active">
                 <div class="header">
@@ -167,6 +191,8 @@ import Loading from "vue-loading-overlay";
 import 'vue-loading-overlay/dist/vue-loading.css';
 import StarRating from 'vue-star-rating'
 import FileUpload from 'primevue/fileupload';
+import Accordion from 'primevue/accordion';
+import AccordionTab from 'primevue/accordiontab';
 
 export default {
     props: {
@@ -177,12 +203,19 @@ export default {
         'v-loading': Loading,
         StarRating,
         FileUpload,
+        Accordion,
+        AccordionTab,
     },
     data() {
         return {
             isLoading: false,
-            isShowSurveyBox: true,
-            isHasThanksPage: false,
+            showType: 'survey',
+            selectedCandidate: [],
+            candidateScores: [],
+            candidatePage: {
+                question_text: '',
+                description_text: '',
+            },
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
@@ -211,7 +244,6 @@ export default {
                     validation_rules: val.validation_rules,
                 }
             });
-            self.isHasThanksPage = self.fields.items[self.fields.items.length - 1].type == this.$props.surveyItemType['ThanksPage'];
         }, res => {
             self.isLoading = false;
             this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -236,25 +268,37 @@ export default {
                 });
             }
         },
-        submit() {
+        submit(type = null, item = null) {
             let self = this;
             let surveySlug = this.$props.surveySlug;
+            let showCandidatePage = false;
             let result = self.answers.filter(item =>
                 item.type !== self.surveyItemType['Page'] ||
                 item.type !== self.surveyItemType['WelcomePage'] ||
-                item.type !== self.surveyItemType['ThanksPage']
+                item.type !== self.surveyItemType['ThanksPage'] ||
+                item.type !== self.surveyItemType['SelectCandidate']
             );
-            self.isLoading = true;
-            axios.post(`/form/${surveySlug}/update`, {
+            let data = {
                 answersheet_id: self.answersheet_id,
                 answers: result
-            }).then(res => {
+            };
+            if (type === 'candidate') {
+                data['return_candidate_score'] = true;
+                console.log(item);
+                self.candidatePage.description_text = item.payload.description_text;
+                self.candidatePage.question_text = item.payload.question_text;
+                showCandidatePage = true;
+            }
+            self.isLoading = true;
+            axios.post(`/form/${surveySlug}/update`, data).then(res => {
                 self.isLoading = false;
-                //this.toast.success(res.data.message);
                 if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
+                } else if (showCandidatePage) {
+                    self.showType = 'candidate';
+                    self.candidateScores = res.data.data.candidate_scores;
                 } else {
-                    self.isShowSurveyBox = false;
+                    self.showType = 'finish';
                 }
             }, res => {
                 self.isLoading = false;
@@ -267,6 +311,20 @@ export default {
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 }
             });
+        },
+        submitCandidate() {
+            let self = this;
+            self.isLoading = true;
+            axios.post(`/form/${self.answersheet_id}/candidate`, {
+                selected_candidate: self.selectedCandidate,
+            }).then(res => {
+                self.isLoading = false;
+                self.showType = 'finish';
+            }, res => {
+                self.isLoading = false;
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+
         },
         validate(index) {
             let self = this;
@@ -336,11 +394,42 @@ export default {
         },
         onUpload(event, index) {
             console.log(event, index);
+        },
+        // To check whether item is a text input or not
+        isNotInputtable(item) {
+            return item.type === this.surveyItemType['WelcomePage']
+                || item.type === this.surveyItemType['ThanksPage']
+                || item.type === this.surveyItemType['CandidatePage'];
+        },
+        // To check if item is a text input or not
+        isHasTextInput(item) {
+            return item.type === this.surveyItemType['ShortText']
+                || item.type === this.surveyItemType['Email']
+                || item.type === this.surveyItemType['Number']
+                || item.type === this.surveyItemType['Url']
+        },
+        // To check that item is not equal to the result pages
+        isNotResultPage(item) {
+            return item.type !== this.surveyItemType['SelectCandidate'];
         }
+
     },
+    watch: {},
     computed: {
         progressBarPercent: function () {
-            return (((this.currentIndex + 1) / this.fields?.items?.length) * 100) + '%';
+            return (((this.currentNumber) / this.fields?.items?.length) * 100) + '%';
+        },
+        isHasThanksPage: function () {
+            return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['ThanksPage']);
+        },
+        isHasSelectCandidate: function () {
+            return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['SelectCandidate']);
+        },
+        isHasDelaySurveyResult: function () {
+            return parseInt(this.fields.delay_show_candidate) > 0;
+        },
+        currentNumber() {
+            return this.currentIndex + 1;
         }
     }
 }

@@ -30,14 +30,14 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">متن بالای صفحه نتایج</label>
-                                <textarea style="height: 120px;resize: none" v-model="fields.description_text"
+                                <textarea style="height: 120px;resize: none" v-model="fields.payload.description_text"
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">متن سوال انتخاب کاربر</label>
-                                <input class="sm" v-model="fields.question_text" type="text">
+                                <input class="sm" v-model="fields.payload.question_text" type="text">
                             </div>
                         </div>
                         <div class="header sticky-bottom bg-white mt-auto">
@@ -93,8 +93,8 @@ export default {
                         is_required: false,
                     },
                     payload: {
-                        description_text : '',
-                        question_text : '',
+                        description_text: '',
+                        question_text: '',
                         cta_btn_text: 'پایان',
                     },
                 }
@@ -102,9 +102,9 @@ export default {
         },
         async store() {
             if (this.actionForm === 'create') {
-                this.$emit('store-item', this.fields, 'thanksPage');
+                this.$emit('store-item', this.fields, 'selectCandidate');
             } else if (this.actionForm === 'edit') {
-                this.$emit('update-item', this.fields, this.listIndex, 'thanksPage');
+                this.$emit('update-item', this.fields, this.listIndex, 'selectCandidate');
             }
         },
         counterItems() {

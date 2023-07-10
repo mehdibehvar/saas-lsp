@@ -9,9 +9,11 @@ use Illuminate\Support\Facades\Route;
 
 //Front Routes
 Route::as('front.survey.')->prefix('form')->group(function () {
+    Route::get('/result/{hash}', [FrontSurveyController::class, 'result'])->name('result');
     Route::get('{slug}', [FrontSurveyController::class, 'index'])->name('form');
     Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
     Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');
+    Route::post('{slug}/candidate', [FrontSurveyController::class, 'candidate'])->name('candidate');
 });
 
 Route::prefix('survey')->as('survey.')->group(function () {

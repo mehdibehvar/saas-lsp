@@ -103,7 +103,8 @@
                         </button>
                     </div>
                     <div v-if="surveyType === 'smart_form'" class="col-lg-12">
-                        <button @click="create('selectCandidate')" class="w-100 justify-content-start"
+                        <button @click="create('selectCandidate')" :disabled="isDisableSelectCandidatePage"
+                                :class="{'disable-cursor' : isDisableSelectCandidatePage}" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-star-r" style="background: #f589af"></i>
                             پیشنهاد کاندیدا
@@ -291,9 +292,9 @@ export default {
                 },
                 '14': {
                     icon: 'si-star-r',
-                    color: '#c1f589',
+                    color: '#f589af',
                     ref: 'selectCandidate',
-                    draggableClass: 'ignore',
+                    draggableClass: 'handle',
                 },
             }
 
@@ -419,6 +420,9 @@ export default {
         },
         isDisableThanksPage: function () {
             return this.items.findIndex(item => item.type == this.$props.surveyItemType['ThanksPage']) > -1;
+        },
+        isDisableSelectCandidatePage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['SelectCandidate']) > -1;
         },
     }
 }
