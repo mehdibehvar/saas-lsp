@@ -94,8 +94,8 @@
                         </button>
                     </div>
                     <div class="col-12">
-                        <button :disabled="isDisableThanksPage"
-                                :class="{'disable-cursor' : isDisableThanksPage}"
+                        <button :disabled="isDisableThanksPage || isDisableSelectCandidatePage"
+                                :class="{'disable-cursor' : isDisableThanksPage || isDisableSelectCandidatePage}"
                                 @click="create('thanksPage')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-laptop-r" style="background: #c1f589"></i>
