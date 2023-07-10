@@ -12,11 +12,12 @@
                     'align-items-center': isNotInputtable(item),
                      'text-center': isNotInputtable(item),
                     }">
-                    <!--Show the video of each item-->
+                    <!--Video-->
                     <video v-if="item.video !== null" width="600" controls>
                         <source :src="item.video" type="video/mp4">
                     </video>
-                    <!--Display the title and description of each page except the result display pages-->
+                    <!--Video-->
+                    <!--Header-->
                     <template v-if="isNotResultPage(item)">
                         <div class="header">
                             <span class="title">
@@ -25,7 +26,7 @@
                             <p class="paragraph" v-html="item.description"></p>
                         </div>
                     </template>
-
+                    <!--Header-->
                     <!--TextFields-->
                     <div v-if="isHasTextInput(item)" class="input">
                         <input type="text" v-model="answers[index].value">
@@ -102,46 +103,61 @@
                     <!--SelectCandidate-->
                     <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
                     <div v-else-if="item.type === surveyItemType['SelectCandidate']">
-                        <div v-if="isHasDelaySurveyResult" class="header">
-                            <span class="title">{{ item.payload?.description_text }}</span>
-                            <p class="paragraph">{{ item.payload?.question_text }}</p>
-                        </div>
-                        <div v-else class="header">
-                            <span class="title">{{ item.title }}</span>
-                            <p class="paragraph">{{ item.description }}</p>
-                        </div>
-                        <template v-for="(candidate,i) in candidateScores">
-                            <div class="card-checked simple mb-1">
-                                <div class="header">
+                        <template v-if="isHasDelaySurveyResult">
+                            <div class="header">
+                                <span class="title">{{ item.payload?.description_text }}</span>
+                                <p class="paragraph">{{ item.payload?.question_text }}</p>
+                            </div>
+                            <template v-for="(candidate,i) in candidateScores">
+                                <div class="card-checked simple mb-1">
+                                    <div class="header">
                                             <span style="font-size : 20px;" class="title"><button
                                                 class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
                                                     i + 1
                                                 }}</button>{{ candidate.title }}</span>
+                                    </div>
+                                    <input class="hide" type="radio" v-model="selectedCandidate"
+                                           name="candidate" :value="candidate.id">
                                 </div>
-                                <input class="hide" type="radio" v-model="selectedCandidate"
-                                       name="candidate" :value="candidate.id">
-                            </div>
+                            </template>
                         </template>
+                        <div v-else class="header">
+                            <span class="title">{{ item.title }}</span>
+                            <p class="paragraph">{{ item.description }}</p>
+                        </div>
                     </div>
                     <!--SelectCandidate-->
                     <!--End Inputs-->
-                    <template v-if="isHasThanksPage">
-                        <div v-if="currentNumber === fields.items.length"></div>
-                        <button v-else-if="currentNumber === fields.items.length-1"
+                    <!--Buttons-->
+                    <template v-if="isHasSelectCandidatePage">
+                        <div v-if="isLatestPage"></div>
+                        <button v-if="isOneLeftToLastPage"
                                 @click="submit()"
                                 class="btn-primary">پایان و ذخیره
                         </button>
-                        <button v-else-if="currentNumber !== fields.items.length"
+                        <button v-else-if="!isLatestPage"
+                                @click="nextItem(index)"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                    </template>
+                    <template v-if="isHasThanksPage">
+                        <div v-if="isLatestPage"></div>
+                        <button v-else-if="isOneLeftToLastPage"
+                                @click="submit()"
+                                class="btn-primary">پایان و ذخیره
+                        </button>
+                        <button v-else-if="!isLatestPage"
                                 @click="nextItem(index)"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
                     <template v-else>
-                        <button v-if="currentNumber !== fields.items.length" @click="nextItem(index)"
+                        <button v-if="!isLatestPage" @click="nextItem(index)"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                         <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
                     </template>
+                    <!--Buttons-->
                 </div>
             </template>
         </div>
@@ -209,16 +225,12 @@ export default {
     data() {
         return {
             isLoading: false,
-            showType: 'survey',
-            selectedCandidate: [],
-            candidateScores: [],
-            candidatePage: {
-                question_text: '',
-                description_text: '',
-            },
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
+            showType: 'survey',
+            selectedCandidate: [],
+            candidateScores: [],
             fields: {
                 items: [],
             },
@@ -422,11 +434,17 @@ export default {
         isHasThanksPage: function () {
             return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['ThanksPage']);
         },
-        isHasSelectCandidate: function () {
+        isHasSelectCandidatePage: function () {
             return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['SelectCandidate']);
         },
         isHasDelaySurveyResult: function () {
             return parseInt(this.fields.delay_show_candidate) > 0;
+        },
+        isLatestPage() {
+            return this.currentNumber === this.fields.items.length;
+        },
+        isOneLeftToLastPage() {
+            return this.currentNumber === this.fields.items.length - 1;
         },
         currentNumber() {
             return this.currentIndex + 1;
