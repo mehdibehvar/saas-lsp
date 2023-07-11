@@ -10,6 +10,7 @@ use App\Modules\Survey\DTOs\Front\UpdateSurveyAnwsersheetDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
+use App\Modules\Survey\Http\Resources\Front\SurveyAnswersheetResource;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
 use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Jobs\SmartFormCorrection;
@@ -18,18 +19,29 @@ use Illuminate\Http\Request;
 
 class SurveyController extends Controller
 {
+
+
     public function index(Request $request, $slug)
     {
         $survey = Survey::active($slug)->firstOrFail();
+        $user = $this->getUser($request);
         if (!$request->ajax()) {
             $surveyItemType = SurveyItemType::englishList();
             return WebResponse::view('pages.survey.form', get_defined_vars());
         }
+
+        $additional = [
+            'answersheet'=> null,
+        ];
         if ($survey->required_login && !auth()->check()) {
             abort(404);
         }
         $survey->load(['itemsSortByOrd.options', 'candidates']);
-        return SurveyResource::make($survey);
+        $userAnswersheet = $survey->answersheets()->where('user_id', $user?->id)->first();
+        if (!is_null($userAnswersheet)) {
+            $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
+        }
+        return SurveyResource::make($survey)->additional($additional);
     }
 
     public function update(Request $request, $slug)
@@ -57,12 +69,7 @@ class SurveyController extends Controller
     public function next(Request $request, $slug)
     {
         $survey = Survey::active($slug)->firstOrFail();
-        $user = null;
-        if (auth()->check()) {
-            $user = auth()->user();
-        } else if ($request->filled('uid')) {
-            $user = User::where('code', $request->get('uid'))->first();
-        }
+        $user = $this->getUser($request);
         $answersheet = SurveyAnswersheet::firstOrNew([
             'survey_id' => $survey->id,
             'user_id' => $user?->id,
@@ -98,5 +105,18 @@ class SurveyController extends Controller
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
             'answersheet_id' => $answersheet->id,
         ]);
+    }
+
+    private function getUser(Request $request): ?\Illuminate\Contracts\Auth\Authenticatable
+    {
+        $user = null;
+        if (auth()->check()) {
+            $user = auth()->user();
+        } else if ($request->filled('uid')) {
+            $user = User::where('code', $request->get('uid'))->first();
+        } else {
+            abort(403);
+        }
+        return $user;
     }
 }

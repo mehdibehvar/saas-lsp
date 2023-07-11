@@ -260,6 +260,10 @@ export default {
                     validation_rules: val.validation_rules,
                 }
             });
+            let answersheet = res.data.answersheet;
+            if (answersheet !== null) {
+                this.currentIndex = answersheet.current_page-1;
+            }
         }, res => {
             self.isLoading = false;
             this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -459,7 +463,3 @@ export default {
     }
 }
 </script>
-
-<style scoped>
-
-</style>
