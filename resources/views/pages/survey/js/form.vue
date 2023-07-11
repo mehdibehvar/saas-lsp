@@ -1,5 +1,5 @@
 <template>
-    <v-loading v-model:active="isLoading" :can-cancel="false" opacity="1" :is-full-page="true"
+    <v-loading v-model:active="isLoading" :can-cancel="false" :opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
     <div v-if="showType === 'survey'" class="survey-screen">
@@ -247,23 +247,27 @@ export default {
         let surveySlug = this.$props.surveySlug;
         self.isLoading = true;
         axios.get(`/form/${surveySlug}/?`).then(res => {
-            self.isLoading = false;
             self.fields = res.data.data;
+            // To change the format of the object that comes from the response so that we can set our v-model easily.
             Object.entries(self.fields.items).map(([key, val], index) => {
                 self.answers[index] = {
                     id: val.id,
                     title: val.title,
                     type: val.type,
                     score: val.score,
-                    value: '',
+                    value: null,
                     options: val.options,
                     validation_rules: val.validation_rules,
                 }
             });
+            // To set the answer for a user who left the test halfway
+            // Answers that have value are filtered and set
             let answersheet = res.data.answersheet;
             if (answersheet !== null) {
-                this.currentIndex = answersheet.current_page-1;
+                self.setAnswers(answersheet.answers);
+                self.currentIndex = answersheet.current_page - 1;
             }
+            self.isLoading = false;
         }, res => {
             self.isLoading = false;
             this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -408,6 +412,16 @@ export default {
         },
         onUpload(event, index) {
             console.log(event, index);
+        },
+        setAnswers(answers) {
+            let self = this;
+            let answersWithValues = answers.filter(answer => answer.value !== null);
+            answersWithValues.forEach(answer=>{
+                let index = self.answers.findIndex(a=>a.id === answer.id);
+                if (index > -1){
+                    self.answers[index].value = answer.value;
+                }
+            });
         },
         // To check whether item is a text input or not
         isNotInputtable(item) {

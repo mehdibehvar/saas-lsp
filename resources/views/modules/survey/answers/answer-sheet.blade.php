@@ -41,7 +41,7 @@
                             <div class="d-flex flex-column gap-2">
                                 @forelse($answer['options'] as $option)
                                     <label
-                                            class="{{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? 'text-success':''}}
+                                        class="{{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? 'text-success':''}}
                                             {{isset($answer['correct_option_id']) && $answer['correct_option_id'] != $answer['value'] && $option['id'] == $answer['value'] ? 'text-danger':''}}
                                             ">
                                         <input type="radio"
@@ -128,19 +128,22 @@
                     </div>
                     <div class="content">
                         <div class="list hoverable-list p-xs inline t-sm" style="max-height: 250px;">
-                            @forelse($answersheet->candidate_scores as $candidate)
-                                <label>
-                                    <a target="_blank" href="{{route('survey.candidate.edit',$candidate['id'])}}"><span
-                                            class="d-flex align-items-center gap-2 truncate {{ $candidate['is_recommend'] ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
-                                                class="si-link-2-r"></i>{{$candidate['title']}}</span></a>
+                            @if(!is_null($answersheet->candidate_scores))
+                                @forelse($answersheet->candidate_scores as $candidate)
+                                    <label>
+                                        <a target="_blank"
+                                           href="{{route('survey.candidate.edit',$candidate['id'])}}"><span
+                                                class="d-flex align-items-center gap-2 truncate {{ $candidate['is_recommend'] ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
+                                                    class="si-link-2-r"></i>{{$candidate['title']}}</span></a>
 
-                                    <small
-                                        class="info gap-1 {{ $candidate['is_recommend'] ? 'text-primary' : 'text-secondary-50' }}"><span
-                                            class="position-relative top-pos-2">{{$candidate['score']}}</span><i
-                                            class="si-star"></i></small>
-                                </label>
-                            @empty
-                            @endforelse
+                                        <small
+                                            class="info gap-1 {{ $candidate['is_recommend'] ? 'text-primary' : 'text-secondary-50' }}"><span
+                                                class="position-relative top-pos-2">{{$candidate['score']}}</span><i
+                                                class="si-star"></i></small>
+                                    </label>
+                                @empty
+                                @endforelse
+                            @endif
                         </div>
                     </div>
                 </section>
