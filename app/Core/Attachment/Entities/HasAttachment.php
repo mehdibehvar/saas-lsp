@@ -18,6 +18,7 @@ class HasAttachment extends Model
     protected $table = 'core_entity_has_attachment';
 
     public $timestamps = false;
+    protected $guarded = ['id'];
 
     public function entity(): MorphTo
     {
