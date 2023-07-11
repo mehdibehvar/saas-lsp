@@ -69,10 +69,13 @@ class SurveyController extends Controller
         ], [
             'last_answer_at' => now(),
             'starts_at' => now(),
-            'answers' => [],
+            'answers' => $request->get('answers'),
+            'current_page' => $request->get('current_page'),
         ]);
         if ($answersheet->exists()) {
             $answersheet->last_answer_at = now();
+            $answersheet->current_page = $request->get('current_page');
+            $answersheet->answers = $request->get('answers');
         }
         $answersheet->save();
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [

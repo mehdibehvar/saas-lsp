@@ -19,6 +19,7 @@ class UpdateSurveyAnswersheetValidator extends EntityValidator
             'answers.*.score' => 'required|numeric',
             'answers.*.options' => 'nullable|array',
             'answers.*.value' => 'nullable',
+            'current_page'=> 'required|integer',
         ];
     }
 }

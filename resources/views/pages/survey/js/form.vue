@@ -277,7 +277,10 @@ export default {
             let item = self.fields.items[index];
             if (this.validate(index)) {
                 self.currentIndex = index + 1;
-                axios.post(`/form/${surveySlug}/next`, {}).then(res => {
+                axios.post(`/form/${surveySlug}/next`, {
+                    current_page: self.currentPage,
+                    answers: self.filteredAnswers,
+                }).then(res => {
                     self.answersheet_id = res.data.data.answersheet_id;
                 }, res => {
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -288,15 +291,10 @@ export default {
             let self = this;
             let surveySlug = this.$props.surveySlug;
             let showCandidatePage = false;
-            let result = self.answers.filter(item =>
-                item.type !== self.surveyItemType['Page'] ||
-                item.type !== self.surveyItemType['WelcomePage'] ||
-                item.type !== self.surveyItemType['ThanksPage'] ||
-                item.type !== self.surveyItemType['SelectCandidate']
-            );
             let data = {
                 answersheet_id: self.answersheet_id,
-                answers: result
+                answers: self.filteredAnswers,
+                current_page: self.currentPage,
             };
             if (type === 'candidate') {
                 data['return_candidate_score'] = true;
@@ -450,6 +448,13 @@ export default {
         },
         currentPage() {
             return this.currentIndex + 1;
+        },
+        filteredAnswers() {
+            return this.answers.filter(item =>
+                item.type !== this.surveyItemType['Page'] ||
+                item.type !== this.surveyItemType['WelcomePage'] ||
+                item.type !== this.surveyItemType['ThanksPage'] ||
+                item.type !== this.surveyItemType['SelectCandidate']);
         },
     }
 }
