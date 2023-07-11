@@ -294,7 +294,7 @@ export default {
                     icon: 'si-star-r',
                     color: '#f589af',
                     ref: 'selectCandidate',
-                    draggableClass: 'handle',
+                    draggableClass: 'ignore',
                 },
             }
 

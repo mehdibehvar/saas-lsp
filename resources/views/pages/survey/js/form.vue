@@ -103,8 +103,12 @@
                     <!--SelectCandidate-->
                     <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
                     <div v-else-if="item.type === surveyItemType['SelectCandidate']">
-                        <template v-if="isHasDelaySurveyResult">
-                            <div class="header">
+                        <div v-if="isHasDelaySurveyResult" class="header">
+                            <span class="title">{{ item.title }}</span>
+                            <p class="paragraph">{{ item.description }}</p>
+                        </div>
+                        <template v-else>
+                            <div class="header mb-2">
                                 <span class="title">{{ item.payload?.description_text }}</span>
                                 <p class="paragraph">{{ item.payload?.question_text }}</p>
                             </div>
@@ -121,16 +125,13 @@
                                 </div>
                             </template>
                         </template>
-                        <div v-else class="header">
-                            <span class="title">{{ item.title }}</span>
-                            <p class="paragraph">{{ item.description }}</p>
-                        </div>
                     </div>
                     <!--SelectCandidate-->
                     <!--End Inputs-->
                     <!--Buttons-->
                     <template v-if="isHasSelectCandidatePage">
-                        <button v-if="isLatestPage && isHasDelaySurveyResult"
+                        <div v-if="isLatestPage && isHasDelaySurveyResult"></div>
+                        <button v-else-if="isLatestPage && !isHasDelaySurveyResult"
                                 @click="submitCandidate"
                                 class="btn-primary">ثبت و ارسال نهایی
                         </button>
@@ -167,12 +168,12 @@
         <!--Footer-->
         <div class="footer justify-content-center justify-content-md-start">
             <!--Controls Items-->
-            <button v-if="currentNumber !== fields?.items?.length" @click="nextItem(currentIndex)"
+            <button v-if="!isLatestPage" @click="nextItem(currentIndex)"
                     class="btn-circle sm btn-light-primary si-chevron-up-r"></button>
-            <button v-if="currentIndex !==0" @click="previousItem()"
+            <button v-if="!isFirstPage" @click="previousItem()"
                     class="btn-circle sm btn-light-primary si-chevron-down-r"></button>
             <span class="number">
-                            <span>{{ currentNumber }}</span> از <span>{{ fields?.items?.length }}</span> پرسش
+                            <span>{{ currentPage }}</span> از <span>{{ fields?.items?.length }}</span> مرحله
             </span>
             <!--Controls Items-->
             <!--Footer Message-->
@@ -422,13 +423,12 @@ export default {
         // To check that item is not equal to the result pages
         isNotResultPage(item) {
             return item.type !== this.surveyItemType['SelectCandidate'];
-        }
-
+        },
     },
     watch: {},
     computed: {
         progressBarPercent: function () {
-            return (((this.currentNumber) / this.fields?.items?.length) * 100) + '%';
+            return (((this.currentPage) / this.fields?.items?.length) * 100) + '%';
         },
         isHasThanksPage: function () {
             return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['ThanksPage']);
@@ -440,14 +440,17 @@ export default {
             return parseInt(this.fields.delay_show_candidate) > 0;
         },
         isLatestPage() {
-            return this.currentNumber === this.fields.items.length;
+            return this.currentPage === this.fields.items.length;
         },
         isOneLeftToLastPage() {
-            return this.currentNumber === this.fields.items.length - 1;
+            return this.currentPage === this.fields.items.length - 1;
         },
-        currentNumber() {
+        isFirstPage() {
+            return this.currentIndex === 0;
+        },
+        currentPage() {
             return this.currentIndex + 1;
-        }
+        },
     }
 }
 </script>
