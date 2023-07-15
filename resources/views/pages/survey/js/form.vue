@@ -103,7 +103,7 @@
                     <!--SelectCandidate-->
                     <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
                     <div v-else-if="item.type === surveyItemType['SelectCandidate']">
-                        <div v-if="isHasDelaySurveyResult" class="header">
+                        <div v-if="isHasDelayResult" class="header">
                             <span class="title">{{ item.title }}</span>
                             <p class="paragraph">{{ item.description }}</p>
                         </div>
@@ -130,8 +130,8 @@
                     <!--End Inputs-->
                     <!--Buttons-->
                     <template v-if="isHasSelectCandidatePage">
-                        <div v-if="isLatestPage && isHasDelaySurveyResult"></div>
-                        <button v-else-if="isLatestPage && !isHasDelaySurveyResult"
+                        <div v-if="isLatestPage && isHasDelayResult"></div>
+                        <button v-else-if="isLatestPage && !isHasDelayResult"
                                 @click="submitCandidate"
                                 :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">ثبت و ارسال نهایی
@@ -472,8 +472,8 @@ export default {
         isHasSelectCandidatePage: function () {
             return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['SelectCandidate']);
         },
-        isHasDelaySurveyResult: function () {
-            return parseInt(this.fields.delay_show_candidate) > 0;
+        isHasDelayResult: function () {
+            return parseInt(this.fields.result_display_delay) > 0;
         },
         isLatestPage() {
             return this.currentPage === this.fields.items.length;

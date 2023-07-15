@@ -23,7 +23,7 @@ class CreateSurveyDTO
     private ?array $allowed_roles;
     private ?array $candidates;
     private ?int $max_recommendations;
-    private ?int $delay_show_candidate;
+    private ?int $result_display_delay;
     private ?int $quiz_success_percent;
     private ?int $max_answer_time;
     private ?int $max_selected_candidates;
@@ -43,7 +43,7 @@ class CreateSurveyDTO
         $createSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
         $createSurveyDTO->max_selected_candidates = $data['max_selected_candidates'] ?? null;
         $createSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
-        $createSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $createSurveyDTO->result_display_delay = $data['result_display_delay'] ?? null;
         $createSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
         $createSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
         $createSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
@@ -67,7 +67,7 @@ class CreateSurveyDTO
             'ends_at' => $this->getEndsAt(),
             'max_recommendations' => $this->getMaxRecommendations(),
             'max_selected_candidates' => $this->getMaxSelectedCandidates(),
-            'delay_show_candidate' => $this->getDelayShowCandidate(),
+            'result_display_delay' => $this->getResultDisplayDelay(),
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
             'required_login' => $this->getRequiredLogin(),
@@ -192,9 +192,9 @@ class CreateSurveyDTO
     /**
      * @return int|null
      */
-    public function getDelayShowCandidate(): ?int
+    public function getResultDisplayDelay(): ?int
     {
-        return $this->delay_show_candidate;
+        return $this->result_display_delay;
     }
 
     /**

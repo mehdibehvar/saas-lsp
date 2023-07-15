@@ -75,8 +75,8 @@
                                     </div>
                                     <div class="col-xl-6">
                                         <div class="input-group">
-                                            <label>تاخیر در نمایش کاندیدا (دقیقه)</label>
-                                            <input type="number" name="delay_show_candidate">
+                                            <label>تاخیر در نمایش (دقیقه)</label>
+                                            <input type="number" name="result_display_delay">
                                         </div>
                                     </div>
                                 @endif

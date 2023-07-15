@@ -31,7 +31,7 @@ class UpdateSurveyValidator extends EntityValidator
         if ($this->get('type') == SurveyType::SmartForm->value) {
             $validators['max_recommendations'] = 'required|integer|min:0|max:100';
             $validators['max_selected_candidates'] = 'nullable|integer|min:0|max:100';
-            $validators['delay_show_candidate'] = 'required|integer|min:0|max:100';
+            $validators['result_display_delay'] = 'required|integer|min:0|max:100';
             $validators['candidates'] = 'required|array';
             $validators['candidates.*'] = 'exists:survey_candidates,id';
         } else if ($this->get('type') == SurveyType::Quiz->value) {

@@ -40,7 +40,7 @@ class SurveyController extends Controller
                 $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
                 if ($userAnswersheet->is_finished) {
                     $endAtWithDelay = Carbon::parse($userAnswersheet->ends_at)
-                        ->addMinutes($survey->delay_show_candidate);
+                        ->addMinutes($survey->result_display_delay);
                     if (now()->lt($endAtWithDelay)) {
                         $diff = now()->diffInMinutes($endAtWithDelay);
                         return WebResponse::view('pages.survey.empty', get_defined_vars());
