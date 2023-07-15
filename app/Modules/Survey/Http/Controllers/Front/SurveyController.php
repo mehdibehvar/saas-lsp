@@ -42,7 +42,7 @@ class SurveyController extends Controller
                     $endAtWithDelay = Carbon::parse($userAnswersheet->ends_at)
                         ->addMinutes($survey->result_display_delay);
                     if (now()->lt($endAtWithDelay)) {
-                        $diff = now()->diffInMinutes($endAtWithDelay);
+                        $endAtInPersian = verta($endAtWithDelay)->format('H:i روز d F Y');
                         return WebResponse::view('pages.survey.empty', get_defined_vars());
                     } else {
                         $candidateScores = collect($userAnswersheet->candidate_scores)->take($survey->max_recommendations);
@@ -72,7 +72,7 @@ class SurveyController extends Controller
         if ($survey->is_smart_form) {
             SmartFormCorrection::dispatchSync($survey, $answersheetItem);
         } else if ($survey->is_quiz) {
-            QuizCorrection::dispatch($survey, $answersheetItem);
+            QuizCorrection::dispatchSync($survey, $answersheetItem);
         }
 
         if ($request->filled('return_candidate_score') && $request->return_candidate_score) {

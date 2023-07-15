@@ -3,12 +3,12 @@
 @section('header')@endsection
 @section('body-class','page-survey')
 @section('content')
-        <div class="survey-screen">
-            <div class="content-parent">
-                <div class="content align-items-center text-center active">
-                    <div class="header">
-                        <span class="title">باتشکر از شما</span>
-                        <span class="paragraph">پاسخ های شما ثبت شد. حداکثر تا ساعت 11:50 روز 23 تیر 1402 پس از بررسی نتیجه نهایی در همینجا برای شما در دسترس خواهد بود</span>
+    <div class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">باتشکر از شما</span>
+                    <span class="paragraph">پاسخ های شما ثبت شد. حداکثر تا ساعت {{$endAtInPersian}} پس از بررسی نتیجه نهایی در همینجا برای شما در دسترس خواهد بود</span>
                         <span class="paragraph">شما را از طریق ایمیل یا پیامک مطلع خواهیم کرد</span>
                     </div>
                 </div>

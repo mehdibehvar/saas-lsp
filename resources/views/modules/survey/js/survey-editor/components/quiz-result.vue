@@ -7,7 +7,7 @@
                     <div class="card survey-modal-sidebar pb-0">
                         <div class="header sticky-top bg-white">
                             <button class="justify-content-start ms-4">
-                                <i class="square me-neg-8 si-comments-2" style="background: #f589af"></i>
+                                <i class="square me-neg-8 si-comments-2-r" style="background: #f589af"></i>
                             </button>
                             نتایج آزمون کاربر
                             <i class="close si-cross-r" @click="isShow=false"></i>
@@ -82,7 +82,7 @@ export default {
                 itemsCount: 0,
                 isShow: false,
                 fields: {
-                    type: 14,
+                    type: 15,
                     title: "",
                     description: "",
                     validation_rules: {

@@ -29,9 +29,9 @@ class SurveyAnswersheet extends Model
         'answers' => 'array',
         'candidate_scores' => 'array',
         'selected_candidate' => 'array',
-        'last_answer_at' => 'timestamp',
-        'starts_at' => 'timestamp',
-        'ends_at' => 'timestamp',
+        'last_answer_at' => 'datetime',
+        'starts_at' => 'datetime',
+        'ends_at' => 'datetime',
     ];
 
     public function getCreatedAtInPersianAttribute(): string

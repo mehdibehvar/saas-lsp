@@ -277,7 +277,7 @@ export default {
             // Answers that have value are filtered and set
             let answersheet = res.data.answersheet;
             if (answersheet !== null) {
-                self.setAnswers(answersheet.answers);
+                //self.setAnswers(answersheet.answers);
                 self.answersheet_id = answersheet.id;
                 self.currentIndex = answersheet.current_page - 1;
             }
@@ -369,11 +369,11 @@ export default {
             if (item !== undefined && item.validation_rules !== undefined) {
                 let validationRules = item.validation_rules;
                 if ((validationRules.is_required !== undefined &&
-                    validationRules.is_required &&
-                    item.value.length === 0) ||
+                        validationRules.is_required &&
+                        item.value.length === 0) ||
                     (validationRules.is_required !== undefined &&
-                    validationRules.is_required &&
-                    item.value.length === null)) {
+                        validationRules.is_required &&
+                        item.value.length === null)) {
                     self.errorMessages = "لطفا فرم را کامل کنید";
                     this.showError();
                     return false;
@@ -471,6 +471,9 @@ export default {
         },
         isHasSelectCandidatePage: function () {
             return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['SelectCandidate']);
+        },
+        isHasQuizResultPage: function () {
+            return parseInt(this.fields.items[this.fields.items.length - 1].type) === parseInt(this.$props.surveyItemType['QuizResult']);
         },
         isHasDelayResult: function () {
             return parseInt(this.fields.result_display_delay) > 0;
