@@ -94,8 +94,13 @@
                         </button>
                     </div>
                     <div class="col-12">
-                        <button :disabled="isDisableThanksPage || isDisableSelectCandidatePage"
-                                :class="{'disable-cursor' : isDisableThanksPage || isDisableSelectCandidatePage}"
+                        <button :disabled="isDisableThanksPage
+                        || isDisableSelectCandidatePage
+                         || isDisableQuizResultPage"
+                                :class="{'disable-cursor' :
+                                 isDisableThanksPage
+                                 || isDisableSelectCandidatePage
+                                 || isDisableQuizResultPage}"
                                 @click="create('thanksPage')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-laptop-r" style="background: #c1f589"></i>
@@ -104,10 +109,20 @@
                     </div>
                     <div v-if="surveyType === 'smart_form'" class="col-lg-12">
                         <button @click="create('selectCandidate')" :disabled="isDisableSelectCandidatePage"
-                                :class="{'disable-cursor' : isDisableSelectCandidatePage}" class="w-100 justify-content-start"
+                                :class="{'disable-cursor' : isDisableSelectCandidatePage}"
+                                class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-star-r" style="background: #f589af"></i>
                             پیشنهاد کاندیدا
+                        </button>
+                    </div>
+                    <div v-if="surveyType === 'quiz'" class="col-lg-12">
+                        <button @click="create('selectCandidate')" :disabled="isDisableQuizResultPage"
+                                :class="{'disable-cursor' : isDisableQuizResultPage}"
+                                class="w-100 justify-content-start"
+                                style="--border: white">
+                            <i class="square me-neg-8 si-comments-2-r" style="background: #f589af"></i>
+                            نتایج آزمون کاربر
                         </button>
                     </div>
                 </div>
@@ -296,6 +311,12 @@ export default {
                     ref: 'selectCandidate',
                     draggableClass: 'ignore',
                 },
+                '15': {
+                    icon: 'si-comments-2',
+                    color: '#f589af',
+                    ref: 'quizResult',
+                    draggableClass: 'ignore',
+                },
             }
 
         }
@@ -423,6 +444,9 @@ export default {
         },
         isDisableSelectCandidatePage: function () {
             return this.items.findIndex(item => item.type == this.$props.surveyItemType['SelectCandidate']) > -1;
+        },
+        isDisableQuizResultPage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['QuizResult']) > -1;
         },
     }
 }
