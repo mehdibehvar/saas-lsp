@@ -21,6 +21,7 @@ class SurveyAnswersheet extends Model
             $model->generateUniqueHash();
         });
     }
+
     use HasFactory;
     use EntityHasMetadataTrait;
 
@@ -62,8 +63,18 @@ class SurveyAnswersheet extends Model
         return collect($this->answers)->filter(function ($item) {
             return $item['type'] != SurveyItemType::Page->value &&
                 $item['type'] != SurveyItemType::WelcomePage->value &&
+                $item['type'] != SurveyItemType::SelectCandidate->value &&
+                $item['type'] != SurveyItemType::QuizResult->value &&
                 $item['type'] != SurveyItemType::ThanksPage->value;
         })->toArray();
+    }
+
+    public function getAutoCorrectAnswersAttribute(): array
+    {
+        return collect($this->answers)->filter(function ($item) {
+            return $item['type'] == SurveyItemType::MultipleChoice->value ||
+                $item['type'] == SurveyItemType::DropdownList->value;
+        })->values()->toArray();
     }
 
     public function getStatusInPersianAttribute(): string

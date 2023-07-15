@@ -46,8 +46,8 @@ class SurveyController extends Controller
                         return WebResponse::view('pages.survey.empty', get_defined_vars());
                     } else {
                         $candidateScores = collect($userAnswersheet->candidate_scores)->take($survey->max_recommendations);
-                        $item = $survey->items()->get();
-                        return WebResponse::view('pages.survey.result', compact('candidateScores'));
+                        /*$item = $survey->items()->get();*/
+                        return WebResponse::view('pages.survey.result', compact('survey', 'candidateScores'));
                     }
                 }
             }
@@ -72,13 +72,22 @@ class SurveyController extends Controller
         if ($survey->is_smart_form) {
             SmartFormCorrection::dispatchSync($survey, $answersheetItem);
         } else if ($survey->is_quiz) {
-            QuizCorrection::dispatchSync($survey, $answersheetItem);
+            QuizCorrection::dispatchSync($survey, $answersheetItem, true);
         }
 
         if ($request->filled('return_candidate_score') && $request->return_candidate_score) {
             // Limit Recommendation Candidates
-            $freshAnswersheetItem = $answersheetItem->fresh();
+            $freshAnswersheetItem = SurveyAnswersheet::find($answersheetItem->id);
             $data['candidate_scores'] = collect($freshAnswersheetItem->candidate_scores)->take($survey->max_recommendations);
+        }
+        if ($request->filled('return_quiz_score') && $request->return_quiz_score) {
+            $freshAnswersheetItem = SurveyAnswersheet::find($answersheetItem->id);
+            $data['quiz_result'] = [
+                'answers' => $freshAnswersheetItem->auto_correct_answers,
+                'max_score' => $freshAnswersheetItem->max_score,
+                'score' => $freshAnswersheetItem->score,
+                'is_passed' => $freshAnswersheetItem->is_passed,
+            ];
         }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', $data);
     }

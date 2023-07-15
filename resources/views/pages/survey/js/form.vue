@@ -138,16 +138,31 @@
                             <div class="header mb-2">
                                 <span class="title">{{ item.payload?.description_text }}</span>
                             </div>
-                            <template v-for="(candidate,i) in candidateScores">
+                            <div>
+                                <span><b>جمع نمرات : </b>{{ quizResult.max_score }}</span>
+                                <br>
+                                <span><b>نمره شما : </b>{{ quizResult.score }}</span>
+                                <br>
+                                <span><b>نتیجه : </b><span v-if="quizResult.is_passed" class="text-success">قبولی</span><span
+                                    v-else class="text-danger">مردود</span></span>
+                            </div>
+                            <template v-for="(answer,answerIndex) in quizResult.answers">
                                 <div class="card-checked simple mb-1">
                                     <div class="header">
-                                            <span style="font-size : 20px;" class="title"><button
-                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
-                                                    i + 1
-                                                }}</button>{{ candidate.title }}</span>
+                                            <span style="font-size : 20px;" class="title">{{
+                                                    answerIndex + 1
+                                                }} - {{ answer.title }}</span> <span>{{ answer.score }} نمره</span>
                                     </div>
-                                    <input class="hide" type="radio" v-model="selectedCandidate"
-                                           name="candidate" :value="candidate.id">
+                                    <div v-if="answer.options.length" class="paragraph">
+                                        <template v-for="(option,optionIndex) in answer.options">
+                                            <label :class="{'text-success':answer.correct_option_id === option.id}">
+                                                <input class="result-quiz" type="radio" disabled :checked="option.id == answer.value">
+                                                {{ optionIndex + 1 }} - {{ option.title }}
+                                                <span v-if="answer.correct_option_id === option.id"> - گزینه صحیح</span>
+                                            </label>
+                                            <br>
+                                        </template>
+                                    </div>
                                 </div>
                             </template>
                         </template>
@@ -292,7 +307,12 @@ export default {
             selectedCandidate: [],
             candidateScores: [],
             // Just for quiz result
-            quizResult: null,
+            quizResult: {
+                answers: [],
+                max_score: '',
+                score: '',
+                is_passed: '',
+            },
             // response items(questions)
             fields: {
                 items: [],
@@ -385,7 +405,7 @@ export default {
                     self.candidateScores = res.data.data.candidate_scores;
                     self.nextItem(self.currentIndex);
                 } else if (showResultQuizPage) {
-                    self.candidateScores = res.data.data.candidate_scores;
+                    self.quizResult = res.data.data.quiz_result;
                     self.nextItem(self.currentIndex);
                 } else {
                     self.showType = 'finish';
@@ -555,3 +575,9 @@ export default {
     }
 }
 </script>
+<style>
+.result-quiz:checked {
+    background-color: var(--input-theme-focus) !important;
+    border-color: var(--input-theme-focus) !important;
+}
+</style>
