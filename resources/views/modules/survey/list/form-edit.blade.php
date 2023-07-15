@@ -75,13 +75,6 @@
                                                    value="{{$survey->max_recommendations}}">
                                         </div>
                                     </div>
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>تاخیر در نمایش (دقیقه)</label>
-                                            <input type="number" name="result_display_delay"
-                                                   value="{{$survey->result_display_delay}}">
-                                        </div>
-                                    </div>
                                 @endif
                                 <div class="col-lg-12">
                                     <div class="input-group">
@@ -101,6 +94,13 @@
                                         <label class="min-w-fit">تا</label>
                                         <input value="{{$survey->ends_at->format('Y-m-d H:i:s')}}" type="text" name="ends_at"
                                                class="datepicker-end ltr">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>تاخیر در نمایش (دقیقه)</label>
+                                        <input type="number" name="result_display_delay"
+                                               value="{{$survey->result_display_delay}}">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">

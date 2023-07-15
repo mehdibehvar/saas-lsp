@@ -73,12 +73,6 @@
                                             <input type="number" name="max_recommendations">
                                         </div>
                                     </div>
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>تاخیر در نمایش (دقیقه)</label>
-                                            <input type="number" name="result_display_delay">
-                                        </div>
-                                    </div>
                                 @endif
                                 <div class="col-lg-12">
                                     <div class="input-group">
@@ -94,6 +88,12 @@
                                         <input type="text" name="starts_at" class="datepicker-start ltr">
                                         <label class="min-w-fit">تا</label>
                                         <input type="text" name="ends_at" class="datepicker-end ltr">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>تاخیر در نمایش (دقیقه)</label>
+                                        <input type="number" name="result_display_delay">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">

@@ -1,5 +1,5 @@
 @extends('layouts.base-simple')
-@section('title', \App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toPersian() . " " . $survey->title)
+@section('title', $survey->title)
 @section('header')@endsection
 @section('body-class','page-survey')
 @section('content')

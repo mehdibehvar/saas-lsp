@@ -127,6 +127,32 @@
                         </template>
                     </div>
                     <!--SelectCandidate-->
+                    <!--SelectCandidate-->
+                    <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
+                    <div v-else-if="item.type === surveyItemType['QuizResult']">
+                        <div v-if="isHasDelayResult" class="header">
+                            <span class="title">{{ item.title }}</span>
+                            <p class="paragraph">{{ item.description }}</p>
+                        </div>
+                        <template v-else>
+                            <div class="header mb-2">
+                                <span class="title">{{ item.payload?.description_text }}</span>
+                            </div>
+                            <template v-for="(candidate,i) in candidateScores">
+                                <div class="card-checked simple mb-1">
+                                    <div class="header">
+                                            <span style="font-size : 20px;" class="title"><button
+                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
+                                                    i + 1
+                                                }}</button>{{ candidate.title }}</span>
+                                    </div>
+                                    <input class="hide" type="radio" v-model="selectedCandidate"
+                                           name="candidate" :value="candidate.id">
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                    <!--SelectCandidate-->
                     <!--End Inputs-->
                     <!--Buttons-->
                     <template v-if="isHasSelectCandidatePage">
@@ -138,6 +164,19 @@
                         </button>
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit('candidate')"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">پایان و ذخیره
+                        </button>
+                        <button v-else
+                                @click="nextItem(index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                    </template>
+                    <template v-else-if="isHasQuizResultPage">
+                        <div v-if="(isLatestPage && isHasDelayResult) || (isLatestPage && !isHasDelayResult)"></div>
+                        <button v-else-if="isOneLeftToLastPage"
+                                @click="submit('quiz')"
                                 :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">پایان و ذخیره
                         </button>
@@ -240,17 +279,25 @@ export default {
     },
     data() {
         return {
+            // loading handler
             isLoading: false,
             isLoadingBtn: false,
+            // page handler
             currentIndex: 0,
+            showType: 'survey',
+            // error handler
             errorMessages: "",
             hasErrors: false,
-            showType: 'survey',
+            // Just for survey result
             selectedCandidate: [],
             candidateScores: [],
+            // Just for quiz result
+            quizResult: null,
+            // response items(questions)
             fields: {
                 items: [],
             },
+            // user answer result
             answers: [],
             answersheet_id: null,
         }
@@ -277,7 +324,7 @@ export default {
             // Answers that have value are filtered and set
             let answersheet = res.data.answersheet;
             if (answersheet !== null) {
-                //self.setAnswers(answersheet.answers);
+                self.setAnswers(answersheet.answers);
                 self.answersheet_id = answersheet.id;
                 self.currentIndex = answersheet.current_page - 1;
             }
@@ -316,6 +363,7 @@ export default {
             let self = this;
             let surveySlug = this.$props.surveySlug;
             let showCandidatePage = false;
+            let showResultQuizPage = false;
             let data = {
                 answersheet_id: self.answersheet_id,
                 answers: self.filteredAnswers,
@@ -324,6 +372,9 @@ export default {
             if (type === 'candidate') {
                 data['return_candidate_score'] = true;
                 showCandidatePage = true;
+            } else if (type === 'quiz') {
+                data['return_quiz_score'] = true;
+                showResultQuizPage = true;
             }
             self.isLoading = true;
             axios.post(`/form/${surveySlug}/update`, data).then(res => {
@@ -331,6 +382,9 @@ export default {
                 if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
                 } else if (showCandidatePage) {
+                    self.candidateScores = res.data.data.candidate_scores;
+                    self.nextItem(self.currentIndex);
+                } else if (showResultQuizPage) {
                     self.candidateScores = res.data.data.candidate_scores;
                     self.nextItem(self.currentIndex);
                 } else {
@@ -458,7 +512,8 @@ export default {
         },
         // To check that item is not equal to the result pages
         isNotResultPage(item) {
-            return item.type !== this.surveyItemType['SelectCandidate'];
+            return item.type !== this.surveyItemType['SelectCandidate']
+                && item.type !== this.surveyItemType['QuizResult'];
         },
     },
     watch: {},
