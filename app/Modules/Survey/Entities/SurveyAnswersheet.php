@@ -71,6 +71,10 @@ class SurveyAnswersheet extends Model
         return SurveyAnswersheetType::tryFrom($this->attributes['status'])->toPersian();
     }
 
+    public function getIsFinishedAttribute()
+    {
+        return !is_null($this->attributes['ends_at']);
+    }
 
     public function generateUniqueHash()
     {
@@ -79,7 +83,7 @@ class SurveyAnswersheet extends Model
     }
 
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
+    public function metadata(): EntityMetadata
     {
         return new EntityMetadata('Survey answer sheet', 'پاسخ نامه ارزیابی');
     }

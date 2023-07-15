@@ -22,6 +22,7 @@ Route::prefix('survey')->as('survey.')->group(function () {
     Route::get('add', [SurveyController::class, 'add'])->name('add');
     Route::post('create', [SurveyController::class, 'create'])->name('create');
     Route::get('{survey}/edit', [SurveyController::class, 'edit'])->name('edit');
+    Route::get('{survey}/builder', [SurveyController::class, 'builder'])->name('builder');
     Route::post('{survey}/update', [SurveyController::class, 'update'])->name('update');
     Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('delete');
     Route::get('{survey}/scoring/edit', [SurveyController::class, 'editScoring'])->name('scoring.edit');

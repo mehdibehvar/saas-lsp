@@ -15,6 +15,7 @@ use App\Modules\Survey\Http\Resources\Front\SurveyResource;
 use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Jobs\SmartFormCorrection;
 use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class SurveyController extends Controller
@@ -23,24 +24,39 @@ class SurveyController extends Controller
 
     public function index(Request $request, $slug)
     {
+        $additional = [
+            'answersheet' => null,
+        ];
         $survey = Survey::active($slug)->firstOrFail();
         $user = $this->getUser($request);
+        $surveyItemType = SurveyItemType::englishList();
+        // Authentication for surveys have to authenticated.
+        if ($survey->required_login && is_null($user)) {
+            return redirect()->route('auth.login.form');
+        }
+        if (!is_null($user)) {
+            $userAnswersheet = $survey->answersheets()->where('user_id', $user->id)->first();
+            if (!is_null($userAnswersheet)) {
+                $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
+                if ($userAnswersheet->is_finished) {
+                    $endAtWithDelay = Carbon::parse($userAnswersheet->ends_at)
+                        ->addMinutes($survey->delay_show_candidate);
+                    if (now()->lt($endAtWithDelay)) {
+                        $diff = now()->diffInMinutes($endAtWithDelay);
+                        return WebResponse::view('pages.survey.empty', get_defined_vars());
+                    } else {
+                        $candidateScores = collect($userAnswersheet->candidate_scores)->take($survey->max_recommendations);
+                        $item = $survey->items()->get();
+                        return WebResponse::view('pages.survey.result', compact('candidateScores'));
+                    }
+                }
+            }
+        }
         if (!$request->ajax()) {
-            $surveyItemType = SurveyItemType::englishList();
             return WebResponse::view('pages.survey.form', get_defined_vars());
         }
-
-        $additional = [
-            'answersheet'=> null,
-        ];
-        if ($survey->required_login && !auth()->check()) {
-            abort(404);
-        }
         $survey->load(['itemsSortByOrd.options', 'candidates']);
-        $userAnswersheet = $survey->answersheets()->where('user_id', $user?->id)->first();
-        if (!is_null($userAnswersheet)) {
-            $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
-        }
+
         return SurveyResource::make($survey)->additional($additional);
     }
 
@@ -61,7 +77,8 @@ class SurveyController extends Controller
 
         if ($request->filled('return_candidate_score') && $request->return_candidate_score) {
             // Limit Recommendation Candidates
-            $data['candidate_scores'] = collect($answersheetItem->candidate_scores)->take($survey->max_recommendations);
+            $freshAnswersheetItem = $answersheetItem->fresh();
+            $data['candidate_scores'] = collect($freshAnswersheetItem->candidate_scores)->take($survey->max_recommendations);
         }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', $data);
     }
@@ -114,8 +131,6 @@ class SurveyController extends Controller
             $user = auth()->user();
         } else if ($request->filled('uid')) {
             $user = User::where('code', $request->get('uid'))->first();
-        } else {
-            abort(403);
         }
         return $user;
     }

@@ -163,11 +163,6 @@
                     </div>
                 </form>
             </section>
-            <v-survey-editor :survey-id='@json($survey->id)'
-                             :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'
-                             :survey-item-type='@json($surveyItemType)'
-                             :candidates='@json($survey->candidates()->get())'
-            ></v-survey-editor>
         </section>
     </div>
 @endsection
@@ -180,5 +175,4 @@
 @section('footer')
     @include('Script::ckeditor-mini')
     @include('Script::date-picker')
-    @include('Script::vitejs')
 @endsection

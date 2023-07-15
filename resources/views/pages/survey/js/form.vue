@@ -265,6 +265,7 @@ export default {
             let answersheet = res.data.answersheet;
             if (answersheet !== null) {
                 self.setAnswers(answersheet.answers);
+                self.answersheet_id = answersheet.id;
                 self.currentIndex = answersheet.current_page - 1;
             }
             self.isLoading = false;
@@ -282,7 +283,6 @@ export default {
             let self = this;
             let surveySlug = this.$props.surveySlug;
             if (index + 1 === self.fields.items.length) return;
-            let item = self.fields.items[index];
             if (this.validate(index)) {
                 self.currentIndex = index + 1;
                 axios.post(`/form/${surveySlug}/next`, {
@@ -416,9 +416,9 @@ export default {
         setAnswers(answers) {
             let self = this;
             let answersWithValues = answers.filter(answer => answer.value !== null);
-            answersWithValues.forEach(answer=>{
-                let index = self.answers.findIndex(a=>a.id === answer.id);
-                if (index > -1){
+            answersWithValues.forEach(answer => {
+                let index = self.answers.findIndex(a => a.id === answer.id);
+                if (index > -1) {
                     self.answers[index].value = answer.value;
                 }
             });

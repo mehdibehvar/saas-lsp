@@ -44,7 +44,7 @@ class SurveyController extends Controller
             || !in_array($request->get('type'), SurveyType::list()))
             abort(404);
 
-        $roles = Position::select(['id','name_fa','name_en'])->get();
+        $roles = Position::select(['id', 'name_fa', 'name_en'])->get();
         if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
             $candidates = Candidate::all();
         }
@@ -68,7 +68,7 @@ class SurveyController extends Controller
 
     public function edit(Survey $survey)
     {
-        $roles = Position::select(['id','name_fa','name_en'])->get();
+        $roles = Position::select(['id', 'name_fa', 'name_en'])->get();
         $surveyItemType = SurveyItemType::englishList();
         if ($survey->type === SurveyType::SmartForm->value) {
             $candidates = Candidate::all();
@@ -131,6 +131,15 @@ class SurveyController extends Controller
         }
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+    }
+
+    public function builder(Survey $survey)
+    {
+        $surveyItemType = SurveyItemType::englishList();
+        if ($survey->type === SurveyType::SmartForm->value) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::view('modules.survey.builder.index', get_defined_vars());
     }
 
 }
