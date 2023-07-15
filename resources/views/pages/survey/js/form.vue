@@ -170,7 +170,8 @@
                         <button v-else
                                 @click="submit()"
                                 :class="{'spinner-right':isLoadingBtn}"
-                                class="btn-primary">پایان و ذخیره</button>
+                                class="btn-primary">پایان و ذخیره
+                        </button>
                     </template>
                     <!--Buttons-->
                 </div>
@@ -297,10 +298,10 @@ export default {
             if (index + 1 === self.fields.items.length) return;
             if (this.validate(index)) {
                 self.isLoadingBtn = true;
-                setTimeout(function (){
+                setTimeout(function () {
                     self.currentIndex = index + 1;
                     self.isLoadingBtn = false;
-                },500);
+                }, 500);
                 axios.post(`/form/${surveySlug}/next`, {
                     current_page: self.currentPage,
                     answers: self.filteredAnswers,
@@ -367,9 +368,12 @@ export default {
             let item = self.answers[index];
             if (item !== undefined && item.validation_rules !== undefined) {
                 let validationRules = item.validation_rules;
-                if (validationRules.is_required !== undefined &&
+                if ((validationRules.is_required !== undefined &&
                     validationRules.is_required &&
-                    item.value.length === 0) {
+                    item.value.length === 0) ||
+                    (validationRules.is_required !== undefined &&
+                    validationRules.is_required &&
+                    item.value.length === null)) {
                     self.errorMessages = "لطفا فرم را کامل کنید";
                     this.showError();
                     return false;
@@ -431,7 +435,7 @@ export default {
         },
         setAnswers(answers) {
             let self = this;
-            let answersWithValues = answers.filter(answer => answer.value !== '');
+            let answersWithValues = answers.filter(answer => answer.value !== null || answer.value !== "");
             answersWithValues.forEach(answer => {
                 let index = self.answers.findIndex(a => a.id === answer.id);
                 if (index > -1) {
