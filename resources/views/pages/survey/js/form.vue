@@ -133,14 +133,17 @@
                         <div v-if="isLatestPage && isHasDelaySurveyResult"></div>
                         <button v-else-if="isLatestPage && !isHasDelaySurveyResult"
                                 @click="submitCandidate"
+                                :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">ثبت و ارسال نهایی
                         </button>
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit('candidate')"
+                                :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">پایان و ذخیره
                         </button>
                         <button v-else
                                 @click="nextItem(index)"
+                                :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
@@ -148,18 +151,26 @@
                         <div v-if="isLatestPage"></div>
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit()"
+                                :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">پایان و ذخیره
                         </button>
                         <button
                             @click="nextItem(index)"
+                            :class="{'spinner-right':isLoadingBtn}"
                             class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
                     </template>
                     <template v-else>
-                        <button v-if="!isLatestPage" @click="nextItem(index)"
-                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        <button v-if="!isLatestPage"
+                                @click="nextItem(index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">
+                            {{ item.payload.cta_btn_text }}
                         </button>
-                        <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
+                        <button v-else
+                                @click="submit()"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">پایان و ذخیره</button>
                     </template>
                     <!--Buttons-->
                 </div>
@@ -229,6 +240,7 @@ export default {
     data() {
         return {
             isLoading: false,
+            isLoadingBtn: false,
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
@@ -255,7 +267,7 @@ export default {
                     title: val.title,
                     type: val.type,
                     score: val.score,
-                    value: null,
+                    value: '',
                     options: val.options,
                     validation_rules: val.validation_rules,
                 }
@@ -284,7 +296,11 @@ export default {
             let surveySlug = this.$props.surveySlug;
             if (index + 1 === self.fields.items.length) return;
             if (this.validate(index)) {
-                self.currentIndex = index + 1;
+                self.isLoadingBtn = true;
+                setTimeout(function (){
+                    self.currentIndex = index + 1;
+                    self.isLoadingBtn = false;
+                },500);
                 axios.post(`/form/${surveySlug}/next`, {
                     current_page: self.currentPage,
                     answers: self.filteredAnswers,
@@ -415,7 +431,7 @@ export default {
         },
         setAnswers(answers) {
             let self = this;
-            let answersWithValues = answers.filter(answer => answer.value !== null);
+            let answersWithValues = answers.filter(answer => answer.value !== '');
             answersWithValues.forEach(answer => {
                 let index = self.answers.findIndex(a => a.id === answer.id);
                 if (index > -1) {
