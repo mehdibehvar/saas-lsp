@@ -48,8 +48,8 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
+                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
