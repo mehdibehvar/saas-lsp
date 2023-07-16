@@ -88,9 +88,6 @@
   font-size: 16px;
   font-weight: 420;
 }
-.page-editor-card > .footer {
-  margin-top: calc(var(--base-gutter) * 0.75);
-}
 
 .page-editor-modal {
   position: fixed;
