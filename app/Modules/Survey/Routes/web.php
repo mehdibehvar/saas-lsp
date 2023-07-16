@@ -14,8 +14,10 @@ Route::as('front.survey.')->prefix('form')->group(function () {
     Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
     Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');
     Route::post('{slug}/candidate', [FrontSurveyController::class, 'candidate'])->name('candidate');
+    Route::get('{slug}/result', [FrontSurveyController::class, 'result'])->name('result');
 });
 
+// Dashboard Routes.
 Route::prefix('survey')->as('survey.')->group(function () {
 
     Route::get('list', [SurveyController::class, "list"])->name('list');

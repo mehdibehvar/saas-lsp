@@ -37,7 +37,8 @@ class UpdateSurveyValidator extends EntityValidator
         } else if ($this->get('type') == SurveyType::Quiz->value) {
             $validators['quiz_success_percent'] = 'required|integer|min:0|max:100';
             $validators['result_display_delay'] = 'required|integer|min:0';
-            $validators['max_answer_time'] = 'required|integer|min:0';
+            $validators['max_answer_time'] = 'nullable|integer|min:0';
+            $validators['auto_correct'] = 'required|boolean';
         }
 
         return $validators;

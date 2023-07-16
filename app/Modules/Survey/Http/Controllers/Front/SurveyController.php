@@ -10,12 +10,15 @@ use App\Modules\Survey\DTOs\Front\UpdateSurveyAnwsersheetDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
+use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Resources\Front\SurveyAnswersheetResource;
+use App\Modules\Survey\Http\Resources\Front\SurveyItemResource;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
 use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Jobs\SmartFormCorrection;
 use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
 use Carbon\Carbon;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 
 class SurveyController extends Controller
@@ -24,40 +27,65 @@ class SurveyController extends Controller
 
     public function index(Request $request, $slug)
     {
+        $survey = Survey::active($slug)->firstOrFail();
+        $survey->load(['itemsSortByOrd.options', 'candidates']);
+
+        $user = $this->getUser($request);
+        $surveyItemType = SurveyItemType::englishList();
+
+        if ($survey->required_login && !auth()->check()) {
+            return redirect()->route('auth.login.form');
+        }
+
         $additional = [
             'answersheet' => null,
         ];
-        $survey = Survey::active($slug)->firstOrFail();
-        $user = $this->getUser($request);
-        $surveyItemType = SurveyItemType::englishList();
-        // Authentication for surveys have to authenticated.
-        if ($survey->required_login && is_null($user)) {
+        if (is_null($user)) {
             return redirect()->route('auth.login.form');
         }
-        if (!is_null($user)) {
-            $userAnswersheet = $survey->answersheets()->where('user_id', $user->id)->first();
-            if (!is_null($userAnswersheet)) {
-                $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
-                if ($userAnswersheet->is_finished) {
+        $userAnswersheet = $survey->answersheets()->where('user_id', $user->id)->first();
+        if (!$request->ajax()) {
+            if (is_null($userAnswersheet)) {
+                return WebResponse::view('pages.survey.form', get_defined_vars());
+            }
+            if ($survey->type === SurveyType::SmartForm->value) {
+                if (!$userAnswersheet->is_finished) {
+                    return WebResponse::view('pages.survey.form', get_defined_vars());
+                } else {
                     $endAtWithDelay = Carbon::parse($userAnswersheet->ends_at)
                         ->addMinutes($survey->result_display_delay);
-                    if (now()->lt($endAtWithDelay)) {
+                    $lessThenNow = now()->lt($endAtWithDelay);
+                    if ($survey->is_one_time_submission && $lessThenNow) {
                         $endAtInPersian = verta($endAtWithDelay)->format('H:i روز d F Y');
                         return WebResponse::view('pages.survey.empty', get_defined_vars());
-                    } else {
+                    } else if ($survey->is_one_time_submission && !$lessThenNow) {
                         $candidateScores = collect($userAnswersheet->candidate_scores)->take($survey->max_recommendations);
-                        /*$item = $survey->items()->get();*/
-                        return WebResponse::view('pages.survey.result', compact('survey', 'candidateScores'));
+                        return WebResponse::view('pages.survey.result', get_defined_vars());
+                    } else if (!$survey->is_one_time_submission) {
+                        return WebResponse::view('pages.survey.form', get_defined_vars());
                     }
                 }
-            }
-        }
-        if (!$request->ajax()) {
-            return WebResponse::view('pages.survey.form', get_defined_vars());
-        }
-        $survey->load(['itemsSortByOrd.options', 'candidates']);
+            } else if ($survey->type == SurveyType::Quiz->value) {
+                if (!$userAnswersheet->is_finished) {
+                    return WebResponse::view('pages.survey.form', get_defined_vars());
+                } else {
+                    if (!$survey->is_one_time_submission) {
+                        return WebResponse::view('pages.survey.form', get_defined_vars());
+                    } else if (!$survey->auto_correct) {
+                        return WebResponse::view('pages.survey.empty', get_defined_vars());
+                    } else {
+                        return WebResponse::view('pages.survey.result', get_defined_vars());
+                    }
+                }
+            } else if ($survey->type == SurveyType::SimpleForm->value) {
 
-        return SurveyResource::make($survey)->additional($additional);
+            }
+        } else {
+            if (!is_null($userAnswersheet)) {
+                $additional['answersheet'] = SurveyAnswersheetResource::make($userAnswersheet);
+            }
+            return SurveyResource::make($survey)->additional($additional);
+        }
     }
 
     public function update(Request $request, $slug)
@@ -117,10 +145,44 @@ class SurveyController extends Controller
     }
 
 
-    public function result(Request $request, $hash)
+    public function result(Request $request, $slug)
     {
-        $answersheet = SurveyAnswersheet::whereHash($hash)->firstOrFail();
-        return WebResponse::view('pages.survey.form', get_defined_vars());
+        $survey = Survey::whereSlug($slug)->firstOrFail();
+        $user = $this->getUser($request);
+        if (is_null($user)) {
+            abort(403);
+        }
+        $answersheet = $survey->answersheets()->where('user_id', $user->id)->firstOrFail();
+        $data = [];
+        if ($survey->type == SurveyType::SmartForm->value) {
+            $data = [
+                'type' => 'smart_form',
+                'answersheet_id'=> $answersheet->id,
+                'result' => [
+                    'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::SelectCandidate)->first()),
+                    'candidate_scores' => collect($answersheet->candidate_scores)->take($survey->max_recommendations),
+                    'user_selected'=> !is_null($answersheet->selected_candidates),
+                    'answersheet_id'=> $answersheet->id,
+                ]
+            ];
+
+        } else if ($survey->type == SurveyType::Quiz->value) {
+            $data = [
+                'type' => 'quiz',
+                'answersheet_id'=> $answersheet->id,
+                'result' => [
+                    'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::QuizResult)->first()),
+                    'answers' => $answersheet->auto_correct_answers,
+                    'max_score' => $answersheet->max_score,
+                    'score' => $answersheet->score,
+                    'is_passed' => $answersheet->is_passed,
+                ]
+            ];
+        } else {
+            abort(404);
+        }
+
+        return JsonResponse::success('', $data);
     }
 
     public function candidate(Request $request, $id)
@@ -133,7 +195,7 @@ class SurveyController extends Controller
         ]);
     }
 
-    private function getUser(Request $request): ?\Illuminate\Contracts\Auth\Authenticatable
+    private function getUser(Request $request): ?Authenticatable
     {
         $user = null;
         if (auth()->check()) {
@@ -143,4 +205,5 @@ class SurveyController extends Controller
         }
         return $user;
     }
+
 }

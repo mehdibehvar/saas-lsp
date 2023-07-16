@@ -282,7 +282,7 @@ import AccordionTab from 'primevue/accordiontab';
 
 export default {
     props: {
-        surveySlug: Number,
+        surveySlug: String,
         surveyItemType: Object,
     },
     components: {

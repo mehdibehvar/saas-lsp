@@ -1,34 +1,136 @@
 <template>
-    <div class="content-parent">
-        <div class="content align-items-center text-center active">
-            <div class="header mb-2">
-                <span class="title">{{ item.payload?.description_text }}</span>
-                <p class="paragraph">{{ item.payload?.question_text }}</p>
-            </div>
-            <template v-for="(candidate,i) in candidateScores">
-                <div class="card-checked simple mb-1">
-                    <div class="header">
+    <v-loading v-model:active="isLoading" :can-cancel="false" :opacity="1" :is-full-page="true"
+               :background-color="'#fff'"
+               :color="'#2196f3'"/>
+    <div v-if="showType ==='survey'" class="survey-screen">
+        <div class="content-parent">
+            <div class="content active" v-if="resultType === 'smart_form'">
+                <div class="header mb-2">
+                    <span class="title">{{ smart_form.item?.payload?.description_text }}</span>
+                    <p class="paragraph">{{ smart_form.item?.payload?.question_text }}</p>
+                </div>
+                <template v-for="(candidate,i) in smart_form.candidate_scores">
+                    <div class="card-checked simple mb-1">
+                        <div class="header">
                                             <span style="font-size : 20px;" class="title"><button
                                                 class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
                                                     i + 1
                                                 }}</button>{{ candidate.title }}</span>
+                        </div>
+                        <input class="hide" type="radio" v-model="selectedCandidate"
+                               name="candidate" :value="candidate.id">
                     </div>
-                    <input class="hide" type="radio" v-model="selectedCandidate"
-                           name="candidate" :value="candidate.id">
+                </template>
+                <button
+                    @click="submitCandidate"
+                    class="btn-primary">ثبت و ارسال نهایی
+                </button>
+            </div>
+            <div class="content align-items-center text-center active" v-if="resultType === 'quiz'">
+                <div class="header mb-2">
+                    <span class="title">{{ quiz.item?.payload?.description_text }}</span>
                 </div>
-            </template>
+                <div>
+                    <span><b>جمع نمرات : </b>{{ quiz.max_score }}</span>
+                    <br>
+                    <span><b>نمره شما : </b>{{ quiz.score }}</span>
+                    <br>
+                    <span><b>نتیجه : </b><span v-if="quiz.is_passed" class="text-success">قبولی</span><span
+                        v-else class="text-danger">مردود</span></span>
+                </div>
+                <template v-for="(answer,answerIndex) in quiz.answers">
+                    <div class="card-checked simple mb-1">
+                        <div class="header">
+                                            <span style="font-size : 20px;" class="title">{{
+                                                    answerIndex + 1
+                                                }} - {{ answer.title }}</span> <span>{{ answer.score }} نمره</span>
+                        </div>
+                        <div v-if="answer.options.length" class="paragraph">
+                            <template v-for="(option,optionIndex) in answer.options">
+                                <label :class="{'text-success':answer.correct_option_id === option.id}">
+                                    <input class="result-quiz" type="radio" disabled
+                                           :checked="option.id == answer.value">
+                                    {{ optionIndex + 1 }} - {{ option.title }}
+                                    <span v-if="answer.correct_option_id === option.id"> - گزینه صحیح</span>
+                                </label>
+                                <br>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="footer justify-content-center justify-content-md-start">
+                <!--Footer Message-->
+                <a href="#" class="btn transparent p-0 sm me-auto d-none d-md-flex">
+                    <img src="" alt="">
+                    ساخته‌شده توسط پرسشنامه سون‌لرن
+                </a>
+                <!--Footer Message-->
+            </div>
+        </div>
+    </div>
+    <div v-else-if="showType ==='finish'" class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">ممنونم، پرسشنامه شما با موفقیت ذخیره شد </span>
+                    <p class="paragraph">این پرسشنامه توسط سامانه آزمون ساز سون لرن ساخته شد</p>
+                </div>
+            </div>
         </div>
     </div>
 </template>
 <script>
 import {defineComponent} from 'vue'
+import Loading from "vue-loading-overlay";
+import 'vue-loading-overlay/dist/vue-loading.css';
 
 export default defineComponent({
     name: "result",
+    components: {
+        'v-loading': Loading,
+    },
+    props: {
+        surveySlug: String,
+    },
     data() {
         return {
-
+            resultType: 'smart-form',
+            showType: 'survey',
+            selectedCandidate: [],
+            isLoading : false,
+            answersheet_id: null,
+            smart_form: {
+                item: '',
+                candidateScores: [],
+                user_selected: false,
+            },
+            quiz: {
+                item: '',
+                answers: [],
+                max_score: '',
+                score: '',
+                is_passed: '',
+            }
         }
+    },
+    mounted() {
+        let self = this;
+        let surveySlug = this.$props.surveySlug;
+        self.isLoading = true;
+        axios.get(`/form/${surveySlug}/result?`).then(res => {
+            let data = res.data.data;
+            self.resultType = data.type;
+            self.answersheet_id = data.answersheet_id;
+            self.$data[self.resultType] = data.result;
+            if (self.resultType === 'smart_form' && self.smart_form.user_selected) {
+                self.showType = 'finish';
+            }
+            self.isLoading = false;
+        }, res => {
+            self.isLoading = false;
+            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+        });
     },
     methods: {
         submitCandidate() {

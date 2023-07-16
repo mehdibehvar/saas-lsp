@@ -19,6 +19,7 @@ class CreateSurveyDTO
     private Carbon $starts_at;
     private Carbon $ends_at;
     private bool $required_login;
+    private ?bool $auto_correct;
     private bool $is_one_time_submission;
     private ?array $allowed_roles;
     private ?array $candidates;
@@ -48,6 +49,7 @@ class CreateSurveyDTO
         $createSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
         $createSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
         $createSurveyDTO->required_login = $data['required_login'];
+        $createSurveyDTO->auto_correct = $data['auto_correct']?? 0;;
         $createSurveyDTO->is_one_time_submission = $data['is_one_time_submission'];
         return $createSurveyDTO;
     }
@@ -71,10 +73,10 @@ class CreateSurveyDTO
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
             'required_login' => $this->getRequiredLogin(),
+            'auto_correct' => $this->getAutoCorrect(),
             'is_one_time_submission' => $this->getIsOneTimeSubmission(),
         ];
     }
-
 
 
     /**
@@ -211,6 +213,11 @@ class CreateSurveyDTO
     public function getRequiredLogin(): bool
     {
         return $this->required_login;
+    }
+
+    public function getAutoCorrect(): bool
+    {
+        return $this->auto_correct;
     }
 
     public function getIsOneTimeSubmission(): bool

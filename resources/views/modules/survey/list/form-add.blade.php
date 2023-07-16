@@ -60,12 +60,12 @@
                                             <input type="number" name="quiz_success_percent">
                                         </div>
                                     </div>
-                                    <div class="col-xl-6">
+<!--                                    <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>حداکثر زمان پاسخدهی (دقیقه)</label>
                                             <input type="number" name="max_answer_time">
                                         </div>
-                                    </div>
+                                    </div>-->
                                 @elseif(request('type') == \App\Modules\Survey\Enums\SurveyType::SmartForm->toEnglish())
                                     <div class="col-xl-6">
                                         <div class="input-group">
@@ -147,6 +147,17 @@
                                         فقط یکبار پاسخدهی به ازای هر کاربر
                                     </label>
                                 </div>
+                                @if(request('type') == \App\Modules\Survey\Enums\SurveyType::Quiz->toEnglish())
+                                    <div class="col-lg-4 col-12">
+                                        <label>
+                                            <input type="hidden" name="auto_correct" value="0"/>
+                                            <input class="switch" type="checkbox"
+                                                   value="1"
+                                                   name="auto_correct">
+                                            تصحیح خودکار
+                                        </label>
+                                    </div>
+                                @endif
                             </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-12 mt-4">
