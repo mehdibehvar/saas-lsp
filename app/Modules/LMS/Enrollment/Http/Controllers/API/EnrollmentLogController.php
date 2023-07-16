@@ -70,7 +70,7 @@ class EnrollmentLogController extends Controller
 
     public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
     {
-        $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
+        $productItems = ProductItem::query()->where('product_id', $enrollment->entity->id)->pluck('id')->toArray();
 
         $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
 
