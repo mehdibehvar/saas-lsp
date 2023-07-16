@@ -361,7 +361,8 @@ class Product extends Model
     {
         return $this->items()
             ->where('type', ProductItemType::Chapter)
-            ->where('order', $productItem->order + 1)
+//            ->where('order', $productItem->order + 1)
+            ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->first();
     }
@@ -370,7 +371,8 @@ class Product extends Model
     {
         return $this->items()
             ->where('type', ProductItemType::Chapter)
-            ->where('order', $productItem->order - 1)
+//            ->where('order', $productItem->order - 1)
+            ->where('order', '<', $productItem->order)
             ->orderBy('order')
             ->first();
     }
@@ -378,15 +380,19 @@ class Product extends Model
     public function nextItem(ProductItem $productItem)
     {
         return ProductItem::where('parent_id', $productItem->parent_id)
-            ->where('order', $productItem->order + 1)
-            ->orderBy('order')->first();
+//            ->where('order', $productItem->order + 1)
+            ->where('order', '>', $productItem->order)
+            ->orderBy('order')
+            ->first();
     }
 
     public function prevItem(ProductItem $productItem)
     {
         return ProductItem::where('parent_id', $productItem->parent_id)
-            ->where('order', $productItem->order - 1)
-            ->orderBy('order')->first();
+//            ->where('order', $productItem->order - 1)
+            ->where('order', '<', $productItem->order)
+            ->orderBy('order')
+            ->first();
     }
 
     /*Accessors*/
