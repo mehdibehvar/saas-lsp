@@ -13,7 +13,7 @@
                     <div class="item tab active">
                         <span class="title">ویدیو</span>
                     </div>
-                    @if($enrollment->product->support_type != 'no-support')
+                    @if($enrollment->entity->support_type != 'no-support')
                         <div class="item tab">
                             <span class="title">سوالات</span>
                         </div>
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')
-                @if($enrollment->product->support_type != 'no-support')
+                @if($enrollment->entity->support_type != 'no-support')
                     @relativeInclude('partials.tab-topic.index')
                 @endif
                 @relativeInclude('partials.tab-review.index')
@@ -37,7 +37,7 @@
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
-                    <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
+                    <p class="text">{{ 'برای دوره '.$enrollment->entity->title.' محتوا یافت نشد' }}</p>
                 </div>
             </section>
             @relativeInclude('partials.sidebar.index')
@@ -45,7 +45,7 @@
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
-                    <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
+                    <p class="text">{{ 'برای دوره '.$enrollment->entity->title.' محتوا یافت نشد' }}</p>
                 </div>
             </section>
         @endif
