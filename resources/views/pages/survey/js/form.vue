@@ -156,7 +156,8 @@
                                     <div v-if="answer.options.length" class="paragraph">
                                         <template v-for="(option,optionIndex) in answer.options">
                                             <label :class="{'text-success':answer.correct_option_id === option.id}">
-                                                <input class="result-quiz" type="radio" disabled :checked="option.id == answer.value">
+                                                <input class="result-quiz" type="radio" disabled
+                                                       :checked="option.id == answer.value">
                                                 {{ optionIndex + 1 }} - {{ option.title }}
                                                 <span v-if="answer.correct_option_id === option.id"> - گزینه صحیح</span>
                                             </label>
@@ -260,6 +261,16 @@
                 <div class="header">
                     <span class="title">ممنونم، پرسشنامه شما با موفقیت ذخیره شد </span>
                     <p class="paragraph">این پرسشنامه توسط سامانه آزمون ساز سون لرن ساخته شد</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div v-else-if="showType ==='empty-quiz'" class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">باتشکر از شما در مشارکت در آزمون</span>
+                    <p class="paragraph">پس از بررسی و تصحیح آزمون نتیجه به شما اعلام خواهد شد</p>
                 </div>
             </div>
         </div>
@@ -405,8 +416,12 @@ export default {
                     self.candidateScores = res.data.data.candidate_scores;
                     self.nextItem(self.currentIndex);
                 } else if (showResultQuizPage) {
-                    self.quizResult = res.data.data.quiz_result;
-                    self.nextItem(self.currentIndex);
+                    if (res.data.data.quiz_result.auto_correct) {
+                        self.quizResult = res.data.data.quiz_result;
+                        self.nextItem(self.currentIndex);
+                    } else {
+                        self.showType = 'empty-quiz';
+                    }
                 } else {
                     self.showType = 'finish';
                 }

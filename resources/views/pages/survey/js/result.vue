@@ -26,24 +26,26 @@
                     class="btn-primary">ثبت و ارسال نهایی
                 </button>
             </div>
-            <div class="content align-items-center text-center active" v-if="resultType === 'quiz'">
+            <div class="content active" v-if="resultType === 'quiz'">
                 <div class="header mb-2">
                     <span class="title">{{ quiz.item?.payload?.description_text }}</span>
                 </div>
                 <div>
-                    <span><b>جمع نمرات : </b>{{ quiz.max_score }}</span>
+                    <span><b>جمع نمرات : </b>{{ ~~quiz.max_score }}</span>
                     <br>
-                    <span><b>نمره شما : </b>{{ quiz.score }}</span>
+                    <span><b>نمره شما : </b>{{ ~~quiz.score }}</span>
                     <br>
                     <span><b>نتیجه : </b><span v-if="quiz.is_passed" class="text-success">قبولی</span><span
                         v-else class="text-danger">مردود</span></span>
+                    <br>
+                    <span v-if="!quiz.auto_correct"><b>پیام تصحیح کننده : </b>{{ quiz.notes }}</span>
                 </div>
                 <template v-for="(answer,answerIndex) in quiz.answers">
                     <div class="card-checked simple mb-1">
                         <div class="header">
                                             <span style="font-size : 20px;" class="title">{{
                                                     answerIndex + 1
-                                                }} - {{ answer.title }}</span> <span>{{ answer.score }} نمره</span>
+                                                }} - {{ answer.title }}</span> <span>{{ ~~answer.score }} نمره</span>
                         </div>
                         <div v-if="answer.options.length" class="paragraph">
                             <template v-for="(option,optionIndex) in answer.options">
@@ -55,6 +57,12 @@
                                 </label>
                                 <br>
                             </template>
+                        </div>
+                        <div v-else>
+                            <span><b>نمره مصحح : </b><span
+                                class="text-success">{{ answer.corrective_score }}</span></span>
+                            <br>
+                            {{ answer.value }}
                         </div>
                     </div>
                 </template>
@@ -79,6 +87,16 @@
             </div>
         </div>
     </div>
+    <div v-else-if="showType ==='empty-quiz'" class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">باتشکر از شما در مشارکت در آزمون</span>
+                    <p class="paragraph">پس از بررسی و تصحیح آزمون نتیجه به شما اعلام خواهد شد</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </template>
 <script>
 import {defineComponent} from 'vue'
@@ -98,7 +116,7 @@ export default defineComponent({
             resultType: 'smart-form',
             showType: 'survey',
             selectedCandidate: [],
-            isLoading : false,
+            isLoading: false,
             answersheet_id: null,
             smart_form: {
                 item: '',
@@ -111,6 +129,9 @@ export default defineComponent({
                 max_score: '',
                 score: '',
                 is_passed: '',
+                is_it_corrected: false,
+                auto_correct: false,
+                notes: '',
             }
         }
     },
@@ -125,6 +146,8 @@ export default defineComponent({
             self.$data[self.resultType] = data.result;
             if (self.resultType === 'smart_form' && self.smart_form.user_selected) {
                 self.showType = 'finish';
+            } else if (self.resultType === 'quiz' && !self.quiz.is_it_corrected) {
+                self.showType = 'empty-quiz';
             }
             self.isLoading = false;
         }, res => {
@@ -149,6 +172,9 @@ export default defineComponent({
     }
 })
 </script>
-<style scoped>
-
+<style>
+.result-quiz:checked {
+    background-color: var(--input-theme-focus) !important;
+    border-color: var(--input-theme-focus) !important;
+}
 </style>

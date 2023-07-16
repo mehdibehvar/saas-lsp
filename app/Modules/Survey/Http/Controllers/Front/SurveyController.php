@@ -71,8 +71,6 @@ class SurveyController extends Controller
                 } else {
                     if (!$survey->is_one_time_submission) {
                         return WebResponse::view('pages.survey.form', get_defined_vars());
-                    } else if (!$survey->auto_correct) {
-                        return WebResponse::view('pages.survey.empty', get_defined_vars());
                     } else {
                         return WebResponse::view('pages.survey.result', get_defined_vars());
                     }
@@ -110,12 +108,19 @@ class SurveyController extends Controller
         }
         if ($request->filled('return_quiz_score') && $request->return_quiz_score) {
             $freshAnswersheetItem = SurveyAnswersheet::find($answersheetItem->id);
-            $data['quiz_result'] = [
-                'answers' => $freshAnswersheetItem->auto_correct_answers,
-                'max_score' => $freshAnswersheetItem->max_score,
-                'score' => $freshAnswersheetItem->score,
-                'is_passed' => $freshAnswersheetItem->is_passed,
-            ];
+            if ($survey->auto_correct) {
+                $data['quiz_result'] = [
+                    'auto_correct' => $survey->auto_correct,
+                ];
+            } else {
+                $data['quiz_result'] = [
+                    'answers' => $freshAnswersheetItem->auto_correct_answers,
+                    'max_score' => $freshAnswersheetItem->max_score,
+                    'score' => $freshAnswersheetItem->score,
+                    'is_passed' => $freshAnswersheetItem->is_passed,
+                ];
+            }
+
         }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', $data);
     }
@@ -157,27 +162,48 @@ class SurveyController extends Controller
         if ($survey->type == SurveyType::SmartForm->value) {
             $data = [
                 'type' => 'smart_form',
-                'answersheet_id'=> $answersheet->id,
+                'answersheet_id' => $answersheet->id,
                 'result' => [
                     'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::SelectCandidate)->first()),
                     'candidate_scores' => collect($answersheet->candidate_scores)->take($survey->max_recommendations),
-                    'user_selected'=> !is_null($answersheet->selected_candidates),
-                    'answersheet_id'=> $answersheet->id,
+                    'user_selected' => !is_null($answersheet->selected_candidates),
+                    'answersheet_id' => $answersheet->id,
                 ]
             ];
 
         } else if ($survey->type == SurveyType::Quiz->value) {
             $data = [
                 'type' => 'quiz',
-                'answersheet_id'=> $answersheet->id,
-                'result' => [
+                'answersheet_id' => $answersheet->id,
+
+            ];
+            if ($survey->auto_correct) {
+                $data['result'] = [
                     'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::QuizResult)->first()),
                     'answers' => $answersheet->auto_correct_answers,
                     'max_score' => $answersheet->max_score,
                     'score' => $answersheet->score,
                     'is_passed' => $answersheet->is_passed,
-                ]
-            ];
+                    'is_it_corrected' => true,
+                    'auto_correct' => true,
+                ];
+            } elseif (!$survey->auto_correct && is_null($answersheet->notes)) {
+                $data['result'] = [
+                    'is_it_corrected' => false,
+                    'auto_correct' => false,
+                ];
+            } else {
+                $data['result'] = [
+                    'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::QuizResult)->first()),
+                    'answers' => $answersheet->real_answers,
+                    'max_score' => $answersheet->max_score,
+                    'score' => $answersheet->score,
+                    'is_passed' => $answersheet->is_passed,
+                    'is_it_corrected' => true,
+                    'auto_correct' => false,
+                    'notes' => $answersheet->notes,
+                ];
+            }
         } else {
             abort(404);
         }
