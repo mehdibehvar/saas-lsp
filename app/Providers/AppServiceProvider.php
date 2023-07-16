@@ -37,11 +37,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Relation::enforceMorphMap([
-            'cms_posts' => Post::class,
-            'lms_products' => Product::class,
-            'lms_product_items' => ProductItem::class,
-        ]);
+//        Relation::enforceMorphMap([
+//            'cms_posts' => Post::class,
+//            'lms_products' => Product::class,
+//            'lms_product_items' => ProductItem::class,
+//        ]);
 
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
