@@ -15,7 +15,7 @@ class OKBTopicTableSeeder extends Seeder
     {
         $usersIds = SevenGuysSeeder::getRandomUserId(5);
         $types = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', 'okb_topics')
             ->pluck('id')->toArray();
 
         $usersIds->each(fn($userId) => OKBTopic::factory()
