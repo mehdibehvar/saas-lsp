@@ -54,4 +54,9 @@ class EnrollmentController extends Controller
 
         return JsonResponse::success('', $enrollments->toArray());
     }
+
+    public function getEnrollmentByUserAndProduct(Request $request, Product $product)
+    {
+        return JsonResponse::success('', Enrollment::findByUserAndProduct($request->user()->id, $product->id)->toArray());
+    }
 }
