@@ -153,7 +153,7 @@ class Enrollment extends Model
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
-            ->where('refunded_at', null)
+            ->whereNull('refunded_at')
             ->first();
     }
 
