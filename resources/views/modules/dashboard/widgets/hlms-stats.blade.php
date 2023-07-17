@@ -7,7 +7,7 @@
     </ul>
     <div class="tab-content active d-flex flex-column">
         <div class="classic-card mb-4">
-            <div class="header">اطلاعیه ها</div>
+            <div class="header">نوتیفیکیشن ها</div>
             <ul class="classic-accordions classic-overflow-scroll">
                 @for($i=0;$i<=10;$i++)
                     @php
