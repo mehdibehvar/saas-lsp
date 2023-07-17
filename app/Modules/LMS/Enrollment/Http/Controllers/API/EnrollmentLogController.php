@@ -32,6 +32,7 @@ class EnrollmentLogController extends Controller
         $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
 
         $data = [
+            'enrollment_id' => $enrollment->id,
             'logs' => $logs,
             'progress_percent' => $enrollment->progress_percent,
             'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
