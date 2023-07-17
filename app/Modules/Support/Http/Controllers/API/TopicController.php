@@ -25,7 +25,7 @@ class TopicController extends Controller
             $topic->uri = $topic->uri;
         });
 
-        return JsonResponse::success('', [$topics->toArray()]);
+        return JsonResponse::success('', $topics->toArray());
     }
 
     public function find(Request $request, $id)
