@@ -15,40 +15,15 @@
                             <i class="icon si-bell"></i>
                             <div class="text">
                                 <span class="title">{{ $announcement->title }}</span>
-                                <small class="subtitle">{{ verta($announcement->created_at)->format('D') }}</small>
+                                <small class="subtitle fa-number">{{ verta($announcement->created_at)->format('%d %B Y') }}</small>
                             </div>
                         </div>
                         <div class="content">
-                            <span class="title">{{ $announcement->title }}</span>
                             <p class="paragraph">{!! $announcement->content !!}</p>
                         </div>
                     </li>
                 @endforeach
-                {{--@for($i=0;$i<=10;$i++)
-                    @php
-                        $title = 'ماژول '.PERSIAN_NUMBER(rand(1,10)).'، ددلاین بخش '.PERSIAN_NUMBER(rand(1,10)).'، '.FAKER('date').'، ساعت '.PERSIAN_NUMBER(rand(1,24)).':۰۰';
-                    @endphp
-                    <li class="classic-accordion">
-                        <div class="header">
-                            <i class="icon {{ $i % 2 == 0 ? 'si-bell' : '' }}"></i>
-                            <div class="text">
-                                <span class="title">{{ $title }}</span>
-                                <small class="subtitle">جمعه ساعت ۱۰ صبح</small>
-                            </div>
-                        </div>
-                        <div class="content">
-                                    <span class="title">
-                                        {{ 'این یک یادآور برای '.$title }}
-                                    </span>
-                            <p class="paragraph">
-                                ماژول ها باید در مهلت های مربوطه تکمیل شوند. در حالی که شما انعطاف زیادی برای کار بر روی
-                                ماژول ها در زمان خود خواهید داشت، ما بسیار قاطع هستیم که تمام کارها در یک ماژول معین
-                                باید تا مهلت آن تکمیل شود. اگر این مهلت ها را رعایت نکنید، واجد شرایط دریافت گواهی پایان
-                                دوره در دوره نخواهید بود. لطفاً برای اطلاعات دقیق مهلت، برگه تقویم را مرور کنید.
-                            </p>
-                        </div>
-                    </li>
-                @endfor--}}
+
             </ul>
         </div>
         <div class="row mt-5">
