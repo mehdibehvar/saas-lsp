@@ -80,14 +80,14 @@ class NotificationMessageController extends Controller
         $notificationMessage->payload = $data['payload'] ?? null;
         $notificationMessage->save();
 
-        return JsonResponse::success('اطلاعیه با موفقیت ذخیره شد.');
+        return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
     }
 
     public function delete(NotificationMessage $notificationMessage)
     {
         $notificationMessage->delete();
 
-        return JsonResponse::success('اطلاعیه مورد نظر با موفقیت حذف شد.');
+        return JsonResponse::success('نوتیفیکیشن مورد نظر با موفقیت حذف شد.');
     }
 
     public function updateForm(Request $request)

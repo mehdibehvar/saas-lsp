@@ -23,10 +23,20 @@ Route::prefix('hr/employees')->group(function () {
 });
 
 Route::prefix('hr/position')->group(function () {
-    Route::get('list', [CareerPositionController::class, 'index'])->name('hr.position.list');
-    Route::get('add', [CareerPositionController::class, 'addOrEdit'])->name('hr.position.add');
-    Route::post('create-or-update', [CareerPositionController::class, 'createOrUpdate'])->name('hr.position.create-or-update');
-    Route::get('{position:id}/edit', [CareerPositionController::class, 'addOrEdit'])->name('hr.position.edit');
+    Route::get('list', [CareerPositionController::class, 'index'])
+        ->name('hr.position.list');
+
+    Route::get('add', [CareerPositionController::class, 'addOrEdit'])
+        ->name('hr.position.add');
+
+    Route::post('create-or-update', [CareerPositionController::class, 'createOrUpdate'])
+        ->name('hr.position.create-or-update');
+
+    Route::get('{position:id}/edit', [CareerPositionController::class, 'addOrEdit'])
+        ->name('hr.position.edit');
+
+    Route::get('getForSelect', [CareerPositionController::class, 'getForSelect'])
+        ->name('hr.position.getForSelect');
 });
 
 Route::prefix('hr/competency')->group(function () {

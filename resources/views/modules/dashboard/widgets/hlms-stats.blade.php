@@ -7,9 +7,24 @@
     </ul>
     <div class="tab-content active d-flex flex-column">
         <div class="classic-card mb-4">
-            <div class="header">اطلاعیه ها</div>
+            <div class="header">اعلامیه‌ها</div>
             <ul class="classic-accordions classic-overflow-scroll">
-                @for($i=0;$i<=10;$i++)
+                @foreach($announcements as $announcement)
+                    <li class="classic-accordion">
+                        <div class="header">
+                            <i class="icon si-bell"></i>
+                            <div class="text">
+                                <span class="title">{{ $announcement->title }}</span>
+                                <small class="subtitle">{{ verta($announcement->created_at)->format('D') }}</small>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <span class="title">{{ $announcement->title }}</span>
+                            <p class="paragraph">{!! $announcement->content !!}</p>
+                        </div>
+                    </li>
+                @endforeach
+                {{--@for($i=0;$i<=10;$i++)
                     @php
                         $title = 'ماژول '.PERSIAN_NUMBER(rand(1,10)).'، ددلاین بخش '.PERSIAN_NUMBER(rand(1,10)).'، '.FAKER('date').'، ساعت '.PERSIAN_NUMBER(rand(1,24)).':۰۰';
                     @endphp
@@ -33,7 +48,7 @@
                             </p>
                         </div>
                     </li>
-                @endfor
+                @endfor--}}
             </ul>
         </div>
         <div class="row mt-5">
