@@ -49,8 +49,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->enforceMorphMap();
         $this->LoadMigrations();
-        $this->commands([FetchEvents::class, FetchEntitiesMap::class]);
-        $this->commands([FetchEvents::class, UpdateEntityTypeColumns::class]);
+        $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
