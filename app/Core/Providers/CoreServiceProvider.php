@@ -24,7 +24,6 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
@@ -97,6 +96,7 @@ class CoreServiceProvider extends ServiceProvider
             'Platform/Icon/Database/Migrations',
             'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',
+            'Announcement/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
             'Attribute/Database/Migrations',
