@@ -1,8 +1,8 @@
 <?php
 $route = '';
-$routeSlug = route('me.enrollment.home', $enrollment->product->slug);
+$routeSlug = route('me.enrollment.home', $enrollment->entity->slug);
 if(!is_null($enrollment->last_visited_chapter) && !is_null($enrollment->last_visited_item)){
-    $route = route('me.enrollment.screen', [$enrollment->product->id,$enrollment->last_visited_chapter?->id ?? 0,$enrollment->last_visited_item?->id ?? 0]);
+    $route = route('me.enrollment.screen', [$enrollment->entity->id,$enrollment->last_visited_chapter?->id ?? 0,$enrollment->last_visited_item?->id ?? 0]);
 }
 else{
     $route = $routeSlug;
@@ -13,7 +13,7 @@ else{
         <div class="header p-0 card-info border-0 position-relative bg-secondary-5">
             <div class="item">
                 <div class="text">
-                    <span class="title">{{ $enrollment->product->title }}</span>
+                    <span class="title">{{ $enrollment->entity->title }}</span>
                 </div>
             </div>
         </div>

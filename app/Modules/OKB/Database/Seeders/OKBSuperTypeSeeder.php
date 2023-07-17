@@ -15,7 +15,7 @@ class OKBSuperTypeSeeder extends Seeder
         $usersIds->each(fn($userId) => SuperType::factory()
             ->create([
                 'creator_id' => $userId,
-                'entity' => OKBTopic::class,
+                'entity_type' => 'okb_topics',
             ]));
     }
 }

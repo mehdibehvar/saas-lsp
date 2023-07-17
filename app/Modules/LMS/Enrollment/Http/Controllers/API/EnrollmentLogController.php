@@ -48,8 +48,8 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
+                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
@@ -70,7 +70,7 @@ class EnrollmentLogController extends Controller
 
     public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
     {
-        $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
+        $productItems = ProductItem::query()->where('product_id', $enrollment->entity->id)->pluck('id')->toArray();
 
         $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
 

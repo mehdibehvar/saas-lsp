@@ -9,15 +9,22 @@ abstract class EntityFilter
 {
     protected Builder $query;
 
-    public function with(array|string $relations): self
+    public function with(array|string $relations = null): self
     {
+        if (is_null($relations)) {
+            return $this;
+        }
+
         $this->query->with($relations);
 
         return $this;
     }
 
-    public function withCount(array|string $relations): self
+    public function withCount(array|string $relations = null): self
     {
+        if (is_null($relations)) {
+            return $this;
+        }
         $this->query->withCount($relations);
 
         return $this;
