@@ -163,7 +163,6 @@ class PostController extends Controller
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-        // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
 
         $this->prepareTerms(TermType::Category, $updatePostDTO->getCategories(), $updatePostDTO->getMainCategory());
@@ -214,7 +213,6 @@ class PostController extends Controller
 
         event(new PostUpdated($post));
 
-        // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);
     }
 
@@ -238,7 +236,7 @@ class PostController extends Controller
 
     public function featuredPost(Request $request, Post $post)
     {
-        $meta['is_featured'] = (bool)$request->get('is_featured');
+        $meta['is_featured'] = filter_var($request->get('is_featured') ?? false, FILTER_VALIDATE_BOOLEAN);
         $post->update(['meta' => $meta]);
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
