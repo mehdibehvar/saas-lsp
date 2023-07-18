@@ -8,7 +8,7 @@ enum PostType: string
     case Page = 'page';
     case Video = 'video';
     case Podcast = 'podcast';
-    case Qa = 'qa';
+    case Gallery = 'gallery';
 
     public function toPersian(): string
     {
@@ -17,7 +17,7 @@ enum PostType: string
             PostType::Page => 'برگه',
             PostType::Video => 'ویدیو',
             PostType::Podcast => 'پادکست',
-            PostType::Qa => 'سوالات متداول',
+            PostType::Gallery => 'گالری',
         };
     }
 
@@ -28,7 +28,7 @@ enum PostType: string
             PostType::Page => 'si-book',
             PostType::Video => 'si-video-camera',
             PostType::Podcast => 'si-music-note-2',
-            PostType::Qa => 'si-comment-text',
+            PostType::Gallery => 'si-image-2',
         };
     }
 
