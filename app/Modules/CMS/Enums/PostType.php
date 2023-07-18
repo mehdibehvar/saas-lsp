@@ -27,7 +27,7 @@ enum PostType: string
             PostType::Post => 'si-chart-bar',
             PostType::Page => 'si-book',
             PostType::Video => 'si-video-camera',
-            PostType::Podcast => 'si-music-note-2',
+            PostType::Podcast => 'si-mic',
             PostType::Gallery => 'si-image-2',
         };
     }
