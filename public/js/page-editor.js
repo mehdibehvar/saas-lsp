@@ -2,9 +2,10 @@ jQuery(document).ready(function () {
     jQuery('[data-e]').each(function (index, elm) {
         let _elm = jQuery(elm),
             data = _elm.data('e'),
+            mode = _elm.data('mode') ?? 'normal',
             type = data.split(':')[0],
             key = data.split(':')[1],
-            html = '<div class="data-e page-editor-btn-icon" data-meta_type="' + type + '" data-key="' + key + '"></div>';
+            html = '<div class="data-e page-editor-btn-icon" data-mode="' + mode + '" data-meta_type="' + type + '" data-key="' + key + '"></div>';
 
         if (type == 'image' || type == 'video') {
             _elm.after(html);
@@ -27,6 +28,10 @@ jQuery(document).on('click', '.data-e', function (e) {
     data.route_name = jQuery('meta[name=route_name]').attr('content');
     data.entity_type = jQuery('meta[name=entity_type]').attr('content');
     data.entity_id = jQuery('meta[name=entity_id]').attr('content');
+    if (this.data('mode') == 'just-for-route') {
+        data.entity_type = null;
+        data.entity_id = null;
+    }
 
     let wrapper = _this.parent().clone();
     wrapper.find('.data-e').remove();
