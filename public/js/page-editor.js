@@ -28,7 +28,7 @@ jQuery(document).on('click', '.data-e', function (e) {
     data.route_name = jQuery('meta[name=route_name]').attr('content');
     data.entity_type = jQuery('meta[name=entity_type]').attr('content');
     data.entity_id = jQuery('meta[name=entity_id]').attr('content');
-    if (this.data('mode') == 'just-for-route') {
+    if (_this.data('mode') == 'just-for-route') {
         data.entity_type = null;
         data.entity_id = null;
     }
