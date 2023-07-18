@@ -418,9 +418,9 @@ class Product extends Model
 
     public function getOverallReviewAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
-
-        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id', $itemIds)->avg('rate');
+        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id',
+            $this->items()->whereNotNull('published_at')->pluck('id')->toArray()
+        )->avg('rate');
 
         return round($rate, 1);
     }
