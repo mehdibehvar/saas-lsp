@@ -1,8 +1,8 @@
-input,textarea,select,.dropdown.select,#editorjs{
+input,textarea:not(.editable),select,.dropdown.select,#editorjs{
   outline: none;
   border: none;
 }
-.input,select,.dropdown.select,.input-group,textarea,#editorjs,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+.input,select,.dropdown.select,.input-group,textarea:not(.editable),#editorjs,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
   width: 100%;
   border: solid 1px var(--input-border);
   border-radius: var(--input-radius);
@@ -252,7 +252,7 @@ select,.dropdown.select{
     background-position-y: 19px;
   }
 }
-textarea:not(.select2-search__field),#editorjs{
+textarea:not(.select2-search__field,.editable),#editorjs{
   @include typography('lh','35px !important');
   padding-top: calc(var(--input-padding-single) * .75) !important;
   padding-bottom: calc(var(--input-padding-single) * .75) !important;
