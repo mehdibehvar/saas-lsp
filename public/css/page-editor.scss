@@ -96,10 +96,6 @@ $prefix: 'page-editor-';
             font-weight: 420;
         }
     }
-
-    > .footer {
-        margin-top: calc(var(--base-gutter) * .75);
-    }
 }
 //modal
 .#{$prefix}modal{

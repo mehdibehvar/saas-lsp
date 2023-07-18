@@ -9,29 +9,31 @@
     @php($registrationFields = get_registration_fields())
     @foreach($registrationFields as $field)
         @if($field == 'password')
-            <div class="inputs">
-                <div class="input lg">
-                    <input type="password" name="password" class="ltr" autocomplete="new">
-                    <label>رمز عبور</label>
-                </div>
-            </div>
-
-            <div class="inputs">
-                <div class="input lg">
-                    <input type="password" name="password_confirmation" class="ltr" autocomplete="new">
-                    <label>تکرار رمز عبور</label>
-                </div>
-            </div>
-        @else
-            <div class="inputs">
-                <div class="input lg">
-                    <input type="{{ $field == 'email' ? 'email' : 'text' }}" class="{{ in_array($field, ['email', 'mobile']) ? 'ltr' : '' }}"
-                           name="{{ $field }}" autocomplete="new">
-                    <label>{{ $availableRegistrationFields[$field] ?? $field }}</label>
-                </div>
-            </div>
+            @continue
         @endif
+        <div class="inputs">
+            <div class="input lg">
+                <input type="{{ $field == 'email' ? 'email' : 'text' }}" class="{{ in_array($field, ['email', 'mobile']) ? 'ltr' : '' }}"
+                       name="{{ $field }}" autocomplete="new">
+                <label>{{ $availableRegistrationFields[$field] ?? $field }}</label>
+            </div>
+        </div>
     @endforeach
+    @if(in_array('password', $registrationFields))
+        <div class="inputs">
+            <div class="input lg">
+                <input type="password" name="password" class="ltr" autocomplete="new">
+                <label>رمز عبور</label>
+            </div>
+        </div>
+
+        <div class="inputs">
+            <div class="input lg">
+                <input type="password" name="password_confirmation" class="ltr" autocomplete="new">
+                <label>تکرار رمز عبور</label>
+            </div>
+        </div>
+    @endif
 
     <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
 </form>

@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Modules\CMS\Entities\Post;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
@@ -11,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,6 +37,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+//        Relation::enforceMorphMap([
+//            'cms_posts' => Post::class,
+//            'lms_products' => Product::class,
+//            'lms_product_items' => ProductItem::class,
+//        ]);
+
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
         $this->forceHttps();
@@ -72,14 +82,14 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
         if (!Cache::get('platform_modules')) {
-            if (Platform::all()->count() > 1) {
+            if (Platform::query()->count() > 1) {
                 Cache::forever('platform_modules', Platform::all());
             }
         }
 
         if (Cache::get('platform_modules')) {
             $modules = Cache::get('platform_modules');
-            if ($modules->count() != Platform::all()->count()) {
+            if ($modules->count() != Platform::query()->count()) {
                 Cache::delete('platform_modules');
                 Cache::forever('platform_modules', Platform::all());
             }

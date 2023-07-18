@@ -178,10 +178,10 @@ class UserEnrollmentController
             }
         }
 
-        $enrollment = Enrollment::find($enrollmentId);
+        $enrollment = Enrollment::with(['entity'])->find($enrollmentId);
 
         return $enrollment
-            ->product
+            ->entity
             ->items()
             ->where('type', ProductItemType::Chapter)
             ->orderBy('order')

@@ -32,6 +32,7 @@ class EnrollmentLogController extends Controller
         $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
 
         $data = [
+            'enrollment_id' => $enrollment->id,
             'logs' => $logs,
             'progress_percent' => $enrollment->progress_percent,
             'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
@@ -41,6 +42,24 @@ class EnrollmentLogController extends Controller
         return JsonResponse::success('', $data);
     }
 
+    public function getItemLog(Request $request, Enrollment $enrollment, $itemId)
+    {
+        if (!$request->has('user_id') or is_null($request->has('user_id'))) {
+            return JsonResponse::success('user_id اجباری است');
+        }
+        $productItem = ProductItem::find($itemId);
+        if(is_null($productItem)){
+            return JsonResponse::success('آیتم پیدا نشد');
+        }
+        $log = EnrollmentLog::with(['productItem'])->where([
+            'enrollment_id' => $enrollment->id,
+            'product_item_id' => $productItem->id,
+            'user_id' => $request->get('user_id'),
+        ])->first();
+
+        return JsonResponse::success('', $log->toArray());
+    }
+
     public function signal(Request $request, Enrollment $enrollment, $productItemId)
     {
         if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
@@ -48,8 +67,8 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
+                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
@@ -70,7 +89,7 @@ class EnrollmentLogController extends Controller
 
     public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
     {
-        $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
+        $productItems = ProductItem::query()->where('product_id', $enrollment->entity->id)->pluck('id')->toArray();
 
         $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
 

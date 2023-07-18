@@ -2,20 +2,22 @@
 
 namespace App\Core\Providers;
 
+use App\Core\Announcement\Entities\Announcement;
+use App\Core\Announcement\Policies\AnnouncementPolicy;
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\Notification\Entities\NotificationMessage;
+use App\Core\Notification\Policies\NotificationMessagePolicy;
+use App\Core\Persona\Entities\Persona;
+use App\Core\Persona\Policies\PersonaPolicy;
 use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Policies\EventPolicy;
-use App\Core\Notification\Entities\NotificationMessage;
-use App\Core\Notification\Policies\NotificationMessagePolicy;
-use App\Core\Persona\Policies\PersonaPolicy;
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Icon\Entities\Icon;
-use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Icon\Policies\IconPolicy;
-use App\Core\Platform\Quickbar\Policies\QuickbarLinkPolicy;
 use App\Core\Platform\Policies\ThemePolicy;
+use App\Core\Platform\Quickbar\Entities\QuickbarLink;
+use App\Core\Platform\Quickbar\Policies\QuickbarLinkPolicy;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
@@ -31,6 +33,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Attachment::class => AttachmentPolicy::class,
         Event::class => EventPolicy::class,
         NotificationMessage::class => NotificationMessagePolicy::class,
+        Announcement::class => AnnouncementPolicy::class,
         Theme::class => ThemePolicy::class,
         Quiz::class => QuizPolicy::class,
         Question::class => QuestionPolicy::class,

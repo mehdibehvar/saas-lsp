@@ -153,7 +153,7 @@ class Enrollment extends Model
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
-            ->where('refunded_at', null)
+            ->whereNull('refunded_at')
             ->first();
     }
 
@@ -268,12 +268,12 @@ class Enrollment extends Model
 
     public function progressPercent()
     {
-        $publishedItemsCount = $this->product->publishedItems->count();
+        $publishedItemsCount = $this->entity->publishedItems->count();
         if ($publishedItemsCount == 0) {
             return 0;
         }
 
-        return $this->completed_count / $this->product->publishedItems->count();
+        return $this->completed_count / $this->entity->publishedItems->count();
     }
 
     public function registerLicence(string $licence): Enrollment
@@ -285,7 +285,7 @@ class Enrollment extends Model
     public function updateProgressPercent(): self
     {
         $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
-        $productItemCount = $this->product->items()->whereNotIn('type', [
+        $productItemCount = $this->entity->items()->whereNotIn('type', [
             ProductItemType::Heading,
         ])->count();
 
@@ -319,7 +319,7 @@ class Enrollment extends Model
         $gbo_enrollment = Enrollment::find($this->gifted_because_of);
         if (!$gbo_enrollment)
             return null;
-        return $gbo_enrollment->product;
+        return $gbo_enrollment->entity;
     }
 
     public function getRemainedAmountAttribute(): int
@@ -329,7 +329,7 @@ class Enrollment extends Model
 
     public function getPublishedItemsCountAttribute(): int
     {
-        return $this->product->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
+        return $this->entity->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
     }
 
     public function getRemainingInvoicesCountAttribute(): int

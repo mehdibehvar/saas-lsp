@@ -126,7 +126,7 @@
                               id="content_telegram">{!! $notificationMessage->content_telegram ?? '' !!}</textarea>
                 </div>
                 @isset($customVariableKeys)
-                    <p>شما می توانید از متغیرهای زیر در محتوای اطلاعیه و یا عنوان ایمیل استفاده کنید:</p>
+                    <p>شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
                     <div class="col-12 vars ltr">
                         @foreach($customVariableKeys as $keys)
                             <button onclick="copy('#{{ $keys }}#')" class="ms-2 d-inline-block t-subtitle mb-2"
