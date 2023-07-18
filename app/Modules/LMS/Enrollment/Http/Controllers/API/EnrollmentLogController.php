@@ -42,6 +42,24 @@ class EnrollmentLogController extends Controller
         return JsonResponse::success('', $data);
     }
 
+    public function getItemLog(Request $request, Enrollment $enrollment, $itemId)
+    {
+        if (!$request->has('user_id') or is_null($request->has('user_id'))) {
+            return JsonResponse::success('user_id اجباری است');
+        }
+        $productItem = ProductItem::find($itemId);
+        if(is_null($productItem)){
+            return JsonResponse::success('آیتم پیدا نشد');
+        }
+        $log = EnrollmentLog::with(['productItem'])->where([
+            'enrollment_id' => $enrollment->id,
+            'product_item_id' => $productItem->id,
+            'user_id' => $request->get('user_id'),
+        ])->first();
+
+        return JsonResponse::success('', $log->toArray());
+    }
+
     public function signal(Request $request, Enrollment $enrollment, $productItemId)
     {
         if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
