@@ -27,6 +27,10 @@ class CartController extends Controller
             ->orderBy('created_at', 'DESC')
             ->first();
 
+        if (! $cart) {
+            return JsonResponse::success('');
+        }
+
         $items = CartItem::query()
             ->with(['coupon'])
             ->where('cart_id', '=', $cart->id)
@@ -56,11 +60,7 @@ class CartController extends Controller
 
         $ip = $request->get('ip');
         $user = UserService::user();
-
-        $et = $request->get('entity_type');
-        $ei = $request->get('entity_id');
-        $modelNamespace = EntitiesMap::getNamespaceModel($et);
-        $entity = $modelNamespace::query()->find($ei);
+        $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
 
         $response = Gate::inspect('add', [Cart::class, $entity]);
         if ($response->denied()) {
@@ -69,7 +69,6 @@ class CartController extends Controller
 
         $cart = Cart::init($user, $ip);
         $cartItem = CartItem::newItem($cart, $entity);
-
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(

@@ -73,6 +73,16 @@ class EntitiesMap extends Model
         return self::getMap()[$tableName] ?? null;
     }
 
+    public static function getEntity($entityType, $entityId): ?Model
+    {
+        $modelNamespace = self::getNamespaceModel($entityType);
+        if (!$modelNamespace || !method_exists($modelNamespace, 'query')) {
+            return null;
+        }
+
+        return $modelNamespace::query()->find($entityId);
+    }
+
     public function metadata(): EntityMetadata
     {
         return new EntityMetadata('EntitiesMap', 'مپ موجودیت ها');
