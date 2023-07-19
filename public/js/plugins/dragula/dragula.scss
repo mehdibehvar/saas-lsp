@@ -2,9 +2,8 @@
   position: fixed !important;
   margin: 0 !important;
   z-index: 9999 !important;
-  opacity: 0.8;
-  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
-  filter: alpha(opacity=80);
+  opacity: 1;
+    background: white !important;
     transform: rotate(5deg);
 }
 .gu-hide {
@@ -17,7 +16,7 @@
   user-select: none !important;
 }
 .gu-transit {
-    background: #D6D9E0;
+    background: rgba(8, 25, 43, 0.1);
     box-shadow: none;
     > * {
         opacity: 0
