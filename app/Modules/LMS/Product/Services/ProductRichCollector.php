@@ -6,6 +6,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -18,6 +19,9 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
+use App\Modules\LMS\QC\Enums\ReviewType;
+use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
+use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 
 class ProductRichCollector
@@ -228,7 +232,7 @@ class ProductRichCollector
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, ($data['with'] ?? []), false);
+        ], true, (json_decode($data['with'], true) ?? []), false);
 
         foreach ($chapters['items'] as $key => $chapter) {
             $productItemsCount = count($chapter['items']);
@@ -250,6 +254,41 @@ class ProductRichCollector
         }
 
         $this->data['chapters'] = $chapters;
+    }
+
+    public function productItemTopics(Request $request, array $data)
+    {
+        $topicsFilter = new TopicsFilter();
+        $topics = $topicsFilter
+            ->search(($data['s'] ?? null))
+            ->entityItem($data['entity_type'], $data['entity_id'])
+            ->paginate($data['per_page'] ?? config('pagination.default_per_page'));
+
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
+        $this->data['topics'] = $topics->toArray();
+    }
+
+    public function productItemReviews(Request $request, array $data)
+    {
+        if (!in_array($data['type'], [ReviewType::ItemReview->value, ReviewType::ProductReview->value])) {
+            return JsonResponse::notFound('');
+        }
+
+        $reviewFilter = new ReviewFilter();
+        $review = $reviewFilter
+            ->with((json_decode($data['with'], true) ?? []))
+            ->cloneQuery();
+
+        if ($data['type'] == ReviewType::ItemReview->value) {
+            $review = $review->where('type', ReviewType::ItemReview->value)->where('item_id', $data['id'])->get();
+        } else {
+            $review = $review->where('type', ReviewType::ProductReview->value)->where('product_id', $data['id'])->get();
+        }
+
+        $this->data['reviews'] = $review->toArray();
     }
 
     public function result(string $key = null): array
