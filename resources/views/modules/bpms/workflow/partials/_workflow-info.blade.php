@@ -41,7 +41,7 @@
                         <div class="input-group">
                             <label>ایجاد کنندگان مجاز</label>
                             <select name="allowed_initiators[]" id="allowed_initiators" class="select2">
-                                @if(isset($workflow) && count($workflow->allowed_initiators) > 0)
+                                @if(isset($workflow) && $workflow->allowed_initiators && count($workflow->allowed_initiators) > 0)
                                     @foreach($workflow->getAllowedInitiators() as $position)
                                         <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
                                     @endforeach
