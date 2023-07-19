@@ -37,7 +37,7 @@ $inEditMode = request('mode') == 'edit';
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="page-editor-card h-100 border-0 justify-content-center d-flex">
                     <img
-                        {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $pageMeta['top_image']['classes'] ?? 'card-img-top' }}"
+                        {{ $inEditMode ? 'data-e=image:top_image' : '' }} data-mode="just-for-route" class="{{ $pageMeta['top_image']['classes'] ?? 'card-img-top' }}"
                         src="{{ isset($pageMeta['top_image']['image']) ? storage_url($pageMeta['top_image']['image']) : asset('img/logo.svg') }}"
                         alt="{{ $pageMeta['top_image']['alt'] ?? 'Card image cap' }}">
                 </div>

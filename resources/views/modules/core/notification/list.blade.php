@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', 'اطلاعیه‌ها')
+@section('title', 'نوتیفیکیشن‌ها')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['اطلاعیه‌ها'])
+        @slot('items', ['نوتیفیکیشن‌ها'])
     @endcomponent
 @endsection
 @section('content')

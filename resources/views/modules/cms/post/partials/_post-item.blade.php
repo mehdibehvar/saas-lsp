@@ -1,6 +1,6 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
-        <input type="checkbox" name="" class="ms-4">
+        <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>
         <div class="list-col flex-grow-1">
             <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">

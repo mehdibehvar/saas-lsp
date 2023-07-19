@@ -49,7 +49,7 @@ class CreatePostDTO
             'author_id' => $this->getAuthorId(),
             'note' => $this->getNote(),
             'creator_id' => $this->getCreatorId(),
-            'meta' => json_encode(['is_featured' => false])
+            'meta' => ['is_featured' => false]
         ];
     }
 
