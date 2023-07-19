@@ -17,7 +17,7 @@ return [
         ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "نوتیفیکیشن", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-megaphone-r", "title" => "اعلامیه‌ها", "url" => route('core.announcement.list'), 'sub_module' => 'announcement', 'min_access' => RoleLevel::Supervisor],
-//        ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
     ],

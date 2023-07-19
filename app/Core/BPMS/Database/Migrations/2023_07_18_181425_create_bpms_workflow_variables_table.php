@@ -12,6 +12,12 @@ return new class extends Migration {
         Schema::create('bpms_workflow_variables', function (Blueprint $table) {
             $table->id();
 
+            $table->unsignedBigInteger('workflow_id');
+            $table->foreign('workflow_id')
+                ->on('bpms_workflows')
+                ->references('id')
+                ->noActionOnDelete();
+
             $table->string('name_en', 256);
             $table->string('name_fa', 512);
             $table->string('description', 2048);

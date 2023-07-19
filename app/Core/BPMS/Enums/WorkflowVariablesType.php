@@ -12,4 +12,18 @@ enum WorkflowVariablesType: string
     case Textarea = 'textarea';
     case File = 'file';
     case Datetime = 'datetime';
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::String => 'متن',
+            self::Textarea => 'متن طولانی',
+            self::Select => 'سلکت باکس',
+            self::Integer => 'عدد',
+            self::Float => 'عدد اعشاری',
+            self::Boolean => 'بولین',
+            self::Datetime => 'تاریخ',
+            self::File => 'فایل'
+        };
+    }
 }

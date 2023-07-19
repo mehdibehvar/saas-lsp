@@ -42,6 +42,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Bookmark/Routes/web.php',
             'Translator/Routes/web.php',
             'RelatedEntity/Routes/web.php',
+            'BPMS/Routes/web.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')

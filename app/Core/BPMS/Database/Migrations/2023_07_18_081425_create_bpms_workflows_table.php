@@ -14,7 +14,8 @@ return new class extends Migration {
         Schema::create('bpms_workflows', function (Blueprint $table) {
             $table->id();
 
-            $table->unsignedBigInteger('workflow_manager');
+            $table->unsignedBigInteger('workflow_manager')
+                ->comment('The only one who can edit workflow + platform owner');
             $table->foreign('workflow_manager')
                 ->on('users')
                 ->references('id')
@@ -33,7 +34,7 @@ return new class extends Migration {
                 ->nullable()->comment('in second');
 
             $table->json('allowed_initiators')
-                ->nullable()->comment('An array of positions');
+                ->nullable()->comment('An array of hr_positions: Those who can create a workflow task');
 
             $table->softDeletes();
             $table->timestamps();

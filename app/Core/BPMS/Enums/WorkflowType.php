@@ -9,4 +9,15 @@ enum WorkflowType: string
     case Task = 'task';
     case Project = 'project';
     case Request = 'request';
+
+    public function toPersian(): string
+    {
+        return match($this){
+            self::Crm => 'crm',
+            self::Sale => 'فروش',
+            self::Task => 'تسک',
+            self::Project => 'پروژه',
+            self::Request => 'درخواست',
+        };
+    }
 }
