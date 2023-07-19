@@ -51,7 +51,7 @@ class CartItem extends Model
         }
         $item->entity_type = $entity->getMorphClass();
         $item->entity_id = $entity->id;
-        $item->price = $entity->price;
+        $item->price = $entity->price ?? $entity->payload['price'];
         $item->final_price = $item->calculateFinalPrice();
         $item->quantity = $quantity;
         $item->save();
