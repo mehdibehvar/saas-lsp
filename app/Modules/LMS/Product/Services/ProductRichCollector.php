@@ -6,6 +6,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -106,39 +107,109 @@ class ProductRichCollector
         $this->data['param'] = ($products?->toArray() ?? []);
     }
 
-    public function getNextItem(Request $request, Product $product, $productItemId)
+    public function find(Request $request, array $data)
     {
-        $productItem = ProductItem::find($productItemId);
-        if ($productItem->type == ProductItemType::Chapter) {
-            $this->data['next_item'] = $product->nextChapter($productItem)?->toArray() ?? [];
+        $apiDTO = APIDTO::fromRequest($request);
+        $productsFilter = new ProductsFilter();
+        $product = $productsFilter
+            ->with($apiDTO->getWith())
+            ->cloneQuery()
+            ->orWhere('slug', $data['id'])
+            ->orWhere('id', $data['id'])
+            ->first();
+
+        $this->data['find'] = (new ProductsResource($product))->toArray($request);
+    }
+
+    public function nextItem(Request $request, array $data)
+    {
+        if (!$data['product_id'] instanceof Product) {
+            $data['product'] = Product::find($data['product_id']);
         } else {
-            $this->data['next_item'] = $product->nextItem($productItem)?->toArray() ?? [];
+            $data['product'] = $data['product_id'];
+        }
+        if (!$data['product_item_id'] instanceof ProductItem) {
+            $data['productItem'] = ProductItem::find($data['product_item_id']);
+        } else {
+            $data['productItem'] = $data['product_item_id'];
+        }
+
+        if ($data['productItem']->type == ProductItemType::Chapter) {
+            $this->data['next_item'] = $data['product']->nextChapter($data['productItem'])?->toArray() ?? [];
+        } else {
+            $this->data['next_item'] = $data['product']->nextItem($data['productItem'])?->toArray() ?? [];
         }
     }
 
-    public function getPrevItem(Request $request, Product $product, $productItemId)
+    public function nextChapter(Request $request, array $data)
     {
-        $productItem = ProductItem::find($productItemId);
-        if ($productItem->type == ProductItemType::Chapter) {
-            $this->data['prev_item'] = $product->prevChapter($productItem)?->toArray() ?? [];
+        if (!$data['product_id'] instanceof Product) {
+            $data['product'] = Product::find($data['product_id']);
+        }
+        if (!$data['product_item_id'] instanceof ProductItem) {
+            $data['productItem'] = ProductItem::find($data['product_item_id']);
+        }
+
+        $this->data['next_chapter'] = $data['product']->nextChapter($data['productItem'])?->toArray() ?? [];
+    }
+
+    public function prevItem(Request $request, array $data)
+    {
+        if (!$data['product_id'] instanceof Product) {
+            $data['product'] = Product::find($data['product_id']);
         } else {
-            $this->data['prev_item'] = $product->prevItem($productItem)?->toArray() ?? [];
+            $data['product'] = $data['product_id'];
+        }
+        if (!$data['product_item_id'] instanceof ProductItem) {
+            $data['productItem'] = ProductItem::find($data['product_item_id']);
+        } else {
+            $data['productItem'] = $data['product_item_id'];
+        }
+
+        if ($data['productItem']->type == ProductItemType::Chapter) {
+            $this->data['prev_item'] = $data['product']->prevChapter($data['productItem'])?->toArray() ?? [];
+        } else {
+            $this->data['prev_item'] = $data['product']->prevItem($data['productItem'])?->toArray() ?? [];
         }
     }
 
-    public function getChapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function prevChapter(Request $request, array $data)
     {
-        $userId = $request->user()->id;
-        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+        if (!$data['product_id'] instanceof Product) {
+            $data['product'] = Product::find($data['product_id']);
+        }
+        if (!$data['product_item_id'] instanceof ProductItem) {
+            $data['productItem'] = ProductItem::find($data['product_item_id']);
+        }
+
+        $this->data['prev_chapter'] = $data['product']->prevChapter($data['productItem'])?->toArray() ?? [];
+    }
+
+    public function chapterStats(Request $request, array $data)
+    {
+        $userId = UserService::user()->id;
+        if (!$data['product_id'] instanceof Product) {
+            $data['product'] = Product::find($data['product_id']);
+        } else {
+            $data['product'] = $data['product_id'];
+        }
+
+        if (!$data['chapter_id'] instanceof ProductItem) {
+            $data['productItem'] = ProductItem::find($data['chapter_id']);
+        } else {
+            $data['productItem'] = $data['chapter_id'];
+        }
+
+        $enrollment = Enrollment::findByUserAndProduct($userId, $data['product']->id);
         if (is_null($enrollment)) {
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
         $enrollmentLogs = collect();
 
-        $chapterItems = $product
+        $chapterItems = $data['product']
             ->items()
-            ->where('parent_id', $productItem->id)
+            ->where('parent_id', $data['productItem']->id)
             ->get()
             ->each(function ($item) use ($userId, $enrollment, $enrollmentLogs) {
                 $enrollmentLogs->push(
@@ -158,13 +229,14 @@ class ProductRichCollector
         ];
     }
 
-    public function chapters(Request $request, Product $product)
+    public function chapters(Request $request, array $data)
     {
+        $product = ($data['product_id'] instanceof Product) ? $data['product_id'] : Product::find($data['product_id']);
         $chapters = $this->productEditorController->getAllItemsAsFlat($product, [
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, ($request->has('with') ? json_decode($request->get('with')) : []));
+        ], true, ($data['with'] ?? []));
 
         unset($chapters['stats']);
 
@@ -183,7 +255,8 @@ class ProductRichCollector
 
                 $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', 'lms_product_items')
                     ->where('entity_id', $item['id'])
-                    ->pluck('attachment_id')->toArray();
+                    ->pluck('attachment_id')
+                    ->toArray();
 
                 $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
                 $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;

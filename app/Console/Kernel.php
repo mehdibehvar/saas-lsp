@@ -10,6 +10,7 @@ use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
 use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\PostsDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
+use App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
 use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
@@ -34,6 +35,7 @@ class Kernel extends ConsoleKernel
         TopicAndReplyDataMigrator::class,
         FAQDataMigrator::class,
         \App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator::class,
+        SumProductItemAttachmentsDataMigrator::class,
     ];
 
     /**

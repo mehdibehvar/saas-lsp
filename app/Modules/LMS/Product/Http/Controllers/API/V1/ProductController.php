@@ -2,14 +2,11 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\General\Utilities\Paginator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -17,12 +14,9 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
-use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -45,16 +39,24 @@ class ProductController extends Controller
             return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
         }
 
-        foreach ($methods as $methodName => $methodArgs) {
-            if (method_exists($this->productRichCollector, Str::camel($methodArgs))) {
-                $this->productRichCollector->{Str::camel($methodArgs)}();
-            }
+        try {
+            foreach ($methods as $methodName => $methodArgs) {
+                if (method_exists($this->productRichCollector, Str::camel($methodName))) {
+                    if (str_ends_with($methodArgs, '%')) {
+                        $methodArgs = json_decode(rtrim($methodArgs, '%'), true);
+                    } else {
+                        $methodArgs = json_decode($methodArgs, true);
+                    }
 
-            if (method_exists($this->productRichCollector, Str::camel($methodName))) {
-                $this->productRichCollector->{Str::camel($methodName)}(json_decode($methodArgs, true));
+                    $this->productRichCollector->{Str::camel($methodName)}($request, $methodArgs);
+                }
             }
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
+
+        return JsonResponse::success('', $this->productRichCollector->result());
     }
 
     /**
@@ -93,6 +95,22 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->result('list'));
     }
 
+    public function find(Request $request, $id)
+    {
+        $this->productRichCollector->find($request, [
+            'id' => $id,
+        ]);
+
+        return JsonResponse::success('', $this->productRichCollector->result('find'));
+    }
+
+    public function param(Request $request)
+    {
+        $this->productRichCollector->param($request);
+
+        return JsonResponse::success('', $this->productRichCollector->result('param'));
+    }
+
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/chapters",
@@ -109,15 +127,21 @@ class ProductController extends Controller
      */
     public function chapters(Request $request, Product $product)
     {
-        $this->productRichCollector->chapters($request, $product);
+        $this->productRichCollector->chapters($request, [
+            'product_id' => $product,
+            'with' => $request->get('with')
+        ]);
 
         return JsonResponse::success('', $this->productRichCollector->result('chapters'));
     }
 
-    public function getChapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function chapterStats(Request $request, Product $product, ProductItem $productItem)
     {
         try {
-            $this->productRichCollector->getChapterStats($request, $product, $productItem);
+            $this->productRichCollector->chapterStats($request, [
+                'product_id' => $product,
+                'chapter_id' => $productItem,
+            ]);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -302,37 +326,22 @@ class ProductController extends Controller
         }
     }
 
-    public function find(Request $request, $id)
-    {
-        $apiDTO = APIDTO::fromRequest($request);
-        $productsFilter = new ProductsFilter();
-        $product = $productsFilter
-            ->with($apiDTO->getWith())
-            ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
-            ->first();
-
-        return JsonResponse::success('', (new ProductsResource($product))->toArray($request));
-    }
-
-    public function param(Request $request)
-    {
-        $this->productRichCollector->param($request);
-
-        return JsonResponse::success('', $this->productRichCollector->result('param'));
-    }
-
     public function getNextItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->getNextItem($request, $product, $productItemId);
+        $this->productRichCollector->nextItem($request, [
+            'product_id' => $product,
+            'product_item_id' => $productItemId,
+        ]);
 
         return JsonResponse::success('', $this->productRichCollector->result('next_item'));
     }
 
     public function getPrevItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->getPrevItem($request, $product, $productItemId);
+        $this->productRichCollector->prevItem($request, [
+            'product_id' => $product,
+            'product_item_id' => $productItemId,
+        ]);
 
         return JsonResponse::success('', $this->productRichCollector->result('prev_item'));
     }
@@ -399,16 +408,7 @@ class ProductController extends Controller
         }
 
         $perPage = $request->get('per_page') ?? config('pagination.default_per_page');
-        $currentPage = LengthAwarePaginator::resolveCurrentPage();
-
-        $pagedData = $productsByBestSellOrder->slice(($currentPage - 1) * $perPage)->take($perPage);
-        $paginator = new LengthAwarePaginator(
-            $pagedData,
-            $productsByBestSellOrder->count(),
-            $perPage,
-            $currentPage,
-            ['path' => LengthAwarePaginator::resolveCurrentPath()]
-        );
+        $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
         return JsonResponse::success('', $paginator->toArray());
     }
