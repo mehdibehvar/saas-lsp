@@ -7,9 +7,10 @@
         <div class="content-parent">
             <div class="content align-items-center text-center active">
                 <div class="header">
-                    <span class="title">باتشکر از شما</span>
+                    <i class="si-check-circle-r text-success icon-lg"></i>
+                    <span class="title text-success">باتشکر از شما</span>
                     <span class="paragraph">پاسخ های شما ثبت شد. حداکثر تا ساعت {{$endAtInPersian}} پس از بررسی نتیجه نهایی در همینجا برای شما در دسترس خواهد بود</span>
-                        <span class="paragraph">شما را از طریق ایمیل یا پیامک مطلع خواهیم کرد</span>
+                        <span class="title sm">شما را از طریق ایمیل یا پیامک مطلع خواهیم کرد</span>
                     </div>
                 </div>
             </div>

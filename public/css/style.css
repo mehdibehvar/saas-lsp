@@ -15888,6 +15888,7 @@ textarea:not(.select2-search__field), #editorjs {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding-left: calc(var(--base-gutter) * 4);
 }
 .card-checked input.hide {
   position: absolute;
@@ -17838,6 +17839,7 @@ tool-tip {
   line-height: var(--btn-line-height-sm) !important;
   font-weight: var(--btn-font-weight-sm) !important;
   border: solid 1px var(--primary) !important;
+  color: white !important;
 }
 
 .p-button:focus {
@@ -17855,6 +17857,25 @@ tool-tip {
 
 .p-dialog .p-dialog-footer {
   padding: 1rem 1.5rem 2rem 1.5rem !important;
+}
+
+.p-fileupload .p-fileupload-file {
+  gap: 1rem !important;
+}
+
+.p-fileupload .p-fileupload-buttonbar, .p-fileupload .p-fileupload-content {
+  border: none !important;
+}
+
+.p-fileupload-file-details {
+  display: -webkit-box;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+}
+.p-fileupload-file-details > * {
+  margin: 0 !important;
 }
 
 #balkan-org-chart {
@@ -18245,29 +18266,24 @@ tool-tip {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
+  align-items: center;
+  text-align: center;
+  gap: calc(var(--base-gutter) * 2);
   transition: all ease-in-out 0.5s;
   position: absolute;
   top: 100%;
   height: calc(100vh - 110px);
-  padding: calc(var(--base-gutter) * 2) 0;
-  max-width: 80vw;
-  width: 800px;
+  padding: calc(var(--base-gutter) * 2) 20vw;
   opacity: 0;
-  overflow-y: scroll;
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-.survey-screen .content-parent .content::-webkit-scrollbar {
-  display: none;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 .survey-screen .content-parent .content > .header {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--base-gutter);
+  align-items: center;
 }
 .survey-screen .content-parent .content.active {
   top: 0;
@@ -18277,12 +18293,12 @@ tool-tip {
   top: -100%;
   opacity: 0;
 }
-.survey-screen .content-parent .content .title {
+.survey-screen .content-parent .content .title:not(.card-checked .title) {
   font-weight: 900;
   font-size: 26px;
   line-height: 44px;
 }
-.survey-screen .content-parent .content .title.sm {
+.survey-screen .content-parent .content .title:not(.card-checked .title).sm {
   font-weight: 800;
   font-size: 22px;
   line-height: 40px;
@@ -18293,17 +18309,52 @@ tool-tip {
   line-height: 24px;
   color: var(--secondary-70);
 }
-.survey-screen .content-parent .content .paragraph {
+.survey-screen .content-parent .content .paragraph, .survey-screen .content-parent .content ul {
   font-weight: 400;
   font-size: 17px;
-  line-height: 34px;
+  line-height: 40px;
 }
 .survey-screen .content-parent .content > * {
-  max-width: fit-content;
   flex-shrink: 0;
+}
+.survey-screen .content-parent .content video {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: calc(var(--base-gutter) * 2);
+  border-radius: var(--base-gutter);
 }
 .survey-screen .content-parent .content .textarea, .survey-screen .content-parent .content textarea {
   max-width: 100%;
+  max-height: 160px;
+}
+.survey-screen .content-parent .content .card-checked input.hide {
+  border-color: white;
+}
+.survey-screen .content-parent .content .card-checked input.hide:checked {
+  border-color: var(--input-card-checked-bg-checked);
+}
+.survey-screen .content-parent .content ul {
+  text-align: right;
+  list-style: none;
+}
+.survey-screen .content-parent .content ul li {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.survey-screen .content-parent .content ul li:before {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-40);
+  content: "";
+  display: block;
+}
+.survey-screen .content-parent .content .icon-lg {
+  font-size: 80px;
+  margin-bottom: -10px;
 }
 .survey-screen .footer {
   height: 110px;
@@ -18792,6 +18843,9 @@ tool-tip {
   .section-auth .card > .content .inputs.number .input input {
     padding: 0 4px !important;
     font-size: 17px !important;
+  }
+  .survey-screen .content-parent .content {
+    padding: calc(var(--base-gutter) * 2) 10vw;
   }
 }
 @media (max-width: 767.98px) {
