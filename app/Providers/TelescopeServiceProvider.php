@@ -2,8 +2,6 @@
 
 namespace App\Providers;
 
-use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;

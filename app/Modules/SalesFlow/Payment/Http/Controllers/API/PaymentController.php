@@ -44,9 +44,9 @@ class PaymentController
                 ->config($gateway->auth_info->data)
                 ->callbackUrl($callbackUrl)
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
-                ->pay()->render();
+                ->pay()->jsonSerialize();
 
-            return JsonResponse::success('', ['html' => $response]);
+            return JsonResponse::success('', $response);
         } catch (Exception $e) {
             return JsonResponse::unprocessableEntity('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
         }
