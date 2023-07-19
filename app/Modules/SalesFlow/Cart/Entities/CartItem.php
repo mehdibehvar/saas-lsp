@@ -44,7 +44,16 @@ class CartItem extends Model
 
     public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, $quantity = 1): self
     {
-        $item = new CartItem();
+        $item = self::query()
+            ->where('cart_id', '=', $cart->id)
+            ->where('entity_type', '=', $entity->getMorphClass())
+            ->where('entity_id', '=', $entity->id)
+            ->first();
+        if ($item) {
+            return $item;
+        }
+
+        $item = new self();
         $item->cart_id = $cart->id;
         if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
             $item->coupon_id = $coupon->id;
