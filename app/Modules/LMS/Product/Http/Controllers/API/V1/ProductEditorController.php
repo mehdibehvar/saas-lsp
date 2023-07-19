@@ -448,16 +448,19 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = []): array
+    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = [], $withStats = true): array
     {
-        $stats = [
-            'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
-            'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
-            'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
-            'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
-            'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
-            'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
-        ];
+        $stats = [];
+        if ($withStats) {
+            $stats = [
+                'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
+                'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
+                'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
+                'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
+                'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
+                'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
+            ];
+        }
 
         $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
 
@@ -474,7 +477,7 @@ class ProductEditorController extends Controller
         }
 
 
-        $items = $items->each(function ($item) use ($stats, $justPublished, $with) {
+        $items = $items->each(function ($item) use ($justPublished, $with) {
             if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
                 $items = $item->items()->with($with)->orderBy('order');
                 if ($justPublished) {
@@ -483,7 +486,7 @@ class ProductEditorController extends Controller
                     $items = $items->get();
                 }
 
-                $item->items = $items->each(function ($item) use ($stats, $with) {
+                $item->items = $items->each(function ($item) use ($with) {
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
                     if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
