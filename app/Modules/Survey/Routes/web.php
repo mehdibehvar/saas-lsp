@@ -9,17 +9,22 @@ use Illuminate\Support\Facades\Route;
 
 //Front Routes
 Route::as('front.survey.')->prefix('form')->group(function () {
+    Route::get('/result/{hash}', [FrontSurveyController::class, 'result'])->name('result');
     Route::get('{slug}', [FrontSurveyController::class, 'index'])->name('form');
     Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
     Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');
+    Route::post('{slug}/candidate', [FrontSurveyController::class, 'candidate'])->name('candidate');
+    Route::get('{slug}/result', [FrontSurveyController::class, 'result'])->name('result');
 });
 
+// Dashboard Routes.
 Route::prefix('survey')->as('survey.')->group(function () {
 
     Route::get('list', [SurveyController::class, "list"])->name('list');
     Route::get('add', [SurveyController::class, 'add'])->name('add');
     Route::post('create', [SurveyController::class, 'create'])->name('create');
     Route::get('{survey}/edit', [SurveyController::class, 'edit'])->name('edit');
+    Route::get('{survey}/builder', [SurveyController::class, 'builder'])->name('builder');
     Route::post('{survey}/update', [SurveyController::class, 'update'])->name('update');
     Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('delete');
     Route::get('{survey}/scoring/edit', [SurveyController::class, 'editScoring'])->name('scoring.edit');

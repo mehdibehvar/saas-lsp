@@ -62,26 +62,19 @@
                                                    value="{{$survey->quiz_success_percent}}">
                                         </div>
                                     </div>
-                                    <div class="col-xl-6">
+<!--                                    <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>حداکثر زمان پاسخدهی (دقیقه)</label>
                                             <input type="number" name="max_answer_time"
                                                    value="{{$survey->max_answer_time}}">
                                         </div>
-                                    </div>
+                                    </div>-->
                                 @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
                                     <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>تعداد پیشنهادات</label>
                                             <input type="number" name="max_recommendations"
                                                    value="{{$survey->max_recommendations}}">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>تاخیر در نمایش کاندیدا (دقیقه)</label>
-                                            <input type="number" name="delay_show_candidate"
-                                                   value="{{$survey->delay_show_candidate}}">
                                         </div>
                                     </div>
                                 @endif
@@ -103,6 +96,13 @@
                                         <label class="min-w-fit">تا</label>
                                         <input value="{{$survey->ends_at->format('Y-m-d H:i:s')}}" type="text" name="ends_at"
                                                class="datepicker-end ltr">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>تاخیر در نمایش (دقیقه)</label>
+                                        <input type="number" name="result_display_delay"
+                                               value="{{$survey->result_display_delay}}">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
@@ -130,7 +130,7 @@
                                 </div>
                                 <div class="col-lg-12">
                                     <div class="input-group">
-                                        <label>فعال برای نقش‌های</label>
+                                        <label>فعال برای نقش های خاص</label>
                                         <select name="allowed_roles[]" id="" multiple class="select2">
                                             @foreach($roles as $role)
                                                 <option
@@ -139,6 +139,35 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="required_login" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="required_login" {{ isset($survey) && $survey->required_login ? 'checked' : '' }}>
+                                        لاگین کاربر ضروری است
+                                    </label>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="is_one_time_submission" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="is_one_time_submission" {{ isset($survey) && $survey->is_one_time_submission ? 'checked' : '' }}>
+                                        فقط یکبار پاسخدهی به ازای هر کاربر
+                                    </label>
+                                </div>
+                                @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->toInt())
+                                    <div class="col-lg-4 col-12">
+                                        <label>
+                                            <input type="hidden" name="auto_correct" value="0"/>
+                                            <input class="switch" type="checkbox"
+                                                   value="1"
+                                                   name="auto_correct" {{ isset($survey) && $survey->auto_correct ? 'checked' : '' }}>
+                                            تصحیح خودکار
+                                        </label>
+                                    </div>
+                                @endif
                                 <div class="col-12 mt-4">
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>
@@ -147,11 +176,6 @@
                     </div>
                 </form>
             </section>
-            <v-survey-editor :survey-id='@json($survey->id)'
-                             :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'
-                             :survey-item-type='@json($surveyItemType)'
-                             :candidates='@json($survey->candidates()->get())'
-            ></v-survey-editor>
         </section>
     </div>
 @endsection
@@ -164,5 +188,4 @@
 @section('footer')
     @include('Script::ckeditor-mini')
     @include('Script::date-picker')
-    @include('Script::vitejs')
 @endsection
