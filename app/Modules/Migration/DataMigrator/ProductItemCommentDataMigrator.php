@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
@@ -26,7 +27,8 @@ class ProductItemCommentDataMigrator extends Command
         $progressBar->start($commentsCount);
         $this->info("\n");
 
-        $this->startMigration($progressBar);
+//        $this->startMigration($progressBar);
+        $this->addAvgReviewToProducts();
 
         $progressBar->finish();
 
@@ -76,6 +78,20 @@ class ProductItemCommentDataMigrator extends Command
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
+    }
+
+    private function addAvgReviewToProducts()
+    {
+        DB::table('lms_products')->orderBy('id')->each(function ($product) {
+            $avgRate = DB::table('lms_reviews')->where('product_id', $product->id)->avg('rate') ?? 0;
+
+            $meta = json_decode($product->meta, true);
+            $meta['review_rate_avg'] = $avgRate;
+
+            Product::find($product->id)->update([
+                'meta' => json_encode($meta),
+            ]);
+        });
     }
 
     private function convertWordpressCommentStatus($status): string

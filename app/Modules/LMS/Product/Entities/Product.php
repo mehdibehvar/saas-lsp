@@ -406,22 +406,12 @@ class Product extends Model
 
     public function getTotalAttachmentsDurationsAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
-
-        $attachmentIds = HasAttachmentEntity::query()
-            ->where('entity_type', $this->getMorphClass())
-            ->whereIn('entity_id', $itemIds)
-            ->pluck('attachment_id');
-
-        return Attachment::findMany($attachmentIds)->sum('duration');
+        return json_decode($this->attributes['meta'] ?? '', true)['attachment_duration_sum'];
     }
 
     public function getOverallReviewAttribute($value)
     {
-        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id',
-            $this->items()->whereNotNull('published_at')->pluck('id')->toArray()
-        )->avg('rate');
-
+        $rate = json_decode($this->attributes['meta'] ?? '', true)['review_rate_avg'];
         return round($rate, 1);
     }
 

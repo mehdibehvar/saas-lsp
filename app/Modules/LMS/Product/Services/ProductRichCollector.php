@@ -205,27 +205,19 @@ class ProductRichCollector
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
-        $enrollmentLogs = collect();
-
         $chapterItems = $data['product']
             ->items()
             ->where('parent_id', $data['productItem']->id)
-            ->get()
-            ->each(function ($item) use ($userId, $enrollment, $enrollmentLogs) {
-                $enrollmentLogs->push(
-                    EnrollmentLog::where('user_id', $userId)
-                        ->where('product_item_id', $item->id)
-                        ->where('enrollment_id', $enrollment->id)
-                        ->first()
-                );
-            });
+            ->pluck('id')
+            ->toArray();
 
-        $enrollmentLogs = $enrollmentLogs->reject(function ($value) {
-            return $value === null;
-        });
+        $enrollmentLogs = EnrollmentLog::where('user_id', $userId)
+            ->whereIn('product_item_id', $chapterItems)
+            ->where('enrollment_id', $enrollment->id)
+            ->count();
 
         $this->data['chapter_stats'] = [
-            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs->count(), $chapterItems->count())
+            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs, count($chapterItems))
         ];
     }
 
@@ -236,9 +228,7 @@ class ProductRichCollector
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, ($data['with'] ?? []));
-
-        unset($chapters['stats']);
+        ], true, ($data['with'] ?? []), false);
 
         foreach ($chapters['items'] as $key => $chapter) {
             $productItemsCount = count($chapter['items']);
@@ -249,22 +239,14 @@ class ProductRichCollector
                     ->count();
                 $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
             }
-            $chapterItemsAttachmentsDuration = 0;
 
             foreach ($chapter['items'] as $itemKey => $item) {
-
-                $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', 'lms_product_items')
-                    ->where('entity_id', $item['id'])
-                    ->pluck('attachment_id')
-                    ->toArray();
-
-                $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
-                $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;
+                $currentItemAttachmentDuration = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
                 $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
             }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
-            $chapters['items'][$key]['attachment_duration_sum'] = $chapterItemsAttachmentsDuration;
+            $chapters['items'][$key]['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
         }
 
         $this->data['chapters'] = $chapters;

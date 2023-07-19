@@ -4,6 +4,8 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Attachment\Entities\HasAttachment as HasAttachmentEntity;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Console\Command;
@@ -15,19 +17,19 @@ class SumProductItemAttachmentsDataMigrator extends Command
 {
     protected $signature = 'migrate:sum-product-item-attachments-duration';
 
-    protected $description = 'Migrate all attachment\'s data from old schema to the new one ';
+    protected $description = 'Sum attachments duration and save them in product item payload';
 
     public function handle()
     {
         $this->info("Started migrating attachments data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-//        $attachmentsCount = DB::connection('migration_source_db')->table('attachments')->count();
-//        $attachmentableCount = DB::connection('migration_source_db')->table('attachmentables')->count();
-//        $progressBar->start(($attachmentsCount + $attachmentableCount));
+        $productItemCount = DB::table('lms_product_items')->count();
+        $progressBar->start($productItemCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);
+        $this->sumProductAttachmentDuration();
 
         $progressBar->finish();
 
@@ -41,7 +43,7 @@ class SumProductItemAttachmentsDataMigrator extends Command
             foreach ($productItems as $productItem) {
                 $this->sumAttachmentsDuration($productItem);
 
-//                $progressBar->advance();
+                $progressBar->advance();
             }
         });
 
@@ -49,7 +51,7 @@ class SumProductItemAttachmentsDataMigrator extends Command
 
     public function sumAttachmentsDuration($productItem)
     {
-        if (in_array($productItem->type, [ProductItemType::Video->value, ProductItemType::Chapter->value])) {
+        if (!is_null($productItem) and in_array($productItem->type, [ProductItemType::Video->value, ProductItemType::Chapter->value])) {
             if ($productItem->type == ProductItemType::Video->value) {
                 $attachmentIds = HasAttachment::query()
                     ->where('entity_type', 'lms_product_items')
@@ -62,7 +64,7 @@ class SumProductItemAttachmentsDataMigrator extends Command
                 $payload = json_decode($productItem->payload, true);
                 $payload['attachment_duration_sum'] = $durationSum;
 
-                ProductItem::find($productItem->id)->update([
+                ProductItem::find($productItem->id)?->update([
                     'payload' => json_encode($payload),
                 ]);
             }
@@ -85,7 +87,7 @@ class SumProductItemAttachmentsDataMigrator extends Command
                 $payload = json_decode($productItem->payload, true);
                 $payload['attachment_duration_sum'] = $durationSum;
 
-                ProductItem::find($productItem->id)->update([
+                ProductItem::find($productItem->id)?->update([
                     'payload' => json_encode($payload),
                 ]);
             }
@@ -94,5 +96,23 @@ class SumProductItemAttachmentsDataMigrator extends Command
 
     }
 
-}
+    public function sumProductAttachmentDuration()
+    {
+        DB::table('lms_products')->orderBy('id')->each(function ($product) {
+            $itemIds = ProductItem::where('product_id', $product->id)->whereNotNull('published_at')->pluck('id')->toArray();
 
+            $attachmentIds = HasAttachmentEntity::query()
+                ->where('entity_type', 'lms_product_items')
+                ->whereIn('entity_id', $itemIds)
+                ->pluck('attachment_id');
+
+            $attachmentDurationSum = Attachment::findMany($attachmentIds)->sum('duration');
+            $meta = json_decode($product->meta, true);
+            $meta['attachment_duration_sum'] = $attachmentDurationSum;
+
+            Product::find($product->id)->update([
+                'meta' => json_encode($meta),
+            ]);
+        });
+    }
+}
