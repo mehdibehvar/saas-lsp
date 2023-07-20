@@ -337,6 +337,7 @@ textarea:not(.select2-search__field),#editorjs{
     display: flex;
     align-items: center;
     gap: 8px;
+      padding-left: calc(var(--base-gutter) * 4);
   }
   input.hide{
     position: absolute;
