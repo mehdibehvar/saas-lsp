@@ -301,6 +301,8 @@ class ProductRichCollector
         $enrollment = Enrollment::findByUserAndProduct($user->id, $data['product_id']);
 
         EnrollmentLog::visited(ProductItem::find($data['product_item_id']), $enrollment, $user, new Ip($request->ip()));
+
+        $this->data['enrollment'] = $enrollment;
     }
 
     public function result(string $key = null): array
