@@ -21,12 +21,13 @@
                class="row-icon btn-circle sm si-star"
                title="امتیاز دهی به کاندیدا"></a>
         @endif
-
         <a target="_blank" href="{{route('front.survey.form',$survey->slug)}}"
            class="row-icon btn-circle sm si-eye" title="نمایش فرم"></a>
         <a target="_blank" href="{{route('survey.answer.list',['si'=> $survey->id])}}"
            class="row-icon btn-circle sm si-comments-2"
            title="نمایش پاسخنامه"></a>
+        <a target="_blank" href="{{route('survey.builder', $survey->id)}}"
+           class="row-icon btn-circle sm si-fat-rows" title="فرم بیلدر"></a>
         <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

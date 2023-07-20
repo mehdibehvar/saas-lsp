@@ -30,8 +30,8 @@ class CartPolicy
     public function add(User $user, Model $entity): AccessResponse
     {
         if (in_array(get_class($entity), [HLMSCourse::class, LMSProduct::class]) && CartItem::query()
-            ->whereHas('cart', function (Builder $query) {
-                $query->where('user_id', '=', UserService::userId())
+            ->whereHas('cart', function (Builder $query) use ($user) {
+                $query->where('user_id', '=', $user->id)
                     ->whereIn('status', [
                         CartStatus::PENDING->value, CartStatus::DRAFT->value,
                         CartStatus::FAILED->value, CartStatus::PAID->value

@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -12,7 +13,6 @@ use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class CartController extends Controller
@@ -26,6 +26,10 @@ class CartController extends Controller
             ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->orderBy('created_at', 'DESC')
             ->first();
+
+        if (! $cart) {
+            return JsonResponse::success('');
+        }
 
         $items = CartItem::query()
             ->with(['coupon'])
@@ -56,10 +60,7 @@ class CartController extends Controller
 
         $ip = $request->get('ip');
         $user = UserService::user();
-
-        $et = $request->get('entity_type');
-        $ei = $request->get('entity_id');
-        $entity = DB::table($et)->find($ei);
+        $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
 
         $response = Gate::inspect('add', [Cart::class, $entity]);
         if ($response->denied()) {
@@ -68,10 +69,12 @@ class CartController extends Controller
 
         $cart = Cart::init($user, $ip);
         $cartItem = CartItem::newItem($cart, $entity);
-
         event(new AddedItemToCart($cart, $cartItem, $user));
 
-        return JsonResponse::success('آیتم مورد نظر به سبد افزوده شد.');
+        return JsonResponse::success(
+            'آیتم مورد نظر به سبد افزوده شد.',
+            ['cart_id' => $cart->getKey(), 'cart_item' => $cartItem->getKey()]
+        );
     }
 
     public function deleteItem(CartItem $cartItem)

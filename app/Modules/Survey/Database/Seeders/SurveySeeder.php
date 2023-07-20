@@ -29,7 +29,7 @@ class SurveySeeder extends Seeder
             'show_type' => SurveyShowType::MassShow->value,
             'status' => SurveyStatus::Published->value,
             'max_recommendations' => 3,
-            'delay_show_candidate' => 1,
+            'result_display_delay' => 60,
             'starts_at' => now(),
             'ends_at' => now()->addYear(),
         ]);

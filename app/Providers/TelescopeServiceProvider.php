@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Core\User\Facades\UserService;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
@@ -20,7 +19,7 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
         $this->hideSensitiveRequestDetails();
 
         Telescope::filter(function (IncomingEntry $entry) {
-            if (UserService::user()?->hasPosition('platform_owner') || $this->app->environment('local')) {
+            if ($this->app->environment('local')) {
                 return true;
             }
 

@@ -17,7 +17,7 @@ class OKBReportController
     public function screen(Request $request)
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
         $topics = OKBTopic::query()
             ->with('creator')

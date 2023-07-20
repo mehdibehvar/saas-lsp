@@ -21,6 +21,7 @@ class SurveyResource extends JsonResource
             'slug' => $this->slug,
             'content' => $this->content,
             'type' => $this->type,
+            'result_display_delay' => $this->result_display_delay,
             'candidates' => CandidateResource::collection($this->whenLoaded('candidates')),
             'items' => SurveyItemResource::collection($this->whenLoaded('itemsSortByOrd')),
         ];

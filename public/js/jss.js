@@ -1087,6 +1087,11 @@ const Utils = {
             error: function (response) {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
+                if (response.responseJSON.data.backUrl != undefined) {
+                    setTimeout(function () {
+                        location.replace(response.responseJSON.data.backUrl);
+                    }, 700);
+                }
                 if (data.action == 'replace') {
                     toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;
