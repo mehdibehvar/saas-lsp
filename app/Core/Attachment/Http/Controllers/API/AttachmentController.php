@@ -19,8 +19,8 @@ class AttachmentController
         $relationData = $validator->only(['entity_type', 'entity_id']);
         HasAttachment::query()->updateOrCreate([
             'attachment_id' => $attachment->id,
-            'entity_type' => $relationData['entity_type'],
-            'entity_id' => $relationData['entity_id'],
+            'entity_type' => $relationData['entity_type'] ?? null,
+            'entity_id' => $relationData['entity_id'] ?? null,
         ]);
 
         return JsonResponse::success('فایل با موفقیت ذخیره شد.');

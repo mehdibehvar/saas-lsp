@@ -1005,13 +1005,12 @@ const Utils = {
 
         if (tag.attr('data-stable') !== 'true') {
             tag.css('opacity', 0.5);
+            tag.addClass('spinner-left');
         }
 
         if (!data._token) {
             data._token = Utils.getCsrfToken();
         }
-
-        tag.addClass('spinner-left');
 
         $.ajax({
             url: route,
