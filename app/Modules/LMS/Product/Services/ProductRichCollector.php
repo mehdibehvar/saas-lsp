@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Product\Services;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -232,7 +233,7 @@ class ProductRichCollector
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, (json_decode($data['with'], true) ?? []), false);
+        ], true, (is_array($data['with']) ? $data['with'] : (json_decode($data['with'], true) ?? [])), false);
 
         foreach ($chapters['items'] as $key => $chapter) {
             $productItemsCount = count($chapter['items']);
@@ -279,7 +280,9 @@ class ProductRichCollector
 
         $reviewFilter = new ReviewFilter();
         $review = $reviewFilter
-            ->with((json_decode($data['with'], true) ?? []))
+            ->with(
+                is_array($data['with']) ? $data['with'] : (json_decode($data['with'], true) ?? [])
+            )
             ->cloneQuery();
 
         if ($data['type'] == ReviewType::ItemReview->value) {
@@ -289,6 +292,15 @@ class ProductRichCollector
         }
 
         $this->data['reviews'] = $review->toArray();
+    }
+
+    public function enrollmentSignalVisited(Request $request, array $data)
+    {
+        $user = UserService::user();
+
+        $enrollment = Enrollment::findByUserAndProduct($user->id, $data['product_id']);
+
+        EnrollmentLog::visited(ProductItem::find($data['product_item_id']), $enrollment, $user, new Ip($request->ip()));
     }
 
     public function result(string $key = null): array
