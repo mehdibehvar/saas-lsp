@@ -1,4 +1,4 @@
-<div class="tab-content active">
+<div class="tab-content {{ !$tab || $tab == 'info' ? 'active' : '' }}">
     <form data-jsc="ajax-form" class="padding-x" data-after-success="refresh" method="post"
           action="{{ isset($workflow) ? route('bpms.workflow.update', $workflow->id) : route('bpms.workflow.store') }}">
         @csrf
@@ -40,7 +40,7 @@
                     <div class="col-lg-6">
                         <div class="input-group">
                             <label>ایجاد کنندگان مجاز</label>
-                            <select name="allowed_initiators[]" id="allowed_initiators" class="select2">
+                            <select name="allowed_initiators[]" multiple id="allowed_initiators" class="select2">
                                 @if(isset($workflow) && $workflow->allowed_initiators && count($workflow->allowed_initiators) > 0)
                                     @foreach($workflow->getAllowedInitiators() as $position)
                                         <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
@@ -48,6 +48,7 @@
                                 @endif
                             </select>
                         </div>
+                        <span class="fs-14 text-secondary">اگر خالی باشد توسط همه قابل ایجاد است.</span>
                     </div>
 
                     <div class="col-lg-6">

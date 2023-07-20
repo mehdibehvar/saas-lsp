@@ -2,6 +2,8 @@
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
+use App\Core\BPMS\Http\Controllers\WorkflowStateController;
+use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
 
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
@@ -26,15 +28,39 @@ Route::prefix('core/bpms/workflow')
             ->can('update', 'workflow')
             ->name('update');
 
-        Route::post('{workflow:id}/variables', [WorkflowController::class, 'storeVariables'])
-            ->can('update', 'workflow')
-            ->name('variables');
-
-        Route::post('{workflow:id}/states', [WorkflowController::class, 'storeStates'])
-            ->can('update', 'workflow')
-            ->name('states');
-
         Route::post('{workflow:id}/delete', [WorkflowController::class, 'delete'])
             ->can('delete', 'workflow')
+            ->name('delete');
+    });
+
+Route::prefix('core/bpms/variable/{workflow:id}')
+    ->name('bpms.variable.')
+    ->group(function () {
+        Route::post('add', [WorkflowVariableController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+
+        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update');
+
+        Route::post('{variable:id}/delete', [WorkflowVariableController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete');
+    });
+
+Route::prefix('core/bpms/state/{workflow:id}')
+    ->name('bpms.state.')
+    ->group(function () {
+        Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
+            ->can('update', 'workflow')
+            ->name('state');
+
+        Route::post('{workflowState:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
+            ->can('update', 'workflow')
+            ->name('update');
+
+        Route::post('{workflowVariable:id}/delete', [WorkflowStateController::class, 'delete'])
+            ->can('update', 'workflow')
             ->name('delete');
     });

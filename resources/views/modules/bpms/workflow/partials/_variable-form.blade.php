@@ -1,0 +1,80 @@
+<form action="{{ isset($variable) ? route('bpms.variable.update', ['workflow' => $workflow->id, 'variable' => $variable->id]) : route('bpms.variable.store', $workflow->id) }}"
+      method="post" data-jsc="ajax-form" data-after-success="refresh">
+    @csrf
+
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="input-group">
+                <label>نوع</label>
+                <select name="type" class="workflow-variable-type">
+                    @foreach(\App\Core\BPMS\Enums\WorkflowVariablesType::cases() as $case)
+                        <option {{ isset($variable) && $variable->type == $case ? 'selected' : '' }}
+                                value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="input-group">
+                <label>عنوان فارسی</label>
+                <input type="text" name="name_fa" value="{{ $variable->name_fa ?? '' }}">
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="input-group">
+                <label>عنوان انگلیسی</label>
+                <input type="text" name="name_en" class="ltr" value="{{ $variable->name_en ?? '' }}">
+            </div>
+        </div>
+
+        <div class="col-12 select-choices {{ !isset($variable) || !$variable->type->isSelect() ? 'd-none' : '' }}">
+            <div class="textarea">
+                <label>موارد قابل انتخاب (هر آیتم در یک خط)</label>
+                <textarea name="payload[choices]" rows="2"
+                          class="ltr">{!! isset($variable->payload['choices']) && is_array($variable->payload['choices']) && count($variable->payload['choices']) > 0 ? implode(PHP_EOL, $variable->payload['choices']) : '' !!}</textarea>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-12">
+            <p>اعتبار سنجی</p>
+            <div class="textarea">
+                <textarea name="validation" rows="2" class="ltr">{!! $variable->validation ?? '' !!}</textarea>
+            </div>
+            <div class="fs-12 text-warning">required|fullname|numeric|in:1,2|email|mobile|string|datetime
+            </div>
+        </div>
+
+        <div class="col-md-6 col-12">
+            <p>توضیحات</p>
+            <div class="textarea">
+                <textarea name="description" rows="2">{!! $variable->description ?? '' !!}</textarea>
+            </div>
+        </div>
+
+        <div class="col-12 d-flex">
+            <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
+        </div>
+    </div>
+</form>
+
+@push('scripts')
+    <script>
+        $(document).ready(function () {
+            if($('.workflow-variable-type').val() == 'select') {
+                $('.workflow-variable-type').closest('form').find('.select-choices').removeClass('d-none')
+            }
+        })
+        $(document).on('change', '.workflow-variable-type', function () {
+            let _this = $(this),
+                form = _this.closest('form')
+
+            if(_this.val() == 'select') {
+                form.find('.select-choices').removeClass('d-none')
+            }else {
+                form.find('.select-choices').addClass('d-none')
+            }
+        })
+    </script>
+@endpush

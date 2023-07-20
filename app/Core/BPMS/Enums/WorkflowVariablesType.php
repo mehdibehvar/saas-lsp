@@ -13,6 +13,11 @@ enum WorkflowVariablesType: string
     case File = 'file';
     case Datetime = 'datetime';
 
+    public function isSelect()
+    {
+        return $this == self::Select;
+    }
+
     public function toPersian()
     {
         return match ($this) {

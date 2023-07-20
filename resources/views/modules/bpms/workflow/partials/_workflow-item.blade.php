@@ -6,6 +6,7 @@
                 <small class="subtitle">{{ $workflow->name_en }}</small>
             </div>
         </div>
+        <div class="list-col sm fs-13">{{ $workflow->type->toPersian() }}</div>
 
         <div class="d-flex align-items-center">
             <a href="{{ route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

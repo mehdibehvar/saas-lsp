@@ -20,7 +20,7 @@ return new class extends Migration {
 
             $table->string('name_en', 256);
             $table->string('name_fa', 512);
-            $table->string('description', 2048);
+            $table->string('description', 2048)->nullable();
             $table->string('validation', 256);
 
             $table->enum('type', array_column(WorkflowVariablesType::cases(), 'value'));

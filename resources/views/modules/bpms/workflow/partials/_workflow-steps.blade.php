@@ -1,4 +1,4 @@
-<div class="tab-content">
+<div class="tab-content {{ $tab == 'states' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
         @else

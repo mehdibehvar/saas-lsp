@@ -5,15 +5,16 @@
     <div class="dash-content">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
+                @php($tab = request('tab'))
+                <div class="item {{ !$tab || $tab == 'info' ? 'active' : '' }}">
                     <i class="icon si-info-r"></i>
                     <span class="title">اطلاعات فرایند</span>
                 </div>
-                <div class="item">
+                <div class="item {{ $tab == 'variables' ? 'active' : '' }}">
                     <i class="icon si-file-invoice-r"></i>
                     <span class="title">متغییر های فرآیند</span>
                 </div>
-                <div class="item">
+                <div class="item {{ $tab == 'states' ? 'active' : '' }}">
                     <i class="icon si-list-ordered-2-r"></i>
                     <span class="title">مراحل فرآیند</span>
                 </div>
@@ -25,6 +26,10 @@
 
         </section>
     </div>
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
 @endsection
 
 @push('scripts')

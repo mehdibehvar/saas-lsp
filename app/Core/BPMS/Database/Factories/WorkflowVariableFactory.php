@@ -19,7 +19,7 @@ class WorkflowVariableFactory extends Factory
             'type' => $this->faker->randomElement(WorkflowVariablesType::cases())->value,
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),
-            'description' => $this->faker->realText(rand(250, 350)),
+            'description' => $fakerFa->realText(rand(250, 350)),
             'is_key' => $isKey = rand(0,1),
             'validation' => $isKey ? 'required' : 'nullable',
         ];
