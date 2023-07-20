@@ -27,7 +27,7 @@ class ProductItemCommentDataMigrator extends Command
         $progressBar->start($commentsCount);
         $this->info("\n");
 
-//        $this->startMigration($progressBar);
+        $this->startMigration($progressBar);
         $this->addAvgReviewToProducts();
 
         $progressBar->finish();
