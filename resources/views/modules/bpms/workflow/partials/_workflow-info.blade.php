@@ -48,7 +48,7 @@
                                 @endif
                             </select>
                         </div>
-                        <span class="fs-14 text-secondary">اگر خالی باشد توسط همه قابل ایجاد است.</span>
+                        <span class="fs-14 text-secondary-50">اگر خالی باشد توسط همه قابل ایجاد است.</span>
                     </div>
 
                     <div class="col-lg-6">
