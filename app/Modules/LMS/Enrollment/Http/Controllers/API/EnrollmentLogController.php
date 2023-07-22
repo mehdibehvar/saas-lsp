@@ -132,19 +132,23 @@ class EnrollmentLogController extends Controller
             ->first();
 
         if ($latestLog->productItem->type == ProductItemType::Chapter) {
+            $nextItemOfChapter = ProductItem::query()
+                ->where('parent_id', $latestLog->productItem->id)
+                ->orderBy('order')
+                ->first();
+
             return JsonResponse::success('', [
                 'chapter_id' => $latestLog->productItem->id,
-                'item_id' => ProductItem::query()
-                    ->where('parent_id', $latestLog->productItem->id)
-                    ->orderBy('order')
-                    ->first(),
+                'item_id' => $nextItemOfChapter,
             ]);
         }
 
+        $productItemChapter = ProductItem::query()
+            ->where('parent_id', $latestLog->productItem->parent_id)
+            ->first();
+
         return JsonResponse::success('', [
-            'chapter_id' => ProductItem::query()
-                ->where('parent_id', $latestLog->productItem->parent_id)
-                ->first(),
+            'chapter_id' => $productItemChapter,
             'item_id' => $latestLog->productItem,
         ]);
     }
