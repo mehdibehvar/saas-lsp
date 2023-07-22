@@ -17,6 +17,7 @@ use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostDeleted;
 use App\Modules\CMS\Events\PostPublished;
 use App\Modules\CMS\Events\PostUpdated;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -149,7 +150,7 @@ class PostController extends Controller
             ->where('cms_hooks.deleted_at', null)
             ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
             ->whereIn('termmables.term_id', $postTerms)
-            ->where('termmables.entity_type', Hook::class)
+            ->where('termmables.entity_type', 'cms_hooks')
             ->groupBy('cms_hooks.id')
             ->orderBy('created_at', 'DESC')
             ->get();
@@ -162,7 +163,6 @@ class PostController extends Controller
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-        // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
 
         $this->prepareTerms(TermType::Category, $updatePostDTO->getCategories(), $updatePostDTO->getMainCategory());
@@ -185,6 +185,11 @@ class PostController extends Controller
             $post->attachments()->attach($attachmentThumbnail);
         }
 
+        $published_at = $post->published_at;
+        if ($post->status->value != PostStatus::Published->value and $request->get('status') == PostStatus::Published->value) {
+            $published_at = now();
+            event(new PostPublished($post));
+        }
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
             $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
             $returnHtml = ['html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>$text</div>"];
@@ -193,7 +198,10 @@ class PostController extends Controller
         $post->update(
             array_merge(
                 $request->all(),
-                ['thumbnail' => $thumbnailFullUrl ?? $post->thumbnail]
+                [
+                    'thumbnail' => $thumbnailFullUrl ?? $post->thumbnail,
+                    'published_at' => $published_at
+                ]
             )
         );
 
@@ -205,9 +213,6 @@ class PostController extends Controller
 
         event(new PostUpdated($post));
 
-        if ($post->status->value == 'published') event(new PostPublished($post));
-
-        // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);
     }
 
@@ -231,9 +236,8 @@ class PostController extends Controller
 
     public function featuredPost(Request $request, Post $post)
     {
-        $meta = json_decode($post->meta, true);
-        $meta['is_featured'] = $request->get('is_featured');
-        $post->update(['meta' => json_encode($meta)]);
+        $meta['is_featured'] = filter_var($request->get('is_featured') ?? false, FILTER_VALIDATE_BOOLEAN);
+        $post->update(['meta' => $meta]);
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 

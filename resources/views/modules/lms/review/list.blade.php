@@ -24,4 +24,34 @@
     @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
+    @include('Script::select2')
+
+    <script>
+        $(document).ready(function () {
+            $('#users_list').select2({
+                ajax: {
+                    url: '<?= route('api.users.list') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.real_name + " - " + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
 @endsection
+

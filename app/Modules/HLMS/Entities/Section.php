@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Quiz\Traits\HasQuiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\SectionFactory;
@@ -32,7 +33,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Section extends Model
 {
-    use HasFactory, SoftDeletes, HasQuiz;
+    use HasFactory, SoftDeletes, HasQuiz, HasAttachment;
 
     protected $table = 'hlms_sections';
 

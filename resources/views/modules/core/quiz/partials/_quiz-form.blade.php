@@ -2,9 +2,9 @@
       action="{{ route('core.quiz.update', $quiz->getKey()) }}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}">
-    <input type="hidden" name="et" value="{{ $quiz->entity_type }}">
-    <input type="hidden" name="ei" value="{{ $quiz->entity_id }}">
+           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id]) }}">
+    <input type="hidden" name="entity_type" value="{{ $quiz->entity_type }}">
+    <input type="hidden" name="entity_id" value="{{ $quiz->entity_id }}">
     <input type="hidden" name="is_wrapper" value="{{ $quiz->is_wrapper }}">
 
     <div class="row mt-2 mb-3 align-items-center">

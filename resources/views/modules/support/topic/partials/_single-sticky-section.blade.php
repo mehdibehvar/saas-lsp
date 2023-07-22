@@ -15,13 +15,17 @@
 
         <section class="padding">
             <div class="section-cta">
-                @if($topic->entity)
-                    @php($modelData = config('support.model_map.'.$topic->entity->getTable()))
-                    <a href="{{ route($modelData['route'], $topic->entity->id) }}" class="video">
+                @php($modelData = config('support.model_map'))
+                @if($topic->entity && isset($modelData[$topic->entity->getTable()]))
+                    @php($entityData = $modelData[$topic->entity->getTable()])
+                    <a href="{{ isset($entityData['route']) ? route($entityData['route'], $topic->entity->id) : '' }}"
+                       class="video">
                         <i class="icon xl si-play-circle"></i>
                         <div class="text">
                             <span class="t-title md">مشاهده جلسه</span>
-                            <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$modelData['property']} }}</span>
+                            @if(isset($entityData['property']))
+                                <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$entityData['property']} }}</span>
+                            @endif
                         </div>
                     </a>
                 @else

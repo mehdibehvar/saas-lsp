@@ -19,6 +19,7 @@ class CourseSeeder extends Seeder
             'teachers' => [],
             'price' => 3000000,
             'status' => CourseStatus::Active->value,
+            'is_sequential' => 1,
         ]);
     }
 }

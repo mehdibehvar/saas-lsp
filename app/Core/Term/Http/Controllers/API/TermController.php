@@ -6,6 +6,7 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
 use App\Http\Controllers\Controller;
+use App\Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
 
 class TermController extends Controller
@@ -14,7 +15,6 @@ class TermController extends Controller
     {
         $apiDto = APIDTO::fromRequest($request);
         $termsFilter = (new TermFilter())
-            ->withCount('posts')
             ->byType($request->get('type'))
             ->byModule($request->get('module'));
 
@@ -25,6 +25,10 @@ class TermController extends Controller
         }
 
         $terms = $terms->get($apiDto->getColumns());
+
+        $terms->each(function ($term){
+            $term->posts_count = $term->posts()->where('status', PostStatus::Published)->count();
+        });
 
         return JsonResponse::success('', $terms->toArray());
     }

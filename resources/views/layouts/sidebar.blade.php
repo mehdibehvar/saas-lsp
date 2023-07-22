@@ -5,7 +5,7 @@
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
         @php($item = modules($menuTitle))
-        @if($menuTitle == 'platform' and \App\Core\User\Facades\UserService::user()->email != 'god@loghman.solutions')
+        @if($menuTitle == 'platform' and !user_has_position('platform_owner'))
             @continue
         @endif
         <div
@@ -15,12 +15,12 @@
                                 request()->get('menu') == ($menuTitle ?? '') ||
                                 ($item && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
-            {{--            @if(isset($subMenus[0]['module']))--}}
+{{--                        @if(isset($subMenus[0]['module']))--}}
             @if(has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
 
                 <div class="label">
                     <i class="icon {{ FAKER('icon').'-r' }}"></i>
-                    <span class="text"><?=$item->name_fa?></span>
+                    <span class="text"><?= $item->name_fa ?></span>
                 </div>
 
                 @foreach($subMenus as $menu)
@@ -32,7 +32,7 @@
                         @if(is_null(modules($menu['sub_module'])) || ! modules($menu['sub_module'])->is_active)
                             @continue;
                         @endif
-                    @endif
+                    @endisset
 
                     @isset($menu['min_access'])
                         @if(! has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle))
@@ -49,7 +49,7 @@
                            class="active"
                         @endif ><i
                             class="icon <?=$menu['icon'] ?>"></i>
-                        <span class="text"><?=$menu['title']?></span>
+                        <span class="text"><?= $menu['title'] ?></span>
                     </a>
                 @endforeach
 

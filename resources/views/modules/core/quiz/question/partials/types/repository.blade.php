@@ -1,5 +1,7 @@
 <div class="col-12">
-    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+        <textarea name="question" class="editor" placeholder="متن سوال"
+                  data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
+                  data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
 
 <div class="col-lg-6 col-12">

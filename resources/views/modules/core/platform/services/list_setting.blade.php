@@ -12,25 +12,37 @@
                 <div class="tab item active">
                     <i class="icon si-comment-text"></i>
                     <div class="text">
-                        <span class="title">سرویس دهنده پیامک</span>
+                        <span class="title">پیامک</span>
                     </div>
                 </div>
                 <div class="tab item">
                     <i class="icon si-email"></i>
                     <div class="text">
-                        <span class="title">سرویس دهنده ایمیل</span>
+                        <span class="title">ایمیل</span>
                     </div>
                 </div>
                 <div class="tab item">
-                    <i class="icon si-link-1-r"></i>
+                    <i class="icon si-video-library"></i>
                     <div class="text">
-                        <span class="title">کوتاه کننده لینک</span>
+                        <span class="title">استریم ویدیو</span>
+                    </div>
+                </div>
+                <div class="tab item">
+                    <i class="icon si-cut"></i>
+                    <div class="text">
+                        <span class="title">لینک شورتنر</span>
                     </div>
                 </div>
                 <div class="tab item">
                     <i class="icon si-bug"></i>
                     <div class="text">
                         <span class="title">سنتری</span>
+                    </div>
+                </div>
+                <div class="tab item">
+                    <i class="icon si-elements-2"></i>
+                    <div class="text">
+                        <span class="title">کلاینت‌ها</span>
                     </div>
                 </div>
             </div>
@@ -49,6 +61,12 @@
             <div class="content padding tab-content">
                 @relativeInclude('partials._settings_render', [
                     'module' => $module,
+                    'settings' => $videoStreamingSettings
+                ])
+            </div>
+            <div class="content padding tab-content">
+                @relativeInclude('partials._settings_render', [
+                    'module' => $module,
                     'settings' => $linkShortenerSettings
                 ])
             </div>
@@ -56,6 +74,12 @@
                 @relativeInclude('partials._settings_render', [
                     'module' => $module,
                     'settings' => $sentrySettings
+                ])
+            </div>
+            <div class="content padding tab-content">
+                @relativeInclude('partials._settings_render', [
+                    'module' => $module,
+                    'settings' => $clientSettings
                 ])
             </div>
         </section>

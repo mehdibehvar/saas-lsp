@@ -32,7 +32,7 @@
 
     <div class="col-12 mb-5">
         <label for="value">اطلاعات ورود به درگاه (هر آیتم را در یک خط و مقادیر را با : از هم جدا کنید)</label>
-        <textarea name="auth_info" id="auth_info" class="ltr">{!! isset($gateway) ? $gateway->serializeAuthInfo() : '' !!}</textarea>
+        <textarea name="auth_info" id="auth_info" class="ltr">{!! isset($gateway->auth_info) ? $gateway->auth_info->serialize() : '' !!}</textarea>
     </div>
 
     <div class="col-sm-8">

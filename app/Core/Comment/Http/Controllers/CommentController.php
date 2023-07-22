@@ -34,7 +34,7 @@ class CommentController extends Controller
 
         $commentsCount = Comment::groupBy('status')->select('status', DB::raw('count(*) as total'));
         if (!empty($request->get('et')))
-            $commentsCount->where('entity_type', 'LIKE', '%Post');
+            $commentsCount->where('entity_type', 'LIKE', $request->get('et'));
         if (!empty($request->get('ei')))
             $commentsCount->where('entity_id', $request->get('ei'));
         $commentsCount = $commentsCount->get();
@@ -53,7 +53,7 @@ class CommentController extends Controller
         $comment = Comment::create(
             array_merge($request->all(), [
                 'entity_id' => $request->get('ei'),
-                'entity_type' => modules($request->get('et'))->namespace
+                'entity_type' => $request->get('et')
             ])
         );
 
@@ -69,7 +69,7 @@ class CommentController extends Controller
 
         event(new CommentUpdated($comment));
 
-        if ($comment->status == 'approved') return event(new CommentApproved($comment));
+        if ($comment->status == 'approved') event(new CommentApproved($comment));
 
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

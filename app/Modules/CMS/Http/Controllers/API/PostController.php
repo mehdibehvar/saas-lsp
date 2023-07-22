@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
@@ -46,25 +47,31 @@ class PostController extends Controller
             return JsonResponse::notFound('');
         }
 
+        RelatedEntitiesService::update($post);
+
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => '']);
     }
 
     public function param(Request $request)
     {
+        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category', 'is_featured', 'route', 'type', 'status']) ?? [];
+        $customParams = $request->get('custom_params');
+        $columns = $customParams[0]['columns'] ?? ['*'];
         $posts = (new PostFilter())
-            ->with($request->get('with') ?? [])
+            ->with(($request->get('with') ?? []))
             ->byCategory($request->get('by_category'))
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category']) ?? []);
+            ->isFeatured($request->get('is_featured'))
+            ->byType($request->get('type'))
+            ->byStatus($request->get('status'))
+            ->queryParams($exceptsColumns);
 
         if ($request->has('order-by')) {
             $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
         }
-        $customParams = $request->get('custom_params');
-        $columns = $customParams['columns'] ?? ['*'];
 
         if ($request->has('count') and is_numeric($request->get('count'))) {
-            $posts = $posts->take($request->get('count'))->get();
+            $posts = $posts->take($request->get('count'))->get($columns);
         } else {
             $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }

@@ -4,6 +4,9 @@ namespace App\Core\Providers;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
+use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
+use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
@@ -17,6 +20,7 @@ use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
@@ -34,8 +38,6 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
-        // TODO: Fix bug in module:persist-to-table
-//        $this->app->register(MorphMapServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
@@ -44,8 +46,9 @@ class CoreServiceProvider extends ServiceProvider
 
     public function boot()
     {
+        $this->enforceMorphMap();
         $this->LoadMigrations();
-        $this->commands(FetchEvents::class);
+        $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
@@ -53,6 +56,11 @@ class CoreServiceProvider extends ServiceProvider
         Blade::component('theme-changer', ThemeChanger::class);
         Blade::component('quickbar-links', QuickbarLinks::class);
         Blade::component('user-participate-quiz-form', UserParticipateQuizForm::class);
+    }
+
+    private function enforceMorphMap()
+    {
+        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 
     private function registerConfigs(): void
@@ -84,16 +92,19 @@ class CoreServiceProvider extends ServiceProvider
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
+            'Platform/EntitiesMap/Database/Migrations',
             'Platform/Icon/Database/Migrations',
             'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',
+            'Announcement/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
             'Attribute/Database/Migrations',
             'Quiz/Database/Migrations',
             'GalleryImage/Database/Migrations',
             'Bookmark/Database/Migrations',
-            'BPMS/Shared/Database/Migrations'
+            'BPMS/Shared/Database/Migrations',
+            'RelatedEntity/Database/Migrations'
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

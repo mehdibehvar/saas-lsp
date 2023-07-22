@@ -7,13 +7,17 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @property-read integer $id
@@ -22,22 +26,23 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name_en
  * @property string $name_fa
  * @property string $description
- * @property array $teachers
  * @property integer $price
  * @property CourseStatus $status
  * @property boolean $is_sequential
+ *
+ * @property array $teachers
+ * @property array $payload
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read User $creator
  * @property-read Collection|Module[] $modules
- * @property-read Collection|Subscription[] $subscriptions
- * @property-read Collection|UserSection[] $userSections
+ * @property-read Collection|UserSection[] $logs
  */
 class Course extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasEnrollment;
 
     protected $table = 'hlms_courses';
 
@@ -47,6 +52,7 @@ class Course extends Model
         'is_active' => 'boolean',
         'is_sequential' => 'boolean',
         'teachers' => 'array',
+        'payload' => 'array',
         'status' => CourseStatus::class,
     ];
 
@@ -78,6 +84,22 @@ class Course extends Model
         );
     }
 
+    public function getTotalSectionsCount()
+    {
+        if (isset($this->relations['total_sections_count']) && $this->relations['total_sections_count']) {
+            return $this->relations['total_sections_count'];
+        }
+
+        $this->relations['total_sections_count'] = Section::query()
+            ->whereHas('lesson', function (Builder $query) {
+                $query->whereHas('module', function (Builder $query) {
+                    $query->where('course_id', '=', $this->id);
+                });
+            })->count();
+
+        return $this->relations['total_sections_count'];
+    }
+
     public function isCompleted($logs): bool
     {
         foreach ($this->modules as $module) {
@@ -89,18 +111,50 @@ class Course extends Model
         return true;
     }
 
-    public function getRouteKeyName()
+    public function firstLesson(): ?Lesson
     {
-        return request()->routeIs([
-            'hlms.show', 'hlms.completedSection',
-            'hlms.toShow', 'hlms.show.bookmarks',
-            'hlms.completed'
-        ]) ? 'slug' : 'id';
+        /* @var ?Module $module */
+        $module = $this->modules()->first();
+
+        return $module?->lessons()->first();
     }
 
-    public function isUserSubscribe(int $userId)
+    public function averageEnrollmentProgress()
     {
-        return in_array($userId, $this->activeSubscriptions()->pluck('user_id')->toArray());
+        $totalSections = $this->getTotalSectionsCount();
+        if ($totalSections == 0) {
+            return 0;
+        }
+        $usersStats = DB::select("SELECT COUNT(*) as count, user_id FROM `hlms_user_sections` where course_id = $this->id and completed_at is not null GROUP BY user_id");
+        $countCompletedSections = array_column($usersStats, 'count');
+        $countCompletedSections = array_filter($countCompletedSections);
+        $averageCompletedSections = count($countCompletedSections) > 0 ? array_sum($countCompletedSections) / count($countCompletedSections) : 0;
+
+        return ceil(($averageCompletedSections * 100) / $totalSections);
+    }
+
+    public function userProgress(int $userId)
+    {
+        $totalSections = $this->getTotalSectionsCount();
+        if ($totalSections == 0) {
+            return 0;
+        }
+        $completedSections = UserSection::query()
+            ->where('user_id', '=', $userId)
+            ->where('course_id', '=', $this->id)
+            ->whereNotNull('completed_at')
+            ->count();
+
+        return $totalSections > 0 ? ceil(($completedSections * 100) / $totalSections) : 0;
+    }
+
+    public function loadUserLogs(int $userId)
+    {
+        $this->loadMissing([
+            'logs' => function ($query) use ($userId) {
+                $query->where('user_id', '=', $userId);
+            }
+        ]);
     }
 
     public function loadActiveRelations()
@@ -115,6 +169,9 @@ class Course extends Model
             'modules.lessons.sections' => function ($query) {
                 $query->where('is_active', '=', 1);
             },
+            'logs' => function ($query) {
+                $query->where('user_id', '=', UserService::userId());
+            }
         ]);
     }
 
@@ -143,29 +200,13 @@ class Course extends Model
             ->orderBy('order');
     }
 
-    public function subscriptions(): HasMany
-    {
-        return $this->hasMany(Subscription::class, 'course_id');
-    }
-
-    public function activeSubscriptions(): HasMany
-    {
-        return $this->hasMany(Subscription::class, 'course_id')
-            ->where('is_active', '=', 1)
-            ->where(function (Builder $query) {
-                $query->whereNull('expires_at')
-                    ->orWhereDate('expires_at', '>=', now());
-            });
-    }
-
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function userSections(): HasMany
+    public function logs(): HasMany
     {
-        return $this->hasMany(UserSection::class, 'course_id')
-            ->where('user_id', '=', UserService::userId());
+        return $this->hasMany(UserSection::class, 'course_id');
     }
 }

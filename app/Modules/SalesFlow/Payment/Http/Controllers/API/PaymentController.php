@@ -41,12 +41,12 @@ class PaymentController
 
         try {
             $response = Payment::via($gateway->driver)
-                ->config($gateway->auth_info)
+                ->config($gateway->auth_info->data)
                 ->callbackUrl($callbackUrl)
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
-                ->pay()->render();
+                ->pay()->jsonSerialize();
 
-            return JsonResponse::success('', ['html' => $response]);
+            return JsonResponse::success('', $response);
         } catch (Exception $e) {
             return JsonResponse::unprocessableEntity('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
         }
@@ -58,7 +58,7 @@ class PaymentController
         $gateway = $payment->gateway;
         try {
             $receipt = Payment::via($gateway->driver)
-                ->config($gateway->auth_info)
+                ->config($gateway->auth_info->data)
                 ->amount($payment->amount)
                 ->transactionId($payment->transaction_id)
                 ->verify();

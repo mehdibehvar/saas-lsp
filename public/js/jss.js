@@ -156,10 +156,10 @@ $(document).ready(function ($) {
         e.preventDefault();
 
         let parent = $(this).closest("[data-jsc=tabs]");
-        parent.find('.item').removeClass('active');
+        parent.find('> * > .item').removeClass('active');
         $(this).addClass('active');
-        parent.find(".tab-content").removeClass('active');
-        parent.find(".tab-content:eq(" + $(this).index() + ")").addClass('active');
+        parent.find("> .tab-content").removeClass('active');
+        parent.find("> .tab-content:eq(" + $(this).index() + ")").addClass('active');
     });
 
     // Modal
@@ -280,6 +280,13 @@ $(document).ready(function ($) {
 
         _this.closest('.accordion').toggleClass('expanded');
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+
+    $(document).on('click', '.classic-accordions .classic-accordion .header', function () {
+        let _this = $(this);
+
+        _this.closest('.classic-accordion').toggleClass('expanded');
+        $('.classic-accordions .classic-accordion').not(_this.closest('.classic-accordion')).removeClass('expanded');
     });
 
     $(document).on('click', '[data-jsc=checked-all]', function (e) {
@@ -998,13 +1005,12 @@ const Utils = {
 
         if (tag.attr('data-stable') !== 'true') {
             tag.css('opacity', 0.5);
+            tag.addClass('spinner-left');
         }
 
         if (!data._token) {
             data._token = Utils.getCsrfToken();
         }
-
-        tag.addClass('spinner-left');
 
         $.ajax({
             url: route,
@@ -1080,6 +1086,11 @@ const Utils = {
             error: function (response) {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
+                if (response.responseJSON.data.backUrl != undefined) {
+                    setTimeout(function () {
+                        location.replace(response.responseJSON.data.backUrl);
+                    }, 700);
+                }
                 if (data.action == 'replace') {
                     toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;

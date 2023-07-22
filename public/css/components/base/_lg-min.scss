@@ -1,0 +1,15 @@
+.dash{
+    &-base{
+        &.sidebar-expanded{
+            .dash-sidebar{
+                width: 0 !important;
+                padding-right: 0;
+                padding-left: 1px;
+                opacity: 0;
+                .accordion{
+                    width: 0;
+                }
+            }
+        }
+    }
+}

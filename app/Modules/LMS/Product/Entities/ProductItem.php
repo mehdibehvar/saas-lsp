@@ -86,6 +86,24 @@ class ProductItem extends Model
             throw ProductItemApplicationException::duplicateVideo();
         }
         $this->attachments()->save($attachment);
+
+        /*Updating item attachment_duration_sum*/
+        $payload = json_decode($this->attributes['payload'], true);
+        $payload['attachment_duration_sum'] = $this->attachments()->sum('duration');
+        $this->attributes['payload'] = json_encode($payload);
+        $this->save();
+
+        /*Updating chapter attachment_duration_sum*/
+        $chapter = $this->parent;
+        $parentPayload = json_decode($chapter->payload, true);
+
+        $parentChildrenIds = ProductItem::where('parent_id', $chapter->id)->pluck('id')->toArray();
+        $attachmentsIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', 'lms_product_items')->whereIn('entity_id', $parentChildrenIds)->pluck('attachment_id')->toArray();
+        $parentPayload['attachment_duration_sum'] = Attachment::findMany($attachmentsIds)->sum('duration');
+
+        $chapter->update([
+            'payload' => json_encode($parentPayload),
+        ]);
     }
 
     public function hasMainVideo(): bool

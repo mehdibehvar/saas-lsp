@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -11,7 +12,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
-use Creativeorange\Gravatar\Facades\Gravatar;
+use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -28,12 +29,13 @@ class Post extends Model
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
-    protected $guarded = [];
     protected $casts = [
         'seo' => 'array',
         'type' => PostType::class,
-        'status' => PostStatus::class
+        'status' => PostStatus::class,
+        'meta' => 'array',
     ];
+
     protected $fillable = [
         'slug',
         'type',
@@ -49,7 +51,8 @@ class Post extends Model
         'note',
         'deadline',
         'persona_ids',
-        'creator_id'
+        'creator_id',
+        'published_at',
     ];
 
     protected static function newFactory()
@@ -84,6 +87,8 @@ class Post extends Model
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
+//            ->where('status', CommentStatus::Approved->value)
+//            ->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
@@ -100,6 +105,15 @@ class Post extends Model
     public function getRatesAttribute()
     {
         return $this->getMetaAsArray()['rates'] ?? 0;
+    }
+
+    public function setRatesAttribute($value)
+    {
+        $meta = $this->getMetaAsArray();
+
+        $meta['rates'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
     }
 
     public function getLikesAttribute()
@@ -158,15 +172,35 @@ class Post extends Model
 
     public function getCommentsWithChildrenAttribute()
     {
-        $parents = $this->comments->where('parent_id', null);
+        $parents = $this->comments()
+            ->orderByDesc('created_at')
+            ->where('status', CommentStatus::Approved->value)
+            ->where('parent_id', null)
+            ->get();
         return $this->findChildren($parents);
     }
 
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
-            $comment->avatar_url = asset('img/gravatar.jpeg');
-            $children = $this->comments->where('parent_id', $comment->id);
+            $user = User::findByEmail($comment->author_email);
+            if (!is_null($user)) {
+                $comment->avatar_url = $user->avatar_url;
+            } else {
+                $comment->avatar_url = asset('img/gravatar.jpeg');
+            }
+
+            $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
+            if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
+                $comment->from_support = true;
+            } else {
+                $comment->from_support = false;
+            }
+            $children = $this->comments()
+                ->orderBy('id')
+                ->where('status', CommentStatus::Approved->value)
+                ->where('parent_id', $comment->id)
+                ->get();
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });
@@ -188,7 +222,7 @@ class Post extends Model
             AttachmentType::VIDEO,
             AttachmentType::IMAGE,
             AttachmentType::ATTACHMENT,
-        ])->toBase()->latest()->get();
+        ])->toBase()->get();
         return $attachments->groupBy('type');
     }
 

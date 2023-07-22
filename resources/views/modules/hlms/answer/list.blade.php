@@ -128,7 +128,7 @@
 
             $('select[name=question]').select2({
                 ajax: {
-                    url: '{{ route('core.quiz.question.getForSelect', ['et' => 'Section']) }}',
+                    url: '{{ route('core.quiz.question.getForSelect', ['et' => ' hlms_sections']) }}',
                     dataType: 'json',
                     data: function (params) {
                         return {

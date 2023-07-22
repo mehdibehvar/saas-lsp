@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -36,12 +37,14 @@ class CouponController extends Controller
             $cart->coupon_id = $coupon->id;
             $cart->save();
         } elseif(! $coupon->isEmptyApplicableEntities()) {
+            $map = EntitiesMap::allTableName();
             foreach ($coupon->applicable_entities as $table => $ids) {
-                if (!$ids || ! isset(Coupon::$tableEntityMap[$table])) {
+                if (!$ids || ! in_array($table, $map)) {
                     continue;
                 }
 
-                $cart->items()->where('entity_type', '=', Coupon::$tableEntityMap[$table])
+                $cart->items()
+                    ->where('entity_type', '=', $table)
                     ->whereIn('entity_id', $ids)
                     ->update(['coupon_id' => $coupon->id]);
             }

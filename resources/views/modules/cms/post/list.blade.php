@@ -37,12 +37,12 @@
                                 <span>({{ $allPostsCount->sum() }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'draft') current
-                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'draft']) }}">
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'draft']) }}">
                                 پیش‌نویس
                                 <span>({{ $postsCount['draft'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'pending') current
-                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
                                 در انتظار تایید
                                 <span>({{ $postsCount['pending'] ?? '۰' }})</span>
                             </a>
@@ -57,12 +57,12 @@
                                 <span>({{ $postsCount['published'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'archived') current
-                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'archived']) }}">
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'archived']) }}">
                                 آرشیو‌شده
                                 <span>({{ $postsCount['archived'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'trash') current
-                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
                                 زباله‌دان
                                 <span>({{ $postsCount['trash'] ?? '۰' }})</span>
                             </a>
@@ -79,15 +79,6 @@
                     </div>
                     <div class="col-6 d-flex d-md-none me-auto ltr">
                         <button class="btn-circle sm si-filter-2 filter-btn"></button>
-                    </div>
-                    <div class="col-xl-2 col-lg-3 col-sm-6 col-9 d-none d-md-flex filter-content">
-                        <select name="" id="" class="sm">
-                            <option value="-1">کارهای دسته‌جمعی</option>
-                            <option value="delete">پاک کردن</option>
-                        </select>
-                    </div>
-                    <div class="col-xl-1 col-lg-3 col-sm-6 col-3 d-none d-md-flex filter-content">
-                        <button class="w-100 sm btn-outline-danger">اجرا</button>
                     </div>
                     <form action="{{ request()->fullUrl() }}" method="get"
                           class="col-xl-4 col-md-4 col-6 d-none d-md-flex filter-content">
@@ -112,7 +103,6 @@
                     <div class="col overflow-x-scroll px-0">
                         <div class="list-row head">
                             <div class="content align-items-center">
-                                <input type="checkbox" name="" class="ms-4">
                                 <div class="list-col flex-grow-1">
                                     <span class="title">عنوان</span>
                                 </div>

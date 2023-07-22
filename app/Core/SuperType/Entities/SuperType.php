@@ -14,7 +14,7 @@ use App\Core\SuperType\Database\Factories\SuperTypeFactory;
  * @property int $creator_id
  * @property string $name_en
  * @property string $name_fa
- * @property string $entity
+ * @property string $entity_type
  * @property string $description
  * @property json $payload
  * @property Carbon $created_at
@@ -36,7 +36,7 @@ class SuperType extends Model
 
     public static function lms()
     {
-        return self::where('entity', Product::class)->get();
+        return self::where('entity_type', 'lms_products')->get();
     }
 
     public static function newFactory()
@@ -47,12 +47,5 @@ class SuperType extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
-    }
-
-    public function getEntityNameAttribute()
-    {
-        $map = config('superType.model_map', []);
-
-        return array_search($this->entity, $map);
     }
 }

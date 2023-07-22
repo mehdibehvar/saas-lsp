@@ -33,7 +33,9 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <textarea class="mini-editor" name="content">{!! $survey->content !!}</textarea>
+                                    <textarea class="mini-editor"
+                                              data-et="{{ $survey->getMorphClass() }}" data-ei="{{ $survey->id }}"
+                                              name="content">{!! $survey->content !!}</textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>

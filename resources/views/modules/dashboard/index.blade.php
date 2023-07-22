@@ -3,13 +3,20 @@
 @section('title', 'داشبورد')
 
 @section('breadcrumb')
-    @include('layouts.partials._dashboard-menu')
+    @component('Component::breadcrumbs', ['withoutDashboard'=>true])
+        @slot('items', ['داشبورد'])
+    @endcomponent
+@endsection
+@section('header')
+    <link rel="stylesheet" href="{{ asset('css/custom/hlms/style.min.css') }}">
 @endsection
 
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
-            <x-widget-list/>
+            @foreach($widgets as $widget)
+                <x-dynamic-component :component="$widget"/>
+            @endforeach
 
             @if(auth()->user()->hasPosition('platform_owner'))
                 <div class="card-add-section justify-content-center py-5"
@@ -21,11 +28,11 @@
     </div>
 @endsection
 
-@if(auth()->user()->hasPosition('platform_owner'))
-    @section('modals')
+@section('modals')
+    @if(auth()->user()->hasPosition('platform_owner'))
         <x-widget-manager/>
-    @endsection
-@endif
+    @endif
+@endsection
 
 @section('footer')
     @include('Script::date-picker')

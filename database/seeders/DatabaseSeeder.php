@@ -11,6 +11,7 @@ use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
+use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
 use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
@@ -28,6 +29,7 @@ use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\Marketing\Database\Seeders\MarketingDatabaseSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
+use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
 use App\Modules\Survey\Database\Seeders\SurveySeeder;
@@ -47,6 +49,7 @@ class DatabaseSeeder extends Seeder
             InitRoleSeeder::class,
             PositionSeeder::class,
             EventsTableSeeder::class,
+            EntitiesMapTableSeeder::class,
             SevenGuysSeeder::class,
             SevenGuysEmployeeSeeder::class,
             UserSeeder::class,
@@ -72,6 +75,7 @@ class DatabaseSeeder extends Seeder
             MarketingDatabaseSeeder::class,
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
+            GatewaySeeder::class,
         ]);
     }
 }

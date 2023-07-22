@@ -1,7 +1,7 @@
 <form action="{{route('marketing.seo.create')}}" method="post"
       data-jsc="ajax-form">
     @csrf
-    <input type="hidden" name="et" value="post">
+    <input type="hidden" name="et" value="cms_posts">
     <input type="hidden" name="ei" value="{{ $post->id }}">
     <div class="line-separator text-primary first">سئو تگ‌های عمومی</div>
     {{--عمومی--}}

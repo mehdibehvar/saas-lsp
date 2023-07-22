@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  *
  * @property Cart $cart
  * @property Coupon $coupon
- * @property MorphTo $entity
+ * @property Model $entity
  */
 class CartItem extends Model
 {
@@ -44,14 +44,23 @@ class CartItem extends Model
 
     public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, $quantity = 1): self
     {
-        $item = new CartItem();
+        $item = self::query()
+            ->where('cart_id', '=', $cart->id)
+            ->where('entity_type', '=', $entity->getMorphClass())
+            ->where('entity_id', '=', $entity->id)
+            ->first();
+        if ($item) {
+            return $item;
+        }
+
+        $item = new self();
         $item->cart_id = $cart->id;
         if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
             $item->coupon_id = $coupon->id;
         }
-        $item->entity_type = get_class($entity);
+        $item->entity_type = $entity->getMorphClass();
         $item->entity_id = $entity->id;
-        $item->price = $entity->price;
+        $item->price = $entity->price ?? $entity->payload['price'];
         $item->final_price = $item->calculateFinalPrice();
         $item->quantity = $quantity;
         $item->save();

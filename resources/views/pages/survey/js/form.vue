@@ -28,21 +28,19 @@
                     </template>
                     <!--Header-->
                     <!--TextFields-->
-                    <div v-if="isHasTextInput(item)" class="input">
+                    <div v-if="isHasTextInput(item)" class="input border-0 w-fit">
                         <input type="text" v-model="answers[index].value">
                     </div>
                     <!--TextFields-->
                     <!--LongText-->
-                    <div v-else-if="item.type === surveyItemType['LongText']" class="input">
-                        <div class="input textarea" style="height: 200px">
-                            <textarea name="" v-model="answers[index].value"></textarea>
-                        </div>
+                    <div v-else-if="item.type === surveyItemType['LongText']" class="input textarea border-0">
+                        <textarea name="" v-model="answers[index].value"></textarea>
                     </div>
                     <!--LongText-->
                     <!--MultipleChoice-->
                     <div v-else-if="item.type === surveyItemType['MultipleChoice']">
                         <template v-for="(option,i) in item.options">
-                            <div class="card-checked simple mb-2">
+                            <div class="card-checked simple mb-2 bg-white">
                                 <div class="header">
                                             <span class="title"><button
                                                 class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
@@ -57,7 +55,7 @@
                     <!--MultipleChoice-->
                     <!--DropdownList-->
                     <div v-else-if="item.type === surveyItemType['DropdownList']">
-                        <select name="" id="" v-model="answers[index].value">
+                        <select name="" id="" class="border-0" v-model="answers[index].value">
                             <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
                             <template v-for="(option,index) in item.options">
                                 <option :value="option.id">{{ option.title }}</option>
@@ -193,7 +191,7 @@
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit('candidate')"
                                 :class="{'spinner-right':isLoadingBtn}"
-                                class="btn-primary">پایان و ذخیره
+                                class="btn-success mb-neg-9">پایان و ذخیره
                         </button>
                         <button v-else
                                 @click="nextItem(index)"
@@ -206,7 +204,7 @@
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit('quiz')"
                                 :class="{'spinner-right':isLoadingBtn}"
-                                class="btn-primary">پایان و ذخیره
+                                class="btn-success mb-neg-9">پایان و ذخیره
                         </button>
                         <button v-else
                                 @click="nextItem(index)"
@@ -219,7 +217,7 @@
                         <button v-else-if="isOneLeftToLastPage"
                                 @click="submit()"
                                 :class="{'spinner-right':isLoadingBtn}"
-                                class="btn-primary">پایان و ذخیره
+                                class="btn-success mb-neg-9">پایان و ذخیره
                         </button>
                         <button
                             @click="nextItem(index)"
@@ -237,7 +235,7 @@
                         <button v-else
                                 @click="submit()"
                                 :class="{'spinner-right':isLoadingBtn}"
-                                class="btn-primary">پایان و ذخیره
+                                class="btn-success mb-neg-9">پایان و ذخیره
                         </button>
                     </template>
                     <!--Buttons-->
@@ -269,7 +267,7 @@
     </div>
     <div v-else-if="showType ==='finish'" class="survey-screen">
         <div class="content-parent">
-            <div class="content align-items-center text-center active">
+            <div class="content active">
                 <div class="header">
                     <span class="title">ممنونم، پرسشنامه شما با موفقیت ذخیره شد </span>
                     <p class="paragraph">این پرسشنامه توسط سامانه آزمون ساز سون لرن ساخته شد</p>
@@ -279,7 +277,7 @@
     </div>
     <div v-else-if="showType ==='empty-quiz'" class="survey-screen">
         <div class="content-parent">
-            <div class="content align-items-center text-center active">
+            <div class="content active">
                 <div class="header">
                     <span class="title">باتشکر از شما در مشارکت در آزمون</span>
                     <p class="paragraph">پس از بررسی و تصحیح آزمون نتیجه به شما اعلام خواهد شد</p>

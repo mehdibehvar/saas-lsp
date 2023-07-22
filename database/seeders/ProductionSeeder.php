@@ -7,9 +7,11 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
+use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
+use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
@@ -47,10 +49,10 @@ class ProductionSeeder extends Seeder
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
             'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
+            'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
-        $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,
@@ -75,8 +77,10 @@ class ProductionSeeder extends Seeder
             SettingsTableSeeder::class,
             ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
+            EntitiesMapTableSeeder::class,
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
+            GatewaySeeder::class,
         ]);
 
     }

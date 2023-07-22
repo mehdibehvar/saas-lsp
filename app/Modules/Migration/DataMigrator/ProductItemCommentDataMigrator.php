@@ -2,9 +2,9 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
-use App\Core\Comment\Enums\CommentStatus;
-use App\Modules\CMS\Entities\Post;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +28,7 @@ class ProductItemCommentDataMigrator extends Command
         $this->info("\n");
 
         $this->startMigration($progressBar);
+        $this->addAvgReviewToProducts();
 
         $progressBar->finish();
 
@@ -79,13 +80,26 @@ class ProductItemCommentDataMigrator extends Command
         }
     }
 
+    private function addAvgReviewToProducts()
+    {
+        DB::table('lms_products')->orderBy('id')->each(function ($product) {
+            $avgRate = DB::table('lms_reviews')->where('product_id', $product->id)->avg('rate') ?? 0;
+
+            $meta = json_decode($product->meta, true);
+            $meta['review_rate_avg'] = $avgRate;
+
+            Product::find($product->id)->update([
+                'meta' => json_encode($meta),
+            ]);
+        });
+    }
+
     private function convertWordpressCommentStatus($status): string
     {
         return match ($status) {
-            "0" => CommentStatus::Pending->value,
-            "1" => CommentStatus::Approved->value,
-            "post-trashed", "trash" => CommentStatus::Trash->value,
-            "spam" => CommentStatus::Spam->value,
+            "0" => ReviewStatus::Pending->value,
+            "1" => ReviewStatus::PublicReview->value,
+            "post-trashed", "trash", "spam" => ReviewStatus::PrivateReview->value,
         };
     }
 }

@@ -88,9 +88,6 @@
   font-size: 16px;
   font-weight: 420;
 }
-.page-editor-card > .footer {
-  margin-top: calc(var(--base-gutter) * 0.75);
-}
 
 .page-editor-modal {
   position: fixed;
@@ -236,6 +233,14 @@
   position: fixed;
   left: 15px;
   top: 15px;
+}
+
+.btn-edit-mode {
+  position: fixed !important;
+  width: fit-content !important;
+  left: calc(var(--base-gutter) * 2) !important;
+  bottom: calc(var(--base-gutter) * 2) !important;
+  z-index: 10000000000000000000000000000 !important;
 }
 
 [class^=page-editor-spinner-], [class*=" page-editor-spinner-"] {

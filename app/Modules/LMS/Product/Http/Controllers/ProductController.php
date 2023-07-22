@@ -33,6 +33,7 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
@@ -41,6 +42,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -51,7 +53,7 @@ class ProductController extends Controller
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
-            ->paginate($request->query->get('page_size') ?? 10);
+            ->paginate($request->query->get('page_size') ?? 100);
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -165,7 +167,8 @@ class ProductController extends Controller
 
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
+        $deleteCode = Str::random(10);
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -379,5 +382,14 @@ class ProductController extends Controller
                 }
             }
         }
+    }
+
+    public function delete(Request $request, Product $product)
+    {
+        $DeleteProductValidator = DeleteProductValidator::validateOrFail($request->all());
+        $product->delete();
+        return JsonResponse::success('محصول با موفقیت حذف شد', [
+            'backUrl' => route('lms.product.list')
+        ]);
     }
 }

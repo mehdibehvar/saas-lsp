@@ -135,7 +135,7 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($supportType as $key => $value)
                                                 <option
-                                                    value="{{ $key }}" {{ $key == $product->support_type ? 'selected'  : ''}}>{{ $value }}</option>
+                                                    value="{{ $key }}" {{ $key == $product->support_type || $key == 'no-support' ? 'selected'  : ''}}>{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>

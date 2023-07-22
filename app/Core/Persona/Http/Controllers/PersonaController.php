@@ -46,13 +46,14 @@ class PersonaController
         $personaValidator = PersonaValidator::validateOrFail($request->all());
 
         $persona->name = $personaValidator->get('name');
+        $persona->public_name = $personaValidator->get('public_name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
         if ($fileData) {
-            $fileData['entity_type'] = Persona::class;
+            $fileData['entity_type'] = 'core_personas';
             $fileData['entity_id'] = $persona->getKey();
             $image = Attachment::createOrUpdate($fileData, $persona->name);
 
@@ -83,7 +84,7 @@ class PersonaController
     {
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
 
-        $quiz = Quiz::query()->where('entity_type', '=', 'Persona')->first();
+        $quiz = Quiz::query()->where('entity_type', '=', 'core_personas')->first();
         $questions = $quiz->questions;
 
         // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]

@@ -28,8 +28,12 @@ class PostFilter extends EntityFilter
         return $this;
     }
 
-    public function byType(string $type = null): static
+    public function byType(string|array $type = null): static
     {
+        if (!is_null($type) and is_array($type)) {
+            $this->query->whereIn('type', $type);
+            return $this;
+        }
         if (empty($type) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom($type)))
             $this->query->where('type', '!=', PostType::Page->value);
         else
@@ -73,10 +77,11 @@ class PostFilter extends EntityFilter
 
     public function byCategory(int $category = null): static
     {
-        if (!empty($category) and !is_null($category))
+        if (!empty($category) and !is_null($category)) {
             $this->query->whereHas('terms', function (Builder $query) use ($category) {
                 $query->where('term_id', $category);
             });
+        }
         return $this;
     }
 
@@ -101,8 +106,8 @@ class PostFilter extends EntityFilter
         if (is_null($isFeatured)) {
             return $this;
         }
-
-        $this->query->whereJsonContains('meta->is_featured', $isFeatured);
+        $q = $isFeatured == true ? "true" : "false";
+        $this->query->whereRaw('json_contains(`meta`, ' . "'$q'" . ', \'$."is_featured"\')');
 
         return $this;
     }

@@ -16,10 +16,7 @@ class TopicController extends Controller
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
             ->search($request->get('s'))
-            ->entityItem(
-                $request->get('entity_id'),
-                (config('support.model_map.' . $request->get('entity_type'))['model'] ?? null),
-            )
+            ->entityItem($request->get('entity_type'), $request->get('entity_id'))
             ->creator(User::find($request->get('user_id')))
             ->status($request->get('status'))
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
@@ -28,7 +25,7 @@ class TopicController extends Controller
             $topic->uri = $topic->uri;
         });
 
-        return JsonResponse::success('', [$topics->toArray()]);
+        return JsonResponse::success('', $topics->toArray());
     }
 
     public function find(Request $request, $id)

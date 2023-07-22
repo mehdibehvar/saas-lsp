@@ -21,11 +21,11 @@ class SectionQuizSeeder extends Seeder
         $section = Section::query()->orderBy('id')->first();
 
         $course = $section->lesson->module->course;
-        $subscriptionUser = $course->subscriptions->first();
+        $enrollment = $course->enrollments->first();
 
         /* @var Quiz $quiz */
         $quiz = Quiz::query()
-            ->firstOrCreate(['entity_type' => 'Section'], [
+            ->firstOrCreate(['entity_type' => 'hlms_sections'], [
                 'created_by' => $section->created_by,
                 'entity_id' => $section->id,
                 'is_wrapper' => 1,
@@ -72,7 +72,7 @@ class SectionQuizSeeder extends Seeder
 
         $answersheet = Answersheet::query()->firstOrCreate([
             'quiz_id' => $quiz->id,
-            'user_id' => $subscriptionUser->id,
+            'user_id' => $enrollment->user_id,
             'status' => AnswersheetStatus::AwaitingCorrection->value,
             'starts_at' => now(),
             'ends_at' => now()->addMinutes(15)
@@ -80,7 +80,7 @@ class SectionQuizSeeder extends Seeder
 
         Answer::query()->firstOrCreate(['question_id' => $q1->id], [
             'quiz_id' => $quiz->id,
-            'user_id' => $subscriptionUser->id,
+            'user_id' => $enrollment->user_id,
             'answersheet_id' => $answersheet->id,
             'answer' => ['نخواندم هنوز'],
             'status' => AnswerStatus::Incorrect->value,
@@ -88,14 +88,14 @@ class SectionQuizSeeder extends Seeder
         ]);
         Answer::query()->firstOrCreate(['question_id' => $q2->id], [
             'quiz_id' => $quiz->id,
-            'user_id' => $subscriptionUser->id,
+            'user_id' => $enrollment->user_id,
             'answersheet_id' => $answersheet->id,
             'answer' => 'مقاله رو هنوز نخواندم',
             'status' => AnswerStatus::Pending->value,
         ]);
         Answer::query()->firstOrCreate(['question_id' => $q3->id], [
             'quiz_id' => $quiz->id,
-            'user_id' => $subscriptionUser->id,
+            'user_id' => $enrollment->user_id,
             'answersheet_id' => $answersheet->id,
             'answer' => 5,
             'status' => AnswerStatus::Survey->value,

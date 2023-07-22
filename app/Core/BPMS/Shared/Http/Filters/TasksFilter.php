@@ -135,7 +135,7 @@ class TasksFilter extends EntityFilter
         if (is_null($productId)) {
             return $this;
         }
-        $this->query->where('entity_type', Product::class)->where('entity_id', $productId);
+        $this->query->where('entity_type', 'lms_products')->where('entity_id', $productId);
 
         return $this;
     }

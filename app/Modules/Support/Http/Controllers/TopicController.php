@@ -21,6 +21,8 @@ use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\Organization\Entities\OrganizationResource;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class TopicController
 {
@@ -54,7 +56,7 @@ class TopicController
 
         $relatedTopics = Topic::query()
             ->where('id', '!=', $topic->id)
-            ->where('entity_type', '=', $topic->entity ? get_class($topic->entity) : null)
+            ->where('entity_type', '=', $topic->entity?->getMorphClass())
             ->where('entity_id', '=', $topic->entity->id ?? null)
             ->select(['id', 'title', 'likes'])
             ->orderByDesc('updated_at')
@@ -94,8 +96,7 @@ class TopicController
         ]);
 
         if (!$topic->exists && isset($data['entity_type'])) {
-            $modelData = config('support.model_map.' . $data['entity_type']);
-            $entity = $modelData['model']::query()->find($data['entity_id']);
+            $entity = DB::table($data['entity_type'])->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
@@ -103,6 +104,7 @@ class TopicController
             $topic->creator()->associate($user);
         }
         $topic->title = $data['title'];
+        $topic->slug = Str::slug($data['title']);
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
@@ -114,7 +116,7 @@ class TopicController
             OrganizationResource::query()
                 ->updateOrCreate([
                     'organization_id' => $data['department'],
-                    'entity_type' => Topic::class,
+                    'entity_type' => 'support_topics',
                     'entity_id' => $topic->id,
                 ]);
         }

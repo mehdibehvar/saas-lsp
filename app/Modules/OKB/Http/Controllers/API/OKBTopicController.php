@@ -12,20 +12,16 @@ use Illuminate\Http\Request;
 
 class OKBTopicController extends Controller
 {
-    private array $mapEntityType = [
-        'product' => Product::class,
-    ];
-
     public function list(Request $request)
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
 
         $okbTopicFilter = new OKBTopicsFilter($customTypes);
         $okb = $okbTopicFilter
             ->search($request->get('s'))
-            ->entityItem($request->get('entity_id'), ($this->mapEntityType[$request->get('entity_type')] ?? null))
+            ->entityItem($request->get('entity_id'), $request->get('entity_type'))
             ->type($request->get('type'))
             ->get()
             ->toArray();
@@ -36,7 +32,7 @@ class OKBTopicController extends Controller
     public function find(Request $request, $id)
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
 
         $okbTopicFilter = new OKBTopicsFilter($customTypes);

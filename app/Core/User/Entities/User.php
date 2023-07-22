@@ -7,6 +7,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -88,7 +89,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         MessengerReacts,
         MessengerReports,
         Notifiable,
-        HasAttachment;
+        HasAttachment,
+        HasHlmsCourse;
 
     public const SYSTEM_ID = 7;
 
@@ -208,6 +210,13 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function hasPosition($positionName)
     {
         return $this->position && $this->position->name_en == $positionName;
+    }
+
+    public function updateDescription($description)
+    {
+        $this->addMeta('description', $description);
+
+        return $this;
     }
 
     /*Scopes*/
@@ -446,6 +455,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return $this->meta['avatar'];
         }
 
+        if (is_null($this->attributes['email']) or !Gravatar::exists($this->attributes['email'])) {
+            return asset('img/gravatar.jpeg');
+        }
+
         return Gravatar::get($this->attributes['email']);
     }
 
@@ -540,7 +553,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
-            return is_null($this->attributes['email']) ? $value : Gravatar::get($this->attributes['email']);
+            return (!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))
+                ? Gravatar::get($this->attributes['email'])
+                : asset('img/gravatar.jpeg');
         }
 
         return $value;

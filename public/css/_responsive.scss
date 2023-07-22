@@ -4,6 +4,7 @@
     @import "components/accordion/xxxl";
     @import "components/alert/xxxl";
     @import "components/badge/xxxl";
+    @import "components/board/xxxl";
     @import "components/breadcrumb/xxxl";
     @import "components/button/xxxl";
     @import "components/card/xxxl";
@@ -36,6 +37,7 @@
     @import "components/accordion/xxl";
     @import "components/alert/xxl";
     @import "components/badge/xxl";
+    @import "components/board/xxl";
     @import "components/breadcrumb/xxl";
     @import "components/button/xxl";
     @import "components/card/xxl";
@@ -68,6 +70,7 @@
     @import "components/accordion/xl";
     @import "components/alert/xl";
     @import "components/badge/xl";
+    @import "components/board/xl";
     @import "components/breadcrumb/xl";
     @import "components/button/xl";
     @import "components/card/xl";
@@ -102,6 +105,7 @@
     @import "components/accordion/lg";
     @import "components/alert/lg";
     @import "components/badge/lg";
+    @import "components/board/lg";
     @import "components/breadcrumb/lg";
     @import "components/button/lg";
     @import "components/card/lg";
@@ -137,6 +141,7 @@
     @import "components/accordion/md";
     @import "components/alert/md";
     @import "components/badge/md";
+    @import "components/board/md";
     @import "components/breadcrumb/md";
     @import "components/button/md";
     @import "components/card/md";
@@ -171,6 +176,7 @@
     @import "components/accordion/sm";
     @import "components/alert/sm";
     @import "components/badge/sm";
+    @import "components/board/sm";
     @import "components/breadcrumb/sm";
     @import "components/button/sm";
     @import "components/card/sm";
@@ -204,6 +210,7 @@
     @import "components/accordion/xs";
     @import "components/alert/xs";
     @import "components/badge/xs";
+    @import "components/board/xs";
     @import "components/breadcrumb/xs";
     @import "components/button/xs";
     @import "components/card/xs";
@@ -228,4 +235,10 @@
     @import "custom/auth/xs";
     @import "custom/survey-modal/xs";
     @import "custom/page-survey/xs";
+}
+
+
+@media (min-width: 992px) {
+    //components
+    @import "components/base/lg-min";
 }

@@ -100,5 +100,19 @@ class SettingSeeder extends Seeder
             'meta' => '{"is_multiple":0}',
             "hidden" => "1"
         ]);
+
+        Setting::query()->firstOrCreate(['key' => 'related_contents_update_frequency'], [
+            "module" => "core",
+            "sub_module" => "relatedentity",
+            "title" => "نرخ آپدیت محتوای مرتبط",
+            "type" => "number",
+            "payload" => "",
+            "key" => "related_contents_update_frequency",
+            "value" => "1",
+            "options" => '',
+            "description" => "نرخ آپدیت محتوای مرتبط",
+            'meta' => '[]',
+            "hidden" => "0"
+        ]);
     }
 }

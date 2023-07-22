@@ -2,9 +2,9 @@
 
 namespace App\Core\Quiz\Http\Controllers;
 
-use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuizType;
@@ -13,6 +13,7 @@ use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class QuizController
 {
@@ -20,14 +21,18 @@ class QuizController
     {
         $validator = QuizManagerValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'et', 'ei', 'is_wrapper', 'type'
+            'entity_type', 'entity_id', 'is_wrapper', 'type'
         ]);
-        $entityType = $data['et'];
-        $entityId = $data['ei'] ?? null;
+        $entityType = $data['entity_type'];
+        $entityId = $data['entity_id'] ?? null;
 
-        /* @var Model $entity */
-        $entity = EntityMap::getEntity($entityType, $entityId);
-        $title = isset($entity) ? $entity->title : EntityMap::toPersian($entityType);
+        if ($entityId) {
+            /* @var Model $entity */
+            $entity = DB::table($entityType)->find($entityId);
+            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
+        }else {
+            $title = EntitiesMap::toPersian($entityType);
+        }
 
         $quiz = Quiz::query()
             ->updateOrCreate(

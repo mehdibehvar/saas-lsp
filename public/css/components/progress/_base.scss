@@ -27,6 +27,19 @@
         transition: width .6s;
     }
 
+    &.xl {
+        height: 34px;
+        border-radius: 17px;
+
+        > * {
+            border-radius: 0 17px 17px 0;
+            font-size: 14px;
+            line-height: 14px;
+            font-weight: 700;
+            padding-top: 2px;
+        }
+    }
+
     &.lg {
         height: 24px;
         border-radius: 12px;

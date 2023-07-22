@@ -20,7 +20,8 @@ class LessonFactory extends Factory
             'name_fa' => $fakerFa->realText(rand(35, 50)),
             'description' => $fakerFa->realText(rand(150, 200)),
             'order' => rand(1, 5),
-            'is_active' => 1,
+            'is_active' => rand(0, 1),
+            'is_published' => rand(0, 1),
         ];
     }
 }

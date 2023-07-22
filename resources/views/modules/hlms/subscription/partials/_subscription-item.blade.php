@@ -8,10 +8,10 @@
                 <small class="subtitle">{{ $subscription->user->email }}</small>
             </div>
             <div class="list-col lg">
-                <span class="title">{{ $subscription->course->name_fa }}</span>
+                <span class="title">{{ $subscription->entity->name_fa ?? '' }}</span>
             </div>
         </div>
-        <div class="list-col md fs-14 fw-700 {{ $subscription->is_active ? 'text-success' : 'text-danger' }}">
+        <div class="list-col sm fs-14 fw-700 {{ $subscription->is_active ? 'text-success' : 'text-danger' }}">
             {{ $subscription->is_active ? 'فعال' : 'غیرفعال' }}
         </div>
         <div class="list-col fs-13 sm">{{ $subscription->pay_amount ? number_format($subscription->pay_amount) : '' }} تومان</div>

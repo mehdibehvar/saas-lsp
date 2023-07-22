@@ -100,7 +100,18 @@ class UserController extends Controller
         }
 
         try {
-            $updatedUser = $request->user()->update($updateUserValidator->all());
+            $user = $request->user();
+
+            $updatedUser = $user->update([
+                'real_name' => $updateUserValidator->get('real_name'),
+                'display_name' => $updateUserValidator->get('display_name'),
+                'username' => $updateUserValidator->get('username'),
+                'gender' => $updateUserValidator->get('gender'),
+                'birth_date' => $updateUserValidator->get('birth_date'),
+            ]);
+
+            $user->updateDescription($updateUserValidator->get('description'))->save();
+
             if (!$updatedUser) {
                 throw new \InvalidArgumentException('لطفا دوباره تلاش کنید');
             }
@@ -175,7 +186,10 @@ class UserController extends Controller
 
     public function sendOtpForMobileNumber(Request $request)
     {
-        $updateMobileNumberValidator = UpdateMobileNumberValidator::validateOrFail($request->all());
+        $updateMobileNumberValidator = UpdateMobileNumberValidator::fromRequest($request->all());
+        if($updateMobileNumberValidator->hasErrors()){
+            return JsonResponse::unprocessableEntity($updateMobileNumberValidator->errorsForApi()[0]);
+        }
 
         try {
             $authenticator = Authenticator::data($updateMobileNumberValidator->all());

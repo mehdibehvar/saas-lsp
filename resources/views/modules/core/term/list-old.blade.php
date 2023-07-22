@@ -19,7 +19,7 @@
                     </div>
                 </a>
                 @if(array_key_exists(request()->get('module'), config('superType.model_map', [])))
-                    <a href="{{ route('core.superTypes.list', ['et' => request()->get('module'), 'menu' => request()->get('menu')]) }}"
+                    <a href="{{ route('core.superTypes.list', ['et' => request()->get('et'), 'menu' => request()->get('menu')]) }}"
                        class="item">
                         <i class="icon si-elements-5"></i>
                         <div class="text">

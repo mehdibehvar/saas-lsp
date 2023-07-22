@@ -1,5 +1,7 @@
 <div class="col-12">
-    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="question" class="editor" placeholder="متن سوال"
+              data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
+              data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
 
 @isset($question->payload['options'])
@@ -9,8 +11,10 @@
                 <label class="fa-number">گزینه {{ $key }}</label>
                 <input type="text" name="payload[options][{{ $key }}][text]"
                        value="{{ $option['text'] ?? '' }}">
-                <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]" value="{{ $option['is_correct'] ?? 0 }}">
-                <a class="si-check-r max-w-fit is-correct {{ isset($option['is_correct']) && $option['is_correct'] ? 'bg-success-10' : '' }}" title="انتخاب به عنوان گزینه صحیح" href="#"></a>
+                <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]"
+                       value="{{ $option['is_correct'] ?? 0 }}">
+                <a class="si-check-r max-w-fit is-correct {{ isset($option['is_correct']) && $option['is_correct'] ? 'bg-success-10' : '' }}"
+                   title="انتخاب به عنوان گزینه صحیح" href="#"></a>
                 @if(! $quiz->is_active)
                     <a class="si-trash delete-option max-w-fit" href="#"></a>
                 @endif

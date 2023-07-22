@@ -10,6 +10,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -68,6 +69,7 @@ class Product extends Model
     use HasFactory, HasAttachment;
 
     public $table = 'lms_products';
+    public $perPage = 100;
 
     protected $casts = [
         'pre_reqs' => 'array',
@@ -156,7 +158,11 @@ class Product extends Model
     /*Functions*/
     public function scopeCourses($query)
     {
-        return $query->whereIn('type', [ProductType::OnlineCourse, ProductType::OnlineWebinar, ProductType::SubscriptionCourse]);
+        return $query->whereIn('type', [
+            ProductType::OnlineCourse,
+            ProductType::OnlineWebinar,
+            ProductType::SubscriptionChannel
+        ]);
     }
 
     public function scopeNotDraft($query)
@@ -355,7 +361,7 @@ class Product extends Model
     {
         return $this->items()
             ->where('type', ProductItemType::Chapter)
-            ->where('order', $productItem->order + 1)
+            ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->first();
     }
@@ -364,7 +370,7 @@ class Product extends Model
     {
         return $this->items()
             ->where('type', ProductItemType::Chapter)
-            ->where('order', $productItem->order - 1)
+            ->where('order', '<', $productItem->order)
             ->orderBy('order')
             ->first();
     }
@@ -372,15 +378,17 @@ class Product extends Model
     public function nextItem(ProductItem $productItem)
     {
         return ProductItem::where('parent_id', $productItem->parent_id)
-            ->where('order', $productItem->order + 1)
-            ->orderBy('order')->first();
+            ->where('order', '>', $productItem->order)
+            ->orderBy('order')
+            ->first();
     }
 
     public function prevItem(ProductItem $productItem)
     {
         return ProductItem::where('parent_id', $productItem->parent_id)
-            ->where('order', $productItem->order - 1)
-            ->orderBy('order')->first();
+            ->where('order', '<', $productItem->order)
+            ->orderBy('order')
+            ->first();
     }
 
     /*Accessors*/
@@ -398,22 +406,12 @@ class Product extends Model
 
     public function getTotalAttachmentsDurationsAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
-
-        $attachmentIds = HasAttachmentEntity::query()
-            ->where('entity_type', ProductItem::class)
-            ->whereIn('entity_id', $itemIds)
-            ->pluck('attachment_id');
-
-        return Attachment::findMany($attachmentIds)->sum('duration');
+        return json_decode($this->attributes['meta'] ?? '', true)['attachment_duration_sum'] ?? 0;
     }
 
     public function getOverallReviewAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
-
-        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id', $itemIds)->avg('rate');
-
+        $rate = json_decode($this->attributes['meta'] ?? '', true)['review_rate_avg'] ?? 0;
         return round($rate, 1);
     }
 
@@ -642,7 +640,7 @@ class Product extends Model
 
     public function getEnrollmentsCountAttribute(): int
     {
-        return Enrollment::where('entity_type', Product::class)->where('entity_id', $this->id)->count();
+        return Enrollment::where('entity_type', 'lms_products')->where('entity_id', $this->id)->count();
     }
 
     public function getEnrollmentsCountInPersianAttribute(): string
@@ -735,9 +733,9 @@ class Product extends Model
         return $this->hasMany(ProductItem::class);
     }
 
-    public function enrollments(): HasMany
+    public function enrollments(): MorphMany
     {
-        return $this->hasMany(Enrollment::class);
+        return $this->morphMany(Enrollment::class, 'entity');
     }
 
     public function comments()

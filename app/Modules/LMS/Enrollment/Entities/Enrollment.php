@@ -8,6 +8,7 @@ use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
@@ -22,28 +23,30 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 
 /**
- * @property-read int id
- * @property-read string hash
- * @property-read EnrollmentType type
- * @property-read int user_id
- * @property-read string entity_type
- * @property-read int entity_id
- * @property-read int organization_id
+ * @property int id
+ * @property string hash
+ * @property EnrollmentType type
+ * @property int user_id
+ * @property int $created_by
+ * @property string entity_type
+ * @property int entity_id
+ * @property int organization_id
  * @property string description
- * @property-read int pay_amount
- * @property-read int cart_id
- * @property-read int access_percent
- * @property-read int progress_percent
- * @property-read array payload
- * @property-read bool is_active
- * @property-read Carbon|null expiration_date
- * @property-read Carbon|null support_expiration_date
- * @property-read Carbon|null refunded_at
+ * @property int pay_amount
+ * @property int cart_id
+ * @property int access_percent
+ * @property int progress_percent
+ * @property array payload
+ * @property bool is_active
+ * @property Carbon|null expiration_date
+ * @property Carbon|null support_expiration_date
+ * @property Carbon|null refunded_at
  *
  * relations
  * @property-read Product product
  * @property-read Cart|null cart
  * @property-read User user
+ * @property-read User $creator
  *
  * accessor
  * @property-read int remained_amount
@@ -54,7 +57,7 @@ class Enrollment extends Model
 
     public $table = 'lms_enrollments';
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $attributes = [
         'access_percent' => 0,
@@ -98,7 +101,7 @@ class Enrollment extends Model
         $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = get_class($entity);
+        $enrollment->entity_type = $entity->getMorphClass();
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
@@ -117,7 +120,7 @@ class Enrollment extends Model
         $enrollment = new self;
         $enrollment->pay_amount = $product->price;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = Product::class;
+        $enrollment->entity_type = 'lms_products';
         $enrollment->entity_id = $product->id;
         $enrollment->category_id = $product->category_id;
         $enrollment->gifted_because_of = $giftedBy->id;
@@ -134,7 +137,7 @@ class Enrollment extends Model
         return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
     }
 
-    public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
+    public static function exists(int $userId, int $entityId, $entityType = 'lms_products'): bool
     {
         return self::query()
             ->where('user_id', $userId)
@@ -148,9 +151,9 @@ class Enrollment extends Model
     {
         return Enrollment::query()
             ->where('user_id', $userId)
-            ->where('entity_type', Product::class)
+            ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
-            ->where('refunded_at', null)
+            ->whereNull('refunded_at')
             ->first();
     }
 
@@ -160,7 +163,7 @@ class Enrollment extends Model
             ->whereNotNull('published_at')
             ->count();
 
-        Enrollment::where(['entity_id' => $product->id, 'entity_type' => Product::class])->update(['main_items_count' => $count]);
+        Enrollment::where(['entity_id' => $product->id, 'entity_type' => 'lms_products'])->update(['main_items_count' => $count]);
     }
 
     /*Functions*/
@@ -265,12 +268,12 @@ class Enrollment extends Model
 
     public function progressPercent()
     {
-        $publishedItemsCount = $this->product->publishedItems->count();
+        $publishedItemsCount = $this->entity->publishedItems->count();
         if ($publishedItemsCount == 0) {
             return 0;
         }
 
-        return $this->completed_count / $this->product->publishedItems->count();
+        return $this->completed_count / $this->entity->publishedItems->count();
     }
 
     public function registerLicence(string $licence): Enrollment
@@ -282,7 +285,7 @@ class Enrollment extends Model
     public function updateProgressPercent(): self
     {
         $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
-        $productItemCount = $this->product->items()->whereNotIn('type', [
+        $productItemCount = $this->entity->items()->whereNotIn('type', [
             ProductItemType::Heading,
         ])->count();
 
@@ -316,7 +319,7 @@ class Enrollment extends Model
         $gbo_enrollment = Enrollment::find($this->gifted_because_of);
         if (!$gbo_enrollment)
             return null;
-        return $gbo_enrollment->product;
+        return $gbo_enrollment->entity;
     }
 
     public function getRemainedAmountAttribute(): int
@@ -326,7 +329,7 @@ class Enrollment extends Model
 
     public function getPublishedItemsCountAttribute(): int
     {
-        return $this->product->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
+        return $this->entity->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
     }
 
     public function getRemainingInvoicesCountAttribute(): int
@@ -388,7 +391,7 @@ class Enrollment extends Model
 
     public function scopeForEntity($query, Product|ProductItem|HlmsCourse $entity)
     {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', $entity->getMorphClass());
     }
 
     public function scopeNotRefunded($query)
@@ -415,21 +418,19 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Cart::class, 'cart_id');
     }
-
-    public function product(): BelongsTo
+    public function entity(): MorphTo
     {
-        return $this->belongsTo(Product::class, 'entity_id', 'id');
-    }
-
-    public function entity(): BelongsTo
-    {
-        $entity = $this->type == EnrollmentType::Product ? Product::class : ProductItem::class;
-        return $this->belongsTo($entity, 'entity_id', 'id');
+        return $this->morphTo('entity', 'entity_type', 'entity_id');
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function affiliateAgent(): BelongsTo

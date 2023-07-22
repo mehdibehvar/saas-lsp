@@ -2,7 +2,10 @@
 
 namespace App\Modules\CMS\Http\Resources;
 
+use App\Core\Comment\Enums\CommentStatus;
+use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\User\Facades\UserService;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PostResource extends JsonResource
@@ -18,17 +21,29 @@ class PostResource extends JsonResource
         return array_merge(
             $this->resource->toArray(),
             [
+                'content' => is_null($this->content) ? '' : do_shortcode($this->content),
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
-                'commentsCount' => $this->comments->count(),
+                'commentsCount' => $this->comments->where('status', CommentStatus::Approved->value)->count(),
                 'comments' => $this->commentsWithChildren,
                 'author' => UserService::find($this->author_id ?? 0),
+                'is_featured' => $this->is_featured,
                 'views' => $this->views,
                 'likes' => $this->likes,
                 'dislikes' => $this->dislikes,
                 'rates' => $this->rates,
                 'attachments' => $this->postAttachments,
+                'related_posts' => $this->getRelatedEntities($this->id),
             ]
         );
+    }
+
+    private function getRelatedEntities($postId)
+    {
+        return RelatedEntity::query()
+            ->where('entity_type', 'cms_posts')
+            ->where('entity_id', $postId)
+            ->first()
+            ?->related_entities_objects['post'];
     }
 }

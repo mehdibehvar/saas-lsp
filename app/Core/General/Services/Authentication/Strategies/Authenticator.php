@@ -28,7 +28,7 @@ class Authenticator
 
     public function login(): string
     {
-        if (! $this->user) {
+        if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -51,6 +51,7 @@ class Authenticator
         $user->national_code = $data['national_code'] ?? null;
         $user->username = $data['username'] ?? null;
         $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
+        $user->real_name = $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null);
         $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
         $user->save();
         $this->user = $user;
@@ -60,7 +61,7 @@ class Authenticator
 
     public function verifyOtp(): bool
     {
-        if (! $this->user) {
+        if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -94,7 +95,7 @@ class Authenticator
 
     public function passwordMatches(): self
     {
-        if (! Hash::check($this->validatedData['password'], $this->user->password)) {
+        if (!Hash::check($this->validatedData['password'], $this->user->password)) {
             throw UserApplicationException::mobileOrPasswordIsIncorrect();
         }
 
@@ -103,7 +104,7 @@ class Authenticator
 
     public function sendOtpNotification(string|int $otp): void
     {
-        if (! $this->user) {
+        if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -133,7 +134,7 @@ class Authenticator
 
     public function latestOtpMustNotBeExpired(): self
     {
-        if ($this->user and ! $this->user->otpExpired()) {
+        if ($this->user and !$this->user->otpExpired()) {
             throw UserApplicationException::otpHasSent();
         }
 
