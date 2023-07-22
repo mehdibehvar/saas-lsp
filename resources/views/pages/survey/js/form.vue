@@ -81,6 +81,11 @@
                         </FileUpload>
                     </div>
                     <!--Upload-->
+                    <!--Upload-->
+                    <div v-else-if="item.type === surveyItemType['Payment']">
+                        <span><b>قیمت : </b><span>{{ item.payload.price }} تومان</span></span>
+                    </div>
+                    <!--Upload-->
                     <!--Rating-->
                     <div v-else-if="item.type === surveyItemType['Rating']">
                         <star-rating
@@ -127,7 +132,7 @@
                         </template>
                     </div>
                     <!--SelectCandidate-->
-                    <!--SelectCandidate-->
+                    <!--QuizResult-->
                     <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
                     <div v-else-if="item.type === surveyItemType['QuizResult']">
                         <div v-if="isHasDelayResult" class="header">
@@ -168,10 +173,17 @@
                             </template>
                         </template>
                     </div>
-                    <!--SelectCandidate-->
+                    <!--QuizResult-->
                     <!--End Inputs-->
                     <!--Buttons-->
-                    <template v-if="isHasSelectCandidatePage">
+
+                    <template v-if="isPaymentPage(item)">
+                        <button @click="payment(index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                    </template>
+                    <template v-else-if="isHasSelectCandidatePage">
                         <div v-if="isLatestPage && isHasDelayResult"></div>
                         <button v-else-if="isLatestPage && !isHasDelayResult"
                                 @click="submitCandidate"
@@ -522,6 +534,23 @@ export default {
         onUpload(event, index) {
             console.log(event, index);
         },
+        payment(index) {
+            let form = document.createElement("form");
+            form.setAttribute("method", "post");
+            form.setAttribute("action", "submit");
+            let entityType = document.createElement("input");
+            let entityId = document.createElement("input");
+            let backUrl = document.createElement('input');
+            entityType.setAttribute("type", "hidden");
+            entityType.setAttribute("name", "entity_type");
+            entityType.setAttribute("value", "survey_items");
+            entityId.setAttribute("type", "hidden");
+            entityId.setAttribute("name", "entity_id");
+            entityId.setAttribute("value", "value_you_want");
+            backUrl.setAttribute("type", "hidden");
+            backUrl.setAttribute("name", "backUrl");
+            backUrl.setAttribute("value", "value_you_want");
+        },
         setAnswers(answers) {
             let self = this;
             let answersWithValues = answers.filter(answer => answer.value !== null || answer.value !== "");
@@ -549,6 +578,9 @@ export default {
         isNotResultPage(item) {
             return item.type !== this.surveyItemType['SelectCandidate']
                 && item.type !== this.surveyItemType['QuizResult'];
+        },
+        isPaymentPage(item) {
+            return item.type === this.surveyItemType['Payment'];
         },
     },
     watch: {},
@@ -585,6 +617,7 @@ export default {
                 item.type !== this.surveyItemType['Page'] ||
                 item.type !== this.surveyItemType['WelcomePage'] ||
                 item.type !== this.surveyItemType['ThanksPage'] ||
+                item.type !== this.surveyItemType['Payment'] ||
                 item.type !== this.surveyItemType['SelectCandidate']);
         },
     }

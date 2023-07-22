@@ -88,7 +88,7 @@
                         </button>
                     </div>
                     <div class="col-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="create('payment')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-credit-card-r" style="background: #89c8f5"></i>
                             پرداخت
                         </button>
@@ -170,7 +170,7 @@
     <cp-thanks-page ref="thanksPage" @store-item="storeItem" @update-item="updateItem"/>
     <cp-select-candidate-page ref="selectCandidate" @store-item="storeItem" @update-item="updateItem"/>
     <cp-quiz-result-page ref="quizResult" @store-item="storeItem" @update-item="updateItem"/>
-    <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
+    <cp-payment ref="payment" @store-item="storeItem" @update-item="updateItem"/>
 </template>
 
 <script>
@@ -187,6 +187,7 @@ import dropdownList from "./components/dropdown-list.vue";
 import rating from "./components/rating.vue";
 import file from './components/file.vue';
 import page from './components/page.vue';
+import payment from './components/payment.vue';
 import welcomePage from './components/welcome-page.vue';
 import thanksPage from './components/thanks-page.vue';
 import selectCandidate from './components/select-candidate.vue';
@@ -212,6 +213,7 @@ export default {
         'cp-rating': rating,
         'cp-file': file,
         'cp-page': page,
+        'cp-payment': payment,
         'cp-welcome-page': welcomePage,
         'cp-thanks-page': thanksPage,
         'cp-select-candidate-page': selectCandidate,
@@ -397,7 +399,7 @@ export default {
         destroy(item, index) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید این سوال را حذف کنید ؟',
+                message: 'آیا می خواهید این آیتم را حذف کنید ؟',
                 header: 'حدف',
                 icon: 'pi pi-exclamation-triangle',
                 accept: () => {
