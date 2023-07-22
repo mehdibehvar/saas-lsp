@@ -138,18 +138,18 @@ class EnrollmentLogController extends Controller
                 ->first();
 
             return JsonResponse::success('', [
-                'chapter_id' => $latestLog->productItem->id,
-                'item_id' => $nextItemOfChapter,
+                'chapter' => $latestLog->productItem->id,
+                'item' => $nextItemOfChapter,
             ]);
         }
 
         $productItemChapter = ProductItem::query()
-            ->where('parent_id', $latestLog->productItem->parent_id)
+            ->where('id', $latestLog->productItem->parent_id)
             ->first();
 
         return JsonResponse::success('', [
-            'chapter_id' => $productItemChapter,
-            'item_id' => $latestLog->productItem,
+            'chapter' => $productItemChapter,
+            'item' => $latestLog->productItem,
         ]);
     }
 
