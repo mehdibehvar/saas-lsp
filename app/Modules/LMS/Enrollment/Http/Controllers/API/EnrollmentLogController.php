@@ -12,6 +12,7 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
@@ -45,11 +46,11 @@ class EnrollmentLogController extends Controller
     public function getItemLog(Request $request, Enrollment $enrollment, $itemId)
     {
         if (!$request->has('user_id') or is_null($request->has('user_id'))) {
-            return JsonResponse::success('user_id اجباری است');
+            return JsonResponse::unprocessableEntity('user_id اجباری است');
         }
         $productItem = ProductItem::find($itemId);
-        if(is_null($productItem)){
-            return JsonResponse::success('آیتم پیدا نشد');
+        if (is_null($productItem)) {
+            return JsonResponse::unprocessableEntity('آیتم پیدا نشد');
         }
         $log = EnrollmentLog::with(['productItem'])->where([
             'enrollment_id' => $enrollment->id,
@@ -58,6 +59,39 @@ class EnrollmentLogController extends Controller
         ])->first();
 
         return JsonResponse::success('', $log->toArray());
+    }
+
+    public function getChapterLog(Request $request, Enrollment $enrollment, $chapterId)
+    {
+        if (!$request->has('user_id') or is_null($request->has('user_id'))) {
+            return JsonResponse::unprocessableEntity('user_id اجباری است');
+        }
+        $productItem = ProductItem::find($chapterId);
+
+        if (is_null($productItem)) {
+            return JsonResponse::unprocessableEntity('سرفصل پیدا نشد');
+        }
+
+        if (!Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)) {
+            return JsonResponse::unprocessableEntity('کاربر این دوره را ندارد');
+        }
+
+        if ($productItem->type != ProductItemType::Chapter) {
+            return JsonResponse::unprocessableEntity('آیتم ارسال شده سرفصل نمیباشد');
+        }
+
+        $childrenIds = ProductItem::query()->where('parent_id', $productItem->id)->pluck('id')->toArray();
+
+        $logs = EnrollmentLog::with(['productItem'])
+            ->where([
+                'enrollment_id' => $enrollment->id,
+                'user_id' => $request->get('user_id'),
+            ])
+            ->whereIn('product_item_id', $childrenIds)
+            ->get()
+            ->keyBy('product_item_id');
+
+        return JsonResponse::success('', $logs->toArray());
     }
 
     public function signal(Request $request, Enrollment $enrollment, $productItemId)

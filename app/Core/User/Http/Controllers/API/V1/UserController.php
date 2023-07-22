@@ -186,7 +186,10 @@ class UserController extends Controller
 
     public function sendOtpForMobileNumber(Request $request)
     {
-        $updateMobileNumberValidator = UpdateMobileNumberValidator::validateOrFail($request->all());
+        $updateMobileNumberValidator = UpdateMobileNumberValidator::fromRequest($request->all());
+        if($updateMobileNumberValidator->hasErrors()){
+            return JsonResponse::unprocessableEntity($updateMobileNumberValidator->errorsForApi()[0]);
+        }
 
         try {
             $authenticator = Authenticator::data($updateMobileNumberValidator->all());

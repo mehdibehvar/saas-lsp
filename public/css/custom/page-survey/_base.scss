@@ -47,28 +47,23 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 24px;
+            align-items: center;
+            text-align: center;
+            gap: calc(var(--base-gutter) * 2);
             transition: all ease-in-out .5s;
             position: absolute;
             top: 100%;
             height: calc(100vh - 110px);
-            padding: calc(var(--base-gutter) * 2) 0;
-            max-width: 80vw;
-            width: 800px;
+            padding: calc(var(--base-gutter) * 2) 20vw;
             opacity: 0;
-            overflow-y: scroll;
-            -ms-overflow-style: none;
-            /* IE and Edge */
-            scrollbar-width: none;
-            /* Firefox */
-            &::-webkit-scrollbar {
-                display: none;
-            }
+            overflow-y: auto;
+            overflow-x: hidden;
             > .header {
                 display: -webkit-flex;
                 display: flex;
                 flex-direction: column;
-               gap: 10px;
+               gap: var(--base-gutter);
+                align-items: center;
             }
             &.active{
                 top: 0;
@@ -78,7 +73,7 @@
                 top: -100%;
                 opacity: 0;
             }
-            .title{
+            .title:not(.card-checked .title){
                 font-weight: 900;
                 font-size: 26px;
                 line-height: 44px;
@@ -94,17 +89,52 @@
                 line-height: 24px;
                 color: var(--secondary-70);
             }
-            .paragraph{
+            .paragraph,ul{
                 font-weight: 400;
                 font-size: 17px;
-                line-height: 34px;
+                line-height: 40px;
             }
             > * {
-                max-width: fit-content;
                 flex-shrink: 0;
             }
+            video{
+                width: 100%;
+                max-width: 800px;
+                margin-bottom: calc(var(--base-gutter) * 2);
+                border-radius: var(--base-gutter);
+            }
             .textarea,textarea{
-                max-width: 100%
+                max-width: 100%;
+                max-height: 160px;
+            }
+            .card-checked input.hide {
+                border-color: white;
+                &:checked {
+                    border-color: var(--input-card-checked-bg-checked);
+                }
+            }
+            ul{
+                text-align: right;
+                list-style: none;
+                li{
+                    position: relative;
+                    display: -webkit-flex;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    &:before{
+                        position: relative;
+                        width: 8px;
+                        height: 8px;
+                        background: var(--primary-40);
+                        content: "";
+                        display: block;
+                    }
+                }
+            }
+            .icon-lg{
+                font-size: 80px;
+                margin-bottom: -10px;
             }
         }
     }

@@ -18,3 +18,7 @@ Route::get('home', function () {
 Route::get('lms/assessment/{id}/report', function () {
     return view('modules.lms.enrollment.report');
 })->name('lms.assessment.report');
+
+Route::get('board', function () {
+    return view('board');
+})->name('board');

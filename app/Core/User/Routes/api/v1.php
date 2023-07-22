@@ -17,7 +17,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function () {
     Route::get('stats', [ApiUserController::class, 'getStats']);
     Route::put('resume-banner', [ApiUserController::class, 'uploadResumeBanner']);
     Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
-    Route::get('upload-profile-image', [ApiUserController::class, 'uploadProfileImage']);
+    Route::put('upload-profile-image', [ApiUserController::class, 'uploadProfileImage']);
 
     Route::put('send-otp-for-mobile-number', [ApiUserController::class, 'sendOtpForMobileNumber']);
     Route::put('verify-mobile-verification-code', [ApiUserController::class, 'verifyCodeForUpdatingMobileNumber']);

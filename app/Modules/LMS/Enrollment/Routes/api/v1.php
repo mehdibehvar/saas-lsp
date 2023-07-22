@@ -10,5 +10,6 @@ Route::prefix('v1/lms/enrollment')->group(function () {
     Route::put('{enrollment:id}/signal/{id}', [EnrollmentLogController::class, 'signal'])->middleware('auth:sanctum');
     Route::get('{enrollment:id}/logs', [EnrollmentLogController::class, 'logs'])->middleware('auth:sanctum');
     Route::get('{enrollment:id}/item/{itemId}/log', [EnrollmentLogController::class, 'getItemLog']);
+    Route::get('{enrollment:id}/chapter/{chapterLog}/log', [EnrollmentLogController::class, 'getChapterLog']);
     Route::get('{product:id}/product', [EnrollmentController::class, 'getEnrollmentByUserAndProduct'])->middleware('auth:sanctum');
 });
