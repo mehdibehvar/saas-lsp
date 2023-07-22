@@ -30,7 +30,11 @@
                                 <vue-number v-model="fields.payload.price" v-bind="numberFormatConfig"></vue-number>
                             </div>
                             <div class="content">
-                                <label class="fs-14 fw-700">متن دکمه</label>
+                                <label class="fs-14 fw-700">متن انتقال به درگاه</label>
+                                <input class="sm" v-model="fields.payload.gateway_btn_text" type="text">
+                            </div>
+                            <div class="content">
+                                <label class="fs-14 fw-700">متن دکمه مرحله بعد</label>
                                 <input class="sm" v-model="fields.payload.cta_btn_text" type="text">
                             </div>
                         </div>
@@ -93,7 +97,8 @@ export default {
                         is_required: false,
                     },
                     payload: {
-                        cta_btn_text: 'انتقال به درگاه',
+                        gateway_btn_text: 'انتقال به درگاه',
+                        cta_btn_text: 'مرحله بعد',
                         price: "0",
                     },
                 }

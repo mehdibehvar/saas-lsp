@@ -2,7 +2,7 @@
     <v-loading v-model:active="isLoading" :can-cancel="false" :opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
-    <div v-if="showType === 'survey'" class="survey-screen">
+    <div v-if="showType === 'survey'" class="survey-screen" id="page">
         <div class="content-parent">
             <template v-for="(item,index) in fields.items">
                 <div class="content"
@@ -81,7 +81,7 @@
                     <!--Upload-->
                     <!--Upload-->
                     <div v-else-if="item.type === surveyItemType['Payment']">
-                        <span><b>قیمت : </b><span>{{ item.payload.price }} تومان</span></span>
+                        <span><b>قیمت : </b><span>{{ number_format(item.payload.price) }} تومان</span></span>
                     </div>
                     <!--Upload-->
                     <!--Rating-->
@@ -174,9 +174,13 @@
                     <!--QuizResult-->
                     <!--End Inputs-->
                     <!--Buttons-->
-
                     <template v-if="isPaymentPage(item)">
-                        <button @click="payment(index)"
+                        <button v-if="!item.is_paid" @click="payment(item,index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">{{ item.payload.gateway_btn_text }}
+                        </button>
+                        <button v-else
+                                @click="nextItem(index)"
                                 :class="{'spinner-right':isLoadingBtn}"
                                 class="btn-primary">{{ item.payload.cta_btn_text }}
                         </button>
@@ -300,6 +304,7 @@ import StarRating from 'vue-star-rating'
 import FileUpload from 'primevue/fileupload';
 import Accordion from 'primevue/accordion';
 import AccordionTab from 'primevue/accordiontab';
+import {number_format} from "../../../../js/helpers";
 
 export default {
     props: {
@@ -376,6 +381,7 @@ export default {
         });
     },
     methods: {
+        number_format,
         previousItem() {
             let self = this;
             self.currentIndex--;
@@ -476,6 +482,10 @@ export default {
                     self.errorMessages = "لطفا فرم را کامل کنید";
                     this.showError();
                     return false;
+                } else if (item.type === self.surveyItemType['Payment'] && !this.isPaidItem(item)) {
+                    self.errorMessages = "لطفا گزینه انتقال به درگاه را کلیک کنید";
+                    this.showError();
+                    return false;
                 } else if (item.type === self.surveyItemType['Email'] && !validateEmail(item.value)) {
                     self.errorMessages = "فرمت ایمیل وارد شده اشتباه است";
                     this.showError();
@@ -532,22 +542,29 @@ export default {
         onUpload(event, index) {
             console.log(event, index);
         },
-        payment(index) {
+        payment(item, index) {
             let form = document.createElement("form");
-            form.setAttribute("method", "post");
-            form.setAttribute("action", "submit");
-            let entityType = document.createElement("input");
-            let entityId = document.createElement("input");
-            let backUrl = document.createElement('input');
-            entityType.setAttribute("type", "hidden");
-            entityType.setAttribute("name", "entity_type");
-            entityType.setAttribute("value", "survey_items");
-            entityId.setAttribute("type", "hidden");
-            entityId.setAttribute("name", "entity_id");
-            entityId.setAttribute("value", "value_you_want");
-            backUrl.setAttribute("type", "hidden");
-            backUrl.setAttribute("name", "backUrl");
-            backUrl.setAttribute("value", "value_you_want");
+            form.method = 'POST';
+            form.action = '/salesflow/payment/direct/request';
+            function addInputField(name, value) {
+                let input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                form.appendChild(input);
+            }
+            // Add the provided parameters to the form
+            addInputField('entity_id', item.id);
+            addInputField('entity_type', "survey_items");
+            addInputField('backUrl', window.location.href);
+            addInputField('_token', document.querySelector('meta[name="_token"]').content);
+
+            // Append the form to the container
+            let container = document.getElementById('page');
+            container.appendChild(form);
+
+            // Submit the form
+            form.submit();
         },
         setAnswers(answers) {
             let self = this;
@@ -580,6 +597,10 @@ export default {
         isPaymentPage(item) {
             return item.type === this.surveyItemType['Payment'];
         },
+        isPaidItem(item) {
+            let currentIndex = this.fields.items.findIndex(i => i.id === item.id);
+            return this.fields.items[currentIndex].is_paid;
+        }
     },
     watch: {},
     computed: {
