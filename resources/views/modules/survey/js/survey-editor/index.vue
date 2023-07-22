@@ -94,12 +94,30 @@
                         </button>
                     </div>
                     <div class="col-12">
-                        <button :disabled="isDisableThanksPage"
-                                :class="{'disable-cursor' : isDisableThanksPage}"
+                        <button :disabled="canAddAnotherEndPage"
+                                :class="{'disable-cursor' : canAddAnotherEndPage}"
                                 @click="create('thanksPage')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-laptop-r" style="background: #c1f589"></i>
                             صفحه تشکر
+                        </button>
+                    </div>
+                    <div v-if="surveyType === 'smart_form'" class="col-lg-12">
+                        <button @click="create('selectCandidate')" :disabled="canAddAnotherEndPage"
+                                :class="{'disable-cursor' : canAddAnotherEndPage}"
+                                class="w-100 justify-content-start"
+                                style="--border: white">
+                            <i class="square me-neg-8 si-star-r" style="background: #f589af"></i>
+                            پیشنهاد کاندیدا
+                        </button>
+                    </div>
+                    <div v-if="surveyType === 'quiz'" class="col-lg-12">
+                        <button @click="create('quizResult')" :disabled="canAddAnotherEndPage"
+                                :class="{'disable-cursor' : canAddAnotherEndPage}"
+                                class="w-100 justify-content-start"
+                                style="--border: white">
+                            <i class="square me-neg-8 si-comments-2-r" style="background: #f589af"></i>
+                            نتایج آزمون کاربر
                         </button>
                     </div>
                 </div>
@@ -150,6 +168,8 @@
     <cp-page ref="page" @store-item="storeItem" @update-item="updateItem"/>
     <cp-welcome-page ref="welcomePage" @store-item="storeItem" @update-item="updateItem"/>
     <cp-thanks-page ref="thanksPage" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-select-candidate-page ref="selectCandidate" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-quiz-result-page ref="quizResult" @store-item="storeItem" @update-item="updateItem"/>
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
@@ -169,6 +189,8 @@ import file from './components/file.vue';
 import page from './components/page.vue';
 import welcomePage from './components/welcome-page.vue';
 import thanksPage from './components/thanks-page.vue';
+import selectCandidate from './components/select-candidate.vue';
+import quizResult from './components/quiz-result.vue';
 import draggable from 'vuedraggable'
 
 
@@ -192,6 +214,8 @@ export default {
         'cp-page': page,
         'cp-welcome-page': welcomePage,
         'cp-thanks-page': thanksPage,
+        'cp-select-candidate-page': selectCandidate,
+        'cp-quiz-result-page': quizResult,
         'v-loading': Loading,
         draggable,
         ConfirmDialog,
@@ -277,6 +301,18 @@ export default {
                     icon: 'si-laptop-r',
                     color: '#c1f589',
                     ref: 'thanksPage',
+                    draggableClass: 'ignore',
+                },
+                '14': {
+                    icon: 'si-star-r',
+                    color: '#f589af',
+                    ref: 'selectCandidate',
+                    draggableClass: 'ignore',
+                },
+                '15': {
+                    icon: 'si-comments-2-r',
+                    color: '#f589af',
+                    ref: 'quizResult',
                     draggableClass: 'ignore',
                 },
             }
@@ -404,6 +440,17 @@ export default {
         isDisableThanksPage: function () {
             return this.items.findIndex(item => item.type == this.$props.surveyItemType['ThanksPage']) > -1;
         },
+        isDisableSelectCandidatePage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['SelectCandidate']) > -1;
+        },
+        isDisableQuizResultPage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['QuizResult']) > -1;
+        },
+        canAddAnotherEndPage: function () {
+            return this.isDisableThanksPage
+                || this.isDisableSelectCandidatePage
+                || this.isDisableQuizResultPage;
+        }
     }
 }
 </script>

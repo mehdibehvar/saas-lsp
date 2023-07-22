@@ -24,17 +24,21 @@ class UpdateSurveyValidator extends EntityValidator
             'allowed_roles' => 'nullable|array',
             'starts_at' => 'required|date',
             'ends_at' => 'required|date|after_or_equal:start_date',
+            'required_login' => 'required|boolean',
+            'is_one_time_submission' => 'required|boolean',
         ];
 
         if ($this->get('type') == SurveyType::SmartForm->value) {
             $validators['max_recommendations'] = 'required|integer|min:0|max:100';
             $validators['max_selected_candidates'] = 'nullable|integer|min:0|max:100';
-            $validators['delay_show_candidate'] = 'required|integer|min:0|max:100';
+            $validators['result_display_delay'] = 'required|integer|min:0';
             $validators['candidates'] = 'required|array';
             $validators['candidates.*'] = 'exists:survey_candidates,id';
         } else if ($this->get('type') == SurveyType::Quiz->value) {
             $validators['quiz_success_percent'] = 'required|integer|min:0|max:100';
-            $validators['max_answer_time'] = 'required|integer|min:0';
+            $validators['result_display_delay'] = 'required|integer|min:0';
+            $validators['max_answer_time'] = 'nullable|integer|min:0';
+            $validators['auto_correct'] = 'required|boolean';
         }
 
         return $validators;

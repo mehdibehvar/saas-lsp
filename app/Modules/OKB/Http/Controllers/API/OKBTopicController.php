@@ -15,7 +15,7 @@ class OKBTopicController extends Controller
     public function list(Request $request)
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
 
         $okbTopicFilter = new OKBTopicsFilter($customTypes);
@@ -32,7 +32,7 @@ class OKBTopicController extends Controller
     public function find(Request $request, $id)
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
 
         $okbTopicFilter = new OKBTopicsFilter($customTypes);

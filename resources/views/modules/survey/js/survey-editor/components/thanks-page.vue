@@ -8,7 +8,6 @@
                         <div class="header sticky-top bg-white">
                             <button class="justify-content-start ms-4">
                                 <i class="square me-neg-8 si-laptop-r" style="background: #c1f589"></i>
-                                <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             صفحه تشکر
                             <i class="close si-cross-r" @click="isShow=false"></i>
@@ -45,7 +44,7 @@
                         <div class="col-lg-7">
                             <div class="survey-modal-content-forms">
                                         <span class="t-title lg">
-                                            <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
+                                            <span> {{ fields.title }} </span>
                                         </span>
                                 <p class="t-text md text-center mt-neg-6 mb-2" v-html="fields.description"></p>
                             </div>
