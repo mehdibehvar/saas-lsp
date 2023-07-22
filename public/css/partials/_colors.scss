@@ -36,6 +36,7 @@ $secondary-colors: (
     --#{$color-name}-30:#{mix($code, white, 30%)};
     --#{$color-name}-20:#{mix($code, white, 20%)};
     --#{$color-name}-15:#{mix($code, white, 15%)};
+    --#{$color-name}-13:#{mix($code, white, 13%)};
     --#{$color-name}-10:#{mix($code, white, 10%)};
     --#{$color-name}-7:#{mix($code, white, 7%)};
     --#{$color-name}-5:#{mix($code, white, 5%)};
@@ -74,6 +75,9 @@ $secondary-colors: (
   }
   .bg-#{$color-name}-15{
     background-color: #{mix($code, white, 15%)} !important;
+  }
+  .bg-#{$color-name}-13{
+    background-color: #{mix($code, white, 13%)} !important;
   }
   .bg-#{$color-name}-10{
     background-color: #{mix($code, white, 10%)} !important;
@@ -119,6 +123,9 @@ $secondary-colors: (
   }
   .text-#{$color-name}-15{
     color: #{mix($code, white, 15%)} !important;
+  }
+  .text-#{$color-name}-13{
+    color: #{mix($code, white, 13%)} !important;
   }
   .text-#{$color-name}-10{
     color: #{mix($code, white, 10%)} !important;
