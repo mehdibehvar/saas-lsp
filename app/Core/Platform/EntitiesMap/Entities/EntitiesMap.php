@@ -19,7 +19,7 @@ class EntitiesMap extends Model
 {
     use EntityHasMetadataTrait;
 
-    protected static Collection $entitiesMap;
+    protected static $entitiesMap;
 
     protected $table = 'core_entities_map';
 

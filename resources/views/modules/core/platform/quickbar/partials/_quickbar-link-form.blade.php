@@ -19,7 +19,7 @@
                                 @if(! modules($item['sub_module'])?->is_active)
                                     @continue
                                 @endif
-                            @endif
+                            @endisset
                             @if(isset($item['min_access']) && ! has_min_access($item['min_access'], $item['sub_module'] ?? $key))
                                 @continue
                             @endif
