@@ -11,10 +11,9 @@
                 <div class="col-lg-4 col-12">
                     <div class="input-group">
                         <label>رویداد</label>
-                        <select name="event" id="event" data-jsc="ajax-request-onChange"
-                                data-after-success="replace"
-                                data-target="#notificationConditionForm"
-                                data-ajax='{"route":"{{ route('core.notificationMessage.updateForm') }}"}'>
+                        <select name="event" id="event" data-jsc="ajax-request-onChange" class="select2"
+                                data-after-success="replace" data-target="#notificationConditionForm"
+                                data-ajax_request='{"route":"{{ route('core.notificationMessage.updateForm') }}"}'>
                             <option value="">انتخاب رویداد</option>
                             @foreach($events as $id => $name_fa)
                                 <option
@@ -153,19 +152,3 @@
     </div>
 
 </form>
-<script>
-    const copy = (text) => {
-        if (navigator.clipboard) {
-            return navigator.clipboard.writeText(text);
-        } else {
-            const copyableText = document.createElement("textarea");
-            copyableText.textContent = text;
-            copyableText.style.position = "absolute";
-            copyableText.style.left = "-9999px";
-            document.body.appendChild(copyableText);
-            copyableText.select();
-            document.execCommand("copy");
-            document.body.removeChild(copyableText);
-        }
-    };
-</script>

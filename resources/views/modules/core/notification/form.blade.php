@@ -43,5 +43,20 @@
                 $('.' + _this.val()).addClass('d-none');
             }
         });
+
+        const copy = (text) => {
+            if (navigator.clipboard) {
+                return navigator.clipboard.writeText(text);
+            } else {
+                const copyableText = document.createElement("textarea");
+                copyableText.textContent = text;
+                copyableText.style.position = "absolute";
+                copyableText.style.left = "-9999px";
+                document.body.appendChild(copyableText);
+                copyableText.select();
+                document.execCommand("copy");
+                document.body.removeChild(copyableText);
+            }
+        };
     </script>
 @endsection
