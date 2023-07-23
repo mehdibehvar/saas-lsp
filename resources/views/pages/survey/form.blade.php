@@ -9,6 +9,7 @@
             :survey-item-type='@json($surveyItemType)'
         ></v-survey-form>
     </div>
+
 @endsection
 @section('footer')
     @include("Script::vitejs")

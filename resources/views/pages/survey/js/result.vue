@@ -17,12 +17,15 @@
                                                     i + 1
                                                 }}</button>{{ candidate.title }}</span>
                         </div>
-                        <input class="hide" type="radio" v-model="selectedCandidate"
+                        <input :disabled="smart_form.user_selected"
+                               :checked="smart_form.user_selected && isSelectedCandidate(candidate)" class="hide"
+                               type="radio"
+                               v-model="selectedCandidate"
                                name="candidate" :value="candidate.id">
                     </div>
                 </template>
                 <button
-                    @click="submitCandidate"
+                    @click="submitCandidate" v-if="!smart_form.user_selected"
                     class="btn-primary">ثبت و ارسال نهایی
                 </button>
             </div>
@@ -31,7 +34,7 @@
                     <span class="title">{{ quiz.item?.payload?.description_text }}</span>
                 </div>
                 <div>
-                    <span><b>جمع نمرات : </b>{{ ~~quiz.max_score }}</span>
+                    <span><b>حداکثر نمره : </b>{{ ~~quiz.max_score }}</span>
                     <br>
                     <span><b>نمره شما : </b>{{ ~~quiz.score }}</span>
                     <br>
@@ -45,7 +48,16 @@
                         <div class="header">
                                             <span style="font-size : 20px;" class="title">{{
                                                     answerIndex + 1
-                                                }} - {{ answer.title }}</span> <span>{{ ~~answer.score }} نمره</span>
+                                                }} - {{ answer.title }}</span>
+                            <span v-if="answer.corrective_score">({{
+                                    ~~answer.corrective_score
+                                }} از {{ ~~answer.score }}) نمره</span>
+                            <span v-else-if="answer.is_correct">({{
+                                    ~~answer.score
+                                }} از {{ ~~answer.score }}) نمره</span>
+                            <span v-else>({{
+                                    "0"
+                                }} از {{ ~~answer.score }}) نمره</span>
                         </div>
                         <div v-if="answer.options.length" class="paragraph">
                             <template v-for="(option,optionIndex) in answer.options">
@@ -59,9 +71,6 @@
                             </template>
                         </div>
                         <div v-else>
-                            <span><b>نمره مصحح : </b><span
-                                class="text-success">{{ answer.corrective_score }}</span></span>
-                            <br>
                             {{ answer.value }}
                         </div>
                     </div>
@@ -122,6 +131,7 @@ export default defineComponent({
                 item: '',
                 candidateScores: [],
                 user_selected: false,
+                selected_candidates: [],
             },
             quiz: {
                 item: '',
@@ -144,9 +154,7 @@ export default defineComponent({
             self.resultType = data.type;
             self.answersheet_id = data.answersheet_id;
             self.$data[self.resultType] = data.result;
-            if (self.resultType === 'smart_form' && self.smart_form.user_selected) {
-                self.showType = 'finish';
-            } else if (self.resultType === 'quiz' && !self.quiz.is_it_corrected) {
+            if (self.resultType === 'quiz' && !self.quiz.is_it_corrected) {
                 self.showType = 'empty-quiz';
             }
             self.isLoading = false;
@@ -169,6 +177,9 @@ export default defineComponent({
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         },
+        isSelectedCandidate(candidate) {
+            return this.smart_form.selected_candidates.findIndex(c => c == candidate.id) > -1;
+        }
     }
 })
 </script>

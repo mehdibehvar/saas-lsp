@@ -110,14 +110,15 @@ class SurveyController extends Controller
             $freshAnswersheetItem = SurveyAnswersheet::find($answersheetItem->id);
             if ($survey->auto_correct) {
                 $data['quiz_result'] = [
-                    'auto_correct' => $survey->auto_correct,
-                ];
-            } else {
-                $data['quiz_result'] = [
                     'answers' => $freshAnswersheetItem->auto_correct_answers,
                     'max_score' => $freshAnswersheetItem->max_score,
                     'score' => $freshAnswersheetItem->score,
                     'is_passed' => $freshAnswersheetItem->is_passed,
+                    'auto_correct' => true,
+                ];
+            } else {
+                $data['quiz_result'] = [
+                    'auto_correct' => false,
                 ];
             }
 
@@ -167,6 +168,7 @@ class SurveyController extends Controller
                     'item' => SurveyItemResource::make($survey->items()->where('type', SurveyItemType::SelectCandidate)->first()),
                     'candidate_scores' => collect($answersheet->candidate_scores)->take($survey->max_recommendations),
                     'user_selected' => !is_null($answersheet->selected_candidates),
+                    'selected_candidates' => $answersheet->selected_candidates,
                     'answersheet_id' => $answersheet->id,
                 ]
             ];
