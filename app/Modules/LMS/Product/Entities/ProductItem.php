@@ -6,6 +6,9 @@ use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
+use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -87,23 +90,9 @@ class ProductItem extends Model
         }
         $this->attachments()->save($attachment);
 
-        /*Updating item attachment_duration_sum*/
-        $payload = json_decode($this->attributes['payload'], true);
-        $payload['attachment_duration_sum'] = $this->attachments()->sum('duration');
-        $this->attributes['payload'] = json_encode($payload);
-        $this->save();
-
-        /*Updating chapter attachment_duration_sum*/
-        $chapter = $this->parent;
-        $parentPayload = json_decode($chapter->payload, true);
-
-        $parentChildrenIds = ProductItem::where('parent_id', $chapter->id)->pluck('id')->toArray();
-        $attachmentsIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', 'lms_product_items')->whereIn('entity_id', $parentChildrenIds)->pluck('attachment_id')->toArray();
-        $parentPayload['attachment_duration_sum'] = Attachment::findMany($attachmentsIds)->sum('duration');
-
-        $chapter->update([
-            'payload' => json_encode($parentPayload),
-        ]);
+        UpdateProductItemAttachmentDurationSum::dispatch($this);
+        UpdateChapterAttachmentDurationSum::dispatch(ProductItem::find($this->parent_id));
+        UpdateProductAttachmentDurationSum::dispatch(Product::find($this->product_id));
     }
 
     public function hasMainVideo(): bool
