@@ -1294,6 +1294,10 @@ disabled,
     flex: 0 0 auto;
     width: 16.66666667%;
   }
+  .col-xxl-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
+  }
   .col-xxl-3 {
     flex: 0 0 auto;
     width: 25%;
@@ -1321,6 +1325,10 @@ disabled,
   .col-xxl-9 {
     flex: 0 0 auto;
     width: 75%;
+  }
+  .col-xxl-9-5 {
+    flex: 0 0 auto;
+    width: 79.16666666%;
   }
   .col-xxl-10 {
     flex: 0 0 auto;
@@ -16913,6 +16921,10 @@ input[type=radio].color-check:checked {
 }
 .modal.lg > * {
   width: 1200px;
+  max-width: 90%;
+}
+.modal.xl > * {
+  width: 1500px;
   max-width: 90%;
 }
 .modal.full {
