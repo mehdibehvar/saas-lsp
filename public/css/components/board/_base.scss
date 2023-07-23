@@ -252,7 +252,71 @@ $prefix: '.board';
         display: -webkit-flex;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        background: white;
+        list-style: none;
+        border-radius: 4px;
+        border: solid 1px var(--secondary-7);
+        position: sticky;
+        top: 0;
+        > :first-child{
+            border-radius: 4px 4px 0 0;
+        }
+        > :last-child{
+            border-radius: 0 0 4px 4px;
+            border-bottom: none;
+        }
+        > * {
+            padding: 16px 24px;
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: solid 1px var(--secondary-5);
+            position: relative;
+            i{
+                font-size: 22px;
+            }
+            .title{
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 500;
+                &.lg{
+                    font-size: 17px;
+                    font-weight: 700;
+                    line-height: 35px;
+                }
+            }
+            .subtitle{
+                font-size: 16px;
+                line-height: 24px;
+                font-weight: 420;
+                color: var(--secondary-40);
+            }
+            &:not(.header){
+                cursor: pointer;
+                &:hover, &.active{
+                    background: var(--bg);
+                    &:before{
+                        background: var(--bg);
+                        position: absolute;
+                        top: 0;
+                        left: -20px;
+                        width: 20px;
+                        height: 100%;
+                        content: '';
+                        clip-path: polygon(0 50%, 100% 100%, 100% 0);
+                    }
+                }
+            }
+            &:hover{
+                --bg: var(--secondary-3);
+            }
+            &.active{
+                --bg: var(--primary-10);
+                color: var(--primary);
+                border-bottom-color: var(--primary-10);
+            }
+        }
     }
     &-alert-badge{
         min-width: 40px;
@@ -278,8 +342,5 @@ $prefix: '.board';
             height: 20px;
             width: 20px;
         }
-    }
-    &-tabs-vertical{
-
     }
 }

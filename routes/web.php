@@ -19,6 +19,6 @@ Route::get('lms/assessment/{id}/report', function () {
     return view('modules.lms.enrollment.report');
 })->name('lms.assessment.report');
 
-Route::get('board', function () {
-    return view('board');
-})->name('board');
+Route::get('crm-static', function () {
+    return view('modules.crm-static.index');
+})->name('crm-static');
