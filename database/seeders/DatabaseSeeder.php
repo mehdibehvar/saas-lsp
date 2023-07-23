@@ -5,7 +5,7 @@ namespace Database\Seeders;
 ini_set('memory_limit', '-1');
 
 use App\Core\Access\Database\Seeders\InitRoleSeeder;
-use App\Core\BPMS\Shared\Database\Seeders\BPMDatabaseSeeder;
+use App\Core\BPMS\Database\Seeders\BPMSDatabaseSeeder;
 use App\Core\Comment\Database\Seeders\CommentTableSeeder;
 use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
@@ -15,7 +15,6 @@ use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
 use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
-use App\Core\Quiz\Database\Seeders\QuizDatabaseSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
@@ -57,7 +56,7 @@ class DatabaseSeeder extends Seeder
             PersonaTableSeeder::class,
             SupportDatabaseSeeder::class,
             OKBDatabaseSeeder::class,
-//            BPMDatabaseSeeder::class,
+            BPMSDatabaseSeeder::class,
             TermTableSeeder::class,
             CMSDatabaseSeeder::class,
             CommentTableSeeder::class,
