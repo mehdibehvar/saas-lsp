@@ -11,5 +11,6 @@ Route::prefix('v1/lms/enrollment')->group(function () {
     Route::get('{enrollment:id}/logs', [EnrollmentLogController::class, 'logs'])->middleware('auth:sanctum');
     Route::get('{enrollment:id}/item/{itemId}/log', [EnrollmentLogController::class, 'getItemLog']);
     Route::get('{enrollment:id}/chapter/{chapterLog}/log', [EnrollmentLogController::class, 'getChapterLog']);
+    Route::get('{enrollment:id}/latest-log', [EnrollmentLogController::class, 'latestLog'])->middleware('auth:sanctum');
     Route::get('{product:id}/product', [EnrollmentController::class, 'getEnrollmentByUserAndProduct'])->middleware('auth:sanctum');
 });
