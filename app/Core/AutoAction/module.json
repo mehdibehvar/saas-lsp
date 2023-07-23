@@ -1,0 +1,12 @@
+{
+    "type": "sub_module",
+    "name": "AutoAction",
+    "alias": "autoAction",
+    "slug": "auto-action",
+    "name_en": "Auto action",
+    "name_fa": "آتواکشن",
+    "description": "",
+    "namespace": "App\\Core\\AutoAction",
+    "route_name": "",
+    "is_active": 1
+}

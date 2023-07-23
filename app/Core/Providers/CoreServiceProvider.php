@@ -105,6 +105,7 @@ class CoreServiceProvider extends ServiceProvider
             'Bookmark/Database/Migrations',
             'RelatedEntity/Database/Migrations',
             'BPMS/Database/Migrations',
+            'AutoAction/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));
