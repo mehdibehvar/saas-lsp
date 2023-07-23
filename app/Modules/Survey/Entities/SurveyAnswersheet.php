@@ -29,7 +29,7 @@ class SurveyAnswersheet extends Model
     protected $casts = [
         'answers' => 'array',
         'candidate_scores' => 'array',
-        'selected_candidate' => 'array',
+        'selected_candidates' => 'array',
         'last_answer_at' => 'datetime',
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',

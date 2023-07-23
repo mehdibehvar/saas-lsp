@@ -142,7 +142,7 @@
                                 <span class="title">{{ item.payload?.description_text }}</span>
                             </div>
                             <div>
-                                <span><b>جمع نمرات : </b>{{ quizResult.max_score }}</span>
+                                <span><b>حداکثر نمره : </b>{{ quizResult.max_score }}</span>
                                 <br>
                                 <span><b>نمره شما : </b>{{ quizResult.score }}</span>
                                 <br>
@@ -154,7 +154,17 @@
                                     <div class="header">
                                             <span style="font-size : 20px;" class="title">{{
                                                     answerIndex + 1
-                                                }} - {{ answer.title }}</span> <span>{{ answer.score }} نمره</span>
+                                                }} - {{ answer.title }}</span>
+
+                                        <span v-if="answer.corrective_score">({{
+                                                ~~answer.corrective_score
+                                            }} از {{ ~~answer.score }}) نمره</span>
+                                        <span v-else-if="answer.is_correct">({{
+                                                ~~answer.score
+                                            }} از {{ ~~answer.score }}) نمره</span>
+                                        <span v-else>({{
+                                                "0"
+                                            }} از {{~~answer.score}}) نمره</span>
                                     </div>
                                     <div v-if="answer.options.length" class="paragraph">
                                         <template v-for="(option,optionIndex) in answer.options">
@@ -406,6 +416,14 @@ export default {
                 });
             }
         },
+        nextItemWithoutRequest(index){
+            let self =this;
+            self.isLoadingBtn = true;
+            setTimeout(function () {
+                self.currentIndex = index + 1;
+                self.isLoadingBtn = false;
+            }, 500);
+        },
         submit(type) {
             let self = this;
             let surveySlug = this.$props.surveySlug;
@@ -427,14 +445,14 @@ export default {
             axios.post(`/form/${surveySlug}/update`, data).then(res => {
                 self.isLoading = false;
                 if (self.isHasThanksPage) {
-                    self.nextItem(self.currentIndex);
+                    self.nextItemWithoutRequest(self.currentIndex);
                 } else if (showCandidatePage) {
                     self.candidateScores = res.data.data.candidate_scores;
-                    self.nextItem(self.currentIndex);
+                    self.nextItemWithoutRequest(self.currentIndex);
                 } else if (showResultQuizPage) {
                     if (res.data.data.quiz_result.auto_correct) {
                         self.quizResult = res.data.data.quiz_result;
-                        self.nextItem(self.currentIndex);
+                        self.nextItemWithoutRequest(self.currentIndex);
                     } else {
                         self.showType = 'empty-quiz';
                     }
