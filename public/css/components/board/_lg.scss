@@ -1,0 +1,10 @@
+.board{
+    &-tabs-vertical{
+        position: relative;
+        > * {
+            &:before{
+                display: none;
+            }
+        }
+    }
+}

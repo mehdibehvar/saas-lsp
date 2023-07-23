@@ -17,7 +17,9 @@
         @include typography('', '');
         gap: calc(var(--base-gutter) * .75);
     }
-
+    &.no-header{
+        padding-top: calc(var(--base-gutter) * 1.5);
+    }
     > .header {
         padding-top: calc(var(--base-gutter) * .75);
         padding-bottom: calc(var(--base-gutter) * .75);
@@ -551,7 +553,7 @@
             display: -webkit-flex;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 5px;
             width: min(180px);
             margin-left: calc(var(--base-gutter) * 2);
 
@@ -928,6 +930,18 @@
             --theme-bg: #{mix(#ffd978, white, 10%)};
             --icon: "\e961";
         }
+        &.icon-sm{
+            &:after{
+                font-size: 20px;
+                color: white;
+                background: var(--theme-border);
+                width: 34px;
+                height: 34px;
+                outline: none;
+                margin-top: -2px;
+                right: 23px;
+            }
+        }
     }
     .sticky-note{
         background: #ffd978;
@@ -979,6 +993,21 @@
         &.danger{
             background: #ff7878;
         }
+        &.sm{
+            width: calc(var(--base-gutter) * 3);
+            height: calc(var(--base-gutter) * 3);
+            margin-left: calc(var(--base-gutter) * 1.5);
+            padding-top: calc(var(--base-gutter)*.25);
+            .title{
+                font-size: 17px;
+                font-weight: 600;
+                line-height: 14px;
+            }
+            .subtitle{
+                line-height: 10px;
+                font-size: 10px;
+            }
+        }
     }
     &.sticky-note{
         &.timeline{
@@ -996,6 +1025,12 @@
             }
             &:after{
                 right: -35px;
+            }
+
+            &.icon-sm{
+                &:after{
+                    right: -37px !important;
+                }
             }
             > .content{
                 &:before{
