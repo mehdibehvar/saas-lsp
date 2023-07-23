@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -119,6 +120,37 @@ class EnrollmentLogController extends Controller
         }
 
         return JsonResponse::success('انجام شد');
+    }
+
+    public function latestLog(Request $request, Enrollment $enrollment)
+    {
+        $latestLog = EnrollmentLog::query()
+            ->with(['productItem'])
+            ->where('enrollment_id', $enrollment->id)
+            ->where('user_id', UserService::userId())
+            ->orderByDesc('id')
+            ->first();
+
+        if ($latestLog->productItem->type == ProductItemType::Chapter) {
+            $nextItemOfChapter = ProductItem::query()
+                ->where('parent_id', $latestLog->productItem->id)
+                ->orderBy('order')
+                ->first();
+
+            return JsonResponse::success('', [
+                'chapter' => $latestLog->productItem->id,
+                'item' => $nextItemOfChapter,
+            ]);
+        }
+
+        $productItemChapter = ProductItem::query()
+            ->where('id', $latestLog->productItem->parent_id)
+            ->first();
+
+        return JsonResponse::success('', [
+            'chapter' => $productItemChapter,
+            'item' => $latestLog->productItem,
+        ]);
     }
 
     public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array

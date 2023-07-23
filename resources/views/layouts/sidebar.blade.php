@@ -32,7 +32,7 @@
                         @if(is_null(modules($menu['sub_module'])) || ! modules($menu['sub_module'])->is_active)
                             @continue;
                         @endif
-                    @endif
+                    @endisset
 
                     @isset($menu['min_access'])
                         @if(! has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle))

@@ -6,6 +6,8 @@ use App\Core\Announcement\Entities\Announcement;
 use App\Core\Announcement\Policies\AnnouncementPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Policies\WorkflowPolicy;
 use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Policies\NotificationMessagePolicy;
 use App\Core\Persona\Entities\Persona;
@@ -40,6 +42,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Answer::class => AnswerPolicy::class,
         Icon::class => IconPolicy::class,
         QuickbarLink::class => QuickbarLinkPolicy::class,
+        Workflow::class => WorkflowPolicy::class,
     ];
 
     public function boot()

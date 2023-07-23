@@ -25,30 +25,11 @@ class KeyValueObject
 
     public function deserialize()
     {
-        $data = [];
-        foreach (preg_split('/\n|\r/', $this->data, -1, PREG_SPLIT_NO_EMPTY) as $item) {
-            if (empty($item)) {
-                continue;
-            }
-            [$key,] = explode(':', $item);
-            $value = str_replace("$key:", '', $item);
-            $data[$key] = $value;
-        }
-
-        return $data;
+        return KeyValueHelper::deserialize($this->data);
     }
 
     public function serialize()
     {
-        if (is_string($this->data)) {
-            return $this->data;
-        }
-
-        $str = '';
-        foreach ($this->data as $key => $value) {
-            $str .= "$key:$value\n";
-        }
-
-        return $str;
+        return KeyValueHelper::serialize($this->data);
     }
 }
