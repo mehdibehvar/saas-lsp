@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Validators\WorkflowVariableValidator;
+use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -20,7 +21,7 @@ class WorkflowVariableController
 
         $choices = null;
         if (isset($data['payload']['choices'])) {
-            $choices = preg_split('/\n|\r/', $data['payload']['choices'], -1, PREG_SPLIT_NO_EMPTY);
+            $choices = KeyValueHelper::deserialize($data['payload']['choices']);
         }
 
         $variable->workflow_id = $workflow->id;
@@ -32,12 +33,12 @@ class WorkflowVariableController
         $variable->payload = compact('choices');
         $variable->save();
 
-        return JsonResponse::success('فرایند با موفقیت ذخیره شد.',
+        return JsonResponse::success('متغیر فرایند با موفقیت ذخیره شد.',
             ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'variables'])]
         );
     }
 
-    public function delete(Request $request, Workflow $workflow, WorkflowVariable $variable)
+    public function delete(Workflow $workflow, WorkflowVariable $variable)
     {
         $variable->delete();
 

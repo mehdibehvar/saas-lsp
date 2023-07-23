@@ -53,14 +53,18 @@ Route::prefix('core/bpms/state/{workflow:id}')
     ->name('bpms.state.')
     ->group(function () {
         Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
-            ->can('update', 'workflow')
-            ->name('state');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
 
-        Route::post('{workflowState:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
-            ->can('update', 'workflow')
+        Route::post('{state:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
             ->name('update');
 
-        Route::post('{workflowVariable:id}/delete', [WorkflowStateController::class, 'delete'])
-            ->can('update', 'workflow')
+        Route::post('{state:id}/delete', [WorkflowStateController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
             ->name('delete');
+
+        Route::post('{state:id}/toggle', [WorkflowStateController::class, 'toggle'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('toggle');
     });

@@ -18,8 +18,8 @@ class WorkflowSeeder extends Seeder
             fn($id) => Workflow::factory()
                 ->create([
                     'created_by' => $id,
-                    'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
-                    'allowed_initiators' => (array) Arr::random($positions, rand(1, 3))
+                    'workflow_managers' => (array) Arr::random($positions, rand(1, 3)),
+                    'allowed_initiators' => (array) Arr::random($positions, rand(1, 3)),
                 ])
         );
     }

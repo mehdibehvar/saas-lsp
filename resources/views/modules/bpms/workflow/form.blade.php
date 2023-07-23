@@ -22,7 +22,7 @@
 
             @relativeInclude('partials._workflow-info')
             @relativeInclude('partials._workflow-variables')
-            @relativeInclude('partials._workflow-steps')
+            @relativeInclude('partials._workflow-states')
 
         </section>
     </div>
@@ -35,30 +35,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            $('#workflow_manager').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('#allowed_initiators').select2({
+            $('#allowed_initiators, .allowed_owners, #workflow_managers').select2({
                 ajax: {
                     url: '{{ route('hr.position.getForSelect') }}',
                     dataType: 'json',

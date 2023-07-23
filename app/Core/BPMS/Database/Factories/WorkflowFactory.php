@@ -16,7 +16,6 @@ class WorkflowFactory extends Factory
 
         return [
             'created_by' => 0,
-            'workflow_manager' => 0,
             'type' => $this->faker->randomElement(WorkflowType::cases())->value,
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),

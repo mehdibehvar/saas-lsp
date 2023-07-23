@@ -22,7 +22,7 @@
                     <div class="col-lg-6">
                         <div class="input-group">
                             <label>حداکثر زمان انجام (ساعت)</label>
-                            <input type="text" class="ltr" name="max_duration" value="{{ $workflow->max_duration ?? '' }}">
+                            <input type="text" class="ltr" name="max_duration" value="{{ isset($workflow->max_duration) ? $workflow->max_duration / 60 : '' }}">
                         </div>
                     </div>
 
@@ -51,11 +51,14 @@
                         <span class="fs-14 text-secondary-50">اگر خالی باشد توسط همه قابل ایجاد است.</span>
                     </div>
 
-                    <div class="col-lg-6">
+                    <div class="col-lg-6 align-self-start">
                         <div class="input-group">
                             <label>مدیر فرایند</label>
-                            <select name="workflow_manager" id="workflow_manager" class="select2">
-                                @if(isset($workflow) && $workflow->manager)
+                            <select name="workflow_managers" multiple id="workflow_managers" class="select2">
+                                @if(isset($workflow) && $workflow->workflow_managers && count($workflow->workflow_managers) > 0)
+                                    @foreach($workflow->getManagers() as $position)
+                                        <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
+                                    @endforeach
                                     <option value="{{ $workflow->manager->id }}"
                                             selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif

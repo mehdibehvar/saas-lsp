@@ -6,6 +6,15 @@
                 <small class="subtitle">{{ $workflow->name_en }}</small>
             </div>
         </div>
+        <div class="list-col full flex-row">
+            <div class="workflow-states">
+                @foreach ($workflow->states as $state)
+                    <span style="--theme: {{ $state->payload['color'] }}">
+                        {{ $state->name_fa }}
+                    </span>
+                @endforeach
+            </div>
+        </div>
         <div class="list-col sm fs-13">{{ $workflow->type->toPersian() }}</div>
 
         <div class="d-flex align-items-center">

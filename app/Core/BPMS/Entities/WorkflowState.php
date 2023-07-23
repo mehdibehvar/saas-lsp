@@ -6,6 +6,7 @@ use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\WorkflowStatePosition;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name_en
  * @property string $name_fa
  * @property string $docs
+ * @property int $order
  *
  * @property WorkflowStatePosition $position
  * @property array $payload
@@ -49,6 +51,21 @@ class WorkflowState extends Model
     protected static function newFactory()
     {
         return WorkflowStateFactory::new();
+    }
+
+    public function nextOrder()
+    {
+        $lastOrder = self::query()->where('workflow_id', '=', $this->workflow_id)
+            ->orderByDesc('order')->first()?->order;
+
+        return $lastOrder ? ++$lastOrder : 1;
+    }
+
+    public function getAllowedOwners()
+    {
+        return count($this->allowed_owners) > 0 ? Position::query()
+            ->whereIn('name_en', $this->allowed_owners)
+            ->get(['name_fa', 'name_en']) : [];
     }
 
     public function metadata(): EntityMetadata

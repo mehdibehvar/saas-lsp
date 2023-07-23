@@ -33,7 +33,7 @@
             <div class="textarea">
                 <label>موارد قابل انتخاب (هر آیتم در یک خط)</label>
                 <textarea name="payload[choices]" rows="2"
-                          class="ltr">{!! isset($variable->payload['choices']) && is_array($variable->payload['choices']) && count($variable->payload['choices']) > 0 ? implode(PHP_EOL, $variable->payload['choices']) : '' !!}</textarea>
+                          class="ltr">{!! isset($variable->payload['choices']) ? serializeKeyValue($variable->payload['choices']) : '' !!}</textarea>
             </div>
         </div>
 

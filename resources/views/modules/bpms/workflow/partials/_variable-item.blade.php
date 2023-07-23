@@ -1,4 +1,4 @@
-<div class="nestable" data-id="{{ $variable->code }}">
+<div class="nestable">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
