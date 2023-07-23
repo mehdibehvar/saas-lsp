@@ -1,0 +1,71 @@
+.video-rating{
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--base-radius);
+    video{
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .overlay{
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.85);
+        display: -webkit-flex;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: calc(var(--base-gutter) * 2);
+        .title{
+            font-size: 20px;
+            line-height: 34px;
+            font-weight: 700;
+            color: white;
+        }
+        .rates{
+            > :nth-child(1):before{
+                background-image: linear-gradient(45deg,#3b7a0a 0,#5aae1a 100%);
+            }
+            > :nth-child(2):before{
+                background-image: linear-gradient(45deg,#004f9a 0,#007bec 100%);
+            }
+            > :nth-child(3):before{
+                background-image: linear-gradient(45deg,#495e74 0,#a4afb9 100%);
+            }
+            > :nth-child(4):before{
+                background-image: linear-gradient(45deg,#ff7c00 0,#f7c737 100%);
+            }
+            > :nth-child(5):before{
+                background-image: linear-gradient(45deg,#c40000 0,#ff4242 100%);
+            }
+            > * {
+                font-size: 60px;
+                background-image: none !important;
+                border: none !important;
+                background-color: transparent;
+                color: white;
+                width: 60px;
+                height: 60px;
+                cursor: pointer;
+                opacity: .6;
+                &:before{
+                    -webkit-background-clip: text;
+                    -moz-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+                &:hover, &:checked{
+                    opacity: 1;
+                }
+            }
+        }
+        .btn-submit{
+            margin-top: var(--base-gutter);
+            --white-btn-outline-bg: transparent;
+            --white-btn-outline-bg-hover: transparent;
+            --white-btn-outline-bg-focus: transparent;
+            --white-btn-outline-color-hover: rgba(255,255,255,.75);
+            --white-btn-outline-color-focus: rgba(255,255,255,.25);
+        }
+    }
+}

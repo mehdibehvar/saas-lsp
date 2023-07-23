@@ -2,16 +2,11 @@
 $array_status = array("success","danger","warning");
 $array_status_rand = $array_status[rand(0,2)];
 
-//phone = \ea79
-//discount = \ed10
-//payment = \ebed
-//edit = \ec08
-
-$array_icon = array('\ea79','\ed10','\ebed','\ec08');
+$array_icon = array('si-phone-r','si-procent-circle-r','si-credit-card-r','si-edit-3-r');
 $array_icon_rand = $array_icon[rand(0,3)];
 ?>
 
-<div class="list-row sticky-note timeline icon-sm" style='--icon:"{!! $array_icon_rand !!}"' >
+<div class="list-row sticky-note icon-sm">
     <div class="content">
         <div class="scrollable">
             <div class="sticky-note sm {{ $array_status_rand }}">
@@ -22,7 +17,7 @@ $array_icon_rand = $array_icon[rand(0,3)];
                 <span class="title">{{ FAKER('full_name') }}</span>
                 <small class="subtitle">{{ FAKER('course') }}</small>
             </div>
-            <div class="separator si-comment-text-r"></div>
+            <div class="separator {{ $array_icon_rand }}"></div>
             <div class="list-col lg">
                 <p class="subtitle">تماس گرفته شد و کاربر تمایل به خرید دوره رو نداشت</p>
             </div>

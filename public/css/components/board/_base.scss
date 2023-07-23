@@ -169,11 +169,12 @@ $prefix: '.board';
                 top: 2px;
                 z-index: 40;
             }
+            &:hover #{$prefix}-btn, #{$prefix}-btn.dropdown.show{
+                opacity: 1;
+                visibility: visible;
+            }
             &:hover{
                 background-color: rgba(255, 255, 255, 0.65);
-                #{$prefix}-btn{
-                    visibility: visible;
-                }
             }
         }
     }
@@ -287,10 +288,10 @@ $prefix: '.board';
                 }
             }
             .subtitle{
-                font-size: 16px;
-                line-height: 24px;
+                font-size: 14px;
+                line-height: 20px;
                 font-weight: 420;
-                color: var(--secondary-40);
+                color: var(--secondary-70);
             }
             &:not(.header){
                 cursor: pointer;

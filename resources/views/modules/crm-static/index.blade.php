@@ -13,22 +13,22 @@
 @section('content')
     <div class="dash-content p-stable flex-column">
         <div class="row pt-4">
-            <div class="col-lg-2">
+            <div class="col-lg-2 col-md-4 col-sm-5">
                 <select name="" class="sm border-0">
                     <option value="">تسک‌های فروش</option>
                 </select>
             </div>
-            <form class="col-lg-3 col-2 search-box-parent sm" action="" method="get">
+            <form class="col-lg-3 col-md-4 col-sm-5 sm" action="" method="get">
                 <div class="input-group sm border-0">
                     <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="">
                     <button class="sm si-search-r"></button>
                 </div>
             </form>
-            <div class="col-lg-7 align-items-center d-flex justify-content-end gap-5">
-                    <span class="t-title text-secondary-50">امروز، ۲۸ تیرماه ۱۴۰۲
+            <div class="col-lg-7 col-md-4 col-sm-2 align-items-center d-flex justify-content-end gap-5">
+                    <span class="t-title text-secondary-50 d-none d-lg-flex">امروز، ۲۸ تیرماه ۱۴۰۲
                         <span class="text-secondary">(۲۴ تسک)</span>
                     </span>
-                <button class="sm btn-primary dropdown left">
+                <button class="sm btn-primary dropdown left w-100 w-sm-fit mb-2 mt-3 m-sm-0">
                     <i class="si-plus-r"></i>
                     جدید
                     <div class="menu closeable">
@@ -92,8 +92,18 @@
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
-                                <div class="board-btn square">
+                                <div class="board-btn square dropdown left">
                                     <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         @endfor
@@ -180,7 +190,7 @@
                         <img class="avatar xxl ms-2" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                         <span class="title lg d-flex flex-column">
                                     {{ FAKER('full_name') }}
-                                    <small class="subtitle text-secondary-70 pt-1">{{ FAKER('course') }}</small>
+                                    <small class="subtitle pt-1">{{ FAKER('course') }}</small>
                                 </span>
                     </li>
                     <li class="item active">
