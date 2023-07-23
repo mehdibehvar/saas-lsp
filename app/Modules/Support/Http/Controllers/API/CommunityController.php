@@ -8,6 +8,7 @@ use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
+use App\Modules\Support\Http\Resources\BestUsersResource;
 use App\Modules\Support\Services\CommunityService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -151,7 +152,8 @@ class CommunityController extends Controller
             ->take(5)
             ->get();
 
-        return JsonResponse::success('', $bestParticipants->toArray());
+//        return JsonResponse::success('', $bestParticipants->toArray());
+        return JsonResponse::success('', BestUsersResource::collection($bestParticipants)->toArray($request));
     }
 
     public function bestTopics(Request $request, $id)
