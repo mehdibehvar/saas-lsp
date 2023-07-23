@@ -18333,6 +18333,10 @@ tool-tip {
   overflow: hidden;
   border-radius: var(--base-radius);
 }
+.video-rating:not(.show) .overlay {
+  visibility: hidden;
+  opacity: 0;
+}
 .video-rating video {
   width: 100% !important;
   height: 100% !important;
@@ -18347,6 +18351,7 @@ tool-tip {
   align-items: center;
   flex-direction: column;
   gap: calc(var(--base-gutter) * 2);
+  transition: 0.15s;
 }
 .video-rating .overlay .title {
   font-size: 20px;
@@ -18378,7 +18383,7 @@ tool-tip {
   width: 60px;
   height: 60px;
   cursor: pointer;
-  opacity: 0.6;
+  opacity: 0.5;
 }
 .video-rating .overlay .rates > *:before {
   -webkit-background-clip: text;
