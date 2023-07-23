@@ -289,8 +289,8 @@ class Enrollment extends Model
             ProductItemType::Heading,
         ])->count();
 
-        $this->attributes['progress_percent'] = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
-
+        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
+        $this->progress_percent = $progressPercent;
         return $this;
     }
 
@@ -418,6 +418,7 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Cart::class, 'cart_id');
     }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity', 'entity_type', 'entity_id');
