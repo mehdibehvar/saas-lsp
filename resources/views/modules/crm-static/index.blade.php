@@ -182,9 +182,9 @@
 @endsection
 
 @section('modals')
-    <div class="modal show lg flex-column justify-content-start">
+    <div class="modal show xl flex-column justify-content-start">
         <div data-jsc="tabs-modal" class="row justify-content-between align-items-stretch">
-            <div class="col-xxl-3 col-lg-4">
+            <div class="col-xxl-2-5 col-lg-4">
                 <ul class="board-tabs-vertical">
                     <li class="header py-4">
                         <img class="avatar xxl ms-2" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
@@ -233,7 +233,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xxl-9 col-lg-8">
+            <div class="col-xxl-9-5 col-lg-8">
                 <div class="pe-0 pe-lg-4 tab-contents">
                     <div class="tab-content active">
                         @relativeInclude('partials.user-file._index')
