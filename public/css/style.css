@@ -18337,6 +18337,9 @@ tool-tip {
   visibility: hidden;
   opacity: 0;
 }
+.video-rating:not(.show) .close {
+  display: none;
+}
 .video-rating video {
   width: 100% !important;
   height: 100% !important;
@@ -18420,7 +18423,7 @@ tool-tip {
   font-size: 14px;
   line-height: 28px !important;
 }
-.video-rating .overlay .close {
+.video-rating .close {
   position: absolute;
   left: var(--base-gutter);
   top: var(--base-gutter);
@@ -18428,7 +18431,7 @@ tool-tip {
   font-size: 24px;
   cursor: pointer;
 }
-.video-rating .overlay .close:hover {
+.video-rating .close:hover {
   opacity: 0.5;
 }
 

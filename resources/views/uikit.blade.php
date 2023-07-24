@@ -121,8 +121,8 @@
                                             ارسال و رفتن به جلسه بعد
                                             <i class="si-arrow-left-r"></i>
                                         </button>
-                                        <i class="close si-cross-r" data-tooltip="بستن"></i>
                                     </form>
+                                    <i class="close si-cross-r" data-tooltip="بستن"></i>
                                 </div>
                             </div>
                         </div>

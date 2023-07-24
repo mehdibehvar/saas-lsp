@@ -2,9 +2,14 @@
     position: relative;
     overflow: hidden;
     border-radius: var(--base-radius);
-    &:not(.show) .overlay{
-        visibility: hidden;
-        opacity: 0;
+    &:not(.show){
+        .overlay{
+            visibility: hidden;
+            opacity: 0;
+        }
+        .close{
+            display: none;
+        }
     }
     video{
         width: 100% !important;
@@ -88,16 +93,16 @@
             font-size: 14px;
             line-height: 28px !important;
         }
-        .close{
-            position: absolute;
-            left: var(--base-gutter);
-            top: var(--base-gutter);
-            color: white;
-            font-size: 24px;
-            cursor: pointer;
-            &:hover{
-                opacity: .5;
-            }
+    }
+    .close{
+        position: absolute;
+        left: var(--base-gutter);
+        top: var(--base-gutter);
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        &:hover{
+            opacity: .5;
         }
     }
 }
