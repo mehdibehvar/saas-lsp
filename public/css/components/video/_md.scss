@@ -1,0 +1,18 @@
+.video-rating{
+    .overlay{
+        display: block;
+        text-align: center;
+        padding: calc(var(--base-gutter) * 4) calc(var(--base-gutter) * 2);
+        > * {
+            width: 94%;
+            margin: var(--base-gutter) 0;
+        }
+        .rates{
+            > * {
+                font-size: 34px;
+                width: 34px;
+                height: 34px;
+            }
+        }
+    }
+}

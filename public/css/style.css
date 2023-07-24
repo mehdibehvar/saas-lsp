@@ -18347,19 +18347,29 @@ tool-tip {
   background: rgba(0, 0, 0, 0.85);
   display: -webkit-flex;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
   gap: var(--base-gutter);
   transition: 0.15s;
   overflow-y: auto;
+  height: calc(100% + var(--base-gutter) * 8);
+  max-height: 100%;
   padding: calc(var(--base-gutter) * 4);
+}
+.video-rating .overlay * {
+  flex-shrink: 0;
 }
 .video-rating .overlay .title {
   font-size: 20px;
   line-height: 34px;
   font-weight: 700;
   color: white;
+}
+.video-rating .overlay .rates {
+  display: -webkit-flex;
+  display: flex;
+  justify-content: center;
 }
 .video-rating .overlay .rates > :nth-child(1):before {
   background-image: linear-gradient(45deg, #3b7a0a 0, #5aae1a 100%);
@@ -19080,6 +19090,27 @@ tool-tip {
     font-size: 16px;
     line-height: 35px;
   }
+  .video-rating .overlay {
+    padding: 0 var(--base-gutter);
+  }
+  .video-rating .overlay * {
+    flex-shrink: 0;
+  }
+  .video-rating .overlay .title {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+  }
+  .video-rating .overlay .rates > * {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .video-rating .overlay textarea {
+    max-width: 94%;
+    height: 70px;
+    max-height: 70px;
+  }
   .section-enrollment-screen .section-chapters {
     position: absolute;
     left: calc((400px + var(--base-gutter) * 2) * -1);
@@ -19617,6 +19648,20 @@ tool-tip {
     font-size: 16px !important;
     --icon-size: 20px;
     line-height: 30px;
+  }
+  .video-rating .overlay {
+    display: block;
+    text-align: center;
+    padding: calc(var(--base-gutter) * 4) calc(var(--base-gutter) * 2);
+  }
+  .video-rating .overlay > * {
+    width: 94%;
+    margin: var(--base-gutter) 0;
+  }
+  .video-rating .overlay .rates > * {
+    font-size: 34px;
+    width: 34px;
+    height: 34px;
   }
   .section-auth {
     --before-width: 80%;

@@ -107,7 +107,7 @@
                                             جاوا‌اسکریپت غیرفعال می‌باشد
                                         </p>
                                     </video>
-                                    <div class="overlay">
+                                    <form class="overlay">
                                         <span class="title">نظرت در مورد این جلسه چی بود؟</span>
                                         <div class="rates">
                                             <input type="radio" name="rate" value="5" class="si-emotion-happy" data-tooltip="عالی بود" data-placeholder="چه نکته ای یادگرفتی که می تونی با بقیه به اشتراک بذاری؟">
@@ -121,7 +121,7 @@
                                             ارسال و رفتن به جلسه بعد
                                             <i class="si-arrow-left-r"></i>
                                         </button>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
