@@ -4,7 +4,6 @@ namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -15,7 +14,17 @@ class ServicesSettingsSeeder extends Seeder
     public function run()
     {
         Cache::forget('settings.all:' . App::getLocale());
-        // SMS
+
+        $this->seedSMS();
+        $this->seedMail();
+        $this->seedSentry();
+        $this->seedLinkShortener();
+        $this->seedVideoStreaming();
+        $this->seedClientKeys();
+    }
+
+    public function seedSMS(): void
+    {
         Setting::query()->firstOrCreate(['key' => '_env_sms_provider'], [
             'module' => 'platform.services',
             'hidden' => 1,
@@ -56,13 +65,10 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کد اعتیارسنجی چند رقمی باشد؟',
             'value' => 4,
         ]);
+    }
 
-//        'host' => env('MAIL_HOST', 'smtp.mailgun.org'),
-//            'port' => env('MAIL_PORT', 587),
-//            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-//            'username' => env('MAIL_USERNAME'),
-//            'password' => env('MAIL_PASSWORD'),
-        // MAIL
+    public function seedMail(): void
+    {
         Setting::query()->firstOrCreate(['key' => '_env_mail_provider'], [
             'module' => 'platform.services',
             'hidden' => 1,
@@ -128,7 +134,10 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'نام ایمیل ارسالی',
             'value' => config('app.name'),
         ]);
-        // Sentry
+    }
+
+    public function seedSentry(): void
+    {
         Setting::query()->firstOrCreate(['key' => '_env_sentry_laravel_dsn'], [
             'module' => 'platform.services',
 
@@ -138,7 +147,10 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید sentry',
             'value' => config('sentry.dsn'),
         ]);
-        // Link Shortener
+    }
+
+    public function seedLinkShortener(): void
+    {
         Setting::query()->firstOrCreate(['key' => '_env_link_shortener_provider'], [
             'module' => 'platform.services',
             'hidden' => 1,
@@ -163,7 +175,10 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'دامنه کوتاه شده',
             'value' => null,
         ]);
-        // Video Streaming Service
+    }
+
+    public function seedVideoStreaming(): void
+    {
         Setting::query()->firstOrCreate(['key' => '_env_video_streaming_provider'], [
             'module' => 'platform.services',
             'hidden' => 1,
@@ -180,9 +195,11 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید api سرویس دهنده ویدیو',
             'value' => null,
         ]);
+    }
 
-        // Client
-        Setting::query()->firstOrCreate(['key' => '_env_client_web_key'], [
+    public function seedClientKeys(): void
+    {
+        $clientWebKey = Setting::query()->firstOrCreate(['key' => '_env_client_web_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -190,7 +207,8 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت وب',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_pwa_key'], [
+
+        $clientPWAKey = Setting::query()->firstOrCreate(['key' => '_env_client_pwa_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -198,7 +216,8 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت pwa',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_flutter_key'], [
+
+        $clientFlutterKey = Setting::query()->firstOrCreate(['key' => '_env_client_flutter_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -206,7 +225,8 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت فلاتر',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_ios_key'], [
+
+        $clientIOSKey = Setting::query()->firstOrCreate(['key' => '_env_client_ios_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -214,7 +234,8 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت ios',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_android_key'], [
+
+        $clientAndroid = Setting::query()->firstOrCreate(['key' => '_env_client_android_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -222,7 +243,8 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت اندروید',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_tv_key'], [
+
+        $clientTvKey = Setting::query()->firstOrCreate(['key' => '_env_client_tv_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -230,13 +252,24 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید کلاینت تلوزیون',
             'value' => Str::random(32),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_dev_key'], [
+
+        $clientDevKey = Setting::query()->firstOrCreate(['key' => '_env_client_dev_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::Text,
             'title' => 'کلید کلاینت تیم توسعه',
             'value' => Str::random(32),
+        ]);
+
+        Cache::forever('client_keys', [
+            'web' => $clientWebKey->value,
+            'pwa' => $clientPWAKey->value,
+            'flutter' => $clientFlutterKey->value,
+            'ios' => $clientIOSKey->value,
+            'android' => $clientAndroid->value,
+            'tv' => $clientTvKey->value,
+            'dev' => $clientDevKey->value,
         ]);
     }
 }
