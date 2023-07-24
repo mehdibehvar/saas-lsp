@@ -19,8 +19,10 @@
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        gap: calc(var(--base-gutter) * 2);
+        gap: var(--base-gutter);
         transition: .15s;
+        overflow-y: auto;
+        padding: calc(var(--base-gutter) * 4);
         .title{
             font-size: 20px;
             line-height: 34px;
@@ -65,12 +67,18 @@
             }
         }
         .btn-submit{
-            margin-top: var(--base-gutter);
             --white-btn-outline-bg: transparent;
             --white-btn-outline-bg-hover: transparent;
             --white-btn-outline-bg-focus: transparent;
             --white-btn-outline-color-hover: rgba(255,255,255,.75);
             --white-btn-outline-color-focus: rgba(255,255,255,.25);
+        }
+        textarea {
+            max-width: 60%;
+            height: 90px;
+            max-height: 90px;
+            font-size: 14px;
+            line-height: 28px !important;
         }
     }
 }
