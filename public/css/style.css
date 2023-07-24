@@ -18420,6 +18420,17 @@ tool-tip {
   font-size: 14px;
   line-height: 28px !important;
 }
+.video-rating .overlay .close {
+  position: absolute;
+  left: var(--base-gutter);
+  top: var(--base-gutter);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+.video-rating .overlay .close:hover {
+  opacity: 0.5;
+}
 
 .p-dialog-mask {
   position: fixed;

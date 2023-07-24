@@ -88,5 +88,16 @@
             font-size: 14px;
             line-height: 28px !important;
         }
+        .close{
+            position: absolute;
+            left: var(--base-gutter);
+            top: var(--base-gutter);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            &:hover{
+                opacity: .5;
+            }
+        }
     }
 }
