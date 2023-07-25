@@ -12,6 +12,7 @@ use App\Core\Access\Entities\Role;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
+use App\Core\User\Validators\ImportUsersValidator;
 use App\Core\User\Validators\UpdateDirectInfoValidator;
 use App\Core\User\Validators\UpdateEmailDirectlyValidator;
 use App\Core\User\Validators\UpdateMobileDirectlyValidator;
@@ -243,5 +244,16 @@ class UserController extends Controller
         ]);
 
         UserPositionUpdated::dispatch($user->id, Position::find($positionId)->roles);
+    }
+
+    public function importFrom()
+    {
+        return WebResponse::view('modules.core.user.import-form');
+    }
+
+    public function import(Request $request)
+    {
+        ImportUsersValidator::validateOrFail($request->all());
+        dd($request->all());
     }
 }
