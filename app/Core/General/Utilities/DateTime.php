@@ -22,7 +22,7 @@ class DateTime
         return sprintf("%s %s %s", $day, $month, $year);
     }
 
-    public static function jalaliToGregorian(string $date, string $demeter = '/')
+    public static function jalaliToGregorian(string $date)
     {
         return Verta::parse($date)->datetime();
     }
