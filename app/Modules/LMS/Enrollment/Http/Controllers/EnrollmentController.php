@@ -17,14 +17,18 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollGiftsValidator;
+use App\Modules\LMS\Enrollment\Validators\ImportEnrollmentsValidator;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use League\Csv\Exception;
+use League\Csv\UnavailableStream;
 
 class EnrollmentController extends Controller
 {
@@ -203,5 +207,30 @@ class EnrollmentController extends Controller
         }
 
         return JsonResponse::success('انصراف ثبت شد');
+    }
+
+    public function importFrom()
+    {
+        return WebResponse::view('modules.lms.enrollment.import-form');
+    }
+
+    /**
+     * @throws UnavailableStream
+     * @throws Exception
+     */
+    public function import(Request $request)
+    {
+        $importEnrollmentsValidator = ImportEnrollmentsValidator::validateOrFail($request->all());
+        $enrollments = $importEnrollmentsValidator->getUploadedEnrollments();
+        $newEnrollments = [];
+        foreach ($enrollments as $enrollment)
+            $newEnrollments[] = Enrollment::direct(
+                $enrollment['product'],
+                $enrollment['user'],
+                EnrollmentType::Product,
+                $enrollment['price'],
+                created_at: $enrollment['paid_at']
+            )->save();
+        return WebResponse::view('modules.lms.enrollment.import-form', compact('newEnrollments'));
     }
 }

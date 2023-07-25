@@ -31,6 +31,8 @@
                 <div class="col-xl-3 col-lg-12 col-sm-6 ltr d-none d-lg-flex filter-content">
                     {{--                    <a href="" data-jsc="modal#modal-chapter-enrollment" class="btn-circle sm si-plus-square"></a>--}}
                     {{--                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-emotion-sad"></a>--}}
+                    <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
+                       data-tooltip="import"></a>
                     <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"></a>
                     <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square"></a>
                     <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus"></a>
