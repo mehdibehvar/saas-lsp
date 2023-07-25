@@ -2,6 +2,7 @@
 
 namespace App\Core\General\Utilities;
 
+use Hekmatinasser\Verta\Facades\Verta;
 use Illuminate\Support\Carbon;
 
 class DateTime
@@ -19,5 +20,10 @@ class DateTime
         $year = Lang::toPersian($createdAtInPersian->format('%Y'));
 
         return sprintf("%s %s %s", $day, $month, $year);
+    }
+
+    public static function jalaliToGregorian(string $date, string $demeter = '/')
+    {
+        return Verta::parse($date)->datetime();
     }
 }

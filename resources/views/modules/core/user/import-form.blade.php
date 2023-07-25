@@ -12,9 +12,17 @@
                 </div>
             </div>
             <div class="content padding">
+                @if(!empty($insertedUsersCount))
+                    <div class="col-12">
+                        <h4 class="text-success">{{ $insertedUsersCount }} کاربر با موفقیت ایمپورت شد.</h4>
+                    </div>
+                @endif
                 <form class="ajax-form mt-2" method="post" action="{{ route('core.user.import') }}"
                       enctype="multipart/form-data">
                     @csrf
+                    <div class="col-12 mb-3">
+                        <h4 class="text-warning">در صورتی که کاربر تکراری باشد، مجددا ایمپورت نخواهد شد.</h4>
+                    </div>
                     <div class="col-md-3">
                         <label class="btn sm w-100 position-relative">
                             <i class="si-file-upload-r"></i>
@@ -28,22 +36,14 @@
                         </div>
                     </div>
                 </form>
-
-                @section('footer')
-                    @include('Script::date-picker')
-                    <script>
-                        $(document).ready(function () {
-                            $('textarea.pretty-json').each(function (index, element) {
-                                let ugly = element.value,
-                                    obj = JSON.parse(ugly),
-                                    pretty = JSON.stringify(obj, undefined, 4);
-                                element.value = pretty;
-                            })
-                        })
-                    </script>
-                @endsection
-
-
+                @if($errors->any())
+                    <div class="padding text-danger">
+                        لطفا خطاهای زیر را برطرف کرده و مجددا تلاش نمایید
+                        <ul>
+                            {!!  implode('', $errors->all('<li class="text-danger">:message</li>'))  !!}
+                        </ul>
+                    </div>
+                @endif
             </div>
         </section>
     </div>

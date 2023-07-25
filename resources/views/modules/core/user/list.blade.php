@@ -24,7 +24,7 @@
                     @if(user_has_position('platform_owner'))
                         <a href="{{ route('core.role.list') }}" class="btn-primary sm">نقش‌های کاربری</a>
                     @endif
-                    <a href="{{ route('core.user.import-from') }}" class="btn-success sm">import<i
+                    <a href="{{ route('core.user.import') }}" class="btn-success sm">import<i
                             class="si-import-2"></i></a>
                 </div>
             </div>
