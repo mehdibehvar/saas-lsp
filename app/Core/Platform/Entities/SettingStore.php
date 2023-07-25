@@ -26,24 +26,24 @@ class SettingStore implements ArrayAccess
         Setting::setMany($settings);
     }
 
-    public function offsetExists($key)
+    public function offsetExists($key): bool
     {
         return $this->settings->has($key);
     }
 
-    public function offsetGet($key)
+    public function offsetGet($key): mixed
     {
         return $this->get($key);
     }
 
-    public function offsetSet($key, $value)
+    public function offsetSet($key, $value): void
     {
         $this->set([$key => $value]);
     }
 
-    public function offsetUnset($key)
+    public function offsetUnset($key): void
     {
-        return $this->settings->forget($key);
+        $this->settings->forget($key);
     }
 
     public function __get($key)

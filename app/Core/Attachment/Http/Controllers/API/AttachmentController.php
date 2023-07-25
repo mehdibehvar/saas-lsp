@@ -17,11 +17,13 @@ class AttachmentController
         $attachment = Attachment::createOrUpdate($data['file'], $data['title']);
 
         $relationData = $validator->only(['entity_type', 'entity_id']);
-        HasAttachment::query()->updateOrCreate([
-            'attachment_id' => $attachment->id,
-            'entity_type' => $relationData['entity_type'],
-            'entity_id' => $relationData['entity_id'],
-        ]);
+        if (isset($relationData['entity_type']) && $relationData['entity_id']) {
+            HasAttachment::query()->updateOrCreate([
+                'attachment_id' => $attachment->id,
+                'entity_type' => $relationData['entity_type'],
+                'entity_id' => $relationData['entity_id'],
+            ]);
+        }
 
         return JsonResponse::success('فایل با موفقیت ذخیره شد.');
     }

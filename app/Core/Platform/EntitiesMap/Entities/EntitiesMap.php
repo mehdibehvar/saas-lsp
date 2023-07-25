@@ -19,7 +19,7 @@ class EntitiesMap extends Model
 {
     use EntityHasMetadataTrait;
 
-    protected static Collection $entitiesMap;
+    protected static $entitiesMap;
 
     protected $table = 'core_entities_map';
 
@@ -66,6 +66,21 @@ class EntitiesMap extends Model
         $item = self::$entitiesMap->where('table_name', '=', $tableName)->first();
 
         return $item->payload['toPersian'] ?? '';
+    }
+
+    public static function getNamespaceModel($tableName): ?string
+    {
+        return self::getMap()[$tableName] ?? null;
+    }
+
+    public static function getEntity($entityType, $entityId): ?Model
+    {
+        $modelNamespace = self::getNamespaceModel($entityType);
+        if (!$modelNamespace || !method_exists($modelNamespace, 'query')) {
+            return null;
+        }
+
+        return $modelNamespace::query()->find($entityId);
     }
 
     public function metadata(): EntityMetadata

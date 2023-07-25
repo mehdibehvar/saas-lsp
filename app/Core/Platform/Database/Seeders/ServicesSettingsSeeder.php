@@ -182,61 +182,82 @@ class ServicesSettingsSeeder extends Seeder
         ]);
 
         // Client
-        Setting::query()->firstOrCreate(['key' => '_env_client_web_key'], [
+        Setting::query()->firstOrCreate(['key' => '_env_client_web'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت وب',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_web_key' => Str::random(32),
+                '_env_client_web_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_pwa_key'], [
+        Setting::query()->firstOrCreate(['key' => '_env_client_pwa'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت pwa',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_pwa_key' => Str::random(32),
+                '_env_client_pwa_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_flutter_key'], [
+        Setting::query()->updateOrCreate(['key' => '_env_client_flutter'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت فلاتر',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_flutter_key' => Str::random(32),
+                '_env_client_flutter_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_ios_key'], [
+        Setting::query()->updateOrCreate(['key' => '_env_client_ios'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت ios',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_ios_key' => Str::random(32),
+                '_env_client_ios_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_android_key'], [
+        Setting::query()->updateOrCreate(['key' => '_env_client_android'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت اندروید',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_android_key' => Str::random(32),
+                '_env_client_android_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_tv_key'], [
+        Setting::query()->updateOrCreate(['key' => '_env_client_tv'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت تلوزیون',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_tv_key' => Str::random(32),
+                '_env_client_tv_domain' => 'example.com'
+            ]),
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_client_dev_key'], [
+        Setting::query()->updateOrCreate(['key' => '_env_client_dev'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
+            'type' => SettingType::Json,
             'title' => 'کلید کلاینت تیم توسعه',
-            'value' => Str::random(32),
+            'value' => json_encode([
+                '_env_client_dev_key' => Str::random(32),
+                '_env_client_dev_domain' => 'example.com'
+            ]),
         ]);
     }
 }

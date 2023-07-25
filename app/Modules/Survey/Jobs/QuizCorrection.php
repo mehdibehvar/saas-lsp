@@ -64,7 +64,6 @@ class QuizCorrection implements ShouldQueue
             $updatedData['is_passed'] = $checkPassQuiz;
             $updatedData['status'] = $checkPassQuiz ? SurveyAnswersheetType::QuizPassed->value : SurveyAnswersheetType::QuizFailed->value;
         }
-
         $this->answersheet->update($updatedData);
     }
 

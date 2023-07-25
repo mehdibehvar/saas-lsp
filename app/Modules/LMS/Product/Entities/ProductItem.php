@@ -6,6 +6,9 @@ use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
+use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -86,6 +89,10 @@ class ProductItem extends Model
             throw ProductItemApplicationException::duplicateVideo();
         }
         $this->attachments()->save($attachment);
+
+        UpdateProductItemAttachmentDurationSum::dispatch($this);
+        UpdateChapterAttachmentDurationSum::dispatch(ProductItem::find($this->parent_id));
+        UpdateProductAttachmentDurationSum::dispatch(Product::find($this->product_id));
     }
 
     public function hasMainVideo(): bool

@@ -2,13 +2,11 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
-use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
@@ -29,7 +27,6 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Core\Attachment\Entities\HasAttachment as HasAttachmentEntity;
 
 /**
  * @property int id
@@ -406,23 +403,22 @@ class Product extends Model
 
     public function getTotalAttachmentsDurationsAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
-
-        $attachmentIds = HasAttachmentEntity::query()
-            ->where('entity_type', $this->getMorphClass())
-            ->whereIn('entity_id', $itemIds)
-            ->pluck('attachment_id');
-
-        return Attachment::findMany($attachmentIds)->sum('duration');
+        return json_decode($this->attributes['meta'] ?? '', true)['attachment_duration_sum'] ?? 0;
     }
 
     public function getOverallReviewAttribute($value)
     {
-        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
+        $rate = json_decode($this->attributes['meta'] ?? '', true)['review_rate_avg'] ?? 0;
+        return ceil(round($rate, 1));
+    }
 
-        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id', $itemIds)->avg('rate');
+    public function setOverallReviewAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true);
 
-        return round($rate, 1);
+        $meta['review_rate_avg'] = ceil(round($value, 1));
+
+        $this->attributes['meta'] = json_encode($meta);
     }
 
     public function getGiftProductsIdsAttribute(): array

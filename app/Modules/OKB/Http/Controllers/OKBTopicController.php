@@ -20,7 +20,7 @@ class OKBTopicController
     {
         $user = UserService::user();
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
         $topics = (new OKBTopicsFilter($customTypes))
             ->search($request->get('s'))
@@ -56,7 +56,7 @@ class OKBTopicController
     public function add()
     {
         $customTypes = SuperType::query()
-            ->where('entity', '=', OKBTopic::class)
+            ->where('entity_type', '=', OKBTopic::class)
             ->get();
 
         return WebResponse::view('modules.okb.topic.form', compact('customTypes'));

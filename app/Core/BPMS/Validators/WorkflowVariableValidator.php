@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Core\BPMS\Validators;
+
+use App\Core\BPMS\Enums\WorkflowVariablesType;
+use App\Core\General\Contracts\EntityValidator;
+
+class WorkflowVariableValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'name_fa' => 'required|string|max:512',
+            'name_en' => 'required|string|max:256',
+            'type' => 'required|in:'.implode(',', array_column(WorkflowVariablesType::cases(), 'value')),
+            'validation' => 'required|string|max:256',
+            'description' => 'nullable|string',
+            'payload' => 'nullable|array',
+        ];
+    }
+}

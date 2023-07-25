@@ -1005,13 +1005,12 @@ const Utils = {
 
         if (tag.attr('data-stable') !== 'true') {
             tag.css('opacity', 0.5);
+            tag.addClass('spinner-left');
         }
 
         if (!data._token) {
             data._token = Utils.getCsrfToken();
         }
-
-        tag.addClass('spinner-left');
 
         $.ajax({
             url: route,
@@ -1087,6 +1086,11 @@ const Utils = {
             error: function (response) {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
+                if (response.responseJSON.data.backUrl != undefined) {
+                    setTimeout(function () {
+                        location.replace(response.responseJSON.data.backUrl);
+                    }, 700);
+                }
                 if (data.action == 'replace') {
                     toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;

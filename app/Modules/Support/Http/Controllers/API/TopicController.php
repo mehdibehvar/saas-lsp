@@ -4,6 +4,7 @@ namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
@@ -13,13 +14,21 @@ class TopicController extends Controller
 {
     public function list(Request $request)
     {
+        $user = UserService::user();
+
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
             ->search($request->get('s'))
             ->entityItem($request->get('entity_type'), $request->get('entity_id'))
             ->creator(User::find($request->get('user_id')))
-            ->status($request->get('status'))
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+            ->status($request->get('status'));
+
+        if ($request->get('mine')) {
+            $topics = $topics->creator($user);
+        }
+
+        $topics = $topics->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+
 
         $topics->each(function ($topic) {
             $topic->uri = $topic->uri;

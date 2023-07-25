@@ -55,6 +55,7 @@
     line-height: var(--btn-line-height-sm) !important;
     font-weight: var(--btn-font-weight-sm) !important;
     border: solid 1px var(--primary) !important;
+    color: white !important;
 }
 .p-button:focus {
     color: white !important;
@@ -69,4 +70,22 @@
 }
 .p-dialog .p-dialog-footer {
     padding: 1rem 1.5rem 2rem 1.5rem !important;
+}
+.p-fileupload .p-fileupload-file {
+    gap: 1rem !important;
+}
+.p-fileupload{
+    .p-fileupload-buttonbar,.p-fileupload-content{
+        border: none !important;
+    }
+}
+.p-fileupload-file-details{
+    display: -webkit-box;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+    > * {
+        margin: 0 !important;
+    }
 }

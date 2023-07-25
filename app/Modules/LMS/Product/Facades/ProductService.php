@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Facade;
 
 /**
  *
- * @see App\Core\General\Services\Product\ProductService
+ * @see App\Core\General\Services\Product\ProductRichCollector
  * */
 class ProductService extends Facade
 {

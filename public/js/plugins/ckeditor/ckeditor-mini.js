@@ -23,7 +23,9 @@ class CKEditorUploadAdapter {
 
                 await this.storeAttachment({
                     file: response.data.data,
-                    title: file.name
+                    title: file.name,
+                    entity_type: this.options.entity_type,
+                    entity_id: this.options.entity_id,
                 }).then(null, function () {
                     reject('اطلاعات فایل ذخیره نشد!')
                 });

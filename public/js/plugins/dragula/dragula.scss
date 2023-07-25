@@ -1,0 +1,24 @@
+.gu-mirror {
+  position: fixed !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+  opacity: 1;
+    background: white !important;
+    transform: rotate(5deg);
+}
+.gu-hide {
+  display: none !important;
+}
+.gu-unselectable {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+.gu-transit {
+    background: rgba(8, 25, 43, 0.1);
+    box-shadow: none;
+    > * {
+        opacity: 0
+    }
+}

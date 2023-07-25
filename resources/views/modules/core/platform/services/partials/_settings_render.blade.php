@@ -26,12 +26,13 @@
                     </div>
                 </div>
             @elseif($setting->type->isTextarea() || $setting->type->isJson())
-                <div class="col-sm-4">
+                <div class="col-sm-6">
                     <div class="input textarea">
-                                            <textarea class="@if($setting->payload?->is_ltr) ltr @endif"
-                                                      name="{{ $setting->key }}" id="" cols="30"
-                                                      placeholder="{{ $setting->title }}"
-                                                      rows="3">{!! $setting->value !!}</textarea>
+                                            <textarea
+                                                class="{{ $setting->type->isJson() ? 'pretty-json' : '' }} @if($setting->payload?->is_ltr) ltr @endif"
+                                                name="{{ $setting->key }}" id="" cols="30"
+                                                placeholder="{{ $setting->title }}"
+                                                rows="5">{!! $setting->value !!}</textarea>
                     </div>
                 </div>
             @elseif($setting->type->isSelect())
@@ -114,3 +115,18 @@
         </div>
     </div>
 </form>
+
+@section('footer')
+    @include('Script::date-picker')
+    <script>
+        $(document).ready(function () {
+            $('textarea.pretty-json').each(function (index, element) {
+                let ugly = element.value,
+                    obj = JSON.parse(ugly),
+                    pretty = JSON.stringify(obj, undefined, 4);
+                element.value = pretty;
+            })
+        })
+    </script>
+@endsection
+
