@@ -28,7 +28,7 @@ class ClientApiKeyAuthorization
         }
 
         try {
-            $this->setJwtHeaders($request);
+            $request = $this->setJwtHeaders($request);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity('Expired jwt token');
         }
@@ -47,18 +47,29 @@ class ClientApiKeyAuthorization
         return $clientKeys;
     }
 
-    private function setJwtHeaders(Request $request): void
+    private function setJwtHeaders(Request $request): Request
     {
         if ($request->hasHeader('JWT')) {
 
             $decodedJwt = JWT::decode($request->header('JWT'), new Key($request->header('Api-Key'), 'HS256'));
 
             if (isset($decodedJwt->ip)) {
-                $request->headers->set('ip', $decodedJwt->ip);
+                if ($request->server->has('HTTP_CLIENT_IP') and !is_null($request->server->get('HTTP_CLIENT_IP'))) {
+                    $request->server->set('HTTP_CLIENT_IP', $decodedJwt->ip);
+                }
+                if ($request->server->has('HTTP_X_FORWARDED_FOR') and !is_null($request->server->get('HTTP_X_FORWARDED_FOR'))) {
+                    $request->server->set('HTTP_X_FORWARDED_FOR', $decodedJwt->ip);
+                }
+                if ($request->server->has('REMOTE_ADDR') and !is_null($request->server->get('REMOTE_ADDR'))) {
+                    $request->server->set('REMOTE_ADDR', $decodedJwt->ip);
+                }
             }
+
             if (isset($decodedJwt->token)) {
                 $request->headers->set('Authorization', $decodedJwt->token);
             }
         }
+
+        return $request;
     }
 }
