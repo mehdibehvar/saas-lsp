@@ -1,4 +1,4 @@
-<ul class="board-tabs-vertical mb-2">
+<ul class="board-tabs-vertical mb-2" data-tooltip="آخرین تاریخ پیگیری">
     <li class="header">
         <i class="si-calendar-dates-r"></i>
         <span class="subtitle">{{ FAKER('date') }}</span>
