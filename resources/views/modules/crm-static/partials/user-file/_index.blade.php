@@ -8,7 +8,7 @@
                 <span class="badge-primary-light sm rounded">ثبت دستی</span>
             </div>
             <div class="col-sm-6 d-flex justify-content-end">
-                <label class="btn sm me-auto btn-light-secondary">
+                <label class="btn sm me-auto ms-2 btn-light-secondary">
                     <input type="checkbox" class="switch show-all-task" onclick="toggleClass(this, '.other-task', 'd-none')" checked="false">
                     <span class="d-none d-md-inline">نمایش </span>همه
                 </label>
