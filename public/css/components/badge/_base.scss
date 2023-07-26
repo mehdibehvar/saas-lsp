@@ -28,6 +28,9 @@
       padding: 4px 8px;
       gap: 4px;
     }
+      &.rounded{
+          border-radius: 50px !important;
+      }
   }
 }
 .badge{
@@ -67,6 +70,7 @@
   position: relative;
   font-size: 12px;
   line-height: 24px;
+    font-weight: 420;
   color: white !important;
   min-width: 30px;
   text-align: center;

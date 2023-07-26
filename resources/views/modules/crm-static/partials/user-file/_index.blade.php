@@ -1,12 +1,33 @@
 <div class="card h-100 gap-0">
     <div class="header py-3">
         <i class="icon si-clipboard-text-r"></i>
-        <span class="title">پرونده کاربر</span>
-        <button class="btn-primary sm me-auto" onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری</button>
+        پرونده کاربر
+        <span class="text-secondary-30">/</span>
+        <span class="badge-primary-light sm rounded">ثبت دستی</span>
+        <span class="badge-success-light sm rounded">{{ 'پیگری بعدی: '.FAKER('date') }}</span>
+        <label class="btn sm me-auto btn-light-secondary">
+            <input type="checkbox" class="switch show-all-task" onclick="toggleClass(this, '.other-task', 'd-none')" checked="false">
+            نمایش همه
+        </label>
+        @push('scripts')
+            <script>
+                $(document).ready(function(){
+                    $('.show-all-task').prop('checked',false);
+                });
+            </script>
+            @endpush
+        <button class="btn-primary sm" onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری</button>
     </div>
     @relativeInclude('_form')
-    <div class="ps-0 py-4 gap-0">
-        @for($i=1;$i<=4;$i++)
+    <div class="pt-4 gap-0">
+        <div class="list-row-simple m-0 py-4 mb-4">
+            <span class="t-title">
+                <i class="icon si-comment-text-r"></i>
+                توضیحات تسک
+            </span>
+            <p class="t-text text-secondary-70 d-block">پیش نیاز برنامه نویسی فلاتر آشنایی با مبانی کامپیوتر است. بقیه موارد مانند زبان دارت و مفاهیم شی گرایی در طی دوره تدریس می‌شود.</p>
+        </div>
+        @for($i=1;$i<=6;$i++)
             @relativeInclude('_user-file-item')
         @endfor
     </div>
