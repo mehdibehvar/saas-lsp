@@ -15,16 +15,9 @@ use League\Csv\UnavailableStream;
 
 class ImportEnrollmentsValidator extends EntityValidator
 {
-    public function rules(): array
-    {
-        return [
-            'file' => 'required',
-        ];
-    }
-
     public function hasCustomError(): bool
     {
-        $enrollments = $this->getUploadedEnrollments();
+        $enrollments = $this->requestData['enrollments'];
         foreach ($enrollments as $id => $enrollment) {
             $round = $id + 2;
             if (empty($enrollment['course_id']) && !is_numeric($enrollment['course_id'])) $messages[] = sprintf("فیلد course_id در ردیف %s ناقص است.", $round);
@@ -40,41 +33,5 @@ class ImportEnrollmentsValidator extends EntityValidator
             return true;
         }
         return false;
-    }
-
-    /**
-     * @throws UnavailableStream
-     * @throws Exception
-     */
-    public function getUploadedEnrollments(): array
-    {
-        $file = $this->requestData['file'];
-        $csv = Reader::createFromPath($file->getRealPath());
-        $csv->setHeaderOffset(0);
-        $records = $csv->getRecords();
-        foreach ($records as $enrollment) $enrollments[] = $this->getNewUserData($enrollment);
-        return $enrollments;
-    }
-
-    private function getNewUserData(array $enrollment): array
-    {
-
-        $enrollment = [
-            'mobile' => empty($enrollment['mobile']) ? null : $enrollment['mobile'],
-            'email' => empty($enrollment['email']) ? null : $enrollment['email'],
-            'course_id' => empty($enrollment['course_id']) ? null : $enrollment['course_id'],
-            'price' => empty($enrollment['price']) ? 0 : Lang::toEnglish($enrollment['price']),
-            'paid_at' => empty($enrollment['paid_at']) ? null : DateTime::jalaliToGregorian($enrollment['paid_at']),
-            'user' => null,
-            'product' => null,
-        ];
-
-        if (!is_null($enrollment['course_id']))
-            $enrollment['product'] = Product::find($enrollment['course_id']);
-        if (!is_null($enrollment['email']))
-            $enrollment['user'] = User::findByEmail($enrollment['email']) ?? null;
-        if (!is_null($enrollment['mobile']))
-            $enrollment['user'] = $enrollment['user'] ?? User::findByEmail($enrollment['mobile']) ?? null;
-        return $enrollment;
     }
 }

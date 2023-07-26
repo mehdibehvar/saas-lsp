@@ -107,7 +107,7 @@ class Enrollment extends Model
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->created_at = $created_at ?? now();
+        $enrollment->created_at = $created_at ?? Carbon::now();
 
         return $enrollment;
     }

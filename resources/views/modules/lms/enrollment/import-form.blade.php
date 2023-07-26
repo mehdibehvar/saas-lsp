@@ -28,7 +28,7 @@
                         <label class="btn sm w-100 position-relative">
                             <i class="si-file-upload-r"></i>
                             فایل csv
-                            <input type="file" name="file" class="d-none">
+                            <input type="file" name="file" class="d-none" required="required">
                         </label>
                     </div>
                     <div class="row my-3 align-items-center">

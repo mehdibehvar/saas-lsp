@@ -2,11 +2,13 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -217,20 +219,23 @@ class EnrollmentController extends Controller
     /**
      * @throws UnavailableStream
      * @throws Exception
+     * @throws ValidateException
      */
     public function import(Request $request)
     {
-        $importEnrollmentsValidator = ImportEnrollmentsValidator::validateOrFail($request->all());
-        $enrollments = $importEnrollmentsValidator->getUploadedEnrollments();
-        $newEnrollments = [];
-        foreach ($enrollments as $enrollment)
-            $newEnrollments[] = Enrollment::direct(
-                $enrollment['product'],
-                $enrollment['user'],
-                EnrollmentType::Product,
-                $enrollment['price'],
-                created_at: $enrollment['paid_at']
-            )->save();
-        return WebResponse::view('modules.lms.enrollment.import-form', compact('newEnrollments'));
+        $request->validate(['file' => 'required']);
+        $enrollmentService = ImportEnrollmentService::make($request->all());
+        ImportEnrollmentsValidator::validateOrFail([
+            'enrollments' => $enrollmentService->getEnrollmentsData()
+        ]);
+        $enrollments = $enrollmentService->getCreationData();
+        foreach ($enrollments as $enr)
+            try {
+                $newEnrollments[] = Enrollment::direct($enr['entity'], $enr['user'], $enr['type'], $enr['price'], $enr['isFree'], $enr['paidAt'])->save();
+            } catch (EnrollmentApplicationException $e) {
+                $errors[] = sprintf('دوره %s برای کاربر %s ایجاد نشد', $enr['entity']->title, $enr['user']->real_name);
+            }
+        !isset($errors) ?: throw new ValidateException($errors);
+        return WebResponse::view('modules.lms.enrollment.import-form', ['newEnrollments' => $newEnrollments ?? []]);
     }
 }
