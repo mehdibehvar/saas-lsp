@@ -18349,6 +18349,9 @@ tool-tip {
   visibility: hidden;
   opacity: 0;
 }
+.video-rating:not(.show) .close {
+  display: none;
+}
 .video-rating video {
   width: 100% !important;
   height: 100% !important;
@@ -18359,11 +18362,18 @@ tool-tip {
   background: rgba(0, 0, 0, 0.85);
   display: -webkit-flex;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
-  gap: calc(var(--base-gutter) * 2);
+  gap: var(--base-gutter);
   transition: 0.15s;
+  overflow-y: auto;
+  height: calc(100% + var(--base-gutter) * 8);
+  max-height: 100%;
+  padding: calc(var(--base-gutter) * 4);
+}
+.video-rating .overlay * {
+  flex-shrink: 0;
 }
 .video-rating .overlay .title {
   font-size: 20px;
@@ -18371,48 +18381,64 @@ tool-tip {
   font-weight: 700;
   color: white;
 }
-.video-rating .overlay .rates > :nth-child(1):before {
-  background-image: linear-gradient(45deg, #3b7a0a 0, #5aae1a 100%);
-}
-.video-rating .overlay .rates > :nth-child(2):before {
-  background-image: linear-gradient(45deg, #004f9a 0, #007bec 100%);
-}
-.video-rating .overlay .rates > :nth-child(3):before {
-  background-image: linear-gradient(45deg, #495e74 0, #a4afb9 100%);
-}
-.video-rating .overlay .rates > :nth-child(4):before {
-  background-image: linear-gradient(45deg, #ff7c00 0, #f7c737 100%);
-}
-.video-rating .overlay .rates > :nth-child(5):before {
-  background-image: linear-gradient(45deg, #c40000 0, #ff4242 100%);
+.video-rating .overlay .rates {
+  display: -webkit-flex;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 .video-rating .overlay .rates > * {
-  font-size: 60px;
-  background-image: none !important;
-  border: none !important;
   background-color: transparent;
+  background-size: 100%;
+  border: none !important;
   color: white;
   width: 60px;
   height: 60px;
   cursor: pointer;
   opacity: 0.5;
 }
-.video-rating .overlay .rates > *:before {
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 .video-rating .overlay .rates > *:hover, .video-rating .overlay .rates > *:checked {
   opacity: 1;
 }
+.video-rating .overlay .rates > :nth-child(1) {
+  background-image: url("../img/face/hearts.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(2) {
+  background-image: url("../img/face/smile.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(3) {
+  background-image: url("../img/face/meh.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(4) {
+  background-image: url("../img/face/frown-slight.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(5) {
+  background-image: url("../img/face/angry.svg") !important;
+}
 .video-rating .overlay .btn-submit {
-  margin-top: var(--base-gutter);
   --white-btn-outline-bg: transparent;
   --white-btn-outline-bg-hover: transparent;
   --white-btn-outline-bg-focus: transparent;
   --white-btn-outline-color-hover: rgba(255,255,255,.75);
   --white-btn-outline-color-focus: rgba(255,255,255,.25);
+}
+.video-rating .overlay textarea {
+  max-width: 60%;
+  height: 90px;
+  max-height: 90px;
+  font-size: 14px;
+  line-height: 28px !important;
+}
+.video-rating .close {
+  position: absolute;
+  left: var(--base-gutter);
+  top: var(--base-gutter);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+.video-rating .close:hover {
+  opacity: 0.5;
 }
 
 .p-dialog-mask {
@@ -19084,6 +19110,26 @@ tool-tip {
     font-size: 16px;
     line-height: 35px;
   }
+  .video-rating .overlay {
+    padding: 0 var(--base-gutter);
+  }
+  .video-rating .overlay * {
+    flex-shrink: 0;
+  }
+  .video-rating .overlay .title {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+  }
+  .video-rating .overlay .rates > * {
+    width: 44px;
+    height: 44px;
+  }
+  .video-rating .overlay textarea {
+    max-width: 94%;
+    height: 70px;
+    max-height: 70px;
+  }
   .section-enrollment-screen .section-chapters {
     position: absolute;
     left: calc((400px + var(--base-gutter) * 2) * -1);
@@ -19621,6 +19667,19 @@ tool-tip {
     font-size: 16px !important;
     --icon-size: 20px;
     line-height: 30px;
+  }
+  .video-rating .overlay {
+    display: block;
+    text-align: center;
+    padding: calc(var(--base-gutter) * 4) calc(var(--base-gutter) * 2);
+  }
+  .video-rating .overlay > * {
+    width: 94%;
+    margin: var(--base-gutter) 0;
+  }
+  .video-rating .overlay .rates > * {
+    width: 34px;
+    height: 34px;
   }
   .section-auth {
     --before-width: 80%;
