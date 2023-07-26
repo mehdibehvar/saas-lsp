@@ -223,7 +223,7 @@ class EnrollmentController extends Controller
      */
     public function import(Request $request)
     {
-        $request->validate(['file' => 'required']);
+        $request->validate(['file' => 'required|mimes:csv']);
         $enrollmentService = ImportEnrollmentService::make($request->all());
         ImportEnrollmentsValidator::validateOrFail([
             'enrollments' => $enrollmentService->getEnrollmentsData()
