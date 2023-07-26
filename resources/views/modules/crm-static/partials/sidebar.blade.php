@@ -1,8 +1,8 @@
-<ul class="board-tabs-vertical mb-2" data-tooltip="آخرین تاریخ پیگیری">
+<ul class="board-tabs-vertical mb-2 border-0 bg-danger-30" data-tooltip="آخرین تاریخ پیگیری">
     <li class="header">
         <i class="si-calendar-dates-r"></i>
         <span class="subtitle">{{ FAKER('date') }}</span>
-        <span class="badge-success-light sm me-auto">اورژانسی</span>
+        <span class="badge-danger-light sm me-auto">اورژانسی</span>
     </li>
 </ul>
 <ul class="board-tabs-vertical">
