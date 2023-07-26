@@ -18385,41 +18385,35 @@ tool-tip {
   display: -webkit-flex;
   display: flex;
   justify-content: center;
-}
-.video-rating .overlay .rates > :nth-child(1):before {
-  background-image: linear-gradient(45deg, #3b7a0a 0, #5aae1a 100%);
-}
-.video-rating .overlay .rates > :nth-child(2):before {
-  background-image: linear-gradient(45deg, #004f9a 0, #007bec 100%);
-}
-.video-rating .overlay .rates > :nth-child(3):before {
-  background-image: linear-gradient(45deg, #495e74 0, #a4afb9 100%);
-}
-.video-rating .overlay .rates > :nth-child(4):before {
-  background-image: linear-gradient(45deg, #ff7c00 0, #f7c737 100%);
-}
-.video-rating .overlay .rates > :nth-child(5):before {
-  background-image: linear-gradient(45deg, #c40000 0, #ff4242 100%);
+  gap: 8px;
 }
 .video-rating .overlay .rates > * {
-  font-size: 60px;
-  background-image: none !important;
-  border: none !important;
   background-color: transparent;
+  background-size: 100%;
+  border: none !important;
   color: white;
   width: 60px;
   height: 60px;
   cursor: pointer;
   opacity: 0.5;
 }
-.video-rating .overlay .rates > *:before {
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 .video-rating .overlay .rates > *:hover, .video-rating .overlay .rates > *:checked {
   opacity: 1;
+}
+.video-rating .overlay .rates > :nth-child(1) {
+  background-image: url("../img/face/hearts.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(2) {
+  background-image: url("../img/face/smile.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(3) {
+  background-image: url("../img/face/meh.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(4) {
+  background-image: url("../img/face/frown-slight.svg") !important;
+}
+.video-rating .overlay .rates > :nth-child(5) {
+  background-image: url("../img/face/angry.svg") !important;
 }
 .video-rating .overlay .btn-submit {
   --white-btn-outline-bg: transparent;
@@ -19128,7 +19122,6 @@ tool-tip {
     color: white;
   }
   .video-rating .overlay .rates > * {
-    font-size: 44px;
     width: 44px;
     height: 44px;
   }
@@ -19685,7 +19678,6 @@ tool-tip {
     margin: var(--base-gutter) 0;
   }
   .video-rating .overlay .rates > * {
-    font-size: 34px;
     width: 34px;
     height: 34px;
   }

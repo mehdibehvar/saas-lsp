@@ -40,43 +40,37 @@
             color: white;
         }
         .rates{
-            > :nth-child(1):before{
-                background-image: linear-gradient(45deg,#3b7a0a 0,#5aae1a 100%);
-            }
-            > :nth-child(2):before{
-                background-image: linear-gradient(45deg,#004f9a 0,#007bec 100%);
-            }
-            > :nth-child(3):before{
-                background-image: linear-gradient(45deg,#495e74 0,#a4afb9 100%);
-            }
-            > :nth-child(4):before{
-                background-image: linear-gradient(45deg,#ff7c00 0,#f7c737 100%);
-            }
-            > :nth-child(5):before{
-                background-image: linear-gradient(45deg,#c40000 0,#ff4242 100%);
-            }
             display: -webkit-flex;
             display: flex;
             justify-content: center;
+            gap: 8px;
             > * {
-                font-size: 60px;
-                background-image: none !important;
-                border: none !important;
                 background-color: transparent;
+                background-size: 100%;
+                border: none !important;
                 color: white;
                 width: 60px;
                 height: 60px;
                 cursor: pointer;
                 opacity: .5;
-                &:before{
-                    -webkit-background-clip: text;
-                    -moz-background-clip: text;
-                    background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                }
                 &:hover, &:checked{
                     opacity: 1;
                 }
+            }
+            > :nth-child(1){
+                background-image: url("../img/face/hearts.svg") !important;
+            }
+            > :nth-child(2){
+                background-image: url("../img/face/smile.svg") !important;
+            }
+            > :nth-child(3){
+                background-image: url("../img/face/meh.svg") !important;
+            }
+            > :nth-child(4){
+                background-image: url("../img/face/frown-slight.svg") !important;
+            }
+            > :nth-child(5){
+                background-image: url("../img/face/angry.svg") !important;
             }
         }
         .btn-submit{
