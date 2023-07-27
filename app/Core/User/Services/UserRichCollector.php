@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 
 class UserRichCollector extends RichCollector
 {
-    public function enrollments(Request $request, array $data): void
+    public function courses(Request $request, array $data): void
     {
         $enrollments = Enrollment
             ::with(['entity', 'entity.items'])

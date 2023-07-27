@@ -12,7 +12,6 @@ use App\Modules\Support\Http\Resources\BestUsersResource;
 use App\Modules\Support\Services\CommunityRichCollector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class CommunityController extends Controller
 {
