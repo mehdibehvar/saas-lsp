@@ -13,15 +13,15 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
+use function PHPUnit\Framework\at;
 
 class EnrollmentRichCollector extends RichCollector
 {
     public function find(Request $request, array $data)
     {
-        $apiDto = APIDTO::fromRequest($request);
         $enrollmentFilter = new EnrollmentFilter();
         $enrollments = $enrollmentFilter
-            ->with($apiDto->getWith())
+            ->with((isset($data['with']) ? (array)$data['with'] : []))
             ->cloneQuery()
             ->whereNull('refunded_at')
             ->find($data['id']);
