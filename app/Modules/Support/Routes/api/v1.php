@@ -7,6 +7,7 @@ use App\Modules\Support\Http\Controllers\API\CommunityController;
 use App\Modules\Support\Http\Controllers\ReplyController;
 
 Route::prefix('support/topic')->group(function () {
+    Route::get('rich', [APITopicController::class, 'rich']);
     Route::get('', [APITopicController::class, 'list']);
     Route::get('{id}', [APITopicController::class, 'find']);
     Route::get('{topic:id}/related-topics', [APITopicController::class, 'relatedTopics']);

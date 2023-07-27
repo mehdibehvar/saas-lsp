@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Modules\Support\Services;
+
+use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Http\Filters\TopicsFilter;
+use Illuminate\Http\Request;
+
+class TopicRichCollector extends RichCollector
+{
+    public function list(Request $request, array $data)
+    {
+        $user = UserService::user();
+
+        $topicsFilter = new TopicsFilter();
+        $topics = $topicsFilter
+            ->search(($data['s'] ?? null))
+            ->entityItem(($data['entity_type'] ?? null), ($data['entity_id'] ?? null))
+            ->creator((isset($data['user_id']) ? User::find($data['user_id']) : null))
+            ->status(($data['status'] ?? null));
+
+        if (isset($data['mine'])) {
+            $topics = $topics->creator($user);
+        }
+
+        $topics = $topics->paginate(((int)$data['per_page']) ?? config('pagination.default_per_page'));
+
+
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
+        $this->data['list'] = $topics->toArray();
+    }
+
+    public function find(Request $request, array $data)
+    {
+        $topicsFilter = new TopicsFilter();
+        $topic = $topicsFilter
+            ->cloneQuery()
+            ->find($data['id']);
+
+        if (!$topic) {
+            return JsonResponse::notFound('');
+        }
+
+        $topic->uri = $topic->uri;
+
+        $this->data['find'] = $topic->toArray();
+    }
+
+    public function relatedTopics(Request $request, array $data)
+    {
+        $data['topic'] = $this->findTopic($data);
+
+        $relatedTopics = Topic::where('community_id', $data['topic']->community_id)->take(5)->get();
+
+        $relatedTopics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
+        $this->data['related_topics'] = $relatedTopics->toArray();
+    }
+
+    public function participants(Request $request, array $data)
+    {
+        $data['topic'] = $this->findTopic($data);
+
+        $participants = $data['topic']
+            ->replies()
+            ->pluck('replier_id')
+            ->unique()
+            ->toArray();
+
+        if (!in_array($data['topic']->creator_id, $participants)) {
+            $participants[] = $data['topic']->creator_id;
+        }
+
+        $participants = User::findMany($participants)->toArray();
+
+        $this->data['participants'] = $participants;
+    }
+
+    private function findTopic($data)
+    {
+        if (is_numeric($data['topic'])) {
+            $data['topic'] = Topic::find($data['topic']);
+        }
+
+        return $data['topic'];
+    }
+}

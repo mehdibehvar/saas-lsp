@@ -5,6 +5,7 @@ use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentLogController;
 
 Route::prefix('v1/lms/enrollment')->group(function () {
+    Route::get('rich', [EnrollmentController::class, 'rich']);
     Route::get('', [EnrollmentController::class, 'list']);
     Route::get('{id}', [EnrollmentController::class, 'find']);
     Route::put('{enrollment:id}/signal/{id}', [EnrollmentLogController::class, 'signal'])->middleware('auth:sanctum');
