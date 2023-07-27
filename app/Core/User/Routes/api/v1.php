@@ -10,6 +10,7 @@ use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')->middleware('auth:sanctum')->group(function () {
+    Route::get('rich', [ApiUserController::class, 'rich']);
     Route::get('me', [ApiUserController::class, 'me']);
     Route::put('', [ApiUserController::class, 'update']);
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);

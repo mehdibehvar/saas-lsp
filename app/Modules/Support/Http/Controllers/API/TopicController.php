@@ -8,10 +8,23 @@ use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
+use App\Modules\Support\Services\TopicRichCollector;
 use Illuminate\Http\Request;
 
 class TopicController extends Controller
 {
+    private TopicRichCollector $topicRichCollector;
+
+    public function __construct()
+    {
+        $this->topicRichCollector = new TopicRichCollector();
+    }
+
+    public function rich(Request $request)
+    {
+        return JsonResponse::success('', $this->topicRichCollector->fromRequest($request)->result());
+    }
+
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -27,7 +40,7 @@ class TopicController extends Controller
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+        $topics = $topics->paginate(((int)$request->get('per_page')) ?? config('pagination.default_per_page'));
 
 
         $topics->each(function ($topic) {
