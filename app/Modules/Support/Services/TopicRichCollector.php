@@ -87,10 +87,10 @@ class TopicRichCollector extends RichCollector
 
     private function findTopic($data)
     {
-        if (is_numeric($data['topic'])) {
-            $data['topic'] = Topic::find($data['topic']);
+        if (is_numeric($data['topic_id'])) {
+            $data['topic_id'] = Topic::find($data['topic_id']);
         }
 
-        return $data['topic'];
+        return $data['topic_id'];
     }
 }
