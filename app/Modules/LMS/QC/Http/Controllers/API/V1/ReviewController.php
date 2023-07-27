@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewType;
+use App\Modules\LMS\QC\Events\UpdateProductOverallReview;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\LMS\QC\Http\Controllers\Review\ReviewController as WebReviewController;
 use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
@@ -53,12 +54,15 @@ class ReviewController extends Controller
         try {
             $user = $request->user();
 
+            $productItem = ProductItem::find($addReviewValidator->get('item_id'));
             Review::newForItem(
-                (ProductItem::find($addReviewValidator->get('item_id'))),
+                $productItem,
                 $user->id,
                 $addReviewValidator->get('comment') ?? '',
                 $addReviewValidator->get('rate')
             )->save();
+
+            UpdateProductOverallReview::dispatch($productItem);
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

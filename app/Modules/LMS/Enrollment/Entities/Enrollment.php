@@ -87,7 +87,7 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -107,6 +107,7 @@ class Enrollment extends Model
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
+        $enrollment->created_at = $created_at ?? Carbon::now();
 
         return $enrollment;
     }
@@ -289,8 +290,8 @@ class Enrollment extends Model
             ProductItemType::Heading,
         ])->count();
 
-        $this->attributes['progress_percent'] = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
-
+        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
+        $this->progress_percent = $progressPercent;
         return $this;
     }
 
@@ -418,6 +419,7 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Cart::class, 'cart_id');
     }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity', 'entity_type', 'entity_id');

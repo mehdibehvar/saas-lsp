@@ -2,7 +2,7 @@
     <v-loading v-model:active="isLoading" :can-cancel="false" :opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
-    <div v-if="showType === 'survey'" class="survey-screen">
+    <div v-if="showType === 'survey'" class="survey-screen" id="page">
         <div class="content-parent">
             <template v-for="(item,index) in fields.items">
                 <div class="content"
@@ -79,6 +79,11 @@
                         </FileUpload>
                     </div>
                     <!--Upload-->
+                    <!--Upload-->
+                    <div v-else-if="item.type === surveyItemType['Payment']">
+                        <span><b>قیمت : </b><span>{{ number_format(item.payload.price) }} تومان</span></span>
+                    </div>
+                    <!--Upload-->
                     <!--Rating-->
                     <div v-else-if="item.type === surveyItemType['Rating']">
                         <star-rating
@@ -125,7 +130,7 @@
                         </template>
                     </div>
                     <!--SelectCandidate-->
-                    <!--SelectCandidate-->
+                    <!--QuizResult-->
                     <!--The component for displaying the results of the surveys and the selection of the relevant candidate-->
                     <div v-else-if="item.type === surveyItemType['QuizResult']">
                         <div v-if="isHasDelayResult" class="header">
@@ -137,7 +142,7 @@
                                 <span class="title">{{ item.payload?.description_text }}</span>
                             </div>
                             <div>
-                                <span><b>جمع نمرات : </b>{{ quizResult.max_score }}</span>
+                                <span><b>حداکثر نمره : </b>{{ quizResult.max_score }}</span>
                                 <br>
                                 <span><b>نمره شما : </b>{{ quizResult.score }}</span>
                                 <br>
@@ -149,7 +154,17 @@
                                     <div class="header">
                                             <span style="font-size : 20px;" class="title">{{
                                                     answerIndex + 1
-                                                }} - {{ answer.title }}</span> <span>{{ answer.score }} نمره</span>
+                                                }} - {{ answer.title }}</span>
+
+                                        <span v-if="answer.corrective_score">({{
+                                                ~~answer.corrective_score
+                                            }} از {{ ~~answer.score }}) نمره</span>
+                                        <span v-else-if="answer.is_correct">({{
+                                                ~~answer.score
+                                            }} از {{ ~~answer.score }}) نمره</span>
+                                        <span v-else>({{
+                                                "0"
+                                            }} از {{~~answer.score}}) نمره</span>
                                     </div>
                                     <div v-if="answer.options.length" class="paragraph">
                                         <template v-for="(option,optionIndex) in answer.options">
@@ -166,10 +181,21 @@
                             </template>
                         </template>
                     </div>
-                    <!--SelectCandidate-->
+                    <!--QuizResult-->
                     <!--End Inputs-->
                     <!--Buttons-->
-                    <template v-if="isHasSelectCandidatePage">
+                    <template v-if="isPaymentPage(item)">
+                        <button v-if="!item.is_paid" @click="payment(item,index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">{{ item.payload.gateway_btn_text }}
+                        </button>
+                        <button v-else
+                                @click="nextItem(index)"
+                                :class="{'spinner-right':isLoadingBtn}"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                    </template>
+                    <template v-else-if="isHasSelectCandidatePage">
                         <div v-if="isLatestPage && isHasDelayResult"></div>
                         <button v-else-if="isLatestPage && !isHasDelayResult"
                                 @click="submitCandidate"
@@ -288,6 +314,7 @@ import StarRating from 'vue-star-rating'
 import FileUpload from 'primevue/fileupload';
 import Accordion from 'primevue/accordion';
 import AccordionTab from 'primevue/accordiontab';
+import {number_format} from "../../../../js/helpers";
 
 export default {
     props: {
@@ -364,6 +391,7 @@ export default {
         });
     },
     methods: {
+        number_format,
         previousItem() {
             let self = this;
             self.currentIndex--;
@@ -388,6 +416,14 @@ export default {
                 });
             }
         },
+        nextItemWithoutRequest(index){
+            let self =this;
+            self.isLoadingBtn = true;
+            setTimeout(function () {
+                self.currentIndex = index + 1;
+                self.isLoadingBtn = false;
+            }, 500);
+        },
         submit(type) {
             let self = this;
             let surveySlug = this.$props.surveySlug;
@@ -409,14 +445,14 @@ export default {
             axios.post(`/form/${surveySlug}/update`, data).then(res => {
                 self.isLoading = false;
                 if (self.isHasThanksPage) {
-                    self.nextItem(self.currentIndex);
+                    self.nextItemWithoutRequest(self.currentIndex);
                 } else if (showCandidatePage) {
                     self.candidateScores = res.data.data.candidate_scores;
-                    self.nextItem(self.currentIndex);
+                    self.nextItemWithoutRequest(self.currentIndex);
                 } else if (showResultQuizPage) {
                     if (res.data.data.quiz_result.auto_correct) {
                         self.quizResult = res.data.data.quiz_result;
-                        self.nextItem(self.currentIndex);
+                        self.nextItemWithoutRequest(self.currentIndex);
                     } else {
                         self.showType = 'empty-quiz';
                     }
@@ -462,6 +498,10 @@ export default {
                         validationRules.is_required &&
                         item.value.length === null)) {
                     self.errorMessages = "لطفا فرم را کامل کنید";
+                    this.showError();
+                    return false;
+                } else if (item.type === self.surveyItemType['Payment'] && !this.isPaidItem(item)) {
+                    self.errorMessages = "لطفا گزینه انتقال به درگاه را کلیک کنید";
                     this.showError();
                     return false;
                 } else if (item.type === self.surveyItemType['Email'] && !validateEmail(item.value)) {
@@ -520,6 +560,30 @@ export default {
         onUpload(event, index) {
             console.log(event, index);
         },
+        payment(item, index) {
+            let form = document.createElement("form");
+            form.method = 'POST';
+            form.action = '/salesflow/payment/direct/request';
+            function addInputField(name, value) {
+                let input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                form.appendChild(input);
+            }
+            // Add the provided parameters to the form
+            addInputField('entity_id', item.id);
+            addInputField('entity_type', "survey_items");
+            addInputField('backUrl', window.location.href);
+            addInputField('_token', document.querySelector('meta[name="_token"]').content);
+
+            // Append the form to the container
+            let container = document.getElementById('page');
+            container.appendChild(form);
+
+            // Submit the form
+            form.submit();
+        },
         setAnswers(answers) {
             let self = this;
             let answersWithValues = answers.filter(answer => answer.value !== null || answer.value !== "");
@@ -548,6 +612,13 @@ export default {
             return item.type !== this.surveyItemType['SelectCandidate']
                 && item.type !== this.surveyItemType['QuizResult'];
         },
+        isPaymentPage(item) {
+            return item.type === this.surveyItemType['Payment'];
+        },
+        isPaidItem(item) {
+            let currentIndex = this.fields.items.findIndex(i => i.id === item.id);
+            return this.fields.items[currentIndex].is_paid;
+        }
     },
     watch: {},
     computed: {
@@ -583,6 +654,7 @@ export default {
                 item.type !== this.surveyItemType['Page'] ||
                 item.type !== this.surveyItemType['WelcomePage'] ||
                 item.type !== this.surveyItemType['ThanksPage'] ||
+                item.type !== this.surveyItemType['Payment'] ||
                 item.type !== this.surveyItemType['SelectCandidate']);
         },
     }

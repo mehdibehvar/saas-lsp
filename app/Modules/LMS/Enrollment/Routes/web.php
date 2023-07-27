@@ -10,7 +10,7 @@ Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
     Route::get('{product:slug}', [UserEnrollmentController::class, 'home'])->name('home');
     Route::get('{product:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
-    Route::put('{product:id}/complete/{itemId}', [UserEnrollmentController::class , 'completeItem'])->name('complete-item');
+    Route::put('{product:id}/complete/{itemId}', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
 });
 
 Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
@@ -22,4 +22,6 @@ Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
     Route::post('gift', [EnrollmentController::class, 'gift'])->name('gift');
     Route::post('free', [EnrollmentController::class, 'enrollFreely'])->name('free');
     Route::put('{enrollment:id}/emergency-refund', [EnrollmentController::class, 'emergencyRefund'])->name('emergency-refund');
+    Route::get('import', [EnrollmentController::class, 'importFrom'])->name('import');
+    Route::post('import', [EnrollmentController::class, 'import']);
 });

@@ -29,7 +29,7 @@ class SurveyAnswersheet extends Model
     protected $casts = [
         'answers' => 'array',
         'candidate_scores' => 'array',
-        'selected_candidate' => 'array',
+        'selected_candidates' => 'array',
         'last_answer_at' => 'datetime',
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
@@ -65,6 +65,7 @@ class SurveyAnswersheet extends Model
                 $item['type'] != SurveyItemType::WelcomePage->value &&
                 $item['type'] != SurveyItemType::SelectCandidate->value &&
                 $item['type'] != SurveyItemType::QuizResult->value &&
+                $item['type'] != SurveyItemType::Payment->value &&
                 $item['type'] != SurveyItemType::ThanksPage->value;
         })->toArray();
     }

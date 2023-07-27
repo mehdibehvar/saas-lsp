@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -23,7 +24,7 @@ class UserItemsDataMigrator extends Command
         $this->info("\n");
 
         $this->startMigration($progressBar);
-
+        $this->updateEnrollmentProgress();
         $progressBar->finish();
 
         $this->info("\n");
@@ -67,5 +68,14 @@ class UserItemsDataMigrator extends Command
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
+    }
+
+    public function updateEnrollmentProgress(): void
+    {
+        Enrollment::query()->orderBy('id')->chunk(100, function ($enrollments){
+            foreach ($enrollments as $enrollment){
+                $enrollment->updateProgressPercent()->save();
+            }
+        });
     }
 }

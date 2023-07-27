@@ -1,0 +1,102 @@
+.video-rating{
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--base-radius);
+    &:not(.show){
+        .overlay{
+            visibility: hidden;
+            opacity: 0;
+        }
+        .close{
+            display: none;
+        }
+    }
+    video{
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .overlay{
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,.85);
+        display: -webkit-flex;
+        display: flex;
+         align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: var(--base-gutter);
+        transition: .15s;
+        overflow-y: auto;
+        height: calc(100% + (var(--base-gutter) * 8));
+        max-height: 100%;
+        padding: calc(var(--base-gutter) * 4);
+        * {
+            flex-shrink: 0;
+        }
+        .title{
+            font-size: 20px;
+            line-height: 34px;
+            font-weight: 700;
+            color: white;
+        }
+        .rates{
+            display: -webkit-flex;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            > * {
+                background-color: transparent;
+                background-size: 100%;
+                border: none !important;
+                color: white;
+                width: 60px;
+                height: 60px;
+                cursor: pointer;
+                opacity: .5;
+                &:hover, &:checked{
+                    opacity: 1;
+                }
+            }
+            > :nth-child(1){
+                background-image: url("../img/face/hearts.svg") !important;
+            }
+            > :nth-child(2){
+                background-image: url("../img/face/smile.svg") !important;
+            }
+            > :nth-child(3){
+                background-image: url("../img/face/meh.svg") !important;
+            }
+            > :nth-child(4){
+                background-image: url("../img/face/frown-slight.svg") !important;
+            }
+            > :nth-child(5){
+                background-image: url("../img/face/angry.svg") !important;
+            }
+        }
+        .btn-submit{
+            --white-btn-outline-bg: transparent;
+            --white-btn-outline-bg-hover: transparent;
+            --white-btn-outline-bg-focus: transparent;
+            --white-btn-outline-color-hover: rgba(255,255,255,.75);
+            --white-btn-outline-color-focus: rgba(255,255,255,.25);
+        }
+        textarea {
+            max-width: 60%;
+            height: 90px;
+            max-height: 90px;
+            font-size: 14px;
+            line-height: 28px !important;
+        }
+    }
+    .close{
+        position: absolute;
+        left: var(--base-gutter);
+        top: var(--base-gutter);
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        &:hover{
+            opacity: .5;
+        }
+    }
+}

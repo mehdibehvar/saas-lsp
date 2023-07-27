@@ -43,7 +43,7 @@ class ProductsResource extends JsonResource
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'total_duration' => $this->total_attachments_durations,
-            'overall_review' => ceil($this->overall_review),
+            'overall_review' => $this->overall_review,
             'enrollments_count' => $this->enrollments_count,
             'persona' => $this->personas_detail,
             'items_count' => $this->published_items_count,
