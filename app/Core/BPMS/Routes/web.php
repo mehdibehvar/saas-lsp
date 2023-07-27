@@ -2,6 +2,7 @@
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
+use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
 
@@ -12,7 +13,7 @@ Route::prefix('core/bpms/workflow')
             ->can('viewAny', Workflow::class)
             ->name('list');
 
-        Route::get('add', [WorkflowController::class, 'add'])
+        Route::view('add', 'modules.bpms.workflow.form')
             ->can('create', Workflow::class)
             ->name('add');
 
@@ -67,4 +68,12 @@ Route::prefix('core/bpms/state/{workflow:id}')
         Route::post('{state:id}/toggle', [WorkflowStateController::class, 'toggle'])
             ->can('update', Workflow::class . ',workflow')
             ->name('toggle');
+    });
+
+Route::prefix('core/bpms/state/{state:id}')
+    ->name('bpms.state.action.')
+    ->group(function () {
+        Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
+//            ->can('update', Workflow::class . ',workflow')
+            ->name('updateForm');
     });

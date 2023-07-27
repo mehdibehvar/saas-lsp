@@ -134,7 +134,7 @@ class FetchEvents
             'order', 'vote_sum', 'estimated_time', 'demo_items', 'order',
             'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id', 'entity_id',
             'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id',
-            'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count',
+            'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count', 'max_duration',
         ];
         $columns = [];
         foreach ($DBColumns as $column => $comment) {

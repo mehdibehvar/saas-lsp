@@ -2,15 +2,18 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\WorkflowStatePosition;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\Notification\Traits\HasNotificationMessage;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -27,15 +30,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array $allowed_owners
  * @property boolean $is_active
  *
- * @property-read \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property-read Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property Workflow $workflow
  */
 class WorkflowState extends Model
 {
-    use EntityHasMetadataTrait, HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait, HasFactory, SoftDeletes,
+        HasNotificationMessage, HasAutoAction;
 
     protected $table = 'bpms_workflow_states';
 

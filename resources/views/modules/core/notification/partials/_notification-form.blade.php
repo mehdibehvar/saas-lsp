@@ -38,104 +38,20 @@
                         </select>
                     </div>
                 </div>
+
                 @if(isset($conditions))
-                    @foreach($conditions as $key => $condition)
-                        @if(! isset($condition['input_type']))
-                            @continue
-                        @endif
-                        <div class="col-lg-4 col-sm-6 col-12">
-                            @if($condition['input_type'] == 'select')
-                                <div class="input-group">
-                                    <label for="{{ $key }}">{{ $condition['label'] }}</label>
-                                    <select name="{{ $key }}" id="{{ $key }}">
-                                        <option value="">انتخاب کنید</option>
-                                        @foreach($condition['choices'] as $value => $text)
-                                            <option
-                                                value="{{ $value }}" {{ isset($notificationMessage->condition[$key]) && $notificationMessage->condition[$key] == $value ? 'selected' : '' }}>{{ $text }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            @else
-                                <div class="input">
-                                    <input type="{{ $condition['input_type'] }}" name="{{ $key }}"
-                                           value="{{ $notificationMessage->condition[$key] ?? null }}">
-                                    <label>{{ $condition['label'] }}</label>
-                                </div>
-                            @endif
-                        </div>
-                    @endforeach
+                    @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $notificationMessage ?? null])
                 @endif
+
                 <div class="col-12 mt-4">
                     <div class="input-group">
                         <label>عنوان</label>
                         <input type="text" name="title" value="{{ $notificationMessage->title ?? null }}">
                     </div>
                 </div>
-                <div class="col-12 mt-2 mb-4">
-                    <div class="row">
-                        <p class="d-flex align-items-center">
-                            <span class="ms-3">ارسال از طریق :</span>
-                            <label class="btn btn-outline-secondary sm me-auto">
-                                <input type="checkbox" data-jsc="checked-all">
-                                <span class="fs-14">انتخاب همه</span>
-                            </label>
-                        </p>
-                        @foreach(\App\Core\Notification\Enums\NotificationChannels::cases() as $channel)
-                            <div class="col-6 col-lg-3 col-sm-4">
-                                <div class="card-checked channels">
-                                    <p class="text">{{ $channel->toPersian() }}</p>
-                                    <input class="hide" type="checkbox"
-                                           {{ isset($notificationMessage) && in_array($channel->value, $notificationMessage->channels) ? 'checked' : '' }} name="channels[]"
-                                           value="{{ $channel->value }}">
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-                <div
-                    class="col-12 app {{ isset($notificationMessage) && in_array('app', $notificationMessage->channels) ? '' : 'd-none' }}">
-                    <label for="content_app">محتوای پیغام سیستم</label>
-                    <textarea name="content_app"
-                              id="content_app">{!! $notificationMessage->content_app ?? '' !!}</textarea>
-                </div>
-                <div
-                    class="col-lg-6 col-12 mail {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
-                    <div class="input-group">
-                        <label>عنوان ایمیل</label>
-                        <input type="text" name="payload[mail_title]"
-                               value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
-                    </div>
-                </div>
-                <div
-                    class="col-12 mail {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
-                    <label for="content_mail">محتوای ایمیل</label>
-                    <textarea name="content_mail"
-                              id="content_mail">{!! $notificationMessage->content_mail ?? '' !!}</textarea>
-                </div>
-                <div
-                    class="col-12 sms {{ isset($notificationMessage) && in_array('sms', $notificationMessage->channels) ? '' : 'd-none' }}">
-                    <label for="content_sms">محتوای اس ام اس</label>
-                    <textarea name="content_sms"
-                              id="content_sms">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
-                </div>
-                <div
-                    class="col-12 telegram {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">
-                    <label for="content_telegram">محتوای پیغام تلگرام</label>
-                    <textarea name="content_telegram"
-                              id="content_telegram">{!! $notificationMessage->content_telegram ?? '' !!}</textarea>
-                </div>
-                @isset($customVariableKeys)
-                    <p>شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
-                    <div class="col-12 vars ltr">
-                        @foreach($customVariableKeys as $keys)
-                            <button onclick="copy('#{{ $keys }}#')" class="ms-2 d-inline-block t-subtitle mb-2"
-                                    data-tooltip="برای کپی کلیک کنید"
-                                    type="button">
-                                #{{ $keys }}#
-                            </button>
-                        @endforeach
-                    </div>
-                @endisset
+
+                @relativeInclude('_notification-global-section-form')
+
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
                         <input class="switch"
@@ -150,5 +66,4 @@
             </div>
         </div>
     </div>
-
 </form>

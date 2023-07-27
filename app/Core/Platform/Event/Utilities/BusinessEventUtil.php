@@ -2,6 +2,8 @@
 
 namespace App\Core\Platform\Event\Utilities;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
@@ -26,6 +28,13 @@ class BusinessEventUtil
     public static function eventIsValid(?Event $event): bool
     {
         return $event && class_exists($event->event);
+    }
+
+    public static function getEntity(BusinessEvent $businessEvent)
+    {
+        $varName = $businessEvent::entityVarName();
+
+        return $businessEvent->$varName;
     }
 
     public static function getTargetUser(BusinessEvent $businessEvent, Event $currentEvent, string $userIdColumn): ?User

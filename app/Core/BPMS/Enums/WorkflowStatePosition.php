@@ -8,6 +8,7 @@ enum WorkflowStatePosition: string
     case Middle = 'middle';
     case FinalSuccess = 'final-success';
     case FinalFailed = 'final-failed';
+    case FinalClosed = 'final-closed';
 
     public function toPersian()
     {
@@ -16,6 +17,7 @@ enum WorkflowStatePosition: string
             self::Middle => 'میانی',
             self::FinalSuccess => 'پایانی موفق',
             self::FinalFailed => 'پایانی ناموفق',
+            self::FinalClosed => 'بسته شده',
         };
     }
 
@@ -26,6 +28,7 @@ enum WorkflowStatePosition: string
             self::Middle => 'text-primary',
             self::FinalSuccess => 'text-success',
             self::FinalFailed => 'text-danger',
+            self::FinalClosed => 'text-secondary-50',
         };
     }
 }

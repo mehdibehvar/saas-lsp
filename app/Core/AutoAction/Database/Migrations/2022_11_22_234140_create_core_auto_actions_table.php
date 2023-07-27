@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\AutoAction\Enums\AutoActionType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -23,9 +22,14 @@ return new class extends Migration {
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->enum('type', array_column(AutoActionType::cases(), 'value'));
-            $table->string('target_action', 512)->nullable();
-            $table->json('conditions')->nullable();
+            $table->string('entity_type',256)
+                ->nullable();
+            $table->unsignedBigInteger('entity_id')
+                ->nullable();
+            $table->index(['entity_type', 'entity_id'], 'auto_actions_entity_type_entity_id_index');
+
+            $table->json('target_actions')->nullable();
+            $table->json('condition')->nullable();
             $table->json('payload')->nullable();
 
             $table->softDeletes();

@@ -4,8 +4,7 @@ namespace App\Core\Notification\Entities;
 
 use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property-read  int $id
@@ -16,6 +15,10 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property string $content_mail
  * @property string $content_app
  * @property string $content_telegram
+ *
+ * @property string $entity_type
+ * @property int $entity_id
+ *
  * @property array $condition
  * @property array $payload
  * @property array $channels
@@ -35,4 +38,8 @@ class NotificationMessage extends Model
         'is_active' => 'boolean',
     ];
 
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
 }

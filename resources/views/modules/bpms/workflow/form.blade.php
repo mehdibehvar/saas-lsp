@@ -12,11 +12,11 @@
                 </div>
                 <div class="item {{ $tab == 'variables' ? 'active' : '' }}">
                     <i class="icon si-file-invoice-r"></i>
-                    <span class="title">متغییر های فرآیند</span>
+                    <span class="title">متغییر های فرایند</span>
                 </div>
                 <div class="item {{ $tab == 'states' ? 'active' : '' }}">
                     <i class="icon si-list-ordered-2-r"></i>
-                    <span class="title">مراحل فرآیند</span>
+                    <span class="title">مراحل فرایند</span>
                 </div>
             </div>
 

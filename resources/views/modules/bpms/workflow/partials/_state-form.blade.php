@@ -95,7 +95,7 @@
             <div class="row d-flex align-items-center">
                 <div class="col-8">
                     <label>
-                        <input class="switch" type="checkbox" name="is_sequential" {{ !isset($state) || $state->is_active ? 'checked' : ''  }}>
+                        <input class="switch" type="checkbox" name="is_active" {{ !isset($state) || $state->is_active ? 'checked' : ''  }}>
                         <span> وضعیت فعال</span>
                     </label>
                 </div>
