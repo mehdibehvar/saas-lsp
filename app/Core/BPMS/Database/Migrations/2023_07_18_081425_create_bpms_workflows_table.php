@@ -30,8 +30,6 @@ return new class extends Migration {
                 ->comment('An array of hr_positions: Those who can create a workflow task');
             $table->json('workflow_managers')->nullable()
                 ->comment('An array of hr_positions: Those who can manage a workflow task');
-            $table->json('failure_reasons')->nullable();
-            $table->boolean('has_success_probability')->nullable();
 
             $table->softDeletes();
             $table->timestamps();

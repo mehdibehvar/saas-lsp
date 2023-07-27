@@ -4,7 +4,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
-use App\Core\BPMS\Enums\WorkflowStatePosition;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\Notification\Traits\HasNotificationMessage;
@@ -25,10 +25,12 @@ use Illuminate\Support\Carbon;
  * @property string $docs
  * @property int $order
  *
- * @property WorkflowStatePosition $position
+ * @property StatePosition $position
  * @property array $payload
  * @property array $allowed_owners
+ * @property array $failure_reasons
  * @property boolean $is_active
+ * @property bool $has_success_probability
  *
  * @property-read Carbon $deleted_at
  * @property Carbon $created_at
@@ -46,9 +48,11 @@ class WorkflowState extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'position' => WorkflowStatePosition::class,
+        'position' => StatePosition::class,
         'payload' => 'array',
         'allowed_owners' => 'array',
+        'failure_reasons' => 'array',
+        'has_success_probability' => 'boolean',
         'is_active' => 'boolean',
     ];
 

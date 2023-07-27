@@ -23,12 +23,10 @@ use Illuminate\Support\Carbon;
  * @property string $name_en
  * @property string $name_fa
  * @property integer $max_duration
- * @property bool $has_success_probability
  *
  * @property WorkflowType $type
  * @property array $allowed_initiators
  * @property array $workflow_managers
- * @property array $failure_reasons
  *
  * @property-read Carbon $deleted_at
  * @property Carbon $created_at
@@ -51,8 +49,6 @@ class Workflow extends Model
         'type' => WorkflowType::class,
         'allowed_initiators' => 'array',
         'workflow_managers' => 'array',
-        'failure_reasons' => 'array',
-        'has_success_probability' => 'boolean',
     ];
 
     protected static function newFactory()

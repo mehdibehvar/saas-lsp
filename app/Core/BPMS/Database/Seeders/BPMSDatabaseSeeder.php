@@ -6,7 +6,7 @@ ini_set('memory_limit', '-1');
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\WorkflowStatePosition;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\HR\Shared\Entities\Position;
@@ -39,7 +39,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $leaveRequest->id, 'name_en' => 'initial request'],
             [
                 'name_fa' => 'درخواست اولیه',
-                'position' => WorkflowStatePosition::Start->value,
+                'position' => StatePosition::Start->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 1,
                 'is_active' => 1,
@@ -51,7 +51,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $leaveRequest->id, 'name_en' => 'admin review'],
             [
                 'name_fa' => 'بررسی مدیر',
-                'position' => WorkflowStatePosition::Middle->value,
+                'position' => StatePosition::Middle->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 2,
                 'is_active' => 1,
@@ -63,7 +63,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $leaveRequest->id, 'name_en' => 'agreed'],
             [
                 'name_fa' => 'موافقت شده',
-                'position' => WorkflowStatePosition::FinalSuccess->value,
+                'position' => StatePosition::FinalSuccess->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
                 'is_active' => 1,
@@ -75,7 +75,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $leaveRequest->id, 'name_en' => 'failed'],
             [
                 'name_fa' => 'رد شده',
-                'position' => WorkflowStatePosition::FinalFailed->value,
+                'position' => StatePosition::FinalFailed->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
                 'is_active' => 1,
@@ -100,7 +100,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $sale->id, 'name_en' => 'clue'],
             [
                 'name_fa' => 'سرنخ',
-                'position' => WorkflowStatePosition::Start->value,
+                'position' => StatePosition::Start->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 1,
                 'is_active' => 1,
@@ -112,7 +112,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $sale->id, 'name_en' => 'under negotiation'],
             [
                 'name_fa' => 'درحال مذاکره',
-                'position' => WorkflowStatePosition::Middle->value,
+                'position' => StatePosition::Middle->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 2,
                 'is_active' => 1,
@@ -124,7 +124,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $sale->id, 'name_en' => 'send an offer'],
             [
                 'name_fa' => 'ارسال آفر',
-                'position' => WorkflowStatePosition::Middle->value,
+                'position' => StatePosition::Middle->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
                 'is_active' => 1,
@@ -136,7 +136,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $sale->id, 'name_en' => 'successful'],
             [
                 'name_fa' => 'موفق',
-                'position' => WorkflowStatePosition::FinalSuccess->value,
+                'position' => StatePosition::FinalSuccess->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 4,
                 'is_active' => 1,
@@ -148,7 +148,7 @@ class BPMSDatabaseSeeder extends Seeder
             ['workflow_id' => $sale->id, 'name_en' => 'unsuccessful'],
             [
                 'name_fa' => 'ناموفق',
-                'position' => WorkflowStatePosition::FinalFailed->value,
+                'position' => StatePosition::FinalFailed->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 5,
                 'is_active' => 1,

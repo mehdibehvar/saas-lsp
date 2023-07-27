@@ -2,7 +2,7 @@
 
 namespace App\Core\BPMS\Enums;
 
-enum WorkflowStatePosition: string
+enum StatePosition: string
 {
     case Start = 'start';
     case Middle = 'middle';

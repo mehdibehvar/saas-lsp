@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\Database\Factories;
 
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\WorkflowStatePosition;
+use App\Core\BPMS\Enums\StatePosition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkflowStateFactory extends Factory
@@ -19,7 +19,7 @@ class WorkflowStateFactory extends Factory
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),
             'payload' => ['color' => $this->faker->colorName],
-            'position' => $this->faker->randomElement(WorkflowStatePosition::cases())->value,
+            'position' => $this->faker->randomElement(StatePosition::cases())->value,
             'max_duration' => rand(10, 59) * 60,
             'is_active' => rand(0, 1),
             'order' => rand(0, 15),

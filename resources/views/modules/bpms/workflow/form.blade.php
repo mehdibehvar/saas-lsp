@@ -1,6 +1,11 @@
 @extends('layouts.base')
 @php($title = isset($workflow) ? 'ویرایش فرایند' : 'افزودن فرایند')
 @section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('bpms.workflow.list') => 'فرایند‌ها', $title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section data-jsc="tabs">
