@@ -27,6 +27,7 @@ class ImportEnrollmentsValidator extends EntityValidator
             if (!empty($enrollment['email']) && !is_valid_email($enrollment['email'])) $messages[] = sprintf("ایمیل در ردیف %s مشکل دارد!", $round);
             if (!empty($enrollment['mobile']) && !is_valid_mobile($enrollment['mobile'])) $messages[] = sprintf("موبایل در ردیف %s مشکل دارد!", $round);
             if (is_null($enrollment['user'])) $messages[] = sprintf("کاربر در ردیف %s یافت نشد!", $round);
+            if (is_null($enrollment['entity'])) $messages[] = sprintf("دوره در ردیف %s یافت نشد!", $round);
         }
         if (!empty($messages)) {
             $this->setError($messages);

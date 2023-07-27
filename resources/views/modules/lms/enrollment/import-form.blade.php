@@ -17,11 +17,14 @@
                         <h4 class="text-success">{{ sizeof($newEnrollments) }} دانشجوی جدید ایجاد شد.</h4>
                     </div>
                 @endif
-                <form class="ajax-form mt-2" method="post" action="{{ route('lms.enrollment.import') }}"
+                <form class="ajax-form mt-2" method="post"
+                      action="{{ route('lms.enrollment.import', ['type' => request()->get('type'), 'menu' => request()->get('menu')]) }}"
                       enctype="multipart/form-data">
                     @csrf
                     <div class="col-12 mb-3">
-                        <h4 class="text-warning">در صورتی که کاربر و یا دوره وجود نداشته باشد ایمپورت انجام
+                        <h4 class="text-warning">در صورتی که در فایل آپلود شده حتی یک کاربر و یا یک دوره وجود نداشته
+                            باشد هیچ
+                            ایمپورتی انجام
                             نمی‌شود.</h4>
                     </div>
                     <div class="col-md-3">
