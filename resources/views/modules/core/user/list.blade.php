@@ -20,12 +20,12 @@
                     </select>
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
-                <div class="col-xl-3 col-sm-4 col-6 me-auto">
+                <div class="col-xl-3 col-sm-4 col-6 me-auto text-start">
+                    <a href="{{ route('core.user.import') }}" class="btn-circle sm si-import-2"
+                       data-tooltip="ایمپورت دسته جمعی کاربران"></a>
                     @if(user_has_position('platform_owner'))
                         <a href="{{ route('core.role.list') }}" class="btn-primary sm">نقش‌های کاربری</a>
                     @endif
-                    <a href="{{ route('core.user.import') }}" class="btn-success sm">import<i
-                            class="si-import-2"></i></a>
                 </div>
             </div>
             <div class="content">

@@ -5,6 +5,7 @@ namespace App\Core\User\Http\Controllers;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Jobs\CompleteImportUsers;
+use App\Core\User\Services\ImportUserService;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -262,8 +263,10 @@ class UserController extends Controller
      */
     public function import(Request $request)
     {
-        $importUsersValidator = ImportUsersValidator::validateOrFail($request->all());
-        $users = $importUsersValidator->getUploadedUsers();
+        $request->validate(['file' => 'required|mimes:csv']);
+        $importUserService = ImportUserService::make($request->all());
+        $users = $importUserService->getUsers();
+        ImportUsersValidator::validateOrFail(compact('users'));
         $insertedUsersCount = DB::table('users')->insertOrIgnore($users);
         CompleteImportUsers::dispatch($users);
         return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount'));
