@@ -36,8 +36,8 @@ return new class extends Migration {
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->unsignedBigInteger('workflow_state_id')->nullable();
-            $table->foreign('workflow_state_id')
+            $table->unsignedBigInteger('state_id')->nullable();
+            $table->foreign('state_id')
                 ->on('bpms_workflow_states')
                 ->references('id')
                 ->noActionOnDelete();
@@ -86,15 +86,15 @@ return new class extends Migration {
 
             $table->integer('seconds_to_done')->nullable()
                 ->comment('از زمانی که تسک ساخته شد تا به یک مرحله پایانی رفت');
-            $table->integer('follow_up_count')->nullable()
+            $table->integer('followup_count')->nullable()
                 ->comment('تعداد پیگیری های انجام شده تاکنون');
             $table->boolean('current_success_probability')->nullable()
                 ->comment('کانترکشی که از آخرین پیگیری میاد');
-            $table->timestamp('last_follow_up_date')->nullable();
-            $table->timestamp('next_follow_up_date')->nullable();
+            $table->timestamp('last_followup_date')->nullable();
+            $table->timestamp('next_followup_date')->nullable();
             $table->timestamp('must_done_at')->nullable()
                 ->comment('its a counter cache (created_at + task->workflow->max_duration)');
-            $table->timestamp('finaled_at')->nullable()
+            $table->timestamp('finalized_at')->nullable()
                 ->comment('زمانی که تسک به یک پوزیشن فاینال وارد شد');
 
             $table->softDeletes();
