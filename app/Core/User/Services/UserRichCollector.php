@@ -27,7 +27,7 @@ class UserRichCollector extends RichCollector
         $this->data['enrollments'] = $enrollments->toArray();
     }
 
-    public function getStats(Request $request): void
+    public function stats(Request $request): void
     {
         $stats = [
             'courses_count' => Enrollment::where('user_id', UserService::userId())->count(),
