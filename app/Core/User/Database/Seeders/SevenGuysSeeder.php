@@ -100,4 +100,9 @@ class SevenGuysSeeder extends Seeder
 
         return self::$users->random($number)->pluck('id');
     }
+
+    public static function getOwner(): User
+    {
+        return self::$users[0];
+    }
 }

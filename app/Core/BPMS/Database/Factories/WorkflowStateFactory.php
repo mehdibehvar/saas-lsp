@@ -18,7 +18,7 @@ class WorkflowStateFactory extends Factory
             'workflow_id' => 0,
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),
-            'payload' => ['color' => $this->faker->colorName, 'icon' => '', 'css_classes' => ''],
+            'payload' => ['color' => $this->faker->colorName],
             'position' => $this->faker->randomElement(WorkflowStatePosition::cases())->value,
             'max_duration' => rand(10, 59) * 60,
             'is_active' => rand(0, 1),

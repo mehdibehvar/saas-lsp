@@ -8,7 +8,7 @@
             <div class="list-col full flex-row">
                 <div class="workflow-states">
                     @foreach ($workflow->states as $state)
-                        <span style="--theme: {{ $state->payload['color'] }}">
+                        <span style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
                         {{ $state->name_fa }}
                     </span>
                     @endforeach

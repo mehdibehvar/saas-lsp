@@ -6,7 +6,7 @@ use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 
-class EnterWorkflowState extends BaseBusinessEvent
+class ChangedTaskWorkflowState extends BaseBusinessEvent
 {
     public function __construct(public WorkflowState $state, public User $user)
     {

@@ -10,6 +10,11 @@ enum WorkflowStatePosition: string
     case FinalFailed = 'final-failed';
     case FinalClosed = 'final-closed';
 
+    public function isStart()
+    {
+        return $this == self::Start;
+    }
+
     public function toPersian()
     {
         return match ($this) {

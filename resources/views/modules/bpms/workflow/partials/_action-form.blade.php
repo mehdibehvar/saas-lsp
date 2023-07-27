@@ -24,13 +24,15 @@
 
     @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $autoAction ?? null])
 
-    <div class="col-12">
-        <label>
-            <input type="checkbox" name="target_actions[]" value="create_task"
-                {{ isset($autoAction) && in_array('create_task', $autoAction->target_actions ?? []) ? 'checked' : '' }}>
-            <span>تسک ایجاد شود</span>
-        </label>
-    </div>
+    @if($state->position->isStart())
+        <div class="col-12">
+            <label>
+                <input type="checkbox" name="target_actions[]" value="create_task"
+                    {{ isset($autoAction) && in_array('create_task', $autoAction->target_actions ?? []) ? 'checked' : '' }}>
+                <span>تسک ایجاد شود</span>
+            </label>
+        </div>
+    @endif
 
     <div class="col-12">
         <label>

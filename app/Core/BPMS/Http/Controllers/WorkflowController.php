@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Events\EnterWorkflowState;
+use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
@@ -37,9 +37,9 @@ class WorkflowController
     public function edit(Workflow $workflow)
     {
         $workflow->load('states', 'states.notificationMessages', 'states.autoActions');
-        $event = BusinessEventUtil::getEvent(EnterWorkflowState::class);
-        $conditions = BusinessEventUtil::getConditions(EnterWorkflowState::class);
-        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys(EnterWorkflowState::class);
+        $event = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
+        $conditions = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
+        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
         $columns = $event->payload['columns'];
         $workflowStateEvents = Event::query()
             ->whereIn('event', [
