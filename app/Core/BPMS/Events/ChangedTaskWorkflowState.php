@@ -2,13 +2,14 @@
 
 namespace App\Core\BPMS\Events;
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 
 class ChangedTaskWorkflowState extends BaseBusinessEvent
 {
-    public function __construct(public WorkflowState $state, public User $user)
+    public function __construct(public Task $task, public WorkflowState $state, public User $user)
     {
     }
 
@@ -19,6 +20,6 @@ class ChangedTaskWorkflowState extends BaseBusinessEvent
 
     public static function entityVarName(): string
     {
-        return 'state';
+        return 'task';
     }
 }

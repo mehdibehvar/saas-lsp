@@ -18,13 +18,13 @@ return new class extends Migration {
         Schema::create('bpms_tasks', function (Blueprint $table) {
             $table->id();
 
-            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable()->comment('ایجاد کننده تسک');
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->unsignedBigInteger('owner_id')->nullable();
+            $table->unsignedBigInteger('owner_id')->nullable()->comment('صاحب تسک');
             $table->foreign('owner_id')
                 ->on('users')
                 ->references('id')
@@ -43,7 +43,7 @@ return new class extends Migration {
                 ->noActionOnDelete();
 
             // TODO: requires cron job (for updating user id)
-            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable()->comment('کاربر مربوطه');
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
@@ -74,7 +74,7 @@ return new class extends Migration {
                 ->comment('[source:[manual, abandoned-cart, site, app, affiliate], source_description, awareness_method, ip]');
 
             $table->unsignedBigInteger('payment_id')->nullable()
-                ->comment('در صورت پرداخت آیدی سبد ست بشه');
+                ->comment('در صورت پرداخت آیدی پرداخت ست بشه');
             $table->foreign('payment_id')
                 ->on('salesflow_payments')
                 ->references('id')

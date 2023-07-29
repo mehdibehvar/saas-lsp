@@ -121,20 +121,20 @@ class FetchEvents
     protected function ignoreUselessColumns($DBColumns): array
     {
         $uselessColumns = [
-            'value', 'size', 'duration', 'type', 'status',
             'bpm_task_id', 'current_workflow_state', 'workflow_id',
             'workflow_state_id ', 'workflow_final_status', 'priority',
-            'income', 'timeout', 'parent_id', 'order_in_group', 'organization_id',
-            'price_value', 'gift_id', 'event_id', 'user_id_column', 'price',
+            'value', 'size', 'duration', 'type', 'status', 'seconds_to_done',
             'count', 'unit_id', 'badge_id', 'unlock_condition_id', 'resource_id',
-            'destination_id', 'chapter_id', 'category_id', 'product_id', 'company_id',
-            'main_price', 'campaign_id', 'payment_plan_id', 'payment_type', 'gifted_because_of',
-            'must_paid', 'current_paid', 'cart_id', 'access_percent', 'visited_count',
-            'item_id', 'is_installment', 'main_items_count', 'completed_count', 'started_count',
-            'order', 'vote_sum', 'estimated_time', 'demo_items', 'order',
             'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id', 'entity_id',
-            'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id',
+            'income', 'timeout', 'parent_id', 'order_in_group', 'organization_id',
+            'must_paid', 'current_paid', 'cart_id', 'access_percent', 'visited_count',
+            'destination_id', 'chapter_id', 'category_id', 'product_id', 'company_id',
+            'price_value', 'gift_id', 'event_id', 'user_id_column', 'price', 'state_id',
             'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count', 'max_duration',
+            'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id', 'payment_id',
+            'order', 'vote_sum', 'estimated_time', 'demo_items', 'order', 'followup_count',
+            'item_id', 'is_installment', 'main_items_count', 'completed_count', 'started_count',
+            'main_price', 'campaign_id', 'payment_plan_id', 'payment_type', 'gifted_because_of',
         ];
         $columns = [];
         foreach ($DBColumns as $column => $comment) {
