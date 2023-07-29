@@ -6465,6 +6465,15 @@ disabled,
   text-align: left !important;
 }
 
+.ltr-parent {
+  direction: ltr !important;
+  text-align: left !important;
+}
+.ltr-parent > * {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
 .float-start {
   float: left !important;
 }
@@ -7497,6 +7506,33 @@ disabled,
 }
 .overflow-x-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.overflow-y-scroll {
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+.overflow-y-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden;
 }
 
 .z-index-1 {
@@ -19468,6 +19504,14 @@ tool-tip {
     line-height: 12px;
     font-size: 9px;
   }
+  .list-row .sticky-note.sm .title {
+    font-size: 10px;
+    line-height: 8px;
+  }
+  .list-row .sticky-note.sm .subtitle {
+    font-size: 7px;
+    line-height: 6px;
+  }
   select, input:not(input[type=radio], input[type=checkbox], .ms-ctn .ms-sel-ctn input), textarea, .input-group > * {
     font-size: 14px !important;
     line-height: 40px !important;
@@ -19624,6 +19668,22 @@ tool-tip {
     line-height: 25px;
     padding: 2px 10px 1px;
     border-radius: 4px;
+  }
+  .board-tabs-vertical > * {
+    padding: 12px 20px;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .board-tabs-vertical > * i {
+    font-size: 20px;
+  }
+  .board-tabs-vertical > * .title {
+    font-size: 15px;
+  }
+  .board-tabs-vertical > * .subtitle {
+    font-size: 13px;
   }
   .card > .header, .card .footer {
     font-size: 15px;
@@ -19808,6 +19868,14 @@ tool-tip {
   .list-row .sticky-note .subtitle {
     line-height: 8px;
     font-size: 6px;
+  }
+  .list-row .sticky-note.sm .title {
+    font-size: 11px;
+    line-height: 10px;
+  }
+  .list-row .sticky-note.sm .subtitle {
+    font-size: 5px;
+    line-height: 5px;
   }
   .card-grid-icons {
     --item-w: 110px;
