@@ -10,11 +10,24 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
+use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
+    private EnrollmentRichCollector $enrollmentRichCollector;
+
+    public function __construct()
+    {
+        $this->enrollmentRichCollector = new EnrollmentRichCollector();
+    }
+
+    public function rich(Request $request)
+    {
+        return JsonResponse::success('', $this->enrollmentRichCollector->fromRequest($request)->result());
+    }
+
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);

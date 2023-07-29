@@ -233,7 +233,7 @@ class EnrollmentController extends Controller
             try {
                 $newEnrollments[] = Enrollment::direct($enr['entity'], $enr['user'], $enr['type'], $enr['price'], $enr['isFree'], $enr['paidAt'])->save();
             } catch (EnrollmentApplicationException $e) {
-                $errors[] = sprintf('دوره %s برای کاربر %s ایجاد نشد', $enr['entity']->title, $enr['user']->real_name);
+                $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
             }
         !isset($errors) ?: throw new ValidateException($errors);
         return WebResponse::view('modules.lms.enrollment.import-form', ['newEnrollments' => $newEnrollments ?? []]);
