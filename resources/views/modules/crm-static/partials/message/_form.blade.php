@@ -3,29 +3,29 @@
     @csrf
     <div class="row">
         <div class="col-12 pb-4">
-            <label class="btn sm border-0 ms-2 mb-2">
+            <label class="btn border-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="sms" class="input-alternative">
                 <i class="si-comment-text"></i>
                 <span>پیامک</span>
             </label>
-            <label class="btn sm border-0 ms-2 mb-2">
+            <label class="btn border-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="email" class="input-alternative">
                 <i class="si-email"></i>
                 <span>ایمیل</span>
             </label>
-            <label class="btn sm border-0 ms-2 mb-2">
+            <label class="btn border-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="whatsapp" class="input-alternative">
                 <i class="si-whatsapp"></i>
                 <span>واتس‌آپ</span>
             </label>
-            <label class="btn sm border-0 ms-2 mb-2">
+            <label class="btn border-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="telegram" class="input-alternative">
                 <i class="si-telegram"></i>
                 <span>تلگرام</span>
             </label>
         </div>
         <div class="col-md-5 col-xxl-3 pb-4 pb-md-0">
-            <label class="fw-500 mb-3">چه پیامی ارسال می‌کنید؟</label>
+            <label class="fw-500 mb-3">انتخاب قالب پیام</label>
             <div class="list">
                 <label>
                     <input type="radio" name="template" value="">
@@ -42,8 +42,7 @@
             </div>
         </div>
         <div class="col-md-7 col-xxl-9">
-            <label class="fw-500 mb-3">متن پیام خود را بنویسید</label>
-            <textarea class="h-fit" name="" rows="3" placeholder="متن پیام ...">سلام میلاد عزیز
+            <textarea class="h-fit" name="" rows="6" placeholder="متن پیام ...">سلام میلاد عزیز
 وقت بخیر
 دوره متخصص php با موفقیت برای شما فعال شد            </textarea>
         </div>

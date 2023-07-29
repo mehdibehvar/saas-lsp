@@ -16749,7 +16749,7 @@ input[type=radio].color-check:checked {
   width: 30px !important;
   height: 30px !important;
   font-size: 24px !important;
-  opacity: 0.5 !important;
+  opacity: 0.35 !important;
   cursor: pointer;
 }
 .radio-image:hover {
