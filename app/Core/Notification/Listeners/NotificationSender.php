@@ -19,7 +19,7 @@ class NotificationSender implements ShouldQueue
     public function handle(BusinessEvent $notificationEvent)
     {
         $currentEvent = BusinessEventUtil::getEvent(get_class($notificationEvent));
-        if (! $currentEvent) {
+        if (!$currentEvent) {
             return;
         }
 
@@ -30,7 +30,7 @@ class NotificationSender implements ShouldQueue
                 $query->whereNull('entity_type')
                     ->orWhere(function (Builder $query) use ($eventEntity) {
                         $query->where('entity_type', '=', $eventEntity->getMorphClass())
-                            ->where('entity_id', '=', $eventEntity->id);
+                            ->where('entity_id', '=', $eventEntity->getKey());
                     });
             })
             ->where('is_active', '=', 1)
@@ -38,11 +38,11 @@ class NotificationSender implements ShouldQueue
 
         foreach ($notificationMessages as $notificationMessage) {
             $targetUser = BusinessEventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationMessage->user_id_column);
-            if (! $targetUser) {
+            if (!$targetUser) {
                 continue;
             }
 
-            if (! BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationMessage->condition)) {
+            if (!BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationMessage->condition)) {
                 continue;
             }
 
