@@ -10,6 +10,7 @@ use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Validators\API\MobileVerificationCodeValidator;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
@@ -25,6 +26,18 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    private UserRichCollector $userRichCollector;
+
+    public function __construct()
+    {
+        $this->userRichCollector = new UserRichCollector();
+    }
+
+    public function rich(Request $request)
+    {
+        return JsonResponse::success('', $this->userRichCollector->fromRequest($request)->result());
+    }
+
     /**
      * @OA\Get(
      *     path="/api/v1/users",
@@ -187,7 +200,7 @@ class UserController extends Controller
     public function sendOtpForMobileNumber(Request $request)
     {
         $updateMobileNumberValidator = UpdateMobileNumberValidator::fromRequest($request->all());
-        if($updateMobileNumberValidator->hasErrors()){
+        if ($updateMobileNumberValidator->hasErrors()) {
             return JsonResponse::unprocessableEntity($updateMobileNumberValidator->errorsForApi()[0]);
         }
 
