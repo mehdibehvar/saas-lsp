@@ -6,10 +6,10 @@
     </li>
 </ul>
 <ul class="board-tabs-vertical">
-    <li class="header py-4">
+    <li class="header py-3 py-md-4">
         <div class="avatar-info xxl">
             <img class="avatar ms-2" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
-            <i class="info si-arrow-top-r bg-danger"></i>
+            <i class="info si-arrow-top-r bg-danger" data-tooltip="احتمال خرید پایین است"></i>
         </div>
         <span class="title lg d-flex flex-column">
             {{ FAKER('full_name') }}

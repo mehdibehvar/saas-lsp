@@ -6,6 +6,14 @@
   direction: ltr !important;
   text-align: left !important;
 }
+.ltr-parent{
+  direction: ltr !important;
+  text-align: left !important;
+    > * {
+        direction: rtl !important;
+        text-align: right !important;
+    }
+}
 .float-start{
   float: left !important;
 }
@@ -273,6 +281,29 @@ $class_name:0;
   &::-webkit-scrollbar {
     display: none;
   }
+}
+.overflow-x-auto{
+    overflow-x: auto;
+}
+.overflow-x-hidden{
+  overflow-x: hidden;
+}
+
+.overflow-y-scroll{
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.overflow-y-auto{
+    overflow-y: auto;
+}
+.overflow-y-hidden{
+    overflow-y: hidden;
 }
 .z-index-1{
     z-index: 1;
