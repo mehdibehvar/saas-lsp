@@ -11,6 +11,7 @@ use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
+use App\Modules\Marketing\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
@@ -81,6 +82,7 @@ class ProductionSeeder extends Seeder
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
+            SeoSettingsSeeder::class,
         ]);
 
     }

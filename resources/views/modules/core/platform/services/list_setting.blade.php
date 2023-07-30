@@ -47,37 +47,37 @@
                 </div>
             </div>
             <div class="content padding tab-content active">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $smsSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $mailSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $videoStreamingSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $linkShortenerSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $sentrySettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @relativeInclude('partials._settings_render', [
+                @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $clientSettings
                 ])
