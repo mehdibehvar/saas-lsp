@@ -18,7 +18,6 @@ class BPMSDatabaseSeeder extends Seeder
 {
     public function run()
     {
-        $faker = Factory::create('fa_IR');
         $owner_id = SevenGuysSeeder::getOwner()->id;
         $positions = Position::query()->limit(10)->pluck('name_en')->toArray();
 
@@ -30,7 +29,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'name_fa' => 'درخواست مرخصی',
                 'max_duration' => 1440,
                 'type' => WorkflowType::Request->value,
-                'workflow_managers' => (array)Arr::random($positions, rand(1, 3)),
+                'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
                 'allowed_initiators' => $allowedPositions = (array)Arr::random($positions, rand(1, 3)),
             ]
         );
@@ -91,7 +90,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'name_fa' => 'فروش',
                 'max_duration' => 4320,
                 'type' => WorkflowType::Sale->value,
-                'workflow_managers' => (array)Arr::random($positions, rand(1, 3)),
+                'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
                 'allowed_initiators' => $allowedPositions = (array)Arr::random($positions, rand(1, 3)),
             ]
         );

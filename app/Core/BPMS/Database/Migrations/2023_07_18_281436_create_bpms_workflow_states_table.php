@@ -22,8 +22,7 @@ return new class extends Migration {
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->enum('position', array_column(StatePosition::cases(), 'value'))
-                ->default(StatePosition::Start->value);
+            $table->enum('position', array_column(StatePosition::cases(), 'value'));
 
             $table->string('name_en', 256);
             $table->string('name_fa', 512);
@@ -37,8 +36,6 @@ return new class extends Migration {
                 ->comment('color, icon, css classes, ...');
             $table->json('allowed_owners')
                 ->nullable()->comment('An array of hr_positions: Persons who can own a task');
-            $table->json('failure_reasons')->nullable();
-            $table->boolean('has_success_probability')->nullable();
 
             $table->softDeletes();
             $table->timestamps();

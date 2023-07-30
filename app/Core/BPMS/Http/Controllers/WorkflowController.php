@@ -23,7 +23,7 @@ class WorkflowController
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
-            ->with(['states', 'variables'])
+            ->with(['states', 'variables', 'manager'])
             ->search($request->get('s'))
             ->orderBy('created_at')
             ->paginate(config('pagination.default_per_page'));
@@ -58,7 +58,7 @@ class WorkflowController
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'type', 'allowed_initiators', 'workflow_managers',
+            'type', 'allowed_initiators', 'workflow_manager',
             'name_fa', 'name_en', 'max_duration',
         ]);
 
@@ -67,7 +67,7 @@ class WorkflowController
         $workflow->name_fa = $data['name_fa'];
         $workflow->name_en = $data['name_en'];
         $workflow->max_duration = $data['max_duration'] * 60;
-        $workflow->workflow_managers = $data['workflow_managers'];
+        $workflow->workflow_manager = $data['workflow_manager'];
         $workflow->allowed_initiators = $data['allowed_initiators'];
         $workflow->save();
 

@@ -40,7 +40,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            $('#allowed_initiators, .allowed_owners, #workflow_managers').select2({
+            $('#allowed_initiators, .allowed_owners').select2({
                 ajax: {
                     url: '{{ route('hr.position.getForSelect') }}',
                     dataType: 'json',
@@ -54,6 +54,29 @@
                             return {
                                 id: item.name_en,
                                 text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#workflow_manager').select2({
+                ajax: {
+                    url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name,
                             };
                         });
                         return {

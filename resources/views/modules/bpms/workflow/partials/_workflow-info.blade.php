@@ -54,11 +54,9 @@
                     <div class="col-lg-6 align-self-start">
                         <div class="input-group">
                             <label>مدیر فرایند</label>
-                            <select name="workflow_managers[]" multiple id="workflow_managers" class="select2">
-                                @if(isset($workflow) && $workflow->workflow_managers && count($workflow->workflow_managers) > 0)
-                                    @foreach($workflow->getManagers() as $position)
-                                        <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
-                                    @endforeach
+                            <select name="workflow_manager" id="workflow_manager" class="select2">
+                                @if(isset($workflow) && $workflow->workflow_manager)
+                                    <option value="{{ $workflow->workflow_manager }}" selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif
                             </select>
                         </div>
