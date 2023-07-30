@@ -4,7 +4,7 @@
             <div class="scrollable">
                 <div class="list-col lg">
                     <div class="d-flex">
-                        <span class="text-primary ms-2">اکشن:</span><span>{{ $autoAction->event->name_fa }}</span>
+                        <span class="text-primary ms-2">شرط ورود:</span><span>{{ $autoAction->event->name_fa }}</span>
                     </div>
                 </div>
                 <div class="list-col full">

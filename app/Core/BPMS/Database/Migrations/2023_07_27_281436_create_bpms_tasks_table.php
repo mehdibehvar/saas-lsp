@@ -43,7 +43,7 @@ return new class extends Migration {
                 ->noActionOnDelete();
 
             // TODO: requires cron job (for updating user id)
-            $table->unsignedBigInteger('user_id')->nullable()->comment('کاربر مربوطه');
+            $table->unsignedBigInteger('user_id')->nullable()->comment('کاربر مربوط به تسک');
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')

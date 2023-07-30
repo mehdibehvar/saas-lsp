@@ -45,7 +45,7 @@
 
         <div class="footer action-form">
             <div class="mt-3">
-                <h4>افزودن اقدام اتوماتیک</h4>
+                <h4>شرط ورود به این مرحله</h4>
                 @relativeInclude('_action-form')
             </div>
         </div>

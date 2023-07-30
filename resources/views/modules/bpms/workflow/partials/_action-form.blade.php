@@ -29,7 +29,7 @@
             <label>
                 <input type="checkbox" name="target_actions[]" value="create_task"
                     {{ isset($autoAction) && in_array('create_task', $autoAction->target_actions ?? []) ? 'checked' : '' }}>
-                <span>تسک ایجاد شود</span>
+                <span>یک تسک از این فرایند ایجاد شود</span>
             </label>
         </div>
     @endif

@@ -4,12 +4,11 @@
             <div class="scrollable">
                 <div class="list-col lg">
                     <div class="d-flex">
-                        <span class="text-primary ms-2">اطلاعیه:</span><span>{{ $notification->title }}</span>
+                        <span class="text-primary ms-2">{{ implode(', ', $notification->channels) }}:</span><span>{{ $notification->title }}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="list-col sm">{{ implode(', ', $notification->channels) }}</div>
             <div class="list-col sm {{ $notification->is_active ? 'text-success' : 'text-danger' }}">
                 {{ $notification->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
