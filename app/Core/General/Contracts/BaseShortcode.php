@@ -26,7 +26,7 @@ abstract class BaseShortcode
         $attrs = [];
         foreach ($attributes as $attribute) {
             $data = explode('=', $attribute);
-            $attrs[$map[$data[0]] ?? $data[0]] = isset($data[1]) ?? '';
+            $attrs[$map[$data[0]] ?? $data[0]] = $data[1] ?? '';
         }
 
         return $attrs;
