@@ -59,7 +59,7 @@ class NotificationMessageController extends Controller
                                      'event', 'user_id_column', 'title',
                                      'channels', 'content_sms', 'content_mail',
                                      'content_app', 'content_telegram', 'is_active',
-                                     'payload',
+                                     'payload', 'entity_type', 'entity_id'
                                  ]);
 
         $event = Event::query()->find($data['event']);
@@ -68,6 +68,8 @@ class NotificationMessageController extends Controller
         }
 
         $notificationMessage->event_id = $data['event'];
+        $notificationMessage->entity_type = $data['entity_type'];
+        $notificationMessage->entity_id = $data['entity_id'];
         $notificationMessage->title = $data['title'];
         $notificationMessage->user_id_column = $data['user_id_column'];
         $notificationMessage->channels = $data['channels'];
@@ -90,6 +92,7 @@ class NotificationMessageController extends Controller
         return JsonResponse::success('نوتیفیکیشن مورد نظر با موفقیت حذف شد.');
     }
 
+    // TODO: refactor method updateForm.
     public function updateForm(Request $request)
     {
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);

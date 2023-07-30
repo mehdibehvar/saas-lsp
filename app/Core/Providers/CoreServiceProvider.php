@@ -2,6 +2,7 @@
 
 namespace App\Core\Providers;
 
+use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -38,6 +39,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
+        $this->app->register(AutoActionEventServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
@@ -70,6 +72,7 @@ class CoreServiceProvider extends ServiceProvider
             'attachment' => 'Attachment/Config/attachment.php',
             'superType' => 'SuperType/Config/super_type.php',
             'platform' => 'Platform/Config/config.php',
+            'autoAction' => 'AutoAction/Config/autoAction.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
@@ -105,6 +108,7 @@ class CoreServiceProvider extends ServiceProvider
             'Bookmark/Database/Migrations',
             'RelatedEntity/Database/Migrations',
             'BPMS/Database/Migrations',
+            'AutoAction/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

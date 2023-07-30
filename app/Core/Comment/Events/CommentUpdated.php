@@ -21,16 +21,11 @@ class CommentUpdated extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return sprintf('کامنت بروز شد');
+        return 'بروز شدن کامنت';
     }
 
     public static function entityVarName(): string
     {
         return 'comment';
-    }
-
-    public static function conditions(): array
-    {
-        return [];
     }
 }

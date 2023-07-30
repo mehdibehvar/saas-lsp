@@ -8,8 +8,9 @@
         <div class="col-lg-4 col-sm-6 col-12">
             <div class="input-group">
                 <label>رویداد</label>
-                <select name="event" id="event" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#giftUnlockConditionForm"
-                        data-ajax='{"route":"{{ route('gamification.giftUnlockCondition.updateForm', ['gift' => $gift->id]) }}"}'>
+                <select name="event" id="event" data-jsc="ajax-request-onChange" class="select2"
+                        data-after-success="replace" data-target="#giftUnlockConditionForm"
+                        data-ajax_request='{"route":"{{ route('gamification.giftUnlockCondition.updateForm', ['gift' => $gift->id]) }}"}'>
                     <option value="">انتخاب رویداد</option>
                     @foreach($events as $id => $name_fa)
                         <option value="{{ $id }}" {{ old('event') == $id ||
@@ -36,31 +37,7 @@
         </div>
 
         @if(isset($conditions))
-            @foreach($conditions as $key => $condition)
-                @if(! isset($condition['input_type']))
-                    @continue
-                @endif
-                <div class="col-lg-4 col-sm-6 col-12">
-                    @if($condition['input_type'] == 'select')
-                        <div class="input-group">
-                            <label for="{{ $key }}">{{ $condition['label'] }}</label>
-                            <select name="{{ $key }}" id="{{ $key }}">
-                                <option value="">انتخاب کنید</option>
-                                @foreach($condition['choices'] as $value => $text)
-                                    <option
-                                        value="{{ $value }}" {{ isset($giftUnlockCondition->condition[$key]) && $giftUnlockCondition->condition[$key] == $value ? 'selected' : '' }}>{{ $text }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @else
-                        <div class="input">
-                            <input type="{{ $condition['input_type'] }}" name="{{ $key }}"
-                                   value="{{ $giftUnlockCondition->condition[$key] ?? null }}">
-                            <label>{{ $condition['label'] }}</label>
-                        </div>
-                    @endif
-                </div>
-            @endforeach
+            @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $giftUnlockCondition ?? null])
         @endif
 
         <div class="col-lg-2 col-sm-4 col-12">
