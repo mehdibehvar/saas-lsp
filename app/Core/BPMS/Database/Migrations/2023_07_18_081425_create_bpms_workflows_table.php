@@ -14,8 +14,6 @@ return new class extends Migration {
         Schema::create('bpms_workflows', function (Blueprint $table) {
             $table->id();
 
-
-
             $table->unsignedBigInteger('created_by');
             $table->foreign('created_by')
                 ->on('users')

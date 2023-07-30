@@ -4,10 +4,12 @@ namespace App\Modules\SalesFlow\Cart\Listeners;
 
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
+use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
+use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
@@ -31,10 +33,12 @@ class HandleCartItemsAfterCartPaid
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {
                 $this->handleLMSProduct($item, $entity, $event->user);
+                event(new EnrolledLMSProduct($event, $event->user));
             }
 
             if (get_class($entity) == HLMSCourse::class) {
                 $this->handleHLMSCourse($item, $entity, $event->user);
+                event(new EnrolledHLMSCourse($event, $event->user));
             }
 
             if (get_class($entity) == ShopProduct::class) {

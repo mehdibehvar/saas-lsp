@@ -21,16 +21,11 @@ class CommentDeleted extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return sprintf('کامنت حذف شد');
+        return 'حذف شدن کامنت';
     }
 
     public static function entityVarName(): string
     {
         return 'comment';
-    }
-
-    public static function conditions(): array
-    {
-        return [];
     }
 }

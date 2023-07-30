@@ -11,6 +11,7 @@ use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyType;
+use App\Modules\Survey\Events\SurveyCompleted;
 use App\Modules\Survey\Http\Resources\Front\SurveyAnswersheetResource;
 use App\Modules\Survey\Http\Resources\Front\SurveyItemResource;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
@@ -100,7 +101,7 @@ class SurveyController extends Controller
         } else if ($survey->is_quiz) {
             QuizCorrection::dispatchSync($survey, $answersheetItem, true);
         }
-
+        event(new SurveyCompleted($survey, $answersheetItem->user));
         if ($request->filled('return_candidate_score') && $request->return_candidate_score) {
             // Limit Recommendation Candidates
             $freshAnswersheetItem = SurveyAnswersheet::find($answersheetItem->id);
@@ -149,7 +150,6 @@ class SurveyController extends Controller
             'answersheet_id' => $answersheet->id,
         ]);
     }
-
 
     public function result(Request $request, $slug)
     {

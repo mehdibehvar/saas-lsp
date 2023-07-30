@@ -16,7 +16,7 @@
                 </div>
             </div>
             @if($account->children->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle" ></button>
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
             @endif
             @if($account->editable)
                 <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footer-edit"></button>

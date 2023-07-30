@@ -4,6 +4,7 @@ namespace App\Modules\Marketing\Seo\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Entities\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -32,5 +33,22 @@ class SeoController extends Controller
     public function dashboard()
     {
         return WebResponse::view('modules.marketing.Seo.dashboard');
+    }
+
+    public function cacheSetting(Request $request)
+    {
+        $cacheSettingKeys = ['client_cache_driver', 'client_cache_request_setting', 'client_cache_request_cms', 'client_cache_request_lms', 'client_cache_request_hlms', 'client_cache_request_shop', 'client_cache_revalidation_time', 'client_cache_active_for_logged_in_user'];
+        $settings = Setting::query()
+            ->where('module', 'marketing.seo')
+            ->whereIn('key', array_merge($cacheSettingKeys))
+            ->get();
+
+        $cacheSetting = $settings->whereIn('key', $cacheSettingKeys);
+        $module = 'marketing.seo';
+
+        return WebResponse::view(
+            'modules.marketing.Seo.cache-setting',
+            compact('settings', 'module', 'cacheSetting')
+        );
     }
 }

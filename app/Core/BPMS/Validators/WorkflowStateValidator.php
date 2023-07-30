@@ -2,7 +2,7 @@
 
 namespace App\Core\BPMS\Validators;
 
-use App\Core\BPMS\Enums\WorkflowStatePosition;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\General\Contracts\EntityValidator;
 
 class WorkflowStateValidator extends EntityValidator
@@ -12,7 +12,7 @@ class WorkflowStateValidator extends EntityValidator
         return [
             'name_fa' => 'required|string|max:512',
             'name_en' => 'required|string|max:256',
-            'position' => 'required|in:'.implode(',', array_column(WorkflowStatePosition::cases(), 'value')),
+            'position' => 'required|in:'.implode(',', array_column(StatePosition::cases(), 'value')),
             'color' => 'required|string',
             'docs' => 'nullable|string',
             'max_duration' => 'required|numeric',

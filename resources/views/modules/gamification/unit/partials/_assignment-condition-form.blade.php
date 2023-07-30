@@ -8,8 +8,9 @@
         <div class="col-lg-4 col-sm-6 col-12">
             <div class="input-group">
                 <label>رویداد</label>
-                <select name="event" id="event" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#unitAssignmentConditionForm"
-                        data-ajax='{"route":"{{ route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}"}'>
+                <select name="event" id="event" class="select2" data-jsc="ajax-request-onChange"
+                        data-after-success="replace" data-target="#unitAssignmentConditionForm"
+                        data-ajax_request='{"route":"{{ route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}"}'>
                     <option value="">انتخاب رویداد</option>
                     @foreach($events as $id => $name_fa)
                         <option
@@ -39,31 +40,7 @@
         @endif
 
         @if(isset($conditions))
-            @foreach($conditions as $key => $condition)
-                @if(! isset($condition['input_type']))
-                    @continue
-                @endif
-                <div class="col-lg-4 col-sm-6 col-12">
-                    @if($condition['input_type'] == 'select')
-                        <div class="input-group">
-                            <label for="{{ $key }}">{{ $condition['label'] }}</label>
-                            <select name="{{ $key }}" id="{{ $key }}">
-                                <option value="">انتخاب کنید</option>
-                                @foreach($condition['choices'] as $value => $text)
-                                    <option
-                                        value="{{ $value }}" {{ isset($unitAssignmentCondition->condition[$key]) && $unitAssignmentCondition->condition[$key] == $value ? 'selected' : '' }}>{{ $text }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @else
-                        <div class="input">
-                            <input type="{{ $condition['input_type'] }}" name="{{ $key }}"
-                                   value="{{ $unitAssignmentCondition->condition[$key] ?? null }}">
-                            <label>{{ $condition['label'] }}</label>
-                        </div>
-                    @endif
-                </div>
-            @endforeach
+            @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $unitAssignmentCondition ?? null])
             @if(isset($conditions['antiAction']))
                 <div class="col-12">
                     <p>{{ $conditions['label'] }}</p>

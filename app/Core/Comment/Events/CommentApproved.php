@@ -21,16 +21,11 @@ class CommentApproved extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return sprintf('کامنت منتشر شد');
+        return 'منتشر شدن کامنت';
     }
 
     public static function entityVarName(): string
     {
         return 'comment';
-    }
-
-    public static function conditions(): array
-    {
-        return [];
     }
 }

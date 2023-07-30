@@ -14,23 +14,23 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
- * @property-read int $id
+ * @property-read integer $id
  *
- * @property int $created_by
- *
+ * @property integer $workflow_manager
+ * @property integer $created_by
  * @property string $name_en
  * @property string $name_fa
  * @property integer $max_duration
  *
  * @property WorkflowType $type
  * @property array $allowed_initiators
- * @property array $workflow_managers
  *
- * @property-read \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property-read Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read User $creator
  * @property-read User $manager
@@ -48,7 +48,6 @@ class Workflow extends Model
     protected $casts = [
         'type' => WorkflowType::class,
         'allowed_initiators' => 'array',
-        'workflow_managers' => 'array',
     ];
 
     protected static function newFactory()
@@ -65,13 +64,6 @@ class Workflow extends Model
     {
         return count($this->allowed_initiators) > 0 ? Position::query()
             ->whereIn('name_en', $this->allowed_initiators)
-            ->get(['name_fa', 'name_en']) : [];
-    }
-
-    public function getManagers()
-    {
-        return count($this->workflow_managers) > 0 ? Position::query()
-            ->whereIn('name_en', $this->workflow_managers)
             ->get(['name_fa', 'name_en']) : [];
     }
 

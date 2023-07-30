@@ -22,7 +22,7 @@
         <div class="col-lg-6 col-sm-8">
             <div class="input-group">
                 <label>پیگیری بعدی</label>
-                <input type="text" name="" class="datepicker-end">
+                <input type="text" name="" class="datepicker-end ltr">
             </div>
         </div>
         <div class="col-lg-6 col-sm-4">

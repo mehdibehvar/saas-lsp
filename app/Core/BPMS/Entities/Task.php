@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Core\BPMS\Entities;
+
+use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property-read integer $id
+ *
+ * @property integer $created_by
+ * @property integer $owner_id
+ * @property integer $workflow_id
+ * @property integer $state_id
+ * @property integer $user_id
+ *
+ * @property string $mobile
+ * @property string $email
+ * @property string $full_name
+ * @property string $description
+ *
+ * @property string $entity_type
+ * @property integer $entity_id
+ *
+ * @property StatePosition $current_state_position
+ * @property TaskPriority $priority
+ * @property boolean $current_success_probability
+ * @property array $failure_reasons
+ * @property array $variable_values
+ * @property array $payload
+ *
+ * @property integer $payment_id
+ * @property integer $income
+ * @property integer $seconds_to_done
+ * @property integer $followup_count
+ *
+ * @property Carbon $paid_at
+ * @property Carbon $last_followup_date
+ * @property Carbon $next_followup_date
+ * @property Carbon $must_done_at
+ * @property Carbon $finalized_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon $deleted_at
+ *
+ * @property-read User $owner
+ * @property-read User $creator
+ * @property-read User $user
+ * @property-read Workflow $workflow
+ * @property-read WorkflowState $state
+ */
+class Task extends Model
+{
+    use SoftDeletes, HasFactory;
+
+    protected $table = 'bpms_tasks';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'current_state_position' => StatePosition::class,
+        'priority' => TaskPriority::class,
+        'current_success_probability' => 'boolean',
+        'failure_reasons' => 'array',
+        'variable_values' => 'array',
+        'payload' => 'array',
+    ];
+
+    protected $dates = [
+        'paid_at', 'last_followup_date', 'next_followup_date',
+        'must_done_at', 'finalized_at',
+    ];
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function workflow(): BelongsTo
+    {
+        return $this->belongsTo(Workflow::class, 'workflow_id');
+    }
+
+    public function state(): BelongsTo
+    {
+        return $this->belongsTo(WorkflowState::class, 'workflow_state_id');
+    }
+}

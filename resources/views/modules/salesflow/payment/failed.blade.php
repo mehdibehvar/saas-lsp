@@ -11,7 +11,7 @@
                 <div class="card padding-md align-items-center text-center py-5">
                     <div class="content">
                         <i class="card-icon si-cross-circle-r text-danger fs-39"></i>
-                        <h3 class="card-heading">فرآیند‍ پرداخت ناموفق بود</h3>
+                        <h3 class="card-heading">فرایند‍ پرداخت ناموفق بود</h3>
                         <p class="card-subtitle">در صورتی که مبلغی از حساب شما کسر شده, می توانید با پشتیبانی تماس
                             بگیرید</p>
                     </div>

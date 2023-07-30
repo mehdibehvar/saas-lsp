@@ -13,6 +13,7 @@ class FetchEvents extends Command
 
     public function handle()
     {
+        $this->info(' ');
         $this->info('Starting ...');
         FetchEventsListener::dispatch();
         $this->info('DONE!');

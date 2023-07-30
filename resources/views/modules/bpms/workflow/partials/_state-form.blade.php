@@ -1,6 +1,6 @@
 <form
-    action="{{ isset($state) ? route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id]) : route('bpms.state.store', $workflow->id) }}"
-    method="post" data-jsc="ajax-form" data-after-success="refresh">
+        action="{{ isset($state) ? route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id]) : route('bpms.state.store', $workflow->id) }}"
+        method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
     <div class="row">
@@ -20,41 +20,44 @@
 
         <div class="col-12">
             <label class="fw-700 ms-4 position-relative lh-1" style="top: -15px">انتخاب رنگ</label>
-            <input type="radio" name="color" class="color-check" value="rgb(255, 255, 255)" style="--bg: rgb(255, 255, 255)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(255, 255, 255)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(233, 233, 233)" style="--bg: rgb(233, 233, 233)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(233, 233, 233)' ? 'checked' : '' }}>
+            <input type="radio" name="color" class="color-check" value="rgb(255, 255, 255)"
+                   style="--bg: rgb(255, 255, 255)"
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(255, 255, 255)' ? 'checked' : '' }}>
+            <input type="radio" name="color" class="color-check" value="rgb(233, 233, 233)"
+                   style="--bg: rgb(233, 233, 233)"
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(233, 233, 233)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(238,205,235)" style="--bg: rgb(238,205,235)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,205,235)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,205,235)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(224,205,238)" style="--bg: rgb(224,205,238)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(224,205,238)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(224,205,238)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(209,205,238)" style="--bg: rgb(209,205,238)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(209,205,238)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(209,205,238)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(226,238,205)" style="--bg: rgb(226,238,205)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(226,238,205)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(226,238,205)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(205,238,222)" style="--bg: rgb(205,238,222)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,222)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,222)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(205,238,232)" style="--bg: rgb(205,238,232)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,232)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,232)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(241,241,202)" style="--bg: rgb(241,241,202)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241,241,202)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241,241,202)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(238,227,205)" style="--bg: rgb(238,227,205)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,227,205)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,227,205)' ? 'checked' : '' }}>
             <input type="radio" name="color" class="color-check" value="rgb(238,207,205)" style="--bg: rgb(238,207,205)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,207,205)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(241, 188, 188)" style="--bg: rgb(241, 188, 188)"
-                {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241, 188, 188)' ? 'checked' : '' }}>
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,207,205)' ? 'checked' : '' }}>
+            <input type="radio" name="color" class="color-check" value="rgb(241, 188, 188)"
+                   style="--bg: rgb(241, 188, 188)"
+                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241, 188, 188)' ? 'checked' : '' }}>
         </div>
 
         <div class="col-sm-6 col-12">
             <div class="input-group">
                 <label>موقعیت</label>
                 <select name="position" class="">
-                    @foreach(\App\Core\BPMS\Enums\WorkflowStatePosition::cases() as $case)
+                    @foreach(\App\Core\BPMS\Enums\StatePosition::cases() as $case)
                         <option {{ isset($state) && $state->position == $case ? 'selected' : '' }}
                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                     @endforeach
@@ -95,7 +98,8 @@
             <div class="row d-flex align-items-center">
                 <div class="col-8">
                     <label>
-                        <input class="switch" type="checkbox" name="is_sequential" {{ !isset($state) || $state->is_active ? 'checked' : ''  }}>
+                        <input class="switch" type="checkbox"
+                               name="is_active" {{ !isset($state) || $state->is_active ? 'checked' : ''  }}>
                         <span> وضعیت فعال</span>
                     </label>
                 </div>

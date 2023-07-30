@@ -1,14 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\LMS\Faculty\Http\Controllers\API\TeacherController;
-use App\Modules\LMS\Faculty\Http\Controllers\API\MentorController;
+use App\Modules\LMS\Faculty\Http\Controllers\API\FacultyStatsController;
 
-Route::prefix('v1/lms/faculty/teachers')->group(function () {
-    Route::get('stats', [TeacherController::class, 'stats']);
+Route::prefix('v1/lms/faculty')->group(function () {
+    Route::get('rich', [FacultyStatsController::class, 'rich']);
+    Route::get('teachers/stats', [FacultyStatsController::class, 'teachersStats']);
+    Route::get('mentors/stats', [FacultyStatsController::class, 'mentorsStats']);
 });
-
-Route::prefix('v1/lms/faculty/mentors')->group(function () {
-    Route::get('stats', [MentorController::class, 'stats']);
-});
-

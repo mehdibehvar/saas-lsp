@@ -6,7 +6,7 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="label" class="w-max-content">کدتخفیف</label>
-                <input type="text" name="label" id="label"
+                <input type="text" name="label" id="label" class="ltr"
                        value="{{ $coupon->label ?? \App\Modules\SalesFlow\Cart\Entities\Coupon::newLabel() }}">
             </div>
         </div>
@@ -31,7 +31,7 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="value" class="w-max-content">درصد یا مبلغ</label>
-                <input type="number" name="value" id="value" value="{{ $coupon->value ?? '' }}">
+                <input type="number" name="value" id="value" class="ltr" value="{{ $coupon->value ?? '' }}">
             </div>
         </div>
 
@@ -51,21 +51,21 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="capacity" class="w-max-content">تعداد قابل استفاده</label>
-                <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? '' }}">
+                <input type="number" name="capacity" id="capacity" class="ltr" value="{{ $coupon->capacity ?? '' }}">
             </div>
         </div>
 
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="min_cart_price" class="w-max-content">حداقل مبلغ سفارش</label>
-                <input type="number" name="min_cart_price" id="min_cart_price" value="{{ $coupon->min_cart_price ?? '' }}">
+                <input type="number" name="min_cart_price" id="min_cart_price" class="ltr" value="{{ $coupon->min_cart_price ?? '' }}">
             </div>
         </div>
 
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="expires_at" class="w-max-content">انقضا</label>
-                <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
+                <input type="text" name="expires_at" id="expires_at" class="datepicker-end ltr"
                        value="{{ $coupon?->expires_at?->format('Y-m-d') }}">
             </div>
         </div>
