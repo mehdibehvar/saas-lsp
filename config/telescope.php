@@ -188,4 +188,6 @@ return [
         Watchers\ScheduleWatcher::class => env('TELESCOPE_SCHEDULE_WATCHER', true),
         Watchers\ViewWatcher::class => env('TELESCOPE_VIEW_WATCHER', true),
     ],
+
+    'prune_time' => env('TELESCOPE_PRUNE_TIME', 168)
 ];

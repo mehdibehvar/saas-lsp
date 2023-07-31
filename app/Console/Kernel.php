@@ -49,7 +49,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        $schedule->command('telescope:prune --hours=168')->daily();
+        $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
         $schedule->call(function () {
             CloseOldTopics::dispatch();
         })

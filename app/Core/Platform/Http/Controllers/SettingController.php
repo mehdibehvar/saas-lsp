@@ -71,7 +71,7 @@ class SettingController extends Controller
         foreach ($request->only($params->pluck('key')->toArray()) as $key => $value) {
             if (str_contains($key, '_env_')) {
                 $data = json_decode($value);
-                if (json_last_error() === JSON_ERROR_NONE) {
+                if (is_object($data) and json_last_error() === JSON_ERROR_NONE) {
                     foreach ($data as $jsonKey => $jsonValue) {
                         $envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
                     }
