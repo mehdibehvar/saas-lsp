@@ -114,11 +114,13 @@ class PostFilter extends EntityFilter
 
     public function customOrderBy(?string $orderBy = null)
     {
-        return match ($orderBy) {
+        match ($orderBy) {
             'asc' => $this->query->orderBy('id', 'asc'),
             'desc' => $this->query->orderBy('id', 'desc'),
             'most_commented' => $this->query->withCount('comments')->orderByDesc('comments_count'),
             null => $this->query->orderByDesc('id'),
         };
+
+        return $this;
     }
 }
