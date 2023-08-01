@@ -9,6 +9,7 @@ use App\Core\BPMS\Database\Seeders\BPMSDatabaseSeeder;
 use App\Core\Comment\Database\Seeders\CommentTableSeeder;
 use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
+use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
@@ -76,7 +77,8 @@ class DatabaseSeeder extends Seeder
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
-            SeoSettingsSeeder::class
+            SeoSettingsSeeder::class,
+            MonitoringSettingsSeeder::class,
         ]);
     }
 }

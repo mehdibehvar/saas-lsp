@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
@@ -83,6 +84,7 @@ class ProductionSeeder extends Seeder
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
             SeoSettingsSeeder::class,
+            MonitoringSettingsSeeder::class,
         ]);
 
     }
