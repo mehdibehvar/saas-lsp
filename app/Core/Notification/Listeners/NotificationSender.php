@@ -8,6 +8,7 @@ use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Notifications\BusinessEventNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Notification;
 
@@ -18,22 +19,30 @@ class NotificationSender implements ShouldQueue
     public function handle(BusinessEvent $notificationEvent)
     {
         $currentEvent = BusinessEventUtil::getEvent(get_class($notificationEvent));
-        if (! $currentEvent) {
+        if (!$currentEvent) {
             return;
         }
 
+        $eventEntity = BusinessEventUtil::getEntity($notificationEvent);
         $notificationMessages = NotificationMessage::query()
             ->where('event_id', '=', $currentEvent->id)
+            ->where(function (Builder $query) use ($eventEntity) {
+                $query->whereNull('entity_type')
+                    ->orWhere(function (Builder $query) use ($eventEntity) {
+                        $query->where('entity_type', '=', $eventEntity->getMorphClass())
+                            ->where('entity_id', '=', $eventEntity->getKey());
+                    });
+            })
             ->where('is_active', '=', 1)
             ->get();
 
         foreach ($notificationMessages as $notificationMessage) {
             $targetUser = BusinessEventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationMessage->user_id_column);
-            if (! $targetUser) {
+            if (!$targetUser) {
                 continue;
             }
 
-            if (! BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationMessage->condition)) {
+            if (!BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationMessage->condition)) {
                 continue;
             }
 

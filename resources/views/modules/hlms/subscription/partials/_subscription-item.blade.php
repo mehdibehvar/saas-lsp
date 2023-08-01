@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+            <img class="avatar lg" src="{{ $subscription->user?->avatar }}"
                  alt="{{ $subscription->user->display_name }}">
             <div class="list-col md">
                 <span class="title">{{ $subscription->user->display_name }}</span>
@@ -14,7 +14,9 @@
         <div class="list-col sm fs-14 fw-700 {{ $subscription->is_active ? 'text-success' : 'text-danger' }}">
             {{ $subscription->is_active ? 'فعال' : 'غیرفعال' }}
         </div>
-        <div class="list-col fs-13 sm">{{ $subscription->pay_amount ? number_format($subscription->pay_amount) : '' }} تومان</div>
+        <div class="list-col fs-13 sm">{{ $subscription->pay_amount ? number_format($subscription->pay_amount) : '' }}
+            تومان
+        </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-chart-column-r"></span>
             <span data-jsc="footer.edit-form" class="row-icon btn-circle sm si-edit-3"></span>

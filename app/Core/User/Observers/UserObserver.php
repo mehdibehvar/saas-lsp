@@ -6,7 +6,12 @@ use App\Core\User\Entities\User;
 
 class UserObserver
 {
-    public function created(User $user)
+    public function created(User $user): void
+    {
+        $this->completeUserInfo($user);
+    }
+
+    private function completeUserInfo(User $user): void
     {
         $user->code = $user->code ?? $user->generateCode();
         $user->username = $user->username ?? $user->getDefaultUsername();

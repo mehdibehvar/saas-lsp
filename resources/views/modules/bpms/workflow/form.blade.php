@@ -1,6 +1,11 @@
 @extends('layouts.base')
 @php($title = isset($workflow) ? 'ویرایش فرایند' : 'افزودن فرایند')
 @section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('bpms.workflow.list') => 'فرایند‌ها', $title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section data-jsc="tabs">
@@ -12,11 +17,11 @@
                 </div>
                 <div class="item {{ $tab == 'variables' ? 'active' : '' }}">
                     <i class="icon si-file-invoice-r"></i>
-                    <span class="title">متغییر های فرآیند</span>
+                    <span class="title">متغییر های فرایند</span>
                 </div>
                 <div class="item {{ $tab == 'states' ? 'active' : '' }}">
                     <i class="icon si-list-ordered-2-r"></i>
-                    <span class="title">مراحل فرآیند</span>
+                    <span class="title">مراحل فرایند</span>
                 </div>
             </div>
 
@@ -35,7 +40,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            $('#allowed_initiators, .allowed_owners, #workflow_managers').select2({
+            $('#allowed_initiators, .allowed_owners').select2({
                 ajax: {
                     url: '{{ route('hr.position.getForSelect') }}',
                     dataType: 'json',
@@ -49,6 +54,29 @@
                             return {
                                 id: item.name_en,
                                 text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#workflow_manager').select2({
+                ajax: {
+                    url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name,
                             };
                         });
                         return {

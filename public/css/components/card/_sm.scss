@@ -50,6 +50,16 @@
             line-height: 8px;
             font-size: 6px;
         }
+        &.sm{
+            .title {
+                font-size: 11px;
+                line-height: 10px;
+            }
+            .subtitle {
+                font-size: 5px;
+                line-height: 5px;
+            }
+        }
     }
 }
 .card-grid-icons{

@@ -2,7 +2,7 @@
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\WorkflowStatePosition;
+use App\Core\BPMS\Enums\StatePosition;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -22,7 +22,7 @@ return new class extends Migration {
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->enum('position', array_column(WorkflowStatePosition::cases(), 'value'));
+            $table->enum('position', array_column(StatePosition::cases(), 'value'));
 
             $table->string('name_en', 256);
             $table->string('name_fa', 512);

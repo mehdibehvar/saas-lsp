@@ -70,7 +70,14 @@ class SettingController extends Controller
         $envSettings = [];
         foreach ($request->only($params->pluck('key')->toArray()) as $key => $value) {
             if (str_contains($key, '_env_')) {
-                $envSettings[str_replace('_env_', '', $key)] = $value;
+                $data = json_decode($value);
+                if (is_object($data) and json_last_error() === JSON_ERROR_NONE) {
+                    foreach ($data as $jsonKey => $jsonValue) {
+                        $envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
+                    }
+                } else {
+                    $envSettings[str_replace('_env_', '', $key)] = $value;
+                }
             }
             $param = $params->where('key', '=', $key)->first();
             if ($param->type->isFile()) {

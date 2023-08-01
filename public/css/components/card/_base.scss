@@ -1055,6 +1055,9 @@
         margin-bottom: calc(var(--base-gutter) * .75);
         border-radius: calc(var(--base-radius) / 2);
     }
+    &:last-of-type{
+        margin-bottom: 0;
+    }
 }
 .list-row-simple {
     background: var(--list-row-simple-bg);

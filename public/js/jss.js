@@ -965,7 +965,7 @@ const Utils = {
             window[closure]({tag:tag})
         }
 
-        const data = JSON.parse(tag.attr('data-ajax')),
+        const data = JSON.parse(tag.attr('data-ajax') ?? tag.attr('data-ajax_request')),
             route = data.route,
             method = tag.data('method') ?? 'post',
             action = tag.data('after-success');
@@ -1042,6 +1042,7 @@ const Utils = {
                         setTimeout(function () {
                             location.replace(redirect_to);
                         }, 700);
+                        break;
                     case 'replace':
                         target.html(response.data.html);
                         target.trigger('change');
@@ -1082,6 +1083,9 @@ const Utils = {
                         $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                         break;
                 }
+                $('.select2').select2({
+                    placeholder: 'انتخاب کنید'
+                });
             },
             error: function (response) {
                 target.css('opacity', 1);

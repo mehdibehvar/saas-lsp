@@ -155,6 +155,24 @@ if (!function_exists('is_valid_mobile')) {
     }
 }
 
+if (!function_exists('is_valid_national_code')) {
+    function is_valid_national_code(string $national_code): bool
+    {
+        if (!preg_match('/^[0-9]{10}$/', $national_code))
+            return false;
+        for ($i = 0; $i < 10; $i++)
+            if (preg_match('/^' . $i . '{10}$/', $national_code))
+                return false;
+        for ($i = 0, $sum = 0; $i < 9; $i++)
+            $sum += ((10 - $i) * intval(substr($national_code, $i, 1)));
+        $ret = $sum % 11;
+        $parity = intval(substr($national_code, 9, 1));
+        if (($ret < 2 && $ret == $parity) || ($ret >= 2 && $ret == 11 - $parity))
+            return true;
+        return false;
+    }
+}
+
 if (!function_exists('upload_file')) {
     function upload_file(\Illuminate\Http\UploadedFile $file, int $userId): array
     {

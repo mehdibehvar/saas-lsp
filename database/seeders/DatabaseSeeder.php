@@ -9,6 +9,7 @@ use App\Core\BPMS\Database\Seeders\BPMSDatabaseSeeder;
 use App\Core\Comment\Database\Seeders\CommentTableSeeder;
 use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
+use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
@@ -27,6 +28,7 @@ use App\Modules\LMS\Enrollment\Database\Seeders\EnrollmentSeeder;
 use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\Marketing\Database\Seeders\MarketingDatabaseSeeder;
+use App\Modules\Marketing\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
@@ -75,6 +77,8 @@ class DatabaseSeeder extends Seeder
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
+            SeoSettingsSeeder::class,
+            MonitoringSettingsSeeder::class,
         ]);
     }
 }

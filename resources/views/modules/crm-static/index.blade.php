@@ -32,9 +32,9 @@
                     <i class="si-plus-r"></i>
                     جدید
                     <div class="menu closeable">
-                        <a class="sm" href="#">تسک فروش</a>
-                        <a class="sm" href="#">تسک crm</a>
-                        <a class="sm" href="#">و ...</a>
+                        <a href="#">تسک فروش</a>
+                        <a href="#">تسک crm</a>
+                        <a href="#">و ...</a>
                     </div>
                 </button>
             </div>
@@ -182,42 +182,10 @@
 @endsection
 
 @section('modals')
-    <div class="modal show lg flex-column justify-content-start">
+    <div class="modal show xl flex-column justify-content-start">
         <div data-jsc="tabs-modal" class="row justify-content-between align-items-stretch">
-            <div class="col-xxl-3 col-lg-4">
-                <ul class="board-tabs-vertical">
-                    <li class="header py-4">
-                        <img class="avatar xxl ms-2" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
-                        <span class="title lg d-flex flex-column">
-                                    {{ FAKER('full_name') }}
-                                    <small class="subtitle pt-1">{{ FAKER('course') }}</small>
-                                </span>
-                    </li>
-                    <li class="item active">
-                        <i class="si-clipboard-text-r"></i>
-                        <span class="title">پرونده کاربر</span>
-                    </li>
-                    <li class="item">
-                        <i class="si-arrow-swap-r"></i>
-                        <span class="title">ارجاع به همکار</span>
-                    </li>
-                    <li class="item">
-                        <i class="si-credit-card-r"></i>
-                        <span class="title">خریدهای کاربر</span>
-                    </li>
-                    <li class="item">
-                        <i class="si-procent-circle-r"></i>
-                        <span class="title">صدور کد تخفیف</span>
-                    </li>
-                    <li class="item">
-                        <i class="si-comment-text-r"></i>
-                        <span class="title">ارسال پیام</span>
-                    </li>
-                    <li class="item">
-                        <i class="si-edit-3-r"></i>
-                        <span class="title">ویرایش تسک</span>
-                    </li>
-                </ul>
+            <div class="col-xxl-2-5 col-lg-4">
+                @relativeInclude('partials.sidebar')
                 <div class="mt-4 mb-2 mb-xl-0 row">
                     <div class="col-6">
                         <a href="#" class="btn sm border-0 w-100" data-tooltip="عنوان تسک">
@@ -233,7 +201,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xxl-9 col-lg-8">
+            <div class="col-xxl-9-5 col-lg-8">
                 <div class="pe-0 pe-lg-4 tab-contents">
                     <div class="tab-content active">
                         @relativeInclude('partials.user-file._index')

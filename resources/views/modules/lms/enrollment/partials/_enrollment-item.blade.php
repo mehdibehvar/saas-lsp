@@ -1,15 +1,15 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
-                 alt="{{ $enrollment->user->real_name }}">
+            <img class="avatar lg" src="{{ $enrollment->user?->avatar  }}"
+                 alt="{{ $enrollment->user?->real_name }}">
             <div class="list-col">
-                <span class="title">{{ $enrollment->user->real_name }}</span>
-                <small class="subtitle">{{ $enrollment->user->email }}</small>
+                <span class="title">{{ $enrollment->user?->real_name }}</span>
+                <small class="subtitle">{{ $enrollment->user?->email }}</small>
             </div>
             <div class="list-col">
                 <span class="title">موبایل</span>
-                <small class="subtitle">{{ $enrollment->user->mobile }}</small>
+                <small class="subtitle">{{ $enrollment->user?->mobile }}</small>
             </div>
             <div class="separator"></div>
             <div class="list-col">
