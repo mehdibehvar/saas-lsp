@@ -104,17 +104,14 @@ class WorkflowScreenController
     public function getTaskModal(Workflow $workflow, Task $task)
     {
         $workflow->load('states');
-        $task->load([
-            'state', 'creator', 'user',
-            'user.enrollments', 'user.enrollments.entity',
-        ]);
+        $task->load(['state', 'user', 'user.enrollments', 'user.enrollments.entity']);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->where('next_followup_date', '>', $task->next_followup_date)
             ->orderBy('next_followup_date')
             ->first();
         $userFollowups = Followup::query()
-            ->with('task')
+            ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query->where('mobile', '=', $task->mobile)
                     ->orWhere('email', '=', $task->email)
@@ -123,6 +120,7 @@ class WorkflowScreenController
             ->orderByDesc('created_at')
             ->get();
         $taskRelatedCoupons = Coupon::query()
+            ->with('creator')
             ->where('source', '=', 'task:'.$task->id)
             ->get();
 
