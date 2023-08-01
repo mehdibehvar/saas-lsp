@@ -15,6 +15,11 @@ class FollowupPolicy
         return AccessResponse::allow();
     }
 
+    public function refer(User $user, Task $task)
+    {
+        return AccessResponse::allow();
+    }
+
     public function update(User $user, Followup $followup, Task $task)
     {
         return AccessResponse::allow();

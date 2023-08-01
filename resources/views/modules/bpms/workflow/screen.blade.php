@@ -1,10 +1,10 @@
 @extends('layouts.base')
 
-@section('title', 'داشبورد')
+@section('title', 'پیگیری‌های '.$workflow->type->toPersian())
 
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard' => true])
-        @slot('items', ['داشبورد'])
+        @slot('items', [route('dashboard') => 'داشبورد', 'پیگیری‌های '.$workflow->type->toPersian()])
     @endcomponent
 @endsection
 
@@ -42,6 +42,15 @@
     @include('Script::date-picker')
     <script>
         $(document).ready(function () {
+            $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
+                e.preventDefault();
+                let parent = $(this).closest("[data-jsc=tabs-modal]");
+                parent.find('.board-tabs-vertical .item').removeClass('active');
+                $(this).addClass('active');
+                parent.find("> * > .tab-contents > .tab-content").removeClass('active');
+                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
+            });
+
             $('.owner').select2({
                 ajax: {
                     url: '/api/v1/users',

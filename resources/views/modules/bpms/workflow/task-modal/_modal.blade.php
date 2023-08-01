@@ -17,9 +17,8 @@
     </div>
     <div class="col-xxl-9-5 col-lg-8">
         <div class="pe-0 pe-lg-4 tab-contents">
-            <div class="tab-content active">
-                @relativeInclude('_modal-followups')
-            </div>
+            @relativeInclude('_modal-followups')
+            @relativeInclude('_modal-refer')
         </div>
     </div>
 </div>

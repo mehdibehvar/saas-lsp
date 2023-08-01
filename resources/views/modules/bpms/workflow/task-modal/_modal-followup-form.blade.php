@@ -19,7 +19,8 @@
                 <label for="">وضعیت</label>
                 <select name="state">
                     @foreach($workflow->states as $state)
-                        <option {{ $task->state_id == $state->id ? 'selected' : '' }} value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                        <option
+                            {{ $task->state_id == $state->id ? 'selected' : '' }} value="{{ $state->id }}">{{ $state->name_fa }}</option>
                     @endforeach
                 </select>
             </div>
@@ -28,24 +29,28 @@
             <textarea name="result" placeholder="نتیجه پیگیری ..."></textarea>
         </div>
 
-        <div class="col-xl-3 col-sm-6 d-flex justify-content-center justify-content-sm-start">
-            <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
-        </div>
-        <div class="col-xxl-6 col-xl-4 col-sm-6">
-            <div
-                class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
-                @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
-                    <input type="radio" name="success_probability" class="radio-image"
-                           value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
-                           style="background-image: url({{ $case->toImage() }}) !important;">
-                @endforeach
+        <div class="col-12">
+            <div class="row d-flex align-items-center">
+                <div class="col-lg-6 col-12">
+                    <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
+                    <div
+                        class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
+                        @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
+                            <input type="radio" name="success_probability" class="radio-image"
+                                   value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
+                                   style="background-image: url({{ $case->toImage() }}) !important;">
+                        @endforeach
+                    </div>
+                </div>
+                <div class="col-lg-4 col-8">
+                    <input type="text" class="sm datepicker-end ltr" name="next_followup_date"
+                           placeholder="تاریخ پیگیری بعدی"/>
+                </div>
+                <div class="col-lg-2 col-4">
+                    <button class="btn-success sm w-100">ثبت</button>
+                </div>
             </div>
         </div>
-        <div class="col-xxl-2 col-xl-3 col-sm-8">
-            <input type="text" class="sm datepicker-end ltr" name="next_followup_date" placeholder="تاریخ پیگیری بعدی"/>
-        </div>
-        <div class="col-xxl-1 col-xl-2 col-sm-4">
-            <button class="btn-success sm w-100">ثبت</button>
-        </div>
+
     </div>
 </form>

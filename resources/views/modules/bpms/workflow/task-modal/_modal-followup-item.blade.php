@@ -1,7 +1,7 @@
 <div class="list-row grid {{ isset($notRelatedToTheTask) ? 'other-task d-none' : '' }}">
     <div class="content">
         <div class="scrollable">
-            <div class="sticky-note sm bg-{{ $followup->success_probability->toClass() }}">
+            <div class="sticky-note sm bg-{{ $followup->success_probability ? $followup->success_probability->toClass() : '' }}">
                 <span class="title fa-number">{{ verta($followup->created_at)->format('d') }}</span>
                 <small class="subtitle">{{ verta($followup->created_at)->format('%B') }}</small>
             </div>

@@ -40,6 +40,10 @@ Route::prefix('core/bpms/workflow')
         Route::post('{task:id}/followup/add', [FollowupController::class, 'createOrUpdate'])
             ->can('create', Followup::class.',task')
             ->name('followup.store');
+
+        Route::post('{task:id}/followup/refer', [FollowupController::class, 'refer'])
+            ->can('refer', Followup::class.',task')
+            ->name('followup.refer');
     });
 
 // Workflow management routes:
