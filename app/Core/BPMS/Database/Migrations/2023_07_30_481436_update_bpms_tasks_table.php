@@ -19,8 +19,13 @@ return new class extends Migration {
             $table->integer('followup_count')->default(0)
                 ->comment('تعداد پیگیری های انجام شده تاکنون')->change();
 
+
+            $table->dropColumn('current_success_probability');
+        });
+
+        Schema::table('bpms_tasks', function (Blueprint $table) {
             $table->tinyInteger('current_success_probability')->nullable()
-                ->comment('کانترکشی که از آخرین پیگیری میاد')->change();
+                ->comment('کانترکشی که از آخرین پیگیری میاد')->after('followup_count');
         });
     }
 
@@ -32,8 +37,12 @@ return new class extends Migration {
             $table->integer('followup_count')->nullable()
                 ->comment('تعداد پیگیری های انجام شده تاکنون')->change();
 
+            $table->dropColumn('current_success_probability');
+        });
+
+        Schema::table('bpms_tasks', function (Blueprint $table) {
             $table->boolean('current_success_probability')->nullable()
-                ->comment('کانترکشی که از آخرین پیگیری میاد')->change();
+                ->comment('کانترکشی که از آخرین پیگیری میاد')->after('followup_count');
         });
     }
 };

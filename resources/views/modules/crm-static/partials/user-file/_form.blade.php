@@ -14,11 +14,11 @@
         </div>
         <div class="col-xxl-6 col-xl-4 col-sm-6">
             <div class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
-                <input type="radio" name="probability-success" class="radio-image" value="5" data-tooltip="خیلی زیاد" style="background-image: url({{ site_url('img/face/hearts.svg') }}) !important;">
-                <input type="radio" name="probability-success" class="radio-image" value="4" data-tooltip="نسبتاٌ زیاد" style="background-image: url({{ site_url('img/face/smile.svg') }}) !important;">
-                <input type="radio" name="probability-success" class="radio-image" value="3" data-tooltip="احتمالش هست" style="background-image: url({{ site_url('img/face/meh.svg') }}) !important;">
-                <input type="radio" name="probability-success" class="radio-image" value="2" data-tooltip="فکر نمی کنم" style="background-image: url({{ site_url('img/face/frown-slight.svg') }}) !important;">
-                <input type="radio" name="probability-success" class="radio-image" value="1" data-tooltip="خیر" style="background-image: url({{ site_url('img/face/angry.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="5" data-tooltip="خیلی زیاد" style="background-image: url({{ site_url('img/face/hearts.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="4" data-tooltip="نسبتاٌ زیاد" style="background-image: url({{ site_url('img/face/smile.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="3" data-tooltip="احتمالش هست" style="background-image: url({{ site_url('img/face/meh.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="2" data-tooltip="فکر نمی کنم" style="background-image: url({{ site_url('img/face/frown-slight.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="1" data-tooltip="خیر" style="background-image: url({{ site_url('img/face/angry.svg') }}) !important;">
             </div>
         </div>
         <div class="col-xxl-2 col-xl-3 col-sm-8">

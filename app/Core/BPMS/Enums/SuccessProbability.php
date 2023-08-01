@@ -13,11 +13,22 @@ enum SuccessProbability: int
     public function toPersian()
     {
         return match ($this) {
-            self::VeryLow => 'خیلی کم',
-            self::Low => 'کم',
-            self::Middle => 'متوسط',
-            self::High => 'زیاد',
+            self::VeryLow => 'به هیچ وجه',
+            self::Low => 'فکر نمی کنم',
+            self::Middle => 'احتمالش هست',
+            self::High => 'نسبتاٌ زیاد',
             self::VeryHigh => 'خیلی زیاد',
+        };
+    }
+
+    public function toClass()
+    {
+        return match ($this) {
+            self::VeryLow => 'danger-70',
+            self::Low => 'warning-70',
+            self::Middle => 'secondary-70',
+            self::High => 'primary-70',
+            self::VeryHigh => 'success-70',
         };
     }
 

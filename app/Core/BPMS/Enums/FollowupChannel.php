@@ -11,4 +11,17 @@ enum FollowupChannel: string
     case Sms = 'sms';
     case Email = 'email';
     case Face2Face = 'face2face';
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::Call => 'تماس تلفنی',
+            self::Whatsapp => 'واتساپ',
+            self::Telegram => 'تلگرام',
+            self::Instagram => 'اینستاگرام',
+            self::Sms => 'اس ام اس',
+            self::Email => 'ایمیل',
+            self::Face2Face => 'چهره به چهره',
+        };
+    }
 }

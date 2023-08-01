@@ -13,12 +13,12 @@
                            onclick="toggleClass(this, '.other-task', 'd-none')">
                     <span class="d-none d-md-inline">نمایش همه</span>
                 </label>
-                <button class="btn-primary sm" onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری
-                </button>
+                <button class="btn-primary sm"
+                        onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری</button>
             </div>
         </div>
     </div>
-    {{--    @relativeInclude('_form')--}}
+    @relativeInclude('_modal-followup-form')
     <div class="pt-4 gap-0">
         @if($task->description)
             <div class="list-row-simple m-0 py-4 mb-4">
@@ -28,6 +28,7 @@
         @foreach($userFollowups->where('task_id', '=', $task->id) as $followup)
             @relativeInclude('_modal-followup-item')
         @endforeach
+
         @foreach($userFollowups->where('task_id', '!=', $task->id) as $followup)
             @relativeInclude('_modal-followup-item', ['notRelatedToTheTask' => true])
         @endforeach

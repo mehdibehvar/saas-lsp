@@ -150,6 +150,7 @@ class WorkflowScreenController
 
     public function getTaskModal(Workflow $workflow, Task $task)
     {
+        $workflow->load('states');
         $task->load('state', 'creator');
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)

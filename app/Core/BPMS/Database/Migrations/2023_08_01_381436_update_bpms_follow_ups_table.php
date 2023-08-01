@@ -15,7 +15,7 @@ return new class extends Migration {
 
     public function up()
     {
-        // remove type user_action, owner_action
+        // Remove type user_action, owner_action and add Coupon
         $types = implode("', '", array_column(FollowupType::cases(), 'value'));
         DB::statement("
                 ALTER TABLE `bpms_followups` CHANGE `type` `type` ENUM('$types')
@@ -26,7 +26,12 @@ return new class extends Migration {
     public function down()
     {
         $types = implode("', '", array_column(FollowupType::cases(), 'value'));
+        // Add user_action and owner_action to types
         $types = array_merge($types, ['user_action', 'owner_action']);
+        // Remove Coupon
+        $types = array_filter($types, function ($elm) {
+            return $elm != FollowupType::Coupon->value;
+        });
         DB::statement("
                 ALTER TABLE `bpms_followups` CHANGE `type` `type` ENUM('$types')
                 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;

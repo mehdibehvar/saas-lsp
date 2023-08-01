@@ -2,12 +2,12 @@
 
 namespace App\Core\BPMS\Policies;
 
-// TODO: develop TaskPolicy.
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 
+// TODO: develop TaskPolicy.
 class TaskPolicy
 {
     public function create(User $user, Workflow $workflow): AccessResponse

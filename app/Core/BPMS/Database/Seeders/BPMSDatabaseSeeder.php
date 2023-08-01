@@ -180,7 +180,7 @@ class BPMSDatabaseSeeder extends Seeder
             'type' => WorkflowVariablesType::Select->value,
             'name_fa' => 'هدف کاربر',
             'validation' => 'required|string|in:',
-            'payload' => ['choices' => ['fun' => 'سرگرمی', '']]
+            'payload' => ['choices' => ['fun' => 'سرگرمی', 'job' => 'کسب درآمد']]
         ]);
     }
 }

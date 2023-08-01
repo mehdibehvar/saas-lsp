@@ -16,10 +16,14 @@
         <div class="avatar-info xxl">
             <img class="avatar ms-2" alt="{{ $task->full_name }}"
                  src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}">
-            <i class="info si-arrow-top-r bg-{{ $task->priority->toClass() }}"></i>
+            @php($lastFollowup = $userFollowups->where('task_id', '=', $task->id)->sortByDesc('created_at')->first())
+            @if($lastFollowup)
+                <div title="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
+                     style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
+            @endif
         </div>
         <span class="title lg d-flex flex-column">
-            {{ $task->full_name }}
+            <span>{{ $task->full_name }}</span>
             <small class="subtitle pt-1">{{ $task->getEntityTitle() }}</small>
         </span>
     </li>

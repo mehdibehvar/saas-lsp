@@ -19,9 +19,9 @@
         <span>{{ $task->owner->display_name }}</span>
         <div class="subtitle sm me-auto">
             @if($task->next_followup_date > now())
-                <span>{{ $task->next_followup_date->diffInMinutes(now()) }} دقیقه دیگر</span>
+                <span>{{ $task->next_followup_date->diffForHumans() }}</span>
             @else
-                <span class="text-danger">{{ $task->next_followup_date->diffInMinutes(now()) }} دقیقه پیش</span>
+                <span class="text-danger">{{ $task->next_followup_date->diffForHumans() }}</span>
             @endif
         </div>
     </small>

@@ -1,7 +1,9 @@
 <?php
 
+use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
@@ -23,10 +25,6 @@ Route::prefix('core/bpms/workflow')
             ->can('screen', 'workflow')
             ->name('screen');
 
-        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getTaskModal'])
-            ->can('screen', 'workflow')
-            ->name('getTaskModal');
-
         Route::post('{workflow:id}/task/add', [WorkflowScreenController::class, 'createOrUpdate'])
             ->can('create', Task::class.',workflow')
             ->name('task.store');
@@ -34,6 +32,14 @@ Route::prefix('core/bpms/workflow')
         Route::post('{workflow:id}/task/{task:id}/edit', [WorkflowScreenController::class, 'createOrUpdate'])
             ->can('update', Task::class.',workflow,task')
             ->name('task.update');
+
+        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getTaskModal'])
+            ->can('screen', 'workflow')
+            ->name('getTaskModal');
+
+        Route::post('{task:id}/followup/add', [FollowupController::class, 'createOrUpdate'])
+            ->can('create', Followup::class.',task')
+            ->name('followup.store');
     });
 
 // Workflow management routes:

@@ -1083,7 +1083,7 @@ const Utils = {
                         $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                         break;
                 }
-                $('.select2').select2({
+                $('select.select2').select2({
                     placeholder: 'انتخاب کنید'
                 });
             },

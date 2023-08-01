@@ -22,7 +22,7 @@
 @endsection
 
 @section('modals')
-    <div class="modal stable lg" id="create_task">
+    <div class="modal lg" id="create_task">
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>
