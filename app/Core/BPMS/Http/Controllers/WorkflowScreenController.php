@@ -14,6 +14,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Enums\SurveyItemType;
@@ -61,54 +62,6 @@ class WorkflowScreenController
         );
     }
 
-    public function getForSelectTaskRelatedEntities(Request $request)
-    {
-        $searchKey = $request->get('s');
-
-        $data = [];
-        $lmsProducts = LmsProduct::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('title', 'LIKE', "%$searchKey%");
-            })->get(['title', 'id'])->toArray();
-        foreach ($lmsProducts as $lmsProduct) {
-            $lmsProduct['table'] = 'lms_products';
-            $lmsProduct['table_fa'] = 'دوره آموزشی';
-            $data[] = $lmsProduct;
-        }
-        $hlmsCourses = HLMSCourse::query()
-            ->select(['id', 'name_fa as title'])
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('name_fa', 'LIKE', "%$searchKey%");
-            })->get(['title', 'id'])->toArray();
-        foreach ($hlmsCourses as $hlmsCourse) {
-            $hlmsCourse['table'] = 'hlms_courses';
-            $hlmsCourse['table_fa'] = 'دوره آموزشی HLMS';
-            $data[] = $hlmsCourse;
-        }
-        $surveyItems = SurveyItem::query()
-            ->where('type', '=', SurveyItemType::Payment->value)
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('title', 'LIKE', "%$searchKey%");
-            })->get(['title', 'id'])->toArray();
-        foreach ($surveyItems as $surveyItem) {
-            $surveyItem['table'] = 'survey_items';
-            $surveyItem['table_fa'] = 'پرسشنامه';
-            $data[] = $surveyItem;
-        }
-        $shopProducts = ShopProduct::query()
-            ->select(['id', 'title_fa as title'])
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('title_fa', 'LIKE', "%$searchKey%");
-            })->get(['title', 'id'])->toArray();
-        foreach ($shopProducts as $shopProduct) {
-            $shopProduct['table'] = 'shop_products';
-            $shopProduct['table_fa'] = 'محصول فروشگاه';
-            $data[] = $shopProduct;
-        }
-
-        return JsonResponse::success('', compact('data'));
-    }
-
     public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
@@ -151,7 +104,10 @@ class WorkflowScreenController
     public function getTaskModal(Workflow $workflow, Task $task)
     {
         $workflow->load('states');
-        $task->load('state', 'creator');
+        $task->load([
+            'state', 'creator', 'user',
+            'user.enrollments', 'user.enrollments.entity',
+        ]);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->where('next_followup_date', '>', $task->next_followup_date)
@@ -166,10 +122,13 @@ class WorkflowScreenController
             })
             ->orderByDesc('created_at')
             ->get();
+        $taskRelatedCoupons = Coupon::query()
+            ->where('source', '=', 'task:'.$task->id)
+            ->get();
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.task-modal._modal',
-            compact('task', 'workflow', 'nextTask', 'userFollowups')
+            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons')
         );
 
         return JsonResponse::success('', compact('html'));

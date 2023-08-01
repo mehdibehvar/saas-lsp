@@ -15,9 +15,6 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
     ->group(function () {
-        Route::get('get-for-select/task-related-entities', [WorkflowScreenController::class, 'getForSelectTaskRelatedEntities'])
-            ->name('getForSelectTaskRelatedEntities');
-
         Route::get('to-screen', [WorkflowScreenController::class, 'toScreen'])
             ->name('toScreen');
 

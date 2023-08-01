@@ -19,6 +19,8 @@
         <div class="pe-0 pe-lg-4 tab-contents">
             @relativeInclude('_modal-followups')
             @relativeInclude('_modal-refer')
+            @relativeInclude('_modal-enrollments')
+            @relativeInclude('_modal-coupons')
         </div>
     </div>
 </div>

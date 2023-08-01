@@ -22,6 +22,7 @@
 @endsection
 
 @section('modals')
+    @include('Component::action-modal')
     <div class="modal lg" id="create_task">
         <div class="card">
             <div class="header">
@@ -76,7 +77,7 @@
 
             $('.related_to').select2({
                 ajax: {
-                    url: '{{ route('bpms.workflow.getForSelectTaskRelatedEntities') }}',
+                    url: '{{ route('getAvailableForPurchase') }}',
                     dataType: 'json',
                     data: function (params) {
                         return {
