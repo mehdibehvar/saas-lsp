@@ -284,13 +284,13 @@ class ServicesSettingsSeeder extends Seeder
         ]);
 
         Cache::forever('client_keys', [
-            'web' => $clientWebKey->value,
-            'pwa' => $clientPWAKey->value,
-            'flutter' => $clientFlutterKey->value,
-            'ios' => $clientIOSKey->value,
-            'android' => $clientAndroid->value,
-            'tv' => $clientTvKey->value,
-            'dev' => $clientDevKey->value,
+            'web' => config('clients.client_web_key'),
+            'pwa' => config('clients.client_pwa_key'),
+            'flutter' => config('clients.client_flutter_key'),
+            'ios' => config('clients.client_ios_key'),
+            'android' => config('clients.client_android_key'),
+            'tv' => config('clients.client_tv_key'),
+            'dev' => config('clients.client_dev_key'),
         ]);
     }
 }
