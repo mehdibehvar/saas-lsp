@@ -46,6 +46,11 @@ class WorkflowVariable extends Model
         return WorkflowVariableFactory::new();
     }
 
+    public function getNormalizeName()
+    {
+        return strtolower(str_replace(' ', '_', $this->name_en));
+    }
+
     public function metadata(): EntityMetadata
     {
         return new EntityMetadata('Workflow variable', 'متغیرهای فرایند');

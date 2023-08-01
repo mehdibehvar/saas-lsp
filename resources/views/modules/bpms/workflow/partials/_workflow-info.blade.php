@@ -22,7 +22,7 @@
                     <div class="col-lg-6">
                         <div class="input-group">
                             <label>حداکثر زمان انجام (ساعت)</label>
-                            <input type="text" class="ltr" name="max_duration" value="{{ isset($workflow->max_duration) ? $workflow->max_duration / 60 : '' }}">
+                            <input type="text" class="ltr" name="max_duration" value="{{ isset($workflow->max_duration) ? $workflow->max_duration / 3600 : '' }}">
                         </div>
                     </div>
 

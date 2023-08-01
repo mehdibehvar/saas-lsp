@@ -110,10 +110,10 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hr', 'menu' => 'hr'])],
     ],
     "crm" => [
-//        ["icon" => "si-users-r", "title" => "پیگیری CRM ها", "url" => route('bpms.task.list', ['type' => 'crm'])],
-//        ["icon" => "si-users-r", "title" => "پیگیری فروش", "url" => route('bpms.task.list', ['type' => 'sale'])],
-        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports')],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'crm'])],
+        ["icon" => "si-users-r", "title" => "پیگیری‌های CRM", "url" => route('bpms.workflow.toScreen', ['type' => 'crm']), 'min_access' => RoleLevel::Author],
+        ["icon" => "si-users-r", "title" => "پیگیری‌های فروش", "url" => route('bpms.workflow.toScreen', ['type' => 'sale']), 'min_access' => RoleLevel::Author],
+        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports'), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'crm']), 'min_access' => RoleLevel::Manager],
     ],
     "taskmanager" => [
 //        ["icon" => "si-users-r", "title" => "کارهای من", "url" => route('bpms.task.list', ['type' => 'task'])],
