@@ -12,21 +12,23 @@ interface VideoStreamProviderInterface
 
     public function post(string $uri, array $data = []);
 
-    public function patch(string $uri, array $data=[]);
+    public function patch(string $uri, array $data = []);
 
-    public function delete(string $uri , array $data=[]);
+    public function delete(string $uri, array $data = []);
 
     public function succeed($result): bool;
 
-    public function getChannels();
+    public function getChannels(int $page = null, $perPage = null);
 
     public function getChannel(string $channelId);
 
-    public function createChannel(array $data);
+    public function createChannel(string $name, string $description = null, array $payload = null);
 
     public function updateChannel(string $channelId, array $data);
 
     public function deleteChannel(string $channelId): bool;
+
+    public function createVideo(string $channelId, string $title, $payload = null);
 
     public function getVideos(string $channelId);
 

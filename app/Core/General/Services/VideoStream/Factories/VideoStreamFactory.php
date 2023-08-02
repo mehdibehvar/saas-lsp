@@ -9,7 +9,7 @@ class VideoStreamFactory
     public static function create(): VideoStream
     {
         $selectedProvider = config('services.video_streaming.provider'); // Read the provider from the configuration
-        if ($selectedProvider === 'arvancloud') {
+        if ($selectedProvider === 'arvan') {
             return new ArvanCloudStreamerFactory();
         } else if ($selectedProvider === 'kavimo') {
             return new KavimoStreamerFactory();

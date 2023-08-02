@@ -15,7 +15,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
     public function request(string $httpVerb, string $uri, array $data = [])
     {
         $uri = trim($uri, '/');
-        $endpoint = "https://stream.7learn.com/api/v1/$uri/?access-token=" . self::api_key();
+        $endpoint = "https://stream.7learn.com/api/v1/$uri/?access-token=" . $this->apiKey();
         $crl = curl_init();
 
         curl_setopt($crl, CURLOPT_URL, $endpoint);
@@ -66,7 +66,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return (!is_null($result) && $result->success);
     }
 
-    public function getChannels()
+    public function getChannels(int $page = null, $perPage = null)
     {
         $result = $this->post('projects');
         if (!$this->succeed($result))
@@ -82,9 +82,13 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $result->response[0];
     }
 
-    public function createChannel(array $data)
+    public function createChannel(string $name, string $description = null, array $payload = null)
     {
-        $result = $this->post('projects/create', ['name' => $data['name'], 'description' => $data['description']]);
+        $data['name'] = $name;
+        if (!is_null($description)){
+            $data['description'] = $description;
+        }
+        $result = $this->post('projects/create', $data);
         if (!$this->succeed($result))
             return null;
         return $result->response->inserted_id;
@@ -147,5 +151,10 @@ class KavimoStreamer implements VideoStreamProviderInterface
         if (!$this->succeed($result))
             return false;
         return true;
+    }
+
+    public function createVideo(string $channelId, string $title, $convertMode = null, $payload = null)
+    {
+        // TODO: Implement createVideo() method.
     }
 }
