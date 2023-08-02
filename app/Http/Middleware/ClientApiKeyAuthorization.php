@@ -21,6 +21,11 @@ class ClientApiKeyAuthorization
      */
     public function handle(Request $request, Closure $next)
     {
+        $appUrl = $this->getAppUrl();
+        if ($appUrl['http'] == $request->getSchemeAndHttpHost() or $appUrl['https'] == $request->getSchemeAndHttpHost()) {
+            return $next($request);
+        }
+
         $clientKeys = $this->getClientKeys();
 
         if (!$request->hasHeader('Api-Key') or !in_array($request->header('Api-Key'), $clientKeys)) {
@@ -71,5 +76,21 @@ class ClientApiKeyAuthorization
         }
 
         return $request;
+    }
+
+    private function getAppUrl(): array
+    {
+        $appUrl = env('APP_URL');
+
+        $urls = [];
+        if (str_contains($appUrl, 'https')) {
+            $urls['http'] = str_replace('https', 'http', $appUrl);
+            $urls['https'] = $appUrl;
+        } else {
+            $urls['https'] = str_replace('http', 'https', $appUrl);
+            $urls['http'] = $appUrl;
+        }
+
+        return $urls;
     }
 }
