@@ -19,7 +19,7 @@
                         });
                     </script>
                 @endpush
-                <button class="btn-primary sm" onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری</button>
+                <button class="btn-primary sm" onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری جدید</button>
             </div>
         </div>
     </div>
