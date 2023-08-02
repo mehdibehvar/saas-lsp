@@ -6,7 +6,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 
-// TODO: develop PersonaPolicies.
+// TODO: develop PersonaPolicy.
 class PersonaPolicy
 {
     // AccessResponse::deny('message', 'routeName');

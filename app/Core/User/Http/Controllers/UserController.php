@@ -4,6 +4,8 @@ namespace App\Core\User\Http\Controllers;
 
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Jobs\CompleteImportUsers;
+use App\Core\User\Services\ImportUserService;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -12,6 +14,7 @@ use App\Core\Access\Entities\Role;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
+use App\Core\User\Validators\ImportUsersValidator;
 use App\Core\User\Validators\UpdateDirectInfoValidator;
 use App\Core\User\Validators\UpdateEmailDirectlyValidator;
 use App\Core\User\Validators\UpdateMobileDirectlyValidator;
@@ -24,7 +27,10 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use League\Csv\Reader;
+use League\Csv\UnavailableStream;
 use PHPUnit\Exception;
 
 class UserController extends Controller
@@ -41,6 +47,7 @@ class UserController extends Controller
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
 
         $users = $usersFilter
+            ->orderBy('created_at')
             ->role($request->get('role'))
             ->search($request->get('s'))
             ->paginate($paginatePerPage);
@@ -243,5 +250,25 @@ class UserController extends Controller
         ]);
 
         UserPositionUpdated::dispatch($user->id, Position::find($positionId)->roles);
+    }
+
+    public function importFrom()
+    {
+        return WebResponse::view('modules.core.user.import-form');
+    }
+
+    /**
+     * @throws UnavailableStream
+     * @throws \League\Csv\Exception
+     */
+    public function import(Request $request)
+    {
+        $request->validate(['file' => 'required|mimes:csv']);
+        $importUserService = ImportUserService::make($request->all());
+        $users = $importUserService->getUsers();
+        ImportUsersValidator::validateOrFail(compact('users'));
+        $insertedUsersCount = DB::table('users')->insertOrIgnore($users);
+        CompleteImportUsers::dispatch($users);
+        return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount'));
     }
 }

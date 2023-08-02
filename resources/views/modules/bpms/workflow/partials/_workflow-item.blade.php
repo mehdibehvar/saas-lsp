@@ -8,24 +8,21 @@
             <div class="list-col full flex-row">
                 <div class="workflow-states">
                     @foreach ($workflow->states as $state)
-                    <span style="--theme: {{ $state->color }}">
-                                                {{ $state->name_fa }}
-{{--                                                <i class="icon si-chevron-left-r"></i>--}}
-                                                <i class="{{ $state->icon }}"></i>
-                                            </span>
-                    @endforeach
-                        <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
-                        <i class="si-flag-2 first"></i>
-                        {{ PERSIAN_NUMBER(rand(1,3)).' مرحله پایانی' }}
-                        <i class="si-chevron-down-r"></i>
-                        <div class="menu py-0">
-                            <li style="background: {{ COLOR_MAKER_LIGHT() }}">تایید شده</li>
-                            <li style="background: {{ COLOR_MAKER_LIGHT() }}">لغو شده</li>
-                        </div>
+                        <span style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
+                        {{ $state->name_fa }}
                     </span>
+                    @endforeach
                 </div>
             </div>
         </div>
-        <a href="{{ route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+
+        <div class="list-col sm fs-13">{{ $workflow->type->toPersian() }}</div>
+
+        <div class="d-flex align-items-center">
+            <a href="{{ route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+                  data-modal='{"action":"{{ route('bpms.workflow.delete', $workflow->id) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
+        </div>
+
     </div>
 </div>

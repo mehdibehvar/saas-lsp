@@ -4,6 +4,7 @@ namespace App\Http;
 
 use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use App\Http\Middleware\CheckIfUserIsGod;
+use App\Http\Middleware\ClientApiKeyAuthorization;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -44,6 +45,7 @@ class Kernel extends HttpKernel
 
         'api' => [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+            ClientApiKeyAuthorization::class,
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\TrackLastActiveAt::class,
@@ -72,5 +74,6 @@ class Kernel extends HttpKernel
         'auth.sanctum.login' => \App\Http\Middleware\RedirectToLoginIfTokenIsExpired::class,
         'is.god' => CheckIfUserIsGod::class,
         'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,
+        'client.apikey' => ClientApiKeyAuthorization::class,
     ];
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -151,6 +152,24 @@ if (!function_exists('is_valid_mobile')) {
     function is_valid_mobile(string $mobile): bool
     {
         return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $mobile);
+    }
+}
+
+if (!function_exists('is_valid_national_code')) {
+    function is_valid_national_code(string $national_code): bool
+    {
+        if (!preg_match('/^[0-9]{10}$/', $national_code))
+            return false;
+        for ($i = 0; $i < 10; $i++)
+            if (preg_match('/^' . $i . '{10}$/', $national_code))
+                return false;
+        for ($i = 0, $sum = 0; $i < 9; $i++)
+            $sum += ((10 - $i) * intval(substr($national_code, $i, 1)));
+        $ret = $sum % 11;
+        $parity = intval(substr($national_code, 9, 1));
+        if (($ret < 2 && $ret == $parity) || ($ret >= 2 && $ret == 11 - $parity))
+            return true;
+        return false;
     }
 }
 
@@ -901,5 +920,19 @@ if (!function_exists('do_shortcode')) {
     function do_shortcode(string $content): string
     {
         return DoShortcode::parse($content);
+    }
+}
+
+if (!function_exists('serializeKeyValue')) {
+    function serializeKeyValue($data)
+    {
+        return KeyValueHelper::serialize($data);
+    }
+}
+
+if (!function_exists('deserializeKeyValue')) {
+    function deserializeKeyValue($str): array
+    {
+        return KeyValueHelper::deserialize($str);
     }
 }

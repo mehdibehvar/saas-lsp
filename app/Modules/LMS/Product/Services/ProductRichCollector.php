@@ -229,11 +229,18 @@ class ProductRichCollector
     public function chapters(Request $request, array $data)
     {
         $product = ($data['product_id'] instanceof Product) ? $data['product_id'] : Product::find($data['product_id']);
+        $with = [];
+        if (isset($data['with']) and is_array($data['with'])) {
+            $with = $data['with'];
+        } elseif(isset($data['with']) and is_string($data['with'])){
+            $with = json_decode($data['with'], true) ?? [];
+        }
+
         $chapters = $this->productEditorController->getAllItemsAsFlat($product, [
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, (is_array($data['with']) ? $data['with'] : (json_decode($data['with'], true) ?? [])), false);
+        ], true, $with, false);
 
         foreach ($chapters['items'] as $key => $chapter) {
             $productItemsCount = count($chapter['items']);
@@ -303,6 +310,41 @@ class ProductRichCollector
         EnrollmentLog::visited(ProductItem::find($data['product_item_id']), $enrollment, $user, new Ip($request->ip()));
 
         $this->data['enrollment'] = $enrollment;
+    }
+
+    public function faculty(Request $request, array $data)
+    {
+        if (is_numeric($data['product_id'])) {
+            $product = Product::find($data['product_id']);
+        } else {
+            $product = $data['product_id'];
+        }
+
+        $this->data['faculty'] = [
+            'main_teacher' => $product->mainTeacher(),
+            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+        ];
+    }
+
+    public function demoVideos(Request $request, array $data)
+    {
+        if (is_numeric($data['product_id'])) {
+            $product = Product::find($data['product_id']);
+        } else {
+            $product = $data['product_id'];
+        }
+
+        $demoVideos = $product
+            ->items()
+            ->with(['attachments'])
+            ->where('type', ProductItemType::Video)
+            ->where('is_demo', 1)
+            ->inRandomOrder()
+            ->take(($data['count'] ?? 7))
+            ->get()
+            ->toArray();
+
+        $this->data['demo_videos'] = $demoVideos;
     }
 
     public function result(string $key = null): array

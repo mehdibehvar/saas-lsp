@@ -14,6 +14,7 @@ use App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
 use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
+use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
@@ -36,6 +37,7 @@ class Kernel extends ConsoleKernel
         FAQDataMigrator::class,
         \App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator::class,
         SumProductItemAttachmentsDataMigrator::class,
+        UserItemsDataMigrator::class,
     ];
 
     /**
@@ -47,6 +49,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
         $schedule->call(function () {
             CloseOldTopics::dispatch();
         })

@@ -5,27 +5,41 @@
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 <a class="item active">
-                    <i class="icon si-chart-column"></i>
-                    <div class="text">
-                        <span class="title">اکشن لاگ</span>
-                    </div>
-                </a>
-                <a class="item">
                     <i class="icon si-activity"></i>
                     <div class="text">
-                        <span class="title">منابع سرور</span>
+                        <span class="title">تلسکوپ</span>
                     </div>
                 </a>
                 <a class="item">
-                    <i class="icon si-arrow-bottom-circle"></i>
+                    <i class="icon si-gear-2"></i>
                     <div class="text">
-                        <span class="title">آیپی و درخواست ها</span>
+                        <span class="title">تنظیمات</span>
                     </div>
                 </a>
+                <div class="mx-4 me-auto">
+                    @if(config('telescope.enabled'))
+                        <a href="{{ route('telescope') }}" class="btn btn-secondary sm" target="_blank">Go To
+                            Telescope</a>
+                    @endif
+                </div>
             </div>
             <div class="content tab-content padding active">
+                @if(config('telescope.enabled'))
+                    <iframe src="{{ route('telescope') }}" loading="lazy" style="height:80vh;width:100%;"
+                            title="telescope"></iframe>
+                @else
+                    <div class="bg-warning text-center padding text-white fw-600 rounded">تلسکوپ غیرفعال است - برای دیدن
+                        این بخش
+                        ابتدا
+                        تلسکوپ را از تنظیمات فعال نمایید.
+                    </div>
+                @endif
             </div>
             <div class="content tab-content padding">
+                @include('components._settings_render',[
+                    'settings' => $telescopeSetting,
+                    'module' => $module
+                ])
             </div>
             <div class="content tab-content padding">
             </div>

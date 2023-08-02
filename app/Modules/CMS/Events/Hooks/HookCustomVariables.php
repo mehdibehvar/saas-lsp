@@ -2,8 +2,6 @@
 
 namespace App\Modules\CMS\Events\Hooks;
 
-use App\Core\User\Facades\UserService;
-
 trait HookCustomVariables
 {
     public static function customVariables(): array

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
@@ -11,6 +12,7 @@ use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
+use App\Modules\Marketing\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
@@ -81,6 +83,8 @@ class ProductionSeeder extends Seeder
             WidgetTableSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
+            SeoSettingsSeeder::class,
+            MonitoringSettingsSeeder::class,
         ]);
 
     }

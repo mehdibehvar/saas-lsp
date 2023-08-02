@@ -8,34 +8,23 @@ use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
-use App\Modules\Support\Services\CommunityService;
+use App\Modules\Support\Http\Resources\BestUsersResource;
+use App\Modules\Support\Services\CommunityRichCollector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class CommunityController extends Controller
 {
+    private CommunityRichCollector $communityRichCollector;
+
+    public function __construct()
+    {
+        $this->communityRichCollector = new CommunityRichCollector();
+    }
+
     public function rich(Request $request)
     {
-        $communityService = new CommunityService();
-
-        $methods = $request->get('methods');
-
-        if (is_null($methods)) {
-            return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
-        }
-
-        foreach ($methods as $methodName => $methodArgs) {
-            if (method_exists($communityService, Str::camel($methodArgs))) {
-                $communityService->{Str::camel($methodArgs)}();
-            }
-
-            if (method_exists($communityService, Str::camel($methodName))) {
-                $communityService->{Str::camel($methodName)}(json_decode($methodArgs, true));
-            }
-        }
-
-        return JsonResponse::success('', $communityService->result());
+        return JsonResponse::success('', $this->communityRichCollector->fromRequest($request)->result());
     }
 
     public function list(Request $request)
@@ -151,7 +140,8 @@ class CommunityController extends Controller
             ->take(5)
             ->get();
 
-        return JsonResponse::success('', $bestParticipants->toArray());
+//        return JsonResponse::success('', $bestParticipants->toArray());
+        return JsonResponse::success('', BestUsersResource::collection($bestParticipants)->toArray($request));
     }
 
     public function bestTopics(Request $request, $id)
@@ -177,7 +167,7 @@ class CommunityController extends Controller
 
     public function randomUsers(Request $request)
     {
-        $communityService = new CommunityService();
+        $communityService = new CommunityRichCollector();
         $communityService->randomUsers([
             'users_count' => $request->get('users_count') ?? 5,
         ]);

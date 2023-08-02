@@ -95,5 +95,15 @@
             line-height: 12px;
             font-size: 9px;
         }
+        &.sm{
+            .title {
+                font-size: 10px;
+                line-height: 8px;
+            }
+            .subtitle {
+                font-size: 7px;
+                line-height: 6px;
+            }
+        }
     }
 }

@@ -2,13 +2,11 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
-use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
@@ -29,7 +27,6 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Core\Attachment\Entities\HasAttachment as HasAttachmentEntity;
 
 /**
  * @property int id
@@ -412,7 +409,16 @@ class Product extends Model
     public function getOverallReviewAttribute($value)
     {
         $rate = json_decode($this->attributes['meta'] ?? '', true)['review_rate_avg'] ?? 0;
-        return round($rate, 1);
+        return ceil(round($rate, 1));
+    }
+
+    public function setOverallReviewAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true);
+
+        $meta['review_rate_avg'] = ceil(round($value, 1));
+
+        $this->attributes['meta'] = json_encode($meta);
     }
 
     public function getGiftProductsIdsAttribute(): array
