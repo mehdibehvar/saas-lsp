@@ -3,7 +3,7 @@
         <div class="board-list-header">
             <textarea class="editable" pellcheck="false" maxlength="512">{{ $state->name_fa }}</textarea>
         </div>
-        <div class="board-list-cards">
+        <div class="board-list-cards" id="state-{{ $state->id }}">
             @foreach($state->tasks as $task)
                 @relativeInclude('_task-item')
             @endforeach

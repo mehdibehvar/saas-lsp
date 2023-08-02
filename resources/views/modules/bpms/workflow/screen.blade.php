@@ -41,6 +41,7 @@
 
 @push('scripts')
     @include('Script::date-picker')
+    @include('Script::dragula')
     <script>
         $(document).ready(function () {
             $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
@@ -111,7 +112,26 @@
                 let target = $(this).data('target');
 
                 $(target).addClass('show').show();
-            })
+            });
+
+            dragula([
+                @foreach($workflow->states as $state)
+                document.getElementById("state-{{ $state->id }}"),
+                @endforeach
+            ]);
+            removeOnSpill: false
+                .on("drag", function(el) {
+                    el.className.replace("ex-moved", "");
+                })
+                .on("drop", function(el) {
+                    el.className += "ex-moved";
+                })
+                .on("over", function(el, container) {
+                    container.className += "ex-over";
+                })
+                .on("out", function(el, container) {
+                    container.className.replace("ex-over", "");
+                });
         });
     </script>
 @endpush
