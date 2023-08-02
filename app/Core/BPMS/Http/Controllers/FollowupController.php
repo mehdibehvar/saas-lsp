@@ -5,13 +5,14 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Notifications\FollowupNotification;
 use App\Core\BPMS\Validators\FollowupValidator;
 use App\Core\BPMS\Validators\ReferValidator;
+use App\Core\BPMS\Validators\SendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 class FollowupController
 {
@@ -55,5 +56,34 @@ class FollowupController
         $followup->save();
 
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
+    }
+
+    public function sendMessage(Task $task, Followup $followup, Request $request)
+    {
+        $validator = SendMessageValidator::validateOrFail($request->all());
+        $data = $validator->only([
+            'content_app', 'content_telegram', 'mail_title',
+            'channels', 'content_sms', 'content_mail',
+        ]);
+
+        $followup->created_by = UserService::userId();
+        $followup->task_id = $task->id;
+        $followup->current_state_id = $task->state_id;
+        $followup->next_state_id = $task->state_id;
+        $followup->type = FollowupType::Notice;
+        $followup->payload = $data;
+        $followup->save();
+
+        if ($followup->task->user) {
+            Notification::send($followup->task->user, new FollowupNotification($followup));
+        } elseif (in_array('mail', $data['channels']) && $followup->task->email) {
+            Notification::route('mail', $followup->task->email)
+                ->notify(new FollowupNotification($followup));
+        } elseif (in_array('mobile', $data['channels']) && $followup->task->mobile) {
+            Notification::route('sms', $followup->task->mobile)
+                ->notify(new FollowupNotification($followup));
+        }
+
+        return JsonResponse::success('پیام ارسال شد.');
     }
 }

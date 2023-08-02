@@ -8,6 +8,7 @@ enum FollowupType: string
     case Refer = 'refer';
     case Coupon = 'coupon';
     case AutoAction = 'auto_action';
+    case Notice = 'notice';
 
     public function toPersian()
     {
@@ -16,6 +17,7 @@ enum FollowupType: string
             self::Refer => 'ارجاع',
             self::Coupon => 'کدتخفیف',
             self::AutoAction => 'ثبت سیستمی',
+            self::Notice => 'اطلاع رسانی',
         };
     }
 
@@ -26,6 +28,7 @@ enum FollowupType: string
           self::Refer => 'si-user-arrow-bl-r',
           self::Coupon => 'si-procent-circle-r',
           self::AutoAction => 'si-processor',
+          self::Notice => 'si-comment-text-r',
         };
     }
 }

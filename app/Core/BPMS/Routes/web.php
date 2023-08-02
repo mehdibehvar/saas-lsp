@@ -41,6 +41,10 @@ Route::prefix('core/bpms/workflow')
         Route::post('{task:id}/followup/refer', [FollowupController::class, 'refer'])
             ->can('refer', Followup::class.',task')
             ->name('followup.refer');
+
+        Route::post('{task:id}/followup/send-message', [FollowupController::class, 'sendMessage'])
+            ->can('sendMessage', Followup::class.',task')
+            ->name('followup.sendMessage');
     });
 
 // Workflow management routes:

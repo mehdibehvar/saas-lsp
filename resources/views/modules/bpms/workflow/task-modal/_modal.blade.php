@@ -23,6 +23,7 @@
             @relativeInclude('_modal-refer')
             @relativeInclude('_modal-enrollments')
             @relativeInclude('_modal-coupons')
+            @relativeInclude('_modal-notices')
         </div>
     </div>
 </div>

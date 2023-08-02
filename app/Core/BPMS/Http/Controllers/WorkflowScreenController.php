@@ -6,6 +6,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -117,6 +118,17 @@ class WorkflowScreenController
                     ->orWhere('email', '=', $task->email)
                     ->orWhere('user_id', '=', $task->user_id);
             })
+            ->where('type', '!=', FollowupType::Notice->value)
+            ->orderByDesc('created_at')
+            ->get();
+        $notices = Followup::query()
+            ->with('task', 'task.entity', 'task.user', 'task.owner')
+            ->whereHas('task', function (Builder $query) use ($task) {
+                $query->where('mobile', '=', $task->mobile)
+                    ->orWhere('email', '=', $task->email)
+                    ->orWhere('user_id', '=', $task->user_id);
+            })
+            ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')
             ->get();
         $taskRelatedCoupons = Coupon::query()
@@ -126,7 +138,7 @@ class WorkflowScreenController
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.task-modal._modal',
-            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons')
+            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons', 'notices')
         );
 
         return JsonResponse::success('', compact('html'));

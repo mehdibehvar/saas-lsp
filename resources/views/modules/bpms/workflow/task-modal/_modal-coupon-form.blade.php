@@ -1,4 +1,4 @@
-<form method="POST" action="{{ route('salesflow.coupon.store') }}" class="row"
+<form method="POST" action="{{ route('salesflow.coupon.store') }}" class="row coupon-form d-none"
       data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
     @csrf
 
@@ -60,6 +60,11 @@
     <div class="col-12 d-flex">
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره</button>
     </div>
+
+    <div class="col-12">
+        <div class="line-separator first p-0 mt-0"></div>
+    </div>
+
 </form>
 
 <script>
