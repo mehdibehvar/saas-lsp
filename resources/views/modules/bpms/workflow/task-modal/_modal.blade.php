@@ -5,8 +5,7 @@
             <div class="mt-4 mb-2 mb-xl-0 row">
                 <div class="col-6">
                     <button type="button" class="btn sm border-0 w-100" data-jsc="ajax-request"
-                            data-after-success="replace"
-                            data-target="#task-details"
+                            data-after-success="replace" data-target="#task-details"
                             data-ajax='{"route": "{{ route('bpms.workflow.getTaskModal', ['task' => $nextTask->id, 'workflow' => $workflow->id]) }}"}'>
                         <i class="si-chevron-right-r"></i>
                         <span>تسک بعدی</span>
@@ -14,6 +13,9 @@
                 </div>
             </div>
         @endif
+        <button class="reload-current-task d-none" data-jsc="ajax-request"
+                data-after-success="replace" data-target="#task-details"
+                data-ajax='{"route": "{{ route('bpms.workflow.getTaskModal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>بروزرسانی</button>
     </div>
     <div class="col-xxl-9-5 col-lg-8">
         <div class="pe-0 pe-lg-4 tab-contents">
@@ -26,3 +28,9 @@
 </div>
 
 @include('Script::date-picker')
+<script>
+    function reloadCurrentTask()
+    {
+        $('.reload-current-task').trigger("click");
+    }
+</script>

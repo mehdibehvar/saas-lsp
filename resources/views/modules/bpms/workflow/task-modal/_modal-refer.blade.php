@@ -6,7 +6,7 @@
         </div>
         <div class="list-row-simple bg-white m-0">
             <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}" class="row"
-                  data-jsc="ajax-form" data-after-success="refresh">
+                  data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
                 @csrf
 
                 <div class="col-xl-6 col-lg-12 col-md-6">

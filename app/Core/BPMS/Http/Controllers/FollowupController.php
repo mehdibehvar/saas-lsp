@@ -8,7 +8,9 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Validators\FollowupValidator;
 use App\Core\BPMS\Validators\ReferValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class FollowupController
@@ -32,7 +34,7 @@ class FollowupController
         $followup->result = $data['result'];
         $followup->save();
 
-        return JsonResponse::success('پیگیری با موفقیت ثبت شد.', []);
+        return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
 
     public function refer(Task $task, Followup $followup, Request $request)

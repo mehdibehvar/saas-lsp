@@ -1,6 +1,6 @@
 <form class="list-row-simple bg-secondary-7 m-0 user-file-form d-none"
       method="POST" action="{{ route('bpms.workflow.followup.store', $task->id) }}"
-      data-jsc="ajax-form" data-after-success="replace" data-target="">
+      data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
     @csrf
 
     <div class="row">

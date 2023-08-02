@@ -1,5 +1,5 @@
 <form method="POST" action="{{ route('salesflow.coupon.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="refresh">
+      data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
     @csrf
 
     <input type="hidden" name="capacity" value="1">
@@ -36,6 +36,9 @@
         <div class="input-group">
             <label for="applicable_products">فقط برای محصولات خاص</label>
             <select name="applicable_entities[]" multiple class="applicable-products">
+                @if($task->entity)
+                    <option selected value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->getEntityTitle() }}</option>
+                @endif
             </select>
         </div>
     </div>
@@ -50,7 +53,7 @@
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
             <label for="expires_at">انقضا</label>
-            <input type="text" name="expires_at" class="datepicker-end">
+            <input type="text" name="expires_at" class="datepicker-end ltr" value="{{ now()->addDays(3)->format('Y-m-d h:i:s') }}">
         </div>
     </div>
 
