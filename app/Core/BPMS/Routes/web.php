@@ -1,11 +1,53 @@
 <?php
 
+use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
+use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
+use Illuminate\Support\Facades\Route;
 
+// Workflow screen:
+Route::prefix('core/bpms/workflow')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('to-screen', [WorkflowScreenController::class, 'toScreen'])
+            ->name('toScreen');
+
+        Route::get('{workflow:id}/screen', [WorkflowScreenController::class, 'screen'])
+            ->can('screen', 'workflow')
+            ->name('screen');
+
+        Route::post('{workflow:id}/task/add', [WorkflowScreenController::class, 'createOrUpdate'])
+            ->can('create', Task::class.',workflow')
+            ->name('task.store');
+
+        Route::post('{workflow:id}/task/{task:id}/edit', [WorkflowScreenController::class, 'createOrUpdate'])
+            ->can('update', Task::class.',workflow,task')
+            ->name('task.update');
+
+        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getTaskModal'])
+            ->can('screen', 'workflow')
+            ->name('getTaskModal');
+
+        Route::post('{task:id}/followup/add', [FollowupController::class, 'createOrUpdate'])
+            ->can('create', Followup::class.',task')
+            ->name('followup.store');
+
+        Route::post('{task:id}/followup/refer', [FollowupController::class, 'refer'])
+            ->can('refer', Followup::class.',task')
+            ->name('followup.refer');
+
+        Route::post('{task:id}/followup/send-message', [FollowupController::class, 'sendMessage'])
+            ->can('sendMessage', Followup::class.',task')
+            ->name('followup.sendMessage');
+    });
+
+// Workflow management routes:
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
     ->group(function () {
@@ -34,6 +76,7 @@ Route::prefix('core/bpms/workflow')
             ->name('delete');
     });
 
+// Workflow variables routes:
 Route::prefix('core/bpms/variable/{workflow:id}')
     ->name('bpms.variable.')
     ->group(function () {
@@ -50,6 +93,7 @@ Route::prefix('core/bpms/variable/{workflow:id}')
             ->name('delete');
     });
 
+// Workflow states routes
 Route::prefix('core/bpms/state/{workflow:id}')
     ->name('bpms.state.')
     ->group(function () {
@@ -70,6 +114,7 @@ Route::prefix('core/bpms/state/{workflow:id}')
             ->name('toggle');
     });
 
+// TODO: refactor
 Route::prefix('core/bpms/state/{state:id}')
     ->name('bpms.state.action.')
     ->group(function () {

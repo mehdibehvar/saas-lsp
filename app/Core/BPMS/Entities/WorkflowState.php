@@ -9,9 +9,11 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\Notification\Traits\HasNotificationMessage;
 use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
@@ -19,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property-read int $id
  *
  * @property int $workflow_id
- * @property int $max_duration
+ * @property int $max_duration in seconds
  * @property string $name_en
  * @property string $name_fa
  * @property string $docs
@@ -36,7 +38,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property Workflow $workflow
+ * @property-read  Workflow $workflow
+ * @property-read Collection|Task[] $tasks
  */
 class WorkflowState extends Model
 {
@@ -69,11 +72,21 @@ class WorkflowState extends Model
         return $lastOrder ? ++$lastOrder : 1;
     }
 
-    public function getAllowedOwners()
+    public function getAllowedOwners(?Collection $positions = null)
     {
-        return count($this->allowed_owners) > 0 ? Position::query()
+        if ($positions) {
+            return $positions->whereIn('name_en', $this->allowed_owners);
+        }
+
+        if (isset($this->relations['allowedOwners']) && $this->relations['allowedOwners']) {
+            return $this->relations['allowedOwners'];
+        }
+
+        $this->relations['allowedOwners'] = Position::query()
             ->whereIn('name_en', $this->allowed_owners)
-            ->get(['name_fa', 'name_en']) : [];
+            ->get(['name_fa', 'name_en']);
+
+        return $this->relations['allowedOwners'];
     }
 
     public function metadata(): EntityMetadata
@@ -84,5 +97,10 @@ class WorkflowState extends Model
     public function workflow(): BelongsTo
     {
         return $this->belongsTo(Workflow::class, 'workflow_id');
+    }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'state_id');
     }
 }

@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <div class="col-12 select-choices {{ !isset($variable) || !$variable->type->isSelect() ? 'd-none' : '' }}">
+        <div class="col-12 select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
             <div class="textarea">
                 <label>موارد قابل انتخاب (هر آیتم در یک خط)</label>
                 <textarea name="payload[choices]" rows="2"
@@ -42,8 +42,7 @@
             <div class="textarea">
                 <textarea name="validation" rows="2" class="ltr">{!! $variable->validation ?? '' !!}</textarea>
             </div>
-            <div class="fs-12 text-warning">required|fullname|numeric|in:1,2|email|mobile|string|datetime
-            </div>
+            <div class="fs-12 text-warning">required|fullname|numeric|in:1,2|email|mobile|string|datetime</div>
         </div>
 
         <div class="col-md-6 col-12">
@@ -62,9 +61,11 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            if($('.workflow-variable-type').val() == 'select') {
-                $('.workflow-variable-type').closest('form').find('.select-choices').removeClass('d-none')
-            }
+            $('.workflow-variable-type').each(function (index, elm) {
+                if($(elm).val() == 'select') {
+                    $(elm).closest('form').find('.select-choices').removeClass('d-none');
+                }
+            })
         })
         $(document).on('change', '.workflow-variable-type', function () {
             let _this = $(this),

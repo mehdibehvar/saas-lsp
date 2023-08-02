@@ -1,0 +1,85 @@
+<div class="tab-content">
+    <div class="card h-100 gap-0 pb-0">
+        <div class="header py-3">
+            <i class="icon si-arrow-swap-r"></i>
+            <span class="title">ارجاع به همکار</span>
+        </div>
+        <div class="list-row-simple bg-white m-0">
+            <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}" class="row"
+                  data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
+                @csrf
+
+                <div class="col-xl-6 col-lg-12 col-md-6">
+                    <div class="input-group">
+                        <label>همکار</label>
+                        <select name="refer_to_id" class="users-refer"></select>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-12 col-md-6">
+                    <div class="input-group">
+                        <label>مرحله</label>
+                        <select name="state">
+                            @foreach($workflow->states as $state)
+                                <option value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <textarea name="result" rows="2" placeholder="توضیح ..."></textarea>
+                </div>
+              <div class="col-12">
+                  <div class="row d-flex align-items-center">
+                      <div class="col-lg-6 col-12">
+                          <div class="input-group">
+                              <label>پیگیری بعدی</label>
+                              <input type="text" class="sm datepicker-end ltr" name="next_followup_date">
+                          </div>
+                      </div>
+                      <div class="col-lg-6 col-12">
+                          <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
+                          <div
+                              class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
+                              @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
+                                  <input type="radio" name="success_probability" class="radio-image"
+                                         value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
+                                         style="background-image: url({{ $case->toImage() }}) !important;">
+                              @endforeach
+                          </div>
+                      </div>
+                  </div>
+              </div>
+                <div class="col-12">
+                    <button type="submit" class="btn-success px-5 float-start w-md-fit">ارسال</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('.users-refer').select2({
+            ajax: {
+                url: '/api/v1/users',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    let results = data.data.data.map(item => {
+                        return {
+                            id: item.id,
+                            text: item.display_name,
+                        };
+                    });
+                    return {
+                        results: results,
+                    };
+                }
+            }
+        });
+    })
+</script>

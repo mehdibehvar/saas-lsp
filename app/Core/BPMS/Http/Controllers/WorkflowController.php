@@ -14,6 +14,7 @@ use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
 use Illuminate\Http\Request;
@@ -47,10 +48,16 @@ class WorkflowController
                 EnrolledHLMSCourse::class, EnrolledLMSProduct::class,
             ])
             ->pluck('name_fa', 'id')->toArray();
+        $positions = Position::query()
+            ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
+            ->get(['name_fa', 'name_en']);
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
-            compact('workflow', 'event', 'conditions', 'customVariableKeys', 'columns', 'workflowStateEvents')
+            compact(
+                'workflow', 'event', 'conditions', 'positions',
+                'customVariableKeys', 'columns', 'workflowStateEvents'
+            )
         );
     }
 
@@ -66,7 +73,7 @@ class WorkflowController
         $workflow->type = $data['type'];
         $workflow->name_fa = $data['name_fa'];
         $workflow->name_en = $data['name_en'];
-        $workflow->max_duration = $data['max_duration'] * 60;
+        $workflow->max_duration = $data['max_duration'] * 3600;
         $workflow->workflow_manager = $data['workflow_manager'];
         $workflow->allowed_initiators = $data['allowed_initiators'];
         $workflow->save();

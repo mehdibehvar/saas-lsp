@@ -3,11 +3,14 @@
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
@@ -54,6 +57,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $user
  * @property-read Workflow $workflow
  * @property-read WorkflowState $state
+ * @property-read Model $entity
  */
 class Task extends Model
 {
@@ -66,7 +70,7 @@ class Task extends Model
     protected $casts = [
         'current_state_position' => StatePosition::class,
         'priority' => TaskPriority::class,
-        'current_success_probability' => 'boolean',
+        'current_success_probability' => SuccessProbability::class,
         'failure_reasons' => 'array',
         'variable_values' => 'array',
         'payload' => 'array',
@@ -76,6 +80,25 @@ class Task extends Model
         'paid_at', 'last_followup_date', 'next_followup_date',
         'must_done_at', 'finalized_at',
     ];
+
+    public function getEntityTitle()
+    {
+        if (!$this->entity) {
+            return 'نامشخص';
+        }
+
+        return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+    }
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function followups(): HasMany
+    {
+        return $this->hasMany(Followup::class, 'task_id');
+    }
 
     public function creator(): BelongsTo
     {
@@ -99,6 +122,6 @@ class Task extends Model
 
     public function state(): BelongsTo
     {
-        return $this->belongsTo(WorkflowState::class, 'workflow_state_id');
+        return $this->belongsTo(WorkflowState::class, 'state_id');
     }
 }

@@ -33,7 +33,7 @@ class WorkflowStateController
         $state->position = $data['position'];
         $state->payload = ['color' => $data['color']];
         $state->docs = $data['docs'];
-        $state->max_duration = $data['max_duration'] * 60;
+        $state->max_duration = $data['max_duration'] * 3600;
         $state->allowed_owners = $data['allowed_owners'];
         $state->is_active = isset($data['is_active']);
         $state->order = $state->nextOrder();

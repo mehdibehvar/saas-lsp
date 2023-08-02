@@ -22,6 +22,7 @@ class WorkflowVariableController
         $choices = null;
         if (isset($data['payload']['choices'])) {
             $choices = KeyValueHelper::deserialize($data['payload']['choices']);
+            $choices = array_filter($choices);
         }
 
         $variable->workflow_id = $workflow->id;

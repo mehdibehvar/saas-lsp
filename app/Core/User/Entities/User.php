@@ -455,11 +455,20 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return $this->meta['avatar'];
         }
 
-        if (is_null($this->attributes['email']) or !Gravatar::exists($this->attributes['email'])) {
+        if (is_null($this->email)) {
             return asset('img/gravatar.jpeg');
         }
 
-        return Gravatar::get($this->attributes['email']);
+        try {
+            $avatar = Gravatar::get($this->email);
+        }catch (\Exception $e) {
+            return asset('img/gravatar.jpeg');
+        }
+
+        $this->meta = array_merge($this->meta, compact('avatar'));
+        $this->save();
+
+        return $avatar;
     }
 
     public function setOtpAttribute(int $otp): void
