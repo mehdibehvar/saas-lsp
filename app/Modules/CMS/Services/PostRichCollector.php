@@ -19,10 +19,10 @@ class PostRichCollector extends RichCollector
         $columns = $data['custom_params'] ?? ['*'];
         $posts = (new PostFilter())
             ->with(($data['with'] ?? []))
-            ->byCategory($data['filters']['by_category'])
-            ->isFeatured($data['is_featured'])
-            ->byType($data['filters']['type'])
-            ->byStatus($data['filters']['status'])
+            ->byCategory(($data['filters']['by_category'] ?? null))
+            ->isFeatured(($data['is_featured'] ?? null))
+            ->byType(($data['filters']['type'] ?? null))
+            ->byStatus(($data['filters']['status'] ?? null))
             ->queryParams($exceptsColumns);
 
         if (isset($data['filters']['order-by'])) {
@@ -32,12 +32,12 @@ class PostRichCollector extends RichCollector
         if (isset($data['count']) and is_numeric($data['count'])) {
             $posts = $posts->take($data['count'])->get($columns);
         } else {
-            $posts = $posts->paginate($data['per_page'] ?? config('pagination.default_per_page'), $columns, 'page', $data['page']);
+            $posts = $posts->paginate($data['per_page'] ?? config('pagination.default_per_page'), $columns, 'page', ($data['page'] ?? null));
         }
 
         PostResource::collection($posts);
 
-        $this->data['param'] = $posts?->toArray($request) ?? [];
+        $this->data[($data['as'] ?? 'param')] = $posts?->toArray($request) ?? [];
     }
 
     public function list(Request $request, array $data)
@@ -55,7 +55,7 @@ class PostRichCollector extends RichCollector
 
         PostResource::collection($posts);
 
-        $this->data['list'] = $posts?->toArray() ?? [];
+        $this->data[($data['as'] ?? 'list')] = $posts?->toArray() ?? [];
     }
 
     public function categories(Request $request, array $data)
@@ -77,6 +77,6 @@ class PostRichCollector extends RichCollector
             $term->posts_count = $term->posts()->where('status', PostStatus::Published)->count();
         });
 
-        $this->data['categories'] = $terms->toArray();
+        $this->data[($data['as'] ?? 'categories')] = $terms->toArray();
     }
 }
