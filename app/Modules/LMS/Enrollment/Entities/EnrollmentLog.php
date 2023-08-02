@@ -59,6 +59,7 @@ class EnrollmentLog extends Model
             $log->save();
 
             $enrollment->updateProgressPercent()->save();
+            $enrollment->updateLastLogDate()->save();
 
             return;
         }
@@ -75,6 +76,7 @@ class EnrollmentLog extends Model
         ]);
 
         $enrollment->updateProgressPercent()->save();
+        $enrollment->updateLastLogDate()->save();
     }
 
     public static function completed(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
@@ -91,6 +93,7 @@ class EnrollmentLog extends Model
             $log->save();
 
             $enrollment->updateProgressPercent()->save();
+            $enrollment->updateLastLogDate()->save();
             return;
         }
 
@@ -105,6 +108,7 @@ class EnrollmentLog extends Model
 
 
         $enrollment->updateProgressPercent()->save();
+        $enrollment->updateLastLogDate()->save();
     }
 
     public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
@@ -124,6 +128,7 @@ class EnrollmentLog extends Model
             $log->save();
 
             $enrollment->updateProgressPercent()->save();
+            $enrollment->updateLastLogDate()->save();
             return;
         }
 
@@ -138,6 +143,7 @@ class EnrollmentLog extends Model
         ]);
 
         $enrollment->updateProgressPercent()->save();
+        $enrollment->updateLastLogDate()->save();
     }
 
 
