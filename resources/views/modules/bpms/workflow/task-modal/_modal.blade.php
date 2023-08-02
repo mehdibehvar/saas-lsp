@@ -24,6 +24,7 @@
             @relativeInclude('_modal-enrollments')
             @relativeInclude('_modal-coupons')
             @relativeInclude('_modal-notices')
+            @relativeInclude('_modal-edit-task')
         </div>
     </div>
 </div>

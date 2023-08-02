@@ -14,7 +14,7 @@ class TaskValidator extends EntityValidator
         return [
             'owner' => 'required|numeric|exists:users,id',
             'priority' => 'nullable|string|in:'.implode(',', array_column(TaskPriority::cases(), 'value')),
-            'next_followup_date' => 'nullable|date|after_or_equal:today',
+            'next_followup_date' => 'nullable|date',
             'description' => 'nullable|max:512',
             'entity_type' => 'required|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
             'entity_id' => "required|numeric|exists:$entityType,id",

@@ -14,7 +14,7 @@ class ReferValidator extends EntityValidator
             'refer_to_id' => 'required|numeric|exists:users,id',
             'state' => 'required|numeric|exists:bpms_workflow_states,id',
             'result' => 'required|string',
-            'next_followup_date' => 'required|date|after_or_equal:today',
+            'next_followup_date' => 'required|date',
         ];
     }
 }

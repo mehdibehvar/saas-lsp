@@ -20,7 +20,11 @@
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="owner">
-                <option {{ !isset($task) || $task->user_id == $currentUser->id ? 'selected' : '' }} value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>
+                @if(isset($task))
+                    <option value="{{ $task->owner_id }}">{{ $task->owner->display_name }}</option>
+                @elseif(isset($currentUser))
+                    <option value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>
+                @endif
             </select>
         </div>
     </div>

@@ -15,7 +15,7 @@ class FollowupValidator extends EntityValidator
             'state' => 'required|numeric|exists:bpms_workflow_states,id',
             'result' => 'required|string',
             'success_probability' => 'required|in:'.implode(',', array_column(SuccessProbability::cases(), 'value')),
-            'next_followup_date' => 'required|date|after_or_equal:today',
+            'next_followup_date' => 'required|date',
         ];
     }
 }

@@ -2,6 +2,6 @@
     <div class="input-group">
         <label>{{ $variable->name_fa }}</label>
         <input type="text" name="variable_values[{{ $variable->getNormalizeName() }}]"
-               value="{{ $variable->variable_values[$variable->getNormalizeName()] ?? '' }}">
+               value="{{ $task->variable_values[$variable->getNormalizeName()] ?? '' }}">
     </div>
 </div>
