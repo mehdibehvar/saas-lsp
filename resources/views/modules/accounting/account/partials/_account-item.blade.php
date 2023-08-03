@@ -1,4 +1,4 @@
-<div class="nestable mb-3" data-id="{{ $account->code }}">
+<div class="nestable mb-2" data-id="{{ $account->code }}">
     <div class="list-row sm grid">
         <div class="content {{ $account->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
