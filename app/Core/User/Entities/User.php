@@ -461,11 +461,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
         try {
             $avatar = Gravatar::get($this->email);
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             return asset('img/gravatar.jpeg');
         }
 
         $this->meta = array_merge($this->meta, compact('avatar'));
+        $this->avatar_url = $avatar;
         $this->save();
 
         return $avatar;
@@ -562,9 +563,21 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
-            return (!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))
-                ? Gravatar::get($this->attributes['email'])
-                : asset('img/gravatar.jpeg');
+            if ((!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))) {
+                try {
+                    $avatar = Gravatar::get($this->attributes['email']);
+                } catch (\Exception $e) {
+                    return asset('img/gravatar.jpeg');
+                }
+
+                $this->meta = array_merge($this->meta, compact('avatar'));
+                $this->avatar_url = $avatar;
+                $this->save();
+
+                return $avatar;
+            } else {
+                return asset('img/gravatar.jpeg');
+            }
         }
 
         return $value;
