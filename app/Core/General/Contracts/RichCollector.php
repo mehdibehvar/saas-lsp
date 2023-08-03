@@ -19,6 +19,9 @@ abstract class RichCollector
         $request->query->remove('methods');
 
         foreach ($methods as $methodName => $methodArgs) {
+            if (str_contains($methodName, '-')) {
+                $methodName = explode('-', $methodName)[0];
+            }
             if (method_exists($this, Str::camel($methodName))) {
                 if (str_ends_with($methodArgs, '%')) {
                     $methodArgs = json_decode(rtrim($methodArgs, '%'), true);

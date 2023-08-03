@@ -40,8 +40,8 @@ class TopicController extends Controller
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->paginate(((int)$request->get('per_page')) ?? config('pagination.default_per_page'));
-
+        $filters = json_decode($request->get('filter') ?? '', true) ?? [];
+        $topics = $topics->paginate(((int)$request->get('per_page')) ?? config('pagination.default_per_page'), ['*'], 'page', ($filters['page'] ?? null));
 
         $topics->each(function ($topic) {
             $topic->uri = $topic->uri;
