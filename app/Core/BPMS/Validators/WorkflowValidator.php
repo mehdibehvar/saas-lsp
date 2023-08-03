@@ -19,4 +19,12 @@ class WorkflowValidator extends EntityValidator
             'workflow_manager' => 'required|numeric|exists:users,id',
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'allowed_initiators' => 'ایجاد کنندگان مجاز',
+            'workflow_manager' => 'مدیر فرایند',
+        ];
+    }
 }

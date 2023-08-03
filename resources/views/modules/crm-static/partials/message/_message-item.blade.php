@@ -11,7 +11,7 @@ $array_icon = array('\eb0f','\ead3','\e9ba','\e98b');
 $array_icon_rand = $array_icon[rand(0,3)];
 ?>
 
-<div class="list-row timeline icon-sm" style='--icon:"{!! $array_icon_rand !!}"' >
+<div class="list-row timeline icon-sm">
     <div class="content">
         <div class="scrollable">
             <div class="list-col md">

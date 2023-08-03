@@ -177,6 +177,9 @@ return [
         'commission'            => 'پورسانت',
         'amount'                => 'مبلغ',
         'newsletter_email'     => 'ایمیل',
-    'phone_number'              => 'شماره تماس',
+        'phone_number'         => 'شماره تماس',
+        'name_fa'              => 'نام فارسی',
+        'name_en'              => 'نام انگلیسی',
+        'type'                 => 'نوع',
     ],
 ];

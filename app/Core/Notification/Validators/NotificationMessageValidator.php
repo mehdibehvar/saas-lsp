@@ -3,6 +3,7 @@
 namespace App\Core\Notification\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Notification\Enums\NotificationChannels;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class NotificationMessageValidator extends EntityValidator
@@ -19,6 +20,7 @@ class NotificationMessageValidator extends EntityValidator
             'user_id_column' => 'required|string|max:128',
             'title' => 'required|string|max:2048',
             'channels' => 'required|array',
+            'channels.*' => 'string|in:'.implode(',', array_column(NotificationChannels::cases(), 'value')),
             'content_sms' => 'nullable|string',
             'content_mail' => 'nullable|string',
             'content_app' => 'nullable|string',

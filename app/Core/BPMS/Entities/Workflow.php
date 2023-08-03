@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property integer $created_by
  * @property string $name_en
  * @property string $name_fa
- * @property integer $max_duration
+ * @property integer $max_duration in seconds
  *
  * @property WorkflowType $type
  * @property array $allowed_initiators
@@ -36,6 +36,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $manager
  * @property-read Collection|WorkflowState[] $states
  * @property-read Collection|WorkflowVariable[] $variables
+ * @property-read Collection|Task[] $tasks
  */
 class Workflow extends Model
 {
@@ -62,9 +63,15 @@ class Workflow extends Model
 
     public function getAllowedInitiators()
     {
-        return count($this->allowed_initiators) > 0 ? Position::query()
+        if (isset($this->relations['allowedInitiators']) && $this->relations['allowedInitiators']) {
+            return $this->relations['allowedInitiators'];
+        }
+
+        $this->relations['allowedInitiators'] = Position::query()
             ->whereIn('name_en', $this->allowed_initiators)
-            ->get(['name_fa', 'name_en']) : [];
+            ->get(['name_fa', 'name_en']);
+
+        return $this->relations['allowedInitiators'];
     }
 
     public function creator(): BelongsTo
@@ -85,5 +92,10 @@ class Workflow extends Model
     public function variables(): HasMany
     {
         return $this->hasMany(WorkflowVariable::class, 'workflow_id');
+    }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'workflow_id');
     }
 }

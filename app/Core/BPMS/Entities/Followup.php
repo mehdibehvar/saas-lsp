@@ -4,8 +4,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
-use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -43,16 +42,14 @@ class Followup extends Model
 {
     use SoftDeletes, HasFactory;
 
-    protected $table = 'bpms_tasks';
+    protected $table = 'bpms_followups';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'current_state_position' => StatePosition::class,
-        'priority' => TaskPriority::class,
-        'current_success_probability' => 'boolean',
-        'failure_reasons' => 'array',
-        'variable_values' => 'array',
+        'channel' => FollowupChannel::class,
+        'type' => FollowupType::class,
+        'success_probability' => SuccessProbability::class,
         'payload' => 'array',
     ];
 
@@ -63,23 +60,23 @@ class Followup extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function owner(): BelongsTo
+    public function referTo(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'owner_id');
+        return $this->belongsTo(User::class, 'refer_to_id');
     }
 
-    public function user(): BelongsTo
+    public function task(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Task::class, 'task_id');
     }
 
-    public function workflow(): BelongsTo
+    public function currentState(): BelongsTo
     {
-        return $this->belongsTo(Workflow::class, 'workflow_id');
+        return $this->belongsTo(WorkflowState::class, 'current_state_id');
     }
 
-    public function state(): BelongsTo
+    public function nextState(): BelongsTo
     {
-        return $this->belongsTo(WorkflowState::class, 'workflow_state_id');
+        return $this->belongsTo(WorkflowState::class, 'next_state_id');
     }
 }

@@ -21,7 +21,7 @@ class AccountController
         $accounts = (new AccountFilter)->search($request->get('s'))
             ->type($request->get('type'))
             ->bedOrBes($request->get('bedOrBes'))
-            ->orderBy('code')
+            ->orderBy('code', 'asc')
             ->get();
 
         return WebResponse::view('modules.accounting.account.list', compact('accounts'));
