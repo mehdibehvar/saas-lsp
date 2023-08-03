@@ -81,6 +81,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read int $total_spent
  * @property-read string $aff_id
  * @property-read string $avatar
+ * @property-read string $avatar_url
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -570,7 +571,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                     return asset('img/gravatar.jpeg');
                 }
 
-                $this->meta = array_merge($this->meta, compact('avatar'));
                 $this->avatar_url = $avatar;
                 $this->save();
 
