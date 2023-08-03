@@ -1,4 +1,4 @@
-<div class="tab-content">
+<div class="tab-content enrollments {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
     <div class="card h-100">
 
         <div class="header py-3">

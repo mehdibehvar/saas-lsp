@@ -1,4 +1,4 @@
-<div class="tab-content active">
+<div class="tab-content followups {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
     <div class="card h-100 gap-0">
         <div class="header d-block py-3">
             <div class="row">

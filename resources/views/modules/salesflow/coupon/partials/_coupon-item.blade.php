@@ -30,7 +30,7 @@
     <div class="footer edit-form" style="display: none;">
         <div class="mt-3">
             <h4 class="mb-3">ویرایش کدتخفیف</h4>
-            @relativeInclude('form', ['coupon' => $coupon])
+            @relativeInclude('form', ['coupon' => $coupon, 'afterSuccess' => $afterSuccess ?? null, 'actionData' => $actionData ?? null, 'source' => $source ?? null])
         </div>
     </div>
 </div>

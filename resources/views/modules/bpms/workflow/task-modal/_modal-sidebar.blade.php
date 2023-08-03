@@ -27,27 +27,27 @@
             <small class="subtitle pt-1">{{ $task->getEntityTitle() }}</small>
         </span>
     </li>
-    <li class="item active">
+    <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
     </li>
-    <li class="item">
+    <li class="item {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
         <i class="si-arrow-swap-r"></i>
         <span class="title">ارجاع به همکار</span>
     </li>
-    <li class="item">
+    <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
         <i class="si-credit-card-r"></i>
         <span class="title">خریدهای کاربر</span>
     </li>
-    <li class="item">
+    <li class="item {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}">
         <i class="si-procent-circle-r"></i>
         <span class="title">صدور کد تخفیف</span>
     </li>
-    <li class="item">
+    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
         <i class="si-comment-text-r"></i>
         <span class="title">ارسال پیام</span>
     </li>
-    <li class="item">
+    <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">
         <i class="si-edit-3-r"></i>
         <span class="title">ویرایش تسک</span>
     </li>

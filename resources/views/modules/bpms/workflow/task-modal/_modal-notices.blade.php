@@ -1,4 +1,4 @@
-<div class="tab-content">
+<div class="tab-content notices {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
     <div class="card h-100 gap-0 pb-0">
         <div class="header py-3">
             <i class="icon si-comment-text-r"></i>
@@ -24,7 +24,7 @@
                                             <span class="subtitle">توسط: {{ $notice->task->full_name }}</span>
                                         </div>
                                     </div>
-                                    <div class="separator si-comment-text-r"></div>
+                                    <div class="separator {{ $notice->channel?->toIcon() ?? 'si-comment-text-r' }}"></div>
                                     <div class="list-col lg">
                                         <p class="subtitle">{{ $notice->payload['content_mail'] ?? ($notice->payload['content_app'] ?? ($notice->payload['content_sms'] ?? $notice->payload['content_telegram'])) }}</p>
                                     </div>

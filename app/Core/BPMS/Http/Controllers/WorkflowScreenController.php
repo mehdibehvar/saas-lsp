@@ -102,8 +102,9 @@ class WorkflowScreenController
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }
 
-    public function getTaskModal(Workflow $workflow, Task $task)
+    public function getTaskModal(Workflow $workflow, Task $task, Request $request)
     {
+        $currentTab = $request->get('tab');
         $workflow->load('states');
         $task->load(['state', 'user', 'user.enrollments', 'user.enrollments.entity']);
         $nextTask = $workflow->tasks()
@@ -138,7 +139,7 @@ class WorkflowScreenController
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.task-modal._modal',
-            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons', 'notices')
+            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
         );
 
         return JsonResponse::success('', compact('html'));
