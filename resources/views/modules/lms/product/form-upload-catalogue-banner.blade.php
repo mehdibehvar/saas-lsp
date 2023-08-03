@@ -1,5 +1,5 @@
 @extends('layouts.base')
-@section('title', 'افزودن محصول')
+@section('title', 'ویرایش اطلاعات محصول')
 @section('content')
 
     <div class="dash-content">

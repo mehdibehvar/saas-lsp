@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -34,6 +35,7 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Jobs\ImportProductItem;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
@@ -404,6 +406,7 @@ class ProductController extends Controller
     {
         $videoStreamService = new VideoStream();
         $channelVideos = $videoStreamService->getVideos($request->get('channel_id'))['data'];
+
         $parent = ProductItem::create([
             'product_id' => $product->id,
             'type' => ProductItemType::Chapter,
@@ -413,20 +416,16 @@ class ProductController extends Controller
             'created_at' => now(),
             'updated_at' => now()
         ]);
-        foreach ($channelVideos as $round => $channelVideo)
-            $videos[] = [
-                'product_id' => $product->id,
-                'parent_id' => $parent->id,
-                'type' => ProductItemType::Video,
-                'title' => str_replace(['-480p', '-720p', '-1080p', '.mp4'], '', $channelVideo['title']),
-                'order' => $round,
-                'creator_id' => auth()->id(),
-                'created_at' => now(),
-                'updated_at' => now()
-            ];
-        $insertedProductItemsCount = DB::table('lms_product_items')->insertOrIgnore($videos);
+
+        $videosCount = sizeof($channelVideos);
+        foreach ($channelVideos as $round => $video)
+            ImportProductItem::dispatch($video, $product, $parent, $videosCount - ++$round);
+
         $product->stream_id = $request->get('channel_id');
         $product->save();
-        return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $insertedProductItemsCount));
+
+        return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $videosCount), [
+            'backUrl' => route('lms.product.editor', $product->slug)
+        ]);
     }
 }
