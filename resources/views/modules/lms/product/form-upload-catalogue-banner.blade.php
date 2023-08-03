@@ -44,6 +44,15 @@
                             <span class="title">حذف دوره</span>
                         </div>
                     </a>
+                    @if(empty($product->stream_id))
+                        <a class="item">
+                            <i class="icon si-import-3"></i>
+                            <div class="text">
+                                <span
+                                    class="title">ایمپورت جلسات از سرویس {{ config('services.video_streaming.provider') }}</span>
+                            </div>
+                        </a>
+                    @endif
                 </div>
                 {{--بنر--}}
                 <form class="content tab-content padding-x col-12 ajax-form active" method="post"
@@ -344,6 +353,40 @@
                             </div>
                             <div class="col-2">
                                 <button type="submit" class="btn-danger px-5"><i class="icon si-trash-2-r"></i>حذف دوره
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="content tab-content padding-x col-12">
+                    <h4 class="mt-4">
+                        ایمپورتر جلسات از سرویس استریم:
+                        <span class="text-primary">
+                            {{ config('services.video_streaming.provider') }}
+                        </span>
+                    </h4>
+                    <form action="{{ route('lms.product.import-items', $product->id) }}" method="post" class="mt-4"
+                          data-jsc="ajax-form"
+                          data-after-success="refresh">
+                        @csrf
+                        <div class="row align-items-center">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <select name="channel_id" class="select2 w-100"
+                                            data-placeholder="انتخاب چنل/فولدر" required="required">
+                                        <option></option>
+                                        @foreach($channels as $channel)
+                                            <option
+                                                value="{{ $channel['id'] }}">{{ $channel['title'] }}
+                                                - ({{ $channel['videos_count'] }} ویدیو)
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-2">
+                                <button type="submit" class="btn-success px-5"><i class="icon si-import-3-r"></i>ایمپورت
+                                    جلسات
                                 </button>
                             </div>
                         </div>

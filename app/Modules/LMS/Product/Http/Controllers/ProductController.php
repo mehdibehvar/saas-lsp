@@ -7,6 +7,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\General\Utilities\Ip;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Entities\Setting;
@@ -41,6 +42,7 @@ use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -168,7 +170,12 @@ class ProductController extends Controller
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
         $deleteCode = Str::random(10);
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode'));
+        $channels = [];
+        if (empty($product->stream_id)) {
+            $videoStreamService = new VideoStream();
+            $channels = $videoStreamService->getChannels(perPage: 50)['data'];
+        }
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode', 'channels'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -391,5 +398,35 @@ class ProductController extends Controller
         return JsonResponse::success('محصول با موفقیت حذف شد', [
             'backUrl' => route('lms.product.list')
         ]);
+    }
+
+    public function importItems(Request $request, Product $product)
+    {
+        $videoStreamService = new VideoStream();
+        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'))['data'];
+        $parent = ProductItem::create([
+            'product_id' => $product->id,
+            'type' => ProductItemType::Chapter,
+            'title' => sprintf('جلسات دوره %s', $product->title),
+            'order' => 0,
+            'creator_id' => auth()->id(),
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+        foreach ($channelVideos as $round => $channelVideo)
+            $videos[] = [
+                'product_id' => $product->id,
+                'parent_id' => $parent->id,
+                'type' => ProductItemType::Video,
+                'title' => str_replace(['-480p', '-720p', '-1080p', '.mp4'], '', $channelVideo['title']),
+                'order' => $round,
+                'creator_id' => auth()->id(),
+                'created_at' => now(),
+                'updated_at' => now()
+            ];
+        $insertedProductItemsCount = DB::table('lms_product_items')->insertOrIgnore($videos);
+        $product->stream_id = $request->get('channel_id');
+        $product->save();
+        return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $insertedProductItemsCount));
     }
 }
