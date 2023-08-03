@@ -1,6 +1,7 @@
 <form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="refresh">
+      data-jsc="ajax-form" data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
+    <input type="hidden" name="source" value="{{ $source ?? null }}">
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">

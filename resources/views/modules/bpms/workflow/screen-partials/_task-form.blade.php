@@ -1,5 +1,6 @@
-<form class="content row" method="post" data-after-success="refresh" data-jsc="ajax-form" enctype="multipart/form-data"
-      action="{{ isset($task) ? route('bpms.workflow.task.update', ['task' => $task->id, 'workflow' => $workflow->id]) : route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}">
+<form class="content row" method="post" data-jsc="ajax-form" enctype="multipart/form-data"
+      action="{{ isset($task) ? route('bpms.workflow.task.update', ['task' => $task->id, 'workflow' => $workflow->id]) : route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
+      data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
 
     <div class="col-lg-6 col-12">

@@ -1,4 +1,4 @@
-<div class="tab-content">
+<div class="tab-content coupons {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}">
     <div class="card h-100 gap-0 pb-0">
         <div class="header py-3">
             <i class="icon si-procent-circle-r"></i>
@@ -14,7 +14,7 @@
 
                 @if($taskRelatedCoupons->count() > 0)
                     @foreach($taskRelatedCoupons as $coupon)
-                        @include('modules.salesflow.coupon.partials._coupon-item')
+                        @include('modules.salesflow.coupon.partials._coupon-item', ['afterSuccess' => 'closure', 'actionData' => 'data-fn=reloadCurrentTask data-tab=coupons', 'source' => "task:$task->id"])
                     @endforeach
                 @else
                     <p>موردی یافت نشد!</p>

@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
@@ -14,7 +15,6 @@ use App\Core\User\Http\Requests\API\V1\SetRolesRequest;
 use App\Core\User\Http\Requests\API\V1\VerifyMobileRequest;
 use App\Core\User\Http\Requests\Web\CreateNewRequest;
 use Illuminate\Routing\Controller;
-use BPM\Shared\Entities\Task;
 use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
