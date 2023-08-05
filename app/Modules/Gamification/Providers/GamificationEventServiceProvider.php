@@ -14,8 +14,11 @@ class GamificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         $listen = [];
-        foreach ($this->removeEvent(Event::getAllBusinessEvents(), UnitAssignedToTheUser::class) as $event) {
-            $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
+        $events = $this->removeEvent(Event::getAllBusinessEvents(), UnitAssignedToTheUser::class);
+        if (is_array($events) && !empty($events)) {
+            foreach ($events as $event) {
+                $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
+            }
         }
 
         return array_merge($listen, [UnitAssignedToTheUser::class => [BadgeAssignment::class, GiftAssignment::class, UnitAssignment::class]]);

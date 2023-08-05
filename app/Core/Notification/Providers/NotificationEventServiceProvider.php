@@ -11,8 +11,11 @@ class NotificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         $listen = [];
-        foreach (Event::getAllBusinessEvents() as $event) {
-            $listen[$event] = [NotificationSender::class];
+        $events = Event::getAllBusinessEvents();
+        if (is_array($events) && !empty($events)) {
+            foreach ($events as $event) {
+                $listen[$event] = [NotificationSender::class];
+            }
         }
 
         return $listen;
