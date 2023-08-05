@@ -13,14 +13,14 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return config('services.video_streaming.api_key');
     }
 
-    public function request(string $httpVerb, string $uri, array $params = [])
+    public function request(string $httpVerb, string $uri, array $data = [])
     {
         $uri = trim($uri, '/');
 
         return Http::retry(3, 100)->withHeaders([
             'Content-Type' => 'application/json',
             'Authorization' => $this->apiKey()
-        ])->$httpVerb("https://napi.arvancloud.ir/vod/2.0/$uri", $params);
+        ])->$httpVerb("https://napi.arvancloud.ir/vod/2.0/$uri", $data);
     }
 
     public function get(string $uri, array $data = [])
@@ -105,9 +105,18 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return true;
     }
 
-    public function getVideos(string $channelId)
+    public function getVideos(string $channelId, int $page = null, $perPage = null)
     {
-        $result = $this->get('channels/' . $channelId . '/videos');
+        $queryString = "?";
+        $data = [];
+        if (!is_null($page)) {
+            $data['page'] = $page;
+        }
+        if (!is_null($perPage)) {
+            $data['per_page'] = $perPage;
+        }
+        $queryString .= http_build_query($data);
+        $result = $this->get('channels/' . $channelId . '/videos'.$queryString);
         if (!$this->succeed($result))
             return [];
         return $result->json();
@@ -121,10 +130,10 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $result->json();
     }
 
-
-    public function createVideo(string $channelId, string $title, $payload = null)
+    public function createVideo(string $channelId, string $title, string $url, $payload = null)
     {
         $data['title'] = $title;
+        $data['url'] = $url;
         if (!is_null($payload)) {
             $data = array_merge($data, $payload);
         }
@@ -137,7 +146,14 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
 
     public function updateVideo(string $videoId, $title, $description = null)
     {
-        // TODO: Implement updateVideo() method.
+        $data['title'] = $title;
+        if (!is_null($description)) {
+            $data['description'] = $description;
+        }
+        $result = $this->patch('videos/' . $videoId,$data);
+        if (!$this->succeed($result))
+            return null;
+        return $result->json();
     }
 
     public function deleteVideo(string $videoId): bool
