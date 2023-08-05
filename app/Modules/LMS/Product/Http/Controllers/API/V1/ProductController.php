@@ -139,9 +139,10 @@ class ProductController extends Controller
 
     public function chapter(Request $request, Product $product, $chapterId)
     {
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
         $chapter = ProductItem::find($chapterId);
         $chapterItems = ProductItem::query()
-            ->with(($request->get('with') ?? []))
+            ->with($with)
             ->where('product_id', $product->id)
             ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
