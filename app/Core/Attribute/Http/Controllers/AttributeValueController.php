@@ -15,8 +15,8 @@ class AttributeValueController extends Controller
     {
         $storeAttributeValueValidator = CreateOrUpdateAttributeValueValidator::validateOrFail($request->all());
         $valueItem = $storeAttributeValueValidator->validated();
-        if ($request->filled('filter_value_id')) {
-            $value = AttributeValue::find($request->get('filter_value_id'));
+        if ($request->filled('attribute_value_id')) {
+            $value = AttributeValue::find($request->get('attribute_value_id'));
             $value->update($valueItem);
         } else {
             $value = AttributeValue::create($valueItem);
