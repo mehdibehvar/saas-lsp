@@ -5,5 +5,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('platform')
     ->group(function () {
-        Route::post('settings', [SettingController::class, 'list']);
+        Route::get('settings', [SettingController::class, 'list']);
     });

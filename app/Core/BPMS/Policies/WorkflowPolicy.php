@@ -14,6 +14,11 @@ class WorkflowPolicy
         return AccessResponse::allow();
     }
 
+    public function screen(User $user, Workflow $workflow): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function create(User $user): AccessResponse
     {
         return AccessResponse::allow();

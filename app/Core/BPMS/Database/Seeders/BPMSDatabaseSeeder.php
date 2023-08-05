@@ -6,8 +6,10 @@ ini_set('memory_limit', '-1');
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\HR\Shared\Entities\Position;
 use Faker\Factory;
@@ -27,7 +29,7 @@ class BPMSDatabaseSeeder extends Seeder
             [
                 'created_by' => $owner_id,
                 'name_fa' => 'درخواست مرخصی',
-                'max_duration' => 1440,
+                'max_duration' => 14400,
                 'type' => WorkflowType::Request->value,
                 'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
                 'allowed_initiators' => $allowedPositions = (array)Arr::random($positions, rand(1, 3)),
@@ -82,13 +84,26 @@ class BPMSDatabaseSeeder extends Seeder
             ]
         );
 
+        WorkflowVariable::query()->firstOrCreate(['workflow_id' => $leaveRequest->id, 'name_en' => 'Leave date'], [
+            'type' => WorkflowVariablesType::Datetime->value,
+            'name_fa' => 'تاریخ مرخصی',
+            'validation' => 'required|date',
+        ]);
+
+        WorkflowVariable::query()->firstOrCreate(['workflow_id' => $leaveRequest->id, 'name_en' => 'Duration of leave'], [
+            'type' => WorkflowVariablesType::Integer->value,
+            'name_fa' => 'مدت زمان مرخصی (ساعت)',
+            'validation' => 'required|numeric',
+            'description' => 'مدت زمان مرخصی بر حسب ساعت'
+        ]);
+
         /* @var Workflow $sale */
         $sale = Workflow::query()->firstOrCreate(
             ['name_en' => 'sale'],
             [
                 'created_by' => $owner_id,
                 'name_fa' => 'فروش',
-                'max_duration' => 4320,
+                'max_duration' => 9000,
                 'type' => WorkflowType::Sale->value,
                 'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
                 'allowed_initiators' => $allowedPositions = (array)Arr::random($positions, rand(1, 3)),
@@ -154,5 +169,18 @@ class BPMSDatabaseSeeder extends Seeder
                 'payload' => ['color' => 'rgb(241, 188, 188)'],
             ]
         );
+
+        WorkflowVariable::query()->firstOrCreate(['workflow_id' => $sale->id, 'name_en' => 'Instagram account ID'], [
+            'type' => WorkflowVariablesType::Integer->value,
+            'name_fa' => 'آی دی اکانت اینستاگرام',
+            'validation' => 'required|numeric',
+        ]);
+
+        WorkflowVariable::query()->firstOrCreate(['workflow_id' => $sale->id, 'name_en' => 'User goal'], [
+            'type' => WorkflowVariablesType::Select->value,
+            'name_fa' => 'هدف کاربر',
+            'validation' => 'required|string|in:',
+            'payload' => ['choices' => ['fun' => 'سرگرمی', 'job' => 'کسب درآمد']]
+        ]);
     }
 }

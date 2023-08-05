@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Core\General\Services\VideoStream\Factories;
+
+use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
+use Illuminate\Support\Facades\Http;
+
+class ArvanCloudStreamer implements VideoStreamProviderInterface
+{
+
+    public function apiKey(): string
+    {
+        return config('services.video_streaming.api_key');
+    }
+
+    public function request(string $httpVerb, string $uri, array $params = [])
+    {
+        $uri = trim($uri, '/');
+
+        return Http::retry(3, 100)->withHeaders([
+            'Content-Type' => 'application/json',
+            'Authorization' => $this->apiKey()
+        ])->$httpVerb("https://napi.arvancloud.ir/vod/2.0/$uri", $params);
+    }
+
+    public function get(string $uri, array $data = [])
+    {
+        return $this->request('get', $uri, $data);
+    }
+
+    public function post(string $uri, array $data = [])
+    {
+        return $this->request('post', $uri, $data);
+    }
+
+    public function patch(string $uri, array $data = [])
+    {
+        return $this->request('patch', $uri, $data);
+    }
+
+    public function delete(string $uri, array $data = [])
+    {
+        return $this->request('delete', $uri, $data);
+    }
+
+    public function succeed($result): bool
+    {
+        return $result->successful();
+    }
+
+    public function getChannels(int $page = null, $perPage = null)
+    {
+        $queryString = "?";
+        $data = [];
+        if (!is_null($page)) {
+            $data['page'] = $page;
+        }
+        if (!is_null($perPage)) {
+            $data['per_page'] = $perPage;
+        }
+        $queryString .= http_build_query($data);
+        $result = $this->get('channels' . $queryString);
+        if (!$this->succeed($result))
+            return null;
+        return $result->json();
+    }
+
+    public function getChannel(string $channelId)
+    {
+        $result = $this->post('channels/' . $channelId);
+        if (!$this->succeed($result))
+            return null;
+        return $result->response[0];
+    }
+
+    public function createChannel(string $name, string $description = null, array $payload = null)
+    {
+        $data['title'] = $name;
+        if (!is_null($description)) {
+            $data['description'] = $description;
+        }
+        if (!is_null($payload)) {
+            $data = array_merge($data, $payload);
+        }
+
+        $result = $this->post('channels', $data);
+        if (!$this->succeed($result))
+            return null;
+        return $result->json();
+    }
+
+    public function updateChannel(string $channelId, array $data)
+    {
+        $result = $this->patch('channels/' . $channelId, $data);
+        if (!$this->succeed($result))
+            return null;
+        return $result->response->updated_id;
+    }
+
+    public function deleteChannel(string $channelId): bool
+    {
+        $result = $this->delete('channels/' . $channelId);
+        if (!$this->succeed($result))
+            return false;
+        return true;
+    }
+
+    public function getVideos(string $channelId)
+    {
+        $result = $this->get('channels/' . $channelId . '/videos');
+        if (!$this->succeed($result))
+            return [];
+        return $result->json();
+    }
+
+    public function getVideo(string $videoId)
+    {
+        $result = $this->get('videos/' . $videoId);
+        if (!$this->succeed($result))
+            return null;
+        return $result->json();
+    }
+
+
+    public function createVideo(string $channelId, string $title, $payload = null)
+    {
+        $data['title'] = $title;
+        if (!is_null($payload)) {
+            $data = array_merge($data, $payload);
+        }
+
+        $result = $this->post('channels/' . $channelId . '/videos', $data);
+        if (!$this->succeed($result))
+            return null;
+        return $result->json();
+    }
+
+    public function updateVideo(string $videoId, $title, $description = null)
+    {
+        // TODO: Implement updateVideo() method.
+    }
+
+    public function deleteVideo(string $videoId): bool
+    {
+        $result = $this->delete('videos/' . $videoId);
+        if (!$this->succeed($result))
+            return false;
+        return true;
+    }
+}

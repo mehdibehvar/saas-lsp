@@ -34,7 +34,17 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(['code' => '13'],
+            ->firstOrCreate(['code' => '21'],
+                [
+                    'title' => 'بدهی‌های جاری',
+                    'editable' => 1,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Creditor,
+                ]
+            );
+
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => '22'],
                 [
                     'title' => 'بدهی‌های غیرجاری',
                     'editable' => 1,
@@ -64,38 +74,12 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(['code' => 4101],
+            ->firstOrCreate(['code' => 51],
                 [
-                    'title' => 'درآمد فروش',
+                    'title' => 'بهای تمام شده کلا و خدمات فروش رفته',
                     'editable' => 1,
-                    'parent_code' => 41,
-                    'type' => AccountType::Kol,
-                    'side' => AccountSide::Creditor,
-                ]
-            );
-
-        AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 410101],
-                [
-                    'title' => 'درآمد فروش دوره',
-                    'editable' => 1,
-                    'parent_code' => 4101,
-                    'account_related_entity' => AccountRelatedEntity::LmsProduct,
-                    'type' => AccountType::Moein,
-                    'side' => AccountSide::Creditor,
-                ]
-            );
-
-        AccountingAccount::query()
-            ->firstOrCreate(['code' => 41010101],
-                [
-                    'title' => 'درآمد فروش دوره تفصیلی',
-                    'editable' => 1,
-                    'parent_code' => 410101,
-                    'account_related_entity' => AccountRelatedEntity::LmsProduct,
-                    'type' => AccountType::Tafsili,
-                    'side' => AccountSide::Creditor,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Debtor,
                 ]
             );
 
@@ -108,24 +92,13 @@ class AccountingAccountsTableSeeder extends Seeder
                     'side' => AccountSide::Debtor,
                 ]
             );
+
         AccountingAccount::query()
-            ->firstOrCreate(['code' => 6101],
+            ->firstOrCreate(['code' => 91],
                 [
-                    'title' => 'هزینه‌ها کل',
+                    'title' => 'حساب‌های انتظامی',
                     'editable' => 1,
-                    'parent_code' => 61,
-                    'type' => AccountType::Kol,
-                    'side' => AccountSide::Debtor,
-                ]
-            );
-        AccountingAccount::query()
-            ->firstOrCreate(['code' => 610101],
-                [
-                    'title' => 'هزینه‌ها معین',
-                    'editable' => 1,
-                    'parent_code' => 6101,
-                    'account_related_entity' => AccountRelatedEntity::User,
-                    'type' => AccountType::Moein,
+                    'type' => AccountType::Group,
                     'side' => AccountSide::Debtor,
                 ]
             );

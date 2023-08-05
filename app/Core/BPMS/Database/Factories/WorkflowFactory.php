@@ -19,7 +19,7 @@ class WorkflowFactory extends Factory
             'type' => $this->faker->randomElement(WorkflowType::cases())->value,
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),
-            'max_duration' => rand(10, 59) * 60,
+            'max_duration' => rand(1, 9) * 60 * 60,
         ];
     }
 }

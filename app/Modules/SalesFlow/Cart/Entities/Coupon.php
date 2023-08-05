@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
  * @property int $capacity
  * @property int $available_count
  * @property int $min_cart_price
+ * @property string $source
  *
  * @property array $applicable_users
  * @property array $applicable_entities
@@ -33,9 +35,9 @@ use Illuminate\Support\Str;
  * @property boolean $is_grouped
  * @property boolean $apply_separately_to_all
  *
- * @property \Illuminate\Support\Carbon $expires_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $expires_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property User $creator
  * @property User $user

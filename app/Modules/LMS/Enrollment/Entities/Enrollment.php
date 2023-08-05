@@ -295,6 +295,13 @@ class Enrollment extends Model
         return $this;
     }
 
+    public function updateLastLogDate(): self
+    {
+        $this->last_log_date = Carbon::now();
+
+        return $this;
+    }
+
     /*Accessors*/
 
     public function setGiftBecauseOfAttribute($value)

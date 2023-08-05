@@ -1,5 +1,5 @@
 version: '3'
-#name: ${CONTAINER_NAME}
+name: ${CONTAINER_NAME}
 services:
     app:
         image: lsp_base_image:latest

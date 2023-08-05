@@ -59,7 +59,7 @@ return [
     ],
 
     'video_streaming' => [
-        'provider' => env('video_streaming_provider', 'kavimo'),
-        'api_key' => env('video_streaming_api_key')
+        'provider' => env('VIDEO_STREAMING_PROVIDER', 'kavimo'),
+        'api_key' => env('VIDEO_STREAMING_API_KEY')
     ]
 ];

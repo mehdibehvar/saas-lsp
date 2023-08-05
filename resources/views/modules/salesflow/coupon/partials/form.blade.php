@@ -1,6 +1,7 @@
 <form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="refresh">
+      data-jsc="ajax-form" data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
+    <input type="hidden" name="source" value="{{ $source ?? null }}">
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
@@ -10,12 +11,11 @@
         </div>
     </div>
 
-    @if(! $coupon)
+    @if(!$coupon)
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="type">نوع</label>
                 <select name="type" id="type" class="select2">
-                    <option></option>
                     @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
                         <option
                             {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
@@ -34,12 +34,11 @@
         </div>
     </div>
 
-    @if(! $coupon)
+    @if(!$coupon)
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_users">فقط برای کاربران خاص</label>
                 <select name="applicable_users[]" multiple id="applicable_users" class="select2">
-                    <option></option>
                     @foreach($users as $user)
                         <option {{ isset($coupon->applicable_users) && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
                                 value="{{ $user['id'] }}">{{ $user['display_name'].' - '.$user['email'] }}</option>
@@ -50,25 +49,15 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[lms_products][]" multiple id="applicable_products" class="select2">
-                    <option></option>
-                    @foreach($products as $id => $title)
-                        <option {{ isset($coupon->applicable_entities['lms_products']) && in_array($id, $coupon->applicable_entities['lms_products']) ? 'selected' : '' }}
-                                value="{{ $id }}">{{ $title }}</option>
-                    @endforeach
+                <select name="applicable_entities[]" multiple id="applicable_products" class="select2">
+
                 </select>
             </div>
         </div>
         <div class="col-12">
             <div class="input-group">
                 <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
-                <select name="must_have_entities[lms_products][]" multiple id="must_have_products" class="select2">
-                    <option></option>
-                    @foreach($products as $id => $title)
-                        <option {{ isset($coupon->must_have_entities['lms_products']) && in_array($id, $coupon->must_have_entities['lms_products']) ? 'selected' : '' }}
-                                value="{{ $id }}">{{ $title }}</option>
-                    @endforeach
-                </select>
+                <select name="must_have_entities[]" multiple id="must_have_products" class="select2"></select>
             </div>
         </div>
     @endif
@@ -95,7 +84,7 @@
         </div>
     </div>
 
-    <div class="col-12 {{ ! $coupon ? 'mb-5 mt-4' : '' }}">
+    <div class="col-12 {{ !$coupon ? 'mb-5 mt-4' : '' }}">
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
                 <label>
@@ -108,7 +97,7 @@
             </div>
         </div>
     </div>
-    @if(! $coupon)
+    @if(!$coupon)
         <div class="mb-5"></div>
     @endif
 </form>
