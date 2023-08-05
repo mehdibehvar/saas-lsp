@@ -1,0 +1,35 @@
+<div class="tab-content enrollments {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
+    <div class="card h-100">
+
+        <div class="header py-3">
+            <i class="icon si-credit-card-r"></i>
+            <span class="title">خریدهای کاربر</span>
+        </div>
+
+        <div class="p-0 gap-0">
+            @foreach($task->user->enrollments as $enrollment)
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon {{ FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>
+                            <div class="list-col md">
+                                <small class="subtitle">(مجازی - دوره آموزشی)</small>
+                                <span class="title">{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}</span>
+                            </div>
+                            <div class="separator"></div>
+                            <div class="list-col">
+                                <span class="subtitle">{{ number_format($enrollment->pay_amount) }} تومان</span>
+                            </div>
+                            <div class="list-col">
+                                {{--<small class="subtitle">seo:google</small>--}}
+                                <small class="title">{{ verta($enrollment->created_at)->format('%d %B Y') }}</small>
+                            </div>
+                        </div>
+                        <a href="#" class="row-icon btn-circle sm si-chart-line" data-tooltip="مشاهده آمار"></a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+    </div>
+</div>

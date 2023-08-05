@@ -11,6 +11,7 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
     Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->middleware('auth.sanctum.login')->name('editor');
     Route::view('{id}/payment_plans', 'modules.lms.product.product-payment-plans')->name('payment.plans');
     Route::get('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBannerForm'])->name('catalogue-and-banner.form');
+    Route::post('{product:id}/import-items', [ProductController::class, 'importItems'])->name('import-items');
     Route::put('{product:id}/catalogue', [ProductController::class, 'uploadCatalogue'])->name('catalogue.upload');
     Route::put('{product:id}/banner', [ProductController::class, 'uploadBanner'])->name('banner.upload');
     Route::put('{product:id}/intro-video', [ProductController::class, 'uploadIntroVideo'])->name('intro-video.upload');

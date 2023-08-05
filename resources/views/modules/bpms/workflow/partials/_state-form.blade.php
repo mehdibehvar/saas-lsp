@@ -69,7 +69,7 @@
             <div class="input-group">
                 <label>حداکثر زمان انجام (ساعت)</label>
                 <input type="text" class="ltr" name="max_duration"
-                       value="{{ isset($state->max_duration) ? $state->max_duration / 60 : '' }}">
+                       value="{{ isset($state->max_duration) ? $state->max_duration / 3600 : '' }}">
             </div>
         </div>
 
@@ -78,7 +78,7 @@
                 <label>افراد مجاز</label>
                 <select name="allowed_owners[]" multiple class="select2 allowed_owners">
                     @if(isset($state) && $state->allowed_owners && count($state->allowed_owners) > 0)
-                        @foreach($state->getAllowedOwners() as $position)
+                        @foreach($state->getAllowedOwners($positions) as $position)
                             <option value="{{ $position->name_en }}"
                                     selected="selected">{{ $position->name_fa }}</option>
                         @endforeach

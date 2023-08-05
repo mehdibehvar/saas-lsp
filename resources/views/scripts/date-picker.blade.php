@@ -25,6 +25,13 @@
         fontSize: 16,
         showGregorianDate: 1
     });
+    $(".datepicker-middle").persianDatepicker({
+        formatDate: "YYYY-0M-0D 12:00:00",
+        cellWidth: 40,
+        cellHeight: 40,
+        fontSize: 16,
+        showGregorianDate: 1
+    });
     $(".datepicker-fa").persianDatepicker({
         formatDate: "<?=$date_format?>",
         cellWidth: 40,

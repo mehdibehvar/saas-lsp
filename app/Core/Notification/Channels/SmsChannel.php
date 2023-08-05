@@ -18,18 +18,18 @@ class SmsChannel
 
         $data = $notification->toSms($notifiable);
         $to = json_encode($data['to']);
-        $inputData = urlencode(json_encode($data['input_data']));
+        $inputData = urlencode(json_encode($data['input_data'] ?? []));
         $pattern = $data['pattern'];
 
-        try {
-            $service = $url."?username=$username&password=$password&from=$from&to=$to&input_data=$inputData&pattern_code=$pattern";
-            $response = Http::post($service)->json();
-
-            if (is_array($response)) {
-                SmsChannelExceptions::serviceNotWork();
-            }
-        } catch (Exception $e) {
-            SmsChannelExceptions::serviceNotWork();
-        }
+//        try {
+//            $service = $url."?username=$username&password=$password&from=$from&to=$to&input_data=$inputData&pattern_code=$pattern";
+//            $response = Http::post($service)->json();
+//
+//            if (is_array($response)) {
+//                SmsChannelExceptions::serviceNotWork();
+//            }
+//        } catch (Exception $e) {
+//            SmsChannelExceptions::serviceNotWork();
+//        }
     }
 }

@@ -1,0 +1,41 @@
+<div class="tab-content followups {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
+    <div class="card h-100 gap-0">
+        <div class="header d-block py-3">
+            <div class="row">
+                <div class="col-sm-6 d-flex align-items-center gap-2">
+                    <i class="icon si-clipboard-text-r"></i>
+                    <span>پرونده کاربر</span>
+                    <span class="text-secondary-30 d-none d-md-inline">/</span>
+                    <span
+                        class="badge-primary-light sm rounded">{{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}</span>
+                </div>
+                <div class="col-sm-6 d-flex justify-content-end">
+                    <label class="btn sm me-auto ms-2 btn-light-secondary">
+                        <input type="checkbox" class="switch show-all-task"
+                               onclick="toggleClass(this, '.other-task', 'd-none')">
+                        <span class="d-none d-md-inline">نمایش همه</span>
+                    </label>
+                    <button class="btn-primary sm"
+                            onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری
+                    </button>
+                </div>
+            </div>
+        </div>
+        @relativeInclude('_modal-followup-form')
+        <div class="pt-4 gap-0">
+            @if($task->description)
+                <div class="list-row-simple m-0 py-4 mb-4">
+                    <p class="t-text text-secondary-70 d-block">{{ $task->description }}</p>
+                </div>
+            @endif
+
+            @foreach($userFollowups->where('task_id', '=', $task->id) as $followup)
+                @relativeInclude('_modal-followup-item')
+            @endforeach
+
+            @foreach($userFollowups->where('task_id', '!=', $task->id) as $followup)
+                @relativeInclude('_modal-followup-item', ['notRelatedToTheTask' => true])
+            @endforeach
+        </div>
+    </div>
+</div>
