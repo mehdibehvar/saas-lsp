@@ -141,7 +141,7 @@ class ProductController extends Controller
     {
         $chapter = ProductItem::find($chapterId);
         $chapterItems = ProductItem::query()
-            ->with(['attachments'])
+            ->with(($request->get('with') ?? []))
             ->where('product_id', $product->id)
             ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
