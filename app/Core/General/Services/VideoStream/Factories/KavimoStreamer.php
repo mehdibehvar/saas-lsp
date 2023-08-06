@@ -4,6 +4,7 @@ namespace App\Core\General\Services\VideoStream\Factories;
 
 use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
 use App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO;
+use App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO;
 use Illuminate\Support\Facades\Http;
 
 class KavimoStreamer implements VideoStreamProviderInterface
@@ -122,10 +123,11 @@ class KavimoStreamer implements VideoStreamProviderInterface
 
         $result = $this->post('medias', $data);
 
-        if (!$this->succeed($result))
+        if (!$this->succeed($result) || !is_array($result->json()['response']))
             return [];
 
-        return $result->response;
+        $jsonData = KavimoVideoCollectionDTO::collection($result->json());
+        return $jsonData->getCollectionData();
     }
 
     public function getVideo(string $videoId)
@@ -133,13 +135,14 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('medias', ['media_id' => $videoId]);
         if (!$this->succeed($result))
             return null;
-        return $result->response[0];
+        $jsonData = KavimoVideoCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function createVideo(string $channelId, string $title, string $url, $payload = null)
     {
         $result = $this->post('remote/create', ["url" => $url, 'project_id' => $channelId, 'title' => $title]);
-        if (!$this->post($result))
+        if (!$this->succeed($result))
             return null;
         return $result->response->media_id;
     }

@@ -4,6 +4,7 @@ namespace App\Core\General\Services\VideoStream\Factories;
 
 use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
 use App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO;
+use App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO;
 use App\Core\General\Services\VideoStream\Resources\ArvanCloudStreamerResource;
 use Illuminate\Support\Facades\Http;
 
@@ -137,7 +138,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->get('channels/' . $channelId . '/videos' . $queryString);
         if (!$this->succeed($result))
             return [];
-        return $result->json();
+
+        $jsonData = ArvanCloudVideoCollectionDTO::collection($result->json());
+        return $jsonData->getCollectionData();
     }
 
     public function getVideo(string $videoId)
@@ -145,13 +148,15 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->get('videos/' . $videoId);
         if (!$this->succeed($result))
             return null;
-        return $result->json();
+
+        $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function createVideo(string $channelId, string $title, string $url, $payload = null)
     {
         $data['title'] = $title;
-        $data['url'] = $url;
+        $data['video_url'] = $url;
         if (!is_null($payload)) {
             $data = array_merge($data, $payload);
         }
@@ -159,7 +164,8 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->post('channels/' . $channelId . '/videos', $data);
         if (!$this->succeed($result))
             return null;
-        return $result->json();
+        $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function updateVideo(string $videoId, $title, $description = null)
@@ -171,7 +177,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->patch('videos/' . $videoId, $data);
         if (!$this->succeed($result))
             return null;
-        return $result->json();
+
+        $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function deleteVideo(string $videoId): bool

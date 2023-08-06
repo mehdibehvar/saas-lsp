@@ -57,9 +57,9 @@ class VideoStream
         return $this->streamer->getVideo($videoId);
     }
 
-    public function createVideo(string $channelId, string $title, array $payload = null)
+    public function createVideo(string $channelId, string $title, string $url, array $payload = null)
     {
-        return $this->streamer->createVideo($channelId, $title, $payload);
+        return $this->streamer->createVideo($channelId, $title,  $url, $payload);
     }
 
     public function updateVideo(string $videoId, string $title, string $description = null)
