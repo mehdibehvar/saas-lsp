@@ -91,7 +91,6 @@ class KavimoService
         return $result->response;
     }
 
-
     public static function upload_from_url($url, $project_id = null, $title = null)
     {
         $result = self::post('remote/create', ["url" => $url, 'project_id' => $project_id, 'title' => $title]);
@@ -125,7 +124,6 @@ class KavimoService
             return false;
         return true;
     }
-
 
     # utility methods for kavimo service
     public static function request($http_verb, $uri, $data = [])

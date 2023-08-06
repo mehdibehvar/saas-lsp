@@ -28,9 +28,9 @@ interface VideoStreamProviderInterface
 
     public function deleteChannel(string $channelId): bool;
 
-    public function createVideo(string $channelId, string $title, $payload = null);
+    public function createVideo(string $channelId, string $title, string $url, $payload = null);
 
-    public function getVideos(string $channelId);
+    public function getVideos(string $channelId,int $page = null, $perPage = null);
 
     public function getVideo(string $videoId);
 
