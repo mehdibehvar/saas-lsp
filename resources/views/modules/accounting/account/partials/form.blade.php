@@ -1,5 +1,6 @@
 @php($isMoienOrTafsili = in_array($node->type ?? ($currentType ?? null), [\App\Modules\Accounting\Enums\AccountType::Moein, \App\Modules\Accounting\Enums\AccountType::Tafsili]))
-<form method="POST" action="{{ $node ? route('accounting.account.update', $node->code) : route('accounting.account.store') }}"
+<form method="POST"
+      action="{{ $node ? route('accounting.account.update', $node->code) : route('accounting.account.store') }}"
       class="row pt-4" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\AccountType::Group) }}"
@@ -41,13 +42,19 @@
         <div class="input-group">
             <label style="min-width: auto;" for="side">بستانکار یا بدهکار</label>
             <select name="side" id="side" class="enter-tab">
-                <option value="">نامشخص</option>
+                <option value="">بدهکار/بستانکار</option>
                 @foreach(\App\Modules\Accounting\Enums\AccountSide::cases() as $side)
-                    <option {{ isset($node) && $node->side == $side ? 'selected' : '' }}
-                            value="{{ $side->value }}">{{ $side->toPersian() }}</option>
+                    <option
+                        {{ (isset($currentSide) && $currentSide == $side) || (isset($node) && $node->side == $side) ? 'selected' : '' }}
+                        value="{{ $side->value }}">{{ $side->toPersian() }}</option>
                 @endforeach
             </select>
         </div>
+    </div>
+
+    <div class="col-12">
+        <p>توضیحات</p>
+        <textarea rows="2" name="description" style="height: auto">{{ $node->description ?? '' }}</textarea>
     </div>
 
     <div class="col-12">

@@ -368,6 +368,24 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'bpm_editor']),
         ]);
 
+        Position::query()->firstOrCreate(['name_en' => 'slanderer'], [
+            'name_fa' => 'تنخواه گردان',
+            'name_en' => 'slanderer',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => $this->getRoleIds(['accounting_author', 'okb_author']),
+        ]);
+
+        Position::query()->firstOrCreate(['name_en' => 'employee'], [
+            'name_fa' => 'کارمند سازمان',
+            'name_en' => 'employee',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => $this->getRoleIds([]),
+        ]);
+
         Position::query()->firstOrCreate(['name_en' => 'user'], [
             'name_fa' => 'کاربر عادی',
             'name_en' => 'user',

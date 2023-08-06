@@ -29,6 +29,88 @@
         }
     </style>
     <script>
+        $(document).ready(function () {
+            $('#parent_id').select2({
+                ajax: {
+                    url: '{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.description1,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('.account_id').select2({
+                ajax: {
+                    url: '{{ route('accounting.account.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            let textData = [],
+                                code = item.code,
+                                title = item.title;
+
+                            while (item.parent_code) {
+                                item = item.parent
+                                textData.push(item.title)
+                            }
+                            textData.reverse();
+
+                            return {
+                                id: code,
+                                text: code + ': ' + textData.join(' > ') + ' > ' + title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    },
+                }
+            });
+
+            $('.related_entity').select2({
+                ajax: {
+                    url: '{{ route('accounting.document.getRelatedEntities') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            account: this[0].getAttribute('data-account'),
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    },
+                }
+            });
+        });
+
         function addRecord() {
             let lastRecord = $('form .records .record:last'),
                 id = lastRecord.find('.row_id').val();
@@ -78,6 +160,12 @@
             $('#balance span').text((parseInt(sumC) - sum).toLocaleString('en-US'));
             $('#balance span').trigger('change');
         }
+
+        $(document).on('change', '.account_id', function (e) {
+            let _this = $(this);
+
+            _this.parent().parent().parent().find('.related_entity').attr('data-account', _this.val()).attr('disabled', false)
+        });
 
         $(document).on('click', '.add-record', function (e) {
             e.preventDefault();
@@ -143,7 +231,7 @@
             updateSumDebtor();
         });
 
-        $(document).on('change', '#balance span', function (e) {
+        $(document).on('change', '#balance span', function () {
             let _this = $(this),
                 btn = $('#formSubmit');
 
@@ -154,7 +242,7 @@
             }
         });
 
-        $(document).on('change', 'input.row_id', function (e) {
+        $(document).on('change', 'input.row_id', function () {
             let _this = $(this),
                 id = _this.val(),
                 newName = 'records[' + id + ']',
