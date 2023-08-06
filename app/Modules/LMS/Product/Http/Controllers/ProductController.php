@@ -38,6 +38,7 @@ use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
@@ -92,8 +93,9 @@ class ProductController extends Controller
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
         $teachers = Employee::where('position_id', Position::where('name_en', 'teacher')->first()->id)->get();
+        $communites = Community::all();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers'));
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
     }
 
     public function importChapters(Request $request, Product $product)
