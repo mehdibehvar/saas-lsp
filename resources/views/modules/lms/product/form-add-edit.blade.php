@@ -66,13 +66,26 @@
                                     </div>
                                 </div>
 
-                                <div class="col-12 mb-4">
+                                <div class="col-6 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
                                         <select id="select-course-list" class="select2" name="pre_reqs[]"
                                                 multiple></select>
                                     </div>
                                 </div>
+                                @if(!is_null($communites))
+                                    <div class="col-6 mb-4">
+                                        <div class="input-group">
+                                            <label>جامعه</label>
+                                            <select name="community">
+                                                <option>انتخاب کنید ...</option>
+                                                @foreach($communites as $community)
+                                                    <option value="{{ $community->id }}">{{ $community->name_en }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endif
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های هدیه</label>

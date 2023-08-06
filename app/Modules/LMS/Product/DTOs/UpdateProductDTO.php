@@ -38,6 +38,7 @@ class UpdateProductDTO
     private int $saleDays;
     private int $cycleDays;
     private array $persoanIds;
+    private ?int $communityId;
 
     public static function fromRequest(array $data): self
     {
@@ -70,6 +71,7 @@ class UpdateProductDTO
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
+        $updateProduct->communityId = $data['community_id'] ?? null;
 
         !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
         !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
@@ -231,5 +233,10 @@ class UpdateProductDTO
     public function getPersonaIds(): array
     {
         return $this->persoanIds;
+    }
+
+    public function getCommunityId(): ?int
+    {
+        return $this->communityId;
     }
 }

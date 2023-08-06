@@ -123,6 +123,7 @@ class Product extends Model
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
             'persona_ids' => $productDTO->getPersonaIds(),
+            'community_id' => $productDTO->getCommunityId(),
         ]);
     }
 
