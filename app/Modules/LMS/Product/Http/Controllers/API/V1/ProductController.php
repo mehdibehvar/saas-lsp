@@ -479,7 +479,7 @@ class ProductController extends Controller
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
             'persona_ids' => $productInfo->getPersonaIds(),
-            'community_id' => $productDTO->getCommunityId(),
+            'community_id' => $productInfo->getCommunityId(),
         ]);
         return $product;
     }
