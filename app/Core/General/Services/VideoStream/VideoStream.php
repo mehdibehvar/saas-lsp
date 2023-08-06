@@ -27,14 +27,24 @@ class VideoStream
         return $this->streamer->getChannels($page, $perPage);
     }
 
+    public function getChannel($channelId)
+    {
+        return $this->streamer->getChannel($channelId);
+    }
+
     public function createChannel(string $name, string $description = null, array $payload = null)
     {
         return $this->streamer->createChannel($name, $description, $payload);
     }
 
-    public function createVideo(string $channelId, string $title,array $payload = null)
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
     {
-        return $this->streamer->createVideo($channelId, $title, $payload);
+        return $this->streamer->updateChannel($channelId, $name, $description, $payload);
+    }
+
+    public function deleteChannel($channelId): bool
+    {
+        return $this->streamer->deleteChannel($channelId);
     }
 
     public function getVideos(string $channelId)
@@ -47,4 +57,18 @@ class VideoStream
         return $this->streamer->getVideo($videoId);
     }
 
+    public function createVideo(string $channelId, string $title, array $payload = null)
+    {
+        return $this->streamer->createVideo($channelId, $title, $payload);
+    }
+
+    public function updateVideo(string $videoId, string $title, string $description = null)
+    {
+        return $this->streamer->updateVideo($videoId, $title, $description);
+    }
+
+    public function deleteVideo(string $videoId): bool
+    {
+        return $this->streamer->deleteVideo($videoId);
+    }
 }

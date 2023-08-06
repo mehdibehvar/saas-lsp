@@ -3,6 +3,8 @@
 namespace App\Core\General\Services\VideoStream\Factories;
 
 use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
+use App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO;
+use App\Core\General\Services\VideoStream\Resources\ArvanCloudStreamerResource;
 use Illuminate\Support\Facades\Http;
 
 class ArvanCloudStreamer implements VideoStreamProviderInterface
@@ -62,15 +64,19 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->get('channels' . $queryString);
         if (!$this->succeed($result))
             return null;
-        return $result->json();
+
+        $jsonData = ArvanCloudChannelCollectionDTO::collection($result->json());
+        return $jsonData->getCollectionData();
     }
 
     public function getChannel(string $channelId)
     {
-        $result = $this->post('channels/' . $channelId);
+        $result = $this->get('channels/' . $channelId);
         if (!$this->succeed($result))
             return null;
-        return $result->response[0];
+
+        $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function createChannel(string $name, string $description = null, array $payload = null)
@@ -86,15 +92,27 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         $result = $this->post('channels', $data);
         if (!$this->succeed($result))
             return null;
-        return $result->json();
+
+        $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
-    public function updateChannel(string $channelId, array $data)
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
     {
+        $data['title'] = $name;
+        if (!is_null($description)) {
+            $data['description'] = $description;
+        }
+        if (!is_null($payload)) {
+            $data = array_merge($data, $payload);
+        }
+
         $result = $this->patch('channels/' . $channelId, $data);
         if (!$this->succeed($result))
             return null;
-        return $result->response->updated_id;
+
+        $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function deleteChannel(string $channelId): bool
@@ -116,7 +134,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
             $data['per_page'] = $perPage;
         }
         $queryString .= http_build_query($data);
-        $result = $this->get('channels/' . $channelId . '/videos'.$queryString);
+        $result = $this->get('channels/' . $channelId . '/videos' . $queryString);
         if (!$this->succeed($result))
             return [];
         return $result->json();
@@ -150,7 +168,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         if (!is_null($description)) {
             $data['description'] = $description;
         }
-        $result = $this->patch('videos/' . $videoId,$data);
+        $result = $this->patch('videos/' . $videoId, $data);
         if (!$this->succeed($result))
             return null;
         return $result->json();
