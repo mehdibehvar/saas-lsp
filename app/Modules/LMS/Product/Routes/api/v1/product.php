@@ -15,6 +15,7 @@ Route::prefix('lms/product')->middleware('auth:sanctum')->name('api.lms.product.
     Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
     Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
     Route::get('{product:id}/chapter/{id}/stats', [ProductController::class, 'chapterStats']);
+    Route::get('{product:id}/just-chapters', [ProductController::class, 'justChapters']);
 });
 
 Route::prefix('lms/product')->name('api.lms.product.')->group(function () {

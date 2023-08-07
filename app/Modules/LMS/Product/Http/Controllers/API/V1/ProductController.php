@@ -8,6 +8,7 @@ use App\Core\General\Utilities\Paginator;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
@@ -137,6 +138,49 @@ class ProductController extends Controller
         ]);
 
         return JsonResponse::success('', $this->productRichCollector->result('chapters'));
+    }
+
+    public function justChapters(Request $request, Product $product)
+    {
+        $userId = UserService::userId();
+        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+
+        $chapters = $product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get()
+            ->each(function ($chapter) use ($enrollment, $userId) {
+                $itemsCount = ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->count();
+
+                $itemsIds = ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->pluck('id')
+                    ->toArray();
+
+                $enrollmentLogsCount = EnrollmentLog::query()
+                    ->where('enrollment_id', $enrollment->id)
+                    ->where('user_id', $userId)
+                    ->whereIn('product_item_id', $itemsIds)
+                    ->count();
+
+                $chapter->first_item = ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->first();
+
+                $chapter->progress_percent = PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount);
+            });
+
+        return JsonResponse::success('', $chapters->toArray());
     }
 
     public function chapter(Request $request, Product $product, $chapterId)
