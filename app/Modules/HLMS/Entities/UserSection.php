@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read integer $id
@@ -22,10 +23,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array $payload
  * @property string $ip
  *
- * @property \Illuminate\Support\Carbon $completed_at
- * @property \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Carbon $visited_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $completed_at
+ * @property Carbon $deleted_at
+ * @property Carbon $visited_at
+ * @property Carbon $updated_at
  *
  * @property-read Course $course
  * @property-read User $user

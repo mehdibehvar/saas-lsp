@@ -15806,9 +15806,6 @@ a.badge-message:hover {
   margin-bottom: calc(var(--base-gutter) * 0.75);
   border-radius: calc(var(--base-radius) / 2);
 }
-.list-row:last-of-type {
-  margin-bottom: 0;
-}
 
 .list-row-simple {
   background: var(--list-row-simple-bg);

@@ -222,7 +222,7 @@ class ProductRichCollector
             ->count();
 
         $this->data['chapter_stats'] = [
-            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs, count($chapterItems))
+            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs, count($chapterItems)),
         ];
     }
 
@@ -232,7 +232,7 @@ class ProductRichCollector
         $with = [];
         if (isset($data['with']) and is_array($data['with'])) {
             $with = $data['with'];
-        } elseif(isset($data['with']) and is_string($data['with'])){
+        } elseif (isset($data['with']) and is_string($data['with'])) {
             $with = json_decode($data['with'], true) ?? [];
         }
 
