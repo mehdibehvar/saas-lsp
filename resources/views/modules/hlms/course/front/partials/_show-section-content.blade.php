@@ -93,7 +93,7 @@
 
                 $('.end-section').remove();
                 $('#lesson_sections').append(response.html);
-                $('.section-chapters .accordion.expanded a.active > small.info .si-record-r:first')
+                $('.section-chapters .accordion.expanded .active > small.info .si-record-r:first')
                     .removeClass('si-record-r').addClass('si-record')
             }
         </script>
