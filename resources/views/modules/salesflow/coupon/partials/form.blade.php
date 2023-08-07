@@ -1,12 +1,14 @@
-<form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
+<form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+      class="row" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="source" value="{{ $source ?? null }}">
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
-            <label for="label">کدتخفیف</label>
-            <input type="text" name="label" id="label"
+            <label for="label">
+                <span>کدتخفیف</span>
+                <i class="si-refresh-cw-r me-auto reload-coupon-code" style="cursor: pointer"></i>
+            </label>
+            <input type="text" name="label" id="label" class="ltr"
                    value="{{ $coupon->label ?? \App\Modules\SalesFlow\Cart\Entities\Coupon::newLabel() }}">
         </div>
     </div>

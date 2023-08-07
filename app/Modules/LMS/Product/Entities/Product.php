@@ -544,6 +544,11 @@ class Product extends Model
         return $meta['color'] ?? '';
     }
 
+    public function getIconAttribute()
+    {
+        return $this->payload['icon_single_color'] ?? asset('img/lms/default-icon.svg');
+    }
+
     public function setIconSingleColorAttribute($value)
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];

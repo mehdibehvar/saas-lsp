@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -33,8 +34,8 @@ use Illuminate\Support\Facades\DB;
  * @property array $teachers
  * @property array $payload
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read User $creator
  * @property-read Collection|Module[] $modules
@@ -82,6 +83,11 @@ class Course extends Model
             'modules.hlms.course.partials._course-content',
             compact('course', 'currentModuleId', 'currentLessonId', 'currentSectionId')
         );
+    }
+
+    public function getIconAttribute()
+    {
+        return $this->payload['icon_single_color'] ?? asset('img/hlms/default-icon.svg');
     }
 
     public function getTotalSectionsCount()

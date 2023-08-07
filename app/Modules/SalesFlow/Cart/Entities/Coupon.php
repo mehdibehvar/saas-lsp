@@ -73,6 +73,40 @@ class Coupon extends Model
         return strtolower(Str::random(8));
     }
 
+    public static function storeCoupon(array $data, int $creator, ?Coupon $coupon)
+    {
+        $coupon = $coupon ?? new self();
+        $coupon->creator_id = $user->id;
+        $coupon->label = strtolower($data['label']);
+        $coupon->type = $data['type'];
+        $coupon->value = $data['value'];
+        $coupon->capacity = $data['capacity'];
+        $coupon->available_count = $data['capacity'];
+        $coupon->min_cart_price = $data['min_cart_price'];
+        $coupon->expires_at = $data['expires_at'];
+        $coupon->applicable_users = $data['applicable_users'] ?? null;
+        $coupon->applicable_entities = self::separateEntities($data['applicable_entities'] ?? null);
+        $coupon->must_have_entities = self::separateEntities($data['must_have_entities'] ?? null);
+        $coupon->apply_separately_to_all = isset($data['apply_separately_to_all']);
+        $coupon->source = $data['source'] ?? null;
+        $coupon->save();
+    }
+
+    private static function separateEntities(?array $data)
+    {
+        if (!$data) {
+            return;
+        }
+
+        $result = [];
+        foreach ($data as $entity) {
+            [$entityType, $entityId] = explode(',', $entity);
+            $result[$entityType][] = $entityId;
+        }
+
+        return $result;
+    }
+
     public function isActive()
     {
         return (! $this->expires_at || $this->expires_at > now()) && $this->available_count > 0;

@@ -45,4 +45,64 @@
         }
         reloadBtn.trigger("click");
     }
+
+    $('.fa-number').each(function (index, elm) {
+        $(elm).text(toFaNumber($(elm).text()))
+    });
+
+    $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+        let name = '{{ $task->full_name }}',
+            map = {
+            'ا': 'a',
+            'آ': 'a',
+            'ب': 'b',
+            'پ': 'p',
+            'ت': 't',
+            'ث': 's',
+            'ح': 'h',
+            'ج': 'j',
+            'چ': 'ch',
+            'خ': 'kh',
+            'د': 'd',
+            'ذ': 'z',
+            'ض': 'z',
+            'ر': 'r',
+            'ز': 'z',
+            'ژ': 'zh',
+            'س': 's',
+            'ش': 'sh',
+            'ص': 's',
+            'ض': 'z',
+            'ط': 't',
+            'ظ': 'z',
+            'ع': 'a',
+            'غ': 'gh',
+            'ف': 'f',
+            'ک': 'k',
+            'گ': 'g',
+            'ل': 'l',
+            'م': 'm',
+            'ن': 'n',
+            'و': 'v',
+            'ه': 'h',
+            'ی': 'i',
+            'ي': 'i',
+        },
+            i = 0,
+            fName = '';
+
+        name = name.replace(' ', '')
+        for(i;i < name.length;i++) {
+            if(i != 0 && name[i] == 'و') {
+                fName += 'o';
+                continue;
+            }
+            if(name[i] != undefined) {
+                fName += map[name[i]];
+            }
+        }
+
+        $(elm).val(fName + generateRandomNumber(10, 99) + generateRandomString(4, true))
+    })
 </script>
+
