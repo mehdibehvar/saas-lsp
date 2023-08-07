@@ -177,7 +177,7 @@ class ProductController extends Controller
         $channels = [];
         if (empty($product->stream_id)) {
             $videoStreamService = new VideoStream();
-            $channels = $videoStreamService->getChannels(perPage: 50)['data'];
+            $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
         return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode', 'channels'));
     }
