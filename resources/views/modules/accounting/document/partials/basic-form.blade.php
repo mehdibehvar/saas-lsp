@@ -60,13 +60,13 @@
                         <table class="records item-padding">
                             <thead>
                             <tr>
-                                <th style="min-width: 50px">ردیف</th>
+                                <th style="width: 20px;padding: 0">#</th>
                                 <th style="min-width: 160px">حساب</th>
                                 <th style="min-width: 160px">مرتبط با</th>
-                                <th style="min-width: 300px">شرح</th>
-                                <th style="min-width: 190px">بدهکار</th>
-                                <th style="min-width: 190px">بستانکار</th>
-                                <th style="min-width: 80px"></th>
+                                <th style="width: 150px">شرح</th>
+                                <th style="width: 150px">بدهکار</th>
+                                <th style="width: 150px">بستانکار</th>
+                                <th style="width: 30px"></th>
                             </tr>
                             </thead>
                             <tbody>

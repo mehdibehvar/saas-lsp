@@ -28,18 +28,27 @@
                 <div class="col-12">
                     <textarea name="result" rows="2" placeholder="توضیح ..."></textarea>
                 </div>
-              <div class="col-12">
-                  <div class="row d-flex align-items-center">
-                      <div class="col-lg-6 col-12">
-                          <div class="input-group">
-                              <label>پیگیری بعدی</label>
-                              <input type="text" class="sm datepicker-end ltr" name="next_followup_date">
-                          </div>
-                      </div>
-                  </div>
-              </div>
                 <div class="col-12">
-                    <button type="submit" class="btn-success px-5 float-start w-md-fit">ارسال</button>
+                    <div class="row d-flex align-items-center">
+                        <div class="col-lg-6 col-12">
+                            <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
+                            <div
+                                class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
+                                @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
+                                    <input type="radio" name="success_probability" class="radio-image"
+                                           value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
+                                           style="background-image: url({{ $case->toImage() }}) !important;">
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-8">
+                            <input type="text" class="sm datepicker-end ltr" name="next_followup_date"
+                                   placeholder="تاریخ پیگیری بعدی"/>
+                        </div>
+                        <div class="col-lg-2 col-4">
+                            <button class="btn-success sm w-100">ارجاع</button>
+                        </div>
+                    </div>
                 </div>
             </form>
         </div>

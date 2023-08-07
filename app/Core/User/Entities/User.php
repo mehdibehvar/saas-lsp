@@ -18,6 +18,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
@@ -83,6 +84,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read string $aff_id
  * @property-read string $avatar
  * @property-read string $avatar_url
+ * @property-read Collection|Enrollment[] $enrollments
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {

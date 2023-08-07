@@ -1,5 +1,5 @@
 <ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
-    data-tooltip="
+    title="
     تاریخ ایجاد تسک: {{ verta($task->created_at)->format('%d %B Y') }}
     \
     ایجاد کننده تسک: {{ $task->creator->display_name }}
@@ -16,7 +16,7 @@
         <div class="avatar-info xxl">
             <img class="avatar ms-2" alt="{{ $task->full_name }}"
                  src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}">
-            @php($lastFollowup = $userFollowups->where('task_id', '=', $task->id)->whereNotNull('success_probability')->sortByDesc('created_at')->first())
+            @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
             @if($lastFollowup && $lastFollowup->success_probability)
                 <div title="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
@@ -24,7 +24,7 @@
         </div>
         <span class="title lg d-flex flex-column">
             <span>{{ $task->full_name }}</span>
-            <small class="subtitle pt-1">{{ $task->getEntityTitle() }}</small>
+            <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16 fa-number">{{ $task->mobile }}</a>
         </span>
     </li>
     <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
@@ -37,7 +37,7 @@
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
         <i class="si-credit-card-r"></i>
-        <span class="title">خریدهای کاربر</span>
+        <span class="title">خریدها و اقدامات کاربر</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}">
         <i class="si-procent-circle-r"></i>

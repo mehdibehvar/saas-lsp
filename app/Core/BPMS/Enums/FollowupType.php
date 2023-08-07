@@ -17,17 +17,17 @@ enum FollowupType: string
             self::Refer => 'ارجاع',
             self::Coupon => 'کدتخفیف',
             self::AutoAction => 'ثبت سیستمی',
-            self::Notice => 'اطلاع رسانی',
+            self::Notice => 'ارسال پیام',
         };
     }
 
     public function toClass()
     {
         return match ($this) {
-          self::Followup => 'si-shuffle-r',
-          self::Refer => 'si-user-arrow-bl-r',
+          self::Followup => 'si-call-calling-r',
+          self::Refer => 'si-user-arrow-tr-r',
           self::Coupon => 'si-procent-circle-r',
-          self::AutoAction => 'si-processor',
+          self::AutoAction => 'si-processor-r',
           self::Notice => 'si-comment-text-r',
         };
     }

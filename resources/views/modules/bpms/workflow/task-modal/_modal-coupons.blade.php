@@ -4,17 +4,17 @@
             <i class="icon si-procent-circle-r"></i>
             <span class="title">صدور کد تخفیف</span>
             <button onclick="toggleClass(this, '.coupon-form', 'd-none')"
-                    class="btn-primary sm me-auto">کدتخفیف جدید
+                    class="btn-primary sm me-auto">ایجاد کد تخفیف برای {{ $task->full_name }}
             </button>
         </div>
 
         <div class="list-row-simple bg-white m-0">
             <div class="row">
-                @relativeInclude('_modal-coupon-form')
+                @relativeInclude('_modal-coupon-form', ['coupon' => null])
 
                 @if($taskRelatedCoupons->count() > 0)
                     @foreach($taskRelatedCoupons as $coupon)
-                        @include('modules.salesflow.coupon.partials._coupon-item', ['afterSuccess' => 'closure', 'actionData' => 'data-fn=reloadCurrentTask data-tab=coupons', 'source' => "task:$task->id"])
+                        @relativeInclude('_modal-coupon-item')
                     @endforeach
                 @else
                     <p>موردی یافت نشد!</p>

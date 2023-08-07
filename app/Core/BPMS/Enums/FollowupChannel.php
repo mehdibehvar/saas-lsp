@@ -32,7 +32,7 @@ enum FollowupChannel: string
             self::Whatsapp => 'واتساپ',
             self::Telegram => 'تلگرام',
             self::Instagram => 'اینستاگرام',
-            self::Sms => 'اس ام اس',
+            self::Sms => 'پیامک',
             self::Email => 'ایمیل',
             self::Face2Face => 'چهره به چهره',
         };

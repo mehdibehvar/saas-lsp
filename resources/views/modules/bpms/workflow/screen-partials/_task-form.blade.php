@@ -3,13 +3,48 @@
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
 
-    <div class="col-lg-6 col-12">
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>کاربر</label>
+            <select name="user" class="user" data-jsc="ajax-request-onChange"
+                    data-after-success="replace" data-target=".task-form-wrapper"
+                    data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
+                @if(isset($task) && $task->user_id)
+                    <option value="{{ $task->user_id }}">{{ $task->user->display_name }}</option>
+                @elseif(isset($user) && $user->id)
+                    <option value="{{ $user->id }}">{{ $user->display_name }}</option>
+                @endif
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>نام</label>
+            <input type="text" name="full_name" value="{{ $user->display_name ?? ($task->full_name ?? '') }}">
+        </div>
+    </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>موبایل</label>
+            <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($task->mobile ?? '') }}">
+        </div>
+    </div>
+    @if(setting('crm_has_email_feiled', false))
+        <div class="col-lg-4 col-12">
+            <div class="input-group">
+                <label>ایمیل</label>
+                <input type="text" class="ltr" name="email" value="{{ $user->email ?? ($task->email ?? '') }}">
+            </div>
+        </div>
+    @endif
+
+    <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>مربوط به</label>
             <select name="related_to" class="related_to" required>
                 @if(isset($task) && $task->entity)
                     <option value="{{ $task->entity->getMorphClass().','.$task->entity->id }}"
-                        >{{ $task->entity->title ?? $task->entity->name_fa ?? $task->entity->title_fa }}</option>
+                    >{{ $task->entity->title ?? $task->entity->name_fa ?? $task->entity->title_fa }}</option>
                 @endif
             </select>
             <input type="hidden" name="entity_type" value="{{ isset($task) ? $task->entity_type : '' }}">
@@ -17,7 +52,7 @@
         </div>
     </div>
 
-    <div class="col-lg-6 col-12">
+    <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="owner">
@@ -30,22 +65,11 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label>نام کاربر</label>
-            <input type="text" name="full_name" value="{{ $task->full_name ?? '' }}">
-        </div>
-    </div>
-    <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label>شماره تماس کاربر</label>
-            <input type="text" name="mobile" value="{{ $task->mobile ?? '' }}">
-        </div>
-    </div>
-    <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label>ایمیل کاربر</label>
-            <input type="text" name="email" value="{{ $task->email ?? '' }}">
+    <div class="col-12">
+        <div class="col-12">
+            <p>توضیحات</p>
+            <textarea name="description" rows="2" style="height: auto"
+                      class="">{!! $task->description ?? '' !!}</textarea>
         </div>
     </div>
 
@@ -80,15 +104,6 @@
     </div>
 
     <div class="col-12">
-        <div class="col-12">
-            <p>توضیحات</p>
-            <textarea name="description" rows="2" style="height: auto"
-                      class="">{!! $task->description ?? '' !!}</textarea>
-        </div>
-
-    </div>
-
-    <div class="col-12">
         <div class="line-separator first p-0 mt-0"></div>
     </div>
 
@@ -102,3 +117,53 @@
         </button>
     </div>
 </form>
+
+<script>
+    $(document).ready(function () {
+        $('.owner, .user').select2({
+            ajax: {
+                url: '/api/v1/users',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    let results = data.data.data.map(item => {
+                        return {
+                            id: item.id,
+                            text: item.display_name,
+                        };
+                    });
+                    return {
+                        results: results,
+                    };
+                }
+            }
+        });
+
+        $('.related_to').select2({
+            ajax: {
+                url: '{{ route('getAvailableForPurchase') }}',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    let results = data.data.data.map(item => {
+                        return {
+                            id: item.table + ',' + item.id,
+                            text: item.table_fa + ' > ' + item.title,
+                        };
+                    });
+                    return {
+                        results: results,
+                    };
+                }
+            }
+        });
+    });
+</script>

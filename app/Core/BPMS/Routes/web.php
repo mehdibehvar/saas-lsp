@@ -22,11 +22,15 @@ Route::prefix('core/bpms/workflow')
             ->can('screen', 'workflow')
             ->name('screen');
 
-        Route::post('{workflow:id}/task/add', [WorkflowScreenController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/update-form', [WorkflowScreenController::class, 'updateForm'])
+            ->can('create', Task::class.',workflow')
+            ->name('task.updateForm');
+
+        Route::post('{workflow:id}/task/add', [WorkflowScreenController::class, 'createOrUpdateTask'])
             ->can('create', Task::class.',workflow')
             ->name('task.store');
 
-        Route::post('{workflow:id}/task/{task:id}/edit', [WorkflowScreenController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/{task:id}/edit', [WorkflowScreenController::class, 'createOrUpdateTask'])
             ->can('update', Task::class.',workflow,task')
             ->name('task.update');
 
@@ -34,13 +38,17 @@ Route::prefix('core/bpms/workflow')
             ->can('screen', 'workflow')
             ->name('getTaskModal');
 
-        Route::post('{task:id}/followup/add', [FollowupController::class, 'createOrUpdate'])
+        Route::post('{task:id}/followup/add', [FollowupController::class, 'storeFollowup'])
             ->can('create', Followup::class.',task')
             ->name('followup.store');
 
         Route::post('{task:id}/followup/refer', [FollowupController::class, 'refer'])
             ->can('refer', Followup::class.',task')
             ->name('followup.refer');
+
+        Route::post('{task:id}/followup/coupon', [FollowupController::class, 'coupon'])
+            ->can('coupon', Followup::class.',task')
+            ->name('followup.coupon');
 
         Route::post('{task:id}/followup/send-message', [FollowupController::class, 'sendMessage'])
             ->can('sendMessage', Followup::class.',task')

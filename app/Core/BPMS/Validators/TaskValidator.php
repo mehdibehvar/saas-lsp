@@ -19,9 +19,16 @@ class TaskValidator extends EntityValidator
             'entity_type' => 'required|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
             'entity_id' => "required|numeric|exists:$entityType,id",
             'full_name' => 'required|string|max:128',
-            'mobile' => 'required|string|max:16',
-            'email' => 'required|email|max:255',
+            'mobile' => ['required','string','max:16', 'regex:/09[\d]{9}/'],
+            'email' => 'nullable|email|max:255',
             'variable_values' => 'nullable|array',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'mobile.regex' => 'موبایل وارد شده معتبر نمی باشد. (حتما با صفر شروع شود)'
         ];
     }
 }

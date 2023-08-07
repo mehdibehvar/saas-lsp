@@ -51,7 +51,7 @@ class DocumentController
 
     public function edit(AccountingDocument $accountingDocument)
     {
-        $accountingDocument->load('records', 'records.account', 'records.entity');
+        $accountingDocument->load('records', 'records.account', 'records.account.parent', 'records.entity');
 
         return WebResponse::view(
             'modules.accounting.document.form',
@@ -87,6 +87,7 @@ class DocumentController
                 continue;
             }
             unset($record['related_entity']);
+            unset($record['related_id']);
             $record['document_id'] = $accountingDocument->id;
             $records[] = $record;
         }
