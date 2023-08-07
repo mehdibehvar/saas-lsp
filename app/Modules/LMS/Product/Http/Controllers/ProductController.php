@@ -407,7 +407,7 @@ class ProductController extends Controller
     public function importItems(Request $request, Product $product)
     {
         $videoStreamService = new VideoStream();
-        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'))['data'];
+        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'), perPage: 500)['data'];
 
         $parent = ProductItem::create([
             'product_id' => $product->id,

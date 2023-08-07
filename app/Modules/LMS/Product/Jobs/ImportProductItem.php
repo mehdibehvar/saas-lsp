@@ -42,7 +42,6 @@ class ImportProductItem implements ShouldQueue
         $videoTitle = str_replace(['-480p', '-720p', '-1080p', '.mp4'], '', $this->video['title']);
         $this->productItem = ProductItem::create([
             'product_id' => $this->product->id,
-            'parent_id' => $this->parent->id,
             'type' => ProductItemType::Video,
             'title' => $videoTitle,
             'order' => $this->order,
@@ -50,14 +49,13 @@ class ImportProductItem implements ShouldQueue
             'created_at' => now(),
             'updated_at' => now()
         ]);
-        
+
         $this->productItem->attachments()->create([
-            'title' => sprintf('ویدیوی جلسه %s برای دوره %s', $videoTitle, $this->product->title),
+            'title' => sprintf('ویدیوی اصلی برای %s برای دوره %s', $videoTitle, $this->product->title),
             'stream_service' => config('services.video_streaming.provider'),
             'stream_id' => $this->video['id'],
-            'url' => $this->video['video_url'],
-            'duration' => $this->video['file_info']['general']['duration'],
-            'size' => $this->video['file_info']['general']['size'],
+            'url' => $this->video['download_url'],
+            'duration' => $this->video['duration'],
             'type' => AttachmentType::MAIN_VIDEO,
             'created_by' => auth()->id(),
             'created_at' => now(),
