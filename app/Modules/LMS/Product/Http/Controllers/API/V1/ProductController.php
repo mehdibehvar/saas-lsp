@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
 use App\Core\General\Utilities\PercentageCalculation;
@@ -21,6 +22,7 @@ use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -153,7 +155,10 @@ class ProductController extends Controller
         }
 
         $chapterItems->each(function ($item) {
-            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;;
+            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
+
+            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+            $mainVideo['full_url'] =  Storage::url($mainVideo->url);
         });
 
         $chapter['items'] = $chapterItems->toArray();
