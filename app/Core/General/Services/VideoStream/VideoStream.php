@@ -47,9 +47,9 @@ class VideoStream
         return $this->streamer->deleteChannel($channelId);
     }
 
-    public function getVideos(string $channelId)
+    public function getVideos(string $channelId, int $page = null, $perPage = null)
     {
-        return $this->streamer->getVideos($channelId);
+        return $this->streamer->getVideos($channelId,$page, $perPage);
     }
 
     public function getVideo(string $videoId)
@@ -59,7 +59,7 @@ class VideoStream
 
     public function createVideo(string $channelId, string $title, string $url, array $payload = null)
     {
-        return $this->streamer->createVideo($channelId, $title,  $url, $payload);
+        return $this->streamer->createVideo($channelId, $title, $url, $payload);
     }
 
     public function updateVideo(string $videoId, string $title, string $description = null)
