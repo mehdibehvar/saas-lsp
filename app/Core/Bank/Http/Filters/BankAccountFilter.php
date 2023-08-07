@@ -15,11 +15,7 @@ class BankAccountFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->where(function (Builder $query) use ($searchKey) {
-            $query->where('card_number', 'LIKE', "%$searchKey%")
-                ->orWhere('sheba_number', 'LIKE', "%$searchKey%")
-                ->orWhere('account_number', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }

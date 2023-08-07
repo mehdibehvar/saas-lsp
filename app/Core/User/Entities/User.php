@@ -18,6 +18,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -168,9 +169,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return Str::random(6);
     }
 
-    public static function getForSelect()
+    public static function getForSelect(?string $searchKey = null)
     {
-        return self::query()->select('id', 'email', 'display_name')->get()->toArray();
+        return self::query()
+            ->search($searchKey)
+            ->select('id', 'email', 'display_name')
+            ->paginate(config('pagination.default_per_page'))->toArray();
     }
 
     public static function generateCodeWithId(int $id)
@@ -224,6 +228,21 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function scopeAdmins($query)
     {
         return $query->whereJsonContains('roles', 'admin');
+    }
+
+    public function scopeSearch($query, ?string $searchKey = null)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('mobile', 'like', "%$searchKey%")
+                    ->orWhere('email', 'like', "%$searchKey%")
+                    ->orWhere('display_name', 'like', "%$searchKey%")
+                    ->orWhere('real_name', 'like', "%$searchKey%")
+                    ->orWhere('slug', 'like', "%$searchKey%")
+                    ->orWhere('city', 'like', "%$searchKey%");
+            });
+        });
     }
 
     /*Relations*/

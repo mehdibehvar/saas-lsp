@@ -72,7 +72,6 @@ class Product extends Model
         'pre_reqs' => 'array',
         'status' => ProductStatus::class,
         'type' => ProductType::class,
-//        'access_type' => ProductAccessType::class,
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
@@ -123,6 +122,7 @@ class Product extends Model
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
             'persona_ids' => $productDTO->getPersonaIds(),
+            'community_id' => $productDTO->getCommunityId(),
         ]);
     }
 
@@ -150,6 +150,15 @@ class Product extends Model
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
             ->where('starts_at', '>', Carbon::now()->subHours(2))
             ->first();
+    }
+
+    public static function getForSelect(?string $searchKey = null)
+    {
+        return self::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('title', 'LIKE', "%$searchKey%");
+            })->get(['title', 'id'])->toArray();
     }
 
     /*Functions*/

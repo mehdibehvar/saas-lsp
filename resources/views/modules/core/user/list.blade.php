@@ -40,12 +40,11 @@
                                 <div class="list-col">
                                     <span class="title">{{ $user->real_name }}</span>
                                     <span class="subtitle">{{ $user->display_name }}</span>
-                                    <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
                                 </div>
                                 <div class="separator"></div>
                                 <div class="list-col">
-                                    <span class="title">نقش کاربری:</span>
-                                    <small class="subtitle">{{ $user->position?->name_fa }}</small>
+                                    <span class="title">{{ $user->position?->name_fa }}</span>
+                                    <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
                                 </div>
                                 <div class="list-col">
                                     <span class="title">{{ $user->mobile }}</span>

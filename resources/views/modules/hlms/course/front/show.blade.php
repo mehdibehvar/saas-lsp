@@ -70,9 +70,9 @@
     <script>
         $(document).ready(function () {
             $('p').each(function () {
-                const $this = $(this);
-                if ($this.html().replace(/\s|&nbsp;/g, '').length === 0)
-                    $this.remove();
+                const _this = $(this);
+                if (_this.html().replace(/\s|&nbsp;/g, '').length === 0)
+                    _this.remove();
             });
         });
     </script>

@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -24,12 +25,13 @@ use Illuminate\Support\Str;
  * @property boolean $is_active
  * @property boolean $is_published
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read Module $module
  * @property-read User $creator
  * @property-read Collection|Section[] $sections
+ * @property-read Collection|UserSection[] $logs
  */
 class Lesson extends Model
 {
@@ -104,5 +106,10 @@ class Lesson extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(UserSection::class, 'lesson_id');
     }
 }
