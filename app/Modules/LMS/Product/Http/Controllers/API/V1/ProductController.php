@@ -158,7 +158,14 @@ class ProductController extends Controller
             $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
 
             $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-            $mainVideo['full_url'] =  Storage::url($mainVideo->url);
+            $mainVideo['full_url'] = Storage::url($mainVideo->url);
+            $item->main_video = $mainVideo;
+
+            $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
+
+            foreach ($otherAttachments as $attachment) {
+                $attachment['full_url'] = Storage::url($attachment->url);
+            }
         });
 
         $chapter['items'] = $chapterItems->toArray();
