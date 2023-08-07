@@ -42,6 +42,7 @@ class ImportProductItem implements ShouldQueue
         $videoTitle = str_replace(['-480p', '-720p', '-1080p', '.mp4'], '', $this->video['title']);
         $this->productItem = ProductItem::create([
             'product_id' => $this->product->id,
+            'parent_id' => $this->parent->id,
             'type' => ProductItemType::Video,
             'title' => $videoTitle,
             'order' => $this->order,
@@ -56,6 +57,7 @@ class ImportProductItem implements ShouldQueue
             'stream_id' => $this->video['id'],
             'url' => $this->video['download_url'],
             'duration' => $this->video['duration'],
+            'size' => $this->video['size'] ?? 0,
             'type' => AttachmentType::MAIN_VIDEO,
             'created_by' => auth()->id(),
             'created_at' => now(),
