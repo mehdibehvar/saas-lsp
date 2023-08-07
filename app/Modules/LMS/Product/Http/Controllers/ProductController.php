@@ -415,6 +415,7 @@ class ProductController extends Controller
             'title' => sprintf('جلسات دوره %s', $product->title),
             'order' => 0,
             'creator_id' => auth()->id(),
+            'published_at' => now(),
             'created_at' => now(),
             'updated_at' => now()
         ]);

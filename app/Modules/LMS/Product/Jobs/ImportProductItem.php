@@ -47,6 +47,7 @@ class ImportProductItem implements ShouldQueue
             'title' => $videoTitle,
             'order' => $this->order,
             'creator_id' => auth()->id(),
+            'published_at' => now(),
             'created_at' => now(),
             'updated_at' => now()
         ]);
