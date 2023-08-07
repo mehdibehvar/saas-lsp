@@ -82,6 +82,7 @@ class ArvanCloudVideoCollectionDTO
                 'channel_title' => $data['channel']['title'],
                 'download_url' => $data['video_url'],
                 'player_url' => $data['player_url'],
+                'duration' => $data['file_info']['general']['duration'] ?? null,
             ];
         })->toArray();
     }
@@ -95,6 +96,7 @@ class ArvanCloudVideoCollectionDTO
             'channel_title' => $this->video['channel']['title'],
             'download_url' => $this->video['video_url'],
             'player_url' => $this->video['player_url'],
+            'duration' => $this->video['file_info']['general']['duration'] ?? null,
         ];
     }
 
