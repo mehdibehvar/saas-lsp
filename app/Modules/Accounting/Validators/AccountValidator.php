@@ -22,6 +22,7 @@ class AccountValidator extends EntityValidator
             'parent_code' => 'nullable|exists:accounting_accounts,code',
             'title' => 'required|string|max:256',
             'editable' => 'nullable|in:on',
+            'description' => 'nullable|string',
             'type' => 'required|in:'.implode(',', array_column(AccountType::cases(), 'value')),
             'side' => 'nullable|in:'.implode(',', array_column(AccountSide::cases(), 'value')),
             'account_related_entity' => 'nullable|in:'.implode(',', array_column(AccountRelatedEntity::cases(), 'value')),

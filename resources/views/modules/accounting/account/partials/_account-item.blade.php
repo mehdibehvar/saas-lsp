@@ -3,9 +3,10 @@
         <div class="content {{ $account->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col lg">
-                <span class="title fw-700">
-                    <span class="badge-message after-none ms-2">{{ $account->code }}</span>
-                    {{ $account->title }}</span>
+                    <div class="title fw-700">
+                        <span class="badge-message after-none ms-2">{{ $account->code }}</span>
+                        <span>{{ $account->title }}</span>
+                    </div>
                 </div>
                 <i class="separator si-chart-bar-r"></i>
                 <div class="list-col sm">
@@ -39,7 +40,8 @@
                 'node' => null,
                 'currentType' => $account->type->getSubType(),
                 'currentCode' => $account->newCode(),
-                'parentCode' => $account->code
+                'parentCode' => $account->code,
+                'currentSide' => $account->side,
                 ])
             </div>
         @endif

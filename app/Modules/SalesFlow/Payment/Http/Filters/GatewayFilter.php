@@ -15,12 +15,7 @@ class GatewayFilter extends EntityFilter
 
     public function search($searchKey): self
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', '=', $searchKey)
-                ->orWhere('name_en', 'LIKE', "%$searchKey%")
-                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }

@@ -152,6 +152,15 @@ class Product extends Model
             ->first();
     }
 
+    public static function getForSelect(?string $searchKey = null)
+    {
+        return self::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('title', 'LIKE', "%$searchKey%");
+            })->get(['title', 'id'])->toArray();
+    }
+
     /*Functions*/
     public function scopeCourses($query)
     {

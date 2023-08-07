@@ -33,14 +33,7 @@
                     </div>
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
-                    <select name="parent_id" id="parent_id" class="sm select2">
-                        <option value="">شماره عطف (سند مادر)</option>
-                        @foreach($documents as $parent)
-                            <option value="{{ $parent['id'] }}"
-                                {{ isset($accountingDocument) && $accountingDocument->parent_id == $parent['id'] ? 'selected' : '' }}>{{ $parent['doc_id'] }}
-                                . {{ $parent['description1'] }}</option>
-                        @endforeach
-                    </select>
+                    <select name="parent_id" id="parent_id" class="sm select2"></select>
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
                     <input type="text" name="paid_at" placeholder="تاریخ پرداخت" class="datepicker pdp-el"
@@ -50,7 +43,7 @@
                     <input type="text" placeholder="توضیحات" name="description1" value="{{ $accountingDocument->description1 ?? '' }}">
                 </div>
                 <div class="col-xxl-6 col-md-6">
-                    <input type="text" placeholder="توضیحات دوم" name="description2" value="{{ $accountingDocument->description1 ?? '' }}">
+                    <input type="text" placeholder="توضیحات دوم" name="description2" value="{{ $accountingDocument->description2 ?? '' }}">
                 </div>
                 <div class="col-12">
                     <div class="line-separator align-items-center">
