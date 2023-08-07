@@ -412,7 +412,7 @@ class ProductController extends Controller
         $parent = ProductItem::create([
             'product_id' => $product->id,
             'type' => ProductItemType::Chapter,
-            'title' => sprintf('جلسات دوره %s', $product->title),
+            'title' => $product->title,
             'order' => 0,
             'creator_id' => auth()->id(),
             'published_at' => now(),
