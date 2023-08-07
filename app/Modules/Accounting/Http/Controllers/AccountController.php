@@ -36,8 +36,9 @@ class AccountController
         $searchKey = $request->get('s');
         $data = AccountingAccount::query()
             ->with([
-                'parent:title,code,parent_code', 'parent.parent:title,code,parent_code',
-                'parent.parent.parent:title,code,parent_code'
+                'parent:title,code,parent_code',
+//                'parent.parent:title,code,parent_code',
+//                'parent.parent.parent:title,code,parent_code'
             ])
             ->when($searchKey, function (Builder $query) use ($searchKey) {
                 $query->where(function (Builder $query) use ($searchKey) {

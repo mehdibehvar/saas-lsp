@@ -7,7 +7,7 @@
     <td class="pe-0">
         <select name="records[{{ $row }}][account_id]" id="account_id{{ $row }}" class="sm account_id">
             @isset($record)
-                <option value="{{ $record->account_id }}">{{ $record->account_id }}</option>
+                <option value="{{ $record->account_id }}">{{ $record->account_id }}: {{ $record->account->parent->title }} > {{ $record->account->title }}</option>
             @endisset
         </select>
     </td>
@@ -26,11 +26,11 @@
                class="description sm" value="{{ $record->description ?? null }}">
     </td>
     <td class="pe-0">
-        <input type="number" name="records[{{ $row }}][debtor_amount]" id="debtor_amount{{ $row }}"
+        <input type="text" name="records[{{ $row }}][debtor_amount]" id="debtor_amount{{ $row }}"
                class="ltr debtor_amount bg-danger-5 text-danger sm" value="{{ $record->debtor_amount ?? 0 }}" style="border-color: var(--danger-20)">
     </td>
     <td class="pe-0">
-        <input type="number" name="records[{{ $row }}][creditor_amount]" id="creditor_amount{{ $row }}"
+        <input type="text" name="records[{{ $row }}][creditor_amount]" id="creditor_amount{{ $row }}"
                class="ltr creditor_amount bg-success-5 text-success sm" value="{{ $record->creditor_amount ?? 0 }}" style="border-color: var(--success-20)">
     </td>
     <td class="ltr pe-0">

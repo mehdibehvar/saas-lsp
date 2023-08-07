@@ -27,6 +27,9 @@
         button[disabled=disabled] {
             opacity: 0.6;
         }
+        span.select2 {
+            min-width: 100%;
+        }
     </style>
     <script>
         $(document).ready(function () {
@@ -71,12 +74,13 @@
                     },
                     processResults: function (data) {
                         data = data.data.data.data ?? data.data.data;
+                        console.log(data)
                         let results = data.map(item => {
                             let textData = [],
                                 code = item.code,
                                 title = item.title;
 
-                            while (item.parent_code) {
+                            while (item.parent) {
                                 item = item.parent
                                 textData.push(item.title)
                             }
