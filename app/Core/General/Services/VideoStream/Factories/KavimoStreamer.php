@@ -144,7 +144,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('remote/create', ["url" => $url, 'project_id' => $channelId, 'title' => $title]);
         if (!$this->succeed($result))
             return null;
-        return $result->response->media_id;
+        return $result->json();
     }
 
     public function updateVideo(string $videoId, $title, $description = null)
@@ -155,7 +155,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('medias/update', $data);
         if (!$this->succeed($result))
             return null;
-        return $result->response->media_id;
+        return $result->json();
     }
 
     public function deleteVideo(string $videoId): bool
