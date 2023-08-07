@@ -4,9 +4,11 @@ namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -18,8 +20,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property KeyValueCast $auth_info
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property HasMany $payments
  */
@@ -64,5 +66,17 @@ class Gateway extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'gateway_id');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey = null)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $searchKey = str_replace(' ', '%', $searchKey);
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+            });
+        });
     }
 }

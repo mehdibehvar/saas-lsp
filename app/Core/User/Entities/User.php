@@ -233,13 +233,15 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function scopeSearch($query, ?string $searchKey = null)
     {
         return $query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('id', '=', $searchKey)
-                ->orWhere('mobile', 'like', "%$searchKey%")
-                ->orWhere('email', 'like', "%$searchKey%")
-                ->orWhere('display_name', 'like', "%$searchKey%")
-                ->orWhere('real_name', 'like', "%$searchKey%")
-                ->orWhere('slug', 'like', "%$searchKey%")
-                ->orWhere('city', 'like', "%$searchKey%");
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('mobile', 'like', "%$searchKey%")
+                    ->orWhere('email', 'like', "%$searchKey%")
+                    ->orWhere('display_name', 'like', "%$searchKey%")
+                    ->orWhere('real_name', 'like', "%$searchKey%")
+                    ->orWhere('slug', 'like', "%$searchKey%")
+                    ->orWhere('city', 'like', "%$searchKey%");
+            });
         });
     }
 

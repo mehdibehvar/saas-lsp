@@ -24,12 +24,20 @@ return new class extends Migration {
     public function down()
     {
         $values = array_column(AccountRelatedEntity::cases(), 'value');
-        // remove employees, slanderer, gateway, teachers and banking_account to enum values
+        // remove employees, slanderer, gateway, hlms_courses, teachers and banking_account to enum values
+        $removeTypes = [
+            AccountRelatedEntity::Employees, AccountRelatedEntity::Slanderer,
+            AccountRelatedEntity::Gateways, AccountRelatedEntity::Teachers,
+            AccountRelatedEntity::BankingAccount, AccountRelatedEntity::HlmsCourse
+        ];
+        DB::table('accounting_accounts')
+            ->whereIn('account_related_entity', $removeTypes)
+            ->update(['account_related_entity' => null]);
         $values = array_filter($values, function ($elm) {
             return !in_array($elm, array_column([
                 AccountRelatedEntity::Employees, AccountRelatedEntity::Slanderer,
                 AccountRelatedEntity::Gateways, AccountRelatedEntity::Teachers,
-                AccountRelatedEntity::BankingAccount
+                AccountRelatedEntity::BankingAccount, AccountRelatedEntity::HlmsCourse
             ], 'value'));
         });
         $values = implode("', '", $values);

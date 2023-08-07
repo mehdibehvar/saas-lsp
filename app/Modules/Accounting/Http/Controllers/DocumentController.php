@@ -44,13 +44,15 @@ class DocumentController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function add(Request $request)
+    public function add()
     {
         return WebResponse::view('modules.accounting.document.form');
     }
 
     public function edit(AccountingDocument $accountingDocument)
     {
+        $accountingDocument->load('records', 'records.account', 'records.entity');
+
         return WebResponse::view(
             'modules.accounting.document.form',
             compact('accountingDocument')
@@ -80,16 +82,12 @@ class DocumentController
 
         $accountingDocument->records()->forceDelete();
         $records = [];
-        $accounts = AccountingAccount::query()
-            ->whereIn('code', collect($data['records'])->pluck('account_id')->toArray())
-            ->get();
         foreach ($data['records'] as $record) {
             if (!isset($record['account_id'])) {
                 continue;
             }
+            unset($record['related_entity']);
             $record['document_id'] = $accountingDocument->id;
-            $record['related_entity'] = $accounts->where('code', '=', $record['account_id'])->first()->account_related_entity ?? null;
-            $record['related_id'] = isset($record['related_id']) && $record['related_id'] != '' ? $record['related_id'] : null;
             $records[] = $record;
         }
         AccountingRecord::query()->insert($records);
@@ -118,9 +116,10 @@ class DocumentController
             return JsonResponse::error('حساب انتخاب شده نامعتبر است.');
         }
 
-        $closure = $account->account_related_entity->getRelatedEntities();
-        $data = $closure($request->get('s'));
+        $closure = $account->account_related_entity?->getRelatedEntities();
+        $data = $closure ? $closure($request->get('s')) : [];
+        $table = $account->account_related_entity?->toTableName();
 
-        return JsonResponse::success('', compact('data'));
+        return JsonResponse::success('', compact('data', 'table'));
     }
 }

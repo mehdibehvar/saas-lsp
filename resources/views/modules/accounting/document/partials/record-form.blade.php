@@ -5,14 +5,21 @@
         <input type="hidden" class="row_id" name="records[{{ $row }}][row_order]" value="{{ $row }}">
     </td>
     <td class="pe-0">
-        <select name="records[{{ $row }}][account_id]" id="account_id{{ $row }}"
-                class="sm account_id"></select>
+        <select name="records[{{ $row }}][account_id]" id="account_id{{ $row }}" class="sm account_id">
+            @isset($record)
+                <option value="{{ $record->account_id }}">{{ $record->account_id }}</option>
+            @endisset
+        </select>
     </td>
     <td class="pe-0">
-        <select name="records[{{ $row }}][related_entity]" disabled data-account=""
-                id="related_id{{ $row }}" class="sm related_entity"></select>
-        <input type="hidden" class="entity_type" name="records[{{ $row }}][entity_type]" value="">
-        <input type="hidden" class="entity_id" name="records[{{ $row }}][entity_id]" value="">
+        <select name="records[{{ $row }}][related_entity]" {{ !isset($record) ? 'disabled' : '' }} data-account="{{ $record->account_id ?? '' }}"
+                id="related_id{{ $row }}" class="sm related_entity">
+            @if(isset($record) && $record->entity_type && $record->entity_id)
+                <option value="{{ $record->entity_type }},{{ $record->entity_id }}">{{ $record->entity->display_name ?? ($record->entity->title ?? $record->entity->name_fa) }}</option>
+            @endisset
+        </select>
+        <input type="hidden" class="entity_type" name="records[{{ $row }}][entity_type]" value="{{ $record->entity_type ?? '' }}">
+        <input type="hidden" class="entity_id" name="records[{{ $row }}][entity_id]" value="{{ $record->entity_id ?? '' }}">
     </td>
     <td class="pe-0">
         <input type="text" name="records[{{ $row }}][description]" id="description{{ $row }}"

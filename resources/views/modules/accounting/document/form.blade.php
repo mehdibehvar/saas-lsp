@@ -53,7 +53,14 @@
                 }
             });
 
-            $('.account_id').select2({
+            buildAccount($('.account_id'));
+
+            buildRelatedEntity($('.related_entity'));
+
+        });
+
+        function buildAccount(elm) {
+            elm.select2({
                 ajax: {
                     url: '{{ route('accounting.account.getForSelect') }}',
                     dataType: 'json',
@@ -63,7 +70,8 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
+                        data = data.data.data.data ?? data.data.data;
+                        let results = data.map(item => {
                             let textData = [],
                                 code = item.code,
                                 title = item.title;
@@ -85,8 +93,10 @@
                     },
                 }
             });
+        }
 
-            $('.related_entity').select2({
+        function buildRelatedEntity(elm) {
+            elm.select2({
                 ajax: {
                     url: '{{ route('accounting.document.getRelatedEntities') }}',
                     dataType: 'json',
@@ -97,10 +107,12 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
+                        let tableName = data.data.table;
+                        data = data.data.data.data ?? data.data.data;
+                        let results = data.map(item => {
                             return {
-                                id: item.id,
-                                text: item.display_name
+                                id: tableName+','+item.id,
+                                text: item.display_name ?? (item.title ?? item.name_fa)
                             };
                         });
                         return {
@@ -109,14 +121,11 @@
                     },
                 }
             });
-        });
+        }
 
         function addRecord() {
             let lastRecord = $('form .records .record:last'),
                 id = lastRecord.find('.row_id').val();
-
-            // $('#account_id'+id).select2('destroy');
-            // $('#related_entity_id'+id).select2('destroy');
 
             ++id;
             let newName = 'records[' + id + ']',
@@ -126,14 +135,26 @@
             html.find('input').val('');
             html.find('.text-row-id').text(id);
             html.find('.row_id').attr('name', newName + '[row_order]').val(id);
-            html.find('.account_id').val(null)
-            html.find('.related_id').html('<option value="">نامشخص</option>');
+
+            let account = html.find('.account_id');
+            account.val(null).removeAttr('data-select2-id').parent().find('span.select2').remove();
+            html.find('.account_id option').remove();
+
+            let relatedEntity = html.find('.related_entity');
+            relatedEntity.val(null).removeAttr('data-select2-id').parent().find('span.select2').remove();
+            html.find('.related_entity option').remove();
+            // buildRelatedEntity(html.find('.related_entity'))
+
             html.find('.debtor_amount').val(0)
             html.find('.creditor_amount').val(0)
 
             lastRecord.after(html);
-            html.find('.row_id').trigger('change')
+            html.find('.row_id').trigger('change');
             // $('select.select2').select2()
+            buildAccount(account);
+            account.parent().find('span.select2').css('width', account.parent().width())
+            buildRelatedEntity(relatedEntity);
+            relatedEntity.parent().find('span.select2').css('width', relatedEntity.parent().width())
 
             let recordCount = parseInt($('.record-count').text());
             $('.record-count').text(++recordCount);
@@ -162,9 +183,26 @@
         }
 
         $(document).on('change', '.account_id', function (e) {
-            let _this = $(this);
+            let _this = $(this),
+                target = _this.parent().parent().find('.related_entity');
 
-            _this.parent().parent().parent().find('.related_entity').attr('data-account', _this.val()).attr('disabled', false)
+            target.attr('data-account', _this.val()).attr('disabled', false);
+            target.find('option').remove();
+
+            target.parent().find('.entity_type').val(null);
+            target.parent().find('.entity_id').val(null);
+        });
+
+        $(document).on('change', '.related_entity', function (e) {
+            let _this = $(this),
+                value = _this.val();
+
+            if(value == undefined) {
+                return;
+            }
+            value = value.split(',')
+            _this.parent().find('.entity_type').val(value[0]);
+            _this.parent().find('.entity_id').val(value[1]);
         });
 
         $(document).on('click', '.add-record', function (e) {
@@ -248,9 +286,10 @@
                 newName = 'records[' + id + ']',
                 record = _this.parent().parent();
 
-            record.find('.account_id').attr('name', newName + '[account_id]').attr('id', 'account_id' + id)
-                .attr('data-target', '#related_id' + id);
-            record.find('.related_id').attr('name', newName + '[related_id]').attr('id', 'related_id' + id);
+            record.find('.account_id').attr('name', newName + '[account_id]').attr('id', 'account_id' + id);
+            record.find('.related_entity').attr('name', newName + '[related_id]').attr('id', 'related_id' + id);
+            record.find('.entity_type').attr('name', newName + '[entity_type]').attr('id', 'account_id' + id);
+            record.find('.entity_id').attr('name', newName + '[entity_id]').attr('id', 'account_id' + id);
             record.find('.debtor_amount').attr('name', newName + '[debtor_amount]').attr('id', 'debtor_amount' + id);
             record.find('.creditor_amount').attr('name', newName + '[creditor_amount]').attr('id', 'creditor_amount' + id);
             record.find('.description').attr('name', newName + '[description]').attr('id', 'description' + id);
