@@ -22,7 +22,7 @@ class CourseController
         $logs = $course->logs;
 
         // If the user has visited for the first time
-        if ($logs->isEmpty()) {
+        if ($logs->whereNotNull('completed_at')->isEmpty()) {
             /* @var ?Module $module */
             $module = $course->modules()->first();
             /* @var ?Lesson $lesson */
@@ -37,24 +37,20 @@ class CourseController
             );
         }
 
-        /* @var ?UserSection $lastLog */
-        $lastLog = $logs->sortByDesc('section_id')->first();
-
-        // If the user has already seen the course
-        $lesson = $lastLog->lesson;
-        if ($lesson && !$lesson->isCompleted($logs)) {
-            return WebResponse::redirectWithParameter(
-                'hlms.show',
-                ['course' => $course->slug, 'lesson' => $lesson->id]
-            );
+        // if the user complete the course
+        if ($course->isCompleted($logs)) {
+            return WebResponse::redirectWithParameter('hlms.completed', ['course' => $course->slug]);
         }
 
-        // If the lesson completed we should show next lesson.
-        $module = $lastLog->module;
-        if ($module && !$module->isCompleted($logs)) {
-            /* @var ?Lesson $lesson */
-            $lesson = $module->nextLesson($lesson);
-            if ($lesson) {
+        foreach ($course->modules as $module) {
+            if ($module->isCompleted($logs)) {
+                continue;
+            }
+            foreach ($module->lessons as $lesson) {
+                if ($lesson->isCompleted($logs)){
+                    continue;
+                }
+
                 return WebResponse::redirectWithParameter(
                     'hlms.show',
                     ['course' => $course->slug, 'lesson' => $lesson->id]
@@ -62,21 +58,7 @@ class CourseController
             }
         }
 
-        // if the user complete the course
-        if ($course->isCompleted($logs)) {
-            return WebResponse::redirectWithParameter('hlms.completed', ['course' => $course->slug]);
-        }
-
-        // If the module completed we should show next module.
-        /* @var Module $nextModule */
-        $nextModule = $course->nextModule($module);
-        /* @var Lesson $lesson */
-        $lesson = $nextModule->lessons->first();
-
-        return WebResponse::redirectWithParameter(
-            'hlms.show',
-            ['course' => $course->slug, 'lesson' => $lesson->id]
-        );
+        return WebResponse::redirectWithParameter('hlms.completed', ['course' => $course->slug]);
     }
 
     public function show(Course $course, Lesson $lesson, Request $request)

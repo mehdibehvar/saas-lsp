@@ -137,6 +137,14 @@ const initCkeditor = (uploaderUrl, uploaderApiKey, attachmentStoreUrl, BearerTok
                     entity_type: $(elm).data('et'),
                     entity_id: $(elm).data('ei'),
                 },
+                alignment: {
+                    options: [
+                        { name: 'left', className: 'ltr' },
+                        { name: 'right', className: 'rtl' },
+                        { name: 'center', className: 'text-center' },
+                        { name: 'justify', className: 'text-justify' },
+                    ]
+                },
             })
             .then(editor => {
                 window.editor = editor;
