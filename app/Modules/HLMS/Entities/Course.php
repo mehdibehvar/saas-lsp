@@ -62,9 +62,14 @@ class Course extends Model
         return CourseFactory::new();
     }
 
-    public static function getForSelect()
+    public static function getForSelect(?string $searchKey = null)
     {
-        return self::query()->pluck('name_fa', 'id')->toArray();
+        return self::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+            })
+            ->pluck('name_fa', 'id')->toArray();
     }
 
     public static function getBySlug($slug)

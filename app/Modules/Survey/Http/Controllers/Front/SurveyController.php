@@ -32,19 +32,6 @@ class SurveyController extends Controller
         $this->videoStream = $videoStream;
     }
 
-    public function test()
-    {
-
-        //dd($this->videoStream->getVideo('24efa3e0-1d11-4aee-8807-9a703675d403'));
-       /* dd($this->videoStream->createVideo('e330dc01-fcf1-4e2e-ae02-693de39b08c3', 'reza', [
-            'convert_mode' => 'auto',
-            'video_url' => 'https://dl2.mizbanfa.net/videos/download-from-instagram-sites.mp4',
-        ]));*/
-        //  dd($this->videoStream->getVideos('e330dc01-fcf1-4e2e-ae02-693de39b08c3'));
-        //dd($this->videoStream->createChannel('reza'));
-        //dd($this->videoStream->getChannels(page: 1, perPage: 3));
-    }
-
     public function index(Request $request, $slug)
     {
         $survey = Survey::active($slug)->firstOrFail();

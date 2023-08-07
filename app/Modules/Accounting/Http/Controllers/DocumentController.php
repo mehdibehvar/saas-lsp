@@ -11,45 +11,51 @@ use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\Accounting\Http\Filters\DocumentFilter;
 use App\Modules\Accounting\Validators\DocumentValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class DocumentController
 {
     public function list(Request $request)
     {
-        $perPage = $request->get('p') ?? config('pagination.default_per_page');
-        $users = User::getForSelect();
         $documents = (new DocumentFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->orderBy('created_at', 'desc')
-            ->paginate($perPage);
+            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view(
             'modules.accounting.document.list',
-            compact('documents', 'users')
+            compact('documents')
         );
     }
 
-    public function add(Request $request)
+    public function getForSelect(Request $request)
     {
-        $documents = AccountingDocument::getForSelect();
-        $accounts = AccountingAccount::getForSelect();
+        $currentDocumentId = $request->get('currentDocument');
+        $data = AccountingDocument::query()
+            ->when($currentDocumentId, function (Builder $query) use ($currentDocumentId) {
+                $query->where('id', '!=', $currentDocumentId);
+            })
+            ->select(['doc_id', 'id', 'description1'])
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
+            ->toArray();
 
-        return WebResponse::view(
-            'modules.accounting.document.form',
-            compact('documents', 'accounts')
-        );
+        return JsonResponse::success('', compact('data'));
+    }
+
+    public function add()
+    {
+        return WebResponse::view('modules.accounting.document.form');
     }
 
     public function edit(AccountingDocument $accountingDocument)
     {
-        $documents = AccountingDocument::getForSelect();
-        $accounts = AccountingAccount::getForSelect();
+        $accountingDocument->load('records', 'records.account', 'records.entity');
 
         return WebResponse::view(
             'modules.accounting.document.form',
-            compact('accountingDocument', 'documents', 'accounts')
+            compact('accountingDocument')
         );
     }
 
@@ -65,11 +71,9 @@ class DocumentController
         $accountingDocument->created_by = UserService::userId();
         $accountingDocument->doc_id = $data['doc_id'];
         $accountingDocument->type = $data['type'] ?? null;
-        $accountingDocument->parent_id = is_numeric($data['parent_id']) ? $data['parent_id'] : null;
+        $accountingDocument->parent_id = $data['parent_id'] ?? null;
         $accountingDocument->payment_id = $data['payment_id'] ?? null;
         $accountingDocument->user_id = $data['user_id'] ?? null;
-        $accountingDocument->entity_type = $data['entity_type'] ?? null;
-        $accountingDocument->entity_id = $data['entity_id'] ?? null;
         $accountingDocument->description1 = $data['description1'] ?? null;
         $accountingDocument->description2 = $data['description2'] ?? null;
         $accountingDocument->is_temporary = $data['is_temporary'];
@@ -78,16 +82,12 @@ class DocumentController
 
         $accountingDocument->records()->forceDelete();
         $records = [];
-        $accounts = AccountingAccount::query()
-            ->whereIn('code', collect($data['records'])->pluck('account_id')->toArray())
-            ->get();
         foreach ($data['records'] as $record) {
-            if (! $record['account_id']) {
+            if (!isset($record['account_id'])) {
                 continue;
             }
+            unset($record['related_entity']);
             $record['document_id'] = $accountingDocument->id;
-            $record['related_entity'] = $accounts->where('code', '=', $record['account_id'])->first()->account_related_entity ?? null;
-            $record['related_id'] = isset($record['related_id']) && $record['related_id'] != '' ? $record['related_id'] : null;
             $records[] = $record;
         }
         AccountingRecord::query()->insert($records);
@@ -110,25 +110,16 @@ class DocumentController
 
     public function getRelatedEntities(Request $request)
     {
-        $accountCode = null;
-        foreach ($request->get('records') as $item) {
-            $accountCode = $item['account_id'];
-        }
-        if (! $accountCode || ! is_numeric($accountCode)) {
-            return JsonResponse::success('', []);
-        }
-        $account = AccountingAccount::query()
-            ->where('code', '=', $accountCode)
-            ->first();
-        if (! $account) {
-            return JsonResponse::success('', []);
-        }
-        $entities = $account->account_related_entity->getEntities();
-        $html = '<option value="">نامشخص</option>';
-        foreach ($entities as $id => $column) {
-            $html .= "<option value='$id'>$column</option>";
+        /* @var AccountingAccount $account */
+        $account = AccountingAccount::query()->find($request->get('account'));
+        if (!$account) {
+            return JsonResponse::error('حساب انتخاب شده نامعتبر است.');
         }
 
-        return JsonResponse::success('', compact('html'));
+        $closure = $account->account_related_entity?->getRelatedEntities();
+        $data = $closure ? $closure($request->get('s')) : [];
+        $table = $account->account_related_entity?->toTableName();
+
+        return JsonResponse::success('', compact('data', 'table'));
     }
 }

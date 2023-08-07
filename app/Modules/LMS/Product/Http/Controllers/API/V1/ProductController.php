@@ -2,11 +2,14 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -19,6 +22,7 @@ use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -133,6 +137,35 @@ class ProductController extends Controller
         ]);
 
         return JsonResponse::success('', $this->productRichCollector->result('chapters'));
+    }
+
+    public function chapter(Request $request, Product $product, $chapterId)
+    {
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
+        $chapter = ProductItem::find($chapterId);
+        $chapterItems = ProductItem::query()
+            ->with($with)
+            ->where('product_id', $product->id)
+            ->where('parent_id', $chapter->id)
+            ->whereNotNull('published_at')
+            ->get();
+
+        if (!$chapterItems) {
+            return JsonResponse::notFound('سرفصل پیدا نشد');
+        }
+
+        $chapterItems->each(function ($item) {
+            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
+
+            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+            $mainVideo['full_url'] =  Storage::url($mainVideo->url);
+        });
+
+        $chapter['items'] = $chapterItems->toArray();
+        $chapter['items_count'] = count($chapterItems);
+        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
+
+        return JsonResponse::success('', $chapter->toArray());
     }
 
     public function chapterStats(Request $request, Product $product, ProductItem $productItem)
@@ -451,6 +484,7 @@ class ProductController extends Controller
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
             'persona_ids' => $productInfo->getPersonaIds(),
+            'community_id' => $productInfo->getCommunityId(),
         ]);
         return $product;
     }

@@ -24,13 +24,13 @@ interface VideoStreamProviderInterface
 
     public function createChannel(string $name, string $description = null, array $payload = null);
 
-    public function updateChannel(string $channelId, array $data);
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null);
 
     public function deleteChannel(string $channelId): bool;
 
-    public function createVideo(string $channelId, string $title, $payload = null);
+    public function createVideo(string $channelId, string $title, string $url, $payload = null);
 
-    public function getVideos(string $channelId);
+    public function getVideos(string $channelId,int $page = null, $perPage = null);
 
     public function getVideo(string $videoId);
 

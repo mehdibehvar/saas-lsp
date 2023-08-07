@@ -18,9 +18,11 @@ class AnnouncementFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', '=', $searchKey)
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%");
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('title', 'LIKE', "%$searchKey%")
+                    ->orWhere('content', 'LIKE', "%$searchKey%");
+            });
         });
 
         return $this;

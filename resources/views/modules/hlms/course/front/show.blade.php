@@ -66,3 +66,14 @@
         </div>
     </form>
 @endsection
+@section('footer')
+    <script>
+        $(document).ready(function () {
+            $('p').each(function () {
+                const _this = $(this);
+                if (_this.html().replace(/\s|&nbsp;/g, '').length === 0)
+                    _this.remove();
+            });
+        });
+    </script>
+@endsection

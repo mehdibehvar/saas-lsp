@@ -3,12 +3,14 @@
 namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Accounting\Entities\AccountingCoding;
+use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Validators\AccountImportValidator;
+use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use App\Modules\Accounting\Http\Filters\AccountFilter;
 use App\Modules\Accounting\Validators\AccountValidator;
@@ -18,7 +20,9 @@ class AccountController
 {
     public function list(Request $request)
     {
-        $accounts = (new AccountFilter)->search($request->get('s'))
+        $accounts = (new AccountFilter)
+            ->with(['children'])
+            ->search($request->get('s'))
             ->type($request->get('type'))
             ->bedOrBes($request->get('bedOrBes'))
             ->orderBy('code', 'asc')
@@ -27,21 +31,51 @@ class AccountController
         return WebResponse::view('modules.accounting.account.list', compact('accounts'));
     }
 
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $data = AccountingAccount::query()
+            ->with([
+                'parent:title,code,parent_code', 'parent.parent:title,code,parent_code',
+                'parent.parent.parent:title,code,parent_code'
+            ])
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where(function (Builder $query) use ($searchKey) {
+                    $query->where('code', 'LIKE', "%$searchKey%")
+                        ->orWhere('title', 'LIKE', "%$searchKey%");
+                });
+            })
+            ->where(function (Builder $query) {
+                $query->where('type', '=', AccountType::Tafsili)
+                    ->orWhere(function (Builder $query) {
+                        $query->where('type', '=', AccountType::Moein)
+                            ->doesntHave('children');
+                    });
+            })
+            ->select(['title', 'code', 'parent_code', 'account_related_entity'])
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
+            ->toArray();
+
+        return JsonResponse::success('', compact('data'));
+    }
+
     public function createOrUpdate(Request $request, AccountingAccount $accountingAccount)
     {
         $validator = AccountValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'title', 'code', 'editable',
-                                     'type', 'side', 'parent_code',
-                                 ]);
+            'title', 'code', 'editable', 'description',
+            'type', 'side', 'parent_code', 'account_related_entity',
+        ]);
 
         $accountingAccount->code = $data['code'];
         $accountingAccount->parent_code = $data['parent_code'];
         $accountingAccount->created_by = UserService::userId();
         $accountingAccount->title = $data['title'];
         $accountingAccount->type = $data['type'];
+        $accountingAccount->description = $data['description'] ?? null;
+        $accountingAccount->account_related_entity = $data['account_related_entity'] ?? null;
         $accountingAccount->editable = isset($data['editable']);
-        $accountingAccount->side = $data['side'] && ! empty($data['side']) ? $data['side'] : null;
+        $accountingAccount->side = $data['side'] ?? null;
         $accountingAccount->save();
 
         return JsonResponse::success('سند با موفقیت ذخیره شد.');
@@ -69,7 +103,7 @@ class AccountController
 
         try {
             $accounts = json_decode($request->file('json-file')->getContent(), true);
-        }catch (\Exception $e) {
+        } catch (Exception $e) {
             return WebResponse::redirectFailed('accounting.account.list', 'فایل ارسالی معتبر نمی باشد.');
         }
 

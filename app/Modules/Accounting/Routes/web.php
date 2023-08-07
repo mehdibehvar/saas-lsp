@@ -13,6 +13,10 @@ Route::prefix('accounting/account')
             ->can('viewAny', AccountingAccount::class)
             ->name('list');
 
+        Route::get('get-for-select', [AccountController::class, 'getForSelect'])
+            ->can('viewAny', AccountingAccount::class)
+            ->name('getForSelect');
+
         Route::post('add', [AccountController::class, 'createOrUpdate'])
             ->can('create', AccountingAccount::class)
             ->name('store');
@@ -41,6 +45,10 @@ Route::prefix('accounting/document')
             ->can('viewAny', AccountingDocument::class)
             ->name('list');
 
+        Route::get('get-for-select', [DocumentController::class, 'getForSelect'])
+            ->can('viewAny', AccountingDocument::class)
+            ->name('getForSelect');
+
         Route::get('add', [DocumentController::class, 'add'])
             ->can('create', AccountingDocument::class)
             ->name('add');
@@ -49,7 +57,7 @@ Route::prefix('accounting/document')
             ->can('create', AccountingDocument::class)
             ->name('store');
 
-        Route::post('get-related-entities', [DocumentController::class, 'getRelatedEntities'])
+        Route::get('get-related-entities', [DocumentController::class, 'getRelatedEntities'])
             ->can('create', AccountingDocument::class)
             ->name('getRelatedEntities');
 

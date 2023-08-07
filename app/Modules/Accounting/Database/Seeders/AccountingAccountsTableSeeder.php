@@ -76,7 +76,7 @@ class AccountingAccountsTableSeeder extends Seeder
         AccountingAccount::query()
             ->firstOrCreate(['code' => 51],
                 [
-                    'title' => 'بهای تمام شده کلا و خدمات فروش رفته',
+                    'title' => 'بهای تمام شده کالا و خدمات فروش رفته',
                     'editable' => 1,
                     'type' => AccountType::Group,
                     'side' => AccountSide::Debtor,
