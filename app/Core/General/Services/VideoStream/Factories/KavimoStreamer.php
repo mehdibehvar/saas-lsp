@@ -3,6 +3,8 @@
 namespace App\Core\General\Services\VideoStream\Factories;
 
 use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
+use App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO;
+use App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO;
 use Illuminate\Support\Facades\Http;
 
 class KavimoStreamer implements VideoStreamProviderInterface
@@ -45,7 +47,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
 
     public function succeed($result): bool
     {
-        return (!is_null($result) && $result->success);
+        return $result->successful();
     }
 
     public function getChannels(int $page = null, $perPage = null)
@@ -53,7 +55,9 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('projects');
         if (!$this->succeed($result))
             return null;
-        return $result->response;
+
+        $jsonData = KavimoChannelCollectionDTO::collection($result->json());
+        return $jsonData->getCollectionData();
     }
 
     public function getChannel(string $channelId)
@@ -61,7 +65,9 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('projects', ['id' => $channelId]);
         if (!$this->succeed($result))
             return null;
-        return $result->response[0];
+
+        $jsonData = KavimoChannelCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
     public function createChannel(string $name, string $description = null, array $payload = null)
@@ -73,19 +79,34 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('projects/create', $data);
         if (!$this->succeed($result))
             return null;
-        return $result->response->inserted_id;
+
+        return [
+            'data' => [
+                'id' => $result->json()['response']['inserted_id'],
+                'title' => $name,
+                'videos_count' => null,
+            ],
+            'payload' => $result->json()['response']
+        ];
     }
 
-    public function updateChannel(string $channelId, array $data)
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
     {
-        $array = ['id' => $channelId, 'name' => $data['name']];
-        if (isset($data['description']) && !is_null($data['description']))
-            $array['description'] = $data['description'];
+        $array = ['id' => $channelId, 'name' => $name];
+        if (!is_null($description))
+            $array['description'] = $description;
 
         $result = $this->post('projects/update', $array);
         if (!$this->succeed($result))
             return null;
-        return $result->response->updated_id;
+        return [
+            'data' => [
+                'id' => $result->json()['response']['updated_id'],
+                'title' => $name,
+                'videos_count' => null,
+            ],
+            'payload' => $result->json()['response']
+        ];
     }
 
     public function deleteChannel(string $channelId): bool
@@ -102,10 +123,11 @@ class KavimoStreamer implements VideoStreamProviderInterface
 
         $result = $this->post('medias', $data);
 
-        if (!$this->succeed($result))
+        if (!$this->succeed($result) || !is_array($result->json()['response']))
             return [];
 
-        return $result->response;
+        $jsonData = KavimoVideoCollectionDTO::collection($result->json());
+        return $jsonData->getCollectionData();
     }
 
     public function getVideo(string $videoId)
@@ -113,15 +135,16 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('medias', ['media_id' => $videoId]);
         if (!$this->succeed($result))
             return null;
-        return $result->response[0];
+        $jsonData = KavimoVideoCollectionDTO::make($result->json());
+        return $jsonData->getMakeData();
     }
 
-    public function createVideo(string $channelId, string $title,string  $url, $payload = null)
+    public function createVideo(string $channelId, string $title, string $url, $payload = null)
     {
         $result = $this->post('remote/create', ["url" => $url, 'project_id' => $channelId, 'title' => $title]);
-        if (!$this->post($result))
+        if (!$this->succeed($result))
             return null;
-        return $result->response->media_id;
+        return $result->json();
     }
 
     public function updateVideo(string $videoId, $title, $description = null)
@@ -132,7 +155,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $this->post('medias/update', $data);
         if (!$this->succeed($result))
             return null;
-        return $result->response->media_id;
+        return $result->json();
     }
 
     public function deleteVideo(string $videoId): bool

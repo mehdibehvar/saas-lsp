@@ -24,7 +24,7 @@ interface VideoStreamProviderInterface
 
     public function createChannel(string $name, string $description = null, array $payload = null);
 
-    public function updateChannel(string $channelId, array $data);
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null);
 
     public function deleteChannel(string $channelId): bool;
 

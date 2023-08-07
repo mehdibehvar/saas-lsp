@@ -24,15 +24,7 @@ class UsersFilter extends EntityFilter
 
     public function search(?string $keyword = null): self
     {
-        $this->query->when($keyword, function (Builder $query) use ($keyword) {
-            $query->orWhere('id', 'like', "%$keyword%")
-                ->orWhere('mobile', 'like', "%$keyword%")
-                ->orWhere('email', 'like', "%$keyword%")
-                ->orWhere('display_name', 'like', "%$keyword%")
-                ->orWhere('real_name', 'like', "%$keyword%")
-                ->orWhere('slug', 'like', "%$keyword%")
-                ->orWhere('city', 'like', "%$keyword%");
-        });
+        $this->query->search($keyword);
 
         return $this;
     }

@@ -31,10 +31,7 @@ Route::get('app/general/get-available-for-purchase', function (Request $request)
     $searchKey = $request->get('s');
 
     $data = [];
-    $lmsProducts = LmsProduct::query()
-        ->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('title', 'LIKE', "%$searchKey%");
-        })->get(['title', 'id'])->toArray();
+    $lmsProducts = LmsProduct::getForSelect($searchKey);
     foreach ($lmsProducts as $lmsProduct) {
         $lmsProduct['table'] = 'lms_products';
         $lmsProduct['table_fa'] = 'دوره آموزشی';

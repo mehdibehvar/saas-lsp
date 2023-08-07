@@ -11,8 +11,7 @@ class AccountFilter extends EntityFilter
     public function __construct()
     {
         $this->query = AccountingAccount::query()
-            ->whereNull('parent_code')
-            ->with(['children']);
+            ->whereNull('parent_code');
     }
 
     public function search($searchKey): self
@@ -20,7 +19,7 @@ class AccountFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
             $query->where('code', '=', $searchKey)
-                ->orWhere('title', '=', "%$searchKey%");
+                ->orWhere('title', 'LIKE', "%$searchKey%");
         });
 
         return $this;
