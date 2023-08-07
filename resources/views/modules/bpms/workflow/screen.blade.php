@@ -30,7 +30,7 @@
                 <span>ایجاد تسک {{ $workflow->name_fa }}</span>
                 <i class="close si-cross-r"></i>
             </div>
-            <div class="content">
+            <div class="content task-form-wrapper">
                 @relativeInclude('screen-partials._task-form', ['task' => null])
             </div>
         </div>
@@ -53,7 +53,7 @@
                 parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
             });
 
-            $('.owner').select2({
+            $('.owner, .user').select2({
                 ajax: {
                     url: '/api/v1/users',
                     dataType: 'json',

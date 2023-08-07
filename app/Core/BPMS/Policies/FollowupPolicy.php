@@ -20,6 +20,11 @@ class FollowupPolicy
         return AccessResponse::allow();
     }
 
+    public function coupon(User $user, Task $task)
+    {
+        return AccessResponse::allow();
+    }
+
     public function sendMessage(User $user, Task $task)
     {
         return AccessResponse::allow();
