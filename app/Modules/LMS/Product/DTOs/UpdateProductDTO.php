@@ -38,6 +38,7 @@ class UpdateProductDTO
     private int $saleDays;
     private int $cycleDays;
     private array $persoanIds;
+    private ?int $communityId;
 
     public static function fromRequest(array $data): self
     {
@@ -52,7 +53,7 @@ class UpdateProductDTO
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
         $updateProduct->categoryId = isset($data['categories']) ? intval($data['categories']) : null;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
-        $updateProduct->tags = $data['tags'] ?? null;
+        $updateProduct->tags = $data['tags'] ?? [];
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
@@ -70,6 +71,7 @@ class UpdateProductDTO
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
+        $updateProduct->communityId = $data['community_id'] ?? null;
 
         !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
         !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
@@ -231,5 +233,10 @@ class UpdateProductDTO
     public function getPersonaIds(): array
     {
         return $this->persoanIds;
+    }
+
+    public function getCommunityId(): ?int
+    {
+        return $this->communityId;
     }
 }

@@ -72,7 +72,6 @@ class Product extends Model
         'pre_reqs' => 'array',
         'status' => ProductStatus::class,
         'type' => ProductType::class,
-//        'access_type' => ProductAccessType::class,
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
@@ -123,6 +122,7 @@ class Product extends Model
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
             'persona_ids' => $productDTO->getPersonaIds(),
+            'community_id' => $productDTO->getCommunityId(),
         ]);
     }
 

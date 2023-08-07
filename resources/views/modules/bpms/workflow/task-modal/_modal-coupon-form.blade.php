@@ -1,5 +1,5 @@
 <form method="POST" action="{{ route('salesflow.coupon.store') }}" class="row coupon-form d-none"
-      data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
+      data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="coupons">
     @csrf
 
     <input type="hidden" name="capacity" value="1">

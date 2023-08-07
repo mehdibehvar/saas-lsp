@@ -1,4 +1,4 @@
-<div class="tab-content">
+<div class="tab-content refer {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
     <div class="card h-100 gap-0 pb-0">
         <div class="header py-3">
             <i class="icon si-arrow-swap-r"></i>
@@ -6,7 +6,7 @@
         </div>
         <div class="list-row-simple bg-white m-0">
             <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}" class="row"
-                  data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
+                  data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
                 @csrf
 
                 <div class="col-xl-6 col-lg-12 col-md-6">
@@ -34,17 +34,6 @@
                           <div class="input-group">
                               <label>پیگیری بعدی</label>
                               <input type="text" class="sm datepicker-end ltr" name="next_followup_date">
-                          </div>
-                      </div>
-                      <div class="col-lg-6 col-12">
-                          <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
-                          <div
-                              class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
-                              @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
-                                  <input type="radio" name="success_probability" class="radio-image"
-                                         value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
-                                         style="background-image: url({{ $case->toImage() }}) !important;">
-                              @endforeach
                           </div>
                       </div>
                   </div>

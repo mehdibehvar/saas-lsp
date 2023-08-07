@@ -39,6 +39,7 @@ class ProductsResource extends JsonResource
             'sale_days' => $this->sale_days,
             'cycle_days' => $this->cycle_days,
             'meta' => $this->meta,
+            'community_id' => $this->community_id,
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

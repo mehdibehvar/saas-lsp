@@ -25,7 +25,7 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.terms.data.map(item => {
+                        let results = data.data.terms.map(item => {
                             return {
                                 id: item.id,
                                 text: item.name_fa,

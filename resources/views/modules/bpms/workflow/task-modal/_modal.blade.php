@@ -31,8 +31,18 @@
 
 @include('Script::date-picker')
 <script>
-    function reloadCurrentTask()
+    function reloadCurrentTask(data)
     {
-        $('.reload-current-task').trigger("click");
+        let tab = $(data.tag).data('tab'),
+            reloadBtn = $('.reload-current-task'),
+            ajaxData = reloadBtn.data('ajax'),
+            route = ajaxData.route
+
+        if(tab) {
+            route = route+'?tab='+tab;
+            ajaxData.route = route;
+            reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
+        }
+        reloadBtn.trigger("click");
     }
 </script>

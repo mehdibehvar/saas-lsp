@@ -52,6 +52,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'teacher2_share' => 'nullable|numeric',
             'teacher3_id' => 'nullable|numeric',
             'teacher3_share' => 'nullable|numeric',
+            'community_id' => 'nullable|numeric|exists:support_communities,id',
         ];
     }
 
