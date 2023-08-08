@@ -214,8 +214,7 @@ class ProductRichCollector
             ->where('enrollment_id', $enrollment->id)
             ->where('product_item_id', $data['productItem']->id)
             ->where('user_id', $userId)
-            ->first()
-            ?->progress_percent ?? 0;
+            ->first()?->progress_percent ?? 0;
 
         $this->data['chapter_stats'] = [
             'chapter_complete_percentage' => $progressPercent,
