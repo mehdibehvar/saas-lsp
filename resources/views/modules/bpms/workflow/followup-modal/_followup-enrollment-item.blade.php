@@ -1,4 +1,4 @@
-<div class="list-row grid">
+<div class="list-row grid {{ isset($notRelatedToTheTask) ? 'other-task d-none' : '' }}">
     <div class="content">
         <div class="status bg-primary-70"></div>
         <div class="scrollable">

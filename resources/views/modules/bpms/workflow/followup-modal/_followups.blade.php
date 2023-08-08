@@ -43,7 +43,7 @@
 
             @foreach($otherFollowups as $followup)
                 @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
-                    @relativeInclude('_followup-enrollment-item')
+                    @relativeInclude('_followup-enrollment-item', ['notRelatedToTheTask' => true])
                 @else
                     @relativeInclude('_followup-item', ['notRelatedToTheTask' => true])
                 @endif

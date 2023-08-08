@@ -68,6 +68,7 @@ class WorkflowScreenController
             ->where('next_followup_date', '>', $task->next_followup_date)
             ->orderBy('next_followup_date')
             ->first();
+
         $followups = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
@@ -77,8 +78,15 @@ class WorkflowScreenController
             })
             ->orderByDesc('created_at')
             ->get();
-        $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($task->user->enrollments);
-        $otherFollowups = $followups->where('task_id', '!=', $task->id);
+
+        $taskEnrollments = $task->user->enrollments
+            ->where('entity_type', '=', $task->entity_type)
+            ->where('entity_id', '=', $task->entity_id);
+        $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($taskEnrollments);
+
+        $otherEnrollments = $task->user->enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
+        $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
+
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
@@ -89,6 +97,7 @@ class WorkflowScreenController
             ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')
             ->get();
+
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
             ->where('source', '=', 'task:'.$task->id)
