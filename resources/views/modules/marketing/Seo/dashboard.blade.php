@@ -23,6 +23,13 @@
                         <span class="title">تنظیمات کش</span>
                     </div>
                 </a>
+                <a href="{{ route('marketing.seo.static.cache.setting') }}"
+                   class="item @if(request()->url() == route('marketing.seo.static.cache.setting')) active @endif">
+                    <i class="icon si-rocket-2"></i>
+                    <div class="text">
+                        <span class="title">تنظیمات استاتیک کش</span>
+                    </div>
+                </a>
             </div>
             <div class="content padding tab-content active">
                 @yield('tab-content', '')
