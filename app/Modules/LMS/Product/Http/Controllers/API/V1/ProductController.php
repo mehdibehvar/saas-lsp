@@ -207,7 +207,7 @@ class ProductController extends Controller
         return JsonResponse::success('', $chapter->toArray());
     }
 
-    public function chapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function chapterStats(Request $request, Product $product, $productItem)
     {
         try {
             $this->productRichCollector->chapterStats($request, [

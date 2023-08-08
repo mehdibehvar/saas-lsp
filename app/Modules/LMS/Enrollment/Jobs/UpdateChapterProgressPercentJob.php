@@ -26,8 +26,8 @@ class UpdateChapterProgressPercentJob implements ShouldQueue
 
     public function handle()
     {
-        if (in_array($this->productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
-            $chapterId = $this->productItem->product_id;
+        if (!in_array($this->productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            $chapterId = $this->productItem->parent_id;
 
             $itemsCount = ProductItem::query()
                 ->where('parent_id', $chapterId)
@@ -49,9 +49,13 @@ class UpdateChapterProgressPercentJob implements ShouldQueue
 
             EnrollmentLog::query()
                 ->where('enrollment_id', $this->enrollment->id)
-                ->where('product_item_id', $this->productItem->id)
+                ->where('product_item_id', $chapterId)
                 ->where('user_id', $this->user->id)
-                ->update([
+                ->updateOrInsert([
+                    'enrollment_id' => $this->enrollment->id,
+                    'product_item_id' => $chapterId,
+                    'user_id' => $this->user->id,
+                ], [
                     'progress_percent' => PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount),
                 ]);
         }
