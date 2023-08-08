@@ -77,7 +77,7 @@ class WorkflowScreenController
             })
             ->orderByDesc('created_at')
             ->get();
-        $taskFollowups = $followups->where('task_id', '=', $task->id)->merge($task->user->enrollments);
+        $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($task->user->enrollments);
         $otherFollowups = $followups->where('task_id', '!=', $task->id);
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
@@ -96,7 +96,7 @@ class WorkflowScreenController
             ->get();
 
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.task-modal._modal',
+            'modules.bpms.workflow.followup-modal._index',
             compact('task', 'workflow', 'nextTask', 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
         );
 

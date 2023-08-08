@@ -11,6 +11,7 @@ use App\Core\BPMS\Validators\FollowupReferValidator;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
@@ -65,9 +66,10 @@ class FollowupController
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
 
-    public function coupon(Task $task, Followup $followup, Request $request)
+    public function coupon(Task $task, Followup $followup, Coupon $coupon, Request $request)
     {
         $validator = CouponValidator::validateOrFail($request->all());
+        $user = UserService::user();
         $data = $validator->only([
             'label', 'type', 'value', 'capacity',
             'is_grouped', 'expires_at', 'user_id',
@@ -75,6 +77,17 @@ class FollowupController
             'applicable_users', 'apply_separately_to_all',
             'available_count', 'min_cart_price', 'source',
         ]);
+
+        $coupon = Coupon::storeCoupon($data, $user, $coupon);
+        $followup->created_by = $user->id;
+        $followup->task_id = $task->id;
+        $followup->current_state_id = $task->state_id;
+        $followup->next_state_id = $task->state_id;
+        $followup->type = FollowupType::Coupon;
+        $followup->result = "کد تخفیف $coupon->label برای کاربر ثبت شد.";
+        $followup->save();
+
+        return JsonResponse::success('کد تخفیف با موفقیت ثبت شد.');
     }
 
     public function sendMessage(Task $task, Followup $followup, Request $request)

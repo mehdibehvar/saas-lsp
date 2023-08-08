@@ -30,7 +30,7 @@
     <div class="footer edit-form">
         <div class="mt-3">
             <h4 class="mb-3">ویرایش کد تخفیف</h4>
-            @relativeInclude('_modal-coupon-form', ['coupon' => $coupon])
+            @relativeInclude('_coupon-form', ['coupon' => $coupon])
         </div>
     </div>
 </div>

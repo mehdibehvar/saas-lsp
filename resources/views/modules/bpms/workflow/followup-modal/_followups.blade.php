@@ -21,7 +21,7 @@
                 </div>
             </div>
         </div>
-        @relativeInclude('_modal-followup-form')
+        @relativeInclude('_followup-form')
         <div class="pt-4 gap-0">
             @if($task->description)
                 <div class="list-row-simple m-0 py-4 mb-4">
@@ -31,14 +31,22 @@
 
             @if($taskFollowups->count() > 0)
                 @foreach($taskFollowups as $followup)
-                    @relativeInclude('_modal-followup-item')
+                    @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
+                        @relativeInclude('_followup-enrollment-item')
+                    @else
+                        @relativeInclude('_followup-item')
+                    @endif
                 @endforeach
             @else
                 <p>هنوز هیچ پیگیری برای این تسک ثبت نشده است.</p>
             @endif
 
             @foreach($otherFollowups as $followup)
-                @relativeInclude('_modal-followup-item', ['notRelatedToTheTask' => true])
+                @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
+                    @relativeInclude('_followup-enrollment-item')
+                @else
+                    @relativeInclude('_followup-item', ['notRelatedToTheTask' => true])
+                @endif
             @endforeach
         </div>
     </div>

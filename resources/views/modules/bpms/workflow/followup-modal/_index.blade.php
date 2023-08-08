@@ -1,6 +1,6 @@
 <div data-jsc="tabs-modal" class="row justify-content-between align-items-stretch">
     <div class="col-xxl-2-5 col-lg-4">
-        @relativeInclude('_modal-sidebar')
+        @relativeInclude('sidebar')
         @if($nextTask)
             <div class="mt-4 mb-2 mb-xl-0 row">
                 <div class="col-6">
@@ -21,12 +21,12 @@
     </div>
     <div class="col-xxl-9-5 col-lg-8">
         <div class="pe-0 pe-lg-4 tab-contents">
-            @relativeInclude('_modal-followups')
-            @relativeInclude('_modal-refer')
-            @relativeInclude('_modal-enrollments')
-            @relativeInclude('_modal-coupons')
-            @relativeInclude('_modal-notices')
-            @relativeInclude('_modal-edit-task')
+            @relativeInclude('_followups')
+            @relativeInclude('_refer')
+            @relativeInclude('_enrollments')
+            @relativeInclude('_coupons')
+            @relativeInclude('_notices')
+            @relativeInclude('_task')
         </div>
     </div>
 </div>

@@ -1,5 +1,5 @@
 <form method="POST"
-      action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+      action="{{ $coupon ? route('salesflow.coupon.update', ['coupon' => $coupon->id]) : route('bpms.workflow.followup.coupon', ['task' => $task->id]) }}"
       class="row coupon-form {{ !$coupon ? 'd-none new' : '' }}" data-jsc="ajax-form" data-after-success="closure"
       data-fn="reloadCurrentTask" data-tab="coupons">
     @csrf
