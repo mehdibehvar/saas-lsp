@@ -6,7 +6,7 @@
                 <div class="col-6">
                     <button type="button" class="btn sm border-0 w-100" data-jsc="ajax-request"
                             data-after-success="replace" data-target="#task-details"
-                            data-ajax='{"route": "{{ route('bpms.workflow.getTaskModal', ['task' => $nextTask->id, 'workflow' => $workflow->id]) }}"}'>
+                            data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $nextTask->id, 'workflow' => $workflow->id]) }}"}'>
                         <i class="si-chevron-right-r"></i>
                         <span>تسک بعدی</span>
                     </button>
@@ -15,7 +15,9 @@
         @endif
         <button class="reload-current-task d-none" data-jsc="ajax-request"
                 data-after-success="replace" data-target="#task-details"
-                data-ajax='{"route": "{{ route('bpms.workflow.getTaskModal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>بروزرسانی</button>
+                data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>
+            بروزرسانی
+        </button>
     </div>
     <div class="col-xxl-9-5 col-lg-8">
         <div class="pe-0 pe-lg-4 tab-contents">
@@ -30,79 +32,93 @@
 </div>
 
 @include('Script::date-picker')
+@stack('modal-scripts')
 <script>
-    function reloadCurrentTask(data)
-    {
+    function reloadCurrentTask(data) {
         let tab = $(data.tag).data('tab'),
             reloadBtn = $('.reload-current-task'),
             ajaxData = reloadBtn.data('ajax'),
             route = ajaxData.route
 
-        if(tab) {
-            route = route+'?tab='+tab;
+        if (tab) {
+            route = route + '?tab=' + tab;
             ajaxData.route = route;
             reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
         }
         reloadBtn.trigger("click");
     }
 
-    $('.fa-number').each(function (index, elm) {
-        $(elm).text(toFaNumber($(elm).text()))
+    $(document).ready(function () {
+        const generateCouponCode = () => {
+            let name = 'علی',
+                map = {
+                    'ا': 'a',
+                    'آ': 'a',
+                    'ب': 'b',
+                    'پ': 'p',
+                    'ت': 't',
+                    'ث': 's',
+                    'ح': 'h',
+                    'ج': 'j',
+                    'چ': 'ch',
+                    'خ': 'kh',
+                    'د': 'd',
+                    'ذ': 'z',
+                    'ض': 'z',
+                    'ر': 'r',
+                    'ز': 'z',
+                    'ژ': 'zh',
+                    'س': 's',
+                    'ش': 'sh',
+                    'ص': 's',
+                    'ض': 'z',
+                    'ط': 't',
+                    'ظ': 'z',
+                    'ع': 'a',
+                    'غ': 'gh',
+                    'ف': 'f',
+                    'ک': 'k',
+                    'گ': 'g',
+                    'ل': 'l',
+                    'م': 'm',
+                    'ن': 'n',
+                    'و': 'v',
+                    'ه': 'h',
+                    'ی': 'i',
+                    'ي': 'i',
+                },
+                i = 0,
+                fName = '';
+
+            name = name.split(' ')[0]
+            // name = name.replace(' ', '')
+            for (i; i < name.length; i++) {
+                if (i != 0 && name[i] == 'و') {
+                    fName += 'o';
+                    continue;
+                }
+                if (name[i] != undefined) {
+                    fName += map[name[i]];
+                }
+            }
+
+            return fName + generateRandomNumber(10, 99) + generateRandomString(4, true);
+        };
+
+        $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+            $(elm).val(generateCouponCode());
+        });
+
+        $('.coupon-form .reload-coupon-code').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            $(this).parent().parent().find('input[name=label]').val(generateCouponCode())
+        });
+
+        $('.fa-number').each(function (index, elm) {
+            $(elm).text(toFaNumber($(elm).text()))
+        });
     });
-
-    $('form.coupon-form.new input[name=label]').each(function (index, elm) {
-        let name = '{{ $task->full_name }}',
-            map = {
-            'ا': 'a',
-            'آ': 'a',
-            'ب': 'b',
-            'پ': 'p',
-            'ت': 't',
-            'ث': 's',
-            'ح': 'h',
-            'ج': 'j',
-            'چ': 'ch',
-            'خ': 'kh',
-            'د': 'd',
-            'ذ': 'z',
-            'ض': 'z',
-            'ر': 'r',
-            'ز': 'z',
-            'ژ': 'zh',
-            'س': 's',
-            'ش': 'sh',
-            'ص': 's',
-            'ض': 'z',
-            'ط': 't',
-            'ظ': 'z',
-            'ع': 'a',
-            'غ': 'gh',
-            'ف': 'f',
-            'ک': 'k',
-            'گ': 'g',
-            'ل': 'l',
-            'م': 'm',
-            'ن': 'n',
-            'و': 'v',
-            'ه': 'h',
-            'ی': 'i',
-            'ي': 'i',
-        },
-            i = 0,
-            fName = '';
-
-        name = name.replace(' ', '')
-        for(i;i < name.length;i++) {
-            if(i != 0 && name[i] == 'و') {
-                fName += 'o';
-                continue;
-            }
-            if(name[i] != undefined) {
-                fName += map[name[i]];
-            }
-        }
-
-        $(elm).val(fName + generateRandomNumber(10, 99) + generateRandomString(4, true))
-    })
 </script>
 

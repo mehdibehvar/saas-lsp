@@ -4,7 +4,7 @@
             <div class="status bg-primary-70"></div>
             <div class="scrollable">
                 <div class="avatar-info xl me-0 ms-3">
-                    <img class="avatar ms-2" title="{{ $followup->user->display_name }}" src="{{ $followup->user->avatar }}">
+                    <img class="avatar ms-2" data-tooltip="{{ $followup->user->display_name }}" src="{{ $followup->user->avatar }}">
                 </div>
                 <div class="list-col md">
                     <span class="title">اقدامات کاربر</span>
@@ -17,12 +17,12 @@
                 </div>
             </div>
             <span class="sm subtitle fa-number"
-                  title="{{ verta($followup->created_at)->format('%d %B Y') }}">{{ $followup->created_at->diffForHumans() }}</span>
+                  data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">{{ $followup->created_at->diffForHumans() }}</span>
             @if($followup->success_probability)
-                <div title="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
+                <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
             @else
-                <i class="si-minus-circle text-secondary-15" style="font-size: 36px" title="تعیین نشده"></i>
+                <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
             @endif
         </div>
     </div>
@@ -31,7 +31,7 @@
         <div class="content">
             <div class="scrollable">
                 <div class="avatar-info xl me-0 ms-3">
-                    <img class="avatar ms-2" title="{{ $task->owner->display_name }}" src="{{ $task->owner->avatar }}">
+                    <img class="avatar ms-2" data-tooltip="{{ $task->owner->display_name }}" src="{{ $task->owner->avatar }}">
                 </div>
                 <div class="list-col md">
                     <span class="title">{{ $followup->type->toPersian() }} @isset($followup->payload['channels'])
@@ -46,12 +46,12 @@
                 </div>
             </div>
             <span class="sm subtitle fa-number"
-                  title="{{ verta($followup->created_at)->format('%d %B Y') }}">{{ $followup->created_at->diffForHumans() }}</span>
+                  data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">{{ $followup->created_at->diffForHumans() }}</span>
             @if($followup->success_probability)
-                <div title="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
+                <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
             @else
-                <i class="si-minus-circle text-secondary-15" style="font-size: 36px" title="تعیین نشده"></i>
+                <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
             @endif
         </div>
     </div>

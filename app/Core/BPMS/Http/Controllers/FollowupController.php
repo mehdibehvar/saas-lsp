@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Notification;
 
 class FollowupController
 {
-    public function storeFollowup(Task $task, Followup $followup, Request $request)
+    public function store(Task $task, Followup $followup, Request $request)
     {
         $validator = FollowupValidator::validateOrFail($request->all());
         $data = $validator->only([

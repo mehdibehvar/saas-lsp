@@ -1,5 +1,5 @@
 <ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
-    title="
+    data-tooltip="
     تاریخ ایجاد تسک: {{ verta($task->created_at)->format('%d %B Y') }}
     \
     ایجاد کننده تسک: {{ $task->creator->display_name }}
@@ -18,7 +18,7 @@
                  src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}">
             @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
             @if($lastFollowup && $lastFollowup->success_probability)
-                <div title="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
+                <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
             @endif
         </div>
