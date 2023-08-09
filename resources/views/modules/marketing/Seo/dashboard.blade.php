@@ -20,14 +20,14 @@
                    class="item @if(request()->url() == route('marketing.seo.cache.setting')) active @endif">
                     <i class="icon si-rocket"></i>
                     <div class="text">
-                        <span class="title">تنظیمات کش</span>
+                        <span class="title">Api Cache</span>
                     </div>
                 </a>
                 <a href="{{ route('marketing.seo.static.cache.setting') }}"
                    class="item @if(request()->url() == route('marketing.seo.static.cache.setting')) active @endif">
                     <i class="icon si-rocket-2"></i>
                     <div class="text">
-                        <span class="title">تنظیمات استاتیک کش</span>
+                        <span class="title">Static Cache</span>
                     </div>
                 </a>
             </div>
