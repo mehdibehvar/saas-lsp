@@ -15,6 +15,11 @@ workspace {
             zarinPal = softwareSystem "ZarinPal" "One of the best payment gateways" "thirdParty"
         }
 
+        group "videoStreamingSystem" {
+            kavimo = softwareSystem "Kavimo" "Kavimo video streaming and protection" "thirdParty"
+            arvanCloud = softwareSystem "Arvan Cloud" "Arvan Cloud video streaming and protection" "thirdParty"
+        }
+
         group "linkShortenerSystem" {
             zaya = softwareSystem "Zaya" "Fully compatible with zaya" "thirdParty"
         }
@@ -52,6 +57,9 @@ workspace {
 
         LSP -> zarinPal "Call api of"
 
+        LSP -> kavimo "Store Video and Stream on"
+        LSP -> arvanCloud "Store Video and Stream on"
+
         LSP -> zaya "Call api of"
 
         cloudNS -> LSP "Monitor DNS Layer of"
@@ -77,11 +85,12 @@ workspace {
             element "Group:paymentGatewaySystem" {
                 color #EFAB24
             }
-
+            element "Group:videoStreamingSystem" {
+                color #094777
+            }
             element "Group:linkShortenerSystem" {
                 color #EF248A
             }
-
             element "Group:notificationSystems" {
                 color #7211BD
             }
