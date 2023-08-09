@@ -1,10 +1,23 @@
 workspace {
 
     model {
+
+        properties {
+            "structurizr.groupSeparator" "/"
+        }
+
         user = person "User" "A user of my software system."
         company = person "Company" "A company that has owend the system."
 
         LSP = softwareSystem "LSP" "Loghman Solutions Platform."
+
+        group "paymentGatewaySystem" {
+            zarinPal = softwareSystem "ZarinPal" "One of the best payment gateways" "thirdParty"
+        }
+
+        group "linkShortenerSystem" {
+            zaya = softwareSystem "Zaya" "Fully compatible with zaya" "thirdParty"
+        }
 
         group "notificationSystems" {
             smsSystem = softwareSystem "SMS System" "Use diffrent implemented sms systems." "thirdParty"
@@ -37,13 +50,17 @@ workspace {
 
         LSP -> chatGPT "Call api of"
 
+        LSP -> zarinPal "Call api of"
+
+        LSP -> zaya "Call api of"
+
         cloudNS -> LSP "Monitor DNS Layer of"
         uptimeRobot -> LSP "Monitor http status of"
         netNegar -> LSP "Monitor http status of"
     }
 
     views {
-        systemContext LSP "SystemContext" {
+        systemLandscape "SystemContext" {
             include *
             autoLayout
         }
@@ -57,6 +74,14 @@ workspace {
                 background #3C3E3F
                 shape RoundedBox
             }
+            element "Group:paymentGatewaySystem" {
+                color #EFAB24
+            }
+
+            element "Group:linkShortenerSystem" {
+                color #EF248A
+            }
+
             element "Group:notificationSystems" {
                 color #7211BD
             }
