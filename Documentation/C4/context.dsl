@@ -1,47 +1,41 @@
 workspace {
 
     model {
-
-        properties {
-            "structurizr.groupSeparator" "/"
-        }
-
         user = person "User" "A user of my software system."
         company = person "Company" "A company that has owend the system."
-
         LSP = softwareSystem "LSP" "Loghman Solutions Platform."
 
-        group "paymentGatewaySystem" {
-            zarinPal = softwareSystem "ZarinPal" "One of the best payment gateways" "thirdParty"
+        paymentGatewaySystem = softwareSystem "Payment Gateway System" "Use amount of best payment gateways" "thirdParty" {
+            zarinPal = container "ZarinPal" "One of the best payment gateways" "thirdParty"
         }
 
-        group "videoStreamingSystem" {
-            kavimo = softwareSystem "Kavimo" "Kavimo video streaming and protection" "thirdParty"
-            arvanCloud = softwareSystem "Arvan Cloud" "Arvan Cloud video streaming and protection" "thirdParty"
+        videoStreamingSystem = softwareSystem "Video Streaming System" "Video streamin services" "thirdParty" {
+            kavimo = container "Kavimo" "Kavimo video streaming and protection" "thirdParty"
+            arvanCloud = container "Arvan Cloud" "Arvan Cloud video streaming and protection" "thirdParty"
         }
 
-        group "linkShortenerSystem" {
-            zaya = softwareSystem "Zaya" "Fully compatible with zaya" "thirdParty"
+        linkShortenerSystem = softwareSystem "Link Shortener System" "Video streamin services" "thirdParty" {
+            zaya = container "Zaya" "Fully compatible with zaya" "thirdParty"
         }
 
-        group "notificationSystems" {
-            smsSystem = softwareSystem "SMS System" "Use diffrent implemented sms systems." "thirdParty"
-            emailSystem = softwareSystem "Email System" "Use diffrent implemented email System." "thirdParty"
+        notificationSystems = softwareSystem "Notification Systems" "Send Notifcation using this services" "thirdParty" {
+            smsSystem = container "SMS System" "Use diffrent implemented sms systems." "thirdParty"
+            emailSystem = container "Email System" "Use diffrent implemented email System." "thirdParty"
         }
 
-        group "debuggingSystems" {
-            sentry = softwareSystem "Sentry" "Monitoring Bug and Exception in runtime." "thirdParty"
-            telescope = softwareSystem "Telescope" "Monitoring almost everything that happend in application layer on LSP (core)." "thirdParty"
+        debuggingSystems = softwareSystem "Debugging Systems" "Use diffrent dibugging system at the same time" "thirdParty" {
+            sentry = container "Sentry" "Monitoring Bug and Exception in runtime." "thirdParty"
+            telescope = container "Telescope" "Monitoring almost everything that happend in application layer on LSP (core)." "thirdParty"
         }
 
-        group "monitoringSystems" {
-            cloudNS = softwareSystem "Cloud NS" "Monitor the dns layer of the domain" "thirdParty"
-            uptimeRobot = softwareSystem "Uptime Robot" "Monitor http status of the application" "thirdParty"
-            netNegar = softwareSystem "Net Negar" "Monitor http status of the application from iran" "thirdParty"
+        monitoringSystems = softwareSystem "Monitoring Systems" "Monitoring systems that has watch diffrent things" "thirdParty" {
+            cloudNS = container "Cloud NS" "Monitor the dns layer of the domain" "thirdParty"
+            uptimeRobot = container "Uptime Robot" "Monitor http status of the application" "thirdParty"
+            netNegar = container "Net Negar" "Monitor http status of the application from iran" "thirdParty"
         }
 
-        group "aiSystems"{
-            chatGPT = softwareSystem "ChatGPT" "Call ChatGPT api for different purposes such as translation etc..." "thirdParty"
+        aiSystems = softwareSystem "AI Systems" "Use AI Systems in diffrent place of application" "thirdParty" {
+            chatGPT = container "ChatGPT" "Call ChatGPT api for different purposes such as translation etc..." "thirdParty"
         }
 
         user -> LSP "Interact with"
@@ -50,18 +44,24 @@ workspace {
         LSP -> smsSystem "Call api of"
         LSP -> emailSystem "Call api of"
 
+        LSP -> debuggingSystems "Send and store debugging data"
         LSP -> sentry "Send debugging data to"
         LSP -> telescope "Store date in"
 
+        LSP -> aiSystems "Use api of"
         LSP -> chatGPT "Call api of"
 
+        LSP -> paymentGatewaySystem "Call api of"
         LSP -> zarinPal "Call api of"
 
+        LSP -> videoStreamingSystem "Call api of"
         LSP -> kavimo "Store Video and Stream on"
         LSP -> arvanCloud "Store Video and Stream on"
 
+        LSP -> linkShortenerSystem "Call api of"
         LSP -> zaya "Call api of"
 
+        monitoringSystems -> LSP "Watch and Monitor of"
         cloudNS -> LSP "Monitor DNS Layer of"
         uptimeRobot -> LSP "Monitor http status of"
         netNegar -> LSP "Monitor http status of"
@@ -72,7 +72,30 @@ workspace {
             include *
             autoLayout
         }
-
+        container paymentGatewaySystem {
+            include *
+            autoLayout
+        }
+        container videoStreamingSystem {
+            include *
+            autoLayout
+        }
+        container linkShortenerSystem {
+            include *
+            autoLayout
+        }
+        container notificationSystems {
+            include *
+            autoLayout
+        }
+        container debuggingSystems {
+            include *
+            autoLayout
+        }
+        container aiSystems {
+            include *
+            autoLayout
+        }
         styles {
             element "Software System" {
                 background #1168bd
@@ -81,27 +104,6 @@ workspace {
             element "thirdParty" {
                 background #3C3E3F
                 shape RoundedBox
-            }
-            element "Group:paymentGatewaySystem" {
-                color #EFAB24
-            }
-            element "Group:videoStreamingSystem" {
-                color #094777
-            }
-            element "Group:linkShortenerSystem" {
-                color #EF248A
-            }
-            element "Group:notificationSystems" {
-                color #7211BD
-            }
-            element "Group:debuggingSystems" {
-                color #BD1111
-            }
-            element "Group:monitoringSystems" {
-                color #47BD11
-            }
-            element "Group:aiSystems" {
-                color #1AF6E7
             }
             element "Person" {
                 shape person
