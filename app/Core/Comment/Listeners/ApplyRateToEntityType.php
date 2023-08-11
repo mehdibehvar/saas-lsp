@@ -6,6 +6,7 @@ namespace App\Core\Comment\Listeners;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Platform\Entities\Platform;
 use App\Modules\CMS\Entities\Post;
+use Illuminate\Support\Str;
 
 class ApplyRateToEntityType
 {
@@ -28,14 +29,13 @@ class ApplyRateToEntityType
 
     private function handleByEntityType(Comment $comment): void
     {
-        $entity = Platform::where('namespace', $comment->entity_type)->first();
-        $methodName = sprintf("addRateTo%s", ucfirst(strtolower($entity->slug)));
+        $methodName = sprintf("addRateTo%s", ucfirst(Str::camel($comment->entity_type)));
         if (method_exists($this, $methodName)) {
             $this->{$methodName}($comment);
         }
     }
 
-    private function addRateToPost($comment): void
+    private function addRateToCmsPosts($comment): void
     {
         $post = Post::find($comment->entity_id);
 
