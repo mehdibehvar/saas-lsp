@@ -12,10 +12,22 @@ use Illuminate\Support\Str;
 
 class SeoSettingsSeeder extends Seeder
 {
-    public function run()
+    /**
+     * @return void
+     */
+    public function run(): void
     {
         Cache::forget('settings.all:' . App::getLocale());
 
+        $this->seedCache();
+        $this->seedStaticCache();
+    }
+
+    /**
+     * @return void
+     */
+    private function seedCache(): void
+    {
         Setting::query()->firstOrCreate(['key' => 'client_cache_driver'], [
             'module' => 'marketing.seo',
             'hidden' => 1,
@@ -79,6 +91,103 @@ class SeoSettingsSeeder extends Seeder
             'type' => SettingType::Boolean,
             'title' => 'کش برای کاربرهای لاگین شده',
             'value' => false,
+        ]);
+    }
+
+    /**
+     * @return void
+     */
+    private function seedStaticCache(): void
+    {
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_driver'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Select,
+            'payload' => ['is_ltr' => 1],
+            'title' => 'درایور استاتیک کش',
+            'options' => ['redis' => 'redis', 'filecache' => 'filecache'],
+            'value' => 'filecache',
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_index_page'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش ایندکس سایت',
+            'options' => [true, false],
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_blog_page'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش ایندکس وبلاگ',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_single_blog'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه مقاله',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_single_product'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه محصول فروشگاه',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_single_course'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه دوره آموزشی',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_single_topic'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه تاپیک جامعه',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_list_shop_products'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه محصولات فروشگاهی',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_list_topics'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه لیست تاپیک‌ها',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_list_courses'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه لیست محصولات آموزشی',
+            'value' => true,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_list_communities'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه لیست جامعه‌ها',
+            'value' => true,
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_revalidation_time'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Number,
+            'title' => 'مدت زمان اعتبار استاتیک کش به دقیقه',
+            'value' => 60,
         ]);
     }
 }

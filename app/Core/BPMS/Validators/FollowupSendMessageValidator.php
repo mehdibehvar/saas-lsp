@@ -7,7 +7,7 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notification\Enums\NotificationChannels;
 
-class SendMessageValidator extends EntityValidator
+class FollowupSendMessageValidator extends EntityValidator
 {
     public function rules(): array
     {

@@ -1,9 +1,9 @@
 <div class="col-lg-2 col-md-4 col-sm-5">
     <form action="{{ route('bpms.workflow.toScreen') }}" data-jsc="submit-onChange">
         <select name="type" class="sm border-0">
-            <option value="">انتخاب نوع</option>
-            @foreach(\App\Core\BPMS\Enums\WorkflowType::cases() as $type)
-                <option {{ $workflow->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+            <option value="">انتخاب فرایند</option>
+            @foreach($relatedWorkflow as $id => $name)
+                <option {{ $workflow->id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name }}</option>
             @endforeach
         </select>
     </form>

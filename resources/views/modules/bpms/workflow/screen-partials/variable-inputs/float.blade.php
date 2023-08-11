@@ -1,4 +1,4 @@
-<div class="col-lg-4 col-12">
+<div class="col-lg-6 col-12">
     <div class="input-group">
         <label>{{ $variable->name_fa }}</label>
         <input type="number" name="variable_values[{{ $variable->getNormalizeName() }}]"

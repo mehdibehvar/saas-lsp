@@ -3,8 +3,11 @@
 namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\General\Utilities\Ip;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -60,7 +63,6 @@ class EnrollmentLog extends Model
 
             $enrollment->updateProgressPercent()->save();
             $enrollment->updateLastLogDate()->save();
-
             return;
         }
 
@@ -94,6 +96,8 @@ class EnrollmentLog extends Model
 
             $enrollment->updateProgressPercent()->save();
             $enrollment->updateLastLogDate()->save();
+            self::updateChapterProgressPercent($productItem, $enrollment, $user);
+
             return;
         }
 
@@ -109,6 +113,7 @@ class EnrollmentLog extends Model
 
         $enrollment->updateProgressPercent()->save();
         $enrollment->updateLastLogDate()->save();
+        self::updateChapterProgressPercent($productItem, $enrollment, $user);
     }
 
     public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
@@ -129,6 +134,7 @@ class EnrollmentLog extends Model
 
             $enrollment->updateProgressPercent()->save();
             $enrollment->updateLastLogDate()->save();
+            self::updateChapterProgressPercent($productItem, $enrollment, $user);
             return;
         }
 
@@ -144,8 +150,13 @@ class EnrollmentLog extends Model
 
         $enrollment->updateProgressPercent()->save();
         $enrollment->updateLastLogDate()->save();
+        self::updateChapterProgressPercent($productItem, $enrollment, $user);
     }
 
+    public static function updateChapterProgressPercent(ProductItem $productItem, Enrollment $enrollment, User $user): void
+    {
+        UpdateChapterProgressPercentJob::dispatch($productItem, $enrollment, $user);
+    }
 
     public function productItem(): BelongsTo
     {

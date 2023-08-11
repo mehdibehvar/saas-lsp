@@ -41,7 +41,7 @@
                           id="content_mail">{!! $notificationMessage->content_mail ?? '' !!}</textarea>
             </div>
             <div class="col-12 sms {{ isset($notificationMessage) && in_array('sms', $notificationMessage->channels) ? '' : 'd-none' }}">
-                <label for="content_sms">محتوای اس ام اس</label>
+                <label for="content_sms">محتوای پیامک</label>
                 <textarea name="content_sms" id="content_sms" style="height:auto">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
             </div>
             <div class="col-12 telegram {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">

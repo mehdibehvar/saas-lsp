@@ -44,6 +44,10 @@ class WorkflowScreenController
     {
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
+        $relatedWorkflow = Workflow::query()
+            ->where('type', '=', $workflow->type)
+            ->select('name_fa', 'id')->pluck('name_fa', 'id')
+            ->toArray();
         $workflow->load([
             'states.tasks.followups', 'states.tasks.owner',
             'variables', 'states', 'states.tasks.user',
@@ -59,11 +63,23 @@ class WorkflowScreenController
 
         return WebResponse::view(
             'modules.bpms.workflow.screen',
-            compact('currentUser', 'workflow')
+            compact('currentUser', 'workflow', 'relatedWorkflow')
         );
     }
 
-    public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
+    public function updateForm(Workflow $workflow, Request $request)
+    {
+        $currentUser = UserService::user();
+        $user = User::query()->find($request->get('user'));
+        $html = WebResponse::viewRender(
+            'modules.bpms.workflow.screen-partials._task-form',
+            compact('workflow', 'user', 'currentUser')
+        );
+
+        return JsonResponse::success('', compact('html'));
+    }
+
+    public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -74,8 +90,10 @@ class WorkflowScreenController
 
         /* @var User $user */
         $user = User::query()
-            ->where('email', '=', $data['email'])
-            ->orWhere('mobile', '=', $data['mobile'])
+            ->where('mobile', '=', $data['mobile'])
+            ->when($data['email'] ?? false, function (Builder $query) use ($data) {
+                $query->orWhere('mobile', '=', $data['email']);
+            })
             ->first();
 
         /* @var WorkflowState $state */
@@ -91,7 +109,7 @@ class WorkflowScreenController
         $task->user_id = $user?->id;
         $task->full_name = $data['full_name'];
         $task->mobile = $data['mobile'];
-        $task->email = $data['email'];
+        $task->email = $data['email'] ?? null;
         $task->description = $data['description'] ?? '';
         $task->priority = $data['priority'] ?? TaskPriority::Medium;
         $task->variable_values = $data['variable_values'];
@@ -112,16 +130,17 @@ class WorkflowScreenController
             ->where('next_followup_date', '>', $task->next_followup_date)
             ->orderBy('next_followup_date')
             ->first();
-        $userFollowups = Followup::query()
+        $followups = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query->where('mobile', '=', $task->mobile)
                     ->orWhere('email', '=', $task->email)
                     ->orWhere('user_id', '=', $task->user_id);
             })
-            ->where('type', '!=', FollowupType::Notice->value)
             ->orderByDesc('created_at')
             ->get();
+        $taskFollowups = $followups->where('task_id', '=', $task->id)->merge($task->user->enrollments);
+        $otherFollowups = $followups->where('task_id', '!=', $task->id);
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
@@ -135,11 +154,12 @@ class WorkflowScreenController
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
             ->where('source', '=', 'task:'.$task->id)
+            ->latest()
             ->get();
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.task-modal._modal',
-            compact('task', 'workflow', 'nextTask', 'userFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
+            compact('task', 'workflow', 'nextTask', 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
         );
 
         return JsonResponse::success('', compact('html'));

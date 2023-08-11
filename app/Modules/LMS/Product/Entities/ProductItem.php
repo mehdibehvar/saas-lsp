@@ -81,6 +81,11 @@ class ProductItem extends Model
         ])->find($item_id);
     }
 
+    public static function getActiveItems()
+    {
+
+    }
+
     /*Functions*/
 
     public function addAttachment(Attachment $attachment)

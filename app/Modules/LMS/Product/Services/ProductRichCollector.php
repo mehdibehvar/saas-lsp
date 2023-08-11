@@ -210,19 +210,14 @@ class ProductRichCollector
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
-        $chapterItems = $data['product']
-            ->items()
-            ->where('parent_id', $data['productItem']->id)
-            ->pluck('id')
-            ->toArray();
-
-        $enrollmentLogs = EnrollmentLog::where('user_id', $userId)
-            ->whereIn('product_item_id', $chapterItems)
+        $progressPercent = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
-            ->count();
+            ->where('product_item_id', $data['productItem']->id)
+            ->where('user_id', $userId)
+            ->first()?->progress_percent ?? 0;
 
         $this->data['chapter_stats'] = [
-            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs, count($chapterItems)),
+            'chapter_complete_percentage' => $progressPercent,
         ];
     }
 

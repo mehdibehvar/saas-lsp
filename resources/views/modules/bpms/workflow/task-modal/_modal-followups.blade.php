@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-sm-6 d-flex align-items-center gap-2">
                     <i class="icon si-clipboard-text-r"></i>
-                    <span>پرونده کاربر</span>
+                    <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span
                         class="badge-primary-light sm rounded">{{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}</span>
@@ -29,11 +29,15 @@
                 </div>
             @endif
 
-            @foreach($userFollowups->where('task_id', '=', $task->id) as $followup)
-                @relativeInclude('_modal-followup-item')
-            @endforeach
+            @if($taskFollowups->count() > 0)
+                @foreach($taskFollowups as $followup)
+                    @relativeInclude('_modal-followup-item')
+                @endforeach
+            @else
+                <p>هنوز هیچ پیگیری برای این تسک ثبت نشده است.</p>
+            @endif
 
-            @foreach($userFollowups->where('task_id', '!=', $task->id) as $followup)
+            @foreach($otherFollowups as $followup)
                 @relativeInclude('_modal-followup-item', ['notRelatedToTheTask' => true])
             @endforeach
         </div>
