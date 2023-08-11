@@ -52,14 +52,14 @@ class Reply extends Model
         $reply = new Reply;
         $reply->content = $content;
         $reply->topic()->associate($topic);
-        $reply->replier()->associate($replier);
+        $reply->replier_id = $replier->id;
+//        $reply->replier()->associate($replier);
         $reply->save();
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }
 
         event(new ReplyCreated($reply->topic, $reply, $replier));
-
         return $reply;
     }
 
