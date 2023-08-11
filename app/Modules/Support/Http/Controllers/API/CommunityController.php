@@ -29,9 +29,11 @@ class CommunityController extends Controller
 
     public function list(Request $request)
     {
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
+
         $communities = (new CommunitiesFilter)
             ->withCount($request->get('withCount'))
-            ->with($request->get('with'))
+            ->with($with)
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
             ->get()
