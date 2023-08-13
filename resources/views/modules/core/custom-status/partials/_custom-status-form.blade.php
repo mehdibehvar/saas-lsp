@@ -2,7 +2,7 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('core.custom-status.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.custom-status.list') }}">
+    <input type="hidden" name="backurl" value="{{ route('core.custom-status.list',['type' => request('et')]) }}">
     @isset($customStatus)
         <input type="hidden" name="custom_status_id" value="{{$customStatus->id}}">
     @endisset
@@ -24,17 +24,22 @@
             <input type="number" name="sort_order" value="{{ $customStatus->sort_order ?? '' }}">
         </div>
     </div>
-    <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label for="parent">موجودیت</label>
-            <select name="entity_type" id="parent" class="select2">
-                @foreach($entities as $name => $persianName)
-                    <option
-                        value="{{ $name }}" {{ $customStatus?->entity_type == $name ? 'selected' : '' }}>{{ $persianName }}</option>
-                @endforeach
-            </select>
+    @if(request()->filled('et'))
+        <input type="hidden" name="entity_type" value="{{request('et')}}">
+    @else
+        <div class="col-lg-4 col-12">
+            <div class="input-group">
+                <label for="parent">موجودیت</label>
+                <select name="entity_type" id="parent" class="select2">
+                    @foreach($entities as $name => $persianName)
+                        <option
+                            value="{{ $name }}" {{ $customStatus?->entity_type == $name ? 'selected' : '' }}>{{ $persianName }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
+    @endif
+
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label for="parent">موقعیت</label>

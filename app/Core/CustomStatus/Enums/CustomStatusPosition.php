@@ -12,10 +12,10 @@ enum CustomStatusPosition: string
     public function toPersian()
     {
         return match ($this) {
-            self::Start => 'شروع',
-            self::Middle => 'متوسط',
-            self::Success => 'موفق',
-            self::Failed => 'ناموفق',
+            self::Start => 'آغازین',
+            self::Middle => 'میانی',
+            self::Success => 'پایانی موفق',
+            self::Failed => 'پایانی ناموفق',
         };
     }
 

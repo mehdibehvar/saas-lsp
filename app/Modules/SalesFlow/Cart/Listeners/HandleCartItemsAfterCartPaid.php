@@ -13,6 +13,7 @@ use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 
 class HandleCartItemsAfterCartPaid
@@ -65,6 +66,6 @@ class HandleCartItemsAfterCartPaid
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)
     {
-        // TODO: Handle shop product
+        ShopOrder::direct($item, $user)->save();
     }
 }

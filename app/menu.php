@@ -19,7 +19,6 @@ return [
         ["icon" => "si-megaphone-r", "title" => "اعلامیه‌ها", "url" => route('core.announcement.list'), 'sub_module' => 'announcement', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
     ],
     "cms" => [
@@ -34,6 +33,8 @@ return [
     "shop" => [
         ["icon" => "si-shopping-cart-2-r", "title" => "محصولات", "url" => route('shop.product.list')],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['module' => 'shop', 'type' => 'category', 'menu' => 'shop', 'et' => 'shop_products'])],
+        ["icon" => "si-shopping-bag-2-r", "title" => "سفارشات", "url" => route('shop.order.list'), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list',['et'=>'shop_orders']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "lms" => [
