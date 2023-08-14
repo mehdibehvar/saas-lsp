@@ -59,7 +59,7 @@
     $(document).ready(function () {
         $('.users-refer').select2({
             ajax: {
-                url: '/api/v1/users',
+                url: '{{ route('bpms.workflow.task.available.owners', $workflow->id) }}',
                 dataType: 'json',
                 data: function (params) {
                     return {

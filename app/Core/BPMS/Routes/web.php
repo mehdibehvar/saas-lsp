@@ -32,6 +32,10 @@ Route::prefix('core/bpms/workflow')
 Route::prefix('core/bpms/workflow/{workflow:id}/task')
     ->name('bpms.workflow.')
     ->group(function () {
+        Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
+            ->can('create', Task::class . ',workflow')
+            ->name('task.available.owners');
+
         Route::post('update-form', [TaskController::class, 'updateTaskForm'])
             ->can('create', Task::class . ',workflow')
             ->name('task.updateForm');

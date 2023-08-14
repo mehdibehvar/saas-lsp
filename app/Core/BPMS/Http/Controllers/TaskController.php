@@ -28,6 +28,24 @@ class TaskController
         return JsonResponse::success('', compact('html'));
     }
 
+    public function getAvailableOwners(Workflow $workflow, Request $request)
+    {
+        $searchKey = $request->get('s');
+        $allowedInitiators = $workflow->allowed_initiators;
+        $allowedInitiators[] = 'platform_owner';
+
+        $data = User::query()
+            ->whereHas('employee', function (Builder $query) use ($allowedInitiators) {
+                $query->whereHas('position', function (Builder $query) use ($allowedInitiators) {
+                    $query->whereIn('name_en', $allowedInitiators);
+                });
+            })
+            ->search($searchKey)
+            ->get(['id', 'display_name']);
+
+        return JsonResponse::success('', compact('data'));
+    }
+
     public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
