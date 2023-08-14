@@ -55,6 +55,15 @@ class Followup extends Model
 
     protected $dates = ['next_followup_date'];
 
+    public function getContent()
+    {
+        if ($this->type->isNotice()) {
+            return $this->payload['content'];
+        }
+
+        return $this->result;
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

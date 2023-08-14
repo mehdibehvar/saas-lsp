@@ -14,11 +14,12 @@
             <div class="separator {{ $followup->type->toClass() }}"
                  data-tooltip="{{ $followup->type->toPersian() }}"></div>
             <div class="list-col xl">
-                <p class="subtitle">{!! $followup->result !!}</p>
+                <p class="subtitle">{!! $followup->getContent() !!}</p>
             </div>
         </div>
-        <span class="sm subtitle fa-number"
-              data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">{{ $followup->created_at->diffForHumans() }}</span>
+        <span class="sm subtitle fa-number" data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">
+            {{ $followup->created_at->diffForHumans() }}
+        </span>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
                  style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>

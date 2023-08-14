@@ -31,4 +31,9 @@ enum FollowupType: string
           self::Notice => 'si-comment-text-r',
         };
     }
+
+    public function isNotice()
+    {
+        return $this == self::Notice;
+    }
 }

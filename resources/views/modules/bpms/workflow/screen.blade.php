@@ -53,7 +53,7 @@
                 parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
             });
 
-            $('.owner, .user').select2({
+            $('select.owner, select.user').select2({
                 ajax: {
                     url: '/api/v1/users',
                     dataType: 'json',
