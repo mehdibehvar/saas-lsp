@@ -8,25 +8,25 @@
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channel">
                     <p class="text">پیامک</p>
-                    <input class="hide" type="radio" name="channel" value="sms">
+                    <input class="hide" type="radio" name="channel" value="sms" data-text_btn="ارسال پیامک">
                 </div>
             </div>
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channel">
                     <p class="text">ایمیل</p>
-                    <input class="hide" type="radio" name="channel" value="email">
+                    <input class="hide" type="radio" name="channel" value="email" data-text_btn="ارسال ایمیل">
                 </div>
             </div>
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channel">
                     <p class="text">تلگرام</p>
-                    <input class="hide" type="radio" name="channel" value="telegram">
+                    <input class="hide" type="radio" name="channel" value="telegram" data-text_btn="ارسال پیام در تلگرام">
                 </div>
             </div>
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channel">
                     <p class="text">واتساپ</p>
-                    <input class="hide" type="radio" name="channel" value="whatsapp">
+                    <input class="hide" type="radio" name="channel" value="whatsapp" data-text_btn="ارسال پیام در واتساپ">
                 </div>
             </div>
         </div>
@@ -94,6 +94,8 @@
             $('.notifications .provider').addClass('d-none')
             $('.notifications .' + _this.val()).removeClass('d-none');
         }
+
+        $('button.btn-success').text(_this.data('text_btn'));
     });
 
     $(document).on('click', '.template-message input', function () {
