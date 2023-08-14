@@ -29,7 +29,7 @@
             <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($task->mobile ?? '') }}">
         </div>
     </div>
-    @if(setting('crm_has_email_feiled', false))
+    @if(setting('crm_has_email_field', false))
         <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label>ایمیل</label>
