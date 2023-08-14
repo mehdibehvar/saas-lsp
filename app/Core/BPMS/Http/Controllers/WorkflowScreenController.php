@@ -5,20 +5,11 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupType;
-use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Entities\Course as HLMSCourse;
-use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\Shop\Entities\Product as ShopProduct;
-use App\Modules\Survey\Entities\SurveyItem;
-use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -67,60 +58,7 @@ class WorkflowScreenController
         );
     }
 
-    public function updateForm(Workflow $workflow, Request $request)
-    {
-        $currentUser = UserService::user();
-        $user = User::query()->find($request->get('user'));
-        $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._task-form',
-            compact('workflow', 'user', 'currentUser')
-        );
-
-        return JsonResponse::success('', compact('html'));
-    }
-
-    public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
-    {
-        $validator = TaskValidator::validateOrFail($request->all());
-        $data = $validator->only([
-            'priority', 'variable_values', 'next_followup_date',
-            'description', 'entity_type', 'entity_id', 'state',
-            'owner', 'full_name', 'mobile', 'email',
-        ]);
-
-        /* @var User $user */
-        $user = User::query()
-            ->where('mobile', '=', $data['mobile'])
-            ->when($data['email'] ?? false, function (Builder $query) use ($data) {
-                $query->orWhere('mobile', '=', $data['email']);
-            })
-            ->first();
-
-        /* @var WorkflowState $state */
-        $state = WorkflowState::query()->find($data['state']);
-
-        $task->workflow_id = $workflow->id;
-        $task->created_by = UserService::userId();
-        $task->entity_type = $data['entity_type'];
-        $task->entity_id = $data['entity_id'];
-        $task->owner_id = $data['owner'] ?? UserService::userId();
-        $task->state_id = $state->id;
-        $task->current_state_position = $state->position;
-        $task->user_id = $user?->id;
-        $task->full_name = $data['full_name'];
-        $task->mobile = $data['mobile'];
-        $task->email = $data['email'] ?? null;
-        $task->description = $data['description'] ?? '';
-        $task->priority = $data['priority'] ?? TaskPriority::Medium;
-        $task->variable_values = $data['variable_values'];
-        $task->next_followup_date = $data['next_followup_date'];
-        $task->must_done_at = now()->addSeconds($workflow->max_duration);
-        $task->save();
-
-        return JsonResponse::success('تسک با موفقیت ذخیره شد.');
-    }
-
-    public function getTaskModal(Workflow $workflow, Task $task, Request $request)
+    public function getModal(Workflow $workflow, Task $task, Request $request)
     {
         $currentTab = $request->get('tab');
         $workflow->load('states');
@@ -130,6 +68,7 @@ class WorkflowScreenController
             ->where('next_followup_date', '>', $task->next_followup_date)
             ->orderBy('next_followup_date')
             ->first();
+
         $followups = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
@@ -139,8 +78,15 @@ class WorkflowScreenController
             })
             ->orderByDesc('created_at')
             ->get();
-        $taskFollowups = $followups->where('task_id', '=', $task->id)->merge($task->user->enrollments);
-        $otherFollowups = $followups->where('task_id', '!=', $task->id);
+
+        $taskEnrollments = $task->user->enrollments
+            ->where('entity_type', '=', $task->entity_type)
+            ->where('entity_id', '=', $task->entity_id);
+        $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($taskEnrollments);
+
+        $otherEnrollments = $task->user->enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
+        $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
+
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
@@ -151,6 +97,7 @@ class WorkflowScreenController
             ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')
             ->get();
+
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
             ->where('source', '=', 'task:'.$task->id)
@@ -158,7 +105,7 @@ class WorkflowScreenController
             ->get();
 
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.task-modal._modal',
+            'modules.bpms.workflow.followup-modal._index',
             compact('task', 'workflow', 'nextTask', 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
         );
 

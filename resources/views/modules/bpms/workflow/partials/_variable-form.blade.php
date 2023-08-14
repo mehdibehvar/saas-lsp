@@ -29,6 +29,20 @@
             </div>
         </div>
 
+        <div class="col-12">
+            <div class="row">
+                <div class="col-md-4 col-12">
+                    <div class="input-group">
+                        <label>جهت نمایش متن</label>
+                        <select name="direction">
+                            <option {{ !isset($variable->payload['direction']) || $variable->payload['direction'] == 'rtl' ? 'selected' : '' }} value="rtl">راست چین</option>
+                            <option {{ isset($variable->payload['direction']) && $variable->payload['direction'] == 'ltr' ? 'selected' : '' }} value="ltr">چپ چین</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="col-12 select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
             <div class="textarea">
                 <label>موارد قابل انتخاب (هر آیتم در یک خط)</label>

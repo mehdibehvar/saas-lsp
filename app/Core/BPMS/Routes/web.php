@@ -4,6 +4,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Controllers\FollowupController;
+use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
@@ -22,37 +23,51 @@ Route::prefix('core/bpms/workflow')
             ->can('screen', 'workflow')
             ->name('screen');
 
-        Route::post('{workflow:id}/task/update-form', [WorkflowScreenController::class, 'updateForm'])
-            ->can('create', Task::class.',workflow')
+        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+            ->can('screen', 'workflow')
+            ->name('followup.modal');
+    });
+
+// Task routes:
+Route::prefix('core/bpms/workflow/{workflow:id}/task')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
+            ->can('create', Task::class . ',workflow')
+            ->name('task.available.owners');
+
+        Route::post('update-form', [TaskController::class, 'updateTaskForm'])
+            ->can('create', Task::class . ',workflow')
             ->name('task.updateForm');
 
-        Route::post('{workflow:id}/task/add', [WorkflowScreenController::class, 'createOrUpdateTask'])
-            ->can('create', Task::class.',workflow')
+        Route::post('add', [TaskController::class, 'createOrUpdateTask'])
+            ->can('create', Task::class . ',workflow')
             ->name('task.store');
 
-        Route::post('{workflow:id}/task/{task:id}/edit', [WorkflowScreenController::class, 'createOrUpdateTask'])
-            ->can('update', Task::class.',workflow,task')
+        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdateTask'])
+            ->can('update', Task::class . ',workflow,task')
             ->name('task.update');
+    });
 
-        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getTaskModal'])
-            ->can('screen', 'workflow')
-            ->name('getTaskModal');
 
-        Route::post('{task:id}/followup/add', [FollowupController::class, 'storeFollowup'])
-            ->can('create', Followup::class.',task')
-            ->name('followup.store');
+Route::prefix('core/bpms/workflow/{task:id}/followup')
+    ->name('bpms.workflow.followup.')
+    ->group(function () {
+        Route::post('add', [FollowupController::class, 'store'])
+            ->can('create', Followup::class . ',task')
+            ->name('store');
 
-        Route::post('{task:id}/followup/refer', [FollowupController::class, 'refer'])
-            ->can('refer', Followup::class.',task')
-            ->name('followup.refer');
+        Route::post('refer', [FollowupController::class, 'refer'])
+            ->can('refer', Followup::class . ',task')
+            ->name('refer');
 
-        Route::post('{task:id}/followup/coupon', [FollowupController::class, 'coupon'])
-            ->can('coupon', Followup::class.',task')
-            ->name('followup.coupon');
+        Route::post('coupon', [FollowupController::class, 'coupon'])
+            ->can('coupon', Followup::class . ',task')
+            ->name('coupon');
 
-        Route::post('{task:id}/followup/send-message', [FollowupController::class, 'sendMessage'])
-            ->can('sendMessage', Followup::class.',task')
-            ->name('followup.sendMessage');
+        Route::post('send-message', [FollowupController::class, 'sendMessage'])
+            ->can('sendMessage', Followup::class . ',task')
+            ->name('sendMessage');
     });
 
 // Workflow management routes:

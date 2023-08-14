@@ -68,7 +68,8 @@ class SettingController extends Controller
             ->get();
 
         $envSettings = [];
-        foreach ($request->only($params->pluck('key')->toArray()) as $key => $value) {
+        foreach ($params->pluck('key')->toArray() as $key) {
+            $value = $request->get($key);
             if (str_contains($key, '_env_')) {
                 $data = json_decode($value);
                 if (is_object($data) and json_last_error() === JSON_ERROR_NONE) {

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -23,9 +24,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $verified_by
  * @property string $ip
  *
- * @property \Illuminate\Support\Carbon $verified_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $verified_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property Cart $cart
  * @property Gateway $gateway
