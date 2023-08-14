@@ -140,7 +140,7 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->result('chapters'));
     }
 
-    public function justChapters(Request $request, Product $product)
+    public function chaptersWithUserData(Request $request, Product $product)
     {
         $userId = UserService::userId();
         $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
@@ -152,32 +152,20 @@ class ProductController extends Controller
             ->orderBy('order')
             ->get()
             ->each(function ($chapter) use ($enrollment, $userId) {
-                $itemsCount = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->orderBy('order')
-                    ->count();
-
-                $itemsIds = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->orderBy('order')
-                    ->pluck('id')
-                    ->toArray();
-
-                $enrollmentLogsCount = EnrollmentLog::query()
-                    ->where('enrollment_id', $enrollment->id)
-                    ->where('user_id', $userId)
-                    ->whereIn('product_item_id', $itemsIds)
-                    ->count();
-
                 $chapter->first_item = ProductItem::query()
                     ->where('parent_id', $chapter->id)
                     ->whereNotNull('published_at')
                     ->orderBy('order')
                     ->first();
 
-                $chapter->progress_percent = PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount);
+                $progressPercent = EnrollmentLog::query()
+                    ->where('enrollment_id', $enrollment->id)
+                    ->where('product_item_id', $chapter->id)
+                    ->where('user_id', $userId)
+                    ->first()
+                    ?->progress_percent ?? 0;
+
+                $chapter->progress_percent = $progressPercent;
             });
 
         return JsonResponse::success('', $chapters->toArray());
@@ -219,7 +207,7 @@ class ProductController extends Controller
         return JsonResponse::success('', $chapter->toArray());
     }
 
-    public function chapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function chapterStats(Request $request, Product $product, $productItem)
     {
         try {
             $this->productRichCollector->chapterStats($request, [

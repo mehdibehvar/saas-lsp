@@ -73,7 +73,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_CACHE_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_CLIENT_REQUEST_WATCHER'], [
@@ -81,7 +81,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'CLIENT_REQUEST_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_COMMAND_WATCHER'], [
@@ -97,7 +97,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_DUMP_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_DUMP_WATCHER_ALWAYS'], [
@@ -129,7 +129,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_GATE_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_JOB_WATCHER'], [
@@ -161,7 +161,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_MODEL_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_NOTIFICATION_WATCHER'], [
@@ -169,7 +169,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_NOTIFICATION_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_QUERY_WATCHER'], [
@@ -177,7 +177,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_QUERY_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_REDIS_WATCHER'], [
@@ -185,7 +185,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_REDIS_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_REQUEST_WATCHER'], [
@@ -193,7 +193,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_REQUEST_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
 
         Setting::query()->firstOrCreate(['key' => '_env_TELESCOPE_RESPONSE_SIZE_LIMIT'], [
@@ -217,7 +217,7 @@ class MonitoringSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Boolean,
             'title' => 'TELESCOPE_VIEW_WATCHER',
-            'value' => true,
+            'value' => false,
         ]);
     }
 }
