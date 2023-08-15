@@ -6,7 +6,6 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
@@ -73,10 +72,10 @@ class Coupon extends Model
         return strtolower(Str::random(8));
     }
 
-    public static function storeCoupon(array $data, int $creator, ?Coupon $coupon)
+    public static function storeCoupon(array $data, User $creator, ?Coupon $coupon)
     {
         $coupon = $coupon ?? new self();
-        $coupon->creator_id = $user->id;
+        $coupon->creator_id = $creator->id;
         $coupon->label = strtolower($data['label']);
         $coupon->type = $data['type'];
         $coupon->value = $data['value'];
@@ -90,6 +89,8 @@ class Coupon extends Model
         $coupon->apply_separately_to_all = isset($data['apply_separately_to_all']);
         $coupon->source = $data['source'] ?? null;
         $coupon->save();
+
+        return $coupon;
     }
 
     private static function separateEntities(?array $data)

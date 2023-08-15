@@ -37,15 +37,9 @@ class CouponController
             'applicable_users', 'apply_separately_to_all',
             'available_count', 'min_cart_price', 'source',
         ]);
-
-
+        Coupon::storeCoupon($data, $user, $coupon);
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
-    }
-
-    private function separateEntities(?array $data)
-    {
-
     }
 
     public function edit(Coupon $coupon)
@@ -58,7 +52,6 @@ class CouponController
         if ($coupon->items()->exists() || $coupon->carts()->exists()) {
             return JsonResponse::error('این کدتخفیف را نمی توانید حذف کنید.');
         }
-
         $coupon->delete();
 
         return JsonResponse::success('کوپن با موفقیت حذف شد.');

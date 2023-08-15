@@ -87,7 +87,7 @@ class PostController extends Controller
         if ($request->has('count') and is_numeric($request->get('count'))) {
             $posts = $posts->take($request->get('count'))->get($columns);
         } else {
-            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
+            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', ($request->get('page') ?? 1));
         }
 
         PostResource::collection($posts);

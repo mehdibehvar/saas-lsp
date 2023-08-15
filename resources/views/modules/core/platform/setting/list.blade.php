@@ -103,10 +103,8 @@
                                         @endif
                                     @elseif($setting->type->isBoolean())
                                         <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                            <input type="hidden" name="{{ $setting->key }}" value="0"
-                                                   @if($setting->value) checked="checked" @endif>
                                             <input class="switch" type="checkbox" name="{{ $setting->key }}"
-                                                   value="{{ $setting->value }}"
+                                                   value="1"
                                                    @if($setting->value) checked="checked" @endif>
                                             {{ $setting->title }}
                                         </label>
