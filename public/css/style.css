@@ -17397,6 +17397,9 @@ table.fix-x, .table-responsive-all.fix-x {
   left: calc(var(--base-gutter) * 1.875 / 2 * -1);
   z-index: 1050;
 }
+.workflow-states > *.without-icon > * {
+  margin-right: 0;
+}
 .workflow-states > *.dropdown {
   cursor: pointer;
 }
