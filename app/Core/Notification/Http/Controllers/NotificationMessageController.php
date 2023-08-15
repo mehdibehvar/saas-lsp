@@ -68,8 +68,8 @@ class NotificationMessageController extends Controller
         }
 
         $notificationMessage->event_id = $data['event'];
-        $notificationMessage->entity_type = $data['entity_type'];
-        $notificationMessage->entity_id = $data['entity_id'];
+        $notificationMessage->entity_type = $data['entity_type'] ?? null;
+        $notificationMessage->entity_id = $data['entity_id'] ?? null;
         $notificationMessage->title = $data['title'];
         $notificationMessage->user_id_column = $data['user_id_column'];
         $notificationMessage->channels = $data['channels'];
