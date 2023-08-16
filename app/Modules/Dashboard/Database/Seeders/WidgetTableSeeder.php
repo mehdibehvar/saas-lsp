@@ -24,7 +24,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 2,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'hlms-user-courses'], [
@@ -33,7 +33,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 3,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'collective-sales'], [
@@ -42,7 +42,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 4,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'crm-stats'], [
@@ -51,7 +51,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 5,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'user-and-leads'], [
@@ -60,7 +60,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 6,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'lms-stats'], [
@@ -69,7 +69,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 7,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'finance'], [
@@ -78,7 +78,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 8,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'customer-sale-times'], [
@@ -87,7 +87,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 9,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'support-stats'], [
@@ -96,7 +96,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 10,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
 
         Widget::query()->firstOrCreate(['slug' => 'hlms-stats'], [
@@ -105,7 +105,7 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => "[]",
             'required_modules' => "[]",
             'order' => 10,
-            'is_active' => 1,
+            'is_active' => 0,
         ]);
     }
 }
