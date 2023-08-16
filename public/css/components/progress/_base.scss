@@ -139,6 +139,11 @@
             left: calc((var(--base-gutter) * 1.875) / 2 * -1);
             z-index: 1050;
         }
+        &.without-icon{
+            > * {
+                margin-right: 0;
+            }
+        }
         &.dropdown{
             cursor: pointer;
             i{

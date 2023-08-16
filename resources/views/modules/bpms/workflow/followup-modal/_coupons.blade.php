@@ -10,11 +10,11 @@
 
         <div class="list-row-simple bg-white m-0">
             <div class="row">
-                @relativeInclude('_modal-coupon-form', ['coupon' => null])
+                @relativeInclude('_coupon-form', ['coupon' => null])
 
                 @if($taskRelatedCoupons->count() > 0)
                     @foreach($taskRelatedCoupons as $coupon)
-                        @relativeInclude('_modal-coupon-item')
+                        @relativeInclude('_coupon-item')
                     @endforeach
                 @else
                     <p>موردی یافت نشد!</p>

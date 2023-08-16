@@ -29,7 +29,7 @@
             <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($task->mobile ?? '') }}">
         </div>
     </div>
-    @if(setting('crm_has_email_feiled', false))
+    @if(setting('crm_has_email_field', false))
         <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label>ایمیل</label>
@@ -89,8 +89,9 @@
             <label>اولویت</label>
             <select name="priority" class="select2">
                 @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
-                    <option {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority) == $case ? 'selected' : '' }}
-                            value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                    <option
+                        {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority) == $case ? 'selected' : '' }}
+                        value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                 @endforeach
             </select>
         </div>
@@ -120,7 +121,7 @@
 
 <script>
     $(document).ready(function () {
-        $('.owner, .user').select2({
+        $('select.user').select2({
             ajax: {
                 url: '/api/v1/users',
                 dataType: 'json',
@@ -143,7 +144,30 @@
             }
         });
 
-        $('.related_to').select2({
+        $('select.owner').select2({
+            ajax: {
+                url: '{{ route('bpms.workflow.task.available.owners', $workflow->id) }}',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    let results = data.data.data.map(item => {
+                        return {
+                            id: item.id,
+                            text: item.display_name,
+                        };
+                    });
+                    return {
+                        results: results,
+                    };
+                }
+            }
+        });
+
+        $('select.related_to').select2({
             ajax: {
                 url: '{{ route('getAvailableForPurchase') }}',
                 dataType: 'json',

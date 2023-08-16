@@ -31,6 +31,7 @@ class SettingsTableSeeder extends Seeder
         $fakerFa = Factory::create('fa_IR');
         $modules = Platform::query()
             ->with(['parent'])
+            ->whereNotIn('slug', ['crm', 'crmtasks', 'saletasks'])
             ->where('type', '=', PlatformType::Module)
             ->orWhere('type', '=', PlatformType::SubModule)
             ->get();
