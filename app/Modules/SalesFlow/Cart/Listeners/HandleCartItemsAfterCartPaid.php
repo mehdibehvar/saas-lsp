@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
 use App\Core\User\Entities\User;
-use App\Modules\Accounting\Listeners\RegistrationAccountingDocumentAfterCompletedSalesFlow;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -25,7 +24,7 @@ class HandleCartItemsAfterCartPaid
      */
     public function handle(CartPaid $event)
     {
-        $user = $user;
+        $user = $event->user;
         $cart = $event->cart;
         if (!$cart->status->isPaid()) {
             CartException::cartCannotBePaid();

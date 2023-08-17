@@ -52,6 +52,11 @@ class AccountingDocument extends Model
 
     protected $dates = ['paid_at'];
 
+    public static function newDocId()
+    {
+        return rand(10000, 99999);
+    }
+
     public function payment(): BelongsTo
     {
         return $this->belongsTo(Payment::class, 'payment_id');
