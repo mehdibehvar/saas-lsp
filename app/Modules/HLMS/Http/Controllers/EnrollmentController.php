@@ -26,12 +26,11 @@ class EnrollmentController
             ->latest()
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        $users = User::getForSelect();
         $courses = Course::getForSelect();
 
         return WebResponse::view(
             'modules.hlms.subscription.list',
-            compact('subscriptions', 'users', 'courses')
+            compact('subscriptions', 'courses')
         );
     }
 
@@ -41,8 +40,8 @@ class EnrollmentController
         $subscriptionUsersId = Enrollment::query()
             ->where('entity_type', '=', 'hlms_courses')
             ->pluck('user_id')->toArray();
-        $query = User::query()->whereIn('id', $subscriptionUsersId);
-        $users = (new UsersFilter($query))
+        $users = User::query()
+            ->whereIn('id', $subscriptionUsersId)
             ->search($searchKey)
             ->get(['id', 'email', 'display_name']);
 
