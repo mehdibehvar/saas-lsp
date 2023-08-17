@@ -11,7 +11,7 @@
                         @endisset</span>
                 <small class="subtitle">{{ $followup->task->getEntityTitle() }}</small>
             </div>
-            <div class="separator {{ $followup->type->isNotice() ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
+            <div class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
             <div class="list-col xl">
                 <p class="subtitle">{!! $followup->getContent() !!}</p>
             </div>
