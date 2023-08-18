@@ -185,7 +185,7 @@ $i:100;
 }
 
 //Positions
-@for $i from 0 through 10 {
+@for $i from 0 through 20 {
   .top-pos-#{$i} {
     top: #{$i}px !important;
   }
