@@ -175,7 +175,7 @@ class ProductController extends Controller
     {
         $deleteCode = Str::random(10);
         $channels = [];
-        if (empty($product->stream_id)) {
+        if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
             $videoStreamService = new VideoStream();
             $channels = $videoStreamService->getChannels(perPage: 50)['data'];
         }
