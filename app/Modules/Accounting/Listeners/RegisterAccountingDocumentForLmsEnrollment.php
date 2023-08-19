@@ -13,7 +13,7 @@ class RegisterAccountingDocumentForLmsEnrollment
 {
     use Dispatchable;
 
-    public function __construct(protected CartItem $item, protected Payment $payment, protected User $user)
+    public function __construct(protected CartItem $item, protected User $user)
     {
     }
 
@@ -30,7 +30,7 @@ class RegisterAccountingDocumentForLmsEnrollment
 
         $document
             ->setRequiredParams(['item' => $this->item, 'user' => $this->user, 'account' => $account])
-            ->newRecord($this->item->cart->final_price, 0, 'خرید دوره '.$this->item->entity->name_fa)
+            ->newRecord($this->item->cart->final_price, 0, 'خرید دوره '.$this->item->entity->title)
             ->newRecord( 0, 10000, 'مالیات');
     }
 }
