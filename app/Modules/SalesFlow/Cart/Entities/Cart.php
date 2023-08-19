@@ -7,6 +7,7 @@ use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -25,13 +27,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $ip
  * @property CartStatus $status
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
- * @property User $user
- * @property Coupon $coupon
- * @property Collection|CartItem[] $items
- * @property HasMany $payments
+ * @property-read User $user
+ * @property-read Coupon $coupon
+ * @property-read Collection|CartItem[] $items
+ * @property-read HasMany $payments
  */
 class Cart extends Model
 {
@@ -136,6 +138,13 @@ class Cart extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'cart_id');
+    }
+
+    public function successPayment(): Payment
+    {
+        return $this->payments
+            ->where('status', '=', PaymentStatus::PAID)
+            ->first();
     }
 
     public function calculateTotalPrice()

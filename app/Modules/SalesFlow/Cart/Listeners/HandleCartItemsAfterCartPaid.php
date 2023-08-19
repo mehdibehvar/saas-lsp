@@ -12,7 +12,7 @@ use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
-use App\Modules\SalesFlow\Cart\Events\CompletedSalesFlow;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 
@@ -48,7 +48,7 @@ class HandleCartItemsAfterCartPaid
             }
         }
 
-        event(new CompletedSalesFlow($cart, $user));
+        event(new SalesFlowCompleted($cart, $user));
     }
 
     /**

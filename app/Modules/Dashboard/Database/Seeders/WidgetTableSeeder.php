@@ -27,14 +27,14 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 1,
         ]);
 
-        Widget::query()->updateOrCreate(['slug' => 'hlms-user-courses'], [
-            'title' => 'دوره های من (HLMS)',
-            'allowed_roles' => "[]",
-            'allowed_users' => "[]",
-            'required_modules' => "[]",
-            'order' => 3,
-            'is_active' => 1,
-        ]);
+//        Widget::query()->updateOrCreate(['slug' => 'hlms-user-courses'], [
+//            'title' => 'دوره های من (HLMS)',
+//            'allowed_roles' => "[]",
+//            'allowed_users' => "[]",
+//            'required_modules' => "[]",
+//            'order' => 3,
+//            'is_active' => 1,
+//        ]);
 
         Widget::query()->firstOrCreate(['slug' => 'collective-sales'], [
             'title' => 'فروش تجمیعی',

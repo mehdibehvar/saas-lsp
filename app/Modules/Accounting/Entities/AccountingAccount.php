@@ -65,6 +65,13 @@ class AccountingAccount extends Model
         return $this->code.'01';
     }
 
+    public static function findByTitle(string $title): ?self
+    {
+        return self::query()
+            ->where('title', '=', $title)
+            ->first();
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
