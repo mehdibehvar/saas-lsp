@@ -43,15 +43,15 @@
     </div>
     <div class="tab-content padding-bottom">
         <div class="table-responsive">
-            <table class="text-center">
+            <table class="text-center hover-focus header-sm">
                 <thead>
                 <tr>
-                    <th class="text-end" style="width: 130px">total</th>
-                    <th style="width: 130px">enrollments</th>
-                    <th style="width: 130px">carts</th>
-                    <th style="width: 130px">users</th>
-                    <th style="width: 130px">leads</th>
-                    <th class="text-start"> </th>
+                    <td class="text-end" style="width: 130px">total</td>
+                    <td style="width: 130px">enrollments</td>
+                    <td style="width: 130px">carts</td>
+                    <td style="width: 130px">users</td>
+                    <td style="width: 130px">leads</td>
+                    <td class="text-start"> </td>
                 </tr>
                 </thead>
                 <tbody>
@@ -62,7 +62,7 @@
                     <td style="width: 130px">{{ to_persian(rand(1,10)) }}</td>
                     <td style="width: 130px">{{ to_persian(0) }}</td>
                     <th class="text-start">
-                        <span class="badge-primary-light rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Source: </b>jaryan</span>
+                        <span class="badge bg-secondary-5 rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Source: </b>jaryan</span>
                     </th>
                 </tr>
                 <tr>
@@ -72,7 +72,7 @@
                     <td style="width: 130px">{{ to_persian(rand(1,10)) }}</td>
                     <td style="width: 130px">{{ to_persian(0) }}</td>
                     <th class="text-start">
-                        <span class="badge-secondary-light rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Mediums: </b>tg-reach-post</span>
+                        <span class="badge bg-secondary-5 rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Mediums: </b>tg-reach-post</span>
                     </th>
                 </tr>
                 <tr>
@@ -82,7 +82,7 @@
                     <td style="width: 130px">{{ to_persian(rand(1,10)) }}</td>
                     <td style="width: 130px">{{ to_persian(0) }}</td>
                     <th class="text-start">
-                        <span class="badge-danger-light rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Referer: </b>jaryan</span>
+                        <span class="badge bg-secondary-5 rounded my-1 me-2 justify-content-start ltr" style="min-width: 220px"><b>Referer: </b>jaryan</span>
                     </th>
                 </tr>
                 </tbody>

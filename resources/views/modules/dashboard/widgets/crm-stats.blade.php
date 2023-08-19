@@ -43,7 +43,7 @@
     </div>
     <div class="tab-content padding-bottom">
         <div class="table-responsive">
-            <table class="text-center">
+            <table class="text-center hover-focus header-sm">
                 <thead>
                 <tr>
                     <th class="text-end">کاربر</th>

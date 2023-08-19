@@ -247,68 +247,62 @@
                 <div class="padding">
                     <div class="row align-items-stretch">
                         <div class="col-xxl-4 col-sm-6">
-                            <section class="h-100 gap-0 bg-secondary-5">
-                                <div class="header p-0 card-info border-0 position-relative bg-secondary-5">
-                                    <div class="item">
-                                        <div class="text">
-                                            <span class="title">{{ FAKER('course') }}</span>
-                                        </div>
-                                    </div>
+                            <div class="card bg-primary-10 pb-0 gap-3 overflow-hidden border-radius-base">
+                                <div class="header bg-primary-10 pb-0">
+                                    {{ FAKER('course') }}
                                 </div>
-                                <div class="content padding-x bg-secondary-5">
+                                <div>
                                     <div class="row justify-content-between align-items-center">
                                         <div class="col-6">
-                                            <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                            <a href="#" class="btn-primary sm w-100">
+                                                <i class="fs-18 si-menu-r"></i>
+                                                سرفصل‌ها
+                                            </a>
                                         </div>
                                         <div class="col-6">
-                                            <a href="#" class="btn sm w-100">مشاهده</a>
+                                            <a href="#" class="btn sm w-100">
+                                                <i class="fs-18 si-play-circle"></i>
+                                                ادامه‌دوره
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="padding-x padding-bottom">
-                                    <section class="bg-secondary-85 no-header">
-                                        <div class="content padding-x bg-secondary-85">
-                                            <span class="title text-white padding-bottom">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
-                                            <div class="progress lg">
-                                                <span style="width:{{ rand(1,100).'%' }}"></span>
-                                            </div>
-                                        </div>
-
-                                    </section>
+                                <div class="footer flex-column bg-primary-15 padding-y align-items-start">
+                                    <span class="subtitle pb-2">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
+                                    <div class="progress lg bg-white">
+                                        <span style="width:{{ rand(1,100).'%' }}"></span>
+                                    </div>
                                 </div>
-                            </section>
+                            </div>
                         </div>
                         <div class="col-xxl-4 col-sm-6">
-                            <section class="h-100 gap-0 bg-secondary-5">
-                                <div class="header p-0 card-info border-0 position-relative bg-secondary-5">
-                                    <div class="item">
-                                        <div class="text">
-                                            <span class="title">{{ FAKER('course') }}</span>
-                                        </div>
-                                    </div>
+                            <div class="card bg-primary-10 pb-0 gap-3 overflow-hidden border-radius-base">
+                                <div class="header bg-primary-10 pb-0">
+                                    {{ FAKER('course') }}
                                 </div>
-                                <div class="content padding-x bg-secondary-5">
+                                <div>
                                     <div class="row justify-content-between align-items-center">
                                         <div class="col-6">
-                                            <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                            <a href="#" class="btn-primary sm w-100">
+                                                <i class="fs-18 si-menu-r"></i>
+                                                سرفصل‌ها
+                                            </a>
                                         </div>
                                         <div class="col-6">
-                                            <a href="#" class="btn sm w-100">مشاهده</a>
+                                            <a href="#" class="btn sm w-100">
+                                                <i class="fs-18 si-play-circle"></i>
+                                                ادامه‌دوره
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="padding-x padding-bottom">
-                                    <section class="bg-secondary-85 no-header">
-                                        <div class="content padding-x bg-secondary-85">
-                                            <span class="title text-white padding-bottom">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
-                                            <div class="progress lg">
-                                                <span style="width:{{ rand(1,100).'%' }}"></span>
-                                            </div>
-                                        </div>
-
-                                    </section>
+                                <div class="footer flex-column bg-primary-15 padding-y align-items-start">
+                                    <span class="subtitle pb-2">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
+                                    <div class="progress lg bg-white">
+                                        <span style="width:{{ rand(1,100).'%' }}"></span>
+                                    </div>
                                 </div>
-                            </section>
+                            </div>
                         </div>
                         <div class="col-xxl-4">
                             <div class="card-add-section secondary flex-xxl-column justify-content-center">
@@ -319,6 +313,7 @@
                     </div>
                 </div>
             </section>
+
             <section>
                 <div class="header p-0 card-info sticky-header">
                     <div class="tab active">
@@ -328,52 +323,60 @@
                 <div class="padding">
                     <div class="row align-items-stretch">
                         <div class="col-xxl-4 col-sm-6">
-                            <div class="card-course" style="--theme: #a9905a">
-                                <span class="title lg">{{ FAKER('course') }}</span>
-                                <span class="t-text pb-2 mt-neg-16 text-secondary-50 truncate d-block">
-                                    <i class="si-play-circle-r position-relative top-pos-4 fs-20"></i>
-                                    {{ FAKER('lesson') }}
-                                </span>
-                                <div class="content">
-                                    <div class="row justify-content-between">
+                            <div class="card bg-secondary-10 pb-0 gap-3 overflow-hidden border-radius-base">
+                                <div class="header bg-secondary-10 pb-0">
+                                    {{ FAKER('course') }}
+                                </div>
+                                <div>
+                                    <div class="row justify-content-between align-items-center">
                                         <div class="col-6">
-                                            <a href="#" class="btn-theme sm w-100">ادامه دوره</a>
+                                            <a href="#" class="btn-secondary sm w-100">
+                                                <i class="fs-18 si-menu-r"></i>
+                                                سرفصل‌ها
+                                            </a>
                                         </div>
                                         <div class="col-6">
-                                            <a href="#" class="btn-theme-outline sm w-100">مشاهده</a>
+                                            <a href="#" class="btn sm w-100">
+                                                <i class="fs-18 si-play-circle"></i>
+                                                ادامه‌دوره
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="content">
-            <span class="progress bg-white">
-                <span style="width: {{ rand(1,100).'%' }}"></span>
-            </span>
-                                    <span class="side-badge">{{ to_persian(rand(1,100)).'٪' }}</span>
+                                <div class="footer flex-column bg-secondary-15 padding-y align-items-start">
+                                    <span class="subtitle pb-2">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
+                                    <div class="progress lg bg-secondary-30">
+                                        <span class="bg-secondary" style="width:{{ rand(1,100).'%' }}"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-xxl-4 col-sm-6">
-                            <div class="card-course" style="--theme: #685aa9">
-                                <span class="title lg">{{ FAKER('course') }}</span>
-                                <span class="t-text pb-2 mt-neg-16 text-secondary-50 truncate d-block">
-                                    <i class="si-play-circle-r position-relative top-pos-4 fs-20"></i>
-                                    {{ FAKER('lesson') }}
-                                </span>
-                                <div class="content">
-                                    <div class="row justify-content-between">
+                            <div class="card bg-secondary-10 pb-0 gap-3 overflow-hidden border-radius-base">
+                                <div class="header bg-secondary-10 pb-0">
+                                    {{ FAKER('course') }}
+                                </div>
+                                <div>
+                                    <div class="row justify-content-between align-items-center">
                                         <div class="col-6">
-                                            <a href="#" class="btn-theme sm w-100">ادامه دوره</a>
+                                            <a href="#" class="btn-secondary sm w-100">
+                                                <i class="fs-18 si-menu-r"></i>
+                                                سرفصل‌ها
+                                            </a>
                                         </div>
                                         <div class="col-6">
-                                            <a href="#" class="btn-theme-outline sm w-100">مشاهده</a>
+                                            <a href="#" class="btn sm w-100">
+                                                <i class="fs-18 si-play-circle"></i>
+                                                ادامه‌دوره
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="content">
-            <span class="progress bg-white">
-                <span style="width: {{ rand(1,100).'%' }}"></span>
-            </span>
-                                    <span class="side-badge">{{ to_persian(rand(1,100)).'٪' }}</span>
+                                <div class="footer flex-column bg-secondary-15 padding-y align-items-start">
+                                    <span class="subtitle pb-2">{{ 'میزان پیشرفت من: ('.to_persian(rand(1,100)).'٪)' }}</span>
+                                    <div class="progress lg bg-secondary-30">
+                                        <span class="bg-secondary" style="width:{{ rand(1,100).'%' }}"></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

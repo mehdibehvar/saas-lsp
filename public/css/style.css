@@ -6522,6 +6522,10 @@ disabled,
   border-radius: 0 !important;
 }
 
+.border-radius-base {
+  border-radius: var(--base-radius) !important;
+}
+
 .text-start {
   text-align: left !important;
 }
@@ -15780,11 +15784,11 @@ a.badge-message:hover {
 }
 .card-add-section.secondary {
   --color: var(--secondary-40);
-  --bg: var(--secondary-5);
-  --border: var(--secondary-15);
+  --bg: var(--secondary-3);
+  --border: var(--secondary-10);
   --color-hover: var(--secondary-60);
-  --bg-hover: var(--secondary-7);
-  --border-hover: var(--secondary-20);
+  --bg-hover: var(--secondary-5);
+  --border-hover: var(--secondary-15);
   --color-focus: var(--secondary-40);
   --bg-focus: var(--secondary-7);
   --border-focus: var(--secondary-20);
@@ -17602,6 +17606,11 @@ table.hover-focus tbody:hover > *:not(.footer) {
 }
 table.hover-focus tbody:hover > *:not(.footer):hover {
   opacity: 1;
+}
+table.header-sm thead tr > * {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--secondary-40);
 }
 
 .table-responsive-all {
@@ -19475,6 +19484,103 @@ tool-tip {
   flex-shrink: 0;
 }
 
+.section-enrollment-chapters .course-header {
+  padding: calc(var(--base-gutter) * 3) calc(var(--base-gutter) * 4);
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: calc(var(--base-gutter) * 2);
+  color: white;
+  position: relative;
+  top: 0 !important;
+  overflow: hidden;
+}
+.section-enrollment-chapters .course-header:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: var(--banner);
+  object-fit: contain;
+  background-position: center;
+}
+.section-enrollment-chapters .course-header:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: rgb(8, 25, 43);
+  background: linear-gradient(0deg, rgb(8, 25, 43) 0%, rgba(8, 25, 43, 0) 100%);
+}
+.section-enrollment-chapters .course-header > * {
+  z-index: 3;
+}
+.section-enrollment-chapters .course-header img {
+  width: 64px;
+  height: 64px;
+}
+.section-enrollment-chapters .course-header .text, .section-enrollment-chapters .course-header .divider {
+  display: -webkit-flex;
+  display: flex;
+}
+.section-enrollment-chapters .course-header .text {
+  flex-direction: column;
+  gap: var(--base-gutter);
+}
+.section-enrollment-chapters .course-header .text.primary {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-enrollment-chapters .course-header .text.primary > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.section-enrollment-chapters .course-header .text.primary .title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+}
+.section-enrollment-chapters .course-header .text.primary .subtitle {
+  font-size: 18px;
+  font-weight: 420;
+  line-height: 24px;
+  opacity: 0.5;
+}
+.section-enrollment-chapters .course-header .divider {
+  gap: calc(var(--base-gutter) * 2);
+  margin-right: auto;
+}
+.section-enrollment-chapters .course-header .divider > *:not(:first-child) {
+  position: relative;
+  padding-right: calc(var(--base-gutter) * 2);
+}
+.section-enrollment-chapters .course-header .divider > *:not(:first-child):before {
+  position: absolute;
+  right: 0;
+  top: calc(var(--base-gutter) * 0.5);
+  bottom: calc(var(--base-gutter) * 0.5);
+  width: 1px;
+  content: "";
+  background: rgba(255, 255, 255, 0.3);
+}
+.section-enrollment-chapters .course-header .divider .text {
+  align-items: center;
+  gap: 0;
+}
+.section-enrollment-chapters .course-header .divider .title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.section-enrollment-chapters .course-header .divider .subtitle {
+  font-size: 14px;
+  font-weight: 420;
+  line-height: 25px;
+  opacity: 0.5;
+}
+
 .modal-survey > * {
   height: calc(100vh - var(--base-gutter) * 4) !important;
 }
@@ -20340,6 +20446,30 @@ tool-tip {
     width: 34px;
     height: 34px;
   }
+  .section-enrollment-chapters .course-header {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--base-gutter);
+  }
+  .section-enrollment-chapters .course-header img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: var(--base-gutter);
+  }
+  .section-enrollment-chapters .course-header .divider, .section-enrollment-chapters .course-header .text.primary {
+    width: 100%;
+  }
+  .section-enrollment-chapters .course-header .divider {
+    margin: calc(var(--base-gutter) * 3) 0 0 0;
+    justify-content: center;
+  }
+  .section-enrollment-chapters .course-header .text.primary .title {
+    font-size: 21px;
+    line-height: 30px;
+  }
+  .section-enrollment-chapters .course-header .text.primary .subtitle {
+    font-size: 16px;
+  }
   .section-auth {
     --before-width: 80%;
   }
@@ -20499,6 +20629,15 @@ tool-tip {
     min-width: calc(100vw - var(--base-gutter) * 2) !important;
     max-width: calc(100vw - var(--base-gutter) * 2) !important;
     left: calc((100vw + var(--base-gutter) * 2) * -1);
+  }
+  .section-enrollment-chapters .course-header {
+    padding: calc(var(--base-gutter) * 5) calc(var(--base-gutter) * 3) calc(var(--base-gutter) * 3);
+  }
+  .section-enrollment-chapters .course-header .text.primary .title {
+    font-size: 19px;
+  }
+  .section-enrollment-chapters .course-header .text.primary .subtitle {
+    font-size: 14px;
   }
 }
 @media (min-width: 992px) {
