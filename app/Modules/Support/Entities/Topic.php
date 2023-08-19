@@ -98,11 +98,11 @@ class Topic extends Model implements HasAttachmentContract
         $firstCommunity = $this->community;
         $uri .= sprintf("/%s/", $firstCommunity->slug);
 
-        if (!is_null($firstCommunity->parent)) {
-            $uri = '/' . $firstCommunity->parent->slug . $uri;
-        }
+//        if (!is_null($firstCommunity->parent)) {
+//            $uri = sprintf("/%s/", $firstCommunity->parent->slug);
+//        }
 
-        return $uri . $this->id . '-' . $this->attributes['slug'];
+        return $uri . $this->attributes['slug'] . '-' . $this->id;
     }
 
     public function creator(): BelongsTo
