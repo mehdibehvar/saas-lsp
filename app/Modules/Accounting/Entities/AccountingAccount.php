@@ -4,7 +4,6 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\AccountRelatedEntity;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\Accounting\Enums\AccountType;
@@ -36,8 +35,6 @@ use Illuminate\Support\Carbon;
  */
 class AccountingAccount extends Model
 {
-    use SoftDeletes, SoftDeletes;
-
     protected $table = 'accounting_accounts';
 
     protected $primaryKey = 'code';
@@ -51,12 +48,12 @@ class AccountingAccount extends Model
         'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
 
-    public function newCode()
+    public function newCode(Collection $accountCodes)
     {
         // TODO: optimize query
-        $latestNode = self::withTrashed()
+        $latestNode = $accountCodes
             ->where('parent_code', '=', $this->code)
-            ->orderByDesc('code')
+            ->sortByDesc('code')
             ->first();
         if ($latestNode) {
             return ++$latestNode->code;

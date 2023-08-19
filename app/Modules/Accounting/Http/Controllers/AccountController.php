@@ -21,14 +21,19 @@ class AccountController
     public function list(Request $request)
     {
         $accounts = (new AccountFilter)
-            ->with(['children'])
+            ->with(['children', 'children.children', 'children.children.children', 'children.children.children.children'])
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->bedOrBes($request->get('bedOrBes'))
             ->orderBy('code', 'asc')
             ->get();
+        $accountCodes = AccountingAccount::query()
+            ->select('parent_code', 'code')->get();
 
-        return WebResponse::view('modules.accounting.account.list', compact('accounts'));
+        return WebResponse::view(
+            'modules.accounting.account.list',
+            compact('accounts', 'accountCodes')
+        );
     }
 
     public function getForSelect(Request $request)

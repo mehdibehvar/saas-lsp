@@ -39,7 +39,7 @@
                 @relativeInclude('form', [
                 'node' => null,
                 'currentType' => $account->type->getSubType(),
-                'currentCode' => $account->newCode(),
+                'currentCode' => $account->newCode($accountCodes),
                 'parentCode' => $account->code,
                 'currentSide' => $account->side,
                 ])
