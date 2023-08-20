@@ -5,6 +5,7 @@ namespace App\Modules\Accounting\Listeners;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,7 +26,7 @@ class RegisterAccountingDocumentForShop
 
     public function issueDocument1(AccountingAccount $account)
     {
-        $document = AccountingDocument::newSaleDoc($this->item, $this->user, 'توضیحات1', 'توضیحات2');
+        $document = AccountingDocument::new($this->item, $this->user, DocumentType::Sale, 'توضیحات1', 'توضیحات2');
 
         $document
             ->setRequiredParams(['item' => $this->item, 'user' => $this->user, 'account' => $account])
