@@ -21,7 +21,7 @@ class UpdateChapterAttachmentDurationSum implements ShouldQueue
 
     public function handle()
     {
-        $parentPayload = $this->chapter->payload;
+        $parentPayload = json_decode($this->chapter->payload ?? '', true) ?? [];
 
         $parentChildrenIds = ProductItem::where('parent_id', $this->chapter->id)->pluck('id')->toArray() ?? [];
         $attachmentsIds = HasAttachment::where('entity_type', 'lms_product_items')
