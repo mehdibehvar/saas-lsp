@@ -4,14 +4,12 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\AccountRelatedEntity;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Enums\AccountSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -20,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $code
  * @property string $title
  * @property boolean $editable
- * @property string $parent_code
+ * @property int $parent_id
  * @property string $description
  * @property AccountType $type
  * @property AccountRelatedEntity $account_related_entity
@@ -36,11 +34,7 @@ use Illuminate\Support\Carbon;
  */
 class AccountingAccount extends Model
 {
-    use SoftDeletes, SoftDeletes;
-
     protected $table = 'accounting_accounts';
-
-    protected $primaryKey = 'code';
 
     protected $casts = [
         'type' => AccountType::class,
@@ -51,18 +45,25 @@ class AccountingAccount extends Model
         'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
 
-    public function newCode()
+    public function newCode(Collection $accountCodes)
     {
         // TODO: optimize query
-        $latestNode = self::withTrashed()
-            ->where('parent_code', '=', $this->code)
-            ->orderByDesc('code')
+        $latestNode = $accountCodes
+            ->where('parent_id', '=', $this->code)
+            ->sortByDesc('code')
             ->first();
         if ($latestNode) {
             return ++$latestNode->code;
         }
 
         return $this->code.'01';
+    }
+
+    public static function findByTitle(string $title): ?self
+    {
+        return self::query()
+            ->where('title', '=', $title)
+            ->first();
     }
 
     public function creator(): BelongsTo
@@ -72,12 +73,12 @@ class AccountingAccount extends Model
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(self::class, 'parent_code');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(self::class, 'parent_code')
+        return $this->hasMany(self::class, 'parent_id')
             ->orderBy('code', 'ASC');
     }
 }

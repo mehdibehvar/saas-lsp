@@ -1,7 +1,9 @@
 .card{
   &-info {
-    .item .text {
-      gap: 8px;
+    .item, .tab {
+        .text {
+            gap: 8px;
+        }
     }
     &.responsive-sm {
       .item{

@@ -22,3 +22,7 @@ Route::get('lms/assessment/{id}/report', function () {
 Route::get('crm-static', function () {
     return view('modules.crm-static.index');
 })->name('crm-static');
+
+Route::get('/chapters', function () {
+    return view('modules.Me.enrollment.chapters.index');
+});

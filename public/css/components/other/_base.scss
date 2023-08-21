@@ -447,3 +447,32 @@ tool-tip {
         }
     }
 }
+.sticky-action{
+    z-index: 1000000;
+    position: fixed;
+    left: calc(var(--base-gutter) * 2);
+    bottom: calc(var(--base-gutter) * 2);
+    .action-btn{
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 0 24px rgba(8, 25, 43, .1);
+    }
+    .action-content{
+        position: absolute;
+        left: 30px;
+        bottom: 30px;
+        width: 275px;
+        max-width: calc(100vw - (var(--base-gutter) * 6));
+        box-shadow: 0 0 24px rgba(8, 25, 43, .1);
+        transform-origin: left bottom;
+        transition: .15s;
+        z-index: 2;
+        overflow: hidden;
+    }
+    &:not(.show){
+        .action-content{
+            transform: scale(0);
+            opacity: 0;
+        }
+    }
+}
