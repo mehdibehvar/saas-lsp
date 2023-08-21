@@ -47,17 +47,18 @@ class ImportProductItem implements ShouldQueue
             'title' => $videoTitle,
             'order' => $this->order,
             'creator_id' => auth()->id(),
+            'published_at' => now(),
             'created_at' => now(),
             'updated_at' => now()
         ]);
-        
+
         $this->productItem->attachments()->create([
-            'title' => sprintf('ویدیوی جلسه %s برای دوره %s', $videoTitle, $this->product->title),
+            'title' => sprintf('ویدیوی اصلی برای %s برای دوره %s', $videoTitle, $this->product->title),
             'stream_service' => config('services.video_streaming.provider'),
             'stream_id' => $this->video['id'],
-            'url' => $this->video['video_url'],
-            'duration' => $this->video['file_info']['general']['duration'],
-            'size' => $this->video['file_info']['general']['size'],
+            'url' => $this->video['download_url'],
+            'duration' => $this->video['duration'],
+            'size' => $this->video['size'] ?? 0,
             'type' => AttachmentType::MAIN_VIDEO,
             'created_by' => auth()->id(),
             'created_at' => now(),
