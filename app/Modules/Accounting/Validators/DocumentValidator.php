@@ -21,7 +21,7 @@ class DocumentValidator extends EntityValidator
             'records.*.row_order' => 'nullable|numeric',
             'records.*.entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
             'records.*.entity_id' => 'nullable|numeric',
-            'records.*.account_id' => 'nullable|numeric|exists:accounting_accounts,code',
+            'records.*.account_id' => 'nullable|numeric|exists:accounting_accounts,id',
             'records.*.debtor_amount' => 'nullable|numeric',
             'records.*.creditor_amount' => 'nullable|numeric',
             'records.*.description' => 'nullable|max:4096',

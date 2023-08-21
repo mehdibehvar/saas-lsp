@@ -10,7 +10,6 @@ use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Enums\AccountSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -19,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $code
  * @property string $title
  * @property boolean $editable
- * @property string $parent_code
+ * @property int $parent_id
  * @property string $description
  * @property AccountType $type
  * @property AccountRelatedEntity $account_related_entity
@@ -37,8 +36,6 @@ class AccountingAccount extends Model
 {
     protected $table = 'accounting_accounts';
 
-    protected $primaryKey = 'code';
-
     protected $casts = [
         'type' => AccountType::class,
         'side' => AccountSide::class,
@@ -52,7 +49,7 @@ class AccountingAccount extends Model
     {
         // TODO: optimize query
         $latestNode = $accountCodes
-            ->where('parent_code', '=', $this->code)
+            ->where('parent_id', '=', $this->code)
             ->sortByDesc('code')
             ->first();
         if ($latestNode) {
@@ -76,12 +73,12 @@ class AccountingAccount extends Model
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(self::class, 'parent_code');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(self::class, 'parent_code')
+        return $this->hasMany(self::class, 'parent_id')
             ->orderBy('code', 'ASC');
     }
 }

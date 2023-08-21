@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Accounting\Entities\AccountingCoding;
 use App\Modules\Accounting\Enums\AccountType;
+use App\Modules\Accounting\Utilities\UpdateColumnParentIdFromAccountTable;
 use App\Modules\Accounting\Validators\AccountImportValidator;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,7 +29,7 @@ class AccountController
             ->orderBy('code', 'asc')
             ->get();
         $accountCodes = AccountingAccount::query()
-            ->select('parent_code', 'code')->get();
+            ->select('parent_id', 'code')->get();
 
         return WebResponse::view(
             'modules.accounting.account.list',
@@ -40,7 +41,7 @@ class AccountController
     {
         $searchKey = $request->get('s');
         $data = AccountingAccount::query()
-            ->with(['parent:title,code,parent_code'])
+            ->with(['parent:id,title,code,parent_id'])
             ->when($searchKey, function (Builder $query) use ($searchKey) {
                 $query->where(function (Builder $query) use ($searchKey) {
                     $query->where('code', 'LIKE', "%$searchKey%")
@@ -54,7 +55,7 @@ class AccountController
                             ->doesntHave('children');
                     });
             })
-            ->select(['title', 'code', 'parent_code', 'account_related_entity'])
+            ->select(['title', 'code', 'parent_id', 'account_related_entity', 'id'])
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
             ->toArray();
 
@@ -66,11 +67,11 @@ class AccountController
         $validator = AccountValidator::validateOrFail($request->all());
         $data = $validator->only([
             'title', 'code', 'editable', 'description',
-            'type', 'side', 'parent_code', 'account_related_entity',
+            'type', 'side', 'parent_id', 'account_related_entity',
         ]);
 
         $accountingAccount->code = $data['code'];
-        $accountingAccount->parent_code = $data['parent_code'];
+        $accountingAccount->parent_id = $data['parent_id'];
         $accountingAccount->created_by = UserService::userId();
         $accountingAccount->title = $data['title'];
         $accountingAccount->type = $data['type'];
@@ -108,9 +109,26 @@ class AccountController
         } catch (Exception $e) {
             return WebResponse::redirectFailed('accounting.account.list', 'فایل ارسالی معتبر نمی باشد.');
         }
+        $isOldVersion = false;
+        $accounts = collect($accounts)->map(function ($account) use (&$isOldVersion) {
+            if (array_key_exists('deleted_at', $account)) {
+                unset($account['deleted_at']);
+            }
+            if (array_key_exists('parent_code', $account)) {
+                $isOldVersion = true;
+                $account['parent_id'] = $account['parent_code'];
+                unset($account['parent_code']);
+            }
 
-        AccountingAccount::query()->forceDelete();
+            return $account;
+        })->toArray();
+
+        AccountingAccount::query()->delete();
         AccountingAccount::query()->insert($accounts);
+
+        if ($isOldVersion) {
+            UpdateColumnParentIdFromAccountTable::toNew();
+        }
 
         return WebResponse::redirectSuccess('accounting.account.list', 'اطلاعات با موفقیت ثبت شد.');
     }
