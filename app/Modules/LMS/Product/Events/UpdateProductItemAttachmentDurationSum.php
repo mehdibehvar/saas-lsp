@@ -19,7 +19,7 @@ class UpdateProductItemAttachmentDurationSum implements ShouldQueue
 
     public function handle()
     {
-        $payload = $this->productItem->payload;
+        $payload = json_decode($this->productItem->payload ?? '', true) ?? [];
         $payload['attachment_duration_sum'] = $this->productItem->attachments()->sum('duration');
 
         $this->productItem->update([
