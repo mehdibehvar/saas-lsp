@@ -18,11 +18,15 @@ class KavimoStreamer implements VideoStreamProviderInterface
     public function request(string $httpVerb, string $uri, array $data = [])
     {
         $uri = trim($uri, '/');
-
-        return Http::retry(3, 100)->withHeaders([
+        $http = Http::retry(3, 100)->withHeaders([
             'Content-Type' => 'application/json',
             'Authorization' => $this->apiKey()
-        ])->$httpVerb("https://stream.7learn.com/api/v1/$uri/?access-token=" . $this->apiKey(), $data);
+        ]);
+        $url = "https://stream.7learn.com/api/v1/$uri/?access-token=" . $this->apiKey();
+        if (count($data) === 0 || is_null($data)) {
+            return $http->$httpVerb($url);
+        }
+        return $http->$httpVerb($url, $data);
     }
 
     public function get(string $uri, array $data = [])

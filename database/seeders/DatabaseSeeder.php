@@ -7,6 +7,7 @@ ini_set('memory_limit', '-1');
 use App\Core\Access\Database\Seeders\InitRoleSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSDatabaseSeeder;
 use App\Core\Comment\Database\Seeders\CommentTableSeeder;
+use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
 use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
@@ -16,11 +17,11 @@ use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
 use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
+use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
-use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
 use App\Modules\HR\Shared\Database\Seeders\SevenGuysEmployeeSeeder;
@@ -79,6 +80,7 @@ class DatabaseSeeder extends Seeder
             GatewaySeeder::class,
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
+            CustomStatusTableSeeder::class,
         ]);
     }
 }
