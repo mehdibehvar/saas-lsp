@@ -1,5 +1,5 @@
 <form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="replace" data-jsc="ajax-form"
+      data-after-success="refresh" data-jsc="ajax-form"
       action="{{ $community ? route('support.community.update', $community->id) : route('support.community.store') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

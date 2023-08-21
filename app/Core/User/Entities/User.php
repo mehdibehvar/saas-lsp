@@ -83,7 +83,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read int $total_spent
  * @property-read string $aff_id
  * @property-read string $avatar
- * @property-read string $avatar_url
+ * @property string $avatar_url
  * @property-read Collection|Enrollment[] $enrollments
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface

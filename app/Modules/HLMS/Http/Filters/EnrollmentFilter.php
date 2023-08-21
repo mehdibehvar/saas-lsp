@@ -21,10 +21,7 @@ class EnrollmentFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
                 ->orWhereHas('user', function (Builder $query) use ($searchKey) {
-                    $query->where('mobile', 'like', "%$searchKey%")
-                        ->orWhere('email', 'like', "%$searchKey%")
-                        ->orWhere('display_name', 'like', "%$searchKey%")
-                        ->orWhere('real_name', 'like', "%$searchKey%");
+                    $query->search($searchKey);
                 });
         });
 
