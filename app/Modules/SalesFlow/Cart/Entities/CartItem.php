@@ -2,8 +2,6 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
-use App\Modules\HLMS\Entities\Course;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
@@ -11,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -22,8 +21,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property int $final_price
  * @property int $quantity
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property Cart $cart
  * @property Coupon $coupon

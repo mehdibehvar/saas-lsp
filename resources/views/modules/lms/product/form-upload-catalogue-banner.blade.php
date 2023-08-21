@@ -44,7 +44,7 @@
                             <span class="title">حذف دوره</span>
                         </div>
                     </a>
-                    @if(empty($product->stream_id))
+                    @if(empty($product->stream_id) and !empty(config('services.video_streaming.api_key')))
                         <a class="item">
                             <i class="icon si-import-3"></i>
                             <div class="text">
@@ -358,40 +358,42 @@
                         </div>
                     </form>
                 </div>
-                <div class="content tab-content padding-x col-12">
-                    <h4 class="mt-4">
-                        ایمپورتر جلسات از سرویس استریم:
-                        <span class="text-primary">
+                @if(empty($product->stream_id) and !empty(config('services.video_streaming.api_key')))
+                    <div class="content tab-content padding-x col-12">
+                        <h4 class="mt-4">
+                            ایمپورتر جلسات از سرویس استریم:
+                            <span class="text-primary">
                             {{ config('services.video_streaming.provider') }}
                         </span>
-                    </h4>
-                    <form action="{{ route('lms.product.import-items', $product->id) }}" method="post" class="mt-4"
-                          data-jsc="ajax-form"
-                          data-after-success="refresh">
-                        @csrf
-                        <div class="row align-items-center">
-                            <div class="col-6">
-                                <div class="input-group">
-                                    <select name="channel_id" class="select2 w-100"
-                                            data-placeholder="انتخاب چنل/فولدر" required="required">
-                                        <option></option>
-                                        @foreach($channels as $channel)
-                                            <option
-                                                value="{{ $channel['id'] }}">{{ $channel['title'] }}
-                                                - ({{ $channel['videos_count'] }} ویدیو)
-                                            </option>
-                                        @endforeach
-                                    </select>
+                        </h4>
+                        <form action="{{ route('lms.product.import-items', $product->id) }}" method="post" class="mt-4"
+                              data-jsc="ajax-form"
+                              data-after-success="refresh">
+                            @csrf
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <div class="input-group">
+                                        <select name="channel_id" class="select2 w-100"
+                                                data-placeholder="انتخاب چنل/فولدر" required="required">
+                                            <option></option>
+                                            @foreach($channels as $channel)
+                                                <option
+                                                    value="{{ $channel['id'] }}">{{ $channel['title'] }}
+                                                    - ({{ $channel['videos_count'] }} ویدیو)
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <button type="submit" class="btn-success px-5"><i class="icon si-import-3-r"></i>ایمپورت
+                                        جلسات
+                                    </button>
                                 </div>
                             </div>
-                            <div class="col-2">
-                                <button type="submit" class="btn-success px-5"><i class="icon si-import-3-r"></i>ایمپورت
-                                    جلسات
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+                        </form>
+                    </div>
+                @endif
             </section>
         </section>
     </div>

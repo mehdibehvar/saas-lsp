@@ -1,0 +1,28 @@
+.section-enrollment-chapters {
+    .course-header {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--base-gutter);
+        img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: var(--base-gutter);
+        }
+        .divider, .text.primary{
+            width: 100%
+        }
+        .divider{
+            margin: calc(var(--base-gutter) * 3) 0 0 0;
+            justify-content: center;
+        }
+        .text.primary {
+            .title {
+                font-size: 21px;
+                line-height: 30px;
+            }
+            .subtitle{
+                font-size: 16px;
+            }
+        }
+    }
+}

@@ -173,7 +173,7 @@ class UserEnrollmentController
 
         foreach ($enrollmentLogs as $enrollmentLog) {
             $item = ProductItem::find($enrollmentLog->product_item_id);
-            if ($item->type == ProductItemType::Chapter) {
+            if ($item?->type == ProductItemType::Chapter) {
                 return $item;
             }
         }

@@ -65,10 +65,7 @@ class Course extends Model
     public static function getForSelect(?string $searchKey = null)
     {
         return self::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('id', '=', $searchKey)
-                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
-            })
+            ->search($searchKey)
             ->pluck('name_fa', 'id')->toArray();
     }
 
@@ -219,5 +216,15 @@ class Course extends Model
     public function logs(): HasMany
     {
         return $this->hasMany(UserSection::class, 'course_id');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey = null)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $query->where('id', '=', $searchKey)
+                ->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+        });
     }
 }

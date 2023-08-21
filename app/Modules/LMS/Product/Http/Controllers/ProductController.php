@@ -175,9 +175,9 @@ class ProductController extends Controller
     {
         $deleteCode = Str::random(10);
         $channels = [];
-        if (empty($product->stream_id)) {
+        if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
             $videoStreamService = new VideoStream();
-            $channels = $videoStreamService->getChannels(perPage: 50)['data'];
+            $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
         return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode', 'channels'));
     }
@@ -407,14 +407,15 @@ class ProductController extends Controller
     public function importItems(Request $request, Product $product)
     {
         $videoStreamService = new VideoStream();
-        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'))['data'];
+        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'), perPage: 500)['data'];
 
         $parent = ProductItem::create([
             'product_id' => $product->id,
             'type' => ProductItemType::Chapter,
-            'title' => sprintf('جلسات دوره %s', $product->title),
+            'title' => $product->title,
             'order' => 0,
             'creator_id' => auth()->id(),
+            'published_at' => now(),
             'created_at' => now(),
             'updated_at' => now()
         ]);

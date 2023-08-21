@@ -133,6 +133,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 1,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(233, 233, 233)'],
             ]
         );
@@ -145,6 +146,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 2,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(205,224,238)'],
             ]
         );
@@ -157,6 +159,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(226,238,205)'],
             ]
         );
@@ -169,6 +172,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 4,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(205,238,222)'],
             ]
         );
@@ -181,6 +185,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 5,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(241, 188, 188)'],
             ]
         );
