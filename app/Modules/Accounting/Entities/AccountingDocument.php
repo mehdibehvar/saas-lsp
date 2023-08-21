@@ -89,12 +89,12 @@ class AccountingDocument extends Model
         return $this;
     }
 
-    public function newRecord(int $creditorAmount, int $debtorAmount, ?string $description = null)
+    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, int $userId = null, ?string $description = null)
     {
         $record = new AccountingRecord();
         $record->document_id = $this->id;
-        $record->account_id = $this->account?->getKey();
-        $record->user_id = $this->user->id;
+        $record->account_id = $accountId;
+        $record->user_id = $userId;
         $record->entity_type = $this->item?->entity->getMorphClass();
         $record->entity_id = $this->item?->entity->getKey();
         $record->row_order = 1;
