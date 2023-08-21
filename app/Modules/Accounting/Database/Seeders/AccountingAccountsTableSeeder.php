@@ -2,8 +2,9 @@
 
 namespace App\Modules\Accounting\Database\Seeders;
 
+use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Enums\SettingType;
 use App\Modules\Accounting\Entities\AccountingAccount;
-use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use App\Modules\Accounting\Enums\AccountSide;
 use App\Modules\Accounting\Enums\AccountType;
 use Illuminate\Database\Seeder;
@@ -12,6 +13,19 @@ class AccountingAccountsTableSeeder extends Seeder
 {
     public function run()
     {
+        Setting::query()
+            ->firstOrCreate([
+                'module' => 'accounting',
+                'sub_module' => null,
+                'key' => 'value_added_tax_percentage',
+            ], [
+                'type' => SettingType::Number->value,
+                'title' => 'درصد مالیات بر ارزش افزوده',
+                'value' => 9,
+                'options' => null,
+                'description' => null,
+            ]);
+
         AccountingAccount::unguard();
         AccountingAccount::query()
             ->firstOrCreate(['code' => '11'],

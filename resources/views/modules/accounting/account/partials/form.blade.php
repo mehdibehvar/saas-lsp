@@ -5,7 +5,7 @@
     @csrf
     <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\AccountType::Group) }}"
            type="hidden" name="type">
-    <input type="hidden" name="parent_code" value="{{ $node->parent_code ?? ($parentCode ?? null) }}">
+    <input type="hidden" name="parent_id" value="{{ $node->parent_id ?? ($parentId ?? null) }}">
 
     <div class="{{ $isMoienOrTafsili ? 'col-md-3' : 'col-md-4' }} col-12">
         <div class="input-group">

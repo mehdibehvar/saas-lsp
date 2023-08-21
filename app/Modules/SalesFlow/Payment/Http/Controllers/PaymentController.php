@@ -76,6 +76,7 @@ class PaymentController
 
         $callbackUrl = route('salesflow.payment.directResponse', $payment->getKey());
 
+
         try {
             return Payment::via($gateway->driver)
                 ->config($gateway->auth_info->data)

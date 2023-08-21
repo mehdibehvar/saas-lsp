@@ -29,7 +29,7 @@ class CartPolicy
 
     public function add(User $user, Model $entity): AccessResponse
     {
-        if (in_array(get_class($entity), [HLMSCourse::class, LMSProduct::class]) && CartItem::query()
+        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products']) && CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->where('user_id', '=', $user->id)
                     ->whereIn('status', [
@@ -43,7 +43,7 @@ class CartPolicy
             return AccessResponse::deny('این محصول در سبد شما وجود دارد یا قبلا توسط شما خریداری شده است.');
         }
 
-        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_product']) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
+        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products']) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
             return AccessResponse::deny('این محصول قبلا به شما تعلق گرفته است.');
         }
 

@@ -40,7 +40,7 @@
                 'node' => null,
                 'currentType' => $account->type->getSubType(),
                 'currentCode' => $account->newCode($accountCodes),
-                'parentCode' => $account->code,
+                'parentId' => $account->id,
                 'currentSide' => $account->side,
                 ])
             </div>

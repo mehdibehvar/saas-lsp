@@ -58,8 +58,8 @@ class AccountingDocument extends Model
         return rand(10000, 99999);
     }
 
-    public static function newSaleDoc(
-        CartItem $item, User $user,
+    public static function new(
+        CartItem $item, User $user, DocumentType $type,
         ?string $description1 = null, ?string $description2 = null
     ): self
     {
@@ -71,7 +71,7 @@ class AccountingDocument extends Model
         $document->entity_type = $item->entity->getMorphClass();
         $document->entity_id = $item->entity->getKey();
         $document->payment_id = $payment->id;
-        $document->type = DocumentType::Sale;
+        $document->type = $type;
         $document->paid_at = $payment->verified_at;
         $document->description1 = $description1;
         $document->description2 = $description2;
@@ -80,7 +80,7 @@ class AccountingDocument extends Model
         return $document;
     }
 
-    public function setRequiredParams(array $params)
+    public function setDocumentParams(array $params)
     {
         foreach ($params as $key => $value){
             $this->relations[$key] = $value;
@@ -89,12 +89,12 @@ class AccountingDocument extends Model
         return $this;
     }
 
-    public function newRecord(int $creditorAmount, int $debtorAmount, ?string $description = null)
+    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, int $userId = null, ?string $description = null)
     {
         $record = new AccountingRecord();
         $record->document_id = $this->id;
-        $record->account_id = $this->account?->id;
-        $record->user_id = $this->user->id;
+        $record->account_id = $accountId;
+        $record->user_id = $userId;
         $record->entity_type = $this->item?->entity->getMorphClass();
         $record->entity_id = $this->item?->entity->getKey();
         $record->row_order = 1;

@@ -74,9 +74,9 @@
                     },
                     processResults: function (data) {
                         data = data.data.data.data ?? data.data.data;
-                        console.log(data)
                         let results = data.map(item => {
                             let textData = [],
+                                id = item.id,
                                 code = item.code,
                                 title = item.title;
 
@@ -87,7 +87,7 @@
                             textData.reverse();
 
                             return {
-                                id: code,
+                                id: id,
                                 text: code + ': ' + textData.join(' > ') + ' > ' + title,
                             };
                         });
