@@ -44,7 +44,7 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-//        with(['log'])->
+
         $chapterItems = ProductItem::query()
             ->with(['attachments', 'log'])
             ->where('parent_id', $chapterId)
