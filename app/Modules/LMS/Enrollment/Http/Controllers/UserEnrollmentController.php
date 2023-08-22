@@ -142,8 +142,8 @@ class UserEnrollmentController
             ->first();
 
         return [
-            'item_id' => $lastVisitedItem->id,
-            'chapter_id' => $lastVisitedItem->parent_id,
+            'item_id' => $lastVisitedItem?->id,
+            'chapter_id' => $lastVisitedItem?->parent_id,
         ];
     }
 }

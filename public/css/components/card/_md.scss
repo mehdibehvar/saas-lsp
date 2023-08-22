@@ -17,8 +17,34 @@
             padding: 14px 16px;
         }
     }
+    &-enrollment{
+        padding: var(--base-gutter);
+        gap: var(--base-gutter);
+        > .header{
+            .icon{
+                width: 44px;
+                height: 44px;
+                img{
+                    width: 24px;
+                }
+            }
+            .text{
+                gap: 0;
+                .title{
+                    font-size: 16px;
+                }
+                .subtitle{
+                    font-size: 13px;
+                }
+            }
+        }
+        > .progress-section{
+            .subtitle{
+                font-size: 13px;
+            }
+        }
+    }
 }
-
 .list-row {
     > .content {
         .separator {
