@@ -14,6 +14,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Carbon\Carbon;
@@ -77,19 +78,37 @@ class UserEnrollmentController
 
     public function home(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        $chapters = $product
-            ->items()
-            ->with(['items'])
+        $chapter = ProductItem::query()
             ->where('type', ProductItemType::Chapter)
+            ->where('product_id', $product->id)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->get()
-            ->each(function ($chapter) use ($enrollment) {
-                return $this->addProgressPercentToChapter($chapter, $enrollment);
-            });
+            ->first();
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'enrollment'));
+        $chapterItems = ProductItem::query()
+            ->with(['attachments'])
+            ->where('parent_id', $chapter->id)
+            ->where('product_id', $product->id)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get();
+
+        $item = $chapterItems[0] ?? [];
+
+        if ($item) {
+            $topics = Topic::query()
+                ->where('entity_type', 'lms_product_items')
+                ->where('entity_id', $item->id)
+                ->orderByDesc('id')
+                ->get();
+
+            $reviews = Review::query()
+                ->where('type', ReviewType::ItemReview->value)
+                ->where('item_id', $item->id)
+                ->get();
+        }
+
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'topics', 'reviews'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)

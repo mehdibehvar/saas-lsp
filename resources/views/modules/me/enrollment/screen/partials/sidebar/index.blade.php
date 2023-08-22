@@ -14,6 +14,6 @@
         @isset($chapter)
             @relativeInclude('partials._chapter-items')
         @endisset
-        @relativeInclude('partials._chapters-list')
+{{--        @relativeInclude('partials._chapters-list')--}}
     </div>
 </section>
