@@ -46,14 +46,14 @@ class UserEnrollmentController
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 //        with(['log'])->
         $chapterItems = ProductItem::query()
-            ->with(['attachments'])
+            ->with(['attachments', 'log'])
             ->where('parent_id', $chapterId)
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get();
 
         $chapter = ProductItem::query()->whereNotNull('published_at')->findOrFail($chapterId);
-        $item = ProductItem::with(['attachments'])->whereNotNull('published_at')->findOrFail($itemId);
+        $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
 
         $topics = Topic::query()
             ->with(['last_replier', 'resolver'])
