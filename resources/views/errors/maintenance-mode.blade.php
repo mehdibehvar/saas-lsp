@@ -23,7 +23,7 @@
             direction: rtl;
             text-align: center;
             font-family: 'iransansxv', tahoma !important;
-            padding: 10vh 10vw;
+            padding: 10vh 12vw;
         }
         @font-face {
             font-family: 'iransansxv';
@@ -49,7 +49,7 @@
             line-height: 34px;
             opacity: .4;
         }
-        @media (max-width: 991.98px) {
+        @media (max-width: 1599.98px) {
             body{
                 gap: 24px;
             }
@@ -66,17 +66,18 @@
         }
         @media (max-width: 575.98px) {
             body{
-                gap: 12px;
+                gap: 10px;
             }
             .icon{
-                width: 75px;
+                width: 65px;
             }
             .title{
                 font-weight: 500;
-                font-size: 22px;
+                font-size: 20px;
+                line-height: 40px;
             }
             .subtitle{
-                font-size: 17px;
+                font-size: 15px;
             }
         }
     </style>
