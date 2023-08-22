@@ -13,7 +13,7 @@
                     <div class="item tab active">
                         <span class="title">ویدیو</span>
                     </div>
-                    @if($enrollment->entity->support_type != 'no-support')
+                    @if($product->support_type != 'no-support')
                         <div class="item tab">
                             <span class="title">سوالات</span>
                         </div>
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')
-                @if($enrollment->entity->support_type != 'no-support')
+                @if($product->support_type != 'no-support')
                     @relativeInclude('partials.tab-topic.index')
                 @endif
                 @relativeInclude('partials.tab-review.index')
