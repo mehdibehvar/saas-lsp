@@ -31,8 +31,8 @@ class UserEnrollmentController
             ->get();
 
         $enrollments->each(function ($enrollment) {
-            $enrollment->last_visited_item = $this->getLastVisitedItem($enrollment->id, $enrollment->user_id);
-            $enrollment->last_visited_chapter = $this->getLastVisitedChapter($enrollment->id, $enrollment->user_id);
+            $enrollment->last_visited_item_id = $this->getLastVisitedItemId($enrollment->id, $enrollment->user_id);
+            $enrollment->last_visited_chapter_id = $this->getLastVisitedChapterId($enrollment->id, $enrollment->user_id);
         });
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
@@ -140,7 +140,7 @@ class UserEnrollmentController
         return $chapter;
     }
 
-    private function getLastVisitedItem($enrollmentId, $userId)
+    private function getLastVisitedItemId($enrollmentId, $userId)
     {
         $lastVisitedItem = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
@@ -148,22 +148,24 @@ class UserEnrollmentController
             ->orderByDesc('id')
             ->first();
 
-        if (!$lastVisitedItem) {
-            $enrollment = Enrollment::find($enrollmentId);
-
-            $lastVisitedItem = $enrollment
-                ->product
-                ->items()
-                ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-                ->orderBy('order')
-                ->whereNotNull('published_at')
-                ->first();
+        if ($lastVisitedItem) {
+            return $lastVisitedItem->product_item_id;
         }
 
-        return $lastVisitedItem;
+        $enrollment = Enrollment::find($enrollmentId);
+
+        $lastVisitedItem = $enrollment
+            ->entity
+            ->items()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
+
+        return $lastVisitedItem->id;
     }
 
-    private function getLastVisitedChapter($enrollmentId, $userId)
+    private function getLastVisitedChapterId($enrollmentId, $userId)
     {
         $enrollmentLogs = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
@@ -174,7 +176,7 @@ class UserEnrollmentController
         foreach ($enrollmentLogs as $enrollmentLog) {
             $item = ProductItem::find($enrollmentLog->product_item_id);
             if ($item?->type == ProductItemType::Chapter) {
-                return $item;
+                return $item->id;
             }
         }
 
