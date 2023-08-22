@@ -167,14 +167,14 @@ class KavimoService
 
     public static function succeed($result)
     {
-        $isOk = (!is_null($result) && $result->success);
+        $isOk = (!is_null($result) && ($result?->success ?? null));
         return $isOk;
     }
 
     public static function is_ready_to_play($media_id)
     {
         $media = self::get_media($media_id);
-        return $media->progress->ready_to_play;
+        return $media?->progress?->ready_to_play ?? false;
     }
 
 }

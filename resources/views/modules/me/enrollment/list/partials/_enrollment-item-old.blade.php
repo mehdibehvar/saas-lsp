@@ -2,8 +2,8 @@
     <?php
     $route = '';
     $routeSlug = route('me.enrollment.home', $enrollment->entity->slug);
-    if(!is_null($enrollment->last_visited_chapter) && !is_null($enrollment->last_visited_item)){
-        $route = route('me.enrollment.screen', [$enrollment->entity->id,$enrollment->last_visited_chapter?->id ?? 0,$enrollment->last_visited_item?->id ?? 0]);
+    if(!is_null($enrollment->last_visited_chapter_id) && !is_null($enrollment->last_visited_item_id)){
+        $route = route('me.enrollment.screen', [$enrollment->entity->id,$enrollment->last_visited_chapter_id ?? 0,$enrollment->last_visited_item_id ?? 0]);
     }
     else{
         $route = $routeSlug;
