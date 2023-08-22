@@ -1094,7 +1094,87 @@
         }
     }
 }
-
+.card-grid-activable{
+    display: grid;
+    --item-w: 200px;
+    grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+    gap: calc(var(--item-w) * 0.1);
+    > * {
+        position: relative;
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 44px 20px 34px;
+        text-align: center;
+        color: var(--secondary-85);
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: var(--base-radius);
+        transition: .2s;
+        overflow: hidden;
+        > * {
+            z-index: 1;
+        }
+        i{
+            font-size: 40px;
+        }
+        .title{
+            font-size: 16px;
+            font-weight: 400;
+            opacity: .7;
+        }
+        input{
+            position: absolute;
+            width: 100% !important;
+            height: 100% !important;
+            opacity: 0;
+            top: 0;
+            z-index: 2;
+            &:checked{
+                ~ *:not(.badge) {
+                    color: var(--success) !important;
+                }
+                ~ .shape{
+                    background: var(--success-5);
+                    border-color: var(--success-70);
+                }
+                ~ .badge{
+                    opacity: 1;
+                }
+                &:hover ~ .shape {
+                    background: var(--success-3) !important;
+                }
+            }
+        }
+        .badge{
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            opacity: 0;
+            background: transparent;
+            transition: .2s;
+        }
+        .shape{
+            border-radius: var(--base-radius);
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            transition: .2s;
+            border: solid 2px transparent;
+            background: var(--secondary-5);
+        }
+        &:hover{
+            color: var(--primary);
+            .shape{
+                background: var(--primary-5);
+                border-color: var(--primary-70);
+            }
+        }
+    }
+}
 .card-grid-icons{
     display: grid;
     --item-w: 140px;
