@@ -31,8 +31,8 @@ class UserEnrollmentController
             ->get();
 
         $enrollments->each(function ($enrollment) {
-            $enrollment->last_visited_item_id = $this->getLastVisitedItemId($enrollment->id, $enrollment->user_id);
-            $enrollment->last_visited_chapter_id = $this->getLastVisitedChapterId($enrollment->id, $enrollment->user_id);
+            $enrollment->last_visited_item_id = $this->getLastVisitedItemId($enrollment);
+            $enrollment->last_visited_chapter_id = $this->getLastVisitedChapterId($enrollment);
         });
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
@@ -140,11 +140,11 @@ class UserEnrollmentController
         return $chapter;
     }
 
-    private function getLastVisitedItemId($enrollmentId, $userId)
+    private function getLastVisitedItemId(Enrollment $enrollment)
     {
         $lastVisitedItem = EnrollmentLog::query()
-            ->where('enrollment_id', $enrollmentId)
-            ->where('user_id', $userId)
+            ->where('enrollment_id', $enrollment->id)
+            ->where('user_id', $enrollment->user_id)
             ->orderByDesc('id')
             ->first();
 
@@ -152,42 +152,34 @@ class UserEnrollmentController
             return $lastVisitedItem->product_item_id;
         }
 
-        $enrollment = Enrollment::find($enrollmentId);
-
-        $lastVisitedItem = $enrollment
-            ->entity
-            ->items()
+        return ProductItem::query()
+            ->where('product_id', $enrollment->entity->id)
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderBy('order')
             ->whereNotNull('published_at')
-            ->first();
-
-        return $lastVisitedItem->id;
+            ->first()
+            ->id;
     }
 
-    private function getLastVisitedChapterId($enrollmentId, $userId)
+    private function getLastVisitedChapterId(Enrollment $enrollment)
     {
-        $enrollmentLogs = EnrollmentLog::query()
-            ->where('enrollment_id', $enrollmentId)
-            ->where('user_id', $userId)
+        $enrollmentLog = EnrollmentLog::query()
+            ->with(['productItem'])
+            ->where('enrollment_id', $enrollment->id)
+            ->where('user_id', $enrollment->user_id)
             ->orderByDesc('id')
-            ->get();
+            ->first();
 
-        foreach ($enrollmentLogs as $enrollmentLog) {
-            $item = ProductItem::find($enrollmentLog->product_item_id);
-            if ($item?->type == ProductItemType::Chapter) {
-                return $item->id;
-            }
+        if ($enrollmentLog) {
+            return ProductItem::query()->where('parent_id', $enrollmentLog->productItem->parent_id)->first()->id;
         }
 
-        $enrollment = Enrollment::with(['entity'])->find($enrollmentId);
-
-        return $enrollment
-            ->entity
-            ->items()
+        return ProductItem::query()
+            ->where('product_id', $enrollment->entity->id)
             ->where('type', ProductItemType::Chapter)
-            ->orderBy('order')
             ->whereNotNull('published_at')
-            ->first();
+            ->orderBy('order')
+            ->first()
+            ->id;
     }
 }
