@@ -100,5 +100,41 @@ class WidgetTableSeeder extends Seeder
             'order' => 10,
             'is_active' => 0,
         ]);
+
+        Widget::query()->firstOrCreate(['slug' => 'lms-user-course'], [
+            'title' => 'آخرین مشاهدات آموزشی',
+            'allowed_roles' => "[]",
+            'allowed_users' => "[]",
+            'required_modules' => "[]",
+            'order' => 11,
+            'is_active' => 0,
+        ]);
+
+        Widget::query()->firstOrCreate(['slug' => 'static-banner'], [
+            'title' => 'بنر اول',
+            'allowed_roles' => "[]",
+            'allowed_users' => "[]",
+            'required_modules' => "[]",
+            'order' => 0,
+            'is_active' => 0,
+        ]);
+
+        Widget::query()->firstOrCreate(['slug' => 'swiper-banner'], [
+            'title' => 'بنر دوم',
+            'allowed_roles' => "[]",
+            'allowed_users' => "[]",
+            'required_modules' => "[]",
+            'order' => 0,
+            'is_active' => 0,
+        ]);
+
+        Widget::query()->firstOrCreate(['slug' => 'support-summary'], [
+            'title' => 'آخرین تیکت های پشتیبانی',
+            'allowed_roles' => "[]",
+            'allowed_users' => "[]",
+            'required_modules' => "[]",
+            'order' => 3,
+            'is_active' => 0,
+        ]);
     }
 }
