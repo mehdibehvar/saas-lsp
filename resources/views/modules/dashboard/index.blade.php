@@ -32,6 +32,7 @@
             border-radius: var(--base-radius);
         }
     </style>
+    @include('Script::swiper')
 @endsection
 
 @section('content')
@@ -429,7 +430,6 @@
     </div>
     @include('Script::date-picker')
     @include('Script::apexcharts')
-    @include('Script::swiper')
     <script>
         var swiper = new Swiper(".mySwiper", {
             spaceBetween: 30,

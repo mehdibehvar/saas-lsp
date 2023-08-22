@@ -753,12 +753,12 @@ if (!function_exists('FAKER')) {
                 "تم جزر و مد"
             ],
             "icon" => [
-                "si-user-square",
-                "si-folder",
-                "si-image-3",
-                "si-video-library",
-                "si-email",
-                "si-comment",
+                "si-user-square-r",
+                "si-folder-r",
+                "si-image-3-r",
+                "si-video-library-r",
+                "si-email-r",
+                "si-comment-r",
             ],
             "feedback" => [
                 "خیلی جلسه خوبی بود واقعا ممنونم از استاد",

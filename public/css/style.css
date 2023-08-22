@@ -16327,6 +16327,86 @@ a.badge-message:hover {
   display: none;
 }
 
+.card-grid-activable {
+  display: grid;
+  --item-w: 200px;
+  grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+  gap: calc(var(--item-w) * 0.1);
+}
+.card-grid-activable > * {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 44px 20px 34px;
+  text-align: center;
+  color: var(--secondary-85);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--base-radius);
+  transition: 0.2s;
+  overflow: hidden;
+}
+.card-grid-activable > * > * {
+  z-index: 1;
+}
+.card-grid-activable > * i {
+  font-size: 40px;
+}
+.card-grid-activable > * .title {
+  font-size: 16px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.card-grid-activable > * input {
+  position: absolute;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  top: 0;
+  z-index: 2;
+}
+.card-grid-activable > * input:checked ~ *:not(.badge) {
+  color: var(--success) !important;
+}
+.card-grid-activable > * input:checked ~ .shape {
+  background: var(--success-5);
+  border-color: var(--success-70);
+}
+.card-grid-activable > * input:checked ~ .badge {
+  opacity: 1;
+}
+.card-grid-activable > * input:checked:hover ~ .shape {
+  background: var(--success-3) !important;
+}
+.card-grid-activable > * .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  opacity: 0;
+  background: transparent;
+  transition: 0.2s;
+}
+.card-grid-activable > * .shape {
+  border-radius: var(--base-radius);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: 0.2s;
+  border: solid 2px transparent;
+  background: var(--secondary-5);
+}
+.card-grid-activable > *:hover {
+  color: var(--primary);
+}
+.card-grid-activable > *:hover .shape {
+  background: var(--primary-5);
+  border-color: var(--primary-70);
+}
+
 .card-grid-icons {
   display: grid;
   --item-w: 140px;
@@ -20386,6 +20466,16 @@ tool-tip {
   .list-row.sticky-note.timeline:after {
     right: -31px;
   }
+  .card-grid-activable {
+    --item-w: 160px;
+  }
+  .card-grid-activable > * {
+    padding: 34px 20px 30px;
+    gap: 8px;
+  }
+  .card-grid-activable > * i {
+    font-size: 34px;
+  }
   .dropdown .menu {
     padding: 4px 0;
     min-width: 75vw;
@@ -20551,6 +20641,16 @@ tool-tip {
   }
   .card-grid-icons {
     --item-w: 110px;
+  }
+  .card-grid-activable {
+    --item-w: 120px;
+  }
+  .card-grid-activable i {
+    font-size: 30px;
+  }
+  .card-grid-activable .title {
+    font-size: 15px;
+    line-height: 26px;
   }
   .card-checked {
     gap: 4px;
