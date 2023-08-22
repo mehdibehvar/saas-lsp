@@ -18,7 +18,7 @@
                 @else
                     <video class="video-js app-product-video w-100 d-flex" controls preload="auto">
                         <source
-                            src="{{ $attachment->full_url }}"
+                            src="{{ str_replace('/dev', '', $attachment->full_url) }}"
                             type="video/mp4"/>
                         <p class="vjs-no-js">
                             جاوا‌اسکریپت غیرفعال می‌باشد
