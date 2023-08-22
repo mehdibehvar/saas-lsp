@@ -29,11 +29,13 @@ class UserEnrollmentController
             ->with(['entity'])
             ->where('user_id', $request->user()->id)
             ->whereNull('refunded_at')
+            ->orderByDesc('last_log_date')
             ->get();
 
         $enrollments->each(function ($enrollment) {
-            $enrollment->last_visited_item_id = $this->getLastVisitedItemId($enrollment);
-            $enrollment->last_visited_chapter_id = $this->getLastVisitedChapterId($enrollment);
+            $item = $this->getLastVisitedItem($enrollment);
+            $enrollment->last_visited_item_id = $item['item_id'];
+            $enrollment->last_visited_chapter_id = $item['chapter_id'];
         });
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
@@ -42,30 +44,22 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        $chapterItems = ProductItem::with(['log'])->where('parent_id', $chapterId)->whereNotNull('published_at')->orderBy('order')->get();
-        $chapter = ProductItem::whereNotNull('published_at')->find($chapterId);
-        if (!$chapter) {
-            abort(404);
-        }
-
-        $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
-        $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->find($itemId);
-        $chapters = $product
-            ->items()
+//        with(['log'])->
+        $chapterItems = ProductItem::query()
+            ->with(['attachments'])
+            ->where('parent_id', $chapterId)
             ->whereNotNull('published_at')
-            ->where('type', ProductItemType::Chapter)
             ->orderBy('order')
-            ->get()
-            ->each(function ($chapter) use ($enrollment) {
-                return $this->addProgressPercentToChapter($chapter, $enrollment);
-            });
+            ->get();
 
-        if (!$item) {
-            abort(404);
-        }
+        $chapter = ProductItem::query()->whereNotNull('published_at')->findOrFail($chapterId);
+        $item = ProductItem::with(['attachments'])->whereNotNull('published_at')->findOrFail($itemId);
 
-        $topics = (new TopicsFilter())
-            ->entityItem($item->getMorphClass(), $item->id)
+        $topics = Topic::query()
+            ->with(['last_replier', 'resolver'])
+            ->where('entity_type', 'lms_product_items')
+            ->where('entity_id', $item->id)
+            ->orderByDesc('id')
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);
@@ -73,42 +67,7 @@ class UserEnrollmentController
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'reviewsCount'));
-    }
-
-    public function home(Request $request, Product $product)
-    {
-        $chapter = ProductItem::query()
-            ->where('type', ProductItemType::Chapter)
-            ->where('product_id', $product->id)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->first();
-
-        $chapterItems = ProductItem::query()
-            ->with(['attachments'])
-            ->where('parent_id', $chapter->id)
-            ->where('product_id', $product->id)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->get();
-
-        $item = $chapterItems[0] ?? [];
-
-        if ($item) {
-            $topics = Topic::query()
-                ->where('entity_type', 'lms_product_items')
-                ->where('entity_id', $item->id)
-                ->orderByDesc('id')
-                ->get();
-
-            $reviews = Review::query()
-                ->where('type', ReviewType::ItemReview->value)
-                ->where('item_id', $item->id)
-                ->get();
-        }
-
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'topics', 'reviews'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'reviewsCount'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -159,46 +118,32 @@ class UserEnrollmentController
         return $chapter;
     }
 
-    private function getLastVisitedItemId(Enrollment $enrollment)
+    private function getLastVisitedItem(Enrollment $enrollment)
     {
         $lastVisitedItem = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->where('user_id', $enrollment->user_id)
+            ->whereNull('progress_percent')
             ->orderByDesc('id')
             ->first();
 
         if ($lastVisitedItem) {
-            return $lastVisitedItem->product_item_id;
+            return [
+                'item_id' => $lastVisitedItem->product_item_id,
+                'chapter_id' => ProductItem::find($lastVisitedItem->product_item_id)->parent_id,
+            ];
         }
 
-        return ProductItem::query()
+        $lastVisitedItem = ProductItem::query()
             ->where('product_id', $enrollment->entity->id)
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->orderBy('order')
             ->whereNotNull('published_at')
-            ->first()
-            ->id;
-    }
-
-    private function getLastVisitedChapterId(Enrollment $enrollment)
-    {
-        $enrollmentLog = EnrollmentLog::query()
-            ->with(['productItem'])
-            ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', $enrollment->user_id)
-            ->orderByDesc('id')
+            ->orderBy('order')
             ->first();
 
-        if ($enrollmentLog) {
-            return ProductItem::query()->where('parent_id', $enrollmentLog->productItem->parent_id)->first()->id;
-        }
-
-        return ProductItem::query()
-            ->where('product_id', $enrollment->entity->id)
-            ->where('type', ProductItemType::Chapter)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->first()
-            ->id;
+        return [
+            'item_id' => $lastVisitedItem->id,
+            'chapter_id' => $lastVisitedItem->parent_id,
+        ];
     }
 }
