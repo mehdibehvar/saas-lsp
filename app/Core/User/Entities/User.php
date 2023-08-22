@@ -487,7 +487,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return asset('img/gravatar.jpeg');
         }
 
-        $this->meta = array_merge($this->meta, compact('avatar'));
+        $this->meta = array_merge($this->meta ?? [], compact('avatar'));
         $this->avatar_url = $avatar;
         $this->save();
 
