@@ -41,6 +41,28 @@ class UserEnrollmentController
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
+    public function chapters(Request $request, Product $product)
+    {
+        $chapters = ProductItem::query()
+            ->withCount(['items'])
+            ->where('product_id', $product->id)
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get();
+
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+
+        $chaptersLog = EnrollmentLog::query()
+            ->whereIn('product_item_id', $chapters->pluck('id')->toArray())
+            ->where('enrollment_id',$enrollment->id)
+            ->where('user_id', UserService::userId())
+            ->get()
+            ->keyBy('product_item_id');
+
+        return WebResponse::view('modules.me.enrollment.chapters.index', compact('product', 'chapters', 'chaptersLog'));
+    }
+
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);

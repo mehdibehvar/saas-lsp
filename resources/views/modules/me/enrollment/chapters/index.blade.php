@@ -3,60 +3,63 @@
 @section('content')
     <div class="dash-content section-enrollment-chapters p-stable">
         <section class="parent p-stable">
-            <section class="course-header bg-secondary" style="--banner: url('{{ asset('img/demo/course-banner.png') }}')">
-                <img src="{{ asset('img/demo/language/nodejs.svg') }}" alt="" class="course-icon">
+            <section class="course-header bg-secondary"
+                     style="--banner: url('{{ $product->banner_url }}')">
+                <img src="{{ $product->icon_multi_color }}" alt="" class="course-icon">
                 <div class="text primary">
-                    <span class="title">{{ FAKER('course') }}</span>
-                    <small class="subtitle">{{ FAKER('full_name') }}</small>
+                    <span class="title">{{ $product->title }}</span>
+                    <small class="subtitle">{{ $product->mainTeacher()?->full_name }}</small>
                 </div>
                 <div class="divider">
                     <div class="text">
-                        <span class="title">{{ to_persian(rand(1,100)) }}</span>
+                        <span class="title">{{ to_persian($product->chapters_count) }}</span>
                         <small class="subtitle">سرفصل</small>
                     </div>
                     <div class="text">
-                        <span class="title">{{ to_persian(rand(1,100)) }}</span>
+                        <span class="title">{{ to_persian($product->items_count) }}</span>
                         <small class="subtitle">جلسه</small>
                     </div>
                     <div class="text">
-                        <span class="title">{{ to_persian(rand(1,100)) }}</span>
+                        <span class="title">{{ to_persian(convert_seconds_to_hour($product->attachment_duration_sum)) }}</span>
                         <small class="subtitle">ساعت</small>
                     </div>
                 </div>
             </section>
             <section class="no-header">
                 <div class="content padding">
-                    @for($i=0;$i<=30;$i++)
-                        <a href="/" class="list-row grid">
+                    @foreach($chapters as $chapter)
+                        <a href="{{ route('me.enrollment.screen',[$product->id ,$chapter->id, $chapter->firstItemOfChapter()?->id ?? 0]) }}"
+                           class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">
-                                    @include('Component::progress-circle', ['percent' => rand(1,100)])
+                                    @include('Component::progress-circle', ['percent' => $chapter->log?->progress_percent])
                                     <div class="list-col full">
-                                        <span class="title md">{{ FAKER('chapters') }}</span>
+                                        <span class="title md">{{ $chapter->title }}</span>
                                         <small class="subtitle">
                                         <span class="subtitle">
                                             <i class="si-play-circle-r"></i>
-                                            {{ to_persian(rand(1,40)).' جلسه' }}</span>
+                                            {{ to_persian($chapter->items_count).' جلسه' }}</span>
                                             <span class="me-4 subtitle">
                                             <i class="si-clock-r"></i>
-                                            {{ to_persian(rand(1,10)).' ساعت' }}</span>
+                                            {{ (convert_seconds_to_hour($chapter->attachment_duration_sum)).' ساعت' }}</span>
                                         </small>
                                     </div>
                                 </div>
                                     <?php
-                                    $progressPercent = rand(1,100);
+                                    $progressPercent = $chaptersLog[$chapter->id]?->progress_percent ?? 0;
                                     $progressBg = '';
-                                    if($progressPercent > 70){
+                                    if ($progressPercent > 70) {
                                         $progressBg = 'bg-success';
                                     }
                                     ?>
                                 <span class="progress sm d-none" style="width: 70px;">
-                                            <span class="{{ $progressBg }}" style="width: {{ $progressPercent }}%"></span>
+                                            <span class="{{ $progressBg }}"
+                                                  style="width: {{ $progressPercent }}%"></span>
                                         </span>
                                 <button class="btn-circle si-chevron-left-r btn-white sm me-2"></button>
                             </div>
                         </a>
-                    @endfor
+                    @endforeach
                 </div>
             </section>
         </section>
