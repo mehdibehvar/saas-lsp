@@ -23,7 +23,18 @@
                         <input type="text" name="transfer_conditions[daily_limit]" value="{{ $unit->transfer_conditions['daily_limit'] ?? '' }}">
                     </div>
                 </div>
-                <x-section-role-selector :selectedRoles="$unit->transfer_conditions ?? []" :inputName="'transfer_conditions'"></x-section-role-selector>
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>در دسترس چه کاربرانی باشد؟</label>
+                        <select name="transfer_conditions[positions][]" multiple multiple class="access_for">
+                            @isset($unit)
+                                @foreach($unit->getTransferConditionsPositions() as $position)
+                                    <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
+                                @endforeach
+                            @endisset
+                        </select>
+                    </div>
+                </div>
 {{--                <div class="col-lg-6 col-12">
                     <div class="input">
                         <input type="text" name="transfer_conditions[min]" value="{{ $unit->transfer_conditions['min'] ?? '' }}">

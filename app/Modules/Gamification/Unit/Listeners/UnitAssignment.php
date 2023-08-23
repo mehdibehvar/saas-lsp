@@ -23,7 +23,7 @@ class UnitAssignment implements ShouldQueue
     public function handle(BusinessEvent $gamificationEvent)
     {
         $currentEvent = BusinessEventUtil::getEvent(get_class($gamificationEvent));
-        if (! $currentEvent) {
+        if (!$currentEvent) {
             return;
         }
 
@@ -35,12 +35,12 @@ class UnitAssignment implements ShouldQueue
 
         foreach ($assignmentConditions as $assignmentCondition) {
             $targetUser = BusinessEventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition->user_id_column);
-            if (! $targetUser) {
+            if (!$targetUser) {
                 continue;
             }
 
-            $roles = $assignmentCondition->unit->access_for['roles'] ?? null;
-            if (! BusinessEventUtil::UserRoleIsValid($targetUser, $roles)) {
+            $positions = $assignmentCondition->unit->access_for['positions'] ?? [];
+            if (!BusinessEventUtil::userPositionIsValid($targetUser, $positions)) {
                 continue;
             }
 
@@ -48,7 +48,7 @@ class UnitAssignment implements ShouldQueue
                 continue;
             }
 
-            if (! BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
+            if (!BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
                 continue;
             }
 
@@ -105,7 +105,7 @@ class UnitAssignment implements ShouldQueue
 
     private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): void
     {
-        if (! class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
+        if (!class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
             return;
         }
         $antiEvent = BusinessEventUtil::getEvent($antiAction);

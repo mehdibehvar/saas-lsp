@@ -8,7 +8,7 @@ use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class PaidCartPaymentPaid
+class PaidCartAfterPaymentPaid
 {
     public function handle(PaymentPaid $event)
     {
