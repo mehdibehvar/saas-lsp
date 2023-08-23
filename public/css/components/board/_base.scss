@@ -7,7 +7,7 @@ $prefix: '.board';
     user-select: none;
     white-space: nowrap;
     padding: var(--base-gutter) 0;
-    height: calc(100vh - var(--navbar-height) - var(--base-gutter));
+    height: calc(100vh - var(--navbar-height) - var(--base-gutter) - 90px);
     width: 100%;
     &-list-wrapper{
         margin: 0 calc(var(--base-gutter) / 2);
@@ -78,10 +78,12 @@ $prefix: '.board';
                 z-index: 1;
             }
         }
-        &-cards {
+        &-cards, .simplebar-content {
             display: flex;
             flex-direction: column;
             gap: 8px;
+        }
+        &-cards {
             margin: 0 4px;
             min-height: 0;
             overflow-x: hidden;
@@ -92,6 +94,9 @@ $prefix: '.board';
             scrollbar-color: #091e4224 #091e420f;
             scrollbar-width: thin;
             -webkit-transform: translateZ(0);
+        }
+        .simplebar-mask, .simplebar-offset{
+            top: -4px;
         }
         &-card{
             border-radius: 8px;
