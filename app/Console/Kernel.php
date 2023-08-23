@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
@@ -38,6 +39,7 @@ class Kernel extends ConsoleKernel
         \App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator::class,
         SumProductItemAttachmentsDataMigrator::class,
         UserItemsDataMigrator::class,
+        GatherAllProductItemTimeDuration::class,
     ];
 
     /**

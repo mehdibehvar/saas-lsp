@@ -15,7 +15,7 @@ class CouponController
 {
     public function list(Request $request)
     {
-        $users = User::getForSelect();
+        $users = User::getForSelect()['data'];
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $coupons = (new CouponFilter)
             ->search($request->get('s'))

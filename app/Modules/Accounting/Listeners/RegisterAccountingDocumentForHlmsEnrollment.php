@@ -21,18 +21,10 @@ class RegisterAccountingDocumentForHlmsEnrollment
 
     public function handle()
     {
-        $account = AccountingAccount::findByTitle('درآمد فروش دوره HLMS');
-        $this->issueDocument1($account);
-
     }
 
     public function issueDocument1(AccountingAccount $account)
     {
-        $document = AccountingDocument::newSaleDoc($this->item, $this->user, 'توضیحات1', 'توضیحات2');
 
-        $document
-            ->setRequiredParams(['item' => $this->item, 'user' => $this->user, 'account' => $account])
-            ->newRecord($this->item->cart->final_price, 0, 'خرید دوره '.$this->item->entity->name_fa)
-            ->newRecord( 0, 10000, 'مالیات');
     }
 }

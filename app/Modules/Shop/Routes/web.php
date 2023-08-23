@@ -2,6 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Modules\Shop\Http\Controllers\ProductController;
+use App\Modules\Shop\Http\Controllers\OrderController;
+
+Route::prefix('shop/order')->as('shop.order.')->group(function(){
+    Route::get('list', [OrderController::class, "list"])->name('list');
+});
 
 Route::prefix('shop/product')->as('shop.product.')->group(function () {
     Route::get('list', [ProductController::class, "list"])->name('list');

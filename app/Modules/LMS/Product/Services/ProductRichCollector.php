@@ -80,13 +80,13 @@ class ProductRichCollector
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
+            $products = ProductsResource::collection($products);
         } else {
             $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+            ProductsResource::collection($products);
         }
 
-        ProductsResource::collection($products);
-
-        $this->data['list'] = ($products?->toArray() ?? []);
+        $this->data['list'] = ($products?->toArray($request) ?? []);
     }
 
     public function param(Request $request)

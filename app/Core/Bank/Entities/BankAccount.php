@@ -33,7 +33,7 @@ class BankAccount extends Model
 
     public function scopeSearch(Builder $query, ?string $searchKey = null)
     {
-        $query->when($searchKey, function (Builder $query) use ($searchKey) {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where(function (Builder $query) use ($searchKey) {
                 $query->where('card_number', 'LIKE', "%$searchKey%")
                     ->orWhere('sheba_number', 'LIKE', "%$searchKey%")

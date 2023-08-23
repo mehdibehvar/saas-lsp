@@ -14,9 +14,10 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 
-class HandleCartItemsAfterCartPaid
+class EnrolledCartItemsAfterCartPaid
 {
     /**
      * @throws EnrollmentApplicationException
@@ -35,12 +36,12 @@ class HandleCartItemsAfterCartPaid
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {
                 $this->handleLMSProduct($item, $entity, $user);
-                event(new EnrolledLMSProduct($event, $user));
+                event(new EnrolledLMSProduct($entity, $user));
             }
 
             if (get_class($entity) == HLMSCourse::class) {
                 $this->handleHLMSCourse($item, $entity, $user);
-                event(new EnrolledHLMSCourse($event, $user));
+                event(new EnrolledHLMSCourse($entity, $user));
             }
 
             if (get_class($entity) == ShopProduct::class) {
@@ -69,6 +70,6 @@ class HandleCartItemsAfterCartPaid
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)
     {
-        // TODO: Handle shop product
+        ShopOrder::direct($item, $user)->save();
     }
 }
