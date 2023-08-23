@@ -25,7 +25,7 @@
             @if($task->next_followup_date > now())
                 <span>{{ $task->next_followup_date->diffForHumans() }}</span>
             @else
-                <span class="text-danger">{{ $task->next_followup_date->diffForHumans() }}</span>
+                <span class="text-danger">{{ $task?->next_followup_date?->diffForHumans() ?? '' }}</span>
             @endif
         </div>
     </small>
