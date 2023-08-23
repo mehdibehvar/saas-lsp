@@ -79,6 +79,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property Carbon $updated_at
  *
  * accessor
+ * @property-read Position $position
  * @property-read array $permissions
  * @property-read int $total_spent
  * @property-read string $aff_id

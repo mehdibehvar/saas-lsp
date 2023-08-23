@@ -7,6 +7,7 @@ use App\Modules\Gamification\Unit\Database\Factories\UnitFactory;
 use App\Modules\Gamification\Unit\Enums\UnitType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -79,6 +80,30 @@ class Unit extends Model
         $spentUserUnits = self::getSumSpentUnits($user, $unitId);
 
         return $earnUserUnits - $spentUserUnits;
+    }
+
+    public function getAccessForPositions(): array
+    {
+        $positions = $this->access_for['positions'] ?? [];
+        if (count($positions) <= 0) {
+            return [];
+        }
+
+        return Position::query()
+            ->whereIn('name_en', $positions)
+            ->get(['name_en', 'name_fa', 'id'])->toArray();
+    }
+
+    public function getTransferConditionsPositions(): array
+    {
+        $positions = $this->transfer_conditions['positions'] ?? [];
+        if (count($positions) <= 0) {
+            return [];
+        }
+
+        return Position::query()
+            ->whereIn('name_en', $positions)
+            ->get(['name_en', 'name_fa', 'id'])->toArray();
     }
 
     public function canConvert(): bool
