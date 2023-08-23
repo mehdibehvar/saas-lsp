@@ -71,7 +71,7 @@ class CRMDataMigrator extends Command
             'description' => $task->description,
             'priority' => $this->convertPriority($task->priority),
             'failure_reasons' => $task->failure_reason,
-            'variable_values' => $task->var, // convert json
+            'variable_values' => $task->vars, // convert json
             'payload' => $this->convertPayload($task),
             'payment_id' => $task->cart_id, // check this
             'paid_at' => $task->paid_at,
@@ -92,17 +92,17 @@ class CRMDataMigrator extends Command
     {
         return [
             'id' => $action->id,
-//            'owner_id' => ,
+            'created_by' => $action->owner_id,
             'task_id' => $action->crm_task_id,
-//            'current_state_id' => ,
-//            'next_state_id' => ,
-//            'refer_to_id' => ,
+            'current_state_id' => $action->current_workflow_state,
+            'next_state_id' => $action->next_workflow_state,
+//            'refer_to_id' => $action->owner_id,
 //            'type' => $action,
-//            'channel' => ,
-//            'payload' => ,
-//        'success_probability' => ,
-//        'result' => ,
-//        'next_followup_date' => ,
+            'channel' => $this->convertActionChannelType($action->type),
+            'payload' => json_encode([]),
+            'success_probability' => $action->satisfaction_rate,
+            'result' => $action->result,
+            'next_followup_date' => $action->next_action_date,
             'updated_at' => $action->updated_at,
             'created_at' => $action->created_at,
         ];
@@ -110,12 +110,20 @@ class CRMDataMigrator extends Command
 
     private function persistTaskDataToNewSchema(array $task): void
     {
-
+        try {
+            DB::table('bpms_tasks')->insertOrIgnore($task);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function persistActionDataToNewSchema($action): void
     {
-
+        try {
+            DB::table('bpms_followups')->insertOrIgnore($action);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function convertWorkflowState($state): int
@@ -125,11 +133,11 @@ class CRMDataMigrator extends Command
             2 => 2, // negotiation
             3 => 3, // offer-sent
             4 => 4, // successful
-            18, 19 => 5 // unsuccessful
+            18, 19, 7 => 5 // unsuccessful
         };
     }
 
-    private function convertWorkflowFinalStatus($finalStatus): string
+    private function convertWorkflowFinalStatus($finalStatus): ?string
     {
         return match ($finalStatus) {
             1 => 'start',
@@ -137,6 +145,7 @@ class CRMDataMigrator extends Command
             3 => 'final-failed',
             4 => 'final-success',
             5 => 'final-closed',
+            null => null,
         };
     }
 
@@ -155,8 +164,21 @@ class CRMDataMigrator extends Command
         return json_encode([
             'ip' => $task->ip,
             'source' => $task->source,
-            'source_description' => $task?->source_description,
+            'source_description' => $task?->source_description ?? null,
             'awareness_method' => $task->awareness_method,
         ]);
+    }
+
+    private function convertActionChannelType($type): string
+    {
+        return match ($type) {
+            1 => 'call',
+            2 => 'sms',
+            4 => 'instagram',
+            5 => 'whatsapp',
+            6 => 'telegram',
+            7 => 'linkedin', // missed
+            8, 3 => 'face2face', // meeting, onsite
+        };
     }
 }
