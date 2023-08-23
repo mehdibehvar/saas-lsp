@@ -157,4 +157,5 @@
             //     });
         });
     </script>
+    @include('Script::simplebar')
 @endpush

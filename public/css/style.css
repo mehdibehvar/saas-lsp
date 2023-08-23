@@ -13795,7 +13795,7 @@ a.badge-message:hover {
   user-select: none;
   white-space: nowrap;
   padding: var(--base-gutter) 0;
-  height: calc(100vh - var(--navbar-height) - var(--base-gutter));
+  height: calc(100vh - var(--navbar-height) - var(--base-gutter) - 90px);
   width: 100%;
 }
 .board-list-wrapper {
@@ -13868,10 +13868,12 @@ a.badge-message:hover {
   top: 8px;
   z-index: 1;
 }
-.board-list-cards {
+.board-list-cards, .board-list .simplebar-content {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+.board-list-cards {
   margin: 0 4px;
   min-height: 0;
   overflow-x: hidden;
