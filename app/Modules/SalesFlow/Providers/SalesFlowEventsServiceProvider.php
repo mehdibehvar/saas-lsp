@@ -10,7 +10,7 @@ use App\Modules\SalesFlow\Cart\Events\CouponUnapplied;
 use App\Modules\SalesFlow\Cart\Listeners\EnrolledCartItemsAfterCartPaid;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCartItemsCount;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCartPricing;
-use App\Modules\SalesFlow\Cart\Listeners\PaidCartPaymentPaid;
+use App\Modules\SalesFlow\Cart\Listeners\PaidCartAfterPaymentPaid;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCouponAvailableCount;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
@@ -22,7 +22,7 @@ class SalesFlowEventsServiceProvider extends EventServiceProvider
         CartItemDeleted::class => [UpdateCartPricing::class, UpdateCartItemsCount::class],
         CouponApplied::class => [UpdateCouponAvailableCount::class, UpdateCartPricing::class],
         CouponUnapplied::class => [UpdateCouponAvailableCount::class, UpdateCartPricing::class],
-        PaymentPaid::class => [PaidCartPaymentPaid::class],
+        PaymentPaid::class => [PaidCartAfterPaymentPaid::class],
         CartPaid::class => [EnrolledCartItemsAfterCartPaid::class],
     ];
 }

@@ -23,7 +23,7 @@ class BadgeTableSeeder extends Seeder
                 'is_active' => 1,
                 'badge_group' => 'قدرت',
                 'order_in_group' => 1,
-                'assignment_conditions' => ['roles' => ['consult', 'student'], 'required_units' => [1 => 12]],
+                'assignment_conditions' => ['positions' => ['user'], 'required_units' => [1 => 12]],
                 'payload' => [
                     'title' => 'این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده',
                     'description' => 'این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده'
@@ -44,7 +44,7 @@ class BadgeTableSeeder extends Seeder
                 'is_active' => 1,
                 'badge_group' => 'قدرت',
                 'order_in_group' => 10,
-                'assignment_conditions' => ['roles' => ['consult', 'student'], 'required_units' => [1 => 120]],
+                'assignment_conditions' => ['positions' => ['user'], 'required_units' => [1 => 120]],
                 'payload' => [
                     'title' => 'این کاربر ده هزار قدرت کسب کرده و حریف می طلبد',
                     'description' => 'این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد'
