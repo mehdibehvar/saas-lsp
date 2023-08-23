@@ -1,14 +1,14 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $document->creator ? Storage::url($document->creator->image) : asset('img/robot.svg') }}"
+            <img class="avatar lg" src="{{ $document->creator ? $document->creator->avatar : asset('img/robot.svg') }}"
                  alt="{{ $document->creator->name ?? 'Robot' }}">
             <div class="list-col md">
                 <span class="title">{{ $document->creator->display_name ?? 'سیستم' }}</span>
                 <span class="subtitle fa-number">{{ verta($document->created_at)->format('%d %B Y') }}</span>
             </div>
             <div class="list-col lg d-none d-md-flex">
-                <span class="title">{!! $document->user->display_name !!}</span>
+                <span class="title">{!! $document->user?->display_name !!}</span>
                 <span class="subtitle">{!! $document->description1 !!}</span>
             </div>
         </div>

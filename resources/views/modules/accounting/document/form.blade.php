@@ -34,6 +34,7 @@
     <script>
         $(document).ready(function () {
             $('#parent_id').select2({
+                placeholder: "سند مادر",
                 ajax: {
                     url: '{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}',
                     dataType: 'json',
@@ -77,7 +78,7 @@
                         let results = data.map(item => {
                             let textData = [],
                                 id = item.id,
-                                code = item.code,
+                                code = toFaNumber(item.code),
                                 title = item.title;
 
                             while (item.parent) {

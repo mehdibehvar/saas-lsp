@@ -24,7 +24,6 @@ class RegisterAccountingDocumentForLmsEnrollment
             return;
         }
         $this->issuePayDocument($amount);
-        $this->issueBuyDocument($amount);
     }
 
     public function issuePayDocument(int $amount)
@@ -34,38 +33,34 @@ class RegisterAccountingDocumentForLmsEnrollment
             "سند پرداخت {$this->item->entity->title}"
         );
 
+        // Value added tax percentage
+        $vat = intval(setting('value_added_tax_percentage', 9)) / 100;
+        $amountVat = round(($amount / (1 + $vat)) * $vat);
+        $price = $amount - $amountVat;
+
         /**
          * 9 code 11020101 is 'حساب کاربر'
          * 6 code 11010301 is 'درگاه زرین پال'
-         */
-        $document->setDocumentParams(['item' => $this->item])
-            // The user's account is credited.
-            ->newRecord(9, $amount, 0, $this->user->id)
-            // The payment gateway is debited.
-            ->newRecord(6, 0, $amount);
-    }
-
-    public function issueBuyDocument(int $amount)
-    {
-        $document = AccountingDocument::new(
-            $this->item, $this->user, DocumentType::Sale,
-            "سند خرید {$this->item->entity->title}"
-        );
-
-        // Value added tax percentage
-        $vat = setting('value_added_tax_percentage', 9) / 100;
-        $amountVat = ceil(($amount / (1 + $vat)) * $vat);
-        $price = $amount - $amountVat;
-        /**
          * 9 code 11020101 is 'حساب کاربر'
          * 61 code 410101 is 'درآمد فروش دوره LMS'
          * 42 code 210205 is 'مالیات بر ارزش افزوده پرداختنی'
+         *
+         * 88 code 61020101 is 'هزینه مدرس'
+         * 30 code 21010101 is 'حساب مدرس'
          */
-        $document->setDocumentParams(['item' => $this->item, 'user' => $this->user])
+        $gateway = $this->item->cart->successPayment()->gateway ?? null;
+        $userMorphClass = $this->user->getMorphClass();
+        $document
+            // The payment gateway is debited.
+            ->newRecord(6, 0, $amount, $gateway?->getMorphClass(), $gateway?->getKey())
+            // The user's account is credited.
+            ->newRecord(9, $amount, 0, $userMorphClass, $this->user->getKey());
+
+        $document
             // The user's account is debited.
-            ->newRecord(9, 0, $amount, $this->user->id)
+            ->newRecord(9, 0, $amount, $userMorphClass, $this->user->getKey())
             // Real price are credited.
-            ->newRecord(61, $price, 0)
+            ->newRecord(61, $price, 0, $this->item->entity->getMorphClass(), $this->item->entity_id)
             // Tax is credited.
             ->newRecord(42, $amountVat, 0);
 
@@ -77,15 +72,11 @@ class RegisterAccountingDocumentForLmsEnrollment
                 if (!isset($teacher['id']) || !isset($teacher['share']) || intval($teacher['share']) <= 0) {
                     continue;
                 }
-                $teacherShare = ceil($price * (intval($teacher['share']) / 100));
-                /**
-                 * 88 code 61020101 is 'هزینه مدرس'
-                 * 30 code 21010101 is 'حساب مدرس'
-                 */
+                $teacherShare = round($price * (intval($teacher['share']) / 100));
                 // Operating costs -> Course production cost -> teacher cost is debited.
-                $document->newRecord(88, 0, $teacherShare, $teacher['id']);
+                $document->newRecord(88, 0, $teacherShare, $userMorphClass, $teacher['id']);
                 // The teacher share is credited.
-                $document->newRecord(30, $teacherShare, 0, $teacher['id']);
+                $document->newRecord(30, $teacherShare, 0, $userMorphClass, $teacher['id']);
             }
         }
     }

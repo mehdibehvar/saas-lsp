@@ -80,28 +80,21 @@ class AccountingDocument extends Model
         return $document;
     }
 
-    public function setDocumentParams(array $params)
-    {
-        foreach ($params as $key => $value){
-            $this->relations[$key] = $value;
-        }
-
-        return $this;
-    }
-
-    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, int $userId = null, ?string $description = null)
+    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, string $entityType = null, int $entityId = null, ?string $description = null)
     {
         $record = new AccountingRecord();
         $record->document_id = $this->id;
         $record->account_id = $accountId;
-        $record->user_id = $userId;
-        $record->entity_type = $this->item?->entity->getMorphClass();
-        $record->entity_id = $this->item?->entity->getKey();
-        $record->row_order = 1;
+        $record->entity_type = $entityType;
+        $record->entity_id = $entityId;
+        $record->row_order = $this->relations['documentOrder'] ?? 1;
         $record->creditor_amount = $creditorAmount;
         $record->debtor_amount = $debtorAmount;
         $record->description = $description;
         $record->save();
+
+        $this->relations['documentOrder'] = isset($this->relations['documentOrder'])
+            ? $this->relations['documentOrder'] + 1 : 2;
 
         return $this;
     }

@@ -2,7 +2,6 @@
 
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use Exception;
