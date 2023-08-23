@@ -67,3 +67,13 @@
 .card-grid-icons{
     --item-w: 110px;
 }
+.card-grid-activable{
+    --item-w: 120px;
+    i{
+        font-size: 30px;
+    }
+    .title{
+        font-size: 15px;
+        line-height: 26px;
+    }
+}

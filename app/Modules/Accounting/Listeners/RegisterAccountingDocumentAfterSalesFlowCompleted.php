@@ -14,7 +14,7 @@ class RegisterAccountingDocumentAfterSalesFlowCompleted
         $user = $event->user;
 
         /* @var CartItem $item */
-        foreach ($cart->items()->with(['cart', 'entity', 'cart.payments'])->get() as $item) {
+        foreach ($cart->items()->with(['cart', 'entity', 'cart.payments', 'cart.payments.gateway'])->get() as $item) {
             $entity = $item->entity;
 
             if (get_class($entity) == LMSProduct::class) {

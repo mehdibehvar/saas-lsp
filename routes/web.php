@@ -24,7 +24,7 @@ Route::get('crm-static', function () {
 })->name('crm-static');
 
 Route::get('/chapters', function () {
-    return view('modules.Me.enrollment.chapters.index');
+    return view('modules.me.enrollment.chapters.index');
 });
 
 

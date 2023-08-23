@@ -68,6 +68,17 @@
         }
     }
 
+    &.transparent-white {
+        --btn-bg: transparent !important;
+        --btn-bg-hover: white !important;
+        --btn-bg-focus: white !important;
+        --btn-border: transparent !important;
+        --btn-border-hover: var(--primary) !important;
+        --btn-border-focus: var(--primary) !important;
+        --btn-color-hover: var(--primary) !important;
+        --btn-color-focus: var(--primary) !important;
+    }
+
     i.square {
         width: 28px;
         height: 28px;

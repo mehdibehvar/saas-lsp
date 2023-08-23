@@ -44,7 +44,7 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-//        with(['log'])->
+
         $chapterItems = ProductItem::query()
             ->with(['attachments', 'log'])
             ->where('parent_id', $chapterId)
@@ -142,8 +142,8 @@ class UserEnrollmentController
             ->first();
 
         return [
-            'item_id' => $lastVisitedItem->id,
-            'chapter_id' => $lastVisitedItem->parent_id,
+            'item_id' => $lastVisitedItem?->id,
+            'chapter_id' => $lastVisitedItem?->parent_id,
         ];
     }
 }
