@@ -103,5 +103,12 @@
         i{
             font-size: 34px;
         }
+        img{
+            width: 40px;
+            height: 40px;
+        }
+        .toggle-input-fake {
+            --size: 34px;
+        }
     }
 }
