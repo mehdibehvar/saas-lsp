@@ -2,6 +2,7 @@
 
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
+use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
@@ -66,6 +67,20 @@ if (!function_exists('convert_seconds_to_persian_time')) {
         }
 
         return \App\Core\General\Utilities\Lang::toPersian($time);
+    }
+}
+
+
+if (!function_exists('convert_seconds_to_hour')) {
+    function convert_seconds_to_hour($seconds)
+    {
+        $hours = floor($seconds / 3600);
+
+        if($hours <= 0){
+            $hours = 1;
+        }
+
+        return \App\Core\General\Utilities\Lang::toPersian($hours);
     }
 }
 

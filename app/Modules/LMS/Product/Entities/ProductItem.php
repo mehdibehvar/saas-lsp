@@ -350,6 +350,11 @@ class ProductItem extends Model
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
     }
 
+    public function getAttachmentDurationSumAttribute()
+    {
+        return (json_decode($this->payload ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
+    }
+
     public function isPublished(): bool
     {
         return !is_null($this->published_at);
