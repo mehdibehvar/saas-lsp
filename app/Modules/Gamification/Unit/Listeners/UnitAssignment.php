@@ -40,7 +40,7 @@ class UnitAssignment implements ShouldQueue
             }
 
             $positions = $assignmentCondition->unit->access_for['positions'] ?? [];
-            if (!BusinessEventUtil::UserPositionIsValid($targetUser, $positions)) {
+            if (!BusinessEventUtil::userPositionIsValid($targetUser, $positions)) {
                 continue;
             }
 

@@ -19,7 +19,7 @@
                         </p>
                         @foreach($unites as $unit)
                             <div class="col-6 col-lg-3 col-sm-4">
-                                <div class="card-checked">
+                                <div class="card-checked px-3">
                                     <p class="text">
                                         {!! $unit['icon_code'] !!}
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
@@ -34,7 +34,19 @@
                         @endforeach
                     </div>
                 </div>
-                <x-section-role-selector :selectedRoles="$badge->assignment_conditions ?? []" :inputName="'assignment_conditions'"></x-section-role-selector>
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>در دسترس چه کاربرانی باشد؟</label>
+                        <select name="assignment_conditions[positions][]" multiple multiple class="assignment_conditions">
+                            @isset($badge)
+                                @foreach($badge->getAssignmentConditionsPositions() as $position)
+                                    <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
+                                @endforeach
+                            @endisset
+                        </select>
+                    </div>
+                </div>
+{{--                <x-section-role-selector :selectedRoles="$badge->assignment_conditions ?? []" :inputName="'assignment_conditions'"></x-section-role-selector>--}}
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2">
                     <button type="submit" class="btn-primary w-100">ذخیره
                         <i class="si-arrow-left-r"></i>
@@ -55,6 +67,31 @@
            } else {
                _this.parent().next('.equivalent_unit').attr('disabled', true)
            }
+        });
+
+        $(document).ready(function () {
+            $('.assignment_conditions').select2({
+                ajax: {
+                    url: '{{ route('hr.position.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.name_en,
+                                text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
         });
     </script>
 @endsection

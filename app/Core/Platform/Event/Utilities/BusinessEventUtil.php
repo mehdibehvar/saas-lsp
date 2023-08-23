@@ -121,7 +121,7 @@ class BusinessEventUtil
         return self::getConditions($event)['label'] ?? null;
     }
 
-    public static function UserPositionIsValid(User $user, array $positions): bool
+    public static function userPositionIsValid(User $user, array $positions): bool
     {
         return $positions && in_array($user->position?->name_en, $positions);
     }
