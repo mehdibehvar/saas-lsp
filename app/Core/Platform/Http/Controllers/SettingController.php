@@ -83,7 +83,7 @@ class SettingController extends Controller
             $param = $params->where('key', '=', $key)->first();
             if ($param->type->isFile()) {
                 $file = Attachment::createOrUpdate(json_decode($value, true), $key);
-                $value = $file->url ? Storage::url($file->url) : null;
+                $value = $file?->url ? Storage::url($file->url) : null;
             }
             $value = is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value;
             Setting::query()->where('key', $key)->update(['value' => $value]);
