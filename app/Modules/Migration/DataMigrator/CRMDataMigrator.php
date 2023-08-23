@@ -97,7 +97,7 @@ class CRMDataMigrator extends Command
             'current_state_id' => $action->current_workflow_state,
             'next_state_id' => $action->next_workflow_state,
 //            'refer_to_id' => $action->owner_id,
-//            'type' => $action,
+            'type' => 'followup',
             'channel' => $this->convertActionChannelType($action->type),
             'payload' => json_encode([]),
             'success_probability' => $action->satisfaction_rate,
