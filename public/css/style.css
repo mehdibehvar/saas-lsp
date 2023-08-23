@@ -13885,6 +13885,9 @@ a.badge-message:hover {
   scrollbar-width: thin;
   -webkit-transform: translateZ(0);
 }
+.board-list .simplebar-mask, .board-list .simplebar-offset {
+  top: -4px;
+}
 .board-list-card {
   border-radius: 8px;
   flex-shrink: 0;

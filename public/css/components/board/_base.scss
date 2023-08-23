@@ -95,6 +95,9 @@ $prefix: '.board';
             scrollbar-width: thin;
             -webkit-transform: translateZ(0);
         }
+        .simplebar-mask, .simplebar-offset{
+            top: -4px;
+        }
         &-card{
             border-radius: 8px;
             flex-shrink: 0;
