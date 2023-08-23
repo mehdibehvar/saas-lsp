@@ -15040,6 +15040,16 @@ a.badge-message:hover {
   --btn-color-hover: var(--btn-color-hover) !important;
   --btn-color-focus: var(--btn-color-hover) !important;
 }
+[class^=btn-].transparent-white, [class*=" btn-"].transparent-white, button.transparent-white, .btn.transparent-white {
+  --btn-bg: transparent !important;
+  --btn-bg-hover: white !important;
+  --btn-bg-focus: white !important;
+  --btn-border: transparent !important;
+  --btn-border-hover: var(--primary) !important;
+  --btn-border-focus: var(--primary) !important;
+  --btn-color-hover: var(--primary) !important;
+  --btn-color-focus: var(--primary) !important;
+}
 [class^=btn-] i.square, [class*=" btn-"] i.square, button i.square, .btn i.square {
   width: 28px;
   height: 28px;
@@ -15792,6 +15802,87 @@ a.badge-message:hover {
   --color-focus: var(--secondary-40);
   --bg-focus: var(--secondary-7);
   --border-focus: var(--secondary-20);
+}
+.card-enrollment {
+  background: var(--primary-3);
+  border-radius: calc(var(--base-gutter) * 0.5);
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--base-gutter) * 1.5);
+  gap: calc(var(--base-gutter) * 1.5);
+}
+.card-enrollment > .header {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: var(--base-gutter);
+}
+.card-enrollment > .header .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: calc(var(--base-gutter) * 0.5);
+  position: relative;
+  color: white;
+  background: var(--theme);
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.card-enrollment > .header .icon img {
+  width: 34px;
+}
+.card-enrollment > .header .text {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-enrollment > .header .text .title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 30px;
+  font-variation-settings: "dots" 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-enrollment > .header .text .subtitle {
+  font-size: 16px;
+  font-weight: 340;
+  line-height: 24px;
+  color: var(--secondary-60);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-enrollment > .progress-section {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+.card-enrollment > .progress-section .subtitle {
+  font-size: 14px;
+  font-weight: 340;
+  line-height: 24px;
+  color: var(--primary);
+}
+.card-enrollment > .footer {
+  display: -webkit-flex;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-enrollment > .footer .separator {
+  width: 1px;
+  height: 34px;
+  background: var(--secondary-7);
 }
 
 .tab-content:not(.active) {
@@ -20426,6 +20517,29 @@ tool-tip {
   }
   .card-info .item, .card-info .tab {
     padding: 14px 16px;
+  }
+  .card-enrollment {
+    padding: var(--base-gutter);
+    gap: var(--base-gutter);
+  }
+  .card-enrollment > .header .icon {
+    width: 44px;
+    height: 44px;
+  }
+  .card-enrollment > .header .icon img {
+    width: 24px;
+  }
+  .card-enrollment > .header .text {
+    gap: 0;
+  }
+  .card-enrollment > .header .text .title {
+    font-size: 16px;
+  }
+  .card-enrollment > .header .text .subtitle {
+    font-size: 13px;
+  }
+  .card-enrollment > .progress-section .subtitle {
+    font-size: 13px;
   }
   .list-row > .content .separator {
     font-size: 16px;
