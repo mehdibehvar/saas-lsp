@@ -13,7 +13,7 @@
                         <img src="{{ asset('img/widget-manager/crm-tasks.png') }}" alt="">
                         <span class="title">{{ $widget->title }}</span>
                         <div class="shape"></div>
-                        <div class="toggle-input-fake"></div>
+                        <div class="toggle-input"></div>
                     </div>
                 @endforeach
             </div>
