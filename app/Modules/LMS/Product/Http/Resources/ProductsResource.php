@@ -48,6 +48,7 @@ class ProductsResource extends JsonResource
             'enrollments_count' => $this->enrollments_count,
             'persona' => $this->personas_detail,
             'items_count' => $this->published_items_count,
+            'terms' => $this->terms,
         ];
     }
 
