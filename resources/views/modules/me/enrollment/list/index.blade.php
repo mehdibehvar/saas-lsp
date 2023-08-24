@@ -13,12 +13,14 @@
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m">
-                    @relativeInclude('partials._enrollment-item-new')
-                    @relativeInclude('partials._enrollment-item-new')
-                    @relativeInclude('partials._enrollment-item-new')
-                    @relativeInclude('partials._enrollment-item-new')
+{{--                    @relativeInclude('partials._enrollment-item-new')--}}
+{{--                    @relativeInclude('partials._enrollment-item-new')--}}
+{{--                    @relativeInclude('partials._enrollment-item-new')--}}
+{{--                    @relativeInclude('partials._enrollment-item-new')--}}
                     @foreach($enrollments as $enrollment)
-                        @relativeInclude('partials._enrollment-item-old')
+                        @relativeInclude('partials._enrollment-item-new')
+
+{{--                        @relativeInclude('partials._enrollment-item-old')--}}
                     @endforeach
                 </div>
             </div>

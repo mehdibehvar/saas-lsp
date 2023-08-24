@@ -71,8 +71,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="board-list-cards" id="a-1">
-                        @for($i=0;$i<=rand(1,3);$i++)
+                    <div class="board-list-cards" id="a-1" data-simplebar data-simplebar-direction='rtl'>
+                        @for($i=0;$i<=rand(1,30);$i++)
                             <div class="board-list-card">
                                 <span class="title">
                                         <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
@@ -182,7 +182,7 @@
 @endsection
 
 @section('modals')
-    <div class="modal show xl flex-column justify-content-start">
+    <div class="modal xl flex-column justify-content-start">
         <div data-jsc="tabs-modal" class="row justify-content-between align-items-stretch">
             <div class="col-xxl-2-5 col-lg-4">
                 @relativeInclude('partials.sidebar')
@@ -278,4 +278,5 @@
             document.getElementById("trash").innerHTML = "";
         }
     </script>
+    @include('Script::simplebar')
 @endsection
