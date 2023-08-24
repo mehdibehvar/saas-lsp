@@ -182,13 +182,19 @@ class ProductItem extends Model
     {
         if ($this->type == ProductItemType::Chapter) {
             $firstItemOfChapter = self::query()
+                ->where('product_id', $this->product_id)
                 ->where('parent_id', $this->id)
                 ->orderBy('order')
                 ->whereNotNull('published_at')
                 ->first();
 
             if (is_null($firstItemOfChapter)) {
-                return $this;
+                return self::query()
+                    ->where('product_id', $this->product_id)
+                    ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    ->orderBy('order')
+                    ->whereNotNull('published_at')
+                    ->first();
             }
             return $firstItemOfChapter;
         }
