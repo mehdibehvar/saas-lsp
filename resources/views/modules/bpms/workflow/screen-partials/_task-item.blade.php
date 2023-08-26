@@ -6,11 +6,11 @@
              alt="{{ $task->full_name }}">{{ $task->full_name }}</div>
     <div class="content">
         <small class="subtitle">{{ $task->getEntityTitle() }}</small>
-        <p class="paragraph">{{ $task->description ?? '' }}</p>
+        <p class="paragraph">{!! $task->description ?? '' !!}</p>
         <small class="subtitle fw-600">
             <div class="me-auto">
                 <div class="board-badge ps-1 fs-13 m-0">
-                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups->count() }}</span>
+                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
                     <i class="si-call-calling-r text-secondary-70 fs-12"></i>
                 </div>
                 <small
