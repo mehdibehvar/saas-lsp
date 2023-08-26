@@ -65,7 +65,7 @@ class CRMDataMigrator extends Command
             'state_id' => $this->convertWorkflowState($task->workflow_state_id),
             'user_id' => $task->user_id,
             'mobile' => $task->mobile,
-            'email' => $task->email,
+            'email' => trim($task->email),
             'full_name' => $task->full_name,
             'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status),
             'description' => $task->description,
