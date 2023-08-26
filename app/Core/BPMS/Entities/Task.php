@@ -83,6 +83,11 @@ class Task extends Model
         'must_done_at', 'finalized_at',
     ];
 
+    public function getUsernameAttribute()
+    {
+        return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
+    }
+
     public function getEntityTitle()
     {
         if (!$this->entity) {

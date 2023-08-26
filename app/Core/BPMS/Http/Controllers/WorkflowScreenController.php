@@ -39,9 +39,12 @@ class WorkflowScreenController
         $filterMap = [
             'today' => [now()->subDay()->startOfDay(), now()->addDay()->endOfDay()],
             'tomorrow' => [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
-            'delayed_to_a_week' => [now()->subWeek()->startOfDay(), now()],
-            'delayed_to_a_month' => [now()->subMonth()->startOfDay(), now()],
-            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfDay(), now()],
+            'current_week' => [now()->startOfWeek(), now()->endOfWeek()],
+            'next_week' => [now()->addWeek()->startOfWeek(), now()->addWeek()->endOfWeek()],
+            'next_month' => [now()->addMonth()->startOfMonth(), now()->addMonth()->endOfMonth()],
+            'delayed_to_a_week' => [now()->subWeek()->startOfDay(), now()->endOfDay()],
+            'delayed_to_a_month' => [now()->subMonth()->startOfDay(), now()->endOfDay()],
+            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfDay(), now()->endOfDay()],
         ];
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)
@@ -80,7 +83,11 @@ class WorkflowScreenController
                             });
                         })
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
-                            $query->where('full_name', 'LIKE', "%$searchKey%")
+                            $query
+                                ->where('user_id', '=', $searchKey)
+                                ->orWhere('email', 'LIKE', "%$searchKey%")
+                                ->orWhere('mobile', 'LIKE', "%$searchKey%")
+                                ->orWhere('full_name', 'LIKE', "%$searchKey%")
                                 ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
                                     $query->where('display_name', 'LIKE', "%$searchKey%");
                                 });

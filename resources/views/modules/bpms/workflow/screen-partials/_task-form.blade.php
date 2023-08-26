@@ -20,7 +20,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>نام</label>
-            <input type="text" name="full_name" value="{{ $user->display_name ?? ($task->full_name ?? '') }}">
+            <input type="text" name="full_name" value="{{ $user->display_name ?? ($task->username ?? '') }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">

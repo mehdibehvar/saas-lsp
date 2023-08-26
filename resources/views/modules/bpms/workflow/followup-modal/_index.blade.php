@@ -50,7 +50,7 @@
 
     $(document).ready(function () {
         const generateCouponCode = () => {
-            let name = '{{ $task->user->display_name ?? $task->full_name }}',
+            let name = '{{ $task->username }}',
                 map = {
                     'ا': 'a',
                     'آ': 'a',
@@ -58,13 +58,12 @@
                     'پ': 'p',
                     'ت': 't',
                     'ث': 's',
-                    'ح': 'h',
                     'ج': 'j',
                     'چ': 'ch',
+                    'ح': 'h',
                     'خ': 'kh',
                     'د': 'd',
                     'ذ': 'z',
-                    'ض': 'z',
                     'ر': 'r',
                     'ز': 'z',
                     'ژ': 'zh',
@@ -72,11 +71,13 @@
                     'ش': 'sh',
                     'ص': 's',
                     'ض': 'z',
+                    'ض': 'z',
                     'ط': 't',
                     'ظ': 'z',
                     'ع': 'a',
                     'غ': 'gh',
                     'ف': 'f',
+                    'ق': 'gh',
                     'ک': 'k',
                     'گ': 'g',
                     'ل': 'l',
@@ -90,14 +91,20 @@
                 i = 0,
                 fName = '';
 
-            name = name.split(' ')[0]
+            // dash, underline, space, half space, ـ
+            name = name.split(/[-,_, ,‌,ـ]/)[0]
             // name = name.replace(' ', '')
             for (i; i < name.length; i++) {
                 if (i != 0 && name[i] == 'و') {
                     fName += 'o';
                     continue;
                 }
+
                 if (name[i] != undefined) {
+                    if(map[name[i]] == undefined) {
+                        fName += name[i];
+                        continue;
+                    }
                     fName += map[name[i]];
                 }
             }

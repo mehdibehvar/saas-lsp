@@ -40,7 +40,7 @@
                     </div>
                 @endforeach
             @else
-                <p>خریدی یافت نشد.</p>
+                <p class="px-4">خریدی یافت نشد.</p>
             @endif
         </div>
 
