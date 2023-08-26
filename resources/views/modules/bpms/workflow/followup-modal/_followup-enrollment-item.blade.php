@@ -13,10 +13,10 @@
             <img src="{{ $followup->entity->icon }}" class="separator"
                  alt="{{ $followup->entity->title ?? $followup->entity->name_fa }}">
             <div class="list-col xl">
-                <p class="subtitle fa-number">{{ $followup->user->display_name }}
-                    در {{ verta($followup->created_at)->format('%d %B Y') }} با پرداخت
+                <p class="subtitle fa-number">
+                    در {{ verta($followup->created_at)->format('%d %B Y') }} با
                     مبلغ {{ number_format($followup->pay_amount) }} تومان
-                    محصول {{ $followup->entity->title ?? $followup->entity->name_fa }} را خریداری کرد.</p>
+                    محصول {{ $followup->entity->title ?? $followup->entity->name_fa }} را خرید.</p>
             </div>
         </div>
         <span class="sm subtitle fa-number"
