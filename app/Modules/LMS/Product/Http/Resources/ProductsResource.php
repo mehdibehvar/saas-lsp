@@ -13,7 +13,7 @@ class ProductsResource extends JsonResource
         return [
             'id' => $this->id,
             'type' => $this->type,
-            'type_in_persian' => $this->type->toPersian(),
+            'type_in_persian' => $this->type?->toPersian(),
             'supertype' => $this->supertype,
             'age_range' => $this->age_range,
             'support_type' => $this->support_type,
