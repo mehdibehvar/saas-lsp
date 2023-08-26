@@ -50,7 +50,7 @@
 
     $(document).ready(function () {
         const generateCouponCode = () => {
-            let name = 'علی',
+            let name = '{{ $task->user->display_name ?? $task->full_name }}',
                 map = {
                     'ا': 'a',
                     'آ': 'a',

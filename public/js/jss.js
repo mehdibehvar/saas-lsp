@@ -386,31 +386,33 @@ $(document).ready(function ($) {
         let form = $('.exists-number-format'),
             input = form.find('.number-format');
 
-        toNumberFormat(input);
+        if (input.length > 0) {
+            toNumberFormat(input);
 
-        input.on('keyup', function (event) {
-            // When user select text in the document, also abort.
-            let selection = window.getSelection().toString();
-            if (selection !== '') {
-                return;
-            }
+            input.on('keyup', function (event) {
+                // When user select text in the document, also abort.
+                let selection = window.getSelection().toString();
+                if (selection !== '') {
+                    return;
+                }
 
-            // When the arrow keys are pressed, abort.
-            if ($.inArray(event.keyCode, [38, 40, 37, 39]) !== -1) {
-                return;
-            }
+                // When the arrow keys are pressed, abort.
+                if ($.inArray(event.keyCode, [38, 40, 37, 39]) !== -1) {
+                    return;
+                }
 
-            toNumberFormat($(this), event);
-        });
+                toNumberFormat($(this), event);
+            });
 
-        form.on("submit", function () {
+            form.on("submit", function () {
 
-            let input = $(this).find('.number-format'),
-                int = input.val().replace(/[^\d.]/g, '');
+                let input = $(this).find('.number-format'),
+                    int = input.val().replace(/[^\d.]/g, '');
 
-            input.val(parseInt(int));
+                input.val(parseInt(int));
 
-        });
+            });
+        }
 
     });
 
