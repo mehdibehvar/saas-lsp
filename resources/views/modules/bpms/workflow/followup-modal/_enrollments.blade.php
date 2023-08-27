@@ -25,8 +25,8 @@
                                 </div>
                                 <div class="list-col">
                                     {{--<small class="subtitle">seo:google</small>--}}
-                                    <small class="title">پیشرفت</small>
-                                    <span class="subtitle fa-number">{{ $enrollment->entity->userProgress($task->user->id) }}% (3 از ۷ جلسه)</span>
+{{--                                    <small class="title">پیشرفت</small>--}}
+{{--                                    <span class="subtitle fa-number">{{ $enrollment->entity->userProgress($task->user->id) }}% (3 از ۷ جلسه)</span>--}}
                                 </div>
                                 <div class="list-col">
                                     {{--<small class="subtitle">seo:google</small>--}}
@@ -40,7 +40,7 @@
                     </div>
                 @endforeach
             @else
-                <p>خریدی یافت نشد.</p>
+                <p class="px-4">خریدی یافت نشد.</p>
             @endif
         </div>
 

@@ -2,15 +2,15 @@
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>
     <div class="title">
         <img class="avatar"
-             src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
-             alt="{{ $task->full_name }}">{{ $task->full_name }}</div>
+             src="{{ $task->user ? $task->user->avatar : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
+             alt="{{ $task->username }}">{{ $task->username }}</div>
     <div class="content">
         <small class="subtitle">{{ $task->getEntityTitle() }}</small>
-        <p class="paragraph">{{ $task->description ?? '' }}</p>
+        <p class="paragraph">{!! $task->description ?? '' !!}</p>
         <small class="subtitle fw-600">
             <div class="me-auto">
                 <div class="board-badge ps-1 fs-13 m-0">
-                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups->count() }}</span>
+                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
                     <i class="si-call-calling-r text-secondary-70 fs-12"></i>
                 </div>
                 <small
@@ -25,7 +25,7 @@
             @if($task->next_followup_date > now())
                 <span>{{ $task->next_followup_date->diffForHumans() }}</span>
             @else
-                <span class="text-danger">{{ $task->next_followup_date->diffForHumans() }}</span>
+                <span class="text-danger">{{ $task?->next_followup_date?->diffForHumans() ?? '' }}</span>
             @endif
         </div>
     </small>

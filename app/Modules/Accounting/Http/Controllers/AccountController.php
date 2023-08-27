@@ -2,6 +2,7 @@
 
 namespace App\Modules\Accounting\Http\Controllers;
 
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -109,8 +110,15 @@ class AccountController
         } catch (Exception $e) {
             return WebResponse::redirectFailed('accounting.account.list', 'فایل ارسالی معتبر نمی باشد.');
         }
+        $platformOwnerUser = User::query()
+            ->whereHas('employee', function (Builder $query) {
+                $query->whereHas('position', function (Builder $query) {
+                    $query->where('name_en', '=', 'platform_owner');
+                });
+            })->first();
         $isOldVersion = false;
-        $accounts = collect($accounts)->map(function ($account) use (&$isOldVersion) {
+        $accounts = collect($accounts)->map(function ($account) use (&$isOldVersion, $platformOwnerUser) {
+            $account['created_by'] = $platformOwnerUser->getKey();
             if (array_key_exists('deleted_at', $account)) {
                 unset($account['deleted_at']);
             }

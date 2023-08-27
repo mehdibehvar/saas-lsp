@@ -96,7 +96,7 @@ class Topic extends Model implements HasAttachmentContract
     {
         $uri = '';
         $firstCommunity = $this->community;
-        $uri .= sprintf("/%s/", $firstCommunity->slug);
+        $uri .= sprintf("/%s/", $firstCommunity?->slug);
 
 //        if (!is_null($firstCommunity->parent)) {
 //            $uri = sprintf("/%s/", $firstCommunity->parent->slug);

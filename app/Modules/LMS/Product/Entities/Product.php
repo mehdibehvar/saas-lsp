@@ -9,6 +9,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -712,6 +713,29 @@ class Product extends Model
         return collect($teachers)->pluck('share')->toArray();
     }
 
+    public function getChaptersCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->count();
+    }
+
+    public function getItemsCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at')
+            ->count();
+    }
+
+    public function getAttachmentDurationSumAttribute()
+    {
+        return (json_decode($this->meta ?? '', true) ?? [] )['attachment_duration_sum'] ?? 0;
+    }
+
     /*Relations*/
     public function scopeFunctional(Builder $query): void
     {
@@ -738,7 +762,7 @@ class Product extends Model
         return $this->items()->whereNotNull('published_at');
     }
 
-    public function terms()
+    public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }

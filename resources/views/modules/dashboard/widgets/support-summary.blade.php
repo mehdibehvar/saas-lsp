@@ -23,7 +23,8 @@
                         <div class="list-col full">
                             <span class="title md">{{ FAKER('question') }}</span>
                             <small class="subtitle">
-                                <img class="avatar sm d-none d-sm-inline" title="{{ FAKER('full_name') }}" src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
+                                <img class="avatar sm d-none d-sm-inline" title="{{ FAKER('full_name') }}"
+                                     src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
                                 {{ FAKER('full_name') }}
                             </small>
                         </div>
@@ -55,7 +56,8 @@
                         <div class="list-col full">
                             <span class="title md">{{ FAKER('question') }}</span>
                             <small class="subtitle">
-                                <img class="avatar sm d-none d-sm-inline" title="{{ FAKER('full_name') }}" src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
+                                <img class="avatar sm d-none d-sm-inline" title="{{ FAKER('full_name') }}"
+                                     src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
                                 {{ FAKER('full_name') }}
                             </small>
                         </div>
@@ -77,27 +79,24 @@
     <div class="tab-content">
         @for($i=0;$i<=7;$i++)
                 <?php
-                $rate = rand(1,5);
+                $rate = rand(1, 5);
                 $icon = '';
-                if($rate == 1){
+                if ($rate == 1) {
                     $icon = '<i class="icon si-emotion-happy text-success-70"></i>';
-                }
-                else if($rate == 2){
+                } else if ($rate == 2) {
                     $icon = '<i class="icon si-emotion-neutral text-danger-70"></i>';
-                }
-                else if($rate == 3){
+                } else if ($rate == 3) {
                     $icon = '<i class="icon si-emotion-sad text-warning-70"></i>';
-                }
-                else if($rate == 4){
+                } else if ($rate == 4) {
                     $icon = '<i class="icon si-emotion-smile text-primary-70"></i>';
-                }
-                else if($rate == 5){
+                } else if ($rate == 5) {
                     $icon = '<i class="icon si-emotion-smile text-secondary-70"></i>';
                 }
                 ?>
             <a href="http://lsp.mg/support/topic/1/screen" class="list-row">
                 <div class="content">
-                    <img class="avatar lg" title="{{ FAKER('full_name') }}" src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
+                    <img class="avatar lg" title="{{ FAKER('full_name') }}"
+                         src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}">
                     <div class="scrollable">
                         <div class="list-col full">
                             <span class="title md">{{ FAKER('full_name') }}</span>
@@ -114,27 +113,25 @@
     <div class="tab-content">
         @for($i=0;$i<=7;$i++)
                 <?php
-                $rate = rand(1,5);
+                $rate = rand(1, 5);
                 $icon = '';
-                if($rate == 1){
+                if ($rate == 1) {
                     $icon = '<i class="si-emotion-happy fs-30 text-success-70"></i>';
-                }
-                else if($rate == 2){
+                } else if ($rate == 2) {
                     $icon = '<i class="si-emotion-neutral fs-30 text-danger-70"></i>';
-                }
-                else if($rate == 3){
+                } else if ($rate == 3) {
                     $icon = '<i class="si-emotion-sad fs-30 text-warning-70"></i>';
-                }
-                else if($rate == 4){
+                } else if ($rate == 4) {
                     $icon = '<i class="si-emotion-smile fs-30 text-primary-70"></i>';
-                }
-                else if($rate == 5){
+                } else if ($rate == 5) {
                     $icon = '<i class="si-emotion-smile fs-30 text-secondary-70"></i>';
                 }
                 ?>
             <div class="col-lg-3">
                 <div class="list-row mb-0 h-100">
-                    <div class="content flex-column justify-content-center align-items-center text-center h-100" style="gap: calc(var(--base-gutter) / 2)">
+                    <div
+                        class="content flex-column justify-content-center align-items-center text-center h-100"
+                        style="gap: calc(var(--base-gutter) / 2)">
                         <img class="avatar lg" src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}"
                              alt="{{ FAKER('full_name') }}">
                         <span class="t-title">{{ FAKER('full_name') }}</span>

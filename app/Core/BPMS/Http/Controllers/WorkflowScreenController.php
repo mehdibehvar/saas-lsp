@@ -35,22 +35,65 @@ class WorkflowScreenController
     {
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
+        $filter = $request->get('filter');
+        $filterMap = [
+            'today' => [now()->subDay()->startOfDay(), now()->addDay()->endOfDay()],
+            'tomorrow' => [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
+            'current_week' => [now()->startOfWeek(), now()->endOfWeek()],
+            'next_week' => [now()->addWeek()->startOfWeek(), now()->addWeek()->endOfWeek()],
+            'next_month' => [now()->addMonth()->startOfMonth(), now()->addMonth()->endOfMonth()],
+            'delayed_to_a_week' => [now()->subWeek()->startOfDay(), now()->endOfDay()],
+            'delayed_to_a_month' => [now()->subMonth()->startOfDay(), now()->endOfDay()],
+            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfDay(), now()->endOfDay()],
+        ];
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)
             ->select('name_fa', 'id')->pluck('name_fa', 'id')
             ->toArray();
-        $workflow->load([
-            'states.tasks.followups', 'states.tasks.owner',
-            'variables', 'states', 'states.tasks.user',
-            'states.tasks.entity', 'states.tasks' => function ($query) use ($searchKey) {
-                $query->when($searchKey, function (Builder $query) use ($searchKey) {
-                    $query->where('full_name', 'LIKE', "%$searchKey%")
-                        ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
-                            $query->where('display_name', 'LIKE', "%$searchKey%");
+        $workflow
+            ->loadCount([
+                'tasks' => function ($query) use ($searchKey, $filterMap, $filter) {
+                    $query
+                        ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
+                        ->when(str_contains($filter, 'delayed'), function (Builder $query) {
+                            $query->where(function (Builder $query) {
+                                $query->whereDate('next_followup_date', '<', now())
+                                    ->orWhereNull('next_followup_date');
+                            });
+                        })
+                        ->when($searchKey, function (Builder $query) use ($searchKey) {
+                            $query->where('full_name', 'LIKE', "%$searchKey%")
+                                ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
+                                    $query->where('display_name', 'LIKE', "%$searchKey%");
+                                });
                         });
-                });
-            },
-        ]);
+                }
+            ])
+            ->load([
+                'variables', 'states', 'states.tasks.user',
+                'states.tasks.entity', 'states.tasks.owner',
+                'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter) {
+                    $query
+                        ->withCount('followups')
+                        ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
+                        ->when(str_contains($filter, 'delayed'), function (Builder $query) {
+                            $query->where(function (Builder $query) {
+                                $query->whereDate('next_followup_date', '<', now())
+                                    ->orWhereNull('next_followup_date');
+                            });
+                        })
+                        ->when($searchKey, function (Builder $query) use ($searchKey) {
+                            $query
+                                ->where('user_id', '=', $searchKey)
+                                ->orWhere('email', 'LIKE', "%$searchKey%")
+                                ->orWhere('mobile', 'LIKE', "%$searchKey%")
+                                ->orWhere('full_name', 'LIKE', "%$searchKey%")
+                                ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
+                                    $query->where('display_name', 'LIKE', "%$searchKey%");
+                                });
+                        });
+                },
+            ]);
 
         return WebResponse::view(
             'modules.bpms.workflow.screen',
@@ -73,18 +116,18 @@ class WorkflowScreenController
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query->where('mobile', '=', $task->mobile)
-                    ->orWhere('email', '=', $task->email)
-                    ->orWhere('user_id', '=', $task->user_id);
+                    ->where('email', '=', $task->email)
+                    ->where('user_id', '=', $task->user_id);
             })
             ->orderByDesc('created_at')
             ->get();
 
-        $taskEnrollments = $task->user->enrollments
+        $taskEnrollments = $task->user?->enrollments
             ->where('entity_type', '=', $task->entity_type)
             ->where('entity_id', '=', $task->entity_id);
         $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($taskEnrollments);
 
-        $otherEnrollments = $task->user->enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
+        $otherEnrollments = $task->user?->enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
         $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
 
         $notices = Followup::query()
@@ -100,7 +143,7 @@ class WorkflowScreenController
 
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
-            ->where('source', '=', 'task:'.$task->id)
+            ->where('source', '=', "task:$task->id")
             ->latest()
             ->get();
 

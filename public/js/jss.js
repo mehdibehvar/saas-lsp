@@ -1,6 +1,7 @@
 $ = window.jQuery || window.$
 
 $(document).ready(function ($) {
+    "use strict";
 
     // $('.toPersianDigit').val().toPersianDigit();
     $('.en-number').each(function (index, elm) {
@@ -379,6 +380,42 @@ $(document).ready(function ($) {
     $(document).on('click', '.reload-coupon-code', function () {
         $(this).parent().parent().find('input[name=label]').val(generateRandomString(8))
     });
+
+    $(function () {
+
+        let form = $('.exists-number-format'),
+            input = form.find('.number-format');
+
+        if (input.length > 0) {
+            toNumberFormat(input);
+
+            input.on('keyup', function (event) {
+                // When user select text in the document, also abort.
+                let selection = window.getSelection().toString();
+                if (selection !== '') {
+                    return;
+                }
+
+                // When the arrow keys are pressed, abort.
+                if ($.inArray(event.keyCode, [38, 40, 37, 39]) !== -1) {
+                    return;
+                }
+
+                toNumberFormat($(this), event);
+            });
+
+            form.on("submit", function () {
+
+                let input = $(this).find('.number-format'),
+                    int = input.val().replace(/[^\d.]/g, '');
+
+                input.val(parseInt(int));
+
+            });
+        }
+
+    });
+
 });
 
 class AjaxForm {
@@ -873,6 +910,17 @@ const updateOtpInput = function () {
             otpInput.val(otpInput.val() + elm.value)
         }
     })
+}
+
+const toNumberFormat = function (elm) {
+    // Get the value.
+    let input = elm.val();
+    input = input.replace(/[\D\s\._\-]+/g, "");
+    input = input ? parseInt(input, 10) : 'a';
+
+    elm.val(function () {
+        return (input === 'a') ? "" : input.toLocaleString('en-US');
+    });
 }
 
 function generateRandomString(length, justLowerCase = false) {

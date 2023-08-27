@@ -61,7 +61,8 @@
 
 @section('footer')
     <div class="sticky-action">
-        <button class="action-btn btn-white btn-circle si-filter-2 m-0" onclick="toggleClass(this, '.sticky-action','show')"></button>
+        <button class="action-btn btn-white btn-circle si-filter-2 m-0"
+                onclick="toggleClass(this, '.sticky-action','show')"></button>
         <div class="action-content card">
             <div class="card-info">
                 <div class="tab active">

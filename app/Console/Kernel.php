@@ -6,6 +6,7 @@ use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
+use App\Modules\Migration\DataMigrator\CRMDataMigrator;
 use App\Modules\Migration\DataMigrator\FAQDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
 use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
@@ -18,6 +19,7 @@ use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\Support\Listeners\CloseOldTopics;
+use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBabakPostDataMigrator;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -36,7 +38,8 @@ class Kernel extends ConsoleKernel
         ProductItemCommentDataMigrator::class,
         TopicAndReplyDataMigrator::class,
         FAQDataMigrator::class,
-        \App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator::class,
+        CRMDataMigrator::class,
+        ShahreBabakPostDataMigrator::class,
         SumProductItemAttachmentsDataMigrator::class,
         UserItemsDataMigrator::class,
         GatherAllProductItemTimeDuration::class,

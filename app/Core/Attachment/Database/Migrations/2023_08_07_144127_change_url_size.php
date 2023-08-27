@@ -25,7 +25,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('core_attachments', function (Blueprint $table) {
-            $table->string('url', 100)->nullable();
+            $table->string('url', 100)->nullable()->change();
         });
     }
 };

@@ -20,7 +20,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>نام</label>
-            <input type="text" name="full_name" value="{{ $user->display_name ?? ($task->full_name ?? '') }}">
+            <input type="text" name="full_name" value="{{ $user->display_name ?? ($task->username ?? '') }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">
@@ -90,7 +90,7 @@
             <select name="priority" class="select2">
                 @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
                     <option
-                        {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority) == $case ? 'selected' : '' }}
+                        {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
                         value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                 @endforeach
             </select>
