@@ -7,6 +7,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -61,7 +62,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property FunnelMeta $funnel_meta
  * @property Badge $badges
  * @property UserAnswers $user_answer
- * @property \App\Core\User\Entities\Casts\PersonaMatch $persona_match
+ * @property PersonaMatch $persona_match
  * @property int $wallet_balance
  * @property string $gender
  * @property Carbon $birth_date
