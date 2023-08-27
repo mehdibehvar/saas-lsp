@@ -42,6 +42,7 @@ class Widget extends Model
         'allowed_roles' => 'array',
         'allowed_users' => 'array',
         'required_modules' => 'array',
+        'payload' => 'array',
         'is_active' => 'boolean',
     ];
 

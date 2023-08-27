@@ -10,7 +10,7 @@
                         <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
                                class="switch cursor-pointer" {{ $widget->is_active ? 'checked' : '' }}>
 {{--                        <i class="icon {{ FAKER('icon') }}"></i>--}}
-                        <img src="{{ asset('img/widget-manager/crm-tasks.png') }}" alt="">
+                        <img src="{{ $widget->payload['thumbnail'] }}" alt="">
                         <span class="title">{{ $widget->title }}</span>
                         <div class="shape"></div>
                         <div class="toggle-input"></div>
