@@ -2,11 +2,9 @@
 
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
-use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
-
 
 if (!function_exists('user_has_position')) {
     function user_has_position(string $positionName, \App\Core\User\Entities\User $user = null)
@@ -69,7 +67,6 @@ if (!function_exists('convert_seconds_to_persian_time')) {
         return \App\Core\General\Utilities\Lang::toPersian($time);
     }
 }
-
 
 if (!function_exists('convert_seconds_to_hour')) {
     function convert_seconds_to_hour($seconds)
@@ -979,4 +976,3 @@ if (!function_exists('deserializeKeyValue')) {
         return KeyValueHelper::deserialize($str);
     }
 }
-

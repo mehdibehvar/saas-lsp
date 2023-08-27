@@ -7,10 +7,10 @@
                 <div class="text">
                     <span class="title fa-number">امروز، {{ verta()->format('l %d %B') }}</span>
                     <div class="subtitle">
-                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>
-                        <span class="fa-number">{{ $paymentStats['paymentsCountToday'] }} خرید</span>
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>،
+                        <span class="fa-number"> {{ $paymentStats['paymentsCountToday'] }} خرید</span>،
                         <span
-                            class="fa-number">{{ round($paymentStats['paymentsAmountToday'] / 1000, 1) }} میلیون تومان</span>
+                            class="fa-number"> {{ round($paymentStats['paymentsAmountToday'] / 1000000, 1) }} میلیون تومان</span>
                     </div>
                 </div>
             </div>
@@ -22,9 +22,9 @@
                 <div class="text">
                     <span class="title">ماه جاری، {{ verta()->format('%B') }}</span>
                     <div class="subtitle">
-                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentMonth'] }} کاربر</span>
-                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentMonth'] }} خرید</span>
-                        <span class="fa-number">{{ round($paymentStats['paymentsAmountCurrentMonth'] / 1000, 1) }} میلیون تومان</span>
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentMonth'] }} کاربر</span>،
+                        <span class="fa-number"> {{ $paymentStats['paymentsCountCurrentMonth'] }} خرید</span>،
+                        <span class="fa-number"> {{ round($paymentStats['paymentsAmountCurrentMonth'] / 1000000, 1) }} میلیون تومان</span>
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                     <div class="subtitle">
                         <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentYear'] }} کاربر</span>
                         <span class="fa-number">{{ $paymentStats['paymentsCountCurrentYear'] }} خرید</span>
-                        <span class="fa-number">{{ round($paymentStats['paymentsAmountCurrentYear'] / 1000, 1) }} میلیون تومان</span>
+                        <span class="fa-number">{{ round($paymentStats['paymentsAmountCurrentYear'] / 1000000, 1) }} میلیون تومان</span>
                     </div>
                 </div>
             </div>

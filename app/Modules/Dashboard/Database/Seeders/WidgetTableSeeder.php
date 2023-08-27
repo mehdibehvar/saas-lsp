@@ -51,6 +51,16 @@ class WidgetTableSeeder extends Seeder
 
         Widget::query()->where('slug', '=', 'hlms-user-courses')->delete();
 
+        Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [
+            'title' => 'آخرین مشاهدات آموزشی',
+            'allowed_roles' => [],
+            'allowed_users' => [],
+            'required_modules' => [],
+            'order' => 2,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => asset('img/widget-manager/lms-user-course.jpeg')],
+        ]);
+
         Widget::query()->updateOrCreate(['slug' => 'support-summary'], [
             'title' => 'آخرین تیکت های پشتیبانی',
             'allowed_roles' => [],
@@ -126,7 +136,7 @@ class WidgetTableSeeder extends Seeder
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'support-stats'], [
-            'title' => 'تاپیک‌های پشتیبانی',
+            'title' => 'آمار پشتیبانی',
             'allowed_roles' => ['platform_owner', 'marketing_manager', 'manager', 'support_manager'],
             'allowed_users' => [],
             'required_modules' => ['support'],
@@ -143,16 +153,6 @@ class WidgetTableSeeder extends Seeder
             'order' => 10,
             'is_active' => 0,
             'payload' => ['thumbnail' => asset('img/widget-manager/hlms-stats.webp')],
-        ]);
-
-        Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [
-            'title' => 'آخرین مشاهدات آموزشی',
-            'allowed_roles' => [],
-            'allowed_users' => [],
-            'required_modules' => [],
-            'order' => 11,
-            'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/lms-user-course.jpeg')],
         ]);
     }
 }
