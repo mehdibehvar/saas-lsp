@@ -12,7 +12,7 @@ class WidgetManager extends Component
     public function render()
     {
         $widgets = Widget::query()
-            ->allowedRoles(UserService::user())
+            ->userHaveAccess(UserService::user())
             ->orderBy('order')
             ->get();
         $widgets = Widget::checkRequiredModules($widgets);

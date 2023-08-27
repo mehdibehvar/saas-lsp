@@ -12,7 +12,7 @@ class DashboardController extends Controller
     public function index()
     {
         $widgets = Widget::query()
-            ->allowedRoles(UserService::user())
+            ->userHaveAccess(UserService::user())
             ->where('is_active', '=', true)
             ->orderBy('order')
             ->get();
