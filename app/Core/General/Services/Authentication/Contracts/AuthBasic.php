@@ -15,17 +15,17 @@ abstract class AuthBasic
 {
     const UserInputCookieName = 'user-authentication-input';
     const AuthTokenCookieName = 'token';
-    const UserInputExpirationTimeForCookie = 7200; // Two minute
-    const AuthTokenCookieExpirationTime = 604800; // One week
+    const UserInputExpirationTimeForCookie = 43200; // minutes = one month
+    const AuthTokenCookieExpirationTime = 43200; // minutes = one month
 
     public static function userInputExpirationTimeForCookie()
     {
-        return time() + static::UserInputExpirationTimeForCookie;
+        return now()->addMinutes(self::UserInputExpirationTimeForCookie)->unix();
     }
 
     public static function authTokenCookieExpirationTime()
     {
-        return time() + static::AuthTokenCookieExpirationTime;
+        return now()->addMinutes(self::AuthTokenCookieExpirationTime)->unix();
     }
 
     abstract public function login(Request $request): Response;
@@ -62,7 +62,7 @@ abstract class AuthBasic
             if ($request->is('api/*')) {
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
-            Auth::loginUsingId($user->id);
+            Auth::loginUsingId($user->id, true);
             setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
