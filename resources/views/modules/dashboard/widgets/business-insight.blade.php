@@ -5,10 +5,13 @@
                  style="--color-active: var(--primary)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">امروز، چهارشنبه ۱۰ خرداد</span>
-                    <span class="subtitle">
-                                    {{ '۲۵ کاربر'.'، '.'۲۰ خرید'.'، '.'۳,۵ میلیون تومان' }}
-                                </span>
+                    <span class="title fa-number">امروز، {{ verta()->format('l %d %B') }}</span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>
+                        <span class="fa-number">{{ $paymentStats['paymentsCountToday'] }} خرید</span>
+                        <span
+                            class="fa-number">{{ round($paymentStats['paymentsAmountToday'] / 1000, 1) }} میلیون تومان</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -17,10 +20,12 @@
                  style="--color-active: var(--warning)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">ماه جاری، خرداد</span>
-                    <span class="subtitle">
-                                    {{ '۲۹۷ کاربر'.'، '.'۳۴۸ خرید'.'، '.'۱۷۶ میلیون تومان' }}
-                                </span>
+                    <span class="title">ماه جاری، {{ verta()->format('%B') }}</span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentMonth'] }} کاربر</span>
+                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentMonth'] }} خرید</span>
+                        <span class="fa-number">{{ round($paymentStats['paymentsAmountCurrentMonth'] / 1000, 1) }} میلیون تومان</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -29,10 +34,12 @@
                  style="--color-active: var(--success)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">سال جاری،۱۴۰۳ </span>
-                    <span class="subtitle">
-                                    {{ '۴۰۵۶ کاربر'.'، '.'۴۱۹۰ خرید'.'، '.'۹۷۰ میلیون تومان' }}
-                                </span>
+                    <span class="title fa-number">سال جاری،{{ verta()->format('Y') }} </span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentYear'] }} کاربر</span>
+                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentYear'] }} خرید</span>
+                        <span class="fa-number">{{ round($paymentStats['paymentsAmountCurrentYear'] / 1000, 1) }} میلیون تومان</span>
+                    </div>
                 </div>
             </div>
         </div>
