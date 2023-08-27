@@ -68,19 +68,6 @@ if (!function_exists('convert_seconds_to_persian_time')) {
     }
 }
 
-if (!function_exists('convert_seconds_to_hour')) {
-    function convert_seconds_to_hour($seconds)
-    {
-        $hours = floor($seconds / 3600);
-
-        if($hours <= 0){
-            $hours = 1;
-        }
-
-        return \App\Core\General\Utilities\Lang::toPersian($hours);
-    }
-}
-
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
     {

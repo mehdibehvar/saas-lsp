@@ -1,10 +1,11 @@
-<div class="modal xl" id="widget-manager">
-    <form class="card" action="{{ route('dashboard.widget.manage') }}" method="post"
-          data-jsc="ajax-form" data-after-success="refresh">
-        @csrf
-        <div class="header bg-transparent">داشبوردهای مدیریتی موجود</div>
-        <div class="gap-0">
-            <div class="card-grid-activable">
+<div class="modal sm" id="widget-manager">
+    <div class="card">
+        <div class="header"><i class="si-plus-square"></i>افزودن بخش</div>
+        <div class="content p-0 gap-0">
+            <form action="{{ route('dashboard.widget.manage') }}" method="post"
+                  data-jsc="ajax-form" data-after-success="refresh">
+                @csrf
+
                 @foreach($widgets as $widget)
                     <div>
                         <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
