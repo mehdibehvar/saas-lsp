@@ -51,7 +51,7 @@ class AuthenticationController extends Controller
             if ($request->is('api/*')) {
                 return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['token' => $token->plainTextToken]);
             }
-            Auth::loginUsingId($user->id);
+            Auth::loginUsingId($user->id, true);
             setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
         } catch (UserApplicationException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
