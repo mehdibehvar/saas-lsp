@@ -129,7 +129,12 @@ class TopicController
 
         event(new TopicCreated($topic, $user));
 
-        return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
+        return JsonResponse::success('تاپیک با موفقیت ذخیره شد', [
+            'id' => $topic->id,
+            'title' => $topic->title,
+            'slug' => $topic->slug,
+            'community' => $topic->community,
+        ]);
     }
 
     public function delete(Topic $topic)
