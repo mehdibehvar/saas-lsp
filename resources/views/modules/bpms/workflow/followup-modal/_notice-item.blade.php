@@ -13,7 +13,7 @@
             <div class="list-col lg">
                 <p class="subtitle">{{ $notice->payload['content'] }}</p>
             </div>
-            <div class="list-col">{{ verta($notice->created_at)->format('%d %B Y') }}</div>
+            <div class="list-col">{{ nice_date($notice->created_at) }}</div>
         </div>
     </div>
 </div>

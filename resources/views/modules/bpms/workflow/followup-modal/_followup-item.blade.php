@@ -16,7 +16,7 @@
                 <p class="subtitle">{!! $followup->getContent() !!}</p>
             </div>
         </div>
-        <span class="sm subtitle fa-number" data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">
+        <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($followup->created_at) }}">
             {{ $followup->created_at->diffForHumans() }}
         </span>
         @if($followup->success_probability)

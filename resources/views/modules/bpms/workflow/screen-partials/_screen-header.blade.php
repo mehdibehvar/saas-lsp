@@ -42,7 +42,7 @@
 <div class="col-lg-6 col-md-4 col-sm-2 align-items-center d-flex justify-content-end gap-5 pe-0">
     <div class="text-secondary-50 d-none d-lg-flex">
         <span>امروز،</span>
-        <span class="fa-number">{{ verta()->format('%d %B') }}</span>
+        <span class="fa-number">{{ nice_date(now()) }}</span>
         (<span class="text-secondary fa-number">{{ $workflow->tasks_count }} تسک</span>)
     </div>
     <button class="sm btn-primary left w-100 w-sm-fit mb-2 mt-3 m-sm-0" data-jsc="modal#create_task">

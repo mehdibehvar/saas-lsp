@@ -63,7 +63,7 @@ class SurveyController extends Controller
                         ->addMinutes($survey->result_display_delay);
                     $lessThenNow = now()->lt($endAtWithDelay);
                     if ($survey->is_one_time_submission && $lessThenNow) {
-                        $endAtInPersian = verta($endAtWithDelay)->format('H:i روز d F Y');
+                        $endAtInPersian = nice_date($endAtWithDelay, 'H:i روز d F Y');
                         return WebResponse::view('pages.survey.empty', get_defined_vars());
                     } else if ($survey->is_one_time_submission && !$lessThenNow) {
                         $candidateScores = collect($userAnswersheet->candidate_scores)->take($survey->max_recommendations);

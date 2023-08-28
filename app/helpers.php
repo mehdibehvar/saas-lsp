@@ -963,3 +963,44 @@ if (!function_exists('deserializeKeyValue')) {
         return KeyValueHelper::deserialize($str);
     }
 }
+
+if (!function_exists('nice_price')) {
+    function nice_price(int $tooman, string $format = '%.1f %s')
+    {
+        if ($tooman >= 1000000000000) {
+            $digit = round($tooman / 1000000000000, 1);
+            $string = 'هزار میلیارد تومان';
+        } elseif ($tooman >= 1000000000) {
+            $digit = round($tooman / 1000000000, 1);
+            $string = 'میلیارد تومان';
+        } elseif ($tooman >= 1000000) {
+            $digit = round($tooman / 1000000, 1);
+            $string = 'میلیون تومان';
+        } elseif ($tooman >= 1000) {
+            $digit = round($tooman / 1000, 1);
+            $string = 'هزار تومان';
+        } else {
+            $digit = 0;
+            $string = 'تومان';
+        }
+        if (!is_float($digit)) {
+            $format = str_replace('%.1f', '%d', $format);
+        }
+
+        return sprintf($format, $digit, $string);
+    }
+}
+
+if (!function_exists('nice_date')) {
+    function nice_date($date, string $pattern = '%d %B Y'): string
+    {
+        return verta($date)->format($pattern);
+    }
+}
+
+if (!function_exists('nice_remaining_time')) {
+    function nice_remaining_time(string|Carbon $date): string
+    {
+        return '';
+    }
+}

@@ -5,7 +5,7 @@
                  alt="{{ $document->creator->name ?? 'Robot' }}">
             <div class="list-col md">
                 <span class="title">{{ $document->creator->display_name ?? 'سیستم' }}</span>
-                <span class="subtitle fa-number">{{ verta($document->created_at)->format('%d %B Y') }}</span>
+                <span class="subtitle fa-number">{{ nice_date($document->created_at) }}</span>
             </div>
             <div class="list-col lg d-none d-md-flex">
                 <span class="title">{!! $document->user?->display_name !!}</span>

@@ -25,7 +25,7 @@
                     @endif
                     <div class="list-col flex-grow-1">
                         <span
-                            title="{{ $attachment->creator->display_name }} ({{ verta($attachment->created_at)->format('h:i:s Y-m-d') }})">{{ $attachment->title ?? $attachment->base_name }}</span>
+                            title="{{ $attachment->creator->display_name }} ({{ nice_date($attachment->created_at) }})">{{ $attachment->title ?? $attachment->base_name }}</span>
                         <div class="options ha-show">
                             <a href="#" class="copy-text" data-value="{{ Storage::url($attachment->url) }}">
                                 <i class="si-copy-r"></i>

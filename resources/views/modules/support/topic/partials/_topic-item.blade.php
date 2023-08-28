@@ -24,7 +24,7 @@
         @if($topic->replies->count() > 0)
             @php($lastReply = $topic->replies->first())
             <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">
-            {{ verta($lastReply->created_at)->format('%d %B %Y') }}
+            <span class="fa-number">{{ nice_date($lastReply->created_at) }}</span>
             <img class="avatar sm left" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
         </span>
         @else
