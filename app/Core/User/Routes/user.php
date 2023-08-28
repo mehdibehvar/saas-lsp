@@ -3,6 +3,7 @@
 use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Core\User\Http\Controllers\ResumeController;
 
 Route::prefix('me')->name('me.')->group(function () {
     Route::get('profile', [UserController::class, 'me'])->name('profile');
@@ -21,6 +22,10 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::put('update-email-directly', [UserController::class, 'updateEmailDirectly'])->name('update-email-directly');
     Route::get('import', [UserController::class, 'importFrom'])->name('import');
     Route::post('import', [UserController::class, 'import']);
+});
+
+Route::prefix('core/user/resume')->name('core.user.resume')->group(function (){
+    Route::get('{user:id}', [ResumeController::class, 'form'])->name('form');
 });
 
 Route::name('auth.')->group(function () {
