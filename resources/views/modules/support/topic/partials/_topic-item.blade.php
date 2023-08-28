@@ -4,7 +4,7 @@
         {{--<div class="status bg-danger-70"></div>--}}
         <div class="scrollable">
             <div class="info">
-                <span class="title">{{ $topic->replies->count() }}</span>
+                <span class="title">{{ $topic->replies_count }}</span>
                 <span class="subtitle">پاسخ</span>
             </div>
             <div class="list-col full">
@@ -21,11 +21,10 @@
                 <span class="badge-success sm px-3">{{ $topic->community->slug ?? null }}</span>
             </div>
         @endif
-        @if($topic->replies->count() > 0)
-            @php($lastReply = $topic->replies->first())
-            <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">
-            {{ verta($lastReply->created_at)->format('%d %B %Y') }}
-            <img class="avatar sm left" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+        @if($topic->replies_count > 0)
+            <span class="subtitle d-none d-lg-flex" title="{{ $topic->last_replier->display_name }}">
+            <span class="fa-number">{{ verta($topic->last_replied_at)->format('%d %B %Y') }}</span>
+            <img class="avatar sm left" src="{{ $topic->last_replier->avatar }}">
         </span>
         @else
             <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>
