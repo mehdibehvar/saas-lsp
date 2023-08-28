@@ -2,6 +2,7 @@
 
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
@@ -46,7 +47,7 @@ if (!function_exists('convert_byte')) {
 
         return [
             'unit' => $persianUnits[$selectedUnit],
-            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+            'size' => Lang::toPersian($formattedValue),
         ];
     }
 }
@@ -64,7 +65,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
         }
 
-        return \App\Core\General\Utilities\Lang::toPersian($time);
+        return Lang::toPersian($time);
     }
 }
 
@@ -201,7 +202,7 @@ if (!function_exists('upload_file')) {
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
-        return \App\Core\General\Utilities\Lang::toPersian($number);
+        return Lang::toPersian($number);
     }
 }
 
