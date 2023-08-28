@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Modules\Marketing\PromotionPosition\Entities;
+
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Storage;
+
+
+class PromotionPosition extends Model
+{
+    use HasFactory;
+
+    protected $table = 'marketing_promotion_positions';
+
+    protected $guarded = [];
+
+    public function banners()
+    {
+        return $this->hasMany(BannerContent::class);
+    }
+}

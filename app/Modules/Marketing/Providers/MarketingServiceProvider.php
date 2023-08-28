@@ -45,6 +45,7 @@ class MarketingServiceProvider extends ServiceProvider
         $migrations = [
             'PageEditor/Database/Migrations',
             'Banner/Database/Migrations',
+            'PromotionPosition/Database/Migrations',
         ];
 
         foreach ($migrations as $migration) {
