@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string criticism
  * @property string audio_url
  * @property string video_url
- * @property int rate
+ * @property ReviewRate rate
  * @property int parent_id
  * @property ReviewStatus status
  * @property Carbon created_at
@@ -37,6 +37,7 @@ class Review extends Model
     protected $casts = [
         'type' => ReviewType::class,
         'status' => ReviewStatus::class,
+        'rate' => ReviewRate::class,
     ];
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
@@ -59,7 +60,6 @@ class Review extends Model
         }
         return $reviews->get();
     }
-
 
     public static function newForItem(ProductItem $item, int $user_id, string $comment, int $rate): self
     {
