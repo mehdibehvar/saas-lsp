@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="list-col">
-                <span class="title">{{ verta($topic->created_at)->format('%d %B Y') }}</span>
+                <span class="title">{{ nice_date($topic->created_at) }}</span>
             </div>
         </div>
     </div>

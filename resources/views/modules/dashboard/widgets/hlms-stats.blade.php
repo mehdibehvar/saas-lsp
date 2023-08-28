@@ -15,7 +15,7 @@
                             <i class="icon si-bell"></i>
                             <div class="text">
                                 <span class="title">{{ $announcement->title }}</span>
-                                <small class="subtitle fa-number">{{ verta($announcement->created_at)->format('%d %B Y') }}</small>
+                                <small class="subtitle fa-number">{{ nice_date($announcement->created_at) }}</small>
                             </div>
                         </div>
                         <div class="content">

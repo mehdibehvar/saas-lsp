@@ -20,7 +20,7 @@
                                 </div>
                                 <div class="separator"></div>
                                 <div class="list-col">
-                                    <small class="title fa-number">{{ verta($enrollment->created_at)->format('%d %B Y') }}</small>
+                                    <small class="title fa-number">{{ nice_date($enrollment->created_at) }}</small>
                                     <span class="subtitle fa-number">{{ number_format($enrollment->pay_amount) }} تومان</span>
                                 </div>
                                 <div class="list-col">

@@ -1,10 +1,10 @@
 <ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
     data-tooltip="
-    تاریخ ایجاد تسک: {{ verta($task->created_at)->format('%d %B Y') }}
+    تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
     ایجاد کننده تسک: {{ $task->creator->display_name }}
     \
-    تاریخ پیگیری بعدی {{ verta($task->next_followup_date)->format('%d %B Y h:i:s') }}
+    تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i:s') }}
     ">
     <li class="header">
         <span class="subtitle">{{ $task->state->name_fa }}</span>

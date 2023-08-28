@@ -58,7 +58,7 @@
                                     <span class="status bg-success-50"></span>
                                     <div class="scrollable">
                                         <div class="list-col">
-                                            <span class="title fw-700">امروز ( {{ verta()->format('%B %d') }} )</span>
+                                            <span class="title fw-700">امروز ( {{ nice_date(now(), '%B %d') }} )</span>
                                         </div>
                                         @foreach($stats->get('today') as $name_fa => $count)
                                             <div class="list-col sm">
@@ -74,7 +74,7 @@
                                     <span class="status bg-warning-50"></span>
                                     <div class="scrollable">
                                         <div class="list-col">
-                                            <span class="title fw-700">دیروز ( {{ verta()->subDay()->format('%B %d') }} )</span>
+                                            <span class="title fw-700">دیروز ( {{ nice_date(now()->subDay(), '%B %d') }} )</span>
                                         </div>
                                         @foreach($stats->get('yesterday') as $name_fa => $count)
                                             <div class="list-col sm">
@@ -106,7 +106,7 @@
                                     <span class="status bg-primary-50"></span>
                                     <div class="scrollable">
                                         <div class="list-col">
-                                            <span class="title fw-700">ما اخیر - {{ verta()->format('%B') }}</span>
+                                            <span class="title fw-700">ما اخیر - {{ nice_date(now(), '%B') }}</span>
                                         </div>
                                         @foreach($stats->get('lastMonth') as $name_fa => $count)
                                             <div class="list-col sm">
