@@ -34,7 +34,7 @@ return [
         ["icon" => "si-shopping-cart-2-r", "title" => "محصولات", "url" => route('shop.product.list')],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['module' => 'shop', 'type' => 'category', 'menu' => 'shop', 'et' => 'shop_products'])],
         ["icon" => "si-shopping-bag-2-r", "title" => "سفارشات", "url" => route('shop.order.list'), 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list',['et'=>'shop_orders']), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list', ['et' => 'shop_orders']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "lms" => [
@@ -67,7 +67,7 @@ return [
     "marketing" => [
 
         ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
-        ["icon" => "si-image-3-r", "title" => "مدیریت بنرها", "url" => route('marketing.banner.list')],
+        ["icon" => "si-image-3-r", "title" => "جایگاه های پروموشن", "url" => route('marketing.promotion-position.list')],
         ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
         ["icon" => "si-google", "title" => "مدیریت سئو", "url" => route('marketing.seo.dashboard')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('marketing-reports')],

@@ -1,0 +1,40 @@
+<div class="nestable">
+    <div class="list-row sm grid">
+        <div class="content">
+            <div class="scrollable">
+                <div class="list-col lg d-flex">
+                    <div class="title fw-700">
+                        <span>
+                            <div class="md">{{ $bannerContent->title }}</div>
+                            <small class="subtitle">{{ $bannerContent->subtitle }}</small>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="list-col align-items-end">
+                @if($bannerContent->is_active)
+                    <span class="badge-success-light w-md-100 w-fit">
+                    <span class="d-none d-md-inline">فعال</span>
+                </span>
+                @else
+                    <span class="badge-danger-light w-md-100 w-fit">
+                    <span class="d-none d-md-inline">غیرفعال</span>
+                </span>
+                @endif
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>
+                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف"
+                   data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('marketing.promotion-position.banner.delete',[$promotionPosition->id, $bannerContent->id]) }}","header":"حذف وضعیت","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"حذف"}'>
+                </a>
+            </div>
+        </div>
+        <div class="footer edit-form" style="display: none;">
+            <div class="mt-3">
+                <h4 class="mb-3">ویرایش بنر</h4>
+                @relativeInclude('_banner-content-form', compact('bannerContent'))
+            </div>
+        </div>
+    </div>
+</div>
