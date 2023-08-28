@@ -198,14 +198,24 @@ class Product extends Model
             if (is_null($teacher) or empty($teacher)) {
                 continue;
             }
-            $faculty[] = User::with(['employee.position'])->find($teacher['id']);
+            $teacher = Faculty::with(['user'])->where('user_id', $teacher['id'])->first();
+            if (is_null($teacher) or empty($teacher)) {
+                continue;
+            }
+            $faculty[] = $teacher;
         }
 
         foreach ($mentors as $mentor) {
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }
-            $faculty[] = Faculty::with(['user'])->find($mentor);
+
+            $mentor = Faculty::with(['user'])->find($mentor);
+            if (is_null($mentor) or empty($mentor)) {
+                continue;
+            }
+
+            $faculty[] = $mentor;
         }
 
         return $faculty;
@@ -733,7 +743,7 @@ class Product extends Model
 
     public function getAttachmentDurationSumAttribute()
     {
-        return (json_decode($this->meta ?? '', true) ?? [] )['attachment_duration_sum'] ?? 0;
+        return (json_decode($this->meta ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
     /*Relations*/
