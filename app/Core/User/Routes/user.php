@@ -24,8 +24,9 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::post('import', [UserController::class, 'import']);
 });
 
-Route::prefix('core/user/resume')->name('core.user.resume')->group(function (){
+Route::prefix('core/user/resume')->name('core.user.resume.')->group(function (){
     Route::get('{user:id}', [ResumeController::class, 'form'])->name('form');
+    Route::post('{user:id}', [ResumeController::class, 'save'])->name('save');
 });
 
 Route::name('auth.')->group(function () {
