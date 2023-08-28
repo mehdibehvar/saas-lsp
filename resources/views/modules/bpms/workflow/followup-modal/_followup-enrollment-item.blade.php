@@ -20,7 +20,7 @@
             </div>
         </div>
         <span class="sm subtitle fa-number"
-              data-tooltip="{{ nice_date($followup->created_at) }}">{{ $followup->created_at->diffForHumans() }}</span>
+              data-tooltip="{{ nice_date($followup->created_at) }}">{{ nice_remaining_time($followup->created_at) }}</span>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
                  style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>

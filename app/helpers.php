@@ -3,6 +3,7 @@
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
@@ -1000,8 +1001,12 @@ if (!function_exists('nice_date')) {
 }
 
 if (!function_exists('nice_remaining_time')) {
-    function nice_remaining_time(string|Carbon $date): string
+    function nice_remaining_time(string|\Carbon\Carbon|Carbon $date): string
     {
-        return '';
+        if (is_string($date)) {
+            $date = Carbon::parse($date);
+        }
+
+        return $date->diffForHumans();
     }
 }
