@@ -25,6 +25,7 @@ class RouteServiceProvider extends ServiceProvider
         $routes = [
             'Routes/web.php',
             'Banner/Routes/web.php',
+            'PromotionPosition/Routes/web.php',
             'Seo/Routes/web.php',
         ];
         foreach ($routes as $route)

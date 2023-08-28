@@ -89,11 +89,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function getRepliesCountAttribute()
-    {
-        return $this->replies->count();
-    }
-
     public function getUriAttribute()
     {
         $uri = '';
