@@ -8,6 +8,18 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
+if (!function_exists('convert_seconds_to_hour')) {
+    function convert_seconds_to_hour($seconds)
+    {
+        $hours = $seconds / 3600;
+        if ($hours <= 1) {
+            return 1;
+        }
+
+        return floor($hours);
+    }
+}
+
 if (!function_exists('convert_byte')) {
     function convert_byte($bytes, $decimals = 2)
     {
