@@ -170,7 +170,7 @@ class UserController extends Controller
         $position = Position::find($updatePositionValidator->get('position_id'));
         $user = User::find($updatePositionValidator->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر نقش کاربری این کاربر وجود ندارد');
         }
 
@@ -194,7 +194,7 @@ class UserController extends Controller
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر شماره موبایل این کاربر وجود ندارد');
         }
 
@@ -211,7 +211,7 @@ class UserController extends Controller
 
         $user = User::find($updatePasswordDirectly->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر رمز عبور این کاربر وجود ندارد');
         }
 
@@ -227,7 +227,7 @@ class UserController extends Controller
 
         $user = User::find($updateEmailDirectly->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر ایمیل این کاربر وجود ندارد');
         }
 
