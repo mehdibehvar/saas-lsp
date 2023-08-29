@@ -20,17 +20,17 @@ class LmsUserCourse extends Component
             ->where('user_id', '=', $user->id)
             ->where('is_active', '=', true);
 
-        $enrolments = $query
+        $enrollments = $query
             ->with(['entity:id,slug,title,meta'])
             ->select(['id', 'entity_type', 'entity_id', 'progress_percent'])
             ->orderByDesc('last_log_date')
             ->limit(2)
             ->get();
-        $enrolmentsCount = $query->count();
+        $enrollmentsCount = $query->count();
 
         return WebResponse::view(
             'modules.dashboard.widgets.lms-user-course',
-            compact('enrolments', 'enrolmentsCount')
+            compact('enrollments', 'enrollmentsCount')
         );
     }
 }

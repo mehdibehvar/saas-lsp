@@ -35,8 +35,8 @@
                 <div class="text">
                     <span class="title fa-number">سال جاری،{{ nice_date(now(), 'Y') }} </span>
                     <div class="subtitle">
-                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentYear'] }} کاربر</span>
-                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentYear'] }} خرید</span>
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentYear'] }} کاربر</span>،
+                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentYear'] }} خرید</span>،
                         <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountCurrentYear']) }}</span>
                     </div>
                 </div>
