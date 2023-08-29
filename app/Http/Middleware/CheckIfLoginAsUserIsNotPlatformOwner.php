@@ -27,7 +27,7 @@ class CheckIfLoginAsUserIsNotPlatformOwner
             return $next($request);
         }
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             abort(403);
         }
 

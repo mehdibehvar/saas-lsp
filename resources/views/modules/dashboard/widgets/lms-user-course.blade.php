@@ -6,73 +6,45 @@
     </div>
     <div class="padding">
         <div class="row align-items-stretch">
-            <div class="col-xxl-4 col-sm-6">
-                <div class="card-enrollment" style="--theme: #3C873A">
-                    <div class="header">
-                        <div class="icon">
-                            <img src="{{ asset('img/demo/language/nodejs.svg') }}"
-                                 alt="{{ FAKER('course') }}">
+            @foreach($enrollments as $enrollment)
+                @php($meta = json_decode($enrollment->entity->meta, true))
+                <div class="col-xxl-4 col-sm-6">
+                    <div class="card-enrollment" {{--style="--theme: {{ $meta['color'] ?? '#3C873A' }}"--}}>
+                        <div class="header">
+                            <div class="icon">
+                                <img src="{{ $meta['icon_multi_color'] ?? asset('img/robot.svg') }}"
+                                     alt="{{ $enrollment->entity->title }}">
+                            </div>
+                            <div class="text">
+                                <span class="title">{{ $enrollment->entity->title }}</span>
+{{--                                <small class="subtitle">{{ FAKER('full_name') }}</small>--}}
+                            </div>
                         </div>
-                        <div class="text">
-                            <span class="title">{{ FAKER('course') }}</span>
-                            <small class="subtitle">{{ FAKER('full_name') }}</small>
+                        <div class="progress-section">
+                            <small class="subtitle fa-number">%{{ $enrollment->progress_percent }}</small>
+                            <div class="progress sm">
+                                <div style="width: {{ $enrollment->progress_percent.'%' }}"></div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="progress-section">
-                        <small class="subtitle">{{ '٪'.to_persian(rand(1,100)) }}</small>
-                        <div class="progress sm">
-                            <div style="width: {{ rand(1,100).'%' }}"></div>
+                        <div class="footer">
+                            <a href="{{ route('me.enrollment.chapters', $enrollment->entity->slug) }}" class="btn transparent-white">
+                                <i class="si-menu-r"></i>
+                                سرفصل‌ها
+                            </a>
+                            <div class="separator"></div>
+                            <a href="#" class="btn transparent-white">
+                                <i class="si-play-circle"></i>
+                                ادامه دوره
+                            </a>
                         </div>
-                    </div>
-                    <div class="footer">
-                        <a href="#" class="btn transparent-white">
-                            <i class="si-menu-r"></i>
-                            سرفصل‌ها
-                        </a>
-                        <div class="separator"></div>
-                        <a href="#" class="btn transparent-white">
-                            <i class="si-play-circle"></i>
-                            ادامه دوره
-                        </a>
                     </div>
                 </div>
-            </div>
-            <div class="col-xxl-4 col-sm-6">
-                <div class="card-enrollment" style="--theme: #3C873A">
-                    <div class="header">
-                        <div class="icon">
-                            <img src="{{ asset('img/demo/language/nodejs.svg') }}"
-                                 alt="{{ FAKER('course') }}">
-                        </div>
-                        <div class="text">
-                            <span class="title">{{ FAKER('course') }}</span>
-                            <small class="subtitle">{{ FAKER('full_name') }}</small>
-                        </div>
-                    </div>
-                    <div class="progress-section">
-                        <small class="subtitle">{{ '٪'.to_persian(rand(1,100)) }}</small>
-                        <div class="progress sm">
-                            <div style="width: {{ rand(1,100).'%' }}"></div>
-                        </div>
-                    </div>
-                    <div class="footer">
-                        <a href="#" class="btn transparent-white">
-                            <i class="si-menu-r"></i>
-                            سرفصل‌ها
-                        </a>
-                        <div class="separator"></div>
-                        <a href="#" class="btn transparent-white">
-                            <i class="si-play-circle"></i>
-                            ادامه دوره
-                        </a>
-                    </div>
-                </div>
-            </div>
+            @endforeach
             <div class="col-xxl-4">
-                <div class="card-add-section secondary flex-xxl-column justify-content-center">
+                <a href="{{ route('me.enrollment.list') }}" class="card-add-section secondary flex-xxl-column justify-content-center">
                     <i class="si-play-circle-r"></i>
-                    <span class="title">۷ دوره دیگر</span>
-                </div>
+                    <span class="title fa-number">{{ $enrollmentsCount - $enrollments->count() }} دوره دیگر</span>
+                </a>
             </div>
         </div>
     </div>
