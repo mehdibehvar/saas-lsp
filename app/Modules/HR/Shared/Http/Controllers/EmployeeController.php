@@ -26,7 +26,6 @@ class EmployeeController extends Controller
 
     public function addOrEditForm(Request $request, Employee $employee)
     {
-        dd(User::findByPosition([9, 8]));
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
