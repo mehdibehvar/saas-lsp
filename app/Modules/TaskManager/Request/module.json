@@ -1,1 +1,1 @@
-{"type":"sub_module","name":"Request","alias":"request","slug":"request","name_en":"Request","name_fa":"","namespace":"App\\Modules\\TaskManager\\Request","icon_class":"","route_name":"","is_active":1}
+{"type":"sub_module","name":"Request","alias":"request","slug":"request","name_en":"Request","name_fa":"درخواست","namespace":"App\\Modules\\TaskManager\\Request","icon_class":"","route_name":"","is_active":1}

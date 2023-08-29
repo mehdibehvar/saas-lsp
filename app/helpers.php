@@ -2,25 +2,11 @@
 
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
+use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
-
-if (!function_exists('user_has_position')) {
-    function user_has_position(string $positionName, \App\Core\User\Entities\User $user = null)
-    {
-        $user = $user ?? \App\Core\User\Facades\UserService::user();
-
-        $position = \App\Modules\HR\Shared\Entities\Position::where('name_en', $positionName)->first();
-        $userAsEmployee = \App\Modules\HR\Shared\Entities\Employee::where('user_id', $user->id)->first();
-
-        if (!$position or !$userAsEmployee) {
-            return false;
-        }
-
-        return $userAsEmployee->position_id == $position->id;
-    }
-}
 
 if (!function_exists('convert_byte')) {
     function convert_byte($bytes, $decimals = 2)
@@ -46,7 +32,7 @@ if (!function_exists('convert_byte')) {
 
         return [
             'unit' => $persianUnits[$selectedUnit],
-            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+            'size' => Lang::toPersian($formattedValue),
         ];
     }
 }
@@ -64,7 +50,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
         }
 
-        return \App\Core\General\Utilities\Lang::toPersian($time);
+        return Lang::toPersian($time);
     }
 }
 
@@ -201,7 +187,7 @@ if (!function_exists('upload_file')) {
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
-        return \App\Core\General\Utilities\Lang::toPersian($number);
+        return Lang::toPersian($number);
     }
 }
 
@@ -961,5 +947,50 @@ if (!function_exists('deserializeKeyValue')) {
     function deserializeKeyValue($str): array
     {
         return KeyValueHelper::deserialize($str);
+    }
+}
+
+if (!function_exists('nice_price')) {
+    function nice_price(int $tooman, string $format = '%.1f %s')
+    {
+        if ($tooman >= 1000000000000) {
+            $digit = round($tooman / 1000000000000, 1);
+            $string = 'هزار میلیارد تومان';
+        } elseif ($tooman >= 1000000000) {
+            $digit = round($tooman / 1000000000, 1);
+            $string = 'میلیارد تومان';
+        } elseif ($tooman >= 1000000) {
+            $digit = round($tooman / 1000000, 1);
+            $string = 'میلیون تومان';
+        } elseif ($tooman >= 1000) {
+            $digit = round($tooman / 1000, 1);
+            $string = 'هزار تومان';
+        } else {
+            $digit = 0;
+            $string = 'تومان';
+        }
+        if (!is_float($digit)) {
+            $format = str_replace('%.1f', '%d', $format);
+        }
+
+        return sprintf($format, $digit, $string);
+    }
+}
+
+if (!function_exists('nice_date')) {
+    function nice_date($date, string $pattern = '%d %B Y'): string
+    {
+        return verta($date)->format($pattern);
+    }
+}
+
+if (!function_exists('nice_remaining_time')) {
+    function nice_remaining_time(string|\Carbon\Carbon|Carbon $date): string
+    {
+        if (is_string($date)) {
+            $date = Carbon::parse($date);
+        }
+
+        return $date->diffForHumans();
     }
 }

@@ -22,11 +22,9 @@
         <img class="avatar xs" src="{{ $task->owner->avatar }}" alt="{{ $task->owner->display_name }}">
         <span>{{ $task->owner->display_name }}</span>
         <div class="subtitle sm me-auto">
-            @if($task->next_followup_date > now())
-                <span>{{ $task->next_followup_date->diffForHumans() }}</span>
-            @else
-                <span class="text-danger">{{ $task?->next_followup_date?->diffForHumans() ?? '' }}</span>
-            @endif
+            <span class="{{ $task->next_followup_date && $task->next_followup_date < now() ? 'text-danger' : '' }}">
+                {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
+            </span>
         </div>
     </small>
     <div class="board-btn square dropdown left">

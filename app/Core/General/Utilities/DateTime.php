@@ -9,7 +9,7 @@ class DateTime
 {
     public static function toPersianDate(Carbon|string $datetime, string $format = "%d %B %Y، H:i"): string
     {
-        return verta($datetime)->format($format);
+        return nice_date($datetime, $format);
     }
 
     public static function toJalaliWithPersianNumber(string $date): string

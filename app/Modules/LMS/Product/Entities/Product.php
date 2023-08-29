@@ -631,7 +631,7 @@ class Product extends Model
 
     public function getPersianStartsAtAttribute(): string
     {
-        return verta($this->starts_at)->format('Y-m-d');
+        return nice_date($this->starts_at, 'Y-m-d');
     }
 
     public function getUriAttribute(): string
