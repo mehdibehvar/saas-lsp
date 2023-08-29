@@ -145,8 +145,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function findByPosition(array $ids)
     {
         $userIds = Employee::query()
-            ->orWhereIn('position_id', $ids)
-            ->orWhereJsonContains('other_positions', $ids)
+            ->whereIn('position_id', $ids)
+            ->orWhereIn('other_positions', $ids)
             ->pluck('user_id')
             ->toArray();
 
