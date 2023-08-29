@@ -23,7 +23,7 @@
                 <div class="col-xl-3 col-sm-4 col-6 me-auto text-start">
                     <a href="{{ route('core.user.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی کاربران"></a>
-                    @if(user_has_position('platform_owner'))
+                    @if(auth()->user()->hasPosition('platform_owner'))
                         <a href="{{ route('core.role.list') }}" class="btn-primary sm">نقش‌های کاربری</a>
                     @endif
                 </div>
@@ -55,7 +55,7 @@
                                 {{--                                    <small class="subtitle">google</small>--}}
                                 {{--                                </div>--}}
                             </div>
-                            @if(!user_has_position('platform_owner', $user))
+                            @if(!$user->hasPosition('platform_owner'))
                                 <a href="{{ route('core.user.login-as', $user->id) }}"
                                    class="row-icon btn-circle sm si-user-arrow-right"
                                    title="ورود به اکانت {{ $user->real_name }}"></a>

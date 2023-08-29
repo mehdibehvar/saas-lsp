@@ -8,22 +8,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
-if (!function_exists('user_has_position')) {
-    function user_has_position(string $positionName, \App\Core\User\Entities\User $user = null)
-    {
-        $user = $user ?? \App\Core\User\Facades\UserService::user();
-
-        $position = \App\Modules\HR\Shared\Entities\Position::where('name_en', $positionName)->first();
-        $userAsEmployee = \App\Modules\HR\Shared\Entities\Employee::where('user_id', $user->id)->first();
-
-        if (!$position or !$userAsEmployee) {
-            return false;
-        }
-
-        return $userAsEmployee->position_id == $position->id;
-    }
-}
-
 if (!function_exists('convert_byte')) {
     function convert_byte($bytes, $decimals = 2)
     {
