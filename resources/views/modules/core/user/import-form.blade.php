@@ -17,7 +17,7 @@
                         <h4 class="text-success">{{ session('message') }}</h4>
                     </div>
                 @endif
-                <form class="ajaxe-form mt-2" method="post" action="{{ route('core.user.import') }}"
+                <form class="ajax-form mt-2" method="post" action="{{ route('core.user.import') }}"
                       enctype="multipart/form-data">
                     @csrf
                     <div class="col-12 mb-3">
