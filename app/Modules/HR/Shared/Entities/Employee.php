@@ -21,6 +21,7 @@ class Employee extends Model
     protected $casts = [
         'infos' => 'array',
         'contract_type' => EmployeeContractType::class,
+        'other_positions' => 'array',
     ];
 
     protected $guarded = [];

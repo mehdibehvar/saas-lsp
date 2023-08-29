@@ -50,6 +50,7 @@ class EmployeeController extends Controller
                 ],
                 'team_id' => $addEmployeeValidator->get('team_id'),
                 'position_id' => $addEmployeeValidator->get('position_id'),
+                'other_positions' => $addEmployeeValidator->get('other_positions'),
                 'contract_type' => $addEmployeeValidator->get('contract_type'),
                 'supervisor_employee_id' => $addEmployeeValidator->get('supervisor'),
                 'description' => $addEmployeeValidator->get('description'),

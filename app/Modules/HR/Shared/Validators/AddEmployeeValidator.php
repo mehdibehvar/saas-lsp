@@ -18,6 +18,7 @@ class AddEmployeeValidator extends EntityValidator
             'address' => 'required|string',
             'team' => 'nullable|exists:hr_teams,id',
             'position_id' => 'required|exists:hr_positions,id',
+            'other_positions' => 'nullable|array',
             'salary' => 'required|numeric',
             'contract_type' => 'required',
             'supervisor' => 'nullable|exists:hr_employees,id',

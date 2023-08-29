@@ -119,6 +119,18 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
+                                    <label>پوزیشن های دیگر</label>
+                                    <select name="other_positions[]" id="" class="select2" multiple>
+                                        <option value="">انتخاب کن ...</option>
+                                        @foreach($positions as $position)
+                                            <option
+                                                value="{{ $position->id }}" {{ in_array($position->id, ($employee->other_positions ?? [])) ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
                                     <label>حقوق</label>
                                     <input type="text" name="salary" value="{{ $employee?->salary }}" class="ltr">
                                 </div>
