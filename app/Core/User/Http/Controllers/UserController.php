@@ -254,7 +254,8 @@ class UserController extends Controller
 
     public function importFrom()
     {
-        return WebResponse::view('modules.core.user.import-form');
+        $availablePositions = Position::query()->whereIn('name_en', ['user', 'employee'])->get();
+        return WebResponse::view('modules.core.user.import-form', compact('availablePositions'));
     }
 
     /**
@@ -268,7 +269,8 @@ class UserController extends Controller
         $users = $importUserService->getUsers();
         ImportUsersValidator::validateOrFail(compact('users'));
         $insertedUsersCount = DB::table('users')->insertOrIgnore($users);
-        CompleteImportUsers::dispatch($users);
-        return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount'));
+        CompleteImportUsers::dispatch($users, $request->get('position'));
+        $availablePositions = Position::query()->whereIn('name_en', ['user', 'employee'])->get();
+        return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount', 'availablePositions'));
     }
 }

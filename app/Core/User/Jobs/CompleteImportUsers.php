@@ -22,9 +22,9 @@ class CompleteImportUsers implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly array $users)
+    public function __construct(private readonly array $users, string $position = 'user')
     {
-        $this->userPosition = Position::query()->where('name_en', 'user')->first();
+        $this->userPosition = Position::query()->where('name_en', $position)->first();
     }
 
     /**
