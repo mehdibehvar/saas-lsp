@@ -268,9 +268,8 @@ class UserController extends Controller
         $importUserService = ImportUserService::make($request->all());
         $users = $importUserService->getUsers();
         ImportUsersValidator::validateOrFail(compact('users'));
-        $insertedUsersCount = DB::table('users')->insertOrIgnore($users);
-        CompleteImportUsers::dispatch($users, $request->get('position'));
-        $availablePositions = Position::query()->whereIn('name_en', ['user', 'employee'])->get();
-        return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount', 'availablePositions'));
+        $position = Position::query()->where('name_en', $request->get('position') ?? 'user')->firstOrFail();
+        foreach ($users as $user) CompleteImportUsers::dispatch($user, $position);
+        return redirect()->route('core.user.import')->with('message', sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', sizeof($users)));
     }
 }

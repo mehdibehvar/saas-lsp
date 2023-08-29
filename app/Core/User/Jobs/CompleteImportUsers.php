@@ -17,14 +17,11 @@ class CompleteImportUsers implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    private Position $userPosition;
-
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly array $users, string $position = 'user')
+    public function __construct(private readonly array $user, private readonly Position $userPosition)
     {
-        $this->userPosition = Position::query()->where('name_en', $position)->first();
     }
 
     /**
@@ -32,15 +29,11 @@ class CompleteImportUsers implements ShouldQueue
      */
     public function handle(): void
     {
-        foreach ($this->users as $user) {
-            $user = User::query()
-                ->where('email', $user['email'])
-                ->orWhere('mobile', $user['mobile'])
-                ->first();
-            $user->code = $user->generateCode();
-            $user->save();
-            $this->addPositionToUser($user, $this->userPosition->id);
-        }
+        $user = User::query()->firstOrCreate($this->user);
+        $user->code = $user->generateCode();
+        $user->save();
+
+        $this->addPositionToUser($user, $this->userPosition->id);
     }
 
     private function addPositionToUser(User $user, string $positionId)
