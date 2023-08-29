@@ -12,12 +12,12 @@
     </div>
     <div class="tab-content active">
         @foreach($userLastTopics as $topic)
-            @include('modules.support.topic.partials._topic-item')
+            @include('modules.support.topic.partials._topic-item', ['withoutCommunity' => true])
         @endforeach
     </div>
     <div class="tab-content">
         @foreach($userCoursesTopics as $topic)
-            @include('modules.support.topic.partials._topic-item')
+            @include('modules.support.topic.partials._topic-item', ['withoutCommunity' => true])
         @endforeach
     </div>
     <div class="tab-content">
