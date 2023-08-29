@@ -9,14 +9,14 @@ enum PromotionPositionBannerType: string
 {
     use EnumHasPersianListTrait;
 
-    case Html = 'html';
     case Image = 'image';
+    case Html = 'html';
 
     public function toPersian()
     {
         return match ($this) {
-            self::Html => 'کد HTML',
-            self::Image => 'تصویر',
+            self::Image => 'تصویری',
+            self::Html => 'HTML',
         };
     }
 }
