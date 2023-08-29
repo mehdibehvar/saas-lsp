@@ -50,6 +50,7 @@ class EmployeeController extends Controller
                 ],
                 'team_id' => $addEmployeeValidator->get('team_id'),
                 'position_id' => $addEmployeeValidator->get('position_id'),
+                'other_positions' => $addEmployeeValidator->get('other_positions'),
                 'contract_type' => $addEmployeeValidator->get('contract_type'),
                 'supervisor_employee_id' => $addEmployeeValidator->get('supervisor'),
                 'description' => $addEmployeeValidator->get('description'),
@@ -61,7 +62,10 @@ class EmployeeController extends Controller
             if ($addEmployeeValidator->get('employee_id')) {
                 Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
 
-                UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), Position::find($addEmployeeValidator->get('position_id'))->roles);
+                $mainPositionRoles = Position::find($addEmployeeValidator->get('position_id'))->roles;
+                $otherPositionsRoles = Position::findMany($addEmployeeValidator->get('other_positions'))->pluck('roles')->toArray();
+
+                UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), array_merge($mainPositionRoles, ...$otherPositionsRoles));
 
                 return JsonResponse::success('کارمند بروزرسانی شد');
             }

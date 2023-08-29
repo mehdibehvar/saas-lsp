@@ -142,6 +142,17 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return User::whereJsonContains('roles', $roles)->get();
     }
 
+    public static function findByPosition(array $ids)
+    {
+        $userIds = Employee::query()
+            ->whereIn('position_id', $ids)
+            ->orWhereIn('other_positions', $ids)
+            ->pluck('user_id')
+            ->toArray();
+
+        return !is_null($userIds) ? User::query()->findMany($userIds) : null;
+    }
+
     public static function getTeachers($params = [])
     {
         return self::findByRole('teacher');
