@@ -21,7 +21,7 @@ class LmsUserCourse extends Component
             ->where('is_active', '=', true);
 
         $enrollments = $query
-            ->with(['entity:id,slug,title,meta'])
+            ->with(['entity:id,slug,title,meta,teachers'])
             ->select(['id', 'entity_type', 'entity_id', 'progress_percent'])
             ->orderByDesc('last_log_date')
             ->limit(2)
