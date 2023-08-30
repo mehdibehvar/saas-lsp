@@ -35,7 +35,7 @@ class Comment extends Model
         return CommentFactory::new();
     }
 
-    public function commentable()
+    public function commentable(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
         return $this->morphTo('entity');
     }
