@@ -24,10 +24,9 @@
                         <h4 class="text-warning">در صورتی که کاربر تکراری باشد، مجددا ایمپورت نخواهد شد.</h4>
                     </div>
                     <div class="row d-flex align-items-center">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="input-group">
                                 <label>
-                                    <i class="si-file-upload-r"></i>
                                     نقش کاربری
                                 </label>
                                 <select name="position" class="select2 sm" data-placeholder="نقش کاربری..."
@@ -46,7 +45,19 @@
                                 <input type="file" name="file" class="d-none" required="required">
                             </label>
                         </div>
-                        <div class="col-md-4 my-3 align-items-center">
+                        <div class="col-md-2">
+                            <label class="position-relative">
+                                موبایل تایید شده است
+                                <input type="checkbox" name="mobile_status" value="verified">
+                            </label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="position-relative">
+                                ایمیل‌ها تایید شده است
+                                <input type="checkbox" name="email_status" value="verified">
+                            </label>
+                        </div>
+                        <div class="col-md-3 my-3 align-items-center">
                             <div class="col-12">
                                 <button type="submit" class="btn-primary px-5">آپلود و ایجاد دسته جمعی کاربران</button>
                             </div>

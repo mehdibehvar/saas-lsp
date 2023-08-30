@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Hash;
 use League\Csv\Exception;
 use League\Csv\Reader;
 use League\Csv\UnavailableStream;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 
 class ImportUserService
 {
@@ -45,6 +47,10 @@ class ImportUserService
         return $this->users;
     }
 
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
     private function createUserStructure(\Iterator $records): array
     {
         $users = [];
@@ -65,6 +71,10 @@ class ImportUserService
                 'updated_at' => now(),
                 'city' => $this->getCity($record['city'])?->id ?? null,
             ];
+            $meta = null;
+            if (request()->has('email_status') and request()->get('email_status') == 'verified') $meta['email_verified'] = true;
+            if (request()->has('mobile_status') and request()->get('mobile_status') == 'verified') $meta['mobile_verified'] = true;
+            $newUser['meta'] = $meta;
             $users[] = $newUser;
         }
         return $users;
