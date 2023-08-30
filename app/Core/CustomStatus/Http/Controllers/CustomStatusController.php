@@ -35,12 +35,12 @@ class CustomStatusController
 
     public function save(Request $request)
     {
-        $storeBankAccountValidator = CreateOrUpdateCustomStatusValidator::validateOrFail($request->all());
+        $storeCustomStatusValidator = CreateOrUpdateCustomStatusValidator::validateOrFail($request->all());
         if ($request->filled('custom_status_id')) {
-            $account = CustomStatus::find($request->get('custom_status_id'));
-            $account->update($storeBankAccountValidator->validated());
+            $customStatus = CustomStatus::find($request->get('custom_status_id'));
+            $customStatus->update($storeCustomStatusValidator->validated());
         } else {
-            CustomStatus::create($storeBankAccountValidator->validated());
+            CustomStatus::create($storeCustomStatusValidator->validated());
         }
         return JsonResponse::success('وضعیت سفارشی با موفقیت ذخیره شد.');
     }

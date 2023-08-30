@@ -34,7 +34,7 @@ class PasswordBased extends AuthBasic implements WithOtp
             $token = $user->createToken(config('sanctum.token_name'));
 
             if (! $request->is('api/*')) {
-                Auth::loginUsingId($user->id);
+                Auth::loginUsingId($user->id, true);
 
                 setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
             }

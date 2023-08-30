@@ -70,13 +70,25 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
     }
 
+    private static function init()
+    {
+        (new self)->run();
+    }
+
     public static function getAllUsers(): Collection
     {
+        if (!isset(self::$users) || self::$users == null) {
+            self::init();
+        }
         return self::$users;
     }
 
     public static function getRandomUser($number = 1): Collection|User
     {
+        if (!isset(self::$users) || self::$users == null) {
+            self::init();
+        }
+
         if ($number == 1) {
             return self::$users->random($number)->first();
         }
@@ -90,6 +102,10 @@ class SevenGuysSeeder extends Seeder
 
     public static function getRandomUserId($number = 1): Collection|int
     {
+        if (!isset(self::$users) || self::$users == null) {
+            self::init();
+        }
+
         if ($number == 1) {
             return self::$users->random($number)->pluck('id')->first();
         }
@@ -103,6 +119,10 @@ class SevenGuysSeeder extends Seeder
 
     public static function getOwner(): User
     {
+        if (!isset(self::$users) || self::$users == null) {
+            self::init();
+        }
+
         return self::$users[0];
     }
 }

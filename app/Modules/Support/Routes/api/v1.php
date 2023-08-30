@@ -20,6 +20,7 @@ Route::prefix('support/topic/{topic:id}/reply')->group(function () {
     Route::put('{reply:id}', [ReplyController::class, 'update']);
     Route::post('{reply:id}', [ReplyController::class, 'like']);
     Route::delete('{reply:id}', [ReplyController::class, 'delete']);
+    Route::put('{reply:id}/verify', [ReplyController::class, 'verify']);
 });
 
 Route::prefix('support/community')->group(function () {

@@ -1,10 +1,10 @@
 <ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
     data-tooltip="
-    تاریخ ایجاد تسک: {{ verta($task->created_at)->format('%d %B Y') }}
+    تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
     ایجاد کننده تسک: {{ $task->creator->display_name }}
     \
-    تاریخ پیگیری بعدی {{ verta($task->next_followup_date)->format('%d %B Y h:i:s') }}
+    تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i:s') }}
     ">
     <li class="header">
         <span class="subtitle">{{ $task->state->name_fa }}</span>
@@ -14,8 +14,8 @@
 <ul class="board-tabs-vertical">
     <li class="header py-4">
         <div class="avatar-info xxl">
-            <img class="avatar ms-2" alt="{{ $task->full_name }}"
-                 src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}">
+            <img class="avatar ms-2" alt="{{ $task->username }}"
+                 src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
             @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
             @if($lastFollowup && $lastFollowup->success_probability)
                 <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
@@ -23,7 +23,7 @@
             @endif
         </div>
         <span class="title lg d-flex flex-column">
-            <span>{{ $task->full_name }}</span>
+            <span>{{ $task->username }}</span>
             <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16 fa-number">{{ $task->mobile }}</a>
         </span>
     </li>

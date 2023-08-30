@@ -49,7 +49,7 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'شماره ارسال کننده',
             'value' => null,
         ]);
-        Setting::query()->updateOrCreate(['key' => '_env_sms_verification_code_pattern_key'], [
+        Setting::query()->firstOrCreate(['key' => '_env_sms_verification_code_pattern_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
@@ -57,7 +57,7 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید الگوی اعتبارسنجی پیامک',
             'value' => null,
         ]);
-        Setting::query()->updateOrCreate(['key' => '_env_sms_verification_code_length'], [
+        Setting::query()->firstOrCreate(['key' => '_env_sms_verification_code_length'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],

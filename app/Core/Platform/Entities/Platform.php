@@ -6,6 +6,7 @@ use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -21,8 +22,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property integer $parent_id
  * @property boolean $is_active
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $deleted_at
  *
  * @property self $parent
  * @property HasMany|self[] $children

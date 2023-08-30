@@ -46,7 +46,7 @@
                     </div>
                     <div class="text">
                         <span class="title">{{ $reply->replier->display_name }}</span>
-                        <span class="subtitle">{{ $reply->updated_at?->diffForHumans() }}</span>
+                        <span class="subtitle">{{ $reply->updated_at ? nice_remaining_time($reply->updated_at) : '' }}</span>
                     </div>
                 </div>
             </div>

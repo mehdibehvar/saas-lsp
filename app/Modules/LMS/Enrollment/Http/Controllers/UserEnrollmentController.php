@@ -32,13 +32,15 @@ class UserEnrollmentController
             ->orderByDesc('last_log_date')
             ->get();
 
-        $enrollments->each(function ($enrollment) {
-            $item = $this->getLastVisitedItem($enrollment);
-            $enrollment->last_visited_item_id = $item['item_id'];
-            $enrollment->last_visited_chapter_id = $item['chapter_id'];
-        });
-
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
+    }
+
+    public function home(Request $request, Enrollment $enrollment)
+    {
+        $product = $enrollment->entity;
+        $item = $this->getLastVisitedItem($enrollment);
+
+        return redirect()->route('me.enrollment.screen', [$product->id, $item['chapter_id'], $item['item_id']]);
     }
 
     public function chapters(Request $request, Product $product)
@@ -55,7 +57,7 @@ class UserEnrollmentController
 
         $chaptersLog = EnrollmentLog::query()
             ->whereIn('product_item_id', $chapters->pluck('id')->toArray())
-            ->where('enrollment_id',$enrollment->id)
+            ->where('enrollment_id', $enrollment->id)
             ->where('user_id', UserService::userId())
             ->get()
             ->keyBy('product_item_id');
@@ -85,11 +87,11 @@ class UserEnrollmentController
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);
-        $reviewsCount = $reviews->groupBy('rate');
+//        $reviewsCount = $reviews->groupBy('rate');
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'reviewsCount'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
+    Route::get('{enrollment:id}/home', [UserEnrollmentController::class,'home'])->name('home');
     Route::get('stats', [UserEnrollmentController::class, 'stats'])->name('stats');
     Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
     Route::get('{product:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');

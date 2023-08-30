@@ -9,7 +9,7 @@
             <div class="separator si-star-r d-none d-md-flex"></div>
             <div class="list-col sm">
                 <small class="subtitle">امتیاز</small>
-                <span class="title">{{ $review->rate_in_persian }}</span>
+                <span class="title">{{ $review->rate->toPersian() }}</span>
             </div>
             <div class="list-col lg">
                 <small class="subtitle">دوره</small>

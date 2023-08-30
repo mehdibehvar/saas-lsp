@@ -65,7 +65,7 @@ class CRMDataMigrator extends Command
             'state_id' => $this->convertWorkflowState($task->workflow_state_id),
             'user_id' => $task->user_id,
             'mobile' => $task->mobile,
-            'email' => $task->email,
+            'email' => trim($task->email),
             'full_name' => $task->full_name,
             'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status),
             'description' => $task->description,
@@ -90,6 +90,23 @@ class CRMDataMigrator extends Command
 
     private function mapOldActionsSchemaToNew($action): array
     {
+        $nextActionDate = $action->next_action_date;
+        if (is_null($nextActionDate)) {
+            $nextActionDate = DB::connection('migration_source_db')
+                ->table('bpm_actions')
+                ->where('crm_task_id', $action->crm_task_id)
+                ->orderByDesc('id')
+                ->first()
+                ?->next_action_date;
+        }
+
+        if (is_null($nextActionDate)) {
+            $nextActionDate = DB::connection('migration_source_db')
+                ->table('bpm_tasks')
+                ->find($action->crm_task_id)
+                ?->created_at;
+        }
+
         return [
             'id' => $action->id,
             'created_by' => $action->owner_id,
@@ -102,7 +119,7 @@ class CRMDataMigrator extends Command
             'payload' => json_encode([]),
             'success_probability' => $action->satisfaction_rate,
             'result' => $action->result,
-            'next_followup_date' => $action->next_action_date,
+            'next_followup_date' => $nextActionDate,
             'updated_at' => $action->updated_at,
             'created_at' => $action->created_at,
         ];

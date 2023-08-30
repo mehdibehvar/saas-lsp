@@ -1209,9 +1209,9 @@
             top: 0;
             z-index: 2;
             &:checked{
-                ~ .toggle-input-fake{
-                    justify-content: start;
+                ~ .toggle-input{
                     &:before{
+                        inset: 3px;
                         background: var(--success)
                     }
                 }
@@ -1222,15 +1222,12 @@
                     opacity: 1;
                 }
                 ~ .shape{
-                    background-color: var(--success-5);
-                    border-color: var(--success-70);
-                    &:before{
-                        opacity: .3;
-                    }
+                    background-color: var(--success-15);
                 }
                 &:hover {
                     ~ .shape {
-                        background: var(--success-3);
+                        background: var(--success-15);
+                        border-color: var(--success)
                     }
                     ~ .title {
                         color: var(--success);
@@ -1246,18 +1243,8 @@
             transition: .2s;
             border: solid 2px transparent;
             background: var(--secondary-5);
-            overflow: hidden;
-            &:before{
-                position: absolute;
-                content: '';
-                inset: 0 0 40% 0;
-                background: rgb(5,150,105);
-                background: linear-gradient(0deg, rgba(5,150,105,0) 0%, rgba(5,150,105,1) 100%);
-                transition: .2s;
-                opacity: 0;
-            }
         }
-        .toggle-input-fake{
+        .toggle-input{
             position: absolute;
             left: 16px;
             top: 16px;
@@ -1266,13 +1253,10 @@
             height: calc(var(--size) / 2);
             border-radius: calc(var(--size) / 2);
             background: white;
-            display: -webkit-flex;
-            display: flex;
-            justify-content: end;
-            align-items: center;
-            padding: 3px;
             &:before{
-                position: relative;
+                transition: right .3s, left .3s;
+                position: absolute;
+                inset: 3px calc(var(--size) - ((var(--size) / 2) - 6px) - 3px) 3px 3px;
                 content: '';
                 width: calc((var(--size) / 2) - 6px);
                 height:  calc((var(--size) / 2) - 6px);

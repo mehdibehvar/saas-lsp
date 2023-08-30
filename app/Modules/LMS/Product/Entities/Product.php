@@ -9,6 +9,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -197,14 +198,24 @@ class Product extends Model
             if (is_null($teacher) or empty($teacher)) {
                 continue;
             }
-            $faculty[] = User::with(['employee.position'])->find($teacher['id']);
+            $teacher = Faculty::with(['user'])->where('user_id', $teacher['id'])->first();
+            if (is_null($teacher) or empty($teacher)) {
+                continue;
+            }
+            $faculty[] = $teacher;
         }
 
         foreach ($mentors as $mentor) {
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }
-            $faculty[] = Faculty::with(['user'])->find($mentor);
+
+            $mentor = Faculty::with(['user'])->find($mentor);
+            if (is_null($mentor) or empty($mentor)) {
+                continue;
+            }
+
+            $faculty[] = $mentor;
         }
 
         return $faculty;
@@ -620,7 +631,7 @@ class Product extends Model
 
     public function getPersianStartsAtAttribute(): string
     {
-        return verta($this->starts_at)->format('Y-m-d');
+        return nice_date($this->starts_at, 'Y-m-d');
     }
 
     public function getUriAttribute(): string
@@ -732,7 +743,7 @@ class Product extends Model
 
     public function getAttachmentDurationSumAttribute()
     {
-        return (json_decode($this->meta ?? '', true) ?? [] )['attachment_duration_sum'] ?? 0;
+        return (json_decode($this->meta ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
     /*Relations*/
@@ -761,7 +772,7 @@ class Product extends Model
         return $this->items()->whereNotNull('published_at');
     }
 
-    public function terms()
+    public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }

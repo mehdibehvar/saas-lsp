@@ -16,8 +16,8 @@
                 <p class="subtitle">{!! $followup->getContent() !!}</p>
             </div>
         </div>
-        <span class="sm subtitle fa-number" data-tooltip="{{ verta($followup->created_at)->format('%d %B Y') }}">
-            {{ $followup->created_at->diffForHumans() }}
+        <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($followup->created_at) }}">
+            {{ nice_remaining_time($followup->created_at) }}
         </span>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"

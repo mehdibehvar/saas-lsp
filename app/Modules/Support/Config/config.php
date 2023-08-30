@@ -11,7 +11,7 @@ return [
         'lms_product_items' => [
             'model' => \App\Modules\LMS\Product\Entities\ProductItem::class,
             'route' => '',
-            'property' => 'name',
+            'property' => 'title',
         ],
     ],
 ];

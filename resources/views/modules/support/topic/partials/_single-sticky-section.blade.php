@@ -18,7 +18,7 @@
                 @php($modelData = config('support.model_map'))
                 @if($topic->entity && isset($modelData[$topic->entity->getTable()]))
                     @php($entityData = $modelData[$topic->entity->getTable()])
-                    <a href="{{ isset($entityData['route']) ? route($entityData['route'], $topic->entity->id) : '' }}"
+                    <a href="{{ isset($entityData['route']) && $entityData['route'] ? route($entityData['route'], $topic->entity->id) : '' }}"
                        class="video">
                         <i class="icon xl si-play-circle"></i>
                         <div class="text">

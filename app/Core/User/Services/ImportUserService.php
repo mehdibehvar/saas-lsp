@@ -47,20 +47,23 @@ class ImportUserService
     private function createUserStructure(\Iterator $records): array
     {
         $users = [];
-        foreach ($records as $record)
-            $users[] = [
+        foreach ($records as $record) {
+            $mobile = empty($record['mobile']) ? null : '0' . ltrim($record['mobile'], '0');
+            $newUser = [
                 'real_name' => empty($record['name']) ? null : $record['name'],
                 'display_name' => empty($record['name']) ? null : $record['name'],
-                'mobile' => empty($record['mobile']) ? null : $record['mobile'],
+                'mobile' => $mobile,
                 'email' => empty($record['email']) ? null : $record['email'],
-                'username' => empty($record['national_code']) ? (empty($record['mobile']) ? null : $record['mobile']) : $record['national_code'],
+                'username' => empty($record['username']) ? (empty($mobile) ? null : $mobile) : $record['username'],
                 'national_code' => empty($record['national_code']) ? null : $record['national_code'],
-                'gender' => empty($record['gender']) ? null : $record['gender'],
+                'gender' => empty($record['gender']) ? null : str_replace(['مرد', 'زن'], ['m', 'f'], $record['gender']),
                 'birth_date' => empty($record['birth_date']) ? null : DateTime::jalaliToGregorian($record['birth_date']),
                 'created_at' => now(),
                 'updated_at' => now(),
                 'city' => $this->getCity($record['city'])?->id ?? null,
             ];
+            $users[] = $newUser;
+        }
         return $users;
     }
 

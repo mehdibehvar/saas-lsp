@@ -487,7 +487,7 @@ class ProductEditorController extends Controller
                 }
 
                 $item->items = $items->each(function ($item) use ($with) {
-                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
                     if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
@@ -556,7 +556,7 @@ class ProductEditorController extends Controller
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
         return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
-            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
             $attachments = $item->attachments;
             $attachmentsCount = [];
             foreach ($attachments as $attachment) {

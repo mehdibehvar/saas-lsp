@@ -13,6 +13,6 @@
         </div>
         <div class="list-col sm fs-14 {{ $log->status->toClass() }}">{{ $log->status->toPersian() }}</div>
         <div class="list-col sm fs-14">{{ $log->point }}</div>
-        <div class="list-col sm fs-14">{{ verta($log->created_at)->format('Y-m-d h:i:s') }}</div>
+        <div class="list-col sm fs-14">{{ nice_date($log->created_at, 'Y-m-d h:i:s') }}</div>
     </div>
 </div>

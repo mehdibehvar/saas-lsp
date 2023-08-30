@@ -170,7 +170,7 @@ class UserController extends Controller
         $position = Position::find($updatePositionValidator->get('position_id'));
         $user = User::find($updatePositionValidator->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر نقش کاربری این کاربر وجود ندارد');
         }
 
@@ -194,7 +194,7 @@ class UserController extends Controller
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر شماره موبایل این کاربر وجود ندارد');
         }
 
@@ -211,7 +211,7 @@ class UserController extends Controller
 
         $user = User::find($updatePasswordDirectly->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر رمز عبور این کاربر وجود ندارد');
         }
 
@@ -227,7 +227,7 @@ class UserController extends Controller
 
         $user = User::find($updateEmailDirectly->get('user_id'));
 
-        if (user_has_position('platform_owner', $user)) {
+        if ($user->hasPosition('platform_owner')) {
             return JsonResponse::badRequest('امکان تغییر ایمیل این کاربر وجود ندارد');
         }
 
@@ -254,7 +254,8 @@ class UserController extends Controller
 
     public function importFrom()
     {
-        return WebResponse::view('modules.core.user.import-form');
+        $availablePositions = Position::query()->whereIn('name_en', ['user', 'employee'])->get();
+        return WebResponse::view('modules.core.user.import-form', compact('availablePositions'));
     }
 
     /**
@@ -267,8 +268,8 @@ class UserController extends Controller
         $importUserService = ImportUserService::make($request->all());
         $users = $importUserService->getUsers();
         ImportUsersValidator::validateOrFail(compact('users'));
-        $insertedUsersCount = DB::table('users')->insertOrIgnore($users);
-        CompleteImportUsers::dispatch($users);
-        return WebResponse::view('modules.core.user.import-form', compact('insertedUsersCount'));
+        $position = Position::query()->where('name_en', $request->get('position') ?? 'user')->firstOrFail();
+        foreach ($users as $user) CompleteImportUsers::dispatch($user, $position);
+        return redirect()->route('core.user.import')->with('message', sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', sizeof($users)));
     }
 }

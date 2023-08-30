@@ -55,10 +55,12 @@ class CoreServiceProvider extends ServiceProvider
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
-        Blade::component('current-theme', CurrentTheme::class);
-        Blade::component('theme-changer', ThemeChanger::class);
-        Blade::component('quickbar-links', QuickbarLinks::class);
-        Blade::component('user-participate-quiz-form', UserParticipateQuizForm::class);
+        Blade::components([
+            'current-theme' => CurrentTheme::class,
+            'theme-changer' => ThemeChanger::class,
+            'quickbar-links' => QuickbarLinks::class,
+            'user-participate-quiz-form' => UserParticipateQuizForm::class,
+        ]);
     }
 
     private function enforceMorphMap()

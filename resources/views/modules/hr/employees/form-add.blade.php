@@ -21,9 +21,15 @@
                             <div class="line-separator mt-0">اطلاعات فردی</div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label>انتخاب کاربر</label>
-                                    <select name="user_id" id="users_list" class="select2">
-                                    </select>
+                                    @if(request()->is('*/edit'))
+                                        <select name="user_id">
+                                            <option value="{{ $employee->user->id }}" selected>{{ $employee->user->real_name }} - {{ $employee->user->email }}</option>
+                                        </select>
+                                    @else
+                                        <label>انتخاب کاربر</label>
+                                        <select name="user_id" id="users_list" class="select2">
+                                        </select>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -119,6 +125,18 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
+                                    <label>پوزیشن های دیگر</label>
+                                    <select name="other_positions[]" id="" class="select2" multiple>
+                                        <option value="">انتخاب کن ...</option>
+                                        @foreach($positions as $position)
+                                            <option
+                                                value="{{ $position->id }}" {{ in_array($position->id, ($employee->other_positions ?? [])) ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
                                     <label>حقوق</label>
                                     <input type="text" name="salary" value="{{ $employee?->salary }}" class="ltr">
                                 </div>
@@ -130,7 +148,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($contractTypes as $name => $persianName)
                                             <option
-                                                value="{{ $name }}" {{ $employee?->contract_type == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
+                                                value="{{ $name }}" {{ $employee?->contract_type->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>

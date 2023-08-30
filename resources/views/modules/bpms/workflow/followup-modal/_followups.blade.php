@@ -25,7 +25,7 @@
         <div class="pt-4 gap-0">
             @if($task->description)
                 <div class="list-row-simple m-0 py-4 mb-4">
-                    <p class="t-text text-secondary-70 d-block">{{ $task->description }}</p>
+                    <p class="t-text text-secondary-70 d-block">{!! $task->description !!}</p>
                 </div>
             @endif
 

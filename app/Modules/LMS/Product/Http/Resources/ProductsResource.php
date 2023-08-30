@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductsResource extends JsonResource
@@ -11,6 +13,7 @@ class ProductsResource extends JsonResource
         return [
             'id' => $this->id,
             'type' => $this->type,
+            'type_in_persian' => $this->type?->toPersian(),
             'supertype' => $this->supertype,
             'age_range' => $this->age_range,
             'support_type' => $this->support_type,
@@ -48,6 +51,7 @@ class ProductsResource extends JsonResource
             'enrollments_count' => $this->enrollments_count,
             'persona' => $this->personas_detail,
             'items_count' => $this->published_items_count,
+            'terms' => $this->terms,
         ];
     }
 

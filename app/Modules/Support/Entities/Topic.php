@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -17,6 +18,7 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Support\Database\Factories\TopicFactory;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
+use RuntimeException;
 
 /**
  * @property-read int $id
@@ -33,7 +35,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property int|null $second
  * @property int $views
  * @property int $likes
- * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
+ * @property LikesLogObject $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -87,16 +89,11 @@ class Topic extends Model implements HasAttachmentContract
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function getRepliesCountAttribute()
-    {
-        return $this->replies->count();
-    }
-
     public function getUriAttribute()
     {
         $uri = '';
         $firstCommunity = $this->community;
-        $uri .= sprintf("/%s/", $firstCommunity->slug);
+        $uri .= sprintf("/%s/", $firstCommunity?->slug);
 
 //        if (!is_null($firstCommunity->parent)) {
 //            $uri = sprintf("/%s/", $firstCommunity->parent->slug);
@@ -178,7 +175,7 @@ class Topic extends Model implements HasAttachmentContract
     public function resolve($reply): self
     {
         if (TopicStatus::CLOSED === $this->status) {
-            throw new \RuntimeException('Closed topic can not be resolved!');
+            throw new RuntimeException('Closed topic can not be resolved!');
         }
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();

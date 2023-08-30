@@ -5,7 +5,7 @@
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
         @php($item = modules($menuTitle))
-        @if($menuTitle == 'platform' and !user_has_position('platform_owner'))
+        @if($menuTitle == 'platform' and !auth()->user()->hasPosition('platform_owner'))
             @continue
         @endif
         <div

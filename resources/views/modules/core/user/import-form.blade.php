@@ -12,9 +12,9 @@
                 </div>
             </div>
             <div class="content padding">
-                @if(!empty($insertedUsersCount))
+                @if(session('message'))
                     <div class="col-12">
-                        <h4 class="text-success">{{ $insertedUsersCount }} کاربر با موفقیت ایمپورت شد.</h4>
+                        <h4 class="text-success">{{ session('message') }}</h4>
                     </div>
                 @endif
                 <form class="ajax-form mt-2" method="post" action="{{ route('core.user.import') }}"
@@ -23,16 +23,33 @@
                     <div class="col-12 mb-3">
                         <h4 class="text-warning">در صورتی که کاربر تکراری باشد، مجددا ایمپورت نخواهد شد.</h4>
                     </div>
-                    <div class="col-md-3">
-                        <label class="btn sm w-100 position-relative">
-                            <i class="si-file-upload-r"></i>
-                            فایل csv
-                            <input type="file" name="file" class="d-none">
-                        </label>
-                    </div>
-                    <div class="row my-3 align-items-center">
-                        <div class="col-12">
-                            <button type="submit" class="btn-primary px-5">آپلود و ایجاد دسته جمعی کاربران</button>
+                    <div class="row d-flex align-items-center">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <label>
+                                    <i class="si-file-upload-r"></i>
+                                    نقش کاربری
+                                </label>
+                                <select name="position" class="select2 sm" data-placeholder="نقش کاربری..."
+                                        required="required">
+                                    <option value=""></option>
+                                    @foreach($availablePositions as $position)
+                                        <option value="{{ $position->name_en }}">{{ $position->name_fa }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="btn w-100 position-relative">
+                                <i class="si-file-upload-r"></i>
+                                فایل csv
+                                <input type="file" name="file" class="d-none" required="required">
+                            </label>
+                        </div>
+                        <div class="col-md-4 my-3 align-items-center">
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary px-5">آپلود و ایجاد دسته جمعی کاربران</button>
+                            </div>
                         </div>
                     </div>
                 </form>

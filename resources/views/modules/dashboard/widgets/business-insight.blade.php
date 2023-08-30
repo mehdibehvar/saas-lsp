@@ -5,10 +5,12 @@
                  style="--color-active: var(--primary)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">امروز، چهارشنبه ۱۰ خرداد</span>
-                    <span class="subtitle">
-                                    {{ '۲۵ کاربر'.'، '.'۲۰ خرید'.'، '.'۳,۵ میلیون تومان' }}
-                                </span>
+                    <span class="title fa-number">امروز، {{ nice_date(now(), 'l %d %B') }}</span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>،
+                        <span class="fa-number"> {{ $paymentStats['paymentsCountToday'] }} خرید</span>،
+                        <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountToday']) }}</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -17,10 +19,12 @@
                  style="--color-active: var(--warning)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">ماه جاری، خرداد</span>
-                    <span class="subtitle">
-                                    {{ '۲۹۷ کاربر'.'، '.'۳۴۸ خرید'.'، '.'۱۷۶ میلیون تومان' }}
-                                </span>
+                    <span class="title">ماه جاری، {{ nice_date(now(), '%B') }}</span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentMonth'] }} کاربر</span>،
+                        <span class="fa-number"> {{ $paymentStats['paymentsCountCurrentMonth'] }} خرید</span>،
+                        <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountCurrentMonth']) }}</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -29,10 +33,12 @@
                  style="--color-active: var(--success)">
                 <i class="icon si-chart-line"></i>
                 <div class="text">
-                    <span class="title">سال جاری،۱۴۰۳ </span>
-                    <span class="subtitle">
-                                    {{ '۴۰۵۶ کاربر'.'، '.'۴۱۹۰ خرید'.'، '.'۹۷۰ میلیون تومان' }}
-                                </span>
+                    <span class="title fa-number">سال جاری،{{ nice_date(now(), 'Y') }} </span>
+                    <div class="subtitle">
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredCurrentYear'] }} کاربر</span>،
+                        <span class="fa-number">{{ $paymentStats['paymentsCountCurrentYear'] }} خرید</span>،
+                        <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountCurrentYear']) }}</span>
+                    </div>
                 </div>
             </div>
         </div>
