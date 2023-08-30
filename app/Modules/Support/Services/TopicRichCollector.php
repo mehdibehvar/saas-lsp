@@ -41,6 +41,7 @@ class TopicRichCollector extends RichCollector
     {
         $topicsFilter = new TopicsFilter();
         $topic = $topicsFilter
+            ->with(($data['with'] ?? []))
             ->cloneQuery()
             ->find($data['id']);
 
