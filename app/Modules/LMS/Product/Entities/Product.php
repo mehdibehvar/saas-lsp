@@ -181,7 +181,7 @@ class Product extends Model
     {
         $teachers = $this->getTeachersAttribute();
 
-        return User::with(['employee.position'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
+        return User::with(['employee.position', 'resume'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
     }
 
     public function allFacultyMembersExceptsMainTeacher(): array
@@ -198,7 +198,7 @@ class Product extends Model
             if (is_null($teacher) or empty($teacher)) {
                 continue;
             }
-            $teacher = Faculty::with(['user'])->where('user_id', $teacher['id'])->first();
+            $teacher = Faculty::with(['user.resume'])->where('user_id', $teacher['id'])->first();
             if (is_null($teacher) or empty($teacher)) {
                 continue;
             }
@@ -210,7 +210,7 @@ class Product extends Model
                 continue;
             }
 
-            $mentor = Faculty::with(['user'])->find($mentor);
+            $mentor = Faculty::with(['user.resume'])->find($mentor);
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }

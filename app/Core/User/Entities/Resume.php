@@ -6,6 +6,7 @@ use App\Core\User\DTOs\ResumeDTO;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Resume extends Model
 {
@@ -30,5 +31,10 @@ class Resume extends Model
     public static function findByUserId(int $id): ?self
     {
         return self::query()->where('user_id', $id)->first();
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }
