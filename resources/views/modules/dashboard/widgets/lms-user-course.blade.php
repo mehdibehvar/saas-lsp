@@ -32,7 +32,7 @@
                                 سرفصل‌ها
                             </a>
                             <div class="separator"></div>
-                            <a href="#" class="btn transparent-white">
+                            <a href="{{ route('me.enrollment.home', $enrollment->id) }}" class="btn transparent-white">
                                 <i class="si-play-circle"></i>
                                 ادامه دوره
                             </a>
