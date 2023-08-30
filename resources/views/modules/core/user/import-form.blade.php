@@ -47,7 +47,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="position-relative">
-                                موبایل تایید شده است
+                                موبایل‌ها تایید شده است
                                 <input type="checkbox" name="mobile_status" value="verified">
                             </label>
                         </div>
