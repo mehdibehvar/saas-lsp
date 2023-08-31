@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Core\User\Http\Controllers\ResumeController;
@@ -28,56 +27,3 @@ Route::prefix('core/user/resume')->name('core.user.resume.')->group(function (){
     Route::get('{user:id}', [ResumeController::class, 'form'])->name('form');
     Route::post('{user:id}', [ResumeController::class, 'save'])->name('save');
 });
-
-/*Route::name('auth.')->group(function () {
-    Route::view('login', 'pages.auth.index')
-        ->name('login.form')->middleware('guest');
-
-    Route::get('verify', [AuthenticationController::class, 'verifyForm'])
-        ->name('verify.form')->middleware('auth');
-
-    Route::view('password-reset', 'pages.auth.reset')
-        ->middleware('guest')->name('reset.password');
-
-    Route::get('password-reset-form', [AuthenticationController::class, 'passwordResetForm'])
-        ->middleware('auth')->name('reset.form');
-});
-
-Route::prefix('core/auth')->name('auth.')
-    ->group(function () {
-        Route::post('login', [AuthenticationController::class, 'login'])
-            ->name('login')->middleware('guest');
-
-        Route::post('register', [AuthenticationController::class, 'register'])
-            ->name('register')->middleware('guest');
-
-        Route::post('verify/otp', [AuthenticationController::class, 'verifyOTP'])
-            ->name('verify.otp');
-
-        Route::post('mobile/update', [AuthenticationController::class, 'mobileUpdate'])
-            ->name('mobile.update')->middleware('auth');
-
-        Route::post('email/update', [AuthenticationController::class, 'emailUpdate'])
-            ->name('email.update')->middleware('auth');
-
-        Route::post('send/otp', [AuthenticationController::class, 'sendOTP'])
-            ->name('send.otp');
-
-        Route::get('logout', [AuthenticationController::class, 'logout'])
-            ->name('logout')->middleware('auth');
-
-        Route::post('do-reset-password', [AuthenticationController::class, 'doReset'])
-            ->middleware('auth')->name('do-reset');
-
-        Route::get('redirect', [AuthenticationController::class, 'redirect'])
-            ->name('redirect')->middleware('guest');
-
-        Route::get('google-callback', [AuthenticationController::class, 'googleCallback'])
-            ->name('google-redirect')->middleware('guest');
-
-        Route::get('github-callback', [AuthenticationController::class, 'githubCallback'])
-            ->name('github-redirect')->middleware('guest');
-
-        Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])
-            ->name('linkedin-redirect')->middleware('guest');
-    });*/
