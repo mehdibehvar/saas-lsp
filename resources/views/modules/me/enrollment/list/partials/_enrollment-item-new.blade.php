@@ -10,7 +10,7 @@
                 </div>
             </div>
             <div class="progress-section">
-                <small class="subtitle">{{ '٪'.to_persian($enrollment->progress_percent) }}</small>
+                <small class="subtitle">{{ '٪'.to_persian(($enrollment->progress_percent ?? 0)) }}</small>
                 <div class="progress sm">
                     <div style="width: {{ $enrollment->progress_percent.'%' }}"></div>
                 </div>
