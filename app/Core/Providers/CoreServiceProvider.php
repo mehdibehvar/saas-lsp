@@ -88,6 +88,7 @@ class CoreServiceProvider extends ServiceProvider
             'Access/Database/Migrations',
             'ActionLog/Database/Migrations',
             'Attachment/Database/Migrations',
+            'Authentication/Database/Migrations',
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',

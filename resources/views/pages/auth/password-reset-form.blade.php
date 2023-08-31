@@ -16,7 +16,7 @@
 
                         <div class="content tab-content active">
 
-                            <form class="card" action="{{ route('auth.do-reset') }}"
+                            <form class="card" action="{{ route('auth.reset-password') }}"
                                   method="post" data-jsc="ajax-form" data-after-success="refresh">
                                 @csrf
                                 <input type="hidden" name="backurl" value="{{ url('') }}">

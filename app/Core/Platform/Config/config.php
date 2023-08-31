@@ -3,7 +3,7 @@
 return [
     'name' => 'Platform',
     'available_user_login_fields' => [
-        'mobile' => 'شماره تماس', 'email' => 'ایمیل',
+        'mobile' => 'شماره موبایل', 'email' => 'ایمیل',
         'username' => 'نام کاربری', 'national_code' => 'کد ملی',
     ],
     'default_user_login_fields' => ['mobile'],
