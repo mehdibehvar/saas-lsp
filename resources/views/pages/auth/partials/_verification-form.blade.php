@@ -1,9 +1,9 @@
 @php($isReset = isset($reset) && $reset)
-<form action="{{ route('auth.login') }}" method="post"
+<form action="{{ $isReset ? route('auth.reset-password.verify') : route('auth.login') }}" method="post"
       data-jsc="ajax-form" data-after-success="refresh"
       class="card wizard-item card-verification">
     @csrf
-    <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset.form') : url('') }}">
+    <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset-password.form') : url('') }}">
     <input type="hidden" name="input" value="">
     <input type="hidden" name="auth_method" value="otp">
     @if($isReset)

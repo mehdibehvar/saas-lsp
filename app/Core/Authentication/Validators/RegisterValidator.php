@@ -14,6 +14,7 @@ class RegisterValidator extends EntityValidator
 
         return [
             'auth_method' => 'required|in:'.implode(',', array_column(AuthProviders::cases(), 'value')),
+            'name' => ['nullable', 'string', 'min:3'],
             'display_name' => [Rule::requiredIf(fn() => in_array('display_name', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],
             'national_code' => [Rule::requiredIf(fn() => in_array('national_code', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],
             'username' => [Rule::requiredIf(fn() => in_array('username', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],

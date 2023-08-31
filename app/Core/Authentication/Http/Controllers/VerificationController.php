@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Http\Controllers;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Notifications\VerificationCodeNotification;
+use App\Core\Authentication\Utilities\Verification;
 use App\Core\Authentication\Validators\SendVerificationCodeValidator;
 use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -16,6 +17,25 @@ use Illuminate\Support\Facades\Notification;
 
 class VerificationController
 {
+    public function send(Request $request)
+    {
+        $validator = SendVerificationCodeValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
+        $input = $validator->get('input');
+        if (TemporaryCode::existsValidCode($input)) {
+            return JsonResponse::error('کد احراز هویت برای شما قبلا ارسال شده است.');
+        }
+
+        $otp = TemporaryCode::new($input, UserService::userId());
+//        Notification::route($otp->type->channel(), $input)
+//            ->notify(new VerificationCodeNotification($otp));
+
+        return JsonResponse::success('کد احراز هویت ارسال شد.');
+    }
+
     public function screen()
     {
         /* @var User $user */
@@ -31,25 +51,6 @@ class VerificationController
         return WebResponse::view('pages.auth.verify', compact('user'));
     }
 
-    public function send(Request $request)
-    {
-        $validator = SendVerificationCodeValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $input = $validator->get('input');
-        if (TemporaryCode::existsValidCode($input)) {
-            return JsonResponse::error('کد احراز هویت برای شما قبلا ارسال شده است.');
-        }
-
-        $otp = TemporaryCode::new($input, UserService::userId());
-        Notification::route($otp->type->channel(), $input)
-            ->notify(new VerificationCodeNotification($otp));
-
-        return JsonResponse::success('کد احراز هویت ارسال شد.');
-    }
-
     public function verify(Request $request)
     {
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
@@ -62,8 +63,7 @@ class VerificationController
         $data = $validator->only(['input', 'otp']);
         try {
             TemporaryCode::verify($data);
-            is_valid_email($data['input']) ? $user->verifyEmail() : $user->verifyMobile();
-            $user->save();
+            Verification::verifyUserInput($user, $data['input']);
         }catch (AuthExceptions $e) {
             return JsonResponse::error($e->getMessage());
         }

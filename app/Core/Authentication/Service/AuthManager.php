@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Service;
 use App\Core\Authentication\Contracts\AuthProvider;
 use App\Core\Authentication\Enums\AuthProviders;
 use App\Core\Authentication\Exceptions\AuthExceptions;
+use App\Core\Authentication\Service\Providers\OtpProvider;
 use App\Core\Authentication\Service\Providers\PasswordProvider;
 
 class AuthManager
@@ -13,14 +14,27 @@ class AuthManager
     {
     }
 
-    public static function defaultProvider(): self
+    public static function passwordProvider(): self
     {
         return new self(app(PasswordProvider::class));
+    }
+
+    public static function otpProvider(): self
+    {
+        return new self(app(OtpProvider::class));
     }
 
     public static function providerSelector(string $providerName): self
     {
         return new self(AuthProviders::from($providerName)->getProvider());
+    }
+
+    /**
+     * @throws AuthExceptions
+     */
+    public function loginOrRegister(array $data)
+    {
+        return $this->provider->loginOrRegister($data);
     }
 
     /**

@@ -2,11 +2,9 @@
 
 namespace App\Core\Authentication\Contracts;
 
-use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthStore;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 abstract class BaseProvider
 {
@@ -14,13 +12,15 @@ abstract class BaseProvider
     {
     }
 
-    public function register(array $data)
+    public function register(array $data): User
     {
         $user = User::new($data);
         $user->assignDefaultPosition();
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+
+        return $user;
     }
 
     public function logout()

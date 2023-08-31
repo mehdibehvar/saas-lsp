@@ -12,20 +12,20 @@ class VerificationCodeNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(private TemporaryCode $otp)
+    public function __construct(private readonly TemporaryCode $otp)
     {
     }
 
     public function via($notifiable)
     {
-        return array_keys($notifiable->routes)[0];
+        return $this->otp->type->channel();
     }
 
     public function toSms($notifiable)
     {
         return [
             'pattern' => '',
-            'to' => [array_values($notifiable->routes)[0]],
+            'to' => [$this->otp->value],
             'message' => '',
             'data' => [
                 '%token' => $this->otp->code,

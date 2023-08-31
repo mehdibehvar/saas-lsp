@@ -40,7 +40,7 @@ class FollowupNotification extends Notification implements ShouldQueue
     {
         return [
             'pattern' => '',
-            'to' => [$notifiable->mobile],
+            'to' => [$notifiable->mobile ?? $this->followup->task->mobile],
             'message' => $this->compileMessage($this->followup->payload['content']),
             'data' => [
                 '%token' => '',

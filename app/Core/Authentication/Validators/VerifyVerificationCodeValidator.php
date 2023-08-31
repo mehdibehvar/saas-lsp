@@ -18,6 +18,12 @@ class VerifyVerificationCodeValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
+        if (!is_valid_email($input) && !is_valid_mobile($input)) {
+            $this->setError('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
+
+            return true;
+        }
+
         if (!User::findByMobile($input) && !User::findByEmail($input)) {
             $this->setError('کاربری با این مشخصات یافت نشد!');
 

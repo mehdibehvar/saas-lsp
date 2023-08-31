@@ -4,6 +4,7 @@ namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthManager;
+use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -36,7 +37,7 @@ class AuthController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
         $provider = $validator->get('auth_method');
-        $data = $validator->only(['display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
+        $data = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
 
         try {
             AuthManager::providerSelector($provider)->register($data);
@@ -47,9 +48,29 @@ class AuthController
         return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['backUrl' => url('')]);
     }
 
+    public function loginOrRegister(Request $request)
+    {
+        $validator = LoginOrRegisterValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+        $input = $validator->get('input');
+        $data = $validator->only(['otp', 'password', 'auth_method']);
+        $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
+
+        try {
+            AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
+        } catch (AuthExceptions $e) {
+            return JsonResponse::unprocessableEntity($e->getMessage());
+        }
+
+        return JsonResponse::success('با موفقیت وارد شدید.');
+
+    }
+
     public function logout()
     {
-        AuthManager::defaultProvider()->logout();
+        AuthManager::passwordProvider()->logout();
 
         return JsonResponse::success('خارج شدید.', ['success' => true]);
     }

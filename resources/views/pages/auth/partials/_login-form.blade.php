@@ -16,7 +16,8 @@
             <div class="input lg align-items-center">
                 <input type="password" name="password" class="ltr" style="border-left: solid 1px var(--input-group-child-border) !important;">
                 <label>رمز عبور</label>
-                <a href="{{ route('auth.reset.password') }}" class="transparent fs-13 " style="width: 180px;line-height: 54px;">فراموش کردید؟</a>
+                <a href="{{ route('auth.reset-password.request') }}" class="transparent fs-13 "
+                   style="width: 180px;line-height: 54px;">فراموش کردید؟</a>
             </div>
         </div>
 

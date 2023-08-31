@@ -74,7 +74,8 @@ class TemporaryCode extends Model
      */
     public static function verify(array $data): void
     {
-        $code = TemporaryCode::findCode($data['input'], $data['otp']);
+        $input = $data['input'] ?? ($data['mobile'] ?? $data['email']);
+        $code = self::findCode($input, $data['otp']);
         if (!$code) {
             throw AuthExceptions::otpIsIncorrect();
         }
