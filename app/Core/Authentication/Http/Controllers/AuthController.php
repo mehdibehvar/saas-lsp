@@ -22,12 +22,15 @@ class AuthController
         $data = $validator->only(['input', 'password', 'otp', 'auth_method']);
 
         try {
-            AuthManager::providerSelector($provider)->login($data);
+            $user = AuthManager::providerSelector($provider)->login($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('با موفقیت وارد شدید.');
+        return JsonResponse::success(
+            'با موفقیت وارد شدید.',
+            ['token' => $user->getRelation('plainTextToken')]
+        );
     }
 
     public function register(Request $request)
@@ -40,12 +43,15 @@ class AuthController
         $data = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
 
         try {
-            AuthManager::providerSelector($provider)->register($data);
+            $user = AuthManager::providerSelector($provider)->register($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['backUrl' => url('')]);
+        return JsonResponse::success(
+            'شما با موفقیت ثبت نام شدید.',
+            ['token' => $user->getRelation('plainTextToken')]
+        );
     }
 
     public function loginOrRegister(Request $request)
@@ -59,12 +65,15 @@ class AuthController
         $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
 
         try {
-            AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
+            $user = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('با موفقیت وارد شدید.');
+        return JsonResponse::success(
+            'با موفقیت وارد شدید.',
+            ['token' => $user->getRelation('plainTextToken')]
+        );
 
     }
 

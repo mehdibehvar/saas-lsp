@@ -26,6 +26,7 @@ class OtpProvider extends BaseProvider implements AuthProvider
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+        $user->setRelation('plainTextToken', $token->plainTextToken);
 
         return $user;
     }
@@ -44,6 +45,7 @@ class OtpProvider extends BaseProvider implements AuthProvider
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+        $user->setRelation('plainTextToken', $token->plainTextToken);
 
         return $user;
     }

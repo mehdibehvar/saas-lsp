@@ -19,6 +19,7 @@ abstract class BaseProvider
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+        $user->setRelation('plainTextToken', $token->plainTextToken);
 
         return $user;
     }

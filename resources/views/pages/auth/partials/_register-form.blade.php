@@ -2,6 +2,7 @@
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
+    <input type="hidden" name="backurl" value="{{ url('') }}">
 
     <i class="icon si-tablet-r"></i>
     <h3 class="title">ثبت نام</h3>

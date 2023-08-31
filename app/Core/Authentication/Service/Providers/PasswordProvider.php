@@ -26,6 +26,7 @@ class PasswordProvider extends BaseProvider implements AuthProvider
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+        $user->setRelation('plainTextToken', $token->plainTextToken);
 
         return $user;
     }
@@ -45,6 +46,7 @@ class PasswordProvider extends BaseProvider implements AuthProvider
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);
         $this->store->store($token);
+        $user->setRelation('plainTextToken', $token->plainTextToken);
 
         return $user;
     }
