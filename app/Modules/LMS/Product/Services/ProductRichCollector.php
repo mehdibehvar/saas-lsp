@@ -72,6 +72,12 @@ class ProductRichCollector
         $productsFilter = new ProductsFilter();
         $products = $apiDto->filterInstance($productsFilter);
 
+        if ($request->has('condition')) {
+            foreach ($request->get('condition') as $method => $condition){
+                $products->{$method}(($condition[0] ?? null), ($condition[1] ?? null), ($condition[2] ?? null));
+            }
+        }
+
         if ($request->has('order_by')) {
             $products = $products->orderBy('id', $request->get('order_by'));
         }
