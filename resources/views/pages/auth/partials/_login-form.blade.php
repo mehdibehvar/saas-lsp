@@ -1,7 +1,7 @@
 <form class="ajax-form card card-login wizard-item" action="{{ route('auth.login') }}"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="auth_method" value="PasswordBased">
+    <input type="hidden" name="auth_method" value="password">
     <input type="hidden" name="input" value="">
 
     <div class="header d-flex align-items-center">
@@ -26,7 +26,7 @@
         @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
             <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                     data-after-success="wizard" data-wizard=".card-verification"
-                    data-ajax='{"route":"{{ route('auth.send.otp') }}", "auth_method":"OtpBased"}'>
+                    data-ajax='{"route":"{{ route('auth.send.otp') }}"}'>
                 <i class="si-comment-text-r"></i>
                 <span>ورود با کد یکبار مصرف</span>
             </button>

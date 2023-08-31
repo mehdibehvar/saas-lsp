@@ -122,6 +122,21 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return UserFactory::new();
     }
 
+    public static function new(array $data): self
+    {
+        $user = new self;
+        $user->mobile = $data['mobile'] ?? null;
+        $user->email = $data['email'] ?? null;
+        $user->national_code = $data['national_code'] ?? null;
+        $user->username = $data['username'] ?? null;
+        $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
+        $user->real_name = $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null);
+        $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
+        $user->save();
+
+        return $user;
+    }
+
     public static function findByEmail(string $email): ?User
     {
         return self::where('email', $email)->first();

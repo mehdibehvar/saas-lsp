@@ -1,6 +1,7 @@
 <form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
+    <input type="hidden" name="auth_method" value="password">
 
     <i class="icon si-tablet-r"></i>
     <h3 class="title">ثبت نام</h3>

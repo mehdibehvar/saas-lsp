@@ -83,10 +83,10 @@ class DashAuthMiddleware
             route('auth.reset.password'),
             route('auth.reset.form'),
             route('auth.do-reset'),
-            route('auth.redirect'),
-            route('auth.github-redirect'),
-            route('auth.google-redirect'),
-            route('auth.linkedin-redirect'),
+//            route('auth.redirect'),
+//            route('auth.github-redirect'),
+//            route('auth.google-redirect'),
+//            route('auth.linkedin-redirect'),
         ]);
     }
 }

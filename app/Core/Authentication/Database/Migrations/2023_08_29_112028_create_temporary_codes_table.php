@@ -1,6 +1,6 @@
 <?php
 
-use App\Core\User\Enums\TemporaryCodeTypes;
+use App\Core\Authentication\Enums\TemporaryCodeTypes;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

@@ -29,7 +29,7 @@ Route::prefix('core/user/resume')->name('core.user.resume.')->group(function (){
     Route::post('{user:id}', [ResumeController::class, 'save'])->name('save');
 });
 
-Route::name('auth.')->group(function () {
+/*Route::name('auth.')->group(function () {
     Route::view('login', 'pages.auth.index')
         ->name('login.form')->middleware('guest');
 
@@ -80,4 +80,4 @@ Route::prefix('core/auth')->name('auth.')
 
         Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])
             ->name('linkedin-redirect')->middleware('guest');
-    });
+    });*/

@@ -106,7 +106,7 @@
                                                         @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->email])
                                                         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
-                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","input":"{{ $user->email }}", "auth_method":"OtpBased"}'>
+                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","input":"{{ $user->email }}"}'>
                                                             <span>ارسال مجدد (</span>
                                                             <span class="text-danger-80" data-start="120" data-jsc="countdown">120</span>
                                                             <span>ثانیه</span>

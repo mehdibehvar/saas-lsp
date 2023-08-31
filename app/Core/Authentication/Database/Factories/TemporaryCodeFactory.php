@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Core\User\Database\Factories;
+namespace App\Core\Authentication\Database\Factories;
 
-use App\Core\User\Entities\TemporaryCode;
-use App\Core\User\Enums\TemporaryCodeTypes;
+use App\Core\Authentication\Entities\TemporaryCode;
+use App\Core\Authentication\Enums\TemporaryCodeTypes;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TemporaryCodeFactory extends Factory

@@ -41,7 +41,7 @@ Route::prefix('users')->group(function () {
     Route::get('{id}', [ApiUserController::class, 'find']);
 });
 
-Route::prefix('auth')->name('api.auth.')->group(function () {
+/*Route::prefix('auth')->name('api.auth.')->group(function () {
     Route::post('login', [AuthenticationController::class, 'login'])
         ->name('login')->middleware('guest');
 
@@ -68,4 +68,4 @@ Route::prefix('auth')->name('api.auth.')->group(function () {
 
     Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])
         ->name('auth-methods');
-});
+});*/
