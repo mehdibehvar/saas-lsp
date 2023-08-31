@@ -22,7 +22,7 @@
         @relativeInclude('_verify-opt-section', ['btnText' => $isReset ? 'بازیابی' : 'ورود'])
         <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                 data-after-success="wizard" data-wizard=".card-verification"
-                data-ajax='{"route":"{{ route('auth.send.otp') }}"}'>
+                data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
             <span>ارسال مجدد (</span>
             <span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
             <span>)</span>

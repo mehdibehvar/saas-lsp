@@ -20,7 +20,7 @@
             @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
                 <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                         data-after-success="wizard" data-wizard=".card-verification"
-                        data-ajax='{"route":"{{ route('auth.send.otp') }}"}'>
+                        data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
                     <i class="si-comment-text-r"></i>
                     <span>ورود با کد یکبار مصرف</span>
                 </button>

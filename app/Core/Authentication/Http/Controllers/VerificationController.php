@@ -36,7 +36,7 @@ class VerificationController
         return JsonResponse::success('کد احراز هویت ارسال شد.');
     }
 
-    public function screen()
+    public function form()
     {
         /* @var User $user */
         $user = UserService::user();

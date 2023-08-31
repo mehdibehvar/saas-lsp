@@ -40,7 +40,7 @@ class DashAuthMiddleware
             (in_array('email', $verificationFields) && ! $user->emailVerified()) ||
             (in_array('mobile', $verificationFields) && ! $user->mobileVerified())
         ) {
-            return redirect()->route('auth.verify.form');
+            return redirect()->route('verification.fields.form');
         }
 
         $isUserAnEmployee = Cache::get("user_{$user->id}_is_employee");
@@ -77,9 +77,9 @@ class DashAuthMiddleware
             route('auth.login'),
             route('auth.logout'),
             route('auth.register'),
-            route('auth.verify.form'),
-            route('auth.verify.otp'),
-            route('auth.send.otp'),
+            route('verification.fields.form'),
+            route('verification.fields.verify'),
+            route('verification.send.code'),
             route('auth.mobile.update'),
             route('auth.email.update'),
             route('auth.reset-password.request'),

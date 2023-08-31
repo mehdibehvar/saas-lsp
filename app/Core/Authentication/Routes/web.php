@@ -28,16 +28,16 @@ Route::name('auth.')->group(function () {
         ->middleware('auth');
 });
 
-Route::name('auth.')->group(function () {
+Route::name('verification.')->group(function () {
     Route::post('send/verification-code', [VerificationController::class, 'send'])
-        ->name('send.otp');
+        ->name('send.code');
 
-    Route::get('verify', [VerificationController::class, 'screen'])
-        ->name('verify.form')
+    Route::get('verification-fields/verify', [VerificationController::class, 'form'])
+        ->name('fields.form')
         ->middleware('auth');
 
-    Route::post('verify', [VerificationController::class, 'verify'])
-        ->name('verify.otp')
+    Route::post('verification-fields/verify', [VerificationController::class, 'verify'])
+        ->name('fields.verify')
         ->middleware('auth');
 });
 
