@@ -37,7 +37,7 @@ class PasswordRestController
             return JsonResponse::error($e->getMessage());
         }
 
-        return JsonResponse::success('تایید شد.');
+        return JsonResponse::success('تایید شد.', ['token' => $user->getRelation('plainTextToken')]);
     }
 
     public function resetForm()
