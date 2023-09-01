@@ -26,7 +26,7 @@ return [
         ["icon" => "si-calendar-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
         ["icon" => "si-comment-2-dots-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'cms_posts', 'menu' => 'cms'])],
         ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => route('cms.hook.list')],
-        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms', 'et' => ' cms_posts'])],
+        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms', 'et' => 'cms_posts'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'cms']), 'min_access' => RoleLevel::Manager],
     ],
