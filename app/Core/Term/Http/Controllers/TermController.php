@@ -32,17 +32,16 @@ class TermController extends Controller
             ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'parent_id', 'slug'])
             ->search($request->get('s'))
             ->byType($request->get('type'))
-            ->with(['terms', 'term'])
+            ->with(['terms'])
             ->byModule($module)
-            ->latest();
+            ->latest()
+            ->get();
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'terms' => $terms->get(),
             ]);
         }
-
-        $terms = $terms->isParent()->get();
 
         return WebResponse::view('modules.core.term.list', compact('terms'));
     }
