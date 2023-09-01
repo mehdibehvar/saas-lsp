@@ -12,6 +12,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Hash;
 
 class CompleteImportUsers implements ShouldQueue
 {
@@ -31,6 +32,7 @@ class CompleteImportUsers implements ShouldQueue
     {
         $user = User::query()->firstOrCreate($this->user);
         $user->code = $user->generateCode();
+        $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
         $user->save();
 
         $this->addPositionToUser($user, $this->userPosition->id);
