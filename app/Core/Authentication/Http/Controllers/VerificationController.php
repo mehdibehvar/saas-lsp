@@ -26,12 +26,12 @@ class VerificationController
 
         $input = $validator->get('input');
         if (TemporaryCode::existsValidCode($input)) {
-            return JsonResponse::error('کد احراز هویت برای شما قبلا ارسال شده است.');
+            return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
         $otp = TemporaryCode::new($input, UserService::userId());
-//        Notification::route($otp->type->channel(), $input)
-//            ->notify(new VerificationCodeNotification($otp));
+        Notification::route($otp->type->channel(), $input)
+            ->notify(new VerificationCodeNotification($otp));
 
         return JsonResponse::success('کد احراز هویت ارسال شد.');
     }
@@ -65,7 +65,7 @@ class VerificationController
             TemporaryCode::verify($data);
             Verification::verifyUserInput($user, $data['input']);
         }catch (AuthExceptions $e) {
-            return JsonResponse::error($e->getMessage());
+            return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success('تایید شد.');
