@@ -3,7 +3,6 @@
 namespace App\Core\Brand\Http\Filters;
 
 use App\Core\Brand\Entities\Brand;
-use App\Core\Location\Entities\Address;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
