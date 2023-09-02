@@ -1,6 +1,7 @@
 $ = window.jQuery || window.$
 
 $(document).ready(function ($) {
+    "use strict";
 
     // $('.toPersianDigit').val().toPersianDigit();
     $('.en-number').each(function (index, elm) {
@@ -38,9 +39,15 @@ $(document).ready(function ($) {
     $(document).on('keyup', '.slugify, input[name=slug]', function (e) {
         $(this).val(toEnNumber(slugNormalizer($(this).val())));
     });
-
     $(document).on('change', '.slugify, input[name=slug]', function (e) {
         $(this).val($(this).val().replace(/^-+|-+$/gm, ''));
+    });
+
+    $(document).on('keyup', '.mobile, input.en-number, input[name=mobile]', function (e) {
+        $(this).val(toEnNumber($(this).val()));
+    });
+    $(document).on('change', '.mobile, input.en-number, input[name=mobile]', function (e) {
+        $(this).val(toEnNumber($(this).val()));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
@@ -368,6 +375,45 @@ $(document).ready(function ($) {
             _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
         }
         updateOtpInput();
+    });
+
+    $(document).on('click', '.reload-coupon-code', function () {
+        $(this).parent().parent().find('input[name=label]').val(generateRandomString(8))
+    });
+
+    $(function () {
+
+        let form = $('.exists-number-format'),
+            input = form.find('.number-format');
+
+        if (input.length > 0) {
+            toNumberFormat(input);
+
+            input.on('keyup', function (event) {
+                // When user select text in the document, also abort.
+                let selection = window.getSelection().toString();
+                if (selection !== '') {
+                    return;
+                }
+
+                // When the arrow keys are pressed, abort.
+                if ($.inArray(event.keyCode, [38, 40, 37, 39]) !== -1) {
+                    return;
+                }
+
+                toNumberFormat($(this), event);
+            });
+
+            form.on("submit", function () {
+
+                let input = $(this).find('.number-format'),
+                    int = input.val().replace(/[^\d.]/g, '');
+
+                input.val(parseInt(int));
+
+            });
+        }
+
     });
 
 });
@@ -818,16 +864,16 @@ const toEnNumber = function (number) {
         return "";
     }
 
-    str = str.replace(/۰/g, '0');
-    str = str.replace(/۱/g, '1');
-    str = str.replace(/۲/g, '2');
-    str = str.replace(/۳/g, '3');
-    str = str.replace(/۴/g, '4');
-    str = str.replace(/۵/g, '5');
-    str = str.replace(/۶/g, '6');
-    str = str.replace(/۷/g, '7');
-    str = str.replace(/۸/g, '8');
-    str = str.replace(/۹/g, '9');
+    str = str.replace(/۰/g, 0);
+    str = str.replace(/۱/g, 1);
+    str = str.replace(/۲/g, 2);
+    str = str.replace(/۳/g, 3);
+    str = str.replace(/۴/g, 4);
+    str = str.replace(/۵/g, 5);
+    str = str.replace(/۶/g, 6);
+    str = str.replace(/۷/g, 7);
+    str = str.replace(/۸/g, 8);
+    str = str.replace(/۹/g, 9);
 
     return str;
 }
@@ -855,16 +901,48 @@ const toFaNumber = function (number) {
     return str;
 }
 
- const updateOtpInput = function () {
-     let otpInput = $('input[name=otp]');
-     otpInput.val('');
+const updateOtpInput = function () {
+    let otpInput = $('input[name=otp]');
+    otpInput.val('');
 
-     $('form input.jump-next-input').each(function (index, elm) {
-         if (elm.value) {
-             otpInput.val(otpInput.val()+elm.value)
-         }
-     })
- }
+    $('form input.jump-next-input').each(function (index, elm) {
+        if (elm.value) {
+            otpInput.val(otpInput.val() + elm.value)
+        }
+    })
+}
+
+const toNumberFormat = function (elm) {
+    // Get the value.
+    let input = elm.val();
+    input = input.replace(/[\D\s\._\-]+/g, "");
+    input = input ? parseInt(input, 10) : 'a';
+
+    elm.val(function () {
+        return (input === 'a') ? "" : input.toLocaleString('en-US');
+    });
+}
+
+function generateRandomString(length, justLowerCase = false) {
+    let result = '';
+    let characters;
+    if (justLowerCase == true) {
+        characters = 'abcdefghijklmnopqrstuvwxyz';
+    } else {
+        characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    }
+    const charactersLength = characters.length;
+    let counter = 0;
+    while (counter < length) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        counter += 1;
+    }
+    return result;
+}
+
+function generateRandomNumber(min, max) { // min and max included
+    return Math.floor(Math.random() * (max - min + 1) + min)
+}
 
 const dd = function (data) {
     console.log(data);
@@ -879,7 +957,7 @@ const Utils = {
         ajaxForm.beforeFilesUpload(function () {
             let closure = formTag.data('before-send');
             if (closure && window[closure]) {
-                window[closure]({tag:formTag})
+                window[closure]({tag: formTag})
             }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
@@ -902,8 +980,8 @@ const Utils = {
                 case 'closure' :
                     let fnName = formTag.data('fn');
                     if (fnName && window[fnName]) {
-                        window[fnName](({"tag":formTag,"response":response.data}));
-                    }else {
+                        window[fnName](({"tag": formTag, "response": response.data}));
+                    } else {
                         alert('تابع پاس داده شده معتبر نمی باشد.');
                     }
                     break;
@@ -929,7 +1007,7 @@ const Utils = {
                         if (redirect_to.includes('#')) {
                             location.replace(redirect_to);
                             location.reload();
-                        }else {
+                        } else {
                             location.replace(redirect_to);
                         }
                     }, 700)
@@ -962,7 +1040,7 @@ const Utils = {
     handleAjaxRequest: function (tag) {
         let closure = tag.data('before-send');
         if (closure && window[closure]) {
-            window[closure]({tag:tag})
+            window[closure]({tag: tag})
         }
 
         const data = JSON.parse(tag.attr('data-ajax') ?? tag.attr('data-ajax_request')),
@@ -992,7 +1070,7 @@ const Utils = {
                 if (target.length === 0) {
                     target = $(tag.data('target'));
                     if (target.length === 0) {
-                        toast('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.', 'danger');
+                        toast('سلکتور تنظیم شده ' + tag.data('target') + ' صحیح نمی باشد.', 'danger');
                         return false
                     }
                 }
@@ -1026,8 +1104,8 @@ const Utils = {
                     case 'closure' :
                         let fnName = tag.data('fn');
                         if (fnName && window[fnName]) {
-                            window[fnName](({"tag":tag,"response":response.data}));
-                        }else {
+                            window[fnName](({"tag": tag, "response": response.data}));
+                        } else {
                             alert('تابع پاس داده شده معتبر نمی باشد.');
                         }
                         break;

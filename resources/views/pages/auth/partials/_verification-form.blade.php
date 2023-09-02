@@ -1,11 +1,11 @@
 @php($isReset = isset($reset) && $reset)
-<form action="{{ route('auth.verify.otp') }}" method="post"
+<form action="{{ $isReset ? route('auth.reset-password.verify') : route('auth.login') }}" method="post"
       data-jsc="ajax-form" data-after-success="refresh"
       class="card wizard-item card-verification">
     @csrf
-    <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset.form') : url('') }}">
+    <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset-password.form') : url('') }}">
     <input type="hidden" name="input" value="">
-    <input type="hidden" name="auth_method" value="OtpBased">
+    <input type="hidden" name="auth_method" value="otp">
     @if($isReset)
         <input type="hidden" name="password-reset" value="1">
     @endif
@@ -22,7 +22,7 @@
         @relativeInclude('_verify-opt-section', ['btnText' => $isReset ? 'بازیابی' : 'ورود'])
         <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                 data-after-success="wizard" data-wizard=".card-verification"
-                data-ajax='{"route":"{{ route('auth.send.otp') }}", "auth_method":"OtpBased"}'>
+                data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
             <span>ارسال مجدد (</span>
             <span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
             <span>)</span>

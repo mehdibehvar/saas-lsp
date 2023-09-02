@@ -12,7 +12,11 @@ use App\Modules\Dashboard\View\Widgets\Finance;
 use App\Modules\Dashboard\View\Widgets\HlmsStats;
 use App\Modules\Dashboard\View\Widgets\HlmsUserCourses;
 use App\Modules\Dashboard\View\Widgets\LmsStats;
+use App\Modules\Dashboard\View\Widgets\LmsUserCourse;
+use App\Modules\Dashboard\View\Widgets\StaticBanner;
 use App\Modules\Dashboard\View\Widgets\SupportStats;
+use App\Modules\Dashboard\View\Widgets\SupportSummary;
+use App\Modules\Dashboard\View\Widgets\SwiperBanner;
 use App\Modules\Dashboard\View\Widgets\UserAndLeads;
 use App\Modules\Dashboard\View\Widgets\UserInsight;
 use Illuminate\Support\Facades\Blade;
@@ -28,18 +32,24 @@ class DashboardServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
 
-        Blade::component('widget-manager', WidgetManager::class);
-        Blade::component('business-insight', BusinessInsight::class);
-        Blade::component('user-insight', UserInsight::class);
-        Blade::component('collective-sales', CollectiveSales::class);
-        Blade::component('crm-stats', CrmStats::class);
-        Blade::component('user-and-leads', UserAndLeads::class);
-        Blade::component('lms-stats', LmsStats::class);
-        Blade::component('finance', Finance::class);
-        Blade::component('customer-sale-times', CustomerSaleTimes::class);
-        Blade::component('support-stats', SupportStats::class);
-        Blade::component('hlms-stats', HlmsStats::class);
-        Blade::component('hlms-user-courses', HlmsUserCourses::class);
+        Blade::components([
+            'widget-manager' => WidgetManager::class,
+            'business-insight' => BusinessInsight::class,
+            'user-insight' => UserInsight::class,
+            'collective-sales' => CollectiveSales::class,
+            'crm-stats' => CrmStats::class,
+            'user-and-leads' => UserAndLeads::class,
+            'lms-stats' => LmsStats::class,
+            'finance' => Finance::class,
+            'customer-sale-times' => CustomerSaleTimes::class,
+            'support-stats' => SupportStats::class,
+            'hlms-stats' => HlmsStats::class,
+            'hlms-user-courses' => HlmsUserCourses::class,
+            'lms-user-course' => LmsUserCourse::class,
+            'static-banner' => StaticBanner::class,
+            'support-summary' => SupportSummary::class,
+            'swiper-banner' => SwiperBanner::class,
+        ]);
     }
 
     public function register()

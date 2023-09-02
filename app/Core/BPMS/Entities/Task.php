@@ -6,6 +6,8 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -80,6 +82,11 @@ class Task extends Model
         'paid_at', 'last_followup_date', 'next_followup_date',
         'must_done_at', 'finalized_at',
     ];
+
+    public function getUsernameAttribute()
+    {
+        return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
+    }
 
     public function getEntityTitle()
     {

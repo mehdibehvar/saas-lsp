@@ -15,7 +15,7 @@ class WorkflowVariableController
     {
         $validator = WorkflowVariableValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'name_fa', 'name_en', 'type',
+            'name_fa', 'name_en', 'type', 'direction',
             'validation', 'description', 'payload'
         ]);
 
@@ -24,6 +24,7 @@ class WorkflowVariableController
             $choices = KeyValueHelper::deserialize($data['payload']['choices']);
             $choices = array_filter($choices);
         }
+        $direction = $data['direction'] ?? 'rtl';
 
         $variable->workflow_id = $workflow->id;
         $variable->type = $data['type'];
@@ -31,7 +32,7 @@ class WorkflowVariableController
         $variable->name_en = $data['name_en'];
         $variable->validation = $data['validation'];
         $variable->description = $data['description'] ?? null;
-        $variable->payload = compact('choices');
+        $variable->payload = compact('choices', 'direction');
         $variable->save();
 
         return JsonResponse::success('متغیر فرایند با موفقیت ذخیره شد.',

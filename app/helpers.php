@@ -2,24 +2,21 @@
 
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
+use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
-
-if (!function_exists('user_has_position')) {
-    function user_has_position(string $positionName, \App\Core\User\Entities\User $user = null)
+if (!function_exists('convert_seconds_to_hour')) {
+    function convert_seconds_to_hour($seconds)
     {
-        $user = $user ?? \App\Core\User\Facades\UserService::user();
-
-        $position = \App\Modules\HR\Shared\Entities\Position::where('name_en', $positionName)->first();
-        $userAsEmployee = \App\Modules\HR\Shared\Entities\Employee::where('user_id', $user->id)->first();
-
-        if (!$position or !$userAsEmployee) {
-            return false;
+        $hours = $seconds / 3600;
+        if ($hours <= 1) {
+            return 1;
         }
 
-        return $userAsEmployee->position_id == $position->id;
+        return floor($hours);
     }
 }
 
@@ -47,7 +44,7 @@ if (!function_exists('convert_byte')) {
 
         return [
             'unit' => $persianUnits[$selectedUnit],
-            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+            'size' => Lang::toPersian($formattedValue),
         ];
     }
 }
@@ -65,7 +62,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
         }
 
-        return \App\Core\General\Utilities\Lang::toPersian($time);
+        return Lang::toPersian($time);
     }
 }
 
@@ -202,7 +199,7 @@ if (!function_exists('upload_file')) {
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
-        return \App\Core\General\Utilities\Lang::toPersian($number);
+        return Lang::toPersian($number);
     }
 }
 
@@ -560,6 +557,27 @@ if (!function_exists('FAKER')) {
                 "آشنایی با وایرفریم ، انواع آن و ابزارهای مورد نیاز",
                 "گردش کاربر (Userflow)",
             ],
+            "chapters" => [
+                "قدم صفر برنامه‌نویسی: آشنایی با مسیر و پیش‌نیازهای آن",
+                "مفاهیم پایه و پروتکل های وب",
+                "نصب و راه اندازی بستر برنامه نویسی PHP",
+                "آموزش کار با VSCode",
+                "آموزش Git",
+                "جعبه ابزار PHP",
+                "مفاهیم پایگاه داده",
+                "آموزش SQL مقدماتی",
+                "اتصال به پایگاه داده MySQL با رابط های mysqli و PDO",
+                "آشنایی با HTML , CSS و جاوااسکریپت برای استفاده در PHP",
+                "آموزش Composer",
+                "پروژه 7Map: ثبت و جستجوی لایو لوکیشن ها در نقشه تحت وب (PHP, Javascript & Ajax, MySQL)",
+                "شی گرایی در PHP",
+                "وب اسکرپینگ در PHP",
+                "خطایابی و Error Handling در PHP",
+                "آموزش JWT در PHP",
+                "تست نویسی در PHP",
+                "الگوهای طراحی در PHP",
+                "بهینه سازی سرعت لود سایت های تحت PHP و وردپرسی",
+            ],
             "cat_fa" => [
                 "آموزش",
                 "برنامه نویسی",
@@ -732,12 +750,19 @@ if (!function_exists('FAKER')) {
                 "تم جزر و مد"
             ],
             "icon" => [
-                "si-user-square",
-                "si-folder",
-                "si-image-3",
-                "si-video-library",
-                "si-email",
-                "si-comment",
+                "si-user-square-r",
+                "si-folder-r",
+                "si-image-3-r",
+                "si-video-library-r",
+                "si-email-r",
+                "si-comment-r",
+            ],
+            "feedback" => [
+                "خیلی جلسه خوبی بود واقعا ممنونم از استاد",
+                "محتوای دوره همون چیزی بود که میخواستم",
+                "ممنونم استاد",
+                "خیلی خلاصه توضیح داده شد",
+                "لطفا تایم جلسات رو کوتاه تر کنید",
             ],
         ];
 
@@ -934,5 +959,50 @@ if (!function_exists('deserializeKeyValue')) {
     function deserializeKeyValue($str): array
     {
         return KeyValueHelper::deserialize($str);
+    }
+}
+
+if (!function_exists('nice_price')) {
+    function nice_price(int $tooman, string $format = '%.1f %s')
+    {
+        if ($tooman >= 1000000000000) {
+            $digit = round($tooman / 1000000000000, 1);
+            $string = 'هزار میلیارد تومان';
+        } elseif ($tooman >= 1000000000) {
+            $digit = round($tooman / 1000000000, 1);
+            $string = 'میلیارد تومان';
+        } elseif ($tooman >= 1000000) {
+            $digit = round($tooman / 1000000, 1);
+            $string = 'میلیون تومان';
+        } elseif ($tooman >= 1000) {
+            $digit = round($tooman / 1000, 1);
+            $string = 'هزار تومان';
+        } else {
+            $digit = 0;
+            $string = 'تومان';
+        }
+        if (!is_float($digit)) {
+            $format = str_replace('%.1f', '%d', $format);
+        }
+
+        return sprintf($format, $digit, $string);
+    }
+}
+
+if (!function_exists('nice_date')) {
+    function nice_date($date, string $pattern = '%d %B Y'): string
+    {
+        return verta($date)->format($pattern);
+    }
+}
+
+if (!function_exists('nice_remaining_time')) {
+    function nice_remaining_time(string|\Carbon\Carbon|Carbon $date): string
+    {
+        if (is_string($date)) {
+            $date = Carbon::parse($date);
+        }
+
+        return $date->diffForHumans();
     }
 }

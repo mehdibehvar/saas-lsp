@@ -30,7 +30,7 @@
                 <span>ایجاد تسک {{ $workflow->name_fa }}</span>
                 <i class="close si-cross-r"></i>
             </div>
-            <div class="content">
+            <div class="content task-form-wrapper">
                 @relativeInclude('screen-partials._task-form', ['task' => null])
             </div>
         </div>
@@ -41,7 +41,6 @@
 
 @push('scripts')
     @include('Script::date-picker')
-    @include('Script::dragula')
     <script>
         $(document).ready(function () {
             $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
@@ -53,9 +52,32 @@
                 parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
             });
 
-            $('.owner').select2({
+            $('select.user').select2({
                 ajax: {
                     url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('select.owner').select2({
+                ajax: {
+                    url: '{{ route('bpms.workflow.task.available.owners', $workflow->id) }}',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -113,25 +135,7 @@
 
                 $(target).addClass('show').show();
             });
-
-            dragula([
-                @foreach($workflow->states as $state)
-                document.getElementById("state-{{ $state->id }}"),
-                @endforeach
-            ]);
-            // removeOnSpill: false
-            //     .on("drag", function(el) {
-            //         el.className.replace("ex-moved", "");
-            //     })
-            //     .on("drop", function(el) {
-            //         el.className += "ex-moved";
-            //     })
-            //     .on("over", function(el, container) {
-            //         container.className += "ex-over";
-            //     })
-            //     .on("out", function(el, container) {
-            //         container.className.replace("ex-over", "");
-            //     });
         });
     </script>
+    @include('Script::simplebar')
 @endpush

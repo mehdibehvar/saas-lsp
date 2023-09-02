@@ -32,7 +32,7 @@ class PostRichCollector extends RichCollector
         if (isset($data['count']) and is_numeric($data['count'])) {
             $posts = $posts->take($data['count'])->get($columns);
         } else {
-            $posts = $posts->paginate($data['per_page'] ?? config('pagination.default_per_page'), $columns, 'page', ($data['page'] ?? null));
+            $posts = $posts->paginate($data['per_page'] ?? config('pagination.default_per_page'), $columns, 'page', ($data['page'] ?? 1));
         }
 
         PostResource::collection($posts);

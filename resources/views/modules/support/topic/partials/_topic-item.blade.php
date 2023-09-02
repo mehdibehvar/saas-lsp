@@ -4,28 +4,27 @@
         {{--<div class="status bg-danger-70"></div>--}}
         <div class="scrollable">
             <div class="info">
-                <span class="title">{{ $topic->replies->count() }}</span>
+                <span class="title fa-number">{{ $topic->replies_count }}</span>
                 <span class="subtitle">پاسخ</span>
             </div>
             <div class="list-col full">
                 <span class="title md">{{ $topic->title }}</span>
                 <small class="subtitle">
                     <img class="avatar sm d-none d-sm-inline" title="{{ $topic->creator->display_name }}"
-                         src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+                         src="{{ $topic->creator->avatar }}">
                     {{ $topic->creator->display_name }}
                 </small>
             </div>
         </div>
-        @if($topic->community)
+        @if($topic->community && !isset($withoutCommunity))
             <div class="list-col sm subtitle">
-                <span class="badge-success sm px-3">{{ $topic->community->slug ?? null }}</span>
+                <span class="badge-success sm px-3">{{ $topic->community->name_fa ?? null }}</span>
             </div>
         @endif
-        @if($topic->replies->count() > 0)
-            @php($lastReply = $topic->replies->first())
-            <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">
-            {{ verta($lastReply->created_at)->format('%d %B %Y') }}
-            <img class="avatar sm left" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+        @if($topic->replies_count > 0)
+            <span class="subtitle d-none d-lg-flex" title="{{ $topic->last_replier->display_name }}">
+            <span class="fa-number">{{ nice_date($topic->last_replied_at) }}</span>
+            <img class="avatar sm left" src="{{ $topic->last_replier->avatar }}">
         </span>
         @else
             <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>

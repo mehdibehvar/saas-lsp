@@ -10,9 +10,10 @@ use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
+use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Enums\SettingType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\HR\Shared\Entities\Position;
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 
@@ -20,6 +21,20 @@ class BPMSDatabaseSeeder extends Seeder
 {
     public function run()
     {
+        // Add crm_has_email_field to crm settings
+        Setting::query()
+            ->firstOrCreate([
+                'module' => 'crm',
+                'sub_module' => null,
+                'key' => 'crm_has_email_field',
+            ], [
+                'type' => SettingType::Boolean->value,
+                'title' => 'ایمیل در فورم ایجاد تسک باشد یا نه',
+                'value' => 1,
+                'options' => null,
+                'description' => null,
+            ]);
+
         $owner_id = SevenGuysSeeder::getOwner()->id;
         $positions = Position::query()->limit(10)->pluck('name_en')->toArray();
 
@@ -118,6 +133,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 1,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(233, 233, 233)'],
             ]
         );
@@ -130,6 +146,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 2,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(205,224,238)'],
             ]
         );
@@ -142,6 +159,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(226,238,205)'],
             ]
         );
@@ -154,6 +172,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 4,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(205,238,222)'],
             ]
         );
@@ -166,6 +185,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'allowed_owners' => $allowedPositions,
                 'order' => 5,
                 'is_active' => 1,
+                'max_duration' => 10800,
                 'payload' => ['color' => 'rgb(241, 188, 188)'],
             ]
         );

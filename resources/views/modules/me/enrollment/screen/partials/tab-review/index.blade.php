@@ -10,7 +10,7 @@
         <section>
             <div class="screen-alert">
                 <i class="si-alert-circle-r icon sm"></i>
-                <p class="text">{{ 'برای دوره '.$enrollment->product->title.' امتیازی ثبت نشده است' }}</p>
+                <p class="text">{{ 'برای دوره '.$enrollment->entity->title.' امتیازی ثبت نشده است' }}</p>
             </div>
         </section>
     @endif

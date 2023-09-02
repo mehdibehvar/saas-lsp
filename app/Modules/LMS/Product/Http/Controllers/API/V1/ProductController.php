@@ -8,6 +8,7 @@ use App\Core\General\Utilities\Paginator;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
@@ -139,6 +140,37 @@ class ProductController extends Controller
         return JsonResponse::success('', $this->productRichCollector->result('chapters'));
     }
 
+    public function chaptersWithUserData(Request $request, Product $product)
+    {
+        $userId = UserService::userId();
+        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+
+        $chapters = $product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get()
+            ->each(function ($chapter) use ($enrollment, $userId) {
+                $chapter->first_item = ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->first();
+
+                $progressPercent = EnrollmentLog::query()
+                    ->where('enrollment_id', $enrollment->id)
+                    ->where('product_item_id', $chapter->id)
+                    ->where('user_id', $userId)
+                    ->first()
+                    ?->progress_percent ?? 0;
+
+                $chapter->progress_percent = $progressPercent;
+            });
+
+        return JsonResponse::success('', $chapters->toArray());
+    }
+
     public function chapter(Request $request, Product $product, $chapterId)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
@@ -175,7 +207,7 @@ class ProductController extends Controller
         return JsonResponse::success('', $chapter->toArray());
     }
 
-    public function chapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function chapterStats(Request $request, Product $product, $productItem)
     {
         try {
             $this->productRichCollector->chapterStats($request, [

@@ -2,16 +2,17 @@
 
 namespace App\Http\Middleware;
 
+use App\Core\Authentication\Service\AuthStore;
 use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
-use Illuminate\Support\Facades\App;
+use Illuminate\Http\Request;
 
 class Authenticate extends Middleware
 {
     /**
      * Get the path the user should be redirected to when they are not authenticated.
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      * @return string|null
      */
     protected function redirectTo($request)
@@ -26,7 +27,7 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
-            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
+            \app(AuthStore::class)->forget();
 
             return route('auth.login.form');
         }

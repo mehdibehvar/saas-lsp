@@ -1,4 +1,4 @@
-<form class="tab-content active" enctype="multipart/form-data" method="post"
+<form class="tab-content active exists-number-format" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{ isset($accountingDocument) ? route('accounting.document.update', $accountingDocument->id) : route('accounting.document.store') }}">
     @csrf
@@ -6,27 +6,24 @@
     <div class="row justify-content-center pt-0 pt-xl-4">
         <div class="col-lg-11">
             <div class="row padding">
-                <div class="col-12">
-
-                </div>
                 <div class="col-xxl-2 col-md-4 col-12">
                     <input type="text" class="text-center ltr" placeholder="شماره سند" name="doc_id" value="{{ $accountingDocument->doc_id ?? null }}">
                 </div>
                 <div class="col-xxl-2 col-md-4 col-sm-6 col-12">
                     <div class="input-group">
-                        <label style="min-width: auto">نوع</label>
                         <select name="type" id="type" class="sm">
+                            <option value="">نوع</option>
                             @foreach(\App\Modules\Accounting\Enums\DocumentType::cases() as $type)
                                 <option value="{{ $type->value }}"
-                                    {{ isset($accountingDocument) && $accountingDocument->type == $type->value ? 'selected' : '' }}>{{ $type->toPersian() }}</option>
+                                    {{ isset($accountingDocument) && $accountingDocument->type == $type ? 'selected' : '' }}>{{ $type->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-xxl-2 col-md-4 col-sm-6 col-12">
                     <div class="input-group">
-                        <label style="min-width: auto">وضعیت</label>
                         <select name="is_temporary" id="is_temporary" class="sm">
+                            <option value="">وضعیت</option>
                             <option value="0" {{ ! isset($accountingDocument) || ! $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
                             <option value="1" {{ isset($accountingDocument) && $accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
                         </select>
@@ -60,13 +57,13 @@
                         <table class="records item-padding">
                             <thead>
                             <tr>
-                                <th style="min-width: 50px">ردیف</th>
+                                <th style="width: 20px;padding: 0">#</th>
                                 <th style="min-width: 160px">حساب</th>
                                 <th style="min-width: 160px">مرتبط با</th>
-                                <th style="min-width: 300px">شرح</th>
-                                <th style="min-width: 190px">بدهکار</th>
-                                <th style="min-width: 190px">بستانکار</th>
-                                <th style="min-width: 80px"></th>
+                                <th style="width: 150px">شرح</th>
+                                <th style="width: 150px">بدهکار</th>
+                                <th style="width: 150px">بستانکار</th>
+                                <th style="width: 30px"></th>
                             </tr>
                             </thead>
                             <tbody>
@@ -80,15 +77,15 @@
                             <tr class="footer">
                                 <th colspan="4">
                                     <span>مجموع: </span>
-                                    <span class="record-count">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }}</span>
+                                    <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }}</span>
                                     <span id="balance" class="me-4">
                                         (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
                                     </span>
                                 </th>
-                                <td id="sum_debtor" class="text-danger ltr">
+                                <td id="sum_debtor" class="text-danger ltr fa-number">
                                     {{ isset($accountingDocument) ? number_format($accountingDocument->sumDebtorAmountRecords()) : 0 }}
                                 </td>
-                                <td id="sum_creditor" class="text-success ltr">
+                                <td id="sum_creditor" class="text-success ltr fa-number">
                                     {{ isset($accountingDocument) ? number_format($accountingDocument->sumCreditorAmountRecords()) : 0 }}
                                 </td>
                             </tr>

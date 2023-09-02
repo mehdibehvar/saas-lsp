@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Support\Carbon;
@@ -20,12 +21,12 @@ use App\Modules\Support\Exceptions\ReplyVerificationException;
 
 /**
  * @property int $id
- * @property int $replier_id
+ * @property int $g
  * @property int $topic_id
  * @property string $content
  * @property bool $is_verified
  * @property int $likes
- * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
+ * @property LikesLogObject $likes_log
  * @property Carbon|null $deleted_at
  * @property Carbon $replied_at
  *
@@ -52,14 +53,14 @@ class Reply extends Model
         $reply = new Reply;
         $reply->content = $content;
         $reply->topic()->associate($topic);
-        $reply->replier()->associate($replier);
+        $reply->replier_id = $replier->id;
+//        $reply->replier()->associate($replier);
         $reply->save();
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }
 
         event(new ReplyCreated($reply->topic, $reply, $replier));
-
         return $reply;
     }
 

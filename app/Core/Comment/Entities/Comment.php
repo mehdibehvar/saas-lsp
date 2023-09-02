@@ -8,9 +8,6 @@ use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Comment\Database\Factories\CommentFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use Creativeorange\Gravatar\Facades\Gravatar;
 
 class Comment extends Model
 {
@@ -38,7 +35,7 @@ class Comment extends Model
         return CommentFactory::new();
     }
 
-    public function commentable()
+    public function commentable(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
         return $this->morphTo('entity');
     }

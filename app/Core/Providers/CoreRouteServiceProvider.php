@@ -27,6 +27,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'SeoRoutes/seo.php',
             'Comment/Routes/comment.php',
             'Attachment/Routes/attachment.php',
+            'Authentication/Routes/web.php',
             'SuperType/Routes/super_types.php',
             'WpImporter/Routes/wp_importer.php',
             'Platform/Routes/platform.php',
@@ -57,6 +58,10 @@ class CoreRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(core_path('User/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('Authentication/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

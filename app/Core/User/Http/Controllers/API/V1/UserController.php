@@ -5,9 +5,7 @@ namespace App\Core\User\Http\Controllers\API\V1;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
-use App\Core\General\Services\Authentication\Notifications\TwoFaOtpNotification;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
-use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Services\UserRichCollector;
@@ -23,6 +21,7 @@ use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Exception;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 class UserController extends Controller
 {
@@ -126,7 +125,7 @@ class UserController extends Controller
             $user->updateDescription($updateUserValidator->get('description'))->save();
 
             if (!$updatedUser) {
-                throw new \InvalidArgumentException('لطفا دوباره تلاش کنید');
+                throw new InvalidArgumentException('لطفا دوباره تلاش کنید');
             }
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -139,9 +138,9 @@ class UserController extends Controller
     public function getStats(Request $request)
     {
         $stats = [
-            'courses_count' => Enrollment::where('user_id', $request->user()->id)->count(),
-            'questions_count' => Topic::where('creator_id', $request->user()->id)->count(),
-            'comments_count' => Comment::where('author_id', $request->user()->id)->count(),
+            'courses_count' => Enrollment::query()->where('user_id', $request->user()->id)->count(),
+            'questions_count' => Topic::query()->where('creator_id', $request->user()->id)->count(),
+            'comments_count' => Comment::query()->where('author_id', $request->user()->id)->count(),
             'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),
         ];
 
@@ -155,7 +154,7 @@ class UserController extends Controller
         try {
 
             if ($uploadResumeValidator->get('attachment_id')) {
-                $attachment = Attachment::find($uploadResumeValidator->get('attachment_id'));
+                $attachment = Attachment::query()->find($uploadResumeValidator->get('attachment_id'));
                 $fileData = json_decode($uploadResumeValidator->get('file'), true);
                 $attachment = Attachment::createOrUpdate($fileData, $uploadResumeValidator->get('title'), $attachment);
             } else {
@@ -179,7 +178,7 @@ class UserController extends Controller
         try {
 
             if ($uploadProfileImageValidator->get('attachment_id')) {
-                $attachment = Attachment::find($uploadProfileImageValidator->get('attachment_id'));
+                $attachment = Attachment::query()->find($uploadProfileImageValidator->get('attachment_id'));
                 $fileData = json_decode($uploadProfileImageValidator->get('file'), true);
                 $attachment = Attachment::createOrUpdate($fileData, $uploadProfileImageValidator->get('title'), $attachment);
             } else {
@@ -233,7 +232,7 @@ class UserController extends Controller
                 return JsonResponse::success('شماره موبایل تایید شد');
             }
 
-            throw new \InvalidArgumentException('شماره موبایل نادرست میباشد');
+            throw new InvalidArgumentException('شماره موبایل نادرست میباشد');
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }

@@ -24,7 +24,7 @@ class ServicesSettingController extends Controller
         $videoStreamingSettingKeys = ['_env_video_streaming_provider', '_env_video_streaming_api_key'];
         $linkShortenerSettingKeys = ['_env_link_shortener_provider', '_env_link_shortener_api_key', '_env_link_shortener_default_short_domain'];
         $sentrySettingKeys = ['_env_sentry_laravel_dsn'];
-        $clientSettingKeys = ['_env_client_web', '_env_client_pwa', '_env_client_flutter', '_env_client_ios', '_env_client_android', '_env_client_tv', '_env_client_dev'];
+        $clientSettingKeys = ['_env_client_web_key', '_env_client_pwa_key', '_env_client_flutter_key', '_env_client_ios_key', '_env_client_android_key', '_env_client_tv_key', '_env_client_dev_key'];
 
         $settings = Setting::query()
             ->where('module', 'platform.services')

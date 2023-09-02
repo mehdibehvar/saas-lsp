@@ -55,7 +55,7 @@
                         <div class="input-group">
                             <label>مدیر فرایند</label>
                             <select name="workflow_manager" id="workflow_manager" class="select2">
-                                @if(isset($workflow) && $workflow->workflow_manager)
+                                @if(isset($workflow) && $workflow->manager)
                                     <option value="{{ $workflow->workflow_manager }}" selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif
                             </select>

@@ -7,6 +7,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -18,6 +19,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
@@ -60,7 +62,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property FunnelMeta $funnel_meta
  * @property Badge $badges
  * @property UserAnswers $user_answer
- * @property \App\Core\User\Entities\Casts\PersonaMatch $persona_match
+ * @property PersonaMatch $persona_match
  * @property int $wallet_balance
  * @property string $gender
  * @property Carbon $birth_date
@@ -78,11 +80,13 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property Carbon $updated_at
  *
  * accessor
+ * @property-read Position $position
  * @property-read array $permissions
  * @property-read int $total_spent
  * @property-read string $aff_id
  * @property-read string $avatar
- * @property-read string $avatar_url
+ * @property string $avatar_url
+ * @property-read Collection|Enrollment[] $enrollments
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -118,6 +122,21 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return UserFactory::new();
     }
 
+    public static function new(array $data): self
+    {
+        $user = new self;
+        $user->mobile = $data['mobile'] ?? null;
+        $user->email = $data['email'] ?? null;
+        $user->national_code = $data['national_code'] ?? null;
+        $user->username = $data['username'] ?? null;
+        $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
+        $user->real_name = $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null);
+        $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
+        $user->save();
+
+        return $user;
+    }
+
     public static function findByEmail(string $email): ?User
     {
         return self::where('email', $email)->first();
@@ -136,6 +155,17 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function findByRole(...$roles)
     {
         return User::whereJsonContains('roles', $roles)->get();
+    }
+
+    public static function findByPosition(array $ids)
+    {
+        $userIds = Employee::query()
+            ->whereIn('position_id', $ids)
+            ->orWhereIn('other_positions', $ids)
+            ->pluck('user_id')
+            ->toArray();
+
+        return !is_null($userIds) ? User::query()->findMany($userIds) : null;
     }
 
     public static function getTeachers($params = [])
@@ -304,6 +334,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function resume(): HasMany
+    {
+        return $this->hasMany(Resume::class);
     }
 
     public function bankAccounts()
@@ -485,7 +520,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return asset('img/gravatar.jpeg');
         }
 
-        $this->meta = array_merge($this->meta, compact('avatar'));
+        $this->meta = array_merge($this->meta ?? [], compact('avatar'));
         $this->avatar_url = $avatar;
         $this->save();
 

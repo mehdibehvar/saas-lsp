@@ -19,7 +19,7 @@ class AccountValidator extends EntityValidator
                 'required', 'string', 'max:32',
                 Rule::unique('accounting_accounts', 'code')->ignore($account->code ?? null, 'code'),
             ],
-            'parent_code' => 'nullable|exists:accounting_accounts,code',
+            'parent_id' => 'nullable|exists:accounting_accounts,code',
             'title' => 'required|string|max:256',
             'editable' => 'nullable|in:on',
             'description' => 'nullable|string',

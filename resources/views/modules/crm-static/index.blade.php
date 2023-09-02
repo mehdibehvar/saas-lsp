@@ -71,8 +71,173 @@
                             </div>
                         </div>
                     </div>
-                    <div class="board-list-cards" id="a-1">
-                        @for($i=0;$i<=rand(1,3);$i++)
+                    <div class="board-list-cards" id="a-1" data-simplebar data-simplebar-direction='rtl'>
+                        @for($i=0;$i<=1000;$i++)
+                            <div class="board-list-card">
+                                <span class="title">
+                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        {{ FAKER('full_name') }}
+                                    </span>
+                                <div class="content">
+                                    <small class="subtitle">{{ FAKER('course') }}</small>
+                                    <p class="paragraph">تماس گرفته شد و کاربر دلیل عدم خرید رو نبود سرفصل های مناسب بیان کرد</p>
+                                    <small class="subtitle fw-600">
+                                        <i class="si-note-text-r"></i>
+                                        {{ PERSIAN_NUMBER(rand(1,20)).' پیگیری' }}
+                                        {!! $priority[rand(0,3)] !!}
+                                    </small>
+                                </div>
+                                <small class="subtitle">
+                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    {{ FAKER('full_name') }}
+                                    <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
+                                </small>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="board-list-card">
+                                <span class="title">
+                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        {{ FAKER('full_name') }}
+                                    </span>
+                                <div class="content">
+                                    <small class="subtitle">{{ FAKER('course') }}</small>
+                                    <p class="paragraph">تماس گرفته شد و کاربر دلیل عدم خرید رو نبود سرفصل های مناسب بیان کرد</p>
+                                    <small class="subtitle fw-600">
+                                        <i class="si-note-text-r"></i>
+                                        {{ PERSIAN_NUMBER(rand(1,20)).' پیگیری' }}
+                                        {!! $priority[rand(0,3)] !!}
+                                    </small>
+                                </div>
+                                <small class="subtitle">
+                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    {{ FAKER('full_name') }}
+                                    <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
+                                </small>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="board-list-card">
+                                <span class="title">
+                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        {{ FAKER('full_name') }}
+                                    </span>
+                                <div class="content">
+                                    <small class="subtitle">{{ FAKER('course') }}</small>
+                                    <p class="paragraph">تماس گرفته شد و کاربر دلیل عدم خرید رو نبود سرفصل های مناسب بیان کرد</p>
+                                    <small class="subtitle fw-600">
+                                        <i class="si-note-text-r"></i>
+                                        {{ PERSIAN_NUMBER(rand(1,20)).' پیگیری' }}
+                                        {!! $priority[rand(0,3)] !!}
+                                    </small>
+                                </div>
+                                <small class="subtitle">
+                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    {{ FAKER('full_name') }}
+                                    <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
+                                </small>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="board-list-card">
+                                <span class="title">
+                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        {{ FAKER('full_name') }}
+                                    </span>
+                                <div class="content">
+                                    <small class="subtitle">{{ FAKER('course') }}</small>
+                                    <p class="paragraph">تماس گرفته شد و کاربر دلیل عدم خرید رو نبود سرفصل های مناسب بیان کرد</p>
+                                    <small class="subtitle fw-600">
+                                        <i class="si-note-text-r"></i>
+                                        {{ PERSIAN_NUMBER(rand(1,20)).' پیگیری' }}
+                                        {!! $priority[rand(0,3)] !!}
+                                    </small>
+                                </div>
+                                <small class="subtitle">
+                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    {{ FAKER('full_name') }}
+                                    <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
+                                </small>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="board-list-card">
+                                <span class="title">
+                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        {{ FAKER('full_name') }}
+                                    </span>
+                                <div class="content">
+                                    <small class="subtitle">{{ FAKER('course') }}</small>
+                                    <p class="paragraph">تماس گرفته شد و کاربر دلیل عدم خرید رو نبود سرفصل های مناسب بیان کرد</p>
+                                    <small class="subtitle fw-600">
+                                        <i class="si-note-text-r"></i>
+                                        {{ PERSIAN_NUMBER(rand(1,20)).' پیگیری' }}
+                                        {!! $priority[rand(0,3)] !!}
+                                    </small>
+                                </div>
+                                <small class="subtitle">
+                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    {{ FAKER('full_name') }}
+                                    <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
+                                </small>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu">
+                                        <a class="sm ltr" href="tel:09168167426">
+                                            <span class="truncate">۰۹۱۶۸۱۶۷۴۲۶</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="09168167426"></i>
+                                        </a>
+                                        <a class="sm ltr" href="mailto:miladboshaghh@gmail.com">
+                                            <span class="truncate">miladboshaghh@gmail.com</span>
+                                            <i class="si-copy-r ms-auto" data-jsc="copy" data-value="miladboshaghh@gmail.com"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="board-list-card">
                                 <span class="title">
                                         <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
@@ -182,7 +347,7 @@
 @endsection
 
 @section('modals')
-    <div class="modal show xl flex-column justify-content-start">
+    <div class="modal xl flex-column justify-content-start">
         <div data-jsc="tabs-modal" class="row justify-content-between align-items-stretch">
             <div class="col-xxl-2-5 col-lg-4">
                 @relativeInclude('partials.sidebar')
@@ -239,43 +404,5 @@
         });
     </script>
     @include('Script::date-picker')
-    @include('Script::dragula')
-    <script>
-        /* Custom Dragula JS */
-        dragula([
-            document.getElementById("a-1"),
-            document.getElementById("a-2"),
-            document.getElementById("a-3"),
-        ]);
-        removeOnSpill: false
-            .on("drag", function(el) {
-                el.className.replace("ex-moved", "");
-            })
-            .on("drop", function(el) {
-                el.className += "ex-moved";
-            })
-            .on("over", function(el, container) {
-                container.className += "ex-over";
-            })
-            .on("out", function(el, container) {
-                container.className.replace("ex-over", "");
-            });
-
-        /* Vanilla JS to add a new task */
-        function addTask() {
-            /* Get task text from input */
-            var inputTask = document.getElementById("taskText").value;
-            /* Add task to the 'To Do' column */
-            document.getElementById("to-do").innerHTML +=
-                "<li class='task'><p>" + inputTask + "</p></li>";
-            /* Clear task text from input after adding task */
-            document.getElementById("taskText").value = "";
-        }
-
-        /* Vanilla JS to delete tasks in 'Trash' column */
-        function emptyTrash() {
-            /* Clear tasks from 'Trash' column */
-            document.getElementById("trash").innerHTML = "";
-        }
-    </script>
+    @include('Script::simplebar')
 @endsection

@@ -1,19 +1,20 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            @if($document->creator)
-                <img class="avatar lg" src="{{ Storage::url($document->creator->image) }}" alt="{{ $document->creator->name }}">
-                <div class="list-col md">
-                    <span class="title">{{ $document->creator->display_name }}</span>
-                </div>
-            @endif
+            <img class="avatar lg" src="{{ $document->creator ? $document->creator->avatar : asset('img/robot.svg') }}"
+                 alt="{{ $document->creator->name ?? 'Robot' }}">
+            <div class="list-col md">
+                <span class="title">{{ $document->creator->display_name ?? 'سیستم' }}</span>
+                <span class="subtitle fa-number">{{ nice_date($document->created_at) }}</span>
+            </div>
             <div class="list-col lg d-none d-md-flex">
+                <span class="title">{!! $document->user?->display_name !!}</span>
                 <span class="subtitle">{!! $document->description1 !!}</span>
             </div>
         </div>
         <div class="list-col sm">{{ $document->type->toPersian() }}</div>
         <div class="list-col sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
-        <div class="list-col sm">{{ number_format($document->sum_amount) }} تومان</div>
+        <div class="list-col sm fa-number">{{ number_format($document->sum_amount) }} تومان</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
             <a href="{{ route('accounting.document.edit', $document->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

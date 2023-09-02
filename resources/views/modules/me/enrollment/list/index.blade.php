@@ -12,9 +12,9 @@
                 </div>
             </div>
             <div class="content tab-content active">
-                <div class="row row-lg row-fix-m">
+                <div class="row row-fix-m">
                     @foreach($enrollments as $enrollment)
-                        @relativeInclude('partials._enrollment-item-old')
+                        @relativeInclude('partials._enrollment-item-new')
                     @endforeach
                 </div>
             </div>

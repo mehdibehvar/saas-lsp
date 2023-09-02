@@ -91,4 +91,18 @@ class ReviewController extends Controller
 
         return JsonResponse::success('', $review->toArray());
     }
+
+    public function stats(Request $request, $id)
+    {
+        $stats = Review::query()
+            ->selectRaw('rate, count(user_id) as users_count')
+            ->where('type', ReviewType::ItemReview->value)
+            ->where('item_id', $id)
+            ->groupBy('rate')
+            ->get()
+            ->keyBy('rate')
+            ->toArray();
+
+        return JsonResponse::success('', $stats);
+    }
 }

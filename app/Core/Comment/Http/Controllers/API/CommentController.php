@@ -41,7 +41,6 @@ class CommentController extends Controller
         if ($createCommentValidator->hasErrors() or $createCommentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
-
         $author = null;
         if ($request->has('user_code') and !is_null($request->get('user_code'))) {
             $author = User::findByCode($request->has('user_code'));

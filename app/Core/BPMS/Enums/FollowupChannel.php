@@ -12,6 +12,16 @@ enum FollowupChannel: string
     case Email = 'email';
     case Face2Face = 'face2face';
 
+    public function toNotificationChannel()
+    {
+        return match ($this) {
+            self::Call, self::Whatsapp, self::Face2Face, self::Instagram => 'unknown',
+            self::Sms => 'sms',
+            self::Email => 'mail',
+            self::Telegram => 'telegram',
+        };
+    }
+
     public function toIcon()
     {
         return match ($this) {
@@ -32,7 +42,7 @@ enum FollowupChannel: string
             self::Whatsapp => 'واتساپ',
             self::Telegram => 'تلگرام',
             self::Instagram => 'اینستاگرام',
-            self::Sms => 'اس ام اس',
+            self::Sms => 'پیامک',
             self::Email => 'ایمیل',
             self::Face2Face => 'چهره به چهره',
         };

@@ -72,7 +72,7 @@ class ReplyController
 
         $isLiked ? event(new ReplyLiked($reply, $user)) : event(new ReplyDisliked($reply, $user));
 
-        return JsonResponse::success('', ['html' => $html]);
+        return JsonResponse::success('ثبت شد', ['html' => $html]);
     }
 
     public function verify(Topic $topic, Reply $reply)

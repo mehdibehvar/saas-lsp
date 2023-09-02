@@ -42,7 +42,7 @@
             </span>
         </div>
         <div class="list-col align-items-end">
-            <span class="subtitle"><?= verta($attachment->created_at)->format('h:i:s Y-m-d') ?></span>
+            <span class="subtitle">{{ nice_date($attachment->created_at) }}</span>
             @if($attachment->creator)
                 <a href="#" class="subtitle text-primary-dark">{{ $attachment->creator->display_name }}</a>
             @endif

@@ -9,7 +9,7 @@
             </div>
             <div class="list-col xl">
                 <span class="title">{!! $answer->question->question !!}</span>
-                <span class="text-secondary-70 fa-number">{{ verta($answer->created_at)->format('Y-m-d') }}</span>
+                <span class="text-secondary-70 fa-number">{{ nice_date($answer->created_at) }}</span>
             </div>
         </div>
         <div class="list-col sm fs-14 {{ $answer->status->toClass() }}">

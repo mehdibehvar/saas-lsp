@@ -15,9 +15,9 @@ enum EmployeeStatus: string
     public function toPersian()
     {
         return match($this){
-            self::Test => 'تستی',
-            self::Hired => 'استخدامی',
-            self::Exited => 'خارج شده',
+            self::Test => 'آزمایشی',
+            self::Hired => 'استخدام شده',
+            self::Exited => 'قطع همکاری',
         };
     }
 }

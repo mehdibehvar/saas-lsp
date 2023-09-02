@@ -27,10 +27,14 @@
         button[disabled=disabled] {
             opacity: 0.6;
         }
+        span.select2 {
+            min-width: 100%;
+        }
     </style>
     <script>
         $(document).ready(function () {
             $('#parent_id').select2({
+                placeholder: "سند مادر",
                 ajax: {
                     url: '{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}',
                     dataType: 'json',
@@ -73,17 +77,18 @@
                         data = data.data.data.data ?? data.data.data;
                         let results = data.map(item => {
                             let textData = [],
-                                code = item.code,
+                                id = item.id,
+                                code = toFaNumber(item.code),
                                 title = item.title;
 
-                            while (item.parent_code) {
+                            while (item.parent) {
                                 item = item.parent
                                 textData.push(item.title)
                             }
                             textData.reverse();
 
                             return {
-                                id: code,
+                                id: id,
                                 text: code + ': ' + textData.join(' > ') + ' > ' + title,
                             };
                         });

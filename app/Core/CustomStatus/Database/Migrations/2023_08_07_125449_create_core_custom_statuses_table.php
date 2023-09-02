@@ -34,6 +34,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('core_filters');
+        Schema::dropIfExists('core_custom_statuses');
     }
 };

@@ -1,0 +1,13 @@
+.section-enrollment-chapters {
+    .course-header {
+        padding: calc(var(--base-gutter) * 5) calc(var(--base-gutter) * 3) calc(var(--base-gutter) * 3);
+        .text.primary {
+            .title {
+                font-size: 19px;
+            }
+            .subtitle{
+                font-size: 14px;
+            }
+        }
+    }
+}

@@ -7,7 +7,6 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -72,6 +71,12 @@ class ProductRichCollector
         $productsFilter = new ProductsFilter();
         $products = $apiDto->filterInstance($productsFilter);
 
+        if ($request->has('condition')) {
+            foreach ($request->get('condition') as $method => $condition){
+                $products->{$method}(($condition[0] ?? null), ($condition[1] ?? null), ($condition[2] ?? null));
+            }
+        }
+
         if ($request->has('order_by')) {
             $products = $products->orderBy('id', $request->get('order_by'));
         }
@@ -80,13 +85,13 @@ class ProductRichCollector
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
+            $products = ProductsResource::collection($products);
         } else {
             $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+            ProductsResource::collection($products);
         }
 
-        ProductsResource::collection($products);
-
-        $this->data['list'] = ($products?->toArray() ?? []);
+        $this->data['list'] = ($products?->toArray($request) ?? []);
     }
 
     public function param(Request $request)
@@ -210,19 +215,14 @@ class ProductRichCollector
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
-        $chapterItems = $data['product']
-            ->items()
-            ->where('parent_id', $data['productItem']->id)
-            ->pluck('id')
-            ->toArray();
-
-        $enrollmentLogs = EnrollmentLog::where('user_id', $userId)
-            ->whereIn('product_item_id', $chapterItems)
+        $progressPercent = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
-            ->count();
+            ->where('product_item_id', $data['productItem']->id)
+            ->where('user_id', $userId)
+            ->first()?->progress_percent ?? 0;
 
         $this->data['chapter_stats'] = [
-            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs, count($chapterItems)),
+            'chapter_complete_percentage' => $progressPercent,
         ];
     }
 

@@ -6,8 +6,8 @@
                 <span class="subtitle"></span>
             </div>
         </div>
-        <div class="list-col sm fs-14 text-secondary-50">{{ isset($announcement->starts_at) ? verta($announcement->starts_at)->format('Y-m-d') : '' }}</div>
-        <div class="list-col sm fs-14 text-secondary-50">{{ isset($announcement->expires_at) ? verta($announcement->expires_at)->format('Y-m-d') : '' }}</div>
+        <div class="list-col sm fs-14 text-secondary-50">{{ isset($announcement->starts_at) ? nice_date($announcement->starts_at) : '' }}</div>
+        <div class="list-col sm fs-14 text-secondary-50">{{ isset($announcement->expires_at) ? nice_date($announcement->expires_at) : '' }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
             <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"

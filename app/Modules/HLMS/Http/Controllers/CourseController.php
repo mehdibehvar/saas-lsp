@@ -70,4 +70,15 @@ class CourseController
 
         return JsonResponse::success('دوره حذف شد.');
     }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('searchKey');
+        $data = Course::query()
+            ->search($searchKey)
+            ->select(['id', 'slug', 'name_en', 'name_fa'])
+            ->get();
+
+        return JsonResponse::success('', compact('data'));
+    }
 }

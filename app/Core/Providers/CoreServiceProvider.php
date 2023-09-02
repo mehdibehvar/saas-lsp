@@ -24,6 +24,7 @@ use App\Core\User\Observers\UserObserver;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
+use Illuminate\Notifications\Channels\MailChannel;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
@@ -54,10 +55,12 @@ class CoreServiceProvider extends ServiceProvider
         User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
-        Blade::component('current-theme', CurrentTheme::class);
-        Blade::component('theme-changer', ThemeChanger::class);
-        Blade::component('quickbar-links', QuickbarLinks::class);
-        Blade::component('user-participate-quiz-form', UserParticipateQuizForm::class);
+        Blade::components([
+            'current-theme' => CurrentTheme::class,
+            'theme-changer' => ThemeChanger::class,
+            'quickbar-links' => QuickbarLinks::class,
+            'user-participate-quiz-form' => UserParticipateQuizForm::class,
+        ]);
     }
 
     private function enforceMorphMap()
@@ -85,6 +88,7 @@ class CoreServiceProvider extends ServiceProvider
             'Access/Database/Migrations',
             'ActionLog/Database/Migrations',
             'Attachment/Database/Migrations',
+            'Authentication/Database/Migrations',
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',

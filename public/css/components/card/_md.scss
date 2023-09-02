@@ -13,12 +13,38 @@
         }
     }
     &-info {
-        .item {
+        .item, .tab {
             padding: 14px 16px;
         }
     }
+    &-enrollment{
+        padding: var(--base-gutter);
+        gap: var(--base-gutter);
+        > .header{
+            .icon{
+                width: 44px;
+                height: 44px;
+                img{
+                    width: 24px;
+                }
+            }
+            .text{
+                gap: 0;
+                .title{
+                    font-size: 16px;
+                }
+                .subtitle{
+                    font-size: 13px;
+                }
+            }
+        }
+        > .progress-section{
+            .subtitle{
+                font-size: 13px;
+            }
+        }
+    }
 }
-
 .list-row {
     > .content {
         .separator {
@@ -67,5 +93,22 @@
     }
     &.sticky-note.timeline:after {
         right: -31px;
+    }
+}
+.card-grid-activable{
+    --item-w: 160px;
+    > * {
+        padding: 34px 20px 30px;
+        gap: 8px;
+        i{
+            font-size: 34px;
+        }
+        img{
+            width: 40px;
+            height: 40px;
+        }
+        .toggle-input {
+            --size: 34px;
+        }
     }
 }

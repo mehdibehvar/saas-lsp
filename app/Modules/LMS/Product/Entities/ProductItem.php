@@ -81,6 +81,11 @@ class ProductItem extends Model
         ])->find($item_id);
     }
 
+    public static function getActiveItems()
+    {
+
+    }
+
     /*Functions*/
 
     public function addAttachment(Attachment $attachment)
@@ -177,13 +182,19 @@ class ProductItem extends Model
     {
         if ($this->type == ProductItemType::Chapter) {
             $firstItemOfChapter = self::query()
+                ->where('product_id', $this->product_id)
                 ->where('parent_id', $this->id)
                 ->orderBy('order')
                 ->whereNotNull('published_at')
                 ->first();
 
             if (is_null($firstItemOfChapter)) {
-                return $this;
+                return self::query()
+                    ->where('product_id', $this->product_id)
+                    ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    ->orderBy('order')
+                    ->whereNotNull('published_at')
+                    ->first();
             }
             return $firstItemOfChapter;
         }
@@ -343,6 +354,11 @@ class ProductItem extends Model
         $giftsAsArray = json_decode($this->attributes['payload'] ?? '', true) ?? [];
 
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
+    }
+
+    public function getAttachmentDurationSumAttribute()
+    {
+        return (json_decode($this->payload ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
     public function isPublished(): bool

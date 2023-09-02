@@ -23,6 +23,10 @@ Route::prefix('hlms/course')
             ->can('viewAny', Course::class)
             ->name('list');
 
+        Route::get('get-for-select', [CourseController::class, 'getForSelect'])
+            ->can('viewAny', Course::class)
+            ->name('getForSelect');
+
         Route::post('add', [CourseController::class, 'createOrUpdate'])
             ->can('create', Course::class)
             ->name('store');

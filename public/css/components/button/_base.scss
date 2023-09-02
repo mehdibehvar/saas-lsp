@@ -29,10 +29,10 @@
     }
 
     &:focus, &:active, &.active {
-        color: var(--btn-color-hover);
+        color: var(--btn-color-focus);
         background: var(--btn-bg-focus);
         border-color: var(--btn-border-focus);
-        --spinner-color: var(--btn-color-hover);
+        --spinner-color: var(--btn-color-focus);
     }
 
     &.icon, i, .icon {
@@ -66,6 +66,17 @@
             --btn-color-hover: var(--btn-color-hover) !important;
             --btn-color-focus: var(--btn-color-hover) !important;
         }
+    }
+
+    &.transparent-white {
+        --btn-bg: transparent !important;
+        --btn-bg-hover: white !important;
+        --btn-bg-focus: white !important;
+        --btn-border: transparent !important;
+        --btn-border-hover: var(--primary) !important;
+        --btn-border-focus: var(--primary) !important;
+        --btn-color-hover: var(--primary) !important;
+        --btn-color-focus: var(--primary) !important;
     }
 
     i.square {
@@ -135,19 +146,6 @@
     @each $color-name, $code in $primary-colors {
         &-#{$color-name} {
 
-
-
-            //--#{$color-name}-btn-bg: white;
-            //--#{$color-name}-btn-bg-hover: var(--secondary-3);
-            //--#{$color-name}-btn-bg-focus: var(--secondary-7);
-            //--#{$color-name}-btn-color: var(--secondary-85);
-            //--#{$color-name}-btn-color-hover: var(--secondary);
-            //--#{$color-name}-btn-color-focus: var(--secondary);
-            //--#{$color-name}-btn-border: var(--secondary-30);
-            //--#{$color-name}-btn-border-hover: var(--secondary-30);
-            //--#{$color-name}-btn-border-focus: var(--secondary-30);
-
-
             --#{$color-name}-btn-border: var(--#{$color-name});
             @if $color-name == 'warning' {
                 --#{$color-name}-btn-color: var(--secondary);
@@ -164,9 +162,15 @@
             --#{$color-name}-btn-border-hover: var(--#{$color-name});
             --#{$color-name}-btn-border-focus: var(--#{$color-name});
             @if $color-name == 'warning' {
-                --#{$color-name}-btn-color-hover: #3c4043;
-            } @else {
+                --#{$color-name}-btn-color-hover: var(--secondary);
+                --#{$color-name}-btn-color-focus: var(--secondary-70);
+            } @else if $color-name == 'white' {
+                --#{$color-name}-btn-color-hover: var(--secondary-70);
+                --#{$color-name}-btn-color-focus: var(--secondary-50);
+            }
+            @else {
                 --#{$color-name}-btn-color-hover: var(--#{$color-name});
+                --#{$color-name}-btn-color-focus: var(--#{$color-name}-70);
             }
 
 

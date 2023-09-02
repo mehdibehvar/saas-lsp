@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -33,8 +34,8 @@ use Illuminate\Support\Facades\DB;
  * @property array $teachers
  * @property array $payload
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read User $creator
  * @property-read Collection|Module[] $modules
@@ -64,10 +65,7 @@ class Course extends Model
     public static function getForSelect(?string $searchKey = null)
     {
         return self::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('id', '=', $searchKey)
-                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
-            })
+            ->search($searchKey)
             ->pluck('name_fa', 'id')->toArray();
     }
 
@@ -87,6 +85,11 @@ class Course extends Model
             'modules.hlms.course.partials._course-content',
             compact('course', 'currentModuleId', 'currentLessonId', 'currentSectionId')
         );
+    }
+
+    public function getIconAttribute()
+    {
+        return $this->payload['icon_single_color'] ?? asset('img/hlms/default-icon.svg');
     }
 
     public function getTotalSectionsCount()
@@ -213,5 +216,15 @@ class Course extends Model
     public function logs(): HasMany
     {
         return $this->hasMany(UserSection::class, 'course_id');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey = null)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $query->where('id', '=', $searchKey)
+                ->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+        });
     }
 }
