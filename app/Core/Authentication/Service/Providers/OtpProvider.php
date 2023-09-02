@@ -37,7 +37,7 @@ class OtpProvider extends BaseProvider implements AuthProvider
     public function loginOrRegister(array $data): User
     {
         TemporaryCode::verify($data);
-        $user = $this->findUser($data['mobile'] ?? $data['email']);
+        $user = $this->findUser($data['input']);
         if (!$user) {
             $user = User::new($data);
         }
