@@ -27,19 +27,19 @@
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>طول</label>
+            <label>طول (پیکسل)</label>
             <input type="number" name="width" value="{{ $promotionPosition->width ?? '' }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>عرض</label>
+            <label>عرض (پیکسل)</label>
             <input type="number" name="height" value="{{ $promotionPosition->height ?? '' }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label for="parent">نوع جایگاه</label>
+            <label for="parent">مکان نمایش</label>
             <select name="container" class="select2">
                 @foreach($containers as $name => $persianName)
                     <option
@@ -50,7 +50,7 @@
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label for="parent">نوع بنر</label>
+            <label for="parent">نوع بنرها</label>
             <select name="banner_type" class="select2">
                 @foreach($bannerTypes as $name => $persianName)
                     <option

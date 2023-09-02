@@ -5,29 +5,35 @@
         <section>
             <div class="header p-0 card-info sticky-header">
                 <div class="d-flex align-items-center justify-content-between gap-x-2">
-                    <a href="#"
+                    <a href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>1])}}"
                        class="item">
-                        <i class="icon si-image-3"></i>
+                        <i class="icon si-image-check"></i>
                         <div class="text">
-                            <span class="title">بنرها</span>
+                            <span class="title">بنرهای
+                        فعال</span>
                         </div>
                     </a>
-                    <i class="separator"></i>
-                    <a class="btn-success sm"
-                       href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>1])}}">بنرهای
-                        فعال</a>
-                    <i class="separator"></i>
-                    <a class="btn-warning sm"
-                       href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>0])}}">بنرهای
-                        قبلی</a>
-                    <i class="separator"></i>
-                    <a class="btn-info md" href="#"><i class="icon si-eye-r"></i></a>
+                    <a href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>0])}}"
+                       class="item">
+                        <i class="icon si-image-cross"></i>
+                        <div class="text">
+                            <span class="title">بنرهای
+                        غیرفعال</span>
+                        </div>
+                    </a>
+                    <a href="#"
+                       class="item">
+                        <i class="icon si-play-circle"></i>
+                        <div class="text">
+                            <span class="title">مشاهده</span>
+                        </div>
+                    </a>
                 </div>
 
 
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
-                <div class="col-lg-1 col-sm-1 col-1 px-2">
-                    <a class="btn-success sm" href="#" data-jsc="modal#createTerm">افزودن</a>
+                <div class="col-lg-2 col-sm-2 col-2 px-2">
+                    <a class="btn-success sm" href="#" data-jsc="modal#createTerm">افزودن بنر جدید</a>
                 </div>
             </div>
             <div class="content tab-content active">

@@ -8,14 +8,14 @@ enum PromotionPositionContainer: string
 {
     use EnumHasPersianListTrait;
 
-    case App = 'app';
     case Website = 'website';
+    case App = 'app';
 
     public function toPersian()
     {
         return match ($this) {
-            self::App => 'اپلیکیشن',
             self::Website => 'وبسایت',
+            self::App => 'اپلیکیشن',
         };
     }
 }

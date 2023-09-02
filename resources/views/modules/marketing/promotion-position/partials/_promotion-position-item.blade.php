@@ -23,7 +23,6 @@
         </div>
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">
-                <h4 class="mb-3">ویرایش جایگاه پروموشن</h4>
                 @relativeInclude('_promotion-position-form', compact('promotionPosition'))
             </div>
         </div>
