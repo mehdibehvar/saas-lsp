@@ -73,9 +73,11 @@ class AuthController
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
-            ['token' => $user->getRelation('plainTextToken')]
+            [
+                'token' => $user->getRelation('plainTextToken'),
+                'is_user_registered' => $user->getRelation('isUserRegistered'),
+            ]
         );
-
     }
 
     public function logout()

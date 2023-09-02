@@ -40,6 +40,9 @@ class OtpProvider extends BaseProvider implements AuthProvider
         $user = $this->findUser($data['input']);
         if (!$user) {
             $user = User::new($data);
+            $user->setRelation('isUserRegistered', true);
+        }else {
+            $user->setRelation('isUserRegistered', false);
         }
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));

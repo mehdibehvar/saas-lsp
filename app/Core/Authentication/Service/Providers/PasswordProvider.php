@@ -42,6 +42,9 @@ class PasswordProvider extends BaseProvider implements AuthProvider
         }
         if (!$user) {
             $user = User::new($data);
+            $user->setRelation('isUserRegistered', true);
+        }else {
+            $user->setRelation('isUserRegistered', false);
         }
         $token = $user->createToken(config('sanctum.token_name'));
         Auth::loginUsingId($user->id, true);

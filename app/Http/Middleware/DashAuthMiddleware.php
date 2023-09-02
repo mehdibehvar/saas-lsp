@@ -77,6 +77,7 @@ class DashAuthMiddleware
             route('auth.login'),
             route('auth.logout'),
             route('auth.register'),
+            route('auth.loginOrRegister'),
             route('verification.fields.form'),
             route('verification.fields.verify'),
             route('verification.send.code'),
