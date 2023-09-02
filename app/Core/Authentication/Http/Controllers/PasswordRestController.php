@@ -34,7 +34,7 @@ class PasswordRestController
             $user = AuthManager::otpProvider()->login($data);
             $user->allowToPasswordReset()->save();
         } catch (AuthExceptions $e) {
-            return JsonResponse::error($e->getMessage());
+            return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success('تایید شد.', ['token' => $user->getRelation('plainTextToken')]);
