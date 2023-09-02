@@ -60,7 +60,10 @@ class AuthController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
+        $input = $validator->get('input');
         $data = $validator->only(['input', 'otp', 'password', 'auth_method']);
+        // use key:mobile,email,username for User::new();
+        $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
 
         try {
             $user = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
