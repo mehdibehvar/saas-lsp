@@ -7,7 +7,6 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;

@@ -210,7 +210,7 @@ class Product extends Model
                 continue;
             }
 
-            $mentor = Faculty::with(['user.resume'])->find($mentor);
+            $mentor = Faculty::with(['user.resume'])->where('user_id', $mentor)->first();
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }

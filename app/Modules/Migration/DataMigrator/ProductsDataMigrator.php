@@ -227,6 +227,7 @@ class ProductsDataMigrator extends Command
 
     private function getSupperTypeIdForProduct($productSlug)
     {
+        $productEntityType =(new Product())->getMorphClass();
         return match ($productSlug) {
             'js-expert',
             'typescript-expert',
@@ -297,14 +298,14 @@ class ProductsDataMigrator extends Command
             'programming-alphabet',
             'product-design-expert',
             'seo-expert',
-            => SuperType::where('entity', Product::class)->where('name_en', 'technical skills')->first()->id,
+            => SuperType::where('entity_type', $productEntityType)->where('name_en', 'technical skills')->first()->id,
 
             'effective-feedback',
             'essential-soft-skills',
             'Soft-skills',
             'tech-leadership',
             'learning-skills',
-            => SuperType::where('entity', Product::class)->where('name_en', 'soft skills')->first()->id,
+            => SuperType::where('entity_type',$productEntityType)->where('name_en', 'soft skills')->first()->id,
 
             'video-content-for-programmers',
             'Intermediate-level',
@@ -322,7 +323,7 @@ class ProductsDataMigrator extends Command
             'tax-for-online-business',
             'eop-elementary',
             'content-marketing-webinar-intro',
-            => SuperType::where('entity', Product::class)->where('name_en', 'functional skills')->first()->id,
+            => SuperType::where('entity_type',$productEntityType)->where('name_en', 'functional skills')->first()->id,
 
             default => null,
         };
@@ -330,8 +331,9 @@ class ProductsDataMigrator extends Command
 
     private function initSuperTypes()
     {
+        $entityType = (new Product())->getMorphClass();
         SuperType::query()->firstOrCreate([
-            'entity' => Product::class,
+            'entity_type' => $entityType,
             'name_en' => 'technical skills',
         ], [
             'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
@@ -341,7 +343,7 @@ class ProductsDataMigrator extends Command
         ]);
 
         SuperType::query()->firstOrCreate([
-            'entity' => Product::class,
+            'entity_type' => $entityType,
             'name_en' => 'soft skills',
         ], [
             'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
@@ -351,7 +353,7 @@ class ProductsDataMigrator extends Command
         ]);
 
         SuperType::query()->firstOrCreate([
-            'entity' => Product::class,
+            'entity_type' => $entityType,
             'name_en' => 'functional skills',
         ], [
             'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
@@ -363,6 +365,6 @@ class ProductsDataMigrator extends Command
 
     private function getMentorsOfProduct($productId): ?array
     {
-        return DB::connection('migration_source_db')->table('mentors')->where('product_id', $productId)->pluck('id')->toArray();
+        return DB::connection('migration_source_db')->table('mentors')->where('product_id', $productId)->pluck('user_id')->toArray();
     }
 }
