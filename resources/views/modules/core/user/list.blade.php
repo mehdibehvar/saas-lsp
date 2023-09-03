@@ -64,6 +64,7 @@
                                   data-jsc="footer.collapse-content-role"></span>
                             <span class="row-icon btn-circle sm si-edit-3"
                                   data-jsc="footer.collapse-content-info"></span>
+                            <a href="{{ route('core.user.resume.form', $user->id) }}" class="row-icon btn-circle sm si-clipboard-check"></a >
                         </div>
                         {{--                    active--}}
                         <div class="footer">
