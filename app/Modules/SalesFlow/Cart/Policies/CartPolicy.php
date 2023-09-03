@@ -44,7 +44,7 @@ class CartPolicy
         }
 
         if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products']) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
-            return AccessResponse::deny('این محصول قبلا به شما تعلق گرفته است.');
+            return AccessResponse::deny('شما قبلا در این دوره ثبت نام کرده اید.');
         }
 
         return AccessResponse::allow();
