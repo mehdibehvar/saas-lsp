@@ -52,5 +52,6 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::video-js')
     @include('Script::ckeditor-mini')
 @endsection

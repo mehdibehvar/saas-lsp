@@ -15842,6 +15842,9 @@ a.badge-message:hover {
 .card-enrollment > .header .icon img {
   width: 34px;
 }
+.card-enrollment > .header .icon i {
+  font-size: 28px;
+}
 .card-enrollment > .header .text {
   display: -webkit-flex;
   display: flex;
@@ -20563,6 +20566,9 @@ tool-tip {
   }
   .card-enrollment > .header .icon img {
     width: 24px;
+  }
+  .card-enrollment > .header .icon i {
+    font-size: 20px;
   }
   .card-enrollment > .header .text {
     gap: 0;

@@ -16,12 +16,18 @@
                         }, 120000);</script>
                 @endif
                 @else
-                    <video class="video-js app-product-video w-100 d-flex" controls preload="auto">
-                        <source
-                            src="{{ str_replace('/dev', '', $attachment->full_url) }}"
-                            type="video/mp4"/>
+                    <video
+                        class="video-js w-100"
+                        controls
+                        preload="auto"
+                        data-setup='{}'>
+                        <source src="{{ str_replace('/dev', '', $attachment->full_url) }}" type="video/mp4"></source>
                         <p class="vjs-no-js">
-                            جاوا‌اسکریپت غیرفعال می‌باشد
+                            To view this video please enable JavaScript, and consider upgrading to a
+                            web browser that
+                            <a href="https://videojs.com/html5-video-support/" target="_blank">
+                                supports HTML5 video
+                            </a>
                         </p>
                     </video>
         @endif
