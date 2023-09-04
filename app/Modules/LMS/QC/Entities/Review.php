@@ -69,7 +69,7 @@ class Review extends Model
         $review->product_id = $item->product_id;
         $review->item_id = $item->id;
         $review->comment = $comment;
-        $review->rate = $rate;
+        $review->rate = ReviewRate::from($rate);
         return $review;
     }
 
