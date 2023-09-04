@@ -10,11 +10,12 @@
                   class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 @method('put')
-                <button type="submit" class="btn-outline-primary sm">
-                    تکمیل جلسه
-                    <i class="si-check-r d-none d-sm-flex"></i>
-                </button>
+
             </form>
+            <button class="btn-outline-primary sm video-screen-rating-show">
+                تکمیل جلسه
+                <i class="si-check-r d-none d-sm-flex"></i>
+            </button>
         @endif
     </div>
     <div class="col-6 d-flex justify-content-end">

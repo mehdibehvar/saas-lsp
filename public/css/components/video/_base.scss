@@ -1,8 +1,7 @@
-.video-rating{
+.video-screen{
     position: relative;
-    overflow: hidden;
-    border-radius: var(--base-radius);
-    &:not(.show){
+    margin: calc(var(--py) * -1) 0 0 calc(((var(--bs-gutter-x) * 2.25) + 1px) * -1);
+    &:not(.rating){
         .overlay{
             visibility: hidden;
             opacity: 0;
@@ -11,20 +10,16 @@
             display: none;
         }
     }
-    video{
-        width: 100% !important;
-        height: 100% !important;
-    }
     .overlay{
         position: absolute;
         inset: 0;
-        background: rgba(0,0,0,.85);
+        background: rgba(0,0,0,.95);
         display: -webkit-flex;
         display: flex;
-         align-items: center;
+        align-items: center;
         justify-content: center;
         flex-direction: column;
-        gap: var(--base-gutter);
+        gap: calc(var(--base-gutter) * 1.5);
         transition: .15s;
         overflow-y: auto;
         height: calc(100% + (var(--base-gutter) * 8));
@@ -44,17 +39,30 @@
             display: flex;
             justify-content: center;
             gap: 8px;
+            margin-top: calc(var(--base-gutter) * -.5);
             > * {
                 background-color: transparent;
                 background-size: 100%;
                 border: none !important;
                 color: white;
-                width: 60px;
-                height: 60px;
+                width: 70px;
+                height: 70px;
                 cursor: pointer;
                 opacity: .5;
+                position: relative;
                 &:hover, &:checked{
                     opacity: 1;
+                }
+                &.loading{
+                    &:before{
+                        position: absolute;
+                        inset: -10px;
+                        content: '';
+                        border: solid 5px rgba(255,255,255,.35);
+                        border-right-color: transparent;
+                        animation: spinner .45s linear infinite;
+                        border-radius: 50%;
+                    }
                 }
             }
             > :nth-child(1){
@@ -99,4 +107,7 @@
             opacity: .5;
         }
     }
+}
+video{
+    background-color: var(--secondary)
 }

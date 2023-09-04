@@ -1,0 +1,43 @@
+.video-screen{
+  margin: calc(var(--py) * -1) calc((var(--gutter-md) / 2) * -1) 0 calc((var(--gutter-md) / 2) * -1);
+  .overlay{
+    display: block;
+    text-align: center;
+    padding: calc(var(--base-gutter)*1.5) calc(var(--base-gutter)*1);
+    > * {
+      margin: var(--base-gutter) 0;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 28px;
+    }
+    textarea{
+      height: 40px;
+      max-height: 40px;
+      padding: 5px 12px !important;
+    }
+    textarea,.btn-submit{
+      margin: calc(var(--base-gutter) * .15) 0;
+    }
+    .rates{
+      margin-top: calc(var(--base-gutter) * .35);
+      > * {
+        width: 26px;
+        height: 26px;
+      }
+    }
+    .btn-submit{
+      font-size: 13px;
+      padding: 5px 10px;
+      i{
+        font-size: 15px;
+      }
+    }
+  }
+  .close {
+    left: calc(var(--base-gutter) / 2);
+    top: calc(var(--base-gutter) / 2);
+    font-size: 20px;
+  }
+}
