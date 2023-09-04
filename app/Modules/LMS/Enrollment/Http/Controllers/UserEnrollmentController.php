@@ -101,6 +101,11 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
+        if($request->has('rate')){
+            $currentItem = ProductItem::find($itemId);
+            Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+        }
+
         $chapter = ProductItem::where('id', $productItem->parent_id)->first();
         $nextItem = $productItem->next();
         if ($nextItem->parent_id != $chapter->id) {
