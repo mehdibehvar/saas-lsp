@@ -1,10 +1,10 @@
 @if(isset($bannerContent) && $promotionPosition->is_image_type)
     <div class="d-flex align-items-center justify-content-center gap-4 my-4">
         <div>
-            <img src="{{$bannerContent->desktop_image_url}}" style="max-height:150px">
+            <img src="{{Storage::url($bannerContent->desktop_image_url)}}" style="max-height:150px">
         </div>
         <div>
-            <img src="{{$bannerContent->mobile_image_url}}" style="max-height:150px">
+            <img src="{{Storage::url($bannerContent->mobile_image_url)}}" style="max-height:150px">
         </div>
     </div>
 @endif
@@ -12,6 +12,7 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('marketing.promotion-position.banner.save',$promotionPosition->id)}}">
     @csrf
+    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl"
            value="{{ route('marketing.promotion-position.banner.list',$promotionPosition->id) }}">
     <input type="hidden" name="promotion_position_id" value="{{$promotionPosition->id}}">
@@ -22,16 +23,24 @@
     @if($promotionPosition->is_image_type)
         <div class="col-lg-6 col-12">
             <div class="input-group">
-                <label>تصویر دسکتاپ</label>
-                <input type="text" class="ltr" name="desktop_image_url"
-                       value="{{ $bannerContent->desktop_image_url ?? '' }}">
+                <label
+                    style="min-width: auto">{!! isset($bannerContent->desktop_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->desktop_image_url).'" alt="'.$bannerContent->desktop_image_url.'" />' : 'تصویر دسکتاپ' !!}</label>
+                <label class="btn primary full position-relative" for="file-image1">
+                    آپلود<span
+                        class="d-none d-sm-inline-flex">تصویر دسکتاپ</span>
+                    <input type="file" name="desktop_image" id="file-image1" class="d-none">
+                </label>
             </div>
         </div>
         <div class="col-lg-6 col-12">
             <div class="input-group">
-                <label>تصویر موبایل</label>
-                <input type="text" class="ltr" name="mobile_image_url"
-                       value="{{ $bannerContent->mobile_image_url ?? '' }}">
+                <label
+                    style="min-width: auto">{!! isset($bannerContent->mobile_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->mobile_image_url).'" alt="'.$bannerContent->mobile_image_url.'" />' : 'تصویر موبایل' !!}</label>
+                <label class="btn primary full position-relative" for="file-image2">
+                    آپلود<span
+                        class="d-none d-sm-inline-flex">تصویر موبایل</span>
+                    <input type="file" name="mobile_image" id="file-image2" class="d-none">
+                </label>
             </div>
         </div>
     @endif

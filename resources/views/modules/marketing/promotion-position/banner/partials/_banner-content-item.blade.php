@@ -3,7 +3,7 @@
         <div class="content">
             <div class="scrollable">
                 <div class="list-col sm d-flex" style="max-width:60px">
-                    <img src="{{$bannerContent->desktop_image_url}}" alt="" width="30">
+                    <img src="{{Storage::url($bannerContent->desktop_image_url)}}" alt="" width="30">
                 </div>
                 <div class="list-col md d-flex">
                     <div class="title fw-700">
