@@ -52,7 +52,7 @@ class FollowupController
 
         $followup->created_by = UserService::userId();
         $followup->task_id = $task->id;
-        $followup->current_state_id = $task->id;
+        $followup->current_state_id = $task->state_id;
         $followup->next_state_id = $data['state'];
         $followup->type = FollowupType::Refer;
         $followup->next_followup_date = $data['next_followup_date'];
