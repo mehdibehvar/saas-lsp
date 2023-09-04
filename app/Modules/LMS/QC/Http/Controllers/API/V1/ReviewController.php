@@ -101,12 +101,19 @@ class ReviewController extends Controller
     {
         $stats = Review::query()
             ->selectRaw('rate, count(user_id) as users_count')
-            ->where('type', ReviewType::ItemReview->value)
+            ->where('type', ReviewType::ItemReview)
             ->where('item_id', $id)
             ->groupBy('rate')
             ->get()
-            ->keyBy('rate')
+//            ->keyBy('rate')
             ->toArray();
+
+
+        foreach ($stats as $key => $stat)
+        {
+            $stats[$stat['rate']] = $stat;
+            unset($stats[$key]);
+        }
 
         return JsonResponse::success('', $stats);
     }
