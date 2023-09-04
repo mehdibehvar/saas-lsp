@@ -8,7 +8,7 @@
 
                         <!-- video player -->
                         @if(!is_null($attachment->stream_id))
-                            <div id="slplayer" data-type="kavimo" data-media-id="{{$attachment->stream_id}}">
+                            <div id="slplayer" data-type="kavimo" data-media-id="{{$attachment->stream_id}}" class="position-relative">
                                 @if(\App\Core\General\Services\Kavimo\KavimoService::is_ready_to_play($attachment->stream_id))
                                     {!!$attachment->stream_embed_script!!}
                                 @else
@@ -60,9 +60,6 @@
                                                 <i class="si-arrow-left-r"></i>
                                             </button>
                                         </form>
-
-
-
                                         <i class="close si-cross-r" data-tooltip="بستن"></i>
                         @endif
                     </div>
