@@ -112,7 +112,7 @@ class UserEnrollmentController
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('انجام شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success('نظر شما با موفقیت ثبت شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
     }
 
     public function stats(Request $request)
