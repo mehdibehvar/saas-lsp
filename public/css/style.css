@@ -19212,6 +19212,7 @@ tool-tip {
   height: calc(100% + var(--base-gutter) * 8);
   max-height: 100%;
   padding: calc(var(--base-gutter) * 4);
+  z-index: 1;
 }
 .video-screen .overlay * {
   flex-shrink: 0;
