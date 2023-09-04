@@ -16,6 +16,15 @@ class BannerContent extends Model
 
     protected $guarded = [];
 
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function scopePresentable($query)
+    {
+        return $query->where('starts_at', '<=', now())->where('ends_at', '>=', now());
+    }
 
     public function position()
     {
