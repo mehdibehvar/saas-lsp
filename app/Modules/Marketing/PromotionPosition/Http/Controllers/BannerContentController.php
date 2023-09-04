@@ -17,7 +17,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
-use App\Modules\Marketing\PromotionPosition\Http\Filters\BannerContentFilter;
 use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerContentValidator;
 use Illuminate\Http\Request;
 
@@ -62,6 +61,7 @@ class BannerContentController
             $imageMobileData['entity_id'] = $bannerContent->getKey();
             $imageMobile = Attachment::createOrUpdate($imageMobileData, $bannerContent->title);
             $bannerContent->mobile_image_url = $imageMobile->url ?? null;
+            $bannerContent->mobileImage()->associate($imageMobile);
             $bannerContent->save();
         }
 
@@ -71,6 +71,7 @@ class BannerContentController
             $imageDesktopData['entity_id'] = $bannerContent->getKey();
             $imageDesktop = Attachment::createOrUpdate($imageDesktopData, $bannerContent->title);
             $bannerContent->desktop_image_url = $imageDesktop->url ?? null;
+            $bannerContent->desktopImage()->associate($imageDesktop);
             $bannerContent->save();
         }
 
