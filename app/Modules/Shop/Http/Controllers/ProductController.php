@@ -99,10 +99,10 @@ class ProductController extends Controller
     }
 
 
-    public function destroy(Product $product)
+    public function delete(Product $product)
     {
         $product->delete();
-        return redirect()->back();
+        return JsonResponse::success('محصول با موفقیت حذف شد.');
     }
 
     public function images(Request $request)
