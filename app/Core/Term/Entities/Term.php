@@ -46,7 +46,7 @@ class Term extends Model
 
     public function shopProducts()
     {
-        return $this->morphedByMany(ShopProduct::class, 'entity', 'termmables');
+        return $this->hasMany(ShopProduct::class, 'category_id', 'id');
     }
 
     public function attributes()
