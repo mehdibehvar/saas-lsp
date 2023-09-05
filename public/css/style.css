@@ -15812,7 +15812,8 @@ a.badge-message:hover {
   --border-focus: var(--secondary-20);
 }
 .card-enrollment {
-  background: var(--primary-3);
+  background: var(--primary-5);
+  border: solid 1px var(--primary-20);
   border-radius: calc(var(--base-gutter) * 0.5);
   display: -webkit-flex;
   display: flex;
