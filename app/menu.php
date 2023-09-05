@@ -5,7 +5,6 @@ use App\Core\Quiz\Enums\QuestionType;
 use App\Core\SuperType\Entities\SuperType;
 
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
-
 return [
     "core" => [
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
@@ -15,6 +14,7 @@ return [
         ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-layers-r", "title" => "برند ها", "url" => route('core.brand.list'),  'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "نوتیفیکیشن", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-megaphone-r", "title" => "اعلامیه‌ها", "url" => route('core.announcement.list'), 'sub_module' => 'announcement', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
@@ -26,7 +26,7 @@ return [
         ["icon" => "si-calendar-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
         ["icon" => "si-comment-2-dots-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'cms_posts', 'menu' => 'cms'])],
         ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => route('cms.hook.list')],
-        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms', 'et' => ' cms_posts'])],
+        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms', 'et' => 'cms_posts'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'cms']), 'min_access' => RoleLevel::Manager],
     ],

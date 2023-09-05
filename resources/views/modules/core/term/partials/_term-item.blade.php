@@ -47,8 +47,8 @@
             <div class="mt-3">{!! $term->content !!}</div>
         </div>
     </div>
-    @if($term->terms->count() > 0)
-        @foreach($term->terms as $child)
+    @if($terms->where('parent_id', $term->id)->count() > 0)
+        @foreach($terms->where('parent_id', $term->id) as $child)
             @relativeInclude('_term-item', ['term' => $child])
         @endforeach
     @endif

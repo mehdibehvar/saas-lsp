@@ -37,7 +37,7 @@
                                                     @else
                                                         <button type="button" class="btn" data-jsc="ajax-request"
                                                                 data-after-success="closure" data-fn="afterSentToken" data-before-send="addInputValue"
-                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","auth_method":"OtpBased"}'>
+                                                                data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال کد</span>
                                                         </button>
                                                         <button type="submit" class="btn d-none">ذخیره</button>
@@ -45,7 +45,7 @@
                                                 </div>
                                             </form>
                                             @if(!$user->mobileVerified())
-                                                <form action="{{ route('auth.verify.otp') }}" class="verify mt-3 d-none"
+                                                <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none"
                                                       method="post" data-jsc="ajax-form" data-after-success="closure" data-fn="verifyAction">
                                                     @csrf
 
@@ -56,7 +56,7 @@
                                                         @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->mobile])
                                                         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
-                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","auth_method":"OtpBased"}'>
+                                                                data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال مجدد (</span>
                                                             <span class="text-danger-80" data-start="120" data-jsc="countdown">120</span>
                                                             <span>ثانیه</span>
@@ -87,7 +87,7 @@
                                                     @else
                                                         <button type="button" class="btn" data-jsc="ajax-request"
                                                                 data-after-success="closure" data-fn="afterSentToken" data-before-send="addInputValue"
-                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","auth_method":"OtpBased"}'>
+                                                                data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال کد</span>
                                                         </button>
                                                         <button type="submit" class="btn d-none">ذخیره</button>
@@ -95,7 +95,7 @@
                                                 </div>
                                             </form>
                                             @if(!$user->emailVerified())
-                                                <form action="{{ route('auth.verify.otp') }}" class="verify mt-3 d-none"
+                                                <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none"
                                                       method="post" data-jsc="ajax-form" data-after-success="closure" data-fn="verifyAction">
                                                     @csrf
 
@@ -106,7 +106,7 @@
                                                         @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->email])
                                                         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
-                                                                data-ajax='{"route":"{{ route('auth.send.otp') }}","input":"{{ $user->email }}", "auth_method":"OtpBased"}'>
+                                                                data-ajax='{"route":"{{ route('verification.send.code') }}","input":"{{ $user->email }}"}'>
                                                             <span>ارسال مجدد (</span>
                                                             <span class="text-danger-80" data-start="120" data-jsc="countdown">120</span>
                                                             <span>ثانیه</span>

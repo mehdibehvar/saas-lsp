@@ -56,17 +56,15 @@ class ImportUserService
         $users = [];
         foreach ($records as $record) {
             $mobile = empty($record['mobile']) ? null : '0' . ltrim($record['mobile'], '0');
-            $password = empty($record['national_code']) ? null : Hash::make($record['national_code']);
             $newUser = [
                 'real_name' => empty($record['name']) ? null : $record['name'],
                 'display_name' => empty($record['name']) ? null : $record['name'],
                 'mobile' => $mobile,
                 'email' => empty($record['email']) ? null : $record['email'],
                 'username' => empty($record['username']) ? (empty($mobile) ? null : $mobile) : $record['username'],
-                'national_code' => empty($record['national_code']) ? null : $record['national_code'],
+                'national_code' => $this->getNationalCode($record['national_code']),
                 'gender' => empty($record['gender']) ? null : str_replace(['مرد', 'زن'], ['m', 'f'], $record['gender']),
                 'birth_date' => empty($record['birth_date']) ? null : DateTime::jalaliToGregorian($record['birth_date']),
-                'password' => $password,
                 'created_at' => now(),
                 'updated_at' => now(),
                 'city' => $this->getCity($record['city'])?->id ?? null,
@@ -83,5 +81,15 @@ class ImportUserService
     private function getCity(string $param): ?City
     {
         return $this->cities->where('name', '%LIKE%', $param)->first();
+    }
+
+    private function getNationalCode(string $nationalCode): null|string
+    {
+        $nationalCode = empty($nationalCode) ? null : $nationalCode;
+        if (strlen($nationalCode) < 10 and !is_null($nationalCode))
+            do
+                $nationalCode = '0' . $nationalCode;
+            while (strlen($nationalCode) < 10);
+        return $nationalCode;
     }
 }

@@ -1,7 +1,7 @@
-<div class="list inline hoverable-list padding-bottom p-sm sm mb-3 sidebar-chapter-items">
+<div class="list inline hoverable-list padding-bottom p-sm sm mb-3">
     @foreach($chapterItems as $chapterItem)
         <a class="padding-x {{ $chapterItem->id == $item->id ? 'active fw-700' : '' }}" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) }}">
-            <?php
+                <?php
                 $itemIcon = '';
                 $itemType = $chapterItem->type->value;
                 if($itemType == 2){
@@ -27,7 +27,7 @@
                     <span class="info d-none d-lg-flex">
                             <span>{{ convert_seconds_to_persian_time($attachment->duration) }}</span>
                         </span>
-                    @endif
+                @endif
             @endforeach
         </a>
     @endforeach

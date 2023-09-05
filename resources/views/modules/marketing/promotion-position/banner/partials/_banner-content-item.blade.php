@@ -2,7 +2,10 @@
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
-                <div class="list-col lg d-flex">
+                <div class="list-col sm d-flex" style="max-width:60px">
+                    <img src="{{$bannerContent->desktop_image_url}}" alt="" width="30">
+                </div>
+                <div class="list-col md d-flex">
                     <div class="title fw-700">
                         <span>
                             <div class="md">{{ $bannerContent->title }}</div>
@@ -10,7 +13,16 @@
                         </span>
                     </div>
                 </div>
+                <div class="list-col sm align-items-end">
+                    <div class="title fw-700">
+                        <span>
+                            <div class="md">بازه نمایش</div>
+                            <small class="subtitle">12 خرداد تا 15 خرداد</small>
+                        </span>
+                    </div>
+                </div>
             </div>
+
             <div class="list-col align-items-end">
                 @if($bannerContent->is_active)
                     <span class="badge-success-light w-md-100 w-fit">
@@ -32,7 +44,6 @@
         </div>
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">
-                <h4 class="mb-3">ویرایش بنر</h4>
                 @relativeInclude('_banner-content-form', compact('bannerContent'))
             </div>
         </div>

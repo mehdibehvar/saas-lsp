@@ -14,6 +14,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
@@ -75,12 +76,30 @@ class UserEnrollmentController
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get();
+        $chapterItemsLogCount = EnrollmentLog::query()
+            ->where('user_id', UserService::userId())
+            ->where('enrollment_id', $enrollment->id)
+            ->whereIn('product_item_id', $chapterItems->pluck('id')->toArray())
+            ->whereNull('progress_percent')
+            ->count();
 
         $chapter = ProductItem::query()->whereNotNull('published_at')->findOrFail($chapterId);
+        $userChapterLog = EnrollmentLog::query()
+            ->where('user_id', UserService::userId())
+            ->where('enrollment_id', $enrollment->id)
+            ->where('product_item_id', $chapter->id)
+            ->whereNotNull('progress_percent')
+            ->first();
+
+        $nextChapter = $chapter->next();
+
         $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
+        $nextItem = $item->next();
+        $prevItem = $item->prev();
+
 
         $topics = Topic::query()
-            ->with(['last_replier', 'resolver'])
+            ->with(['last_replier', 'resolver', 'creator'])
             ->where('entity_type', 'lms_product_items')
             ->where('entity_id', $item->id)
             ->orderByDesc('id')
@@ -91,7 +110,7 @@ class UserEnrollmentController
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -101,13 +120,20 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
+        if ($request->has('rate')) {
+            $currentItem = ProductItem::find($itemId);
+            $review = Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+            $review->status = ReviewStatus::PublicReview;
+            $review->save();
+        }
+
         $chapter = ProductItem::where('id', $productItem->parent_id)->first();
         $nextItem = $productItem->next();
         if ($nextItem->parent_id != $chapter->id) {
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('انجام شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success('نظر شما با موفقیت ثبت شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
     }
 
     public function stats(Request $request)

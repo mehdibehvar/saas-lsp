@@ -128,7 +128,7 @@
                         </div>
 
                         @push('scripts')
-                            @include('Script::videojs')
+                            @include('Script::video-js')
                         @endpush
                     </div>
                 </section>

@@ -39,7 +39,7 @@ class SettingSeeder extends Seeder
 //            'payload' => '',
 //            "key" => "user_login_fields",
 //            "value" => "['username','email','mobile']",
-//            "options" => '{ "email": "ایمیل", "mobile": "شماره تماس", "username": "نام کاربری" }',
+//            "options" => '{ "email": "ایمیل", "mobile": "شماره موبایل", "username": "نام کاربری" }',
 //            "description" => "کاربران با این فیلدها قابلیت لاگین در سایت را دارند",
 //            'meta' => '{"is_multiple":1}',
 //            "hidden" => "1"
@@ -95,7 +95,7 @@ class SettingSeeder extends Seeder
             "payload" => "",
             "key" => "must_verified_fields",
             "value" => "['email','mobile']",
-            "options" => '{ "email": "ایمیل", "mobile": "شماره تماس"}',
+            "options" => '{ "email": "ایمیل", "mobile": "شماره موبایل"}',
             "description" => "می توانید از درست بودن ایمیل یا موبایل کاربر مطمئن شوید",
             'meta' => '{"is_multiple":0}',
             "hidden" => "1"

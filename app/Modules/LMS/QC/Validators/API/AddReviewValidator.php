@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\QC\Validators\API;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
@@ -22,8 +23,7 @@ class AddReviewValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        $user = auth('sanctum')->user();
-        if (!Enrollment::exists($user->id, $this->requestData['product_id'], Product::class)) {
+        if (!Enrollment::exists(UserService::userId(), $this->requestData['product_id'], (new Product())->getMorphClass())) {
             $this->setError('برای ثبت نظر باید دانشجوی این دوره باشید.');
 
             return true;
