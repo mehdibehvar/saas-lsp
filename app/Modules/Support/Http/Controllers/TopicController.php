@@ -97,7 +97,11 @@ class TopicController
 
         if (!$topic->exists && isset($data['entity_type'])) {
             $entity = DB::table($data['entity_type'])->find($data['entity_id']);
-            $topic->entity()->associate($entity);
+//            $topic->entity()->associate($entity);
+            if($entity){
+                $topic->entity_type = $data['entity_type'];
+                $topic->entity_id = $data['entity_id'];
+            }
         }
 
         if (!$topic->exists) {
