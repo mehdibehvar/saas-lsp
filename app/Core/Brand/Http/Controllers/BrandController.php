@@ -21,6 +21,12 @@ class BrandController extends Controller
             ->latest()
             ->paginate();
 
+        if ($request->ajax()){
+            return JsonResponse::json('',200,[
+                'brands'=> $brands,
+            ]);
+        }
+
         return WebResponse::view(
             'modules.core.brand.list',
             get_defined_vars()
