@@ -352,12 +352,12 @@ export default {
         },
         searchBrand(event) {
             let self = this;
-            axios.get(`/organization/list?s=${event.query}`, {
+            axios.get(`/core/brand/list?s=${event.query}`, {
                 headers: {
                     'Authorization': `Bearer ${self.authToken}`
                 }
             }).then(res => {
-                self.brands = res.data.data.organizations.data;
+                self.brands = res.data.data.brands.data;
             }, res => {
             });
         },
