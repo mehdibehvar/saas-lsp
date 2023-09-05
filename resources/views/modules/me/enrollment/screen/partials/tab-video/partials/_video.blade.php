@@ -36,7 +36,6 @@
                                 </a>
                             </p>
                         </video>
-                </div>
             @endif
             @if(!$item?->log?->completed_at)
                 <form class="overlay" data-jsc="ajax-form" method="post"
