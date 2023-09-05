@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  *
  * @property WorkflowType $type
  * @property array $allowed_initiators
+ * @property array $distribution_plan
  *
  * @property-read Carbon $deleted_at
  * @property Carbon $created_at
@@ -49,6 +50,7 @@ class Workflow extends Model
     protected $casts = [
         'type' => WorkflowType::class,
         'allowed_initiators' => 'array',
+        'distribution_plan' => 'array',
     ];
 
     protected static function newFactory()

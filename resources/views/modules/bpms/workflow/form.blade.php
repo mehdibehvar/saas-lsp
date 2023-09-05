@@ -23,11 +23,16 @@
                     <i class="icon si-list-ordered-2-r"></i>
                     <span class="title">مراحل فرایند</span>
                 </div>
+                <div class="item {{ $tab == 'distribution' ? 'active' : '' }}">
+                    <i class="icon si-list-ordered-2-r"></i>
+                    <span class="title">برنامه توزیع</span>
+                </div>
             </div>
 
             @relativeInclude('partials._workflow-info')
             @relativeInclude('partials._workflow-variables')
             @relativeInclude('partials._workflow-states')
+            @relativeInclude('partials._distribution-plan')
 
         </section>
     </div>
@@ -77,6 +82,29 @@
                             return {
                                 id: item.id,
                                 text: item.display_name,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#authorized_owners').select2({
+                ajax: {
+                    url: '{{ route('hr.employees.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            return {
+                                id: item.user_id,
+                                text: item.full_name,
                             };
                         });
                         return {

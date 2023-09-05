@@ -5,7 +5,6 @@ namespace App\Modules\HR\Shared\Http\Controllers;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -13,6 +12,7 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
@@ -78,5 +78,21 @@ class EmployeeController extends Controller
         }
 
         return JsonResponse::successfullyCreated('کارمند ایجاد شد');
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $data = Employee::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('full_name', 'like', "%$searchKey%");
+            })
+            ->active()
+            ->notUser()
+            ->select(['user_id', 'full_name'])
+            ->paginate(config('pagination.default_per_page'));
+
+        return JsonResponse::success('', compact('data'));
     }
 }
