@@ -80,7 +80,7 @@ class UserEnrollmentController
         $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
 
         $topics = Topic::query()
-            ->with(['last_replier', 'resolver'])
+            ->with(['last_replier', 'resolver', 'creator'])
             ->where('entity_type', 'lms_product_items')
             ->where('entity_id', $item->id)
             ->orderByDesc('id')
