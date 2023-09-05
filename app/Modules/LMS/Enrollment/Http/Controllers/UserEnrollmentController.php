@@ -75,8 +75,21 @@ class UserEnrollmentController
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get();
+        $chapterItemsLogCount = EnrollmentLog::query()
+            ->where('user_id', UserService::userId())
+            ->where('enrollment_id', $enrollment->id)
+            ->whereIn('product_item_id', $chapterItems->pluck('id')->toArray())
+            ->whereNull('progress_percent')
+            ->count();
 
         $chapter = ProductItem::query()->whereNotNull('published_at')->findOrFail($chapterId);
+        $userChapterLog = EnrollmentLog::query()
+            ->where('user_id', UserService::userId())
+            ->where('enrollment_id', $enrollment->id)
+            ->where('product_item_id', $chapter->id)
+            ->whereNotNull('progress_percent')
+            ->first();
+
         $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
 
         $topics = Topic::query()
@@ -91,7 +104,7 @@ class UserEnrollmentController
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -101,7 +114,7 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        if($request->has('rate')){
+        if ($request->has('rate')) {
             $currentItem = ProductItem::find($itemId);
             Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
         }
