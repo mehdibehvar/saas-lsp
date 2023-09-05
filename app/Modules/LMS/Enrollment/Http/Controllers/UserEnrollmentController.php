@@ -14,6 +14,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
@@ -121,7 +122,9 @@ class UserEnrollmentController
 
         if ($request->has('rate')) {
             $currentItem = ProductItem::find($itemId);
-            Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+            $review = Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+            $review->status = ReviewStatus::PublicReview;
+            $review->save();
         }
 
         $chapter = ProductItem::where('id', $productItem->parent_id)->first();
