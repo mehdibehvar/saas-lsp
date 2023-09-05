@@ -90,7 +90,12 @@ class UserEnrollmentController
             ->whereNotNull('progress_percent')
             ->first();
 
+        $nextChapter = $chapter->next();
+
         $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
+        $nextItem = $item->next();
+        $prevItem = $item->prev();
+
 
         $topics = Topic::query()
             ->with(['last_replier', 'resolver', 'creator'])
@@ -104,7 +109,7 @@ class UserEnrollmentController
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
