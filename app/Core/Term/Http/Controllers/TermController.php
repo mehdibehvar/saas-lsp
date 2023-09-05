@@ -39,7 +39,7 @@ class TermController extends Controller
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
-                'terms' => $terms->get(),
+                'terms' => $terms,
             ]);
         }
 
