@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Events\UpdateProductOverallReview;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
@@ -53,12 +54,15 @@ class ReviewController extends Controller
             $user = $request->user();
 
             $productItem = ProductItem::find($addReviewValidator->get('item_id'));
-            Review::newForItem(
+            $review = Review::newForItem(
                 $productItem,
                 $user->id,
                 $addReviewValidator->get('comment') ?? '',
                 $addReviewValidator->get('rate')
-            )->save();
+            );
+
+            $review->status = ReviewStatus::PublicReview;
+            $review->save();
 
             UpdateProductOverallReview::dispatch($productItem);
 

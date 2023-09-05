@@ -1,5 +1,5 @@
 <div class="tab-content padding pt-0">
-    @if(!is_null($reviews) && sizeof($reviews)>0)
+    @if(!is_null($reviews) && count($reviews)>0)
         @relativeInclude('partials._header')
         <div class="row g-0">
             @foreach($reviews as $review)
