@@ -20,8 +20,8 @@
                 سرفصل‌ها
             </a>
 
-            @if(!is_null($chapter->next()))
-                <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->next()->id,$item->id]) }}" class="btn sm transparent me-auto ps-0" data-tooltip="{{ $chapter->next()->title }}">
+            @if(!is_null($nextChapter))
+                <a href="{{ route('me.enrollment.screen',[$product->id,$nextChapter->id,$item->id]) }}" class="btn sm transparent me-auto ps-0" data-tooltip="{{ $nextChapter->title }}">
                     سرفصل بعد
                     <i class="si-chevron-left-r"></i>
                 </a>
