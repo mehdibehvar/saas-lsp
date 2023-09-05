@@ -14,6 +14,16 @@
         @isset($chapter)
             @relativeInclude('partials._chapter-items')
         @endisset
-{{--        @relativeInclude('partials._chapters-list')--}}
+        <div class="d-flex bg-primary-15 padding-x py-1 py-sm-2 py-md-3 flex-row justify-content-between w-100 mt-auto">
+            <a href="/" class="btn sm transparent ms-auto pe-0" data-tooltip="">
+                <i class="si-menu-r"></i>
+                سرفصل‌ها
+            </a>
+            <a href="/" class="btn sm transparent me-auto ps-0" data-tooltip="">
+                سرفصل بعد
+                <i class="si-chevron-left-r"></i>
+            </a>
+        </div>
+
     </div>
 </section>

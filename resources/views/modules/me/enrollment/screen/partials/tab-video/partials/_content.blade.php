@@ -1,4 +1,4 @@
-<div class="row align-items-center padding">
+<div class="row align-items-center">
     <div class="col-6">
         @if(!is_null($item->log) && !is_null($item->log->completed_at))
             <div class="alert bg-success w-fit">
