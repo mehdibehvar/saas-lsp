@@ -14,7 +14,7 @@
         @isset($chapter)
             @relativeInclude('partials._chapter-items')
         @endisset
-        <div class="d-flex bg-primary-15 padding-x py-1 py-sm-2 py-md-3 flex-row justify-content-between w-100 mt-auto position-sticky bottom-0">
+        <div class="footer padding-x py-1 py-sm-2 py-md-3">
             <a href="/" class="btn sm transparent ms-auto pe-0" data-tooltip="">
                 <i class="si-menu-r"></i>
                 سرفصل‌ها

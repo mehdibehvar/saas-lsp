@@ -8,22 +8,25 @@
         max-width: 400px !important;
         transition: all ease-in-out .15s;
     }
-    .sidebar-chapter-items{
-        overflow-y: auto;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-        max-height: 500px;
-        position: relative;
+    .footer{
+        display: -webkit-flex;
+        display: flex;
+        background: var(--primary-15);
+        justify-content: space-between;
+        width: 100%;
+        margin-top: auto;
+        position: sticky;
+        bottom: 0;
         &:after{
             content: "";
-            position: sticky;
-            bottom: calc(var(--base-gutter) * 1.5 * -1);
-            width: 100%;
+            position: absolute;
             height: 60px;
+            color: transparent;
+            top: -60px;
+            left: 0;
+            right: 0;
             background: rgb(255, 255, 255);
             background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 100%);
-            color: transparent;
-            flex-shrink: 0;
         }
     }
 }
