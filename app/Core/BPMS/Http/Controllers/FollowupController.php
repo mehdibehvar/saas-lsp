@@ -63,9 +63,9 @@ class FollowupController
 
         if ($followup->next_state_id != $task->state_id) {
             $task->state_id = $followup->next_state_id;
-            $task->owner_id = $data['refer_to_id'];
-            $task->save();
         }
+        $task->owner_id = $data['refer_to_id'];
+        $task->save();
 
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
