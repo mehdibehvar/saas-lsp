@@ -62,7 +62,7 @@ class ImportUserService
                 'mobile' => $mobile,
                 'email' => empty($record['email']) ? null : $record['email'],
                 'username' => empty($record['username']) ? (empty($mobile) ? null : $mobile) : $record['username'],
-                'national_code' => empty($record['national_code']) ? null : $record['national_code'],
+                'national_code' => $this->getNationalCode($record['national_code']),
                 'gender' => empty($record['gender']) ? null : str_replace(['مرد', 'زن'], ['m', 'f'], $record['gender']),
                 'birth_date' => empty($record['birth_date']) ? null : DateTime::jalaliToGregorian($record['birth_date']),
                 'created_at' => now(),
@@ -81,5 +81,15 @@ class ImportUserService
     private function getCity(string $param): ?City
     {
         return $this->cities->where('name', '%LIKE%', $param)->first();
+    }
+
+    private function getNationalCode(string $nationalCode): null|string
+    {
+        $nationalCode = empty($nationalCode) ? null : $nationalCode;
+        if (strlen($nationalCode) < 10 and !is_null($nationalCode))
+            do
+                $nationalCode = '0' . $nationalCode;
+            while (strlen($nationalCode) < 10);
+        return $nationalCode;
     }
 }

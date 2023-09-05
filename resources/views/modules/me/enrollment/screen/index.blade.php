@@ -52,5 +52,29 @@
     </div>
 @endsection
 @section('footer')
+    <script>
+        let videoRating = $('.video-screen')
+        let videoRatingForm = $('.video-screen form')
+        let videoRatingRates = $('.video-screen .rates')
+        let videoRatingEmoji = $('.video-screen .rates > *')
+        let videoRatingTitle = $('.video-screen .title')
+        let videoRatingTextarea = $('.video-screen textarea');
+        let videoRatingSubmitBtn = $('.video-screen .btn-submit');
+        let videoRatingCloseBtn = $('.video-screen .close')
+        let videoRatingShowBtn = $('.video-screen-rating-show')
+        videoRatingShowBtn.click(function (){
+            videoRating.toggleClass('rating')
+        });
+        videoRatingCloseBtn.click(function (){
+            videoRating.removeClass('rating')
+        });
+        videoRatingEmoji.click(function (){
+            videoRatingTextarea.attr("placeholder", 'نظر خودت رو بنویس...');
+            videoRatingTextarea.removeClass('d-none');
+            videoRatingSubmitBtn.removeClass('d-none');
+            videoRatingTitle.text($(this).data('placeholder'))
+        });
+    </script>
+    @include('Script::video-js')
     @include('Script::ckeditor-mini')
 @endsection

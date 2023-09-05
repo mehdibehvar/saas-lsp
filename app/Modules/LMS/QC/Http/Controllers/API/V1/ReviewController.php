@@ -5,13 +5,12 @@ namespace App\Modules\LMS\QC\Http\Controllers\API\V1;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Events\UpdateProductOverallReview;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
-use App\Modules\LMS\QC\Http\Controllers\Review\ReviewController as WebReviewController;
 use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
 use Illuminate\Http\Request;
 
@@ -55,12 +54,15 @@ class ReviewController extends Controller
             $user = $request->user();
 
             $productItem = ProductItem::find($addReviewValidator->get('item_id'));
-            Review::newForItem(
+            $review = Review::newForItem(
                 $productItem,
                 $user->id,
                 $addReviewValidator->get('comment') ?? '',
                 $addReviewValidator->get('rate')
-            )->save();
+            );
+
+            $review->status = ReviewStatus::PublicReview;
+            $review->save();
 
             UpdateProductOverallReview::dispatch($productItem);
 
@@ -68,7 +70,14 @@ class ReviewController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success('ایجاد شد');
+        $createdReview = Review::query()
+            ->where('type', ReviewType::ItemReview)
+            ->where('item_id', $productItem->id)
+            ->where('product_id', $productItem->product_id)
+            ->where('user_id', $user->id)
+            ->first();
+
+        return JsonResponse::success('ایجاد شد', $createdReview->toArray());
     }
 
     public function getByType(Request $request, $id, $type)
@@ -96,12 +105,19 @@ class ReviewController extends Controller
     {
         $stats = Review::query()
             ->selectRaw('rate, count(user_id) as users_count')
-            ->where('type', ReviewType::ItemReview->value)
+            ->where('type', ReviewType::ItemReview)
             ->where('item_id', $id)
             ->groupBy('rate')
             ->get()
-            ->keyBy('rate')
+//            ->keyBy('rate')
             ->toArray();
+
+
+        foreach ($stats as $key => $stat)
+        {
+            $stats[$stat['rate']] = $stat;
+            unset($stats[$key]);
+        }
 
         return JsonResponse::success('', $stats);
     }

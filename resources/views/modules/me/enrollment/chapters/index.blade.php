@@ -32,7 +32,7 @@
                            class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">
-                                    @include('Component::progress-circle', ['percent' => $chapter->log?->progress_percent])
+                                    @include('Component::progress-circle', ['percent' =>( $chapter->log?->progress_percent ?? 0)])
                                     <div class="list-col full">
                                         <span class="title md">{{ $chapter->title }}</span>
                                         <small class="subtitle">
@@ -41,7 +41,7 @@
                                             {{ to_persian($chapter->items_count).' جلسه' }}</span>
                                             <span class="me-4 subtitle">
                                             <i class="si-clock-r"></i>
-                                            {{ (convert_seconds_to_hour($chapter->attachment_duration_sum)).' ساعت' }}</span>
+                                            {{ (to_persian(convert_seconds_to_hour($chapter->attachment_duration_sum))).' ساعت' }}</span>
                                         </small>
                                     </div>
                                 </div>

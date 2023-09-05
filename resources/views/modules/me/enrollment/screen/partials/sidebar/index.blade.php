@@ -14,6 +14,23 @@
         @isset($chapter)
             @relativeInclude('partials._chapter-items')
         @endisset
-{{--        @relativeInclude('partials._chapters-list')--}}
+        <div class="footer padding-x py-1 py-sm-2 py-md-3">
+            <a href="{{ route('me.enrollment.chapters', $product->slug) }}" class="btn sm transparent ms-auto pe-0" data-tooltip="">
+                <i class="si-menu-r"></i>
+                سرفصل‌ها
+            </a>
+
+            @if(!is_null($nextChapter))
+                <a href="{{ route('me.enrollment.screen',[$product->id,$nextChapter->id,$item->id]) }}" class="btn sm transparent me-auto ps-0" data-tooltip="{{ $nextChapter->title }}">
+                    سرفصل بعد
+                    <i class="si-chevron-left-r"></i>
+                </a>
+            @endif
+{{--            <a href="{{  }}" class="btn sm transparent me-auto ps-0" data-tooltip="">--}}
+{{--                سرفصل بعد--}}
+{{--                <i class="si-chevron-left-r"></i>--}}
+{{--            </a>--}}
+        </div>
+
     </div>
 </section>

@@ -1,5 +1,5 @@
-<div class="row align-items-center padding">
-    <div class="col-6">
+<div class="row align-items-center">
+    <div class="col-5">
         @if(!is_null($item->log) && !is_null($item->log->completed_at))
             <div class="alert bg-success w-fit">
                 تکمیل شده
@@ -10,26 +10,27 @@
                   class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 @method('put')
-                <button type="submit" class="btn-outline-primary sm">
-                    تکمیل جلسه
-                    <i class="si-check-r d-none d-sm-flex"></i>
-                </button>
+
             </form>
+            <button class="btn-outline-primary sm video-screen-rating-show">
+                تکمیل جلسه
+                <i class="si-check-r d-none d-sm-flex"></i>
+            </button>
         @endif
     </div>
-    <div class="col-6 d-flex justify-content-end">
-        @if(!is_null($item->next()))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->next()->id]) }}"
-               class="btn sm transparent light  pe-0 ps-2 pe-sm-4" data-tooltip="{{ $item->next()->title }}">
-                <i class="si-chevron-right-r d-none d-sm-flex"></i>
-                جلسه بعد
+    <div class="col-7 d-flex justify-content-end">
+        @if(!is_null($prevItem))
+            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$prevItem->id]) }}"
+               class="btn sm transparent light pe-0 ps-2 ps-sm-4" data-tooltip="{{ $prevItem->title }}">
+                <i class="si-chevron-right-r"></i>
+                جلسه قبل
             </a>
         @endif
-        @if(!is_null($item->prev()))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->prev()->id]) }}"
-               class="btn sm transparent light  ps-0 pe-2  ps-sm-4" data-tooltip="{{ $item->prev()->title }}">
-                جلسه قبل
-                <i class="si-chevron-left-r d-none d-sm-flex"></i>
+        @if(!is_null($nextItem))
+            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$nextItem->id]) }}"
+               class="btn sm transparent light ps-0 pe-2 pe-sm-4" data-tooltip="{{ $nextItem->title }}">
+                جلسه بعد
+                <i class="si-chevron-left-r"></i>
             </a>
         @endif
     </div>
