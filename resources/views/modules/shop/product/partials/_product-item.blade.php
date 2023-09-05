@@ -23,7 +23,7 @@
                     <span class="d-none d-md-inline">در حال فروش</span>
                 </span>
                 @elseif ($product->status === \App\Modules\Shop\Enums\ProductStatus::Draft->value)
-                    <span class="badge-info-light w-md-100 w-fit">
+                    <span class="badge-primary-light w-md-100 w-fit">
                     <span class="d-none d-md-inline">پیش نویس</span>
                 </span>
                 @else

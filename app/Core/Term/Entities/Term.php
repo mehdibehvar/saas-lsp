@@ -8,6 +8,7 @@ use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
@@ -46,7 +47,13 @@ class Term extends Model
 
     public function shopProducts()
     {
-        return $this->hasMany(ShopProduct::class, 'category_id', 'id');
+        return $this->hasMany(ShopProduct::class, 'category_id');
+    }
+
+    public function onSaleShopProducts()
+    {
+        return $this->hasMany(ShopProduct::class, 'category_id')
+            ->where('status', ProductStatus::OnSale->value);
     }
 
     public function attributes()
