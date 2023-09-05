@@ -25,10 +25,10 @@
             <div class="input-group">
                 <label
                     style="min-width: auto">{!! isset($bannerContent->desktop_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->desktop_image_url).'" alt="'.$bannerContent->desktop_image_url.'" />' : 'تصویر دسکتاپ' !!}</label>
-                <label class="btn primary full position-relative" for="file-image1">
+                <label class="btn primary full position-relative">
                     آپلود<span
                         class="d-none d-sm-inline-flex">تصویر دسکتاپ</span>
-                    <input type="file" name="desktop_image" id="file-image1" class="d-none">
+                    <input type="file" name="desktop_image"  class="file-image d-none">
                 </label>
             </div>
         </div>
@@ -36,10 +36,10 @@
             <div class="input-group">
                 <label
                     style="min-width: auto">{!! isset($bannerContent->mobile_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->mobile_image_url).'" alt="'.$bannerContent->mobile_image_url.'" />' : 'تصویر موبایل' !!}</label>
-                <label class="btn primary full position-relative" for="file-image2">
+                <label class="btn primary full position-relative">
                     آپلود<span
                         class="d-none d-sm-inline-flex">تصویر موبایل</span>
-                    <input type="file" name="mobile_image" id="file-image2" class="d-none">
+                    <input type="file" name="mobile_image" class="file-image d-none">
                 </label>
             </div>
         </div>
