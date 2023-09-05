@@ -3,39 +3,39 @@
         <div class="video-screen">
             <!-- video player -->
             @if(!is_null($attachment->stream_id))
-                <div id="slplayer" data-type="kavimo" data-media-id="{{$attachment->stream_id}}"
-                     class="position-relative">
-                    @if(\App\Core\General\Services\Kavimo\KavimoService::is_ready_to_play($attachment->stream_id))
+                @if(\App\Core\General\Services\Kavimo\KavimoService::is_ready_to_play($attachment->stream_id))
+                    <div id="slplayer" data-type="kavimo" data-media-id="{{$attachment->stream_id}}"
+                         class="position-relative">
                         {!!$attachment->stream_embed_script!!}
-                    @else
-                        <div class='mt-5 pt-5 text-center' style='color: #ec6d00;'>
-                            بدلیل اختلالات اینترنتی برخی از درخواست ها به زیرساخت نگهداری ویدیوها با مشکل مواجه می
-                            شود<br>
-                            ما در حال پیگیری و یا یافتن راهکار جایگزین برای رفع این مشکلات هستیم.<br>
-                            موقتا می توانید با رفرش کردن صفحه برای نمایش ویدیو اقدام نمایید.<br>
-                            بابت مشکل پیش آمده عذرخواهی می کنیم و از شکیبایی شما سپاسگزاریم
-                        </div>
-                        <script>setTimeout(function () {
-                                window.location.reload(1);
-                            }, 120000);</script>
-                    @endif
-
-                    @else
-                        <video
-                            class="video-js w-100"
-                            controls
-                            preload="auto"
-                            data-setup='{}'>
-                            <source src="{{ str_replace('/dev', '', $attachment->full_url) }}"
-                                    type="video/mp4"></source>
-                            <p class="vjs-no-js">
-                                To view this video please enable JavaScript, and consider upgrading to a
-                                web browser that
-                                <a href="https://videojs.com/html5-video-support/" target="_blank">
-                                    supports HTML5 video
-                                </a>
-                            </p>
-                        </video>
+                    </div>
+                @else
+                    <div class='mt-5 pt-5 text-center' style='color: #ec6d00;'>
+                        بدلیل اختلالات اینترنتی برخی از درخواست ها به زیرساخت نگهداری ویدیوها با مشکل مواجه می
+                        شود<br>
+                        ما در حال پیگیری و یا یافتن راهکار جایگزین برای رفع این مشکلات هستیم.<br>
+                        موقتا می توانید با رفرش کردن صفحه برای نمایش ویدیو اقدام نمایید.<br>
+                        بابت مشکل پیش آمده عذرخواهی می کنیم و از شکیبایی شما سپاسگزاریم
+                    </div>
+                    <script>setTimeout(function () {
+                            window.location.reload(1);
+                        }, 120000);</script>
+                @endif
+            @else
+                <video
+                    class="video-js w-100"
+                    controls
+                    preload="auto"
+                    data-setup='{}'>
+                    <source src="{{ str_replace('/dev', '', $attachment->full_url) }}"
+                            type="video/mp4"></source>
+                    <p class="vjs-no-js">
+                        To view this video please enable JavaScript, and consider upgrading to a
+                        web browser that
+                        <a href="https://videojs.com/html5-video-support/" target="_blank">
+                            supports HTML5 video
+                        </a>
+                    </p>
+                </video>
             @endif
             @if(!$item?->log?->completed_at)
                 <form class="overlay" data-jsc="ajax-form" method="post"
