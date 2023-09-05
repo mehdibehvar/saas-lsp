@@ -41,6 +41,10 @@ class RouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
+            ->group(module_path('Marketing', 'PromotionPosition/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
             ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
             ->group(module_path('Marketing', 'PageEditor/Routes/api/v1.php'));
     }

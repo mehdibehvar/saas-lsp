@@ -28,7 +28,7 @@
                         let results = data.data.terms.map(item => {
                             return {
                                 id: item.id,
-                                text: item.name_fa,
+                                text: item.id + ' - ' + item.name_fa,
                             };
                         });
                         return {

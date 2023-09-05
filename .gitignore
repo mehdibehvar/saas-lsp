@@ -21,3 +21,4 @@ package-lock.json
 yarn.lock
 _ide_helper.php
 .phpstorm.meta.php
+*min.min.css
