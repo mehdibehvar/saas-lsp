@@ -15,15 +15,16 @@
                             window.location.reload(1);
                         }, 120000);</script>
                 @endif
-                @else
-                    <video class="video-js app-product-video w-100 d-flex" controls preload="auto">
-                        <source
-                            src="{{ str_replace('/dev', '', $attachment->full_url) }}"
-                            type="video/mp4"/>
-                        <p class="vjs-no-js">
-                            جاوا‌اسکریپت غیرفعال می‌باشد
-                        </p>
-                    </video>
+            </div>
+        @else
+            <video class="video-js app-product-video w-100 d-flex" controls preload="auto">
+                <source
+                    src="{{ str_replace('/dev', '', $attachment->full_url) }}"
+                    type="video/mp4"/>
+                <p class="vjs-no-js">
+                    جاوا‌اسکریپت غیرفعال می‌باشد
+                </p>
+            </video>
         @endif
     @endif
 @endforeach
