@@ -38,7 +38,6 @@
                                         </p>
                                     </video>
                                 @endif
-                            </div>
                         @if(!$item?->log?->completed_at)
                                         <form class="overlay" data-jsc="ajax-form" method="post"
                                               action="{{ route('me.enrollment.complete-item', [$product->id, $item->id]) }}"
