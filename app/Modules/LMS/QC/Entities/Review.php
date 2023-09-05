@@ -58,6 +58,9 @@ class Review extends Model
         if (is_null($status)) {
             $reviews = $reviews->where('status', ReviewStatus::PublicReview);
         }
+
+        $reviews->orderByDesc('id');
+
         return $reviews->get();
     }
 
