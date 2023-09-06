@@ -62,7 +62,7 @@
         <span class="count">{{ isset($reviewsCount[2]) ? to_persian($reviewsCount[2]->count()) : '۰' }}</span>
     </div>
     <div>
-        <i class="icon si-emotion-neutral-r"></i>
+        <i class="icon si-emotion-angry-r"></i>
         <span class="count">{{ isset($reviewsCount[1]) ? to_persian($reviewsCount[1]->count()) : '۰' }}</span>
     </div>
 </div>
