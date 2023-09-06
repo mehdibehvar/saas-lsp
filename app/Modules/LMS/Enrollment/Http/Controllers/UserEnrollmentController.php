@@ -107,14 +107,7 @@ class UserEnrollmentController
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);
-        $reviewsCount =  DB::table('lms_reviews')
-            ->select(['id', 'rate'])
-            ->where('item_id', $item->id)
-            ->where('status', ReviewStatus::PublicReview->value)
-            ->orderByDesc('id')
-            ->get()
-            ->groupBy('rate')
-            ->toArray();
+        $reviewsCount = $reviews->groupBy('rate');
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
