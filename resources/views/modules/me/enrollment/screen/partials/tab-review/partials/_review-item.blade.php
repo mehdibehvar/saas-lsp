@@ -1,19 +1,19 @@
 <?php
     $icon = '';
-    if($review->rate == 1){
+    if($review->rate == 5){
         $icon = '<i class="si-emotion-happy fs-30 text-success-70"></i>';
-    }
-    else if($review->rate == 2){
-        $icon = '<i class="si-emotion-neutral fs-30 text-danger-70"></i>';
-    }
-    else if($review->rate == 3){
-        $icon = '<i class="si-emotion-sad fs-30 text-warning-70"></i>';
     }
     else if($review->rate == 4){
         $icon = '<i class="si-emotion-smile fs-30 text-primary-70"></i>';
     }
-    else if($review->rate == 5){
-        $icon = '<i class="si-emotion-smile fs-30 text-secondary-70"></i>';
+    else if($review->rate == 3){
+        $icon = '<i class="si-emotion-neutral fs-30 text-secondary-70"></i>';
+    }
+    else if($review->rate == 2){
+        $icon = '<i class="si-emotion-sad fs-30 text-warning-70"></i>';
+    }
+    else if($review->rate == 1){
+        $icon = '<i class="si-emotion-wow fs-30 text-danger-70"></i>';
     }
 ?>
 <div class="col-lg-3">

@@ -37,7 +37,7 @@ class Review extends Model
     protected $casts = [
         'type' => ReviewType::class,
         'status' => ReviewStatus::class,
-        'rate' => ReviewRate::class,
+//        'rate' => ReviewRate::class,
     ];
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
@@ -72,7 +72,7 @@ class Review extends Model
         $review->product_id = $item->product_id;
         $review->item_id = $item->id;
         $review->comment = $comment;
-        $review->rate = ReviewRate::from($rate);
+        $review->rate = $rate;
         return $review;
     }
 

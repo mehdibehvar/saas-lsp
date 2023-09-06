@@ -47,22 +47,22 @@
     </div>
     <div>
         <i class="icon si-emotion-happy-r"></i>
-        <span class="count">{{ isset($reviewsCount[1]) ? to_persian($reviewsCount[1]->count()) : '' }}</span>
+        <span class="count">{{ isset($reviewsCount[5]) ? to_persian($reviewsCount[5]->count()) : '۰' }}</span>
     </div>
     <div>
         <i class="icon si-emotion-smile-r"></i>
-        <span class="count">{{ isset($reviewsCount[2]) ? to_persian($reviewsCount[2]->count()) : '' }}</span>
+        <span class="count">{{ isset($reviewsCount[4]) ? to_persian($reviewsCount[4]->count()) : '۰' }}</span>
+    </div>
+    <div>
+        <i class="icon si-emotion-neutral-r"></i>
+        <span class="count">{{ isset($reviewsCount[3]) ? to_persian($reviewsCount[3]->count()) : '۰' }}</span>
     </div>
     <div>
         <i class="icon si-emotion-sad-r"></i>
-        <span class="count">{{ isset($reviewsCount[3]) ? to_persian($reviewsCount[3]->count()) : '' }}</span>
+        <span class="count">{{ isset($reviewsCount[2]) ? to_persian($reviewsCount[2]->count()) : '۰' }}</span>
     </div>
     <div>
-        <i class="icon si-emotion-neutral-r"></i>
-        <span class="count">{{ isset($reviewsCount[4]) ? to_persian($reviewsCount[4]->count()) : '' }}</span>
-    </div>
-    <div>
-        <i class="icon si-emotion-neutral-r"></i>
-        <span class="count">{{ isset($reviewsCount[5]) ? to_persian($reviewsCount[5]->count()) : '' }}</span>
+        <i class="icon si-emotion-wow-r"></i>
+        <span class="count">{{ isset($reviewsCount[1]) ? to_persian($reviewsCount[1]->count()) : '۰' }}</span>
     </div>
 </div>

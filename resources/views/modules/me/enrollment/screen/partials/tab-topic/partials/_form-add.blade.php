@@ -5,6 +5,7 @@
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="entity_type" value="lms_product_items">
     <input type="hidden" name="entity_id" value="{{ $item->id }}">
+    <input type="hidden" name="community_id" value="{{ $product->community_id }}">
     <div class="row">
         <div class="col-12">
             <div class="input-group">

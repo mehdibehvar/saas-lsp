@@ -1,7 +1,7 @@
 @extends('layouts.base')
 @section('title', 'دوره‌های من')
 @section('content')
-    <div class="dash-content section-enrollment-screen">
+    <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
                 <div class="item active">

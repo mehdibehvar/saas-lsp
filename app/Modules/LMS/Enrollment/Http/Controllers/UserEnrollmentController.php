@@ -20,6 +20,7 @@ use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UserEnrollmentController
 {
@@ -106,11 +107,11 @@ class UserEnrollmentController
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);
-//        $reviewsCount = $reviews->groupBy('rate');
+        $reviewsCount = $reviews->groupBy('rate');
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
