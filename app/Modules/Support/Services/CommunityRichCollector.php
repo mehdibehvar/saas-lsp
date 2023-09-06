@@ -43,7 +43,7 @@ class CommunityRichCollector extends RichCollector
             ->join('support_communities', 'support_topics.community_id', '=', 'support_communities.id')
             ->join('support_replies', 'support_topics.id', '=', 'support_replies.topic_id')
             ->groupBy('support_replies.replier_id')
-            ->count('*');
+            ->count('support_replies.replier_id');
     }
 
     public function topicsCount(Request $request, array $data): void
