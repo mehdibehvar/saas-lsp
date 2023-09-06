@@ -109,15 +109,8 @@ class ReviewController extends Controller
             ->where('item_id', $id)
             ->groupBy('rate')
             ->get()
-//            ->keyBy('rate')
+            ->keyBy('rate')
             ->toArray();
-
-
-        foreach ($stats as $key => $stat)
-        {
-            $stats[$stat['rate']] = $stat;
-            unset($stats[$key]);
-        }
 
         return JsonResponse::success('', $stats);
     }
