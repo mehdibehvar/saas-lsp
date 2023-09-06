@@ -18,6 +18,36 @@ use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
+    public function logs2(Request $request, Enrollment $enrollment)
+    {
+        $latestEnrollmentLog = EnrollmentLog::query()
+            ->with(['productItem'])
+            ->where('enrollment_id', $enrollment->id)
+            ->where('user_id', UserService::userId())
+            ->orderByDesc('id')
+            ->first();
+
+        $items = ProductItem::query()
+            ->with(['log'])
+            ->where('product_id', $enrollment->entity->id)
+            ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get()
+            ->keyBy('id')
+            ->toArray();
+
+        $data = [
+            'enrollment_id' => $enrollment->id,
+            'logs' => $items,
+            'progress_percent' => $enrollment->progress_percent,
+            'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
+                ? $latestEnrollmentLog?->product_item_id ?? 0
+                : $this->getTheNextKeyValue($items),
+        ];
+        return JsonResponse::success('', $data);
+    }
+
     public function logs(Request $request, Enrollment $enrollment)
     {
         $enrollmentLogFilter = new EnrollmentLogFilter();
