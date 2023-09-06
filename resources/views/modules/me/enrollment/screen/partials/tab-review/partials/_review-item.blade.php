@@ -16,7 +16,7 @@
     }
     else if($review->rate == 1){
 //        $icon = '<i class="si-emotion-smile fs-30 text-secondary-70"></i>';
-        $icon = '<i class="si-emotion-angry fs-30 text-danger-70"></i>';
+        $icon = '<i class="si-emotion-wow-r fs-30 text-danger-70"></i>';
     }
 ?>
 <div class="col-lg-3">
