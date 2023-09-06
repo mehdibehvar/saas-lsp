@@ -127,7 +127,7 @@ class ProductController extends Controller
 
     public function syncImages(Product $product, Request $request)
     {
-        $images = $request->get('gallery_images');
+        $images = $request->get('gallery_images') ?? [];
         $currentIds = $product->galleryImages()->get()->pluck('id')->toArray();
         $newIds = collect($images)->pluck('id')->toArray();
         $diffIds = array_diff($currentIds, $newIds);
@@ -148,7 +148,7 @@ class ProductController extends Controller
 
     public function syncVariants(Product $product, Request $request)
     {
-        $variants = $request->get('variants');
+        $variants = $request->get('variants') ?? [];
         $currentIds = $product->variants()->get()->pluck('id')->toArray();
         $newIds = collect($variants)->pluck('id')->toArray();
         $diffIds = array_diff($currentIds, $newIds);
