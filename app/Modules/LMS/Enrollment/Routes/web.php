@@ -6,11 +6,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
-    Route::get('{enrollment:id}/home', [UserEnrollmentController::class,'home'])->name('home');
     Route::get('stats', [UserEnrollmentController::class, 'stats'])->name('stats');
     Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
-    Route::get('{product:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
-    Route::put('{product:id}/complete/{itemId}', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
+});
+
+Route::prefix('course')->name('course.')->group(function () {
+    Route::get('{product:slug}/start', [UserEnrollmentController::class, 'start'])->name('start');
+    Route::get('{product:slug}/c-{chapterId}/start', [UserEnrollmentController::class, 'startChapter'])->name('chapter');
+    Route::get('{product:slug}/c-{chapterId}/i-{itemId}', [UserEnrollmentController::class, 'startItem'])->name('item');
+    Route::put('{product:slug}/{itemId}/complete', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
     Route::get('{product:slug}/chapters', [UserEnrollmentController::class, 'chapters'])->name('chapters');
 });
 

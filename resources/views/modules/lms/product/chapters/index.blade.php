@@ -28,7 +28,7 @@
             <section class="no-header">
                 <div class="content padding">
                     @foreach($chapters as $chapter)
-                        <a href="{{ route('me.enrollment.screen',[$product->id ,$chapter->id, $chapter->firstItemOfChapter()?->id ?? 0]) }}"
+                        <a href="{{ route('course.item',[$product->slug ,$chapter->id, $chapter->firstItemOfChapter()?->id ?? 0]) }}"
                            class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">

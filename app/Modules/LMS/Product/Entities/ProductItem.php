@@ -306,6 +306,15 @@ class ProductItem extends Model
         return Lang::toPersian($this->scheduled_for, '%d %B %Y');
     }
 
+    public function isPublished(): bool
+    {
+        return !is_null($this->published_at);
+    }
+
+    public function isScheduled(): bool
+    {
+        return !is_null($this->scheduled_for);
+    }
 
     /* Accessors */
     public function getUriAttribute(): string
@@ -361,14 +370,16 @@ class ProductItem extends Model
         return (json_decode($this->payload ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
-    public function isPublished(): bool
+    public function getChapterUrlAttribute(): string
     {
-        return !is_null($this->published_at);
+        return is_null($this->parent_id) ? route('course.chapter', [$this->product->slug, $this->id]) : route('course.chapter', [$this->product->slug, $this->parent_id]);
     }
 
-    public function isScheduled(): bool
+    public function getItemUrlAttribute(): string
     {
-        return !is_null($this->scheduled_for);
+        return is_null($this->parent_id)
+            ? route('course.item', [$this->product->slug, $this->id, $this->firstItemOfChapter()?->id])
+            : route('course.item', [$this->product->slug, $this->parent_id, $this->id]);
     }
 
     /* Relations */
