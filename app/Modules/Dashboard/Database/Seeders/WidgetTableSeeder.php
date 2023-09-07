@@ -52,7 +52,7 @@ class WidgetTableSeeder extends Seeder
         Widget::query()->where('slug', '=', 'hlms-user-courses')->delete();
 
         Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [
-            'title' => 'آخرین مشاهدات آموزشی',
+            'title' => 'دوره های من',
             'allowed_roles' => [],
             'allowed_users' => [],
             'required_modules' => [],

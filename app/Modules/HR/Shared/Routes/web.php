@@ -20,6 +20,7 @@ Route::prefix('hr/employees')->group(function () {
     Route::get('add', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.add');
     Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])->name('hr.employees.create-or-update');
     Route::get('{employee:id?}/edit', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.edit');
+    Route::get('select', [EmployeeController::class, 'getForSelect'])->name('hr.employees.getForSelect');
 });
 
 Route::prefix('hr/position')->group(function () {

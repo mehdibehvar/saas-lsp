@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
+use App\Core\BPMS\Services\Dispatchers;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -14,6 +15,7 @@ use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
@@ -51,12 +53,13 @@ class WorkflowController
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
             ->get(['name_fa', 'name_en']);
+        $dispatchers = Dispatchers::cases();
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
             compact(
-                'workflow', 'event', 'conditions', 'positions',
-                'customVariableKeys', 'columns', 'workflowStateEvents'
+                'customVariableKeys', 'columns', 'workflow', 'event',
+                'workflowStateEvents', 'conditions', 'positions', 'dispatchers'
             )
         );
     }

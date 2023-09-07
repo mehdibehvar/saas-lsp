@@ -4,10 +4,18 @@ namespace App\Core\Providers;
 
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Access\Listeners\UpdateUserPermissions;
+use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
+use App\Core\Quiz\Entities\Answer;
+use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Events\AnswerCorrected;
 use App\Core\Quiz\Listeners\UpdateAnswersheet;
+use App\Core\Quiz\Observers\AnswerObserver;
+use App\Core\Quiz\Observers\QuestionObserver;
+use App\Core\User\Entities\User;
+use App\Core\User\Observers\UserObserver;
 use App\Providers\EventServiceProvider;
 
 class CoreEventServiceProvider extends EventServiceProvider
@@ -16,5 +24,12 @@ class CoreEventServiceProvider extends EventServiceProvider
         UserPositionUpdated::class => [UpdateUserPermissions::class],
         AnswerCorrected::class => [UpdateAnswersheet::class],
         RateIsGiven::class => [ApplyRateToEntityType::class],
+    ];
+
+    protected $observers = [
+        User::class => [UserObserver::class],
+        Answer::class => [AnswerObserver::class],
+        Question::class => [QuestionObserver::class],
+        Followup::class => [FollowupObserver::class],
     ];
 }

@@ -6,6 +6,7 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
+use App\Core\BPMS\Traits\HasTask;
 use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
@@ -96,7 +97,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         MessengerReports,
         Notifiable,
         HasAttachment,
-        HasHlmsCourse;
+        HasHlmsCourse,
+        HasTask;
 
     public const SYSTEM_ID = 7;
 
