@@ -96,7 +96,7 @@ class ProductRichCollector
 
     public function param(Request $request)
     {
-        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's'];
+        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's', 'dir'];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
             ->search($request->get('s'))
