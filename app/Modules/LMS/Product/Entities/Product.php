@@ -796,4 +796,9 @@ class Product extends Model
     {
         return $this->morphMany(Comment::class, 'entity');
     }
+
+    public function getCategoryAttribute()
+    {
+        return $this->terms->where('id', $this->attributes['category_id'])->first() ?? null;
+    }
 }
