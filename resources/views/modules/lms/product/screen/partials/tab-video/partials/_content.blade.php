@@ -6,7 +6,7 @@
                 <i class="si-check-circle d-none d-sm-flex"></i>
             </div>
         @else
-            <form method="post" action="{{ route('me.enrollment.complete-item', [$product->id, $item->id]) }}"
+            <form method="post" action="{{ route('course.complete-item', [$product->slug, $item->id]) }}"
                   class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 @method('put')
@@ -20,14 +20,14 @@
     </div>
     <div class="col-7 d-flex justify-content-end">
         @if(!is_null($prevItem))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$prevItem->id]) }}"
+            <a href="{{ route('course.item',[$product->slug,$chapter->id,$prevItem->id]) }}"
                class="btn sm transparent light pe-0 ps-2 ps-sm-4" data-tooltip="{{ $prevItem->title }}">
                 <i class="si-chevron-right-r"></i>
                 جلسه قبل
             </a>
         @endif
         @if(!is_null($nextItem))
-            <a href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$nextItem->id]) }}"
+            <a href="{{ route('course.item',[$product->slug,$chapter->id,$nextItem->id]) }}"
                class="btn sm transparent light ps-0 pe-2 pe-sm-4" data-tooltip="{{ $nextItem->title }}">
                 جلسه بعد
                 <i class="si-chevron-left-r"></i>

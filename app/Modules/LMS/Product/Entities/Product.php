@@ -163,20 +163,6 @@ class Product extends Model
     }
 
     /*Functions*/
-    public function scopeCourses($query)
-    {
-        return $query->whereIn('type', [
-            ProductType::OnlineCourse,
-            ProductType::OnlineWebinar,
-            ProductType::SubscriptionChannel
-        ]);
-    }
-
-    public function scopeNotDraft($query)
-    {
-        return $query->where('status', '!=', ProductStatus::InProgress);
-    }
-
     public function mainTeacher(): ?User
     {
         $teachers = $this->getTeachersAttribute();
@@ -408,6 +394,24 @@ class Product extends Model
             ->first();
     }
 
+    public function itemsCount(string $itemType)
+    {
+        // TODO: cache results
+        $product_item_types = $this->items->groupBy(function ($item, $key) {
+            return $item->type->key();
+        })->map(function ($item, $key) {
+            return count($item);
+        })->toArray();
+        return array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
+    }
+
+    public function firstItem($type = null)
+    {
+        if (is_null($type))
+            $type = ProductItemType::Video;
+        return $this->items->where('type', $type)->sortBy('order')->first();
+    }
+
     /*Accessors*/
     public function getPublishedItemsCountAttribute()
     {
@@ -444,24 +448,6 @@ class Product extends Model
     public function getGiftProductsIdsAttribute(): array
     {
         return array_merge($this->gift_products['products'] ?? [], $this->gift_products['product_item'] ?? []);
-    }
-
-    public function itemsCount(string $itemType)
-    {
-        // TODO: cache results
-        $product_item_types = $this->items->groupBy(function ($item, $key) {
-            return $item->type->key();
-        })->map(function ($item, $key) {
-            return count($item);
-        })->toArray();
-        return array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
-    }
-
-    public function firstItem($type = null)
-    {
-        if (is_null($type))
-            $type = ProductItemType::Video;
-        return $this->items->where('type', $type)->sortBy('order')->first();
     }
 
     public function getMentorsAttribute()
@@ -746,7 +732,31 @@ class Product extends Model
         return (json_decode($this->meta ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
+    public function getScreenUrlAttribute(): string
+    {
+        return route('course.start', $this->slug);
+    }
+
+    public function getChaptersUrlAttribute(): string
+    {
+        return route('course.chapters', $this->slug);
+    }
+
     /*Relations*/
+    public function scopeCourses($query)
+    {
+        return $query->whereIn('type', [
+            ProductType::OnlineCourse,
+            ProductType::OnlineWebinar,
+            ProductType::SubscriptionChannel
+        ]);
+    }
+
+    public function scopeNotDraft($query)
+    {
+        return $query->where('status', '!=', ProductStatus::InProgress);
+    }
+
     public function scopeFunctional(Builder $query): void
     {
         $query->where('tsf', 'f');
