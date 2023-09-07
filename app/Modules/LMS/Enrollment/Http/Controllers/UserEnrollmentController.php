@@ -67,6 +67,13 @@ class UserEnrollmentController
         return WebResponse::view('modules.lms.product.chapters.index', compact('product', 'chapters', 'chaptersLog'));
     }
 
+    public function startChapter(Request $request, Product $product, $chapterId)
+    {
+        $chapter = ProductItem::query()->findOrFail($chapterId);
+
+        return redirect()->route('course.item', [$product->slug, $chapterId, $chapter->firstItemOfChapter()?->id]);
+    }
+
     public function startItem(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);

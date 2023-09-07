@@ -487,6 +487,8 @@ class ProductEditorController extends Controller
                 }
 
                 $item->items = $items->each(function ($item) use ($with) {
+                    $item->chapter_url = $item->chapter_url;
+                    $item->item_url = $item->item_url;
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
                     if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
