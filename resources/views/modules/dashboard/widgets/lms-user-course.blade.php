@@ -1,7 +1,7 @@
 <section>
     <div class="header p-0 card-info sticky-header">
         <div class="tab active">
-            <span class="title">آخرین مشاهدات آموزشی</span>
+            <span class="title">دوره های من</span>
         </div>
     </div>
     <div class="padding">
@@ -42,8 +42,8 @@
             @endforeach
             <div class="col-xxl-4">
                 <a href="{{ route('me.enrollment.list') }}" class="card-add-section secondary flex-xxl-column justify-content-center">
-                    <i class="si-play-circle-r"></i>
-                    <span class="title fa-number">{{ $enrollmentsCount - $enrollments->count() }} دوره دیگر</span>
+                    <i class="si-playlist-play"></i>
+                    <span class="title fa-number">مشاهده همه</span>
                 </a>
             </div>
         </div>

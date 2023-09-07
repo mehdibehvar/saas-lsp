@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Notification;
 
 class FollowupController
 {
-    public function store(Task $task, Followup $followup, Request $request)
+    public function store(Task $task, Request $request)
     {
         $validator = FollowupValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -28,21 +28,12 @@ class FollowupController
             'channel', 'state', 'result',
         ]);
 
-        $followup->created_by = UserService::userId();
-        $followup->task_id = $task->id;
-        $followup->current_state_id = $task->state_id;
-        $followup->next_state_id = $data['state'];
-        $followup->type = FollowupType::Followup;
-        $followup->success_probability = $data['success_probability'];
-        $followup->next_followup_date = $data['next_followup_date'];
-        $followup->channel = $data['channel'];
-        $followup->result = $data['result'];
-        $followup->save();
+        Followup::new($task, FollowupType::Followup, $data, UserService::userId());
 
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
 
-    public function refer(Task $task, Followup $followup, Request $request)
+    public function refer(Task $task, Request $request)
     {
         $validator = FollowupReferValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -50,16 +41,7 @@ class FollowupController
             'next_followup_date', 'success_probability',
         ]);
 
-        $followup->created_by = UserService::userId();
-        $followup->task_id = $task->id;
-        $followup->current_state_id = $task->state_id;
-        $followup->refer_to_id = $data['refer_to_id'];
-        $followup->next_state_id = $data['state'];
-        $followup->type = FollowupType::Refer;
-        $followup->next_followup_date = $data['next_followup_date'];
-        $followup->success_probability = $data['success_probability'];
-        $followup->result = $data['result'];
-        $followup->save();
+        $followup = Followup::new($task, FollowupType::Refer, $data, UserService::userId());
 
         if ($followup->next_state_id != $task->state_id) {
             $task->state_id = $followup->next_state_id;
@@ -70,7 +52,7 @@ class FollowupController
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
 
-    public function coupon(Task $task, Followup $followup, Coupon $coupon, Request $request)
+    public function coupon(Task $task, Coupon $coupon, Request $request)
     {
         $validator = CouponValidator::validateOrFail($request->all());
         $user = UserService::user();
@@ -83,29 +65,24 @@ class FollowupController
         ]);
 
         $coupon = Coupon::storeCoupon($data, $user, $coupon);
-        $followup->created_by = $user->id;
-        $followup->task_id = $task->id;
-        $followup->current_state_id = $task->state_id;
-        $followup->next_state_id = $task->state_id;
-        $followup->type = FollowupType::Coupon;
-        $followup->result = "کد تخفیف $coupon->label برای کاربر ثبت شد.";
-        $followup->save();
+        Followup::new(
+            $task, FollowupType::Coupon,
+            ['result' => "کد تخفیف $coupon->label برای کاربر ثبت شد."],
+            $user->id
+        );
 
         return JsonResponse::success('کد تخفیف با موفقیت ثبت شد.');
     }
 
-    public function sendMessage(Task $task, Followup $followup, Request $request)
+    public function sendMessage(Task $task, Request $request)
     {
         $validator = FollowupSendMessageValidator::validateOrFail($request->all());
+        $data = [
+            'channel' => $validator->get('channel'),
+            'payload' => $validator->only(['content', 'email_title'])
+        ];
 
-        $followup->created_by = UserService::userId();
-        $followup->task_id = $task->id;
-        $followup->current_state_id = $task->state_id;
-        $followup->next_state_id = $task->state_id;
-        $followup->type = FollowupType::Notice;
-        $followup->channel = $validator->get('channel');
-        $followup->payload = $validator->only(['content', 'email_title']);
-        $followup->save();
+        $followup = Followup::new($task, FollowupType::Notice, $data, UserService::userId());
 
         if (in_array($followup->channel, [FollowupChannel::Sms, FollowupChannel::Email])) {
             $this->sendNotification($followup);
@@ -118,7 +95,7 @@ class FollowupController
         return JsonResponse::success('پیام ارسال شد.');
     }
 
-    public function sendNotification(Followup $followup): void
+    private function sendNotification(Followup $followup): void
     {
         if ($followup->task->user) {
             Notification::send($followup->task->user, new FollowupNotification($followup));

@@ -3,7 +3,7 @@
         @isset($workflow)
             @php($distributionPlan = $workflow->distribution_plan)
             <form method="post" data-jsc="ajax-form" data-after-success="refresh" class="row"
-                  action="{{ route('bpms.distribution.store', $workflow->id) }}">
+                  action="{{ route('bpms.distributionPlan.store', $workflow->id) }}">
                 @csrf
 
                 <div class="col-12">
@@ -11,8 +11,10 @@
                         <label>اولویت اول الگوریتم توزیع</label>
                         <select name="distribution_plan[algorithm_1]" class="">
                             <option value="">غیرفعال</option>
-                            <option {{ isset($distributionPlan['algorithm_1']) && $distributionPlan['algorithm_1'] == 'last_owner' ? 'selected' : '' }}
-                                    value="last_owner">انتساب به آخرین مسئول پیگیری کننده</option>
+                            @foreach($dispatchers as $dispatcher)
+                                <option {{ isset($distributionPlan['algorithm_1']) && $distributionPlan['algorithm_1'] == $dispatcher->value ? 'selected' : '' }}
+                                    value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -22,26 +24,9 @@
                         <label>اولویت دوم الگوریتم توزیع</label>
                         <select name="distribution_plan[algorithm_2]" class="">
                             <option value="">غیرفعال</option>
-                            <option {{ isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == 'freest_employ_today' ? 'selected' : '' }}
-                                    value="freest_employ_today">خلوت ترین فرد در امروز</option>
-                            <option {{ isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == 'freest_employ_tomorrow' ? 'selected' : '' }}
-                                    value="freest_employ_tomorrow">خلوت ترین فرد تا فردا</option>
-                            <option {{ isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == 'freest_employ_current_week' ? 'selected' : '' }}
-                                    value="freest_employ_current_week">خلوت ترین فرد در هفته</option>
-                            <option {{ isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == 'freest_employ_current_month' ? 'selected' : '' }}
-                                    value="freest_employ_current_month">خلوت ترین فرد در ماه</option>
-                            <option {{ isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == 'random' ? 'selected' : '' }}
-                                    value="random">رندم</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="col-12">
-                    <div class="input-group">
-                        <label>دریافت کنندگان مجاز تسک های سیستمی</label>
-                        <select id="authorized_owners" name="distribution_plan[authorized_owners][]" multiple class="">
-                            @foreach($workflowDistributionPlanAuthorizedOwners as $employee)
-                                <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
+                            @foreach($dispatchers as $dispatcher)
+                                <option {{ $dispatcher->isDefault() || isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == $dispatcher->value ? 'selected' : '' }}
+                                        value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -49,10 +34,22 @@
 
                 <div class="col-12">
                     <div class="input-group">
-                        <label>توزیع مجدد تسک عقب افتاده</label>
-                        <input type="number" name="distribution_plan[redistribution_per_hour]" value="{{ $distributionPlan['redistribution_per_hour'] ?? 0 }}">
+                        <label>دریافت کنندگان مجاز تسک های سیستمی</label>
+                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]" multiple class="">
+                            @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
+                                <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
+                            @endforeach
+                        </select>
                     </div>
-                    <span class="fs-14 text-secondary-50">اگر یک تسک از این فرایند x ساعت عقب افتاد، طبق الگوریتم توزیع به دیگری ارجاع داده شود (0 به معنی غیرفعال بودن)</span>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group row">
+                        <label class="col-3">اگر یک تسک از این فرایند</label>
+                        <input type="number" name="distribution_plan[redistribution_per_hour]" class="col-1"
+                               style="max-width:100px" value="{{ $distributionPlan['redistribution_per_hour'] ?? 0 }}">
+                        <label class="col-8">ساعت عقب افتاد، طبق الگوریتم توزیع به دیگری ارجاع داده شود (صفر به معنی غیرفعال بودن)</label>
+                    </div>
                 </div>
 
                 <div class="col-12 mt-4">

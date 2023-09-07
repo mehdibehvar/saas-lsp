@@ -36,4 +36,9 @@ enum FollowupType: string
     {
         return $this == self::Notice;
     }
+
+    public function isRefer()
+    {
+        return $this == self::Refer;
+    }
 }

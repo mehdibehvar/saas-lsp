@@ -16,8 +16,8 @@ class DashboardController extends Controller
             ->where('is_active', '=', true)
             ->orderBy('order')
             ->get();
-        $widgets = Widget::checkRequiredModules($widgets);
-        $widgets = $widgets->pluck('slug')->toArray();
+        $widgets = Widget::checkRequiredModules($widgets)
+            ->pluck('slug')->toArray();
 
         return WebResponse::view(
             'modules.dashboard.index',

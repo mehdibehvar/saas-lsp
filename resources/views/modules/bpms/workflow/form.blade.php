@@ -91,7 +91,7 @@
                 }
             });
 
-            $('#authorized_owners').select2({
+            $('#owner_candidates').select2({
                 ajax: {
                     url: '{{ route('hr.employees.getForSelect') }}',
                     dataType: 'json',

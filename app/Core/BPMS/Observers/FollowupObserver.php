@@ -10,9 +10,13 @@ class FollowupObserver
     {
         $task = $followup->task;
         $task->followup_count = $task->followups()->count();
-        $task->current_success_probability = $followup->success_probability;
-        $task->next_followup_date = $followup->next_followup_date;
-        $task->last_followup_date = now();
+        if ($followup->success_probability) {
+            $task->current_success_probability = $followup->success_probability;
+        }
+        if ($followup->next_followup_date) {
+            $task->last_followup_date = now();
+            $task->next_followup_date = $followup->next_followup_date;
+        }
         $task->save();
     }
 }

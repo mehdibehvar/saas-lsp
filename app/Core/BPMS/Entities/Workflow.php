@@ -7,6 +7,7 @@ use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -74,6 +75,28 @@ class Workflow extends Model
             ->get(['name_fa', 'name_en']);
 
         return $this->relations['allowedInitiators'];
+    }
+
+    public function getDistributionPlanOwnerCandidates()
+    {
+        if (isset($this->relations['distributionPlanOwnerCandidates']) && $this->relations['distributionPlanOwnerCandidates']) {
+            return $this->relations['distributionPlanOwnerCandidates'];
+        }
+
+        $this->relations['distributionPlanOwnerCandidates'] = Employee::query()
+            ->whereIn('user_id', $this->distribution_plan['owner_candidates'] ?? [])
+            ->active()
+            ->select(['user_id', 'full_name'])
+            ->get();
+
+        return $this->relations['distributionPlanOwnerCandidates'];
+    }
+
+    public function hasDistributionPlan()
+    {
+        return $this->distribution_plan &&
+            (($this->distribution_plan['algorithm_1'] ?? false) || ($this->distribution_plan['algorithm_2'] ?? false)) &&
+            ($this->distribution_plan['owner_candidates'] ?? false) && ($this->distribution_plan['hours'] ?? false);
     }
 
     public function creator(): BelongsTo

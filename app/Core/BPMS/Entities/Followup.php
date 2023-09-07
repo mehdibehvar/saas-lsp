@@ -55,13 +55,35 @@ class Followup extends Model
 
     protected $dates = ['next_followup_date'];
 
-    public function getContent()
+    public static function new(Task $task, FollowupType $type, array $data, ?int $userId = null): self
     {
+        $followup = new self;
+        $followup->created_by = $userId;
+        $followup->task_id = $task->id;
+        $followup->current_state_id = $task->state_id;
+        $followup->next_state_id = $data['state'] ?? $task->state_id;
+        $followup->refer_to_id = $data['refer_to_id'] ?? null;
+        $followup->type = $type;
+        $followup->next_followup_date = $data['next_followup_date'] ?? null;
+        $followup->success_probability = $data['success_probability'] ?? null;
+        $followup->result = $data['result'] ?? null;
+        $followup->channel = $data['channel'] ?? null;
+        $followup->save();
+
+        return $followup;
+    }
+
+    public function description(): string
+    {
+        if ($this->result) {
+            return $this->result;
+        }
+
         if ($this->type->isNotice()) {
             return $this->payload['content'];
         }
 
-        return $this->result;
+        return ' ';
     }
 
     public function creator(): BelongsTo

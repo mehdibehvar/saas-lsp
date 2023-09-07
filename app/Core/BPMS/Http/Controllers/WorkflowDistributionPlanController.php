@@ -6,7 +6,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 
-class WorkflowDistributionController
+class WorkflowDistributionPlanController
 {
     public function store(Workflow $workflow, Request $request)
     {

@@ -6,7 +6,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
-use App\Core\BPMS\Http\Controllers\WorkflowDistributionController;
+use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
@@ -140,9 +140,9 @@ Route::prefix('core/bpms/state/{workflow:id}')
 
 // Workflow distribution routes
 Route::prefix('core/bpms/distribution/{workflow:id}')
-    ->name('bpms.distribution.')
+    ->name('bpms.distributionPlan.')
     ->group(function () {
-        Route::post('store', [WorkflowDistributionController::class, 'store'])
+        Route::post('store', [WorkflowDistributionPlanController::class, 'store'])
             ->can('update', Workflow::class . ',workflow')
             ->name('store');
     });

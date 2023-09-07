@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
+use App\Core\BPMS\Services\Dispatchers;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -52,18 +53,13 @@ class WorkflowController
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
             ->get(['name_fa', 'name_en']);
-        $workflowDistributionPlanAuthorizedOwners = Employee::query()
-            ->whereIn('user_id', $workflow->distribution_plan['authorized_owners'] ?? [])
-            ->active()
-            ->select(['user_id', 'full_name'])
-            ->get();
+        $dispatchers = Dispatchers::cases();
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
             compact(
                 'customVariableKeys', 'columns', 'workflow', 'event',
-                'workflowStateEvents', 'workflowDistributionPlanAuthorizedOwners',
-                'conditions', 'positions',
+                'workflowStateEvents', 'conditions', 'positions', 'dispatchers'
             )
         );
     }
