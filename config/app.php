@@ -187,6 +187,7 @@ return [
          */
         Laravel\Socialite\SocialiteServiceProvider::class,
         Creativeorange\Gravatar\GravatarServiceProvider::class,
+        Cviebrock\EloquentSluggable\ServiceProvider::class,
 
         /*
          * Application Service Providers...
