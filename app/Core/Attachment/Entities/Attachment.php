@@ -168,7 +168,7 @@ class Attachment extends Model
 
     public function getFullUrlAttribute(): string
     {
-        return config('filesystems.disks.uploader.base_url') . $this->attributes['url'];
+        return config('filesystems.disks.uploader.url') . $this->attributes['url'];
     }
 
     public function getStreamEmbedScriptAttribute(): ?string
