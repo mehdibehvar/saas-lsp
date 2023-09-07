@@ -7,7 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\Dispatchers\Random;
 use Illuminate\Foundation\Bus\Dispatchable;
 
-class AutomaticTaskDispatch
+class AutomaticTaskDispatcher
 {
     use Dispatchable;
 
