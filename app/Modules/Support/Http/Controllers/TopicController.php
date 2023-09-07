@@ -108,7 +108,6 @@ class TopicController
             $topic->creator()->associate($user);
         }
         $topic->title = $data['title'];
-        $topic->slug = Str::slug($data['title']);
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);

@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Support\Database\Factories\TopicFactory;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use RuntimeException;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 /**
  * @property-read int $id
@@ -61,7 +62,7 @@ use RuntimeException;
  */
 class Topic extends Model implements HasAttachmentContract
 {
-    use SoftDeletes, HasAttachment, HasFactory;
+    use SoftDeletes, HasAttachment, HasFactory, Sluggable;
 
     protected $table = 'support_topics';
 
@@ -84,6 +85,15 @@ class Topic extends Model implements HasAttachmentContract
         return TopicFactory::new();
     }
 
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
+    }
+
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'topic_id');
@@ -94,11 +104,6 @@ class Topic extends Model implements HasAttachmentContract
         $uri = '';
         $firstCommunity = $this->community;
         $uri .= sprintf("/%s/", $firstCommunity?->slug);
-
-//        if (!is_null($firstCommunity->parent)) {
-//            $uri = sprintf("/%s/", $firstCommunity->parent->slug);
-//        }
-
         return $uri . $this->attributes['slug'] . '-' . $this->id;
     }
 
