@@ -78,6 +78,10 @@ class UserEnrollmentController
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
+        if(!$enrollment){
+            abort(403);
+        }
+
         $chapterItems = ProductItem::query()
             ->with(['attachments', 'log'])
             ->where('parent_id', $chapterId)
