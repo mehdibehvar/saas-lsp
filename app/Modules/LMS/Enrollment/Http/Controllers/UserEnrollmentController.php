@@ -37,12 +37,12 @@ class UserEnrollmentController
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
-    public function home(Request $request, Enrollment $enrollment)
+    public function start(Request $request, Product $product)
     {
-        $product = $enrollment->entity;
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         $item = $this->getLastVisitedItem($enrollment);
 
-        return redirect()->route('me.enrollment.screen', [$product->id, $item['chapter_id'], $item['item_id']]);
+        return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
     }
 
     public function chapters(Request $request, Product $product)
@@ -64,10 +64,17 @@ class UserEnrollmentController
             ->get()
             ->keyBy('product_item_id');
 
-        return WebResponse::view('modules.me.enrollment.chapters.index', compact('product', 'chapters', 'chaptersLog'));
+        return WebResponse::view('modules.lms.product.chapters.index', compact('product', 'chapters', 'chaptersLog'));
     }
 
-    public function screen(Request $request, Product $product, $chapterId, $itemId)
+    public function startChapter(Request $request, Product $product, $chapterId)
+    {
+        $chapter = ProductItem::query()->findOrFail($chapterId);
+
+        return redirect()->route('course.item', [$product->slug, $chapterId, $chapter->firstItemOfChapter()?->id]);
+    }
+
+    public function startItem(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
@@ -111,7 +118,7 @@ class UserEnrollmentController
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
+        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -134,7 +141,7 @@ class UserEnrollmentController
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('نظر شما با موفقیت ثبت شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success('نظر شما با موفقیت ثبت شد', ['backUrl' => route('course.item', [$product->slug, $chapter->id, $nextItem->id])]);
     }
 
     public function stats(Request $request)

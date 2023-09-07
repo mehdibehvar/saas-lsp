@@ -14,17 +14,10 @@ use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
-use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Observers\AnswerObserver;
-use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\Quiz\View\UserParticipateQuizForm;
-use App\Core\User\Entities\User;
-use App\Core\User\Observers\UserObserver;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
-use Illuminate\Notifications\Channels\MailChannel;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
@@ -52,9 +45,6 @@ class CoreServiceProvider extends ServiceProvider
         $this->enforceMorphMap();
         $this->LoadMigrations();
         $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
-        User::observe(UserObserver::class);
-        Answer::observe(AnswerObserver::class);
-        Question::observe(QuestionObserver::class);
         Blade::components([
             'current-theme' => CurrentTheme::class,
             'theme-changer' => ThemeChanger::class,

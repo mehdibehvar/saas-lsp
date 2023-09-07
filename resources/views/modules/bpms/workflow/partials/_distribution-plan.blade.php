@@ -1,0 +1,101 @@
+<div class="tab-content {{ $tab == 'distribution' ? 'active' : '' }}">
+    <div class="padding-x">
+        @isset($workflow)
+            @php($distributionPlan = $workflow->distribution_plan)
+            <form method="post" data-jsc="ajax-form" data-after-success="refresh" class="row"
+                  action="{{ route('bpms.distributionPlan.store', $workflow->id) }}">
+                @csrf
+
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>اولویت اول الگوریتم توزیع</label>
+                        <select name="distribution_plan[algorithm_1]" class="">
+                            <option value="">غیرفعال</option>
+                            @foreach($dispatchers as $dispatcher)
+                                <option {{ isset($distributionPlan['algorithm_1']) && $distributionPlan['algorithm_1'] == $dispatcher->value ? 'selected' : '' }}
+                                    value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>اولویت دوم الگوریتم توزیع</label>
+                        <select name="distribution_plan[algorithm_2]" class="">
+                            <option value="">غیرفعال</option>
+                            @foreach($dispatchers as $dispatcher)
+                                <option {{ $dispatcher->isDefault() || isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == $dispatcher->value ? 'selected' : '' }}
+                                        value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>دریافت کنندگان مجاز تسک های سیستمی</label>
+                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]" multiple class="">
+                            @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
+                                <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group row">
+                        <label class="col-3">اگر یک تسک از این فرایند</label>
+                        <input type="number" name="distribution_plan[redistribution_per_hour]" class="col-1"
+                               style="max-width:100px" value="{{ $distributionPlan['redistribution_per_hour'] ?? 0 }}">
+                        <label class="col-8">ساعت عقب افتاد، طبق الگوریتم توزیع به دیگری ارجاع داده شود (صفر به معنی غیرفعال بودن)</label>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <h4 class="mb-3">ساعات توزیع</h4>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="row text-secondary-70">
+                                <div class="col-lg-2"></div>
+                                <div class="col-lg-2">روز</div>
+                                <div class="col-lg-2">ساعت شروع</div>
+                                <div class="col-lg-2"></div>
+                                <div class="col-lg-2">ساعت پایان</div>
+                                <div class="col-lg-2"></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            @foreach(['saturday' => 'شنبه', 'sunday' => 'یکشنبه', 'monday' => 'دوشنبه', 'tuesday' => 'سه شنبه', 'wednesday' => 'چهارشنبه', 'thursday' => 'پنج شنبه', 'friday' => 'جمعه'] as $name => $fa)
+                                <div class="row align-items-center mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-2">
+                                        <input type="checkbox" name="distribution_plan[hours][{{ $name }}][status]"
+                                               id="{{ $name }}" value="1" {{ isset($distributionPlan['hours'][$name]['status']) && $distributionPlan['hours'][$name]['status'] == 1 ? 'checked' : '' }}>
+                                        <label for="{{ $name }}">{{ $fa }}</label>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <input type="number" name="distribution_plan[hours][{{ $name }}][start]"
+                                               value="{{ $distributionPlan['hours'][$name]['start'] ?? '' }}">
+                                    </div>
+                                    <div class="col-lg-2 text-center">...</div>
+                                    <div class="col-lg-2">
+                                        <input type="number" name="distribution_plan[hours][{{ $name }}][end]"
+                                               value="{{ $distributionPlan['hours'][$name]['end'] ?? '' }}">
+                                    </div>
+                                    <div class="col-lg-2"></div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 mb-5 d-flex">
+                    <button type="submit" class="me-auto btn-success px-5">ذخیره</button>
+                </div>
+            </form>
+        @else
+            <div class="alert bg-warning">در ابتدا باید اطلاعات فرایند را وارد کنید.</div>
+        @endif
+    </div>
+</div>

@@ -7,6 +7,8 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -45,6 +47,22 @@ class Employee extends Model
         }
 
         return self::whereIn('position_id', $managerPositions)->get();
+    }
+
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('status', '=', EmployeeStatus::Hired->value)
+            ->where(function (Builder $query) {
+                $query->whereNull('ends_at')
+                    ->orWhereDate('ends_at', '>', now());
+            });
+    }
+
+    public function scopeNotUser(Builder $query)
+    {
+        return $query->whereHas('position', function (Builder $query) {
+            $query->where('name_en', '!=', 'user');
+        });
     }
 
     public function position(): BelongsTo
