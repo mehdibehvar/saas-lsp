@@ -68,7 +68,10 @@ class TopicController extends Controller
 
     public function relatedTopics(Request $request, Topic $topic)
     {
-        $relatedTopics = Topic::where('community_id', $topic->community_id)->take(5)->get();
+        $relatedTopics = Topic::query()
+            ->where('community_id', $topic->community_id)
+            ->where('id', '!=', $topic->id)
+            ->take(5)->get();
 
         $relatedTopics->each(function ($topic) {
             $topic->uri = $topic->uri;
