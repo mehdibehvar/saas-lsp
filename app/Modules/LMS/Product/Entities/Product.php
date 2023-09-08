@@ -809,6 +809,6 @@ class Product extends Model
 
     public function getCategoryAttribute()
     {
-        return $this->terms->where('id', $this->attributes['category_id'])->first() ?? null;
+        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
     }
 }
