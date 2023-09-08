@@ -58,7 +58,11 @@ class TopicRichCollector extends RichCollector
     {
         $data['topic'] = $this->findTopic($data);
 
-        $relatedTopics = Topic::where('community_id', $data['topic']->community_id)->take(5)->get();
+        $relatedTopics = Topic::query()
+            ->where('community_id', $data['topic']->community_id)
+            ->where('id', '!=', $data['topic']->id)
+            ->take(5)
+            ->get();
 
         $relatedTopics->each(function ($topic) {
             $topic->uri = $topic->uri;
