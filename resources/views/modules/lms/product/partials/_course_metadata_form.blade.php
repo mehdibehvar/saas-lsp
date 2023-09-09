@@ -16,7 +16,7 @@
                     <div class="col-xl-12">
                         <div class="input">
                             <label>شعار</label>
-                            <input type="text" name="slogan" value="{{ $meta?->slogan }}">
+                            <input type="text" name="slogan" value="{{ $meta?->slogan ?? '' }}">
                         </div>
                     </div>
                     <div class="col-xl-12">
@@ -34,7 +34,7 @@
                     <div class="col-xl-6">
                         <div class="textarea">
                             <label>توضیح کوتاه</label>
-                            <textarea name="short_description" rows="3">{{ $meta?->short_description }}</textarea>
+                            <textarea name="short_description" rows="3">{{ $meta?->short_description ?? '' }}</textarea>
                         </div>
                     </div>
                     <div class="col-xl-6">
@@ -50,13 +50,13 @@
                     <div class="col-xl-6">
                         <div class="input">
                             <label>عنوان سئو</label>
-                            <input type="text" name="seo_title" value="{{ $seo?->title }}">
+                            <input type="text" name="seo_title" value="{{ $seo?->title ?? '' }}">
                         </div>
                     </div>
                     <div class="col-xl-6">
                         <div class="input">
                             <label>توضیح سئو</label>
-                            <input type="text" name="seo_description" value="{{ $seo?->description }}">
+                            <input type="text" name="seo_description" value="{{ $seo?->description ?? '' }}">
                         </div>
                     </div>
                     <div class="col-md-2">
