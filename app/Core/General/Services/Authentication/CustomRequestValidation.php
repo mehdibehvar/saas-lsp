@@ -13,7 +13,7 @@ class CustomRequestValidation
         });
 
         Validator::extend('mobile', function ($attribute, $value, $parameters, $validator) {
-            return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $value);
+            return preg_match("/^(\+98|0)?9\d{9}$/", $value);
         });
     }
 
