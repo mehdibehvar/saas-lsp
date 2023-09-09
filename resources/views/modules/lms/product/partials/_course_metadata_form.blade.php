@@ -19,6 +19,18 @@
                             <input type="text" name="slogan" value="{{ $meta?->slogan }}">
                         </div>
                     </div>
+                    <div class="col-xl-12">
+                        <div class="textarea">
+                            <label>لینک های دمو
+                                <span class="subtitle">توضیحات دوره</span>
+                            </label>
+                            <textarea name="description" class="editor" cols="30" rows="10"
+                                      data-et="{{ $product->getMorphClass() }}" data-ei="{{ $product->id }}"
+                                      style="min-height: 650px">
+                                {!! $product?->description !!}
+                            </textarea>
+                        </div>
+                    </div>
                     <div class="col-xl-6">
                         <div class="textarea">
                             <label>توضیح کوتاه</label>
@@ -34,16 +46,17 @@
                                       rows="3">{{ implode("\r\n", $meta?->demo_video_urls ?? []) }}</textarea>
                         </div>
                     </div>
-                    <div class="col-xl-12">
-                        <div class="textarea">
-                            <label>لینک های دمو
-                                <span class="subtitle">توضیحات دوره</span>
-                            </label>
-                            <textarea name="description" class="editor" cols="30" rows="10"
-                                      data-et="{{ $product->getMorphClass() }}" data-ei="{{ $product->id }}"
-                                      style="min-height: 650px">
-                                {!! $product?->description !!}
-                            </textarea>
+                    <hr>
+                    <div class="col-xl-6">
+                        <div class="input">
+                            <label>عنوان سئو</label>
+                            <input type="text" name="seo_title" value="{{ $seo?->title }}">
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="input">
+                            <label>توضیح سئو</label>
+                            <input type="text" name="seo_description" value="{{ $seo?->description }}">
                         </div>
                     </div>
                     <div class="col-md-2">
