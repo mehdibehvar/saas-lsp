@@ -10,7 +10,7 @@
     @php($availableRegistrationFields = config('platform.available_registration_fields'))
     @php($registrationFields = get_registration_fields())
     @foreach($registrationFields as $field)
-        @if($field == 'password')
+        @if(in_array($field, ['password', 'sex']))
             @continue
         @endif
         <div class="inputs">
@@ -21,6 +21,13 @@
             </div>
         </div>
     @endforeach
+    @if(in_array('sex', $registrationFields))
+        <select class="" name="sex">
+            <option value="" disabled selected>جنسیت</option>
+            <option value="male">آقا</option>
+            <option value="female">خانوم</option>
+        </select>
+    @endif
     @if(in_array('password', $registrationFields))
         <div class="inputs">
             <div class="input lg">
@@ -28,7 +35,6 @@
                 <label>رمز عبور</label>
             </div>
         </div>
-
         <div class="inputs">
             <div class="input lg">
                 <input type="password" name="password_confirmation" class="ltr" autocomplete="new">
