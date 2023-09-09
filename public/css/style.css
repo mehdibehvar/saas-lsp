@@ -17894,10 +17894,10 @@ table.fix-x, .table-responsive-all.fix-x {
   --spinner-color: white;
 }
 
-[class^=spinner-], [class*=" spinner-"] {
+.spinner, [class^=spinner-], [class*=" spinner-"] {
   position: relative !important;
 }
-[class^=spinner-]:before, [class*=" spinner-"]:before {
+.spinner:before, [class^=spinner-]:before, [class*=" spinner-"]:before {
   content: "";
   box-sizing: border-box;
   position: absolute;
@@ -17912,20 +17912,20 @@ table.fix-x, .table-responsive-all.fix-x {
   border-bottom-color: var(--spinner-color);
   animation: spinner 0.45s linear infinite;
 }
-[class^=spinner-].sm, [class*=" spinner-"].sm {
+.spinner.sm, [class^=spinner-].sm, [class*=" spinner-"].sm {
   --spinner-size: 14px;
   --spinner-border: 2px;
   --spinner-m-t: -7px;
   --spinner-p: 42px;
   --spinner-pos: 14px;
 }
-[class^=spinner-].secondary, [class*=" spinner-"].secondary {
+.spinner.secondary, [class^=spinner-].secondary, [class*=" spinner-"].secondary {
   --spinner-color: var(--secondary);
 }
-[class^=spinner-].gray, [class*=" spinner-"].gray {
+.spinner.gray, [class^=spinner-].gray, [class*=" spinner-"].gray {
   --spinner-color: var(--secondary-50);
 }
-[class^=spinner-].success, [class*=" spinner-"].success {
+.spinner.success, [class^=spinner-].success, [class*=" spinner-"].success {
   --spinner-color: var(--success);
 }
 
