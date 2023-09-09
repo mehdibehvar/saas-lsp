@@ -41,7 +41,7 @@
                         <span class="fs-14">{{ $review->productItem->title }}</span>
                     </div>
                     <div class="actions">
-                        <span class="icon fs-30 {{ $review->rate->toIcon() }}"></span>
+                        <span class="icon fs-30 {{ \App\Modules\LMS\QC\Enums\ReviewRate::from($review->rate)->toIcon() }}"></span>
                     </div>
                 </div>
             </div>

@@ -27,12 +27,12 @@
                             </div>
                         </div>
                         <div class="footer">
-                            <a href="{{ route('me.enrollment.chapters', $enrollment->entity->slug) }}" class="btn transparent-white">
+                            <a href="{{ route('course.chapters', $enrollment->entity->slug) }}" class="btn transparent-white">
                                 <i class="si-menu-r"></i>
                                 سرفصل‌ها
                             </a>
                             <div class="separator"></div>
-                            <a href="{{ route('me.enrollment.home', $enrollment->id) }}" class="btn transparent-white">
+                            <a href="{{ route('course.start', $enrollment->entity->slug) }}" class="btn transparent-white">
                                 <i class="si-play-circle"></i>
                                 ادامه دوره
                             </a>

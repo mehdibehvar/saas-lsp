@@ -62,4 +62,12 @@ class ProductFilter extends EntityFilter
             $this->query->where($column, '<=', $end);
         return $this;
     }
+
+    public function byStatus(?string $entity): static
+    {
+        if (!empty($entity)){
+            $this->query->where('status', $entity);
+        }
+        return $this;
+    }
 }
