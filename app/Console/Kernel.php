@@ -6,6 +6,7 @@ use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
+use App\Modules\Migration\DataMigrator\CouponDataMigrator;
 use App\Modules\Migration\DataMigrator\CRMDataMigrator;
 use App\Modules\Migration\DataMigrator\FAQDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
@@ -42,6 +43,7 @@ class Kernel extends ConsoleKernel
         ShahreBabakPostDataMigrator::class,
         SumProductItemAttachmentsDataMigrator::class,
         UserItemsDataMigrator::class,
+        CouponDataMigrator::class,
         GatherAllProductItemTimeDuration::class,
     ];
 
