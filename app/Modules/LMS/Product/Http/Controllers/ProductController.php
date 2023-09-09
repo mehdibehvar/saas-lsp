@@ -180,7 +180,8 @@ class ProductController extends Controller
             $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
         $meta = json_decode($product?->meta);
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('meta', 'product', 'deleteCode', 'channels'));
+        $seo = json_decode($product?->seo);
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('seo', 'meta', 'product', 'deleteCode', 'channels'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -437,11 +438,16 @@ class ProductController extends Controller
     public function metadata(Request $request, Product $product)
     {
         $meta = json_decode($product?->meta, true) ?? [];
+        $seo = json_decode($product?->seo, true) ?? [];
         $meta['slogan'] = strip_tags($request->get('slogan'));
         $meta['short_description'] = $request->get('short_description');
         $meta['demo_video_urls'] = explode("\r\n", $request->get('demo_video_urls'));
 
+        $seo['title'] = $request->get('seo_title');
+        $seo['description'] = $request->get('seo_description');
+
         $product->meta = json_encode($meta);
+        $product->seo = json_encode($seo);
         $product->description = $request->get('description');
         $product->save();
 
