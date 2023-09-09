@@ -6,6 +6,7 @@ use App\Core\Attribute\Entities\Attribute;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
+use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
@@ -17,6 +18,11 @@ class Product extends Model
     protected $casts = [
         'recommended_products' => 'array'
     ];
+
+    public function scopeOnSale($query)
+    {
+        return $query->where('status',ProductStatus::OnSale->value);
+    }
 
     public function galleryImages()
     {
