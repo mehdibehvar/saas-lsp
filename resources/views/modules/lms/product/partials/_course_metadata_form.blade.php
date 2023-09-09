@@ -21,7 +21,7 @@
                     </div>
                     <div class="col-xl-12">
                         <div class="textarea">
-                            <label>لینک های دمو
+                            <label>
                                 <span class="subtitle">توضیحات دوره</span>
                             </label>
                             <textarea name="description" class="editor" cols="30" rows="10"
@@ -40,7 +40,7 @@
                     <div class="col-xl-6">
                         <div class="textarea">
                             <label>لینک های دمو
-                                <span class="subtitle">هر لینک در یک خط</span>
+                                <span class="subtitle text-success">هر لینک در یک خط</span>
                             </label>
                             <textarea class="ltr" name="demo_video_urls"
                                       rows="3">{{ implode("\r\n", $meta?->demo_video_urls ?? []) }}</textarea>
