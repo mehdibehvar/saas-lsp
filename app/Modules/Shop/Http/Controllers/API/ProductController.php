@@ -20,8 +20,8 @@ class ProductController extends Controller
     public function list(Request $request)
     {
         $apiDTO = APIDTO::fromRequest($request);
-
         $productsFilter = (new ProductFilter());
+        $productsFilter->byStatus(ProductStatus::OnSale->value);
         $products = $apiDTO->filterInstance($productsFilter);
 
         if ($request->has('order_by')) {
@@ -30,8 +30,7 @@ class ProductController extends Controller
             $products = $products->orderByDesc('id');
         }
 
-        $products = $products->where('status', ProductStatus::OnSale)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
+        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
         ProductResource::collection($products);
 
