@@ -179,7 +179,8 @@ class ProductController extends Controller
             $videoStreamService = new VideoStream();
             $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode', 'channels'));
+        $meta = json_decode($product?->meta);
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('meta', 'product', 'deleteCode', 'channels'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -430,5 +431,20 @@ class ProductController extends Controller
         return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $videosCount), [
             'backUrl' => route('lms.product.editor', $product->slug)
         ]);
+    }
+
+
+    public function metadata(Request $request, Product $product)
+    {
+        $meta = json_decode($product?->meta, true) ?? [];
+        $meta['slogan'] = strip_tags($request->get('slogan'));
+        $meta['short_description'] = $request->get('short_description');
+        $meta['demo_video_urls'] = explode("\r\n", $request->get('demo_video_urls'));
+
+        $product->meta = json_encode($meta);
+        $product->description = $request->get('description');
+        $product->save();
+
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 }

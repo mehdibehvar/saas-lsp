@@ -1,0 +1,58 @@
+<form class="content tab-content padding-x col-12 ajax-form active" method="post"
+      action="{{ route('lms.product.metadata', $product->id) }}"
+      data-jsc="ajax-form"
+      enctype="multipart/form-data"
+>
+    @csrf
+    @method('PUT')
+    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-12 padding-y">
+            <div class="row flex-column">
+
+                <div class="row align-items-center">
+
+                    <div class="col-xl-12">
+                        <div class="input">
+                            <label>شعار</label>
+                            <input type="text" name="slogan" value="{{ $meta?->slogan }}">
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="textarea">
+                            <label>توضیح کوتاه</label>
+                            <textarea name="short_description" rows="3">{{ $meta?->short_description }}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="textarea">
+                            <label>لینک های دمو
+                                <span class="subtitle">هر لینک در یک خط</span>
+                            </label>
+                            <textarea class="ltr" name="demo_video_urls"
+                                      rows="3">{{ implode("\r\n", $meta?->demo_video_urls ?? []) }}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-xl-12">
+                        <div class="textarea">
+                            <label>لینک های دمو
+                                <span class="subtitle">توضیحات دوره</span>
+                            </label>
+                            <textarea name="description" class="editor" cols="30" rows="10"
+                                      data-et="{{ $product->getMorphClass() }}" data-ei="{{ $product->id }}"
+                                      style="min-height: 650px">
+                                {!! $product?->description !!}
+                            </textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn-primary px-5 w-100 sm">ذخیره
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>

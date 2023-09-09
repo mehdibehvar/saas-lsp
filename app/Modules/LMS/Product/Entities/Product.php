@@ -34,6 +34,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  * @property ProductType type
  * @property string slug
  * @property string title
+ * @property string description
  * @property string stream_service
  * @property string stream_id
  * @property Carbon starts_at
