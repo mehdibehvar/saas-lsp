@@ -4,6 +4,7 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
@@ -69,7 +70,7 @@ class TopicAndReplyDataMigrator extends Command
             'community_id' => $this->getCommunityIdForProduct($topic->product_item_id),
             'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
-            'slug' => Str::slug($topic->title),
+//            'slug' => Str::slug($topic->title),
             'content' => $topic->content,
             'entity_type' => 'lms_product_items',
             'entity_id' => $topic->product_item_id,
@@ -115,7 +116,8 @@ class TopicAndReplyDataMigrator extends Command
     public function persistTopicDataToNewSchema($topic): void
     {
         try {
-            DB::table('support_topics')->insertOrIgnore($topic);
+//            DB::table('support_topics')->insertOrIgnore($topic);
+            Topic::query()->insert($topic);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
