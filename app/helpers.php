@@ -4,6 +4,7 @@ use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
@@ -1004,5 +1005,12 @@ if (!function_exists('nice_remaining_time')) {
         }
 
         return $date->diffForHumans();
+    }
+}
+
+if (!function_exists('remove_shared_cookie')) {
+    function remove_shared_cookie(string $cookieName)
+    {
+        setcookie($cookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
     }
 }

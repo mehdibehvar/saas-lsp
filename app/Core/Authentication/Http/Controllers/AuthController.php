@@ -8,11 +8,21 @@ use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\App;
 
 class AuthController
 {
+    public function screen(Request $request)
+    {
+        if (!$request->hasCookie('auth_referer')) {
+            setcookie('auth_referer', $request->header('referer'), time() + 3600, '/', get_cookie_domain(), App::isProduction());
+        }
+
+        return WebResponse::view('pages.auth.index');
+    }
+
     public function login(Request $request)
     {
         $validator = LoginValidator::fromRequest($request->all());
@@ -27,10 +37,12 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
+        $backUrl = $request->cookie('auth_referer');
+        remove_shared_cookie('auth_referer');
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
-            ['token' => $user->getRelation('plainTextToken')]
+            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $backUrl]
         );
     }
 
@@ -49,9 +61,12 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
+        $backUrl = $request->cookie('auth_referer');
+        remove_shared_cookie('auth_referer');
+
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
-            ['token' => $user->getRelation('plainTextToken')]
+            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $backUrl]
         );
     }
 
@@ -72,9 +87,13 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
+        $backUrl = $request->cookie('auth_referer');
+        remove_shared_cookie('auth_referer');
+
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
+                'backUrl' => $backUrl,
                 'token' => $user->getRelation('plainTextToken'),
                 'is_user_registered' => $user->getRelation('isUserRegistered'),
             ]
@@ -91,6 +110,7 @@ class AuthController
         }
 
         $backUrl = $request->cookie('logout_referer');
+        remove_shared_cookie('logout_referer');
         if (!$backUrl) {
             $backUrl = setting('client_url');
         }
