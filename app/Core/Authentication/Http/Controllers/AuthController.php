@@ -9,6 +9,7 @@ use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class AuthController
 {
@@ -80,10 +81,20 @@ class AuthController
         );
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         AuthManager::passwordProvider()->logout();
+        $hostReferer = parse_url($request->header('referer'))['host'] ?? false;
 
-        return JsonResponse::success('خارج شدید.', ['success' => true]);
+        if ($hostReferer && $hostReferer == parse_url(site_url(''))['host']) {
+            return JsonResponse::success('خارج شدید.', ['success' => true]);
+        }
+
+        $backUrl = $request->cookie('logout_referer');
+        if (!$backUrl) {
+            $backUrl = setting('client_url');
+        }
+
+        return redirect()->to($backUrl);
     }
 }

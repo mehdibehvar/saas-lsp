@@ -33,13 +33,13 @@ class CouponController extends Controller
             return JsonResponse::unprocessableEntity($response->message());
         }
 
-        if (! $coupon->apply_separately_to_all && $coupon->isEmptyApplicableEntities()) {
+        if (!$coupon->apply_separately_to_all && $coupon->isEmptyApplicableEntities()) {
             $cart->coupon_id = $coupon->id;
             $cart->save();
-        } elseif(! $coupon->isEmptyApplicableEntities()) {
+        } elseif (!$coupon->isEmptyApplicableEntities()) {
             $map = EntitiesMap::allTableName();
             foreach ($coupon->applicable_entities as $table => $ids) {
-                if (!$ids || ! in_array($table, $map)) {
+                if (!$ids || !in_array($table, $map)) {
                     continue;
                 }
 

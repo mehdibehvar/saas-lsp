@@ -16,6 +16,7 @@ use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
@@ -95,9 +96,10 @@ class UserController extends Controller
     public function me(Request $request)
     {
         $user = $request->user();
-        if (is_null($user->avatar_url) && $user->email && !is_numeric($user->email)) {
+        if (is_null($user->avatar_url) && $user->email && is_valid_email($user->email)) {
             $user->avatar_url = Gravatar::get($user->email);
         }
+        $user->has_cart = $user->carts()->exists();
 
         unset($user['password']);
 

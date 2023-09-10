@@ -19,12 +19,12 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
+use App\Modules\SalesFlow\Cart\Traits\HasCart;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -91,14 +91,9 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
-    use HasFactory,
-        HasApiTokens,
-        MessengerReacts,
-        MessengerReports,
-        Notifiable,
-        HasAttachment,
-        HasHlmsCourse,
-        HasTask;
+    use HasFactory, HasApiTokens, MessengerReacts,
+        MessengerReports, Notifiable, HasAttachment,
+        HasHlmsCourse, HasTask, HasCart;
 
     public const SYSTEM_ID = 7;
 
@@ -296,11 +291,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function utmLog()
     {
         return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
-    }
-
-    public function carts()
-    {
-        return $this->hasMany(Cart::class);
     }
 
     public function enrollments()
