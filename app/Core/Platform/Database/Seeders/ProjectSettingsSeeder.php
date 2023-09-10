@@ -142,6 +142,19 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'لیبل نام کاربری',
             'value' => "نام کاربری",
         ]);
+        Setting::query()->firstOrCreate(['key' => 'password_difficulty'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Select,
+            'title' => 'سختی رمز عبور',
+            'options' => [
+                '^.{6,}' => 'حداقل ۶ حرف',
+                '^.{8,}' => 'حداقل ۸ حرف',
+                '^(?=.*[a-z|A-Z])(?=.*[0-9]).{8,}' => 'حداقل ۸ حرف حاوی حروف و اعداد',
+                '^(?=.*[a-z|A-Z])(?=.*[0-9])(?=.*[\W]).{8,}' => 'حداقل ۸ حرف حاوی حروف، اعداد و کاراکترهای خاص'
+            ],
+            'value' => '^.{8,}',
+        ]);
         Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
             'module' => 'platform',
             'hidden' => 1,
