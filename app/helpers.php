@@ -148,7 +148,7 @@ if (!function_exists('is_valid_email')) {
 if (!function_exists('is_valid_mobile')) {
     function is_valid_mobile(string $mobile): bool
     {
-        return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $mobile);
+        return preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
     }
 }
 

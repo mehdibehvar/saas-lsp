@@ -221,12 +221,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function getDefaultUsername()
     {
-        return $this->id;
+        return $this->email ?? ($this->mobile ?? ($this->national_code ?? "user$this->id")) ;
     }
 
     public function getDefaultDisplayName()
     {
-        return "کاربر $this->id";
+        return "کاربر";
     }
 
     public function assignDefaultPosition()

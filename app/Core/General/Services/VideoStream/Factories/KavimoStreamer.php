@@ -169,4 +169,18 @@ class KavimoStreamer implements VideoStreamProviderInterface
             return false;
         return true;
     }
+
+    public function getVideoPlayerScript(string $videoId)
+    {
+        $result = $this->post('medias', ['media_id' => $videoId]);
+        if (!$this->succeed($result))
+            return null;
+        $result = $result->json();
+        $video = $result['response'][0];
+        if (!$video['progress']['ready_to_play']) {
+            return false;
+        } else {
+            return $video['embed_script'];
+        }
+    }
 }

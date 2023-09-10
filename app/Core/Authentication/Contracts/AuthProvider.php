@@ -3,24 +3,61 @@
 namespace App\Core\Authentication\Contracts;
 
 use App\Core\Authentication\Exceptions\AuthExceptions;
+use App\Core\Authentication\Service\AuthStore;
 use App\Core\User\Entities\User;
+use Exception;
+use Illuminate\Support\Facades\Auth;
 
-interface AuthProvider
+abstract class AuthProvider
 {
-    /**
-     * @throws AuthExceptions
-     */
-    public function login(array $data): User;
+    public function __construct(protected AuthStore $store)
+    {
+    }
 
     /**
      * @throws AuthExceptions
      */
-    public function register(array $data): User;
+    public function register(array $data): User
+    {
+        try {
+            $user = User::new($data);
+            $user->assignDefaultPosition();
+            $token = $user->createToken(config('sanctum.token_name'));
+            Auth::loginUsingId($user->id, true);
+            $this->store->store($token);
+            $user->setRelation('plainTextToken', $token->plainTextToken);
+        }catch (Exception $e) {
+            throw AuthExceptions::registeredFailed();
+        }
+
+        return $user;
+    }
+
+    public function logout()
+    {
+        Auth::user()->tokens()?->delete();
+        Auth::logout();
+        $this->store->forget();
+    }
+
+    public function findUser(string $input): ?User
+    {
+        return User::query()
+            ->where('mobile', $input)
+            ->orWhere('email', $input)
+            ->orWhere('username', $input)
+            ->orWhere('national_code', $input)
+            ->first();
+    }
 
     /**
      * @throws AuthExceptions
      */
-    public function loginOrRegister(array $data): User;
+    abstract public function login(array $data): User;
 
-    public function logout();
+
+    /**
+     * @throws AuthExceptions
+     */
+    abstract public function loginOrRegister(array $data): User;
 }

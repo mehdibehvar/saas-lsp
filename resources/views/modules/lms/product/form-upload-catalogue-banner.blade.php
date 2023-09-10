@@ -15,6 +15,12 @@
             <section data-jsc="tabs">
                 <div class="header p-0 card-info border-radius-0">
                     <a class="item active">
+                        <i class="icon si-info"></i>
+                        <div class="text">
+                            <span class="title">اطلاعات دوره</span>
+                        </div>
+                    </a>
+                    <a class="item">
                         <i class="icon si-image-3"></i>
                         <div class="text">
                             <span class="title">بنر</span>
@@ -54,8 +60,10 @@
                         </a>
                     @endif
                 </div>
+                {{--متادیتا--}}
+                @relativeInclude('partials._course_metadata_form', compact('product','meta'))
                 {{--بنر--}}
-                <form class="content tab-content padding-x col-12 ajax-form active" method="post"
+                <form class="content tab-content padding-x col-12 ajax-form" method="post"
                       action="{{ route('lms.product.banner.upload', $product->id) }}"
                       data-jsc="ajax-form"
                       enctype="multipart/form-data"
@@ -401,4 +409,5 @@
 @endsection
 
 @section('footer')
+    @include('Script::ckeditor')
 @endsection

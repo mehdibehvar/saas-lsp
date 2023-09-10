@@ -3,9 +3,8 @@
         <div class="video-screen">
             <!-- video player -->
             @if(!is_null($attachment->stream_id))
-                @if(\App\Core\General\Services\Kavimo\KavimoService::is_ready_to_play($attachment->stream_id))
-                    <div id="slplayer" data-type="kavimo" data-media-id="{{$attachment->stream_id}}"
-                         class="position-relative">
+                @if($attachment->stream_embed_script)
+                    <div id="slplayer" class="position-relative">
                         {!!$attachment->stream_embed_script!!}
                     </div>
                 @else

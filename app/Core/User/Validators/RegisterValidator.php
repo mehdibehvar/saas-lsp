@@ -13,12 +13,30 @@ class RegisterValidator extends EntityValidator
 
         return [
             'name' => ['nullable', 'string', 'min:3'],
-            'display_name' => [Rule::requiredIf(fn() => in_array('display_name', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],
-            'national_code' => [Rule::requiredIf(fn() => in_array('national_code', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],
-            'username' => [Rule::requiredIf(fn() => in_array('username', $requiredRegistrationFields)), 'nullable', 'string', 'min:3'],
-            'email' => [Rule::requiredIf(fn() => in_array('email', $requiredRegistrationFields)), 'nullable', 'email', 'unique:users,email'],
-            'mobile' => [Rule::requiredIf(fn() => in_array('mobile', $requiredRegistrationFields)), 'nullable', 'unique:users,mobile', 'regex:/^((\+98|0)?9\d{9})|((\+)?\d{10,12})/'],
-            'password' => [Rule::requiredIf(fn() => in_array('password', $requiredRegistrationFields)), 'nullable', 'confirmed'],
+            'display_name' => [
+                Rule::requiredIf(fn() => in_array('display_name', $requiredRegistrationFields)),
+                'nullable', 'string', 'min:3'
+            ],
+            'national_code' => [
+                Rule::requiredIf(fn() => in_array('national_code', $requiredRegistrationFields)),
+                'nullable', 'string', 'min:3'
+            ],
+            'username' => [
+                Rule::requiredIf(fn() => in_array('username', $requiredRegistrationFields)),
+                'nullable', 'string', 'min:3'
+            ],
+            'email' => [
+                Rule::requiredIf(fn() => in_array('email', $requiredRegistrationFields)),
+                'nullable', 'email', 'unique:users,email'
+            ],
+            'mobile' => [
+                Rule::requiredIf(fn() => in_array('mobile', $requiredRegistrationFields)),
+                'nullable', 'unique:users,mobile', 'regex:/^(\+98|0)?9\d{9}$/'
+            ],
+            'password' => [
+                Rule::requiredIf(fn() => in_array('password', $requiredRegistrationFields)),
+                'nullable', 'confirmed'
+            ],
         ];
     }
 

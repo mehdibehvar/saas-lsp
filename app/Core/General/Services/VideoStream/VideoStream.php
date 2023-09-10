@@ -49,7 +49,7 @@ class VideoStream
 
     public function getVideos(string $channelId, int $page = null, $perPage = null)
     {
-        return $this->streamer->getVideos($channelId,$page, $perPage);
+        return $this->streamer->getVideos($channelId, $page, $perPage);
     }
 
     public function getVideo(string $videoId)
@@ -70,5 +70,10 @@ class VideoStream
     public function deleteVideo(string $videoId): bool
     {
         return $this->streamer->deleteVideo($videoId);
+    }
+
+    public function getVideoPlayerScript(string $videoId)
+    {
+        return $this->streamer->getVideoPlayerScript($videoId);
     }
 }
