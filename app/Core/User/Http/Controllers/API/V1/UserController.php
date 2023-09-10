@@ -16,11 +16,13 @@ use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Exception;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
 
@@ -99,7 +101,11 @@ class UserController extends Controller
         if (is_null($user->avatar_url) && $user->email && is_valid_email($user->email)) {
             $user->avatar_url = Gravatar::get($user->email);
         }
-        $user->has_cart = $user->carts()->exists();
+        $user->cart_items_count = CartItem::query()
+            ->whereHas('cart', function (Builder $query) use ($user) {
+                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
+                    ->where('user_id', '=', $user->id);
+            })->count();
 
         unset($user['password']);
 
