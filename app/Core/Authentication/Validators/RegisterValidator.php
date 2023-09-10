@@ -8,8 +8,11 @@ use Illuminate\Validation\Rule;
 
 class RegisterValidator extends EntityValidator
 {
+    use HasPasswordDifficulty;
+
     public function rules(): array
     {
+        $passwordRegex = $this->getRegex();
         $requiredRegistrationFields = get_required_registration_fields();
 
         return [
@@ -37,12 +40,19 @@ class RegisterValidator extends EntityValidator
             ],
             'password' => [
                 Rule::requiredIf(fn() => in_array('password', $requiredRegistrationFields)),
-                'nullable', 'confirmed'
+                'nullable', "regex:/$passwordRegex/", 'confirmed'
             ],
             'sex' => [
                 Rule::requiredIf(fn() => in_array('sex', $requiredRegistrationFields)),
                 'nullable', 'in:male,female'
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'password.regex' => $this->passwordFailMessage()
         ];
     }
 }
