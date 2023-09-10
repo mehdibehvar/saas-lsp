@@ -3,6 +3,7 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\General\Services\Kavimo\KavimoService;
+use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -173,14 +174,6 @@ class Attachment extends Model
 
     public function getStreamEmbedScriptAttribute(): ?string
     {
-        $mediaId = $this->attributes['stream_id'];
-        if (!is_null($mediaId)) {
-            $kavimoMedia = KavimoService::get_media($mediaId);
-            if ($kavimoMedia->progress->ready_to_play) {
-                return $kavimoMedia->embed_script;
-            }
-            return null;
-        }
-        return null;
+        return (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id']);
     }
 }

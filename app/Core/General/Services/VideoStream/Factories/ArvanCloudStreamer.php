@@ -193,4 +193,13 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
             return false;
         return true;
     }
+
+    public function getVideoPlayerScript(string $videoId)
+    {
+        $result = $this->getVideo($videoId);
+        if (!isset($result['data']['player_url']))
+            return false;
+        return '<iframe src="' . $result['data']['player_url'] . '" style="width:100%;height:320px" allow="accelerometer;autoplay;
+            encrypted-media; gyroscope; picture-in-picture " allowFullScreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>';
+    }
 }
