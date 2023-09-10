@@ -17,7 +17,7 @@
                     <div class="title fw-700">
                         <span>
                             <div class="md">بازه نمایش</div>
-                            <small class="subtitle">12 خرداد تا 15 خرداد</small>
+                            <small class="subtitle">{{$bannerContent->starts_at_fa}} تا {{$bannerContent->ends_at_fa}}</small>
                         </span>
                     </div>
                 </div>
