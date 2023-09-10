@@ -37,4 +37,6 @@ interface VideoStreamProviderInterface
     public function updateVideo(string $videoId, $title, $description = null);
 
     public function deleteVideo(string $videoId): bool;
+
+    public function getVideoPlayerScript(string $videoId);
 }
