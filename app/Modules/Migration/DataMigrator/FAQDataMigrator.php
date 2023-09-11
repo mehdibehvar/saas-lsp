@@ -101,8 +101,8 @@ class FAQDataMigrator extends Command
     private function mapOldPostTypeToEntityType($postType)
     {
         return match ($postType) {
-            'post' => Post::class,
-            'course' => Product::class,
+            'post' => (new Post())->getMorphClass(),
+            'course' => (new Product())->getMorphClass(),
             default => null,
         };
     }
