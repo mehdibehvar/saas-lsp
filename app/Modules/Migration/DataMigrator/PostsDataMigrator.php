@@ -100,7 +100,7 @@ class PostsDataMigrator extends Command
 
             DB::table('termmables')
                 ->insert([
-                    'entity_type' => Post::class,
+                    'entity_type' =>(new Post())->getMorphClass(),
                     'entity_id' => $post['id'],
                     'term_id' => $fromTermTable->id,
                     'term_type' => $fromTermTable->type,

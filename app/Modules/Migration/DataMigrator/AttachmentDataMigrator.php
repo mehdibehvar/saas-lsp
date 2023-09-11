@@ -117,9 +117,9 @@ class AttachmentDataMigrator extends Command
     private function convertAttachmentableType($type)
     {
         return match ($type) {
-            'topic' => Topic::class,
-            'product_item' => ProductItem::class,
-            'App\Modules\Support\Models\Reply\Reply' => Reply::class,
+            'topic' => (new Topic())->getMorphClass(),
+            'product_item' => (new ProductItem())->getMorphClass(),
+            'App\Modules\Support\Models\Reply\Reply' => (new Reply())->getMorphClass(),
         };
     }
 }
