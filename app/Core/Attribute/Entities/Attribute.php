@@ -30,4 +30,9 @@ class Attribute extends Model
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables');
     }
+
+    public function value()
+    {
+        return $this->hasOne(AttributeValue::class);
+    }
 }
