@@ -157,8 +157,14 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function findByPosition(array $ids)
     {
         $userIds = Employee::query()
-            ->whereIn('position_id', $ids)
-            ->orWhereIn('other_positions', $ids)
+            ->where(function ($query) use ($ids) {
+                $query->whereIn('position_id', $ids)
+                    ->orWhere(function ($query) use ($ids) {
+                        foreach ($ids as $id) {
+                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+                        }
+                    });
+            })
             ->pluck('user_id')
             ->toArray();
 
@@ -216,7 +222,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function getDefaultUsername()
     {
-        return $this->email ?? ($this->mobile ?? ($this->national_code ?? "user$this->id")) ;
+        return $this->email ?? ($this->mobile ?? ($this->national_code ?? "user$this->id"));
     }
 
     public function getDefaultDisplayName()
