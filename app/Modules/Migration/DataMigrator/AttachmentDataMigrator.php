@@ -68,7 +68,7 @@ class AttachmentDataMigrator extends Command
             'url' => $attachment->url,
             'size' => $attachment->size,
             'duration' => $attachment->duration,
-            'type' => AttachmentType::from($attachment->type)->value,
+            'type' => $this->convertAttachmentType($attachment->type),
             'created_by' => $attachment->created_by,
             'created_at' => $attachment->created_at,
             'deleted_at' => $attachment->deleted_at,
@@ -121,6 +121,17 @@ class AttachmentDataMigrator extends Command
             'topic' => (new Topic())->getMorphClass(),
             'product_item' => (new ProductItem())->getMorphClass(),
             'App\Modules\Support\Models\Reply\Reply' => (new Reply())->getMorphClass(),
+        };
+    }
+
+    private function convertAttachmentType($type)
+    {
+        return match ($type) {
+            1 => AttachmentType::MAIN_VIDEO->value,
+            2 => AttachmentType::VOICE->value,
+            3 => AttachmentType::ATTACHMENT->value,
+            4 => AttachmentType::ANSWER->value,
+            default => null,
         };
     }
 }
