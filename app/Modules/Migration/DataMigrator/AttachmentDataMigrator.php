@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -67,7 +68,7 @@ class AttachmentDataMigrator extends Command
             'url' => $attachment->url,
             'size' => $attachment->size,
             'duration' => $attachment->duration,
-            'type' => $attachment->type,
+            'type' => AttachmentType::from($attachment->type)->value,
             'created_by' => $attachment->created_by,
             'created_at' => $attachment->created_at,
             'deleted_at' => $attachment->deleted_at,
