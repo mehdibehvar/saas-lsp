@@ -10,7 +10,7 @@
 
             <select name="menu_item" class="menu-items">
                 @isset($quickbarLink)
-                    <option value="{{ $quickbarLink->icon }}_{{ $quickbarLink->title }}_{{ $quickbarLink->url }}">{{ $quickbarLink->title }}</option>
+                    <option value="{{ $quickbarLink->icon }}_{{ $quickbarLink->title }}_{{ $quickbarLink->url }}">{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}</option>
                 @endisset
             </select>
         </div>
