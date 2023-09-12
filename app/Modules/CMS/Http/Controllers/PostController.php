@@ -139,7 +139,7 @@ class PostController extends Controller
     {
         $post->load('terms');
 
-        $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
+        $categories = Term::select(['id', 'name_fa', 'type', 'parent_id'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
         $podcastVideoAttachments = $post->attachments()->whereIn('type', [AttachmentType::VIDEO, AttachmentType::AUDIO])->latest()->get();
         $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
