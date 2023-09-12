@@ -18,8 +18,14 @@ class VerifyCodeForUpdatingMobileNumberValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
-        if (!is_valid_email($input) && !is_valid_mobile($input)) {
+        if (!is_valid_mobile($input)) {
             $this->setError('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
+
+            return true;
+        }
+
+        if(User::findByMobile($input)){
+            $this->setError('شماره موبایل از قبل رزور شده است.');
 
             return true;
         }
