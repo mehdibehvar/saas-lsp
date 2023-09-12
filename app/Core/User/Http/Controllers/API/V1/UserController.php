@@ -3,10 +3,16 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Authentication\Entities\TemporaryCode;
+use App\Core\Authentication\Exceptions\AuthExceptions;
+use App\Core\Authentication\Utilities\Verification;
+use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Validators\API\MobileVerificationCodeValidator;
@@ -224,23 +230,27 @@ class UserController extends Controller
 
     public function verifyCodeForUpdatingMobileNumber(Request $request)
     {
-        $mobileVerificationCodeValidator = MobileVerificationCodeValidator::validateOrFail($request->all());
+        $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
 
         try {
-            $authenticator = Authenticator::data($mobileVerificationCodeValidator->all());
-            $authenticator->setUser($request->user());
-
-            if (is_valid_mobile($mobileVerificationCodeValidator->get('input'))) {
-                $authenticator->verifyMobile();
-
-                $request->user()->update([
-                    'mobile' => $mobileVerificationCodeValidator->get('input'),
+            /* @var User $user */
+            $user = UserService::user();
+            $data = $validator->only(['input', 'otp']);
+            try {
+                TemporaryCode::verify($data);
+                Verification::verifyUserInput($user, $data['input']);
+                $user->update([
+                    'mobile' => $data['input'],
                 ]);
 
-                return JsonResponse::success('شماره موبایل تایید شد');
+            } catch (AuthExceptions $e) {
+                return JsonResponse::unprocessableEntity($e->getMessage());
             }
 
-            throw new InvalidArgumentException('شماره موبایل نادرست میباشد');
+            return JsonResponse::success('تایید شد.');
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
