@@ -52,9 +52,9 @@ class BPMSDatabaseSeeder extends Seeder
         );
 
         WorkflowState::query()->firstOrCreate(
-            ['workflow_id' => $leaveRequest->id, 'name_en' => 'initial request'],
+            ['workflow_id' => $leaveRequest->id, 'name_en' => 'lead'],
             [
-                'name_fa' => 'درخواست اولیه',
+                'name_fa' => 'سرنخ',
                 'position' => StatePosition::Start->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 1,
@@ -64,9 +64,9 @@ class BPMSDatabaseSeeder extends Seeder
         );
 
         WorkflowState::query()->firstOrCreate(
-            ['workflow_id' => $leaveRequest->id, 'name_en' => 'admin review'],
+            ['workflow_id' => $leaveRequest->id, 'name_en' => 'negotiation'],
             [
-                'name_fa' => 'بررسی مدیر',
+                'name_fa' => 'در حال مذاکره',
                 'position' => StatePosition::Middle->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 2,
@@ -76,9 +76,9 @@ class BPMSDatabaseSeeder extends Seeder
         );
 
         WorkflowState::query()->firstOrCreate(
-            ['workflow_id' => $leaveRequest->id, 'name_en' => 'agreed'],
+            ['workflow_id' => $leaveRequest->id, 'name_en' => 'success'],
             [
-                'name_fa' => 'موافقت شده',
+                'name_fa' => 'موفق',
                 'position' => StatePosition::FinalSuccess->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
@@ -90,7 +90,7 @@ class BPMSDatabaseSeeder extends Seeder
         WorkflowState::query()->firstOrCreate(
             ['workflow_id' => $leaveRequest->id, 'name_en' => 'failed'],
             [
-                'name_fa' => 'رد شده',
+                'name_fa' => 'ناموفق',
                 'position' => StatePosition::FinalFailed->value,
                 'allowed_owners' => $allowedPositions,
                 'order' => 3,
