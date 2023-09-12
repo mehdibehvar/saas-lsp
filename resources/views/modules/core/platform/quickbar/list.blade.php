@@ -212,12 +212,35 @@
                             return {
                                 id: item.id,
                                 text: item.class,
+                                text: $("<div class='select2-custom-option'><i class='"+item.class+"'></i>"+item.class+"</div>"),
                             };
                         });
 
                         return {results: results};
                     }
                 }
+            });
+
+            $(".menu-items").select2({
+                ajax: {
+                    url: '{{ route('platform.quickbar.menuForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.icon+'_'+item.title+'_'+item.url,
+                                text: $("<div class='select2-custom-option'><i class='"+item.icon+"'></i>"+item.title+"</div>"),
+                            };
+                        });
+
+                        return {results: results};
+                    },
+                },
             });
         });
     </script>
