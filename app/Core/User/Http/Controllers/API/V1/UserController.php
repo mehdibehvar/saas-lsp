@@ -20,6 +20,7 @@ use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
+use App\Core\User\Validators\API\VerifyCodeForUpdatingMobileNumberValidator;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -230,7 +231,7 @@ class UserController extends Controller
 
     public function verifyCodeForUpdatingMobileNumber(Request $request)
     {
-        $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
+        $validator = VerifyCodeForUpdatingMobileNumberValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
