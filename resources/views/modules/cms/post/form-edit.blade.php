@@ -357,7 +357,7 @@
                         <input type="hidden" name="backurl" value="">
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div id="thumbnail-container" class="d-flex">
+                        <div id="thumbnail-container" class="d-flex mt-4">
                             @if(isset($post->thumbnail))
                                 <img class="radius-3" width="250" src="{{ $post->thumbnail }}" alt="">
                             @endif
