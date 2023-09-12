@@ -11,6 +11,10 @@ Route::prefix('platform/quickbar')
             ->can('viewAny', QuickbarLink::class)
             ->name('list');
 
+        Route::get('menu-for-select', [QuickbarLinkControllers::class, 'menuForSelect'])
+            ->can('viewAny', QuickbarLink::class)
+            ->name('menuForSelect');
+
         Route::post('add', [QuickbarLinkControllers::class, 'createOrUpdate'])
             ->can('create', QuickbarLink::class)
             ->name('store');

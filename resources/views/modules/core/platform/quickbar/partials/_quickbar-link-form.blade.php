@@ -8,27 +8,10 @@
         <div class="input-group">
             <label>یک آیتم را انتخاب کنید</label>
 
-            <select name="menu_item" class="select2">
-                @foreach(routes() as $key => $items)
-                    <optgroup label="{{ modules($key) ? modules($key)->name_fa : '' }}">
-                        @foreach($items as $id => $item)
-                            @if(!isset($item['url']))
-                                @continue
-                            @endif
-                            @isset($item['sub_module'])
-                                @if(! modules($item['sub_module'])?->is_active)
-                                    @continue
-                                @endif
-                            @endisset
-                            @if(isset($item['min_access']) && ! has_min_access($item['min_access'], $item['sub_module'] ?? $key))
-                                @continue
-                            @endif
-                            <option
-                                {{ isset($quickbarLink) && $item['icon'] == $quickbarLink->icon_class ? 'selected' : '' }}
-                                value="{{ $item['icon'].'_'.$item['title'].'_'.$item['url'] }}">{{ $item['title'] }}</option>
-                        @endforeach
-                    </optgroup>
-                @endforeach
+            <select name="menu_item" class="menu-items">
+                @isset($quickbarLink)
+                    <option value="{{ $quickbarLink->icon }}_{{ $quickbarLink->title }}_{{ $quickbarLink->url }}">{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}</option>
+                @endisset
             </select>
         </div>
     </div>
@@ -47,7 +30,8 @@
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
                 <label>
-                    <input class="switch" type="checkbox" name="is_global" {{ isset($quickbarLink) && $quickbarLink->is_global ? 'checked' : '' }}>
+                    <input class="switch" type="checkbox"
+                           name="is_global" {{ isset($quickbarLink) && $quickbarLink->is_global ? 'checked' : '' }}>
                     برای همه
                 </label>
             </div>
