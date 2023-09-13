@@ -17,9 +17,9 @@ class AccountValidator extends EntityValidator
         return [
             'code' => [
                 'required', 'string', 'max:32',
-                Rule::unique('accounting_accounts', 'code')->ignore($account->code ?? null, 'code'),
+                Rule::unique('accounting_accounts', 'code')->ignore($account->id ?? null),
             ],
-            'parent_id' => 'nullable|exists:accounting_accounts,code',
+            'parent_id' => 'nullable|exists:accounting_accounts,id',
             'title' => 'required|string|max:256',
             'editable' => 'nullable|in:on',
             'description' => 'nullable|string',
@@ -27,5 +27,10 @@ class AccountValidator extends EntityValidator
             'side' => 'nullable|in:'.implode(',', array_column(AccountSide::cases(), 'value')),
             'account_related_entity' => 'nullable|in:'.implode(',', array_column(AccountRelatedEntity::cases(), 'value')),
         ];
+    }
+
+    public function attributes(): array
+    {
+        return ['code' => 'کد'];
     }
 }

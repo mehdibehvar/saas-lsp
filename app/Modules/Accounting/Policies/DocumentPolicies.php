@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocumentPolicies extends Policy
 {
+    protected string $module = 'accounting';
+
     protected function isOwner(User $user, Model $entity): bool
     {
         /* @var AccountingDocument $entity */
