@@ -26,15 +26,18 @@ class HandleCartAfterEnrollmentRegistration
             return JsonResponse::error('محصولی یافت نشد.');
         }
 
-        $cart = new Cart();
-        $cart->user_id = $user->id;
-        $cart->ip = $event->ip;
-        $cart->status = CartStatus::PAID;
-        $cart->save();
+        // $cart = Cart::create([
+        //     'user_id' => $user->id,
+        //     'ip' => $event->ip,
+        //     'status' => CartStatus::PAID,
+        // ]);
 
-        $item = CartItem::newItem($cart, $product);
-        event(new CartCreated($cart, $user));
-        event(new AddedItemToCart($cart, $item, $user));
-        event(new SalesFlowCompleted($cart, $user));
+        // $item = CartItem::newItem($cart, $product);
+        // event(new CartCreated($cart, $user));
+        // event(new AddedItemToCart($cart, $item, $user));
+
+
+        // $cart = Cart::find($cart->id);
+        // event(new SalesFlowCompleted($cart, $user));
     }
 }
