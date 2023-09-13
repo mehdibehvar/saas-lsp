@@ -137,7 +137,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author']),
         ]);
 
-        Position::query()->firstOrCreate(['name_en' => 'educational_manager'], [
+        Position::query()->updateOrCreate(['name_en' => 'educational_manager'], [
             'name_fa' => 'مدیر آموزشی',
             'name_en' => 'educational_manager',
             'is_hiring' => 0,
