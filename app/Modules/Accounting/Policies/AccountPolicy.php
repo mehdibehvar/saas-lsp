@@ -8,7 +8,7 @@ use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use Illuminate\Database\Eloquent\Model;
 
-class AccountPolicies extends Policy
+class AccountPolicy extends Policy
 {
     protected string $module = 'accounting';
 
