@@ -18,13 +18,13 @@ use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
-    public function logs2(Request $request, Enrollment $enrollment)
+    public function logs(Request $request, Enrollment $enrollment)
     {
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
             ->where('user_id', UserService::userId())
-            ->orderByDesc('id')
+            ->orderByDesc('updated_at')
             ->first();
 
         $items = ProductItem::query()
@@ -41,35 +41,7 @@ class EnrollmentLogController extends Controller
             'enrollment_id' => $enrollment->id,
             'logs' => $items,
             'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
-                ? $latestEnrollmentLog?->product_item_id ?? 0
-                : $this->getTheNextKeyValue($items),
-        ];
-        return JsonResponse::success('', $data);
-    }
-
-    public function logs(Request $request, Enrollment $enrollment)
-    {
-        $enrollmentLogFilter = new EnrollmentLogFilter();
-        $enrollmentLogs = $enrollmentLogFilter
-            ->with(['productItem'])
-            ->user($request->user()->id)
-            ->enrollment($enrollment->id)
-            ->productItem($request->get('product_item_id'))
-            ->get()
-            ->keyBy('product_item_id');
-
-        $latestEnrollmentLog = $enrollmentLogs->last();
-
-        $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
-
-        $data = [
-            'enrollment_id' => $enrollment->id,
-            'logs' => $logs,
-            'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
-                ? $latestEnrollmentLog?->product_item_id ?? 0
-                : $this->getTheNextKeyValue($logs),
+            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items[0]->id
         ];
         return JsonResponse::success('', $data);
     }
