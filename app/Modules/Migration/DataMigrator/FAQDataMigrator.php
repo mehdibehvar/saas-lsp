@@ -78,7 +78,7 @@ class FAQDataMigrator extends Command
     private function getFAQSuperTypeId()
     {
         $okbSuperType = SuperType::query()
-            ->where('entity', OKBTopic::class)
+            ->where('entity_type', (new OKBTopic())->getMorphClass())
             ->where('name_en', 'faq')
             ->first();
         if (!is_null($okbSuperType)) {
@@ -87,7 +87,7 @@ class FAQDataMigrator extends Command
 
         $okbSuperType = SuperType::create([
             'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
-            'entity' => OKBTopic::class,
+            'entity_type' => (new OKBTopic())->getMorphClass(),
             'name_en' => 'faq',
             'name_fa' => 'سوالات متداول',
             'description' => 'سوالات متداول',
@@ -101,8 +101,8 @@ class FAQDataMigrator extends Command
     private function mapOldPostTypeToEntityType($postType)
     {
         return match ($postType) {
-            'post' => Post::class,
-            'course' => Product::class,
+            'post' => (new Post())->getMorphClass(),
+            'course' => (new Product())->getMorphClass(),
             default => null,
         };
     }

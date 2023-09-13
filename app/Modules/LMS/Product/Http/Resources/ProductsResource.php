@@ -19,6 +19,7 @@ class ProductsResource extends JsonResource
             'support_type' => $this->support_type,
             'slug' => $this->slug,
             'title' => $this->title,
+            'description' => $this->description,
             'stream_service' => $this->stream_service,
             'stream_id' => $this->stream_id,
             'starts_at' => $this->starts_at,

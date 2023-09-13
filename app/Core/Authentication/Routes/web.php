@@ -7,7 +7,7 @@ use App\Core\Authentication\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('auth.')->group(function () {
-    Route::view('login', 'pages.auth.index')
+    Route::get('login', [AuthController::class, 'screen'])
         ->name('login.form')
         ->middleware('guest');
 

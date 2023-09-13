@@ -208,15 +208,52 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
+                        let results = data.data.data.data.map(item => {
                             return {
                                 id: item.id,
-                                text: item.class,
+                                class: item.class,
+                                text: $("<div class='select2-custom-option'><i class='"+item.class+"'></i>"+item.class+"</div>"),
                             };
                         });
 
                         return {results: results};
                     }
+                },
+                templateSelection: function (data) {
+                    return $("<div class='select2-custom-option'><i class='"+data.class+"'></i>"+data.class+"</div>");
+                }
+            });
+
+            $(".menu-items").select2({
+                ajax: {
+                    url: '{{ route('platform.quickbar.menuForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.icon+'_'+item.title+'_'+item.url,
+                                icon: item.icon,
+                                title: item.title,
+                                text: $("<div class='select2-custom-option'><i class='"+item.icon+"'></i>"+item.title+"</div>"),
+                            };
+                        });
+
+                        return {results: results};
+                    },
+                },
+                templateSelection: function (data) {
+                    if(data.title && data.icon) {
+                        return $("<div class='select2-custom-option'><i class='"+data.icon+"'></i>"+data.title+"</div>");
+                    }
+
+                    data = data.text.split('_');
+
+                    return $("<div class='select2-custom-option'><i class='"+data[0]+"'></i>"+data[1]+"</div>");
                 }
             });
         });

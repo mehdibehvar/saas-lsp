@@ -5,7 +5,9 @@
                  alt="{{ $coupon->creator->display_name }}">
             <div class="list-col">
                 <span class="title">{{ $coupon->label }}</span>
-                <small class="subtitle fs-13">فعال تا <span class="ltr fa-number">{{ $coupon->expires_at ? nice_date($coupon->expires_at) : 'دائمی' }}</span></small>
+                <small class="subtitle fs-13">
+                    <span class="ltr fa-number">{{ $coupon->expires_at ? 'فعال تا ' . nice_date($coupon->expires_at) : 'دائمی' }}</span>
+                </small>
             </div>
             @if($coupon->type->isAmount())
                 <i class="si-cash-r fs-24"></i>

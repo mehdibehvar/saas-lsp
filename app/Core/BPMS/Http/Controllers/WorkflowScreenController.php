@@ -6,6 +6,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
@@ -36,33 +37,46 @@ class WorkflowScreenController
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
         $filter = $request->get('filter');
-        $filterMap = [
-            'today' => [now()->subDay()->startOfDay(), now()->addDay()->endOfDay()],
-            'tomorrow' => [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
-            'current_week' => [now()->startOfWeek(), now()->endOfWeek()],
-            'next_week' => [now()->addWeek()->startOfWeek(), now()->addWeek()->endOfWeek()],
-            'next_month' => [now()->addMonth()->startOfMonth(), now()->addMonth()->endOfMonth()],
-            'delayed_to_a_week' => [now()->subWeek()->startOfDay(), now()->endOfDay()],
-            'delayed_to_a_month' => [now()->subMonth()->startOfDay(), now()->endOfDay()],
-            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfDay(), now()->endOfDay()],
-        ];
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)
             ->select('name_fa', 'id')->pluck('name_fa', 'id')
             ->toArray();
+
+        $filterMap = [
+            'today' => [now()->startOfDay(), now()->endOfDay()],
+            'yesterday' => [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
+            'tomorrow' => [now()->addDay()->startOfDay(), now()->addDay()->endOfDay()],
+            'current_week' => [verta()->startWeek()->toCarbon(), verta()->endWeek()->toCarbon()],
+            'previous_week' => [verta()->subWeek()->startWeek()->toCarbon(), verta()->subWeek()->endWeek()->toCarbon()],
+            'next_week' => [verta()->addWeek()->startWeek()->toCarbon(), verta()->addWeek()->endWeek()->toCarbon()],
+            'previous_month' => [verta()->subMonth()->startMonth()->toCarbon(), verta()->subMonth()->endMonth()->toCarbon()],
+            'next_month' => [verta()->addMonth()->startMonth()->toCarbon(), verta()->addMonth()->endMonth()->toCarbon()],
+            'delayed_to_a_week' => [now()->subDays(7)->startOfDay(), now()->endOfDay()],
+            'delayed_to_a_month' => [now()->subDays(30)->startOfDay(), now()->endOfDay()],
+            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfYear(), now()->subDays(30)->startOfDay()],
+        ];
         $workflow
             ->loadCount([
                 'tasks' => function ($query) use ($searchKey, $filterMap, $filter) {
                     $query
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
-                        ->when(str_contains($filter, 'delayed'), function (Builder $query) {
-                            $query->where(function (Builder $query) {
-                                $query->whereDate('next_followup_date', '<', now())
-                                    ->orWhereNull('next_followup_date');
-                            });
+                        ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
+                            $query
+                                ->whereHas('state', function (Builder $query) {
+                                    $query->whereNotIn('position', [
+                                        StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed
+                                    ]);
+                                })
+                                ->where(function (Builder $query) use ($filterMap, $filter) {
+                                    $query->whereNull('next_followup_date')
+                                        ->orWhereBetween('last_followup_date', $filterMap[$filter] ?? $filterMap['today']);
+                                });
                         })
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
-                            $query->where('full_name', 'LIKE', "%$searchKey%")
+                            $query->where('user_id', '=', $searchKey)
+                                ->orWhere('email', 'LIKE', "%$searchKey%")
+                                ->orWhere('mobile', 'LIKE', "%$searchKey%")
+                                ->orWhere('full_name', 'LIKE', "%$searchKey%")
                                 ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
                                     $query->where('display_name', 'LIKE', "%$searchKey%");
                                 });
@@ -76,11 +90,17 @@ class WorkflowScreenController
                     $query
                         ->withCount('followups')
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
-                        ->when(str_contains($filter, 'delayed'), function (Builder $query) {
-                            $query->where(function (Builder $query) {
-                                $query->whereDate('next_followup_date', '<', now())
-                                    ->orWhereNull('next_followup_date');
-                            });
+                        ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
+                            $query
+                                ->whereHas('state', function (Builder $query) {
+                                    $query->whereNotIn('position', [
+                                        StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed
+                                    ]);
+                                })
+                                ->where(function (Builder $query) use ($filterMap, $filter) {
+                                    $query->whereNull('next_followup_date')
+                                        ->orWhereBetween('last_followup_date', $filterMap[$filter] ?? $filterMap['today']);
+                                });
                         })
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
                             $query
@@ -91,7 +111,8 @@ class WorkflowScreenController
                                 ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
                                     $query->where('display_name', 'LIKE', "%$searchKey%");
                                 });
-                        });
+                        })
+                        ->limit(1500);
                 },
             ]);
 

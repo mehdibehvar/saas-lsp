@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -67,7 +68,7 @@ class AttachmentDataMigrator extends Command
             'url' => $attachment->url,
             'size' => $attachment->size,
             'duration' => $attachment->duration,
-            'type' => $attachment->type,
+            'type' => $this->convertAttachmentType($attachment->type),
             'created_by' => $attachment->created_by,
             'created_at' => $attachment->created_at,
             'deleted_at' => $attachment->deleted_at,
@@ -117,9 +118,20 @@ class AttachmentDataMigrator extends Command
     private function convertAttachmentableType($type)
     {
         return match ($type) {
-            'topic' => Topic::class,
-            'product_item' => ProductItem::class,
-            'App\Modules\Support\Models\Reply\Reply' => Reply::class,
+            'topic' => (new Topic())->getMorphClass(),
+            'product_item' => (new ProductItem())->getMorphClass(),
+            'App\Modules\Support\Models\Reply\Reply' => (new Reply())->getMorphClass(),
+        };
+    }
+
+    private function convertAttachmentType($type)
+    {
+        return match ($type) {
+            1 => AttachmentType::MAIN_VIDEO->value,
+            2 => AttachmentType::VOICE->value,
+            3 => AttachmentType::ATTACHMENT->value,
+            4 => AttachmentType::ANSWER->value,
+            default => null,
         };
     }
 }

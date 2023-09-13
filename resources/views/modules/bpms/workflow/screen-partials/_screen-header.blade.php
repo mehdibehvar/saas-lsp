@@ -13,16 +13,14 @@
     <form action="{{ url()->current() }}" data-jsc="submit-onChange">
         <input type="hidden" name="s" value="{{ request('s') }}">
         <select name="filter" class="sm border-0">
-            <option {{ $filter == 'today' ? 'selected' : '' }}
-                    value="today">تسک‌های امروز</option>
-            <option {{ $filter == 'tomorrow' ? 'selected' : '' }}
-                    value="tomorrow">تسک‌های فردا</option>
-            <option {{ $filter == 'current_week' ? 'selected' : '' }}
-                    value="current_week">تسک‌های هفته کنونی</option>
-            <option {{ $filter == 'next_week' ? 'selected' : '' }}
-                    value="next_week">تسک‌های هفته بعد</option>
-            <option {{ $filter == 'next_month' ? 'selected' : '' }}
-                    value="next_month">تسک‌های ماه بعد</option>
+            <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
+            <option {{ $filter == 'yesterday' ? 'selected' : '' }} value="yesterday">تسک‌های دیروز</option>
+            <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
+            <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی</option>
+            <option {{ $filter == 'previous_week' ? 'selected' : '' }} value="previous_week">تسک‌های هفته قبل</option>
+            <option {{ $filter == 'next_week' ? 'selected' : '' }} value="next_week">تسک‌های هفته بعد</option>
+            <option {{ $filter == 'previous_month' ? 'selected' : '' }} value="previous_month">تسک‌های ماه قبل</option>
+            <option {{ $filter == 'next_month' ? 'selected' : '' }} value="next_month">تسک‌های ماه بعد</option>
             <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }}
                     value="delayed_to_a_week">تسک‌های عقب افتاده تا یک هفته</option>
             <option {{ $filter == 'delayed_to_a_month' ? 'selected' : '' }}
@@ -42,7 +40,7 @@
 <div class="col-lg-6 col-md-4 col-sm-2 align-items-center d-flex justify-content-end gap-5 pe-0">
     <div class="text-secondary-50 d-none d-lg-flex">
         <span>امروز،</span>
-        <span class="fa-number">{{ nice_date(now()) }}</span>
+        <span class="fa-number ms-2">{{ nice_date(now()) }}</span>
         (<span class="text-secondary fa-number">{{ $workflow->tasks_count }} تسک</span>)
     </div>
     <button class="sm btn-primary left w-100 w-sm-fit mb-2 mt-3 m-sm-0" data-jsc="modal#create_task">

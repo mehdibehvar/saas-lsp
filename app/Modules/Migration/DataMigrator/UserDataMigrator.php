@@ -4,6 +4,7 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -90,7 +91,7 @@ class UserDataMigrator extends Command
             'password' => md5($user->user_pass),
             'real_name' => sprintf("%s %s", $userMeta->where('meta_key', 'first_name')->first()?->meta_value ?? '', $userMeta->where('meta_key', 'last_name')->first()?->meta_value ?? ''),
             'mobile' => $userMeta->where('meta_key', 'u_mobile')->first()?->meta_value ?? null,
-            'created_at' => $user->user_registered,
+            'created_at' => Carbon::parse($user->user_registered),
         ];
     }
 
