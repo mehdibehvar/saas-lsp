@@ -9,7 +9,7 @@ class AccessResponse extends BaseResponse
     /*
      * Redirect to this route name if gate denied.
      */
-    protected string $routeName;
+    protected ?string $routeName;
 
     public function __construct($allowed, $message = '', $code = null, $routeName = null)
     {

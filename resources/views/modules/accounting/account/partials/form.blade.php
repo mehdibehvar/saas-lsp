@@ -1,6 +1,6 @@
 @php($isMoienOrTafsili = in_array($node->type ?? ($currentType ?? null), [\App\Modules\Accounting\Enums\AccountType::Moein, \App\Modules\Accounting\Enums\AccountType::Tafsili]))
 <form method="POST"
-      action="{{ $node ? route('accounting.account.update', $node->code) : route('accounting.account.store') }}"
+      action="{{ $node ? route('accounting.account.update', $node->id) : route('accounting.account.store') }}"
       class="row pt-4" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\AccountType::Group) }}"
