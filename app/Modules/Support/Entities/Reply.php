@@ -23,6 +23,7 @@ use App\Modules\Support\Exceptions\ReplyVerificationException;
  * @property int $id
  * @property int $g
  * @property int $topic_id
+ * @property int $replier_id
  * @property string $content
  * @property bool $is_verified
  * @property int $likes

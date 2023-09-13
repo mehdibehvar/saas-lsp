@@ -3,6 +3,8 @@
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -68,9 +70,9 @@ if (!function_exists('convert_seconds_to_persian_time')) {
 }
 
 if (!function_exists('has_min_access')) {
-    function has_min_access(RoleLevel $roleLevel, string $module): bool
+    function has_min_access(RoleLevel $roleLevel, string $module,?User $user = null): bool
     {
-        $user = \Illuminate\Support\Facades\Auth::user();
+        $user = $user ?? UserService::user();
         $userPermissions = collect($user->permissions);
 
         $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
@@ -119,7 +121,7 @@ if (!function_exists('modules')) {
 }
 
 if (!function_exists('has_access')) {
-    function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
+    function has_access(string $permission, string $module, User $user = null): bool
     {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
@@ -205,7 +207,7 @@ if (!function_exists('to_persian')) {
 }
 
 if (!function_exists('can')) {
-    function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
+    function can(string|array $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
             throw new InvalidArgumentException('User is not login');

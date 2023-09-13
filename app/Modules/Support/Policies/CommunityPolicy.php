@@ -3,30 +3,17 @@
 namespace App\Modules\Support\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Community;
+use Illuminate\Database\Eloquent\Model;
 
-// TODO: develop CommunityPolicy.
-class CommunityPolicy
+class CommunityPolicy extends Policy
 {
-    public function viewAny(User $user): AccessResponse
-    {
-        // return AccessResponse::deny('message');
-        return AccessResponse::allow();
-    }
+    protected string $module = 'support';
 
-    public function create(User $user): AccessResponse
+    protected function isOwner(User $user, Model $entity): bool
     {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, Community $community): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function delete(User $user, Community $community): AccessResponse
-    {
-        return AccessResponse::allow();
+        return false;
     }
 }
