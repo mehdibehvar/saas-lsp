@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Module;
 
 // TODO: develop ModulePolicies.
-class ModulePolicies
+class ModulePolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)

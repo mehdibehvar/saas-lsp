@@ -4,10 +4,10 @@ namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\HLMS\Entities\Lesson;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 
-// TODO: develop LessonPolicies.
-class LessonPolicies
+// TODO: develop EnrollmentPolicies.
+class EnrollmentPolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)
@@ -20,12 +20,12 @@ class LessonPolicies
         return AccessResponse::allow();
     }
 
-    public function update(User $user, Lesson $lesson)
+    public function update(User $user, Enrollment $enrollment)
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, Lesson $lesson)
+    public function delete(User $user, Enrollment $enrollment)
     {
         return AccessResponse::allow();
     }

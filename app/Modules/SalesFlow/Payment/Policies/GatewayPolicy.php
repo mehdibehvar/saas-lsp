@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 
 // TODO: develop GatewayPolicies.
-class GatewayPolicies
+class GatewayPolicy
 {
     public function viewAny(User $user): AccessResponse
     {

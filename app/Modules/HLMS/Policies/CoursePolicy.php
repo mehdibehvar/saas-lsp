@@ -11,7 +11,7 @@ use App\Modules\HLMS\Entities\Section;
 use Illuminate\Support\Facades\Gate;
 
 // TODO: develop CoursePolicies.
-class CoursePolicies
+class CoursePolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)

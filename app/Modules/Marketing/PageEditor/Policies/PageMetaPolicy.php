@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 
 // TODO: develop PageMetaPolicies.
-class PageMetaPolicies
+class PageMetaPolicy
 {
     public function updateForm(User $user): AccessResponse
     {
