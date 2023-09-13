@@ -44,21 +44,6 @@ class GiftController extends Controller
         );
     }
 
-    public function updateForm(Request $request)
-    {
-        $organizations = $this->getOrganizations();
-        $type = $request->get('gift_type');
-        $giftId = $request->get('gift');
-        $gift = Gift::query()->find($giftId);
-        $inputs = $this->getInputs($type);
-        $html = WebResponse::viewRender(
-            'modules.gamification.gift.partials._basic-form',
-            compact('gift', 'inputs', 'organizations', 'type')
-        );
-
-        return JsonResponse::success('', ['html' => $html]);
-    }
-
     public function edit(Gift $gift)
     {
         $organizations = $this->getOrganizations();
@@ -96,6 +81,21 @@ class GiftController extends Controller
         $gift->delete();
 
         return JsonResponse::success('هدیه مورد نظر با موفقیت حذف شد.', ['backUrl' => route('gamification.gift.list')]);
+    }
+
+    public function updateForm(Request $request)
+    {
+        $organizations = $this->getOrganizations();
+        $type = $request->get('gift_type');
+        $giftId = $request->get('gift');
+        $gift = Gift::query()->find($giftId);
+        $inputs = $this->getInputs($type);
+        $html = WebResponse::viewRender(
+            'modules.gamification.gift.partials._basic-form',
+            compact('gift', 'inputs', 'organizations', 'type')
+        );
+
+        return JsonResponse::success('', ['html' => $html]);
     }
 
     private function getOrganizations(): array

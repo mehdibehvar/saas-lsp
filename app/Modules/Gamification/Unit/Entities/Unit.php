@@ -11,6 +11,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -29,8 +30,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property json $transfer_conditions
  * @property json $access_for
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class Unit extends Model
 {
