@@ -70,7 +70,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
     {
-        $user = \Illuminate\Support\Facades\Auth::user();
+        $user = \App\Core\User\Facades\UserService::user();
         $userPermissions = collect($user->permissions);
 
         $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
