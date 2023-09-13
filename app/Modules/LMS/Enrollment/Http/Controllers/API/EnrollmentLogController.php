@@ -41,7 +41,7 @@ class EnrollmentLogController extends Controller
             'enrollment_id' => $enrollment->id,
             'logs' => $items,
             'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items[0]->id
+            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items[0]?->id
         ];
         return JsonResponse::success('', $data);
     }
