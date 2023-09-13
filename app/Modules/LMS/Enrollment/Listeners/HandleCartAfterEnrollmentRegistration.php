@@ -17,7 +17,6 @@ class HandleCartAfterEnrollmentRegistration
 {
     public function handle($event)
     {
-        $coupon = null;
         $product = Product::query()->find($event->enrollment->entity_id);
         $user = $event->enrollment->user;
 
@@ -27,12 +26,11 @@ class HandleCartAfterEnrollmentRegistration
 
         $cart = new Cart();
         $cart->user_id = $user->id;
-        $cart->coupon_id = $coupon?->id ?? null;
         $cart->ip = $event->ip;
         $cart->status = CartStatus::PAID;
         $cart->save();
 
-        $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
+        $item = CartItem::newItem($cart, $product);
         event(new CartCreated($cart, $user));
         event(new AddedItemToCart($cart, $item, $user));
         event(new CartPaid($cart, $user));
