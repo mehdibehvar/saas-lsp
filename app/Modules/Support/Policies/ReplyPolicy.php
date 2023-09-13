@@ -16,6 +16,7 @@ class ReplyPolicy extends Policy
 
     protected function isOwner(User $user, Model $entity): bool
     {
+        /* @var Reply $entity */
         return $user->id == $entity->replier_id;
     }
 

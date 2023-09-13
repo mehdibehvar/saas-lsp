@@ -3,43 +3,34 @@
 namespace App\Modules\Accounting\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingAccount;
+use Illuminate\Database\Eloquent\Model;
 
-// TODO: develop AccountingCodingNodePolicies.
-class AccountPolicies
+class AccountPolicies extends Policy
 {
-    public function viewAny(User $user): AccessResponse
+    protected string $module = 'accounting';
+
+    protected function isOwner(User $user, Model $entity): bool
     {
-        // return AccessResponse::deny('message');
-        return AccessResponse::allow();
+        /* @var AccountingAccount $entity*/
+        return $user->id == $entity->created_by;
     }
 
-    public function create(User $user): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, AccountingAccount $accountingCodingNode): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function delete(User $user, AccountingAccount $accountingCodingNode): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
+    // TODO: implement export policy.
     public function export(User $user): AccessResponse
     {
         return AccessResponse::allow();
     }
 
+    // TODO: implement import policy.
     public function import(User $user): AccessResponse
     {
         return AccessResponse::allow();
     }
 
+    // TODO: implement ordering policy.
     public function ordering(User $user)
     {
         return AccessResponse::allow();
