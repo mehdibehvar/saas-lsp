@@ -143,7 +143,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author']),
+            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author','product_manager']),
         ]);
 
         Position::query()->firstOrCreate(['name_en' => 'qc_expert'], [
