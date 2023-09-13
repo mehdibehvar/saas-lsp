@@ -12,6 +12,8 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 
 class HandleCartAfterEnrollmentRegistration
 {
@@ -33,6 +35,6 @@ class HandleCartAfterEnrollmentRegistration
         $item = CartItem::newItem($cart, $product);
         event(new CartCreated($cart, $user));
         event(new AddedItemToCart($cart, $item, $user));
-        event(new CartPaid($cart, $user));
+        event(new SalesFlowCompleted($cart, $user));
     }
 }
