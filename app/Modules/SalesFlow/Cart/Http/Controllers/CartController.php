@@ -82,8 +82,8 @@ class CartController
             $cart->save();
 
             $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
-            event(new AddedItemToCart($cart, $item, $user));
             event(new CartCreated($cart, $user));
+            event(new AddedItemToCart($cart, $item, $user));
         } catch (Exception $e) {
             DB::rollBack();
         }
