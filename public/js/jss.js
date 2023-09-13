@@ -425,6 +425,7 @@ class AjaxForm {
         this.beforeFilesUploadHandler = null;
         this.afterFilesUploadHandler = null;
         this.onSuccessHandler = null;
+        this.onErrorHandler = null;
         this.onFailedFileUploadHandler = null;
     }
 
@@ -495,20 +496,16 @@ class AjaxForm {
             processData: false,
             contentType: false,
             success: this.onSuccessHandler,
-            error: function (response) {
-                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
-                _this.form.find('.upload-progress').remove();
-                _this.reset();
-                Utils.dumpErrors(response.responseJSON.message)
-                if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
-                    console.log(response.responseJSON)
-                }
-            },
+            error: this.onErrorHandler,
         })
     }
 
     onSuccess(callback) {
         this.onSuccessHandler = callback;
+    }
+
+    onError(callback) {
+        this.onErrorHandler = callback;
     }
 
     onFailedFileUpload(callback) {
@@ -1035,6 +1032,15 @@ const Utils = {
                 console.log(response)
             }
         });
+        ajaxForm.onError(function (response) {
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
+            ajaxForm.reset();
+            Utils.dumpErrors(response.responseJSON.message)
+            if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
+                console.log(response.responseJSON)
+            }
+        })
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
@@ -1168,7 +1174,15 @@ const Utils = {
             error: function (response) {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
-                if (response.responseJSON.data.backUrl != undefined) {
+                switch (tag.data('after-success')) {
+                    case 'wizard':
+                        tag.closest('.wizard-item').hide().fadeOut();
+                        let wizard = tag.attr("data-wizard");
+                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                        break;
+                }
+                if (response.responseJSON.data && response.responseJSON.data.backUrl != undefined) {
                     setTimeout(function () {
                         location.replace(response.responseJSON.data.backUrl);
                     }, 700);
