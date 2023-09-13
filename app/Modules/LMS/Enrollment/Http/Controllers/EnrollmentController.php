@@ -113,7 +113,7 @@ class EnrollmentController extends Controller
 
         $user = User::find($enrollFreelyValidator->get('user_id'));
 
-        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, $enrollFreelyValidator->get('pay_amount'));
+        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, ($enrollFreelyValidator->get('pay_amount') ?? 0));
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
 
