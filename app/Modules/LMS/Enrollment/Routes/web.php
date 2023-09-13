@@ -18,7 +18,7 @@ Route::prefix('course')->name('course.')->group(function () {
     Route::get('{product:slug}/chapters', [UserEnrollmentController::class, 'chapters'])->name('chapters');
 });
 
-Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
+Route::prefix('lms/enrollment')->name('lms.enrollment.')->group(function () {
     Route::get('list', [EnrollmentController::class, 'index'])->name('list');
     Route::put('{enrollment:id}/update-activation', [EnrollmentController::class, 'updateActivation'])->name('update-activation');
     Route::put('{enrollment:id}/transfer-enrollment', [EnrollmentController::class, 'transferEnrollment'])->name('transfer');
