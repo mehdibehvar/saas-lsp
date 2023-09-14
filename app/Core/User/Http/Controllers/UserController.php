@@ -132,7 +132,10 @@ class UserController extends Controller
 
     public function updatePassword(Request $request)
     {
-        $updatePasswordValidator = UpdatePasswordValidator::validateOrFail($request->all());
+        $updatePasswordValidator = UpdatePasswordValidator::fromRequest($request->all());
+        if ($updatePasswordValidator->hasErrors() or $updatePasswordValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($updatePasswordValidator->errorsForApi()[0]);
+        }
 
         try {
             $currentUser = UserService::user();
