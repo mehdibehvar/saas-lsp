@@ -2,8 +2,13 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -15,6 +20,8 @@ class ChaptersProgressDataMigrator extends Command
 
     protected $description = 'Migrate all chapters progress data';
 
+    private $products;
+
     public function handle()
     {
         $this->info("Started migrating chapters progress data\n");
@@ -23,6 +30,8 @@ class ChaptersProgressDataMigrator extends Command
         $enrollmentsCount = DB::connection('migration_source_db')->table('enrollments')->count();
         $progressBar->start($enrollmentsCount);
         $this->info("\n");
+
+        $this->gatherAllProducts();
 
         $this->startMigration($progressBar);
 
@@ -34,22 +43,80 @@ class ChaptersProgressDataMigrator extends Command
 
     public function startMigration(&$progressBar)
     {
-        DB::connection('migration_source_db')
-            ->table('enrollments')
+        Enrollment::query()
             ->orderBy('id')
-            ->chunk(100, function ($enrollments) use ($progressBar){
-            foreach ($enrollments as $enrollment){
-                $this->insertChapterProgressPercentForEnrollment($enrollment);
+            ->chunk(100, function ($enrollments) use ($progressBar) {
+                foreach ($enrollments as $enrollment) {
+                    $this->insertChapterProgressPercentForEnrollment($enrollment);
 
-                $progressBar->advance();
+                    $progressBar->advance();
+                }
+            });
+    }
+
+    private function gatherAllProducts()
+    {
+        Product::query()->orderBy('id')->chunk(100, function ($products) {
+            foreach ($products as $product) {
+                $this->products[$product->id] = ProductItem::query()
+                    ->where('product_id', $product->id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->get();
             }
         });
+
     }
 
     private function insertChapterProgressPercentForEnrollment($enrollment)
     {
         $user = User::find($enrollment->user_id);
 
-//        UpdateChapterProgressPercentJob::dispatch($productItem, $enrollment, $user);
+        if ($enrollment->entity_type != 'lms_products') {
+            return;
+        }
+
+        $productItems = $this->products[$enrollment->entity_id];
+
+        foreach ($productItems as $productItem) {
+            $this->updateChapterProgress($productItem, $enrollment, $user);
+        }
+    }
+
+    private function updateChapterProgress($productItem, $enrollment, $user)
+    {
+        if (!in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            $chapterId = $productItem->parent_id;
+
+            $itemsCount = ProductItem::query()
+                ->where('parent_id', $chapterId)
+                ->whereNotNull('published_at')
+                ->count();
+
+            $itemsIds = ProductItem::query()
+                ->where('parent_id', $chapterId)
+                ->whereNotNull('published_at')
+                ->orderBy('order')
+                ->pluck('id')
+                ->toArray();
+
+            $enrollmentLogsCount = EnrollmentLog::query()
+                ->where('enrollment_id', $enrollment->id)
+                ->where('user_id', $user->id)
+                ->whereIn('product_item_id', $itemsIds)
+                ->count();
+
+            EnrollmentLog::query()
+                ->where('enrollment_id', $enrollment->id)
+                ->where('product_item_id', $chapterId)
+                ->where('user_id', $user->id)
+                ->updateOrInsert([
+                    'enrollment_id' => $enrollment->id,
+                    'product_item_id' => $chapterId,
+                    'user_id' => $user->id,
+                ], [
+                    'progress_percent' => PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount),
+                ]);
+        }
     }
 }
