@@ -367,6 +367,7 @@ class Product extends Model
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
     }
 
@@ -376,22 +377,27 @@ class Product extends Model
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
     }
 
     public function nextItem(ProductItem $productItem)
     {
-        return ProductItem::where('parent_id', $productItem->parent_id)
+        return ProductItem::query()
+            ->where('parent_id', $productItem->parent_id)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
     }
 
     public function prevItem(ProductItem $productItem)
     {
-        return ProductItem::where('parent_id', $productItem->parent_id)
+        return ProductItem::query()
+            ->where('parent_id', $productItem->parent_id)
             ->where('order', '<', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
     }
 
