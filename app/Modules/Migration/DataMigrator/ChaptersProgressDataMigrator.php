@@ -21,6 +21,8 @@ class ChaptersProgressDataMigrator extends Command
     protected $description = 'Migrate all chapters progress data';
 
     private $products;
+    private $chapterItemsCount;
+    private $chapterItemsIds;
 
     public function handle()
     {
@@ -88,17 +90,29 @@ class ChaptersProgressDataMigrator extends Command
         if (!in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
             $chapterId = $productItem->parent_id;
 
-            $itemsCount = ProductItem::query()
-                ->where('parent_id', $chapterId)
-                ->whereNotNull('published_at')
-                ->count();
+            if (isset($this->chapterItemsCount[$chapterId])) {
+                $itemsCount = $this->chapterItemsCount[$chapterId];
+            } else {
+                $this->chapterItemsCount[$chapterId] = ProductItem::query()
+                    ->where('parent_id', $chapterId)
+                    ->whereNotNull('published_at')
+                    ->count();
 
-            $itemsIds = ProductItem::query()
-                ->where('parent_id', $chapterId)
-                ->whereNotNull('published_at')
-                ->orderBy('order')
-                ->pluck('id')
-                ->toArray();
+                $itemsCount = $this->chapterItemsCount[$chapterId];
+            }
+
+            if (isset($this->chapterItemsIds[$chapterId])) {
+                $itemsIds = $this->chapterItemsIds[$chapterId];
+            } else {
+                $this->chapterItemsIds[$chapterId] = ProductItem::query()
+                    ->where('parent_id', $chapterId)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->pluck('id')
+                    ->toArray();
+
+                $itemsIds = $this->chapterItemsIds[$chapterId];
+            }
 
             $enrollmentLogsCount = EnrollmentLog::query()
                 ->where('enrollment_id', $enrollment->id)
