@@ -61,9 +61,9 @@ class ResumeDTO
 
     public function getType(User $user)
     {
-        $position = $user->position;
+        $employee = $user->employee;
 
-        return match ($position->name_en) {
+        return match ($employee?->position?->name_en) {
             'teacher' => ResumeType::Teacher,
             'mentor' => ResumeType::Mentor,
             default => ResumeType::User,
