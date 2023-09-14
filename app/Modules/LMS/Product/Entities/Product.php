@@ -395,8 +395,8 @@ class Product extends Model
     {
         return ProductItem::query()
             ->where('parent_id', $productItem->parent_id)
-            ->where('order', '<', $productItem->order)
-            ->orderBy('order')
+            ->where('order', '>', $productItem->order)
+            ->orderByDesc('order')
             ->whereNotNull('published_at')
             ->first();
     }
