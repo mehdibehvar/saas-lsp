@@ -77,10 +77,11 @@
                                     <div class="col-6 mb-4">
                                         <div class="input-group">
                                             <label>جامعه</label>
-                                            <select name="community_id">
+                                            <select name="community_id" class="select2">
                                                 <option value="">انتخاب کنید ...</option>
                                                 @foreach($communites as $community)
-                                                    <option value="{{ $community->id }}" {{ $community->id == $product?->community_id ? 'selected' : '' }}>{{ $community->name_en }}</option>
+                                                    <option
+                                                        value="{{ $community->id }}" {{ $community->id == $product?->community_id ? 'selected' : '' }}>{{ $community->name_fa . " ($community->name_en)" }}</option>
                                                 @endforeach
                                             </select>
                                         </div>

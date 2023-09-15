@@ -145,7 +145,7 @@
                                     <div class="col-md-3">
                                         <label class="btn sm w-100 position-relative">
                                             <i class="si-image-download"></i>
-                                            آپلود ویدیو معرفی
+                                            انتخاب ویدیو
                                             <input type="file" name="file" id="banner_file" class="d-none">
                                         </label>
                                     </div>

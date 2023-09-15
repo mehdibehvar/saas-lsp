@@ -13,7 +13,7 @@ class ProjectSettingsSeeder extends Seeder
 {
     public function run()
     {
-        Cache::forget('settings.all:'.App::getLocale());
+        Cache::forget('settings.all:' . App::getLocale());
         Setting::query()->firstOrCreate(['key' => 'business_type'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -74,15 +74,6 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::TextArea,
             'title' => 'توضیحات وبسایت (سئو)',
             'value' => 'سون لرن مرجع تخصصی آموزش برنامه نویسی و طراحی وب از جمله پایتون، PHP ،HTML و CSS ، جاوا اسکریپت، Ajax و وردپرس و محلی برای پاسخگویی سوالات شماست.',
-        ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_from_address'], [
-            'module' => 'platform',
-            'hidden' => 1,
-            'type' => SettingType::Text,
-            'title' => 'ایمیل ادمین وبسایت',
-            'value' => config('mail.from.address'),
-            'payload' => ['is_ltr' => 1],
-            'description' => 'آدرس ایمیل فرستنده ایمیل های وبسایت'
         ]);
         Setting::query()->firstOrCreate(['key' => 'logo_url'], [
             'module' => 'platform',

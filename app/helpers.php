@@ -70,7 +70,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
 }
 
 if (!function_exists('has_min_access')) {
-    function has_min_access(RoleLevel $roleLevel, string $module,?User $user = null): bool
+    function has_min_access(RoleLevel $roleLevel, string $module, ?User $user = null): bool
     {
         $user = $user ?? UserService::user();
         $userPermissions = collect($user->permissions);
