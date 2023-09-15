@@ -394,10 +394,12 @@ class Product extends Model
     public function prevItem(ProductItem $productItem)
     {
         return ProductItem::query()
-            ->where('parent_id', $productItem->parent_id)
+//            ->where('parent_id', $productItem->parent_id)
+            ->where('product_id', $productItem->product_id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $productItem->order)
-//            ->orderBy('order')
             ->whereNotNull('published_at')
+            ->orderByDesc('order')
             ->first();
     }
 
