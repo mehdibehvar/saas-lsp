@@ -18,13 +18,14 @@ $(document).ready(function ($) {
 
     $('[data-jsc=countdown]').each(function (index, elm) {
         let _elm = $(elm);
-        let countdown = setInterval(function () {
+        setInterval(function () {
             let val = parseInt(_elm.text())
 
-            if (val <= 1) {
-                clearInterval(countdown);
+            if (val <= 0) {
+                _elm.text(0)
+            } else {
+                _elm.text(val - 1)
             }
-            _elm.text(val - 1)
         }, 1000)
     });
 
@@ -1023,9 +1024,10 @@ const Utils = {
                     break;
                 case 'wizard':
                     formTag.closest('.wizard-item').hide().fadeOut();
-                    let wizard = formTag.attr("data-wizard");
-                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                    $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                    let wizard = $(formTag.attr("data-wizard"));
+                    wizard.trigger('reset');
+                    wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                     break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
@@ -1036,6 +1038,10 @@ const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
             ajaxForm.reset();
+            let fnName = ajaxForm.form.data('after-failed');
+            if (fnName && window[fnName]) {
+                window[fnName](({"tag": tag, "response": response.responseJSON.data}));
+            }
             Utils.dumpErrors(response.responseJSON.message)
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response.responseJSON)
@@ -1162,14 +1168,17 @@ const Utils = {
                         break;
                     case 'wizard':
                         tag.closest('.wizard-item').hide().fadeOut();
-                        let wizard = tag.attr("data-wizard");
-                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                        let wizard = $(tag.attr("data-wizard"));
+                        wizard.trigger('reset');
+                        wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                         break;
                 }
-                $('select.select2').select2({
-                    placeholder: 'انتخاب کنید'
-                });
+                if ($.isFunction('select2')) {
+                    $('select.select2').select2({
+                        placeholder: 'انتخاب کنید'
+                    });
+                }
             },
             error: function (response) {
                 target.css('opacity', 1);
@@ -1179,8 +1188,11 @@ const Utils = {
                         tag.closest('.wizard-item').hide().fadeOut();
                         let wizard = tag.attr("data-wizard");
                         $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                         break;
+                }
+                let fnName = tag.data('after-failed');
+                if (fnName && window[fnName]) {
+                    window[fnName](({"tag": tag, "response": response.responseJSON.data}));
                 }
                 if (response.responseJSON.data && response.responseJSON.data.backUrl != undefined) {
                     setTimeout(function () {

@@ -5,7 +5,7 @@ namespace App\Core\Authentication\Service\Providers;
 use App\Core\Authentication\Contracts\AuthProvider;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Facades\Auth;
+use App\Core\User\Facades\UserService;
 use Illuminate\Support\Facades\Hash;
 
 class PasswordProvider extends AuthProvider
@@ -23,7 +23,8 @@ class PasswordProvider extends AuthProvider
             throw AuthExceptions::mobileOrPasswordIsIncorrect();
         }
         $token = $user->createToken(config('sanctum.token_name'));
-        Auth::loginUsingId($user->id, true);
+        UserService::loginUsingId($user->id, true);
+        $this->store->forget();
         $this->store->store($token);
         $user->setRelation('plainTextToken', $token->plainTextToken);
 
@@ -46,7 +47,8 @@ class PasswordProvider extends AuthProvider
             $user->setRelation('isUserRegistered', false);
         }
         $token = $user->createToken(config('sanctum.token_name'));
-        Auth::loginUsingId($user->id, true);
+        UserService::loginUsingId($user->id, true);
+        $this->store->forget();
         $this->store->store($token);
         $user->setRelation('plainTextToken', $token->plainTextToken);
 

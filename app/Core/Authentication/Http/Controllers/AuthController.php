@@ -9,6 +9,7 @@ use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
@@ -102,17 +103,19 @@ class AuthController
 
     public function logout(Request $request)
     {
-        AuthManager::passwordProvider()->logout();
-        $hostReferer = parse_url($request->header('referer'))['host'] ?? false;
+        $backUrl = $request->cookie('logout_referer')
+            ?? (setting('client_url') ?? $request->header('referer'));
+        remove_shared_cookie('logout_referer');
 
-        if ($hostReferer && $hostReferer == parse_url(site_url(''))['host']) {
-            return JsonResponse::success('خارج شدید.', ['success' => true]);
+        if (UserService::userId()) {
+            AuthManager::passwordProvider()->logout();
+        }else {
+            \app(AuthStore::class)->forget();
         }
 
-        $backUrl = $request->cookie('logout_referer');
-        remove_shared_cookie('logout_referer');
-        if (!$backUrl) {
-            $backUrl = setting('client_url');
+        $hostReferer = parse_url($request->header('referer'))['host'] ?? false;
+        if ($hostReferer && $hostReferer == parse_url(site_url(''))['host']) {
+            return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 
         return redirect()->to($backUrl);

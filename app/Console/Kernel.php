@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
+use App\Modules\Migration\DataMigrator\ChaptersProgressDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
 use App\Modules\Migration\DataMigrator\CouponDataMigrator;
 use App\Modules\Migration\DataMigrator\CRMDataMigrator;
@@ -45,6 +46,7 @@ class Kernel extends ConsoleKernel
         UserItemsDataMigrator::class,
         CouponDataMigrator::class,
         GatherAllProductItemTimeDuration::class,
+        ChaptersProgressDataMigrator::class,
     ];
 
     /**

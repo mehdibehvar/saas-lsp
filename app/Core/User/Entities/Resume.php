@@ -37,4 +37,69 @@ class Resume extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function getMobileAttribute()
+    {
+        return $this->contact_info['mobile'] ?? null;
+    }
+
+    public function getLandlineNumberAttribute()
+    {
+        return $this->contact_info['landlineNumber'] ?? null;
+    }
+
+    public function getEmailAttribute()
+    {
+        return $this->contact_info['email'] ?? null;
+    }
+
+    public function getAddressAttribute()
+    {
+        return $this->contact_info['address'] ?? null;
+    }
+
+    public function getWhatsappAttribute()
+    {
+        return $this->social_info['whatsapp'] ?? null;
+    }
+
+    public function getTelegramAttribute()
+    {
+        return $this->social_info['telegram'] ?? null;
+    }
+
+    public function getGithubAttribute()
+    {
+        return $this->social_info['github'] ?? null;
+    }
+
+    public function getDribbleAttribute()
+    {
+        return $this->social_info['dribble'] ?? null;
+    }
+
+    public function getGitlabAttribute()
+    {
+        return $this->social_info['gitlab'] ?? null;
+    }
+
+    public function getLinkedinAttribute()
+    {
+        return $this->social_info['linkedin'] ?? null;
+    }
+
+    public function getXAttribute()
+    {
+        return $this->social_info['x'] ?? null;
+    }
+
+    public function getInstagramAttribute()
+    {
+        return $this->social_info['instagram'] ?? null;
+    }
+
+    public function getWebsiteAttribute()
+    {
+        return $this->social_info['website'] ?? null;
+    }
 }

@@ -11,7 +11,7 @@ class Authorize extends \Illuminate\Auth\Middleware\Authorize
     public function handle($request, Closure $next, $ability, ...$models)
     {
         $response = $this->gate->inspect($ability, $this->getGateArguments($request, $models));
-        if (! $response->denied()) {
+        if (!$response->denied()) {
             return $next($request);
         }
 

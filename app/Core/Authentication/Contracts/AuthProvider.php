@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Contracts;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthStore;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,8 +36,8 @@ abstract class AuthProvider
 
     public function logout()
     {
-        Auth::user()->tokens()?->delete();
-        Auth::logout();
+        UserService::user()->tokens()?->delete();
+        UserService::logout();
         $this->store->forget();
     }
 

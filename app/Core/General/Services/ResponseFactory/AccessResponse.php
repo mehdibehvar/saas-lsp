@@ -9,7 +9,7 @@ class AccessResponse extends BaseResponse
     /*
      * Redirect to this route name if gate denied.
      */
-    protected $routeName;
+    protected ?string $routeName;
 
     public function __construct($allowed, $message = '', $code = null, $routeName = null)
     {
@@ -19,7 +19,7 @@ class AccessResponse extends BaseResponse
         $this->routeName = $routeName;
     }
 
-    public static function deny($message = null, $routeName = null, $code = null): static
+    public static function deny($message = null, $routeName = 'dashboard', $code = null): static
     {
         return new static(false, $message, $code, $routeName);
     }

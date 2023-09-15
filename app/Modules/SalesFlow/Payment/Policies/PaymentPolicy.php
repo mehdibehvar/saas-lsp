@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 // TODO: develop PaymentPolicies.
-class PaymentPolicies
+class PaymentPolicy
 {
     public function viewAny(User $user): AccessResponse
     {

@@ -11,7 +11,7 @@ use App\Modules\HLMS\Entities\Section;
 use Illuminate\Support\Facades\Gate;
 
 // TODO: develop CoursePolicies.
-class CoursePolicies
+class CoursePolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)
@@ -41,7 +41,7 @@ class CoursePolicies
 
     public function show(User $user, Course $course, Lesson $lesson)
     {
-        if (! $course->haveAlreadyEnrolled($user) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
+        if (!$course->haveAlreadyEnrolled($user) && !$user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
             return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
         }
         if (!$lesson->module->is_active || !$lesson->is_published || !$lesson->is_active) {
@@ -71,7 +71,7 @@ class CoursePolicies
     public function completed(User $user, Section $section, Course $course)
     {
         $response = Gate::inspect('show', [Course::class, $course, $section->lesson]);
-        if (! $response->allowed()) {
+        if (!$response->allowed()) {
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
 
@@ -84,7 +84,7 @@ class CoursePolicies
 
     public function bookmarks(User $user, Course $course)
     {
-        if (! $course->haveAlreadyEnrolled($user) && ! $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
+        if (!$course->haveAlreadyEnrolled($user) && !$user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])) {
             return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
         }
 

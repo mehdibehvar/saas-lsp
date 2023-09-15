@@ -123,13 +123,18 @@ class Enrollment extends Model
         $enrollment->user()->associate($user);
         $enrollment->entity_type = 'lms_products';
         $enrollment->entity_id = $product->id;
-        $enrollment->category_id = $product->category_id;
-        $enrollment->gifted_because_of = $giftedBy->id;
-        $enrollment->gift_source = Product::class;
+        // $enrollment->category_id = $product->category_id;
+        // $enrollment->gifted_because_of = $giftedBy->id;
+        // $enrollment->gift_source = Product::class;
+        $enrollment->payload = json_encode([
+            'gift_because_of' => $giftedBy->id,
+            'gift_source' => Product::class,
+        ]);
+
         $enrollment->access_percent = 100;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
-//        $enrollment->causes('enrollment.created', $enrollment);
+
         return $enrollment;
     }
 
@@ -306,7 +311,7 @@ class Enrollment extends Model
 
     public function setGiftBecauseOfAttribute($value)
     {
-        $payload = $this->attributes['payload'];
+        $payload = $this->attributes['payload'] ?? [];
 
         $payload['gift_because_of'] = $value;
 
@@ -315,7 +320,7 @@ class Enrollment extends Model
 
     public function setGiftSourceAttribute($value)
     {
-        $payload = $this->attributes['payload'];
+        $payload = $this->attributes['payload'] ?? [];
 
         $payload['gift_source'] = $value;
 
