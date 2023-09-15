@@ -47,4 +47,11 @@ class LoginValidator extends EntityValidator
 
         return true;
     }
+
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label(),
+        ];
+    }
 }
