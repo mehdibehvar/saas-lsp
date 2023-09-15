@@ -19,9 +19,9 @@ class SalesFlowEventsServiceProvider extends EventServiceProvider
     protected $listen = [
         AddedItemToCart::class => [UpdateCart::class],
         CartItemDeleted::class => [UpdateCart::class],
-        CouponApplied::class => [UpdateCouponAvailableCount::class, UpdateCart::class],
-        CouponUnapplied::class => [UpdateCouponAvailableCount::class, UpdateCart::class],
-        PaymentPaid::class => [PaidCartAfterPaymentPaid::class],
+        CouponApplied::class => [UpdateCart::class],
+        CouponUnapplied::class => [UpdateCart::class],
+        PaymentPaid::class => [UpdateCouponAvailableCount::class, PaidCartAfterPaymentPaid::class],
         CartPaid::class => [EnrolledCartItemsAfterCartPaid::class],
     ];
 }
