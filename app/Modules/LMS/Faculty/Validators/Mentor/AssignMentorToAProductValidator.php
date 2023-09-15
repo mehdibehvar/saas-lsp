@@ -19,7 +19,7 @@ class AssignMentorToAProductValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!Level::tryFrom($this->requestData['level'][0])) {
+        if (!Level::tryFrom($this->requestData['level'])) {
             $this->setError('سطح انتخاب شده نامعتبر است');
             return true;
         }

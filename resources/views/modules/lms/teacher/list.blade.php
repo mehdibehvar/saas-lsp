@@ -22,6 +22,12 @@
                 @foreach($teachers as $teacher)
                     @relativeInclude('partials._teacher-item')
                 @endforeach
+
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $teachers->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
