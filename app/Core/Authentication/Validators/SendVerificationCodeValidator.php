@@ -24,4 +24,11 @@ class SendVerificationCodeValidator extends EntityValidator
 
         return false;
     }
+
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label(),
+        ];
+    }
 }
