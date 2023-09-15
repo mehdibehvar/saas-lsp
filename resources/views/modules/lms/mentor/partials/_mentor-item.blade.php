@@ -22,14 +22,21 @@
             </div>
             <div class="list-col">
                 <small class="subtitle">دوره</small>
-                <span class="title">{{ $mentor->products_title }}</span>
+                <span class="title">
+                    <?php $mentorProductsTitle = $mentor->products_title;?>
+                    <ul>
+                        @foreach($mentorProductsTitle as $title)
+                            <li>{{ $title }}</li>
+                        @endforeach
+                    </ul>
+                </span>
             </div>
         </div>
         <span class="title text-success d-none d-md-flex">{{ $mentor->type->toPersian() }}</span>
         <span class="row-icon btn-circle sm si-edit-3 " data-jsc="footer.footedit"></span>
     </div>
 
-{{--    active--}}
+    {{--    active--}}
     <div class="footer footedit">
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
               action="{{ route('lms.mentor.change-level', $mentor->id) }}">
@@ -50,7 +57,8 @@
                 <button class="btn-primary w-100">ذخیره</button>
             </div>
         </form>
-        <form class="card-inline row ajax-form" data-jsc="ajax-form" method="post" action="{{ route('lms.mentor.set-assistant', $mentor->id) }}">
+        <form class="card-inline row ajax-form" data-jsc="ajax-form" method="post"
+              action="{{ route('lms.mentor.set-assistant', $mentor->id) }}">
             @csrf
             @method('put')
             <div class="col-xl-2 col-md-4">
@@ -72,7 +80,8 @@
                 <button class="btn-primary w-100">ذخیره</button>
             </div>
         </form>
-        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.mentor.delete', $mentor->id) }}">
+        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
+              action="{{ route('lms.mentor.delete', $mentor->id) }}">
             @csrf
             @method('delete')
             <div class="col-xl-2 col-sm-4">
@@ -91,7 +100,8 @@
                 </button>
             </div>
         </form>
-        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.mentor.update-user-slug', $mentor->id) }}">
+        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
+              action="{{ route('lms.mentor.update-user-slug', $mentor->id) }}">
             @csrf
             @method('put')
             <div class="col-xl-2 col-sm-4">
