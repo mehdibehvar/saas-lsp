@@ -172,8 +172,12 @@ class ProductsDataMigrator extends Command
 
     public function persistMentorToFaculty($mentor)
     {
+        $userId = $mentor['user_id'];
+        unset($mentor['user_id']);
         try {
-            DB::table('lms_faculty')->insertOrIgnore($mentor);
+            Faculty::query()->firstOrCreate([
+                'user_id' => $userId
+            ], $mentor);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
@@ -227,7 +231,7 @@ class ProductsDataMigrator extends Command
 
     private function getSupperTypeIdForProduct($productSlug)
     {
-        $productEntityType =(new Product())->getMorphClass();
+        $productEntityType = (new Product())->getMorphClass();
         return match ($productSlug) {
             'js-expert',
             'typescript-expert',
@@ -305,7 +309,7 @@ class ProductsDataMigrator extends Command
             'Soft-skills',
             'tech-leadership',
             'learning-skills',
-            => SuperType::where('entity_type',$productEntityType)->where('name_en', 'soft skills')->first()->id,
+            => SuperType::where('entity_type', $productEntityType)->where('name_en', 'soft skills')->first()->id,
 
             'video-content-for-programmers',
             'Intermediate-level',
@@ -323,7 +327,7 @@ class ProductsDataMigrator extends Command
             'tax-for-online-business',
             'eop-elementary',
             'content-marketing-webinar-intro',
-            => SuperType::where('entity_type',$productEntityType)->where('name_en', 'functional skills')->first()->id,
+            => SuperType::where('entity_type', $productEntityType)->where('name_en', 'functional skills')->first()->id,
 
             default => null,
         };
