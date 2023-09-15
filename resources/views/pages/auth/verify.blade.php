@@ -35,7 +35,7 @@
                                                     @if($user->mobileVerified())
                                                         <span class="btn text-success fw-700"><i class="si-check-r"></i></span>
                                                     @else
-                                                        <button type="button" class="btn" data-jsc="ajax-request"
+                                                        <button type="button" class="btn" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="afterSentToken" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال کد</span>
@@ -54,7 +54,7 @@
                                                         <input type="hidden" name="input" value="{{ $user->mobile }}">
 
                                                         @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->mobile])
-                                                        <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
+                                                        <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال مجدد (</span>
@@ -85,7 +85,7 @@
                                                     @if($user->emailVerified())
                                                         <span class="btn text-success fw-700"><i class="si-check-r"></i></span>
                                                     @else
-                                                        <button type="button" class="btn" data-jsc="ajax-request"
+                                                        <button type="button" class="btn" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="afterSentToken" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
                                                             <span>ارسال کد</span>
@@ -104,7 +104,7 @@
                                                         <input type="hidden" name="input" value="{{ $user->email }}">
 
                                                         @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->email])
-                                                        <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
+                                                        <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","input":"{{ $user->email }}"}'>
                                                             <span>ارسال مجدد (</span>

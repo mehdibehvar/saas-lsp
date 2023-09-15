@@ -127,7 +127,14 @@ function afterSentToken(data) {
         form = _this.parent().parent().parent().find('form.verify');
 
     form.removeClass('d-none');
-    form.find('[data-jsc=countdown]').text(120);
+    form.find('[data-jsc=countdown]').text(parseInt(form.find('[data-jsc=countdown]').data('start')));
+}
+
+function failedSentToken(data) {
+    let _this = data.tag,
+        form = _this.parent().parent().parent().find('form.verify');
+
+    form.removeClass('d-none');
 }
 
 function verifyAction(data) {

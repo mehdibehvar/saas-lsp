@@ -1027,7 +1027,7 @@ const Utils = {
                     let wizard = $(formTag.attr("data-wizard"));
                     wizard.trigger('reset');
                     wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                    wizard.find('[data-jsc=countdown]').text(parseInt($('[data-jsc=countdown]').data('start')));
+                    wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                     break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
@@ -1038,6 +1038,10 @@ const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
             ajaxForm.reset();
+            let fnName = tag.data('after-failed');
+            if (fnName && window[fnName]) {
+                window[fnName](({"tag": tag, "response": response.responseJSON.data}));
+            }
             Utils.dumpErrors(response.responseJSON.message)
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response.responseJSON)
@@ -1167,7 +1171,7 @@ const Utils = {
                         let wizard = $(tag.attr("data-wizard"));
                         wizard.trigger('reset');
                         wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                        wizard.find('[data-jsc=countdown]').text(parseInt($('[data-jsc=countdown]').data('start')));
+                        wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                         break;
                 }
                 if ($.isFunction('select2')) {
@@ -1185,6 +1189,10 @@ const Utils = {
                         let wizard = tag.attr("data-wizard");
                         $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
                         break;
+                }
+                let fnName = tag.data('after-failed');
+                if (fnName && window[fnName]) {
+                    window[fnName](({"tag": tag, "response": response.responseJSON.data}));
                 }
                 if (response.responseJSON.data && response.responseJSON.data.backUrl != undefined) {
                     setTimeout(function () {
