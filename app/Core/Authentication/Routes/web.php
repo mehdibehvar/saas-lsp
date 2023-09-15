@@ -24,8 +24,7 @@ Route::name('auth.')->group(function () {
         ->middleware('guest');
 
     Route::get('logout', [AuthController::class, 'logout'])
-        ->name('logout')
-        ->middleware('auth');
+        ->name('logout');
 });
 
 Route::name('verification.')->group(function () {

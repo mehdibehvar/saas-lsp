@@ -29,7 +29,6 @@ class RedirectIfAuthenticated
                 return redirect(RouteServiceProvider::HOME);
             }
         }
-        \app(AuthStore::class)->forget();
 
         return $next($request);
     }
