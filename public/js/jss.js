@@ -18,13 +18,14 @@ $(document).ready(function ($) {
 
     $('[data-jsc=countdown]').each(function (index, elm) {
         let _elm = $(elm);
-        let countdown = setInterval(function () {
+        setInterval(function () {
             let val = parseInt(_elm.text())
 
-            if (val <= 1) {
-                clearInterval(countdown);
+            if (val <= 0) {
+                _elm.text(0)
+            } else {
+                _elm.text(val - 1)
             }
-            _elm.text(val - 1)
         }, 1000)
     });
 
