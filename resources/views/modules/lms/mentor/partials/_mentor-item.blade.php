@@ -1,8 +1,8 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
-                 alt="{{ FAKER('full_name') }}">
+            <img class="avatar lg" src="{{ $mentor->user->avatar_url }}"
+                 alt="{{ $mentor->user->real_name }}">
             <div class="list-col">
                 <small class="subtitle">منتور</small>
                 <span class="title">{{ $mentor->user->real_name }}</span>

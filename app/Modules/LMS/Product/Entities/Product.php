@@ -384,6 +384,7 @@ class Product extends Model
     public function nextItem(ProductItem $productItem)
     {
         return ProductItem::query()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('parent_id', $productItem->parent_id)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
@@ -394,7 +395,6 @@ class Product extends Model
     public function prevItem(ProductItem $productItem)
     {
         return ProductItem::query()
-//            ->where('parent_id', $productItem->parent_id)
             ->where('product_id', $productItem->product_id)
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $productItem->order)
