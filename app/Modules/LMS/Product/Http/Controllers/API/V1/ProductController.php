@@ -166,6 +166,21 @@ class ProductController extends Controller
                     ?->progress_percent ?? 0;
 
                 $chapter->progress_percent = $progressPercent;
+                $chapter->completed_items = EnrollmentLog::query()->
+                whereIn('product_item_id', ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->pluck('id')
+                    ->toArray()
+                )
+                    ->where('enrollment_id', $enrollment->id)
+                    ->whereNotNull('completed_at')
+                    ->count();
+
+                $chapter->items_count = ProductItem::query()
+                    ->where('parent_id', $chapter->id)
+                    ->whereNotNull('published_at')
+                    ->count();
             });
 
         return JsonResponse::success('', $chapters->toArray());
