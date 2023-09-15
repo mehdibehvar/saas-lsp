@@ -1038,7 +1038,7 @@ const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
             ajaxForm.reset();
-            let fnName = tag.data('after-failed');
+            let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
                 window[fnName](({"tag": tag, "response": response.responseJSON.data}));
             }
