@@ -2,46 +2,26 @@
 
 namespace App\Modules\Support\Policies;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
+use Illuminate\Database\Eloquent\Model;
 
-// TODO: develop TopicPolicy.
-class TopicPolicy
+class TopicPolicy extends Policy
 {
-    public function viewAny(User $user): AccessResponse
-    {
-        // return AccessResponse::deny('message');
-        return AccessResponse::allow();
-    }
+    protected string $module = 'support';
 
-    public function view(User $user, Topic $topic): AccessResponse
+    public function isOwner(User $user, Model $entity): bool
     {
-        return AccessResponse::allow();
-    }
-
-    public function create(User $user): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, Topic $topic): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function delete(User $user, Topic $topic): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function like(User $user, Topic $topic)
-    {
-        return AccessResponse::allow();
+        /* @var Topic $entity */
+        return $entity->creator_id == $user->id;
     }
 
     public function close(User $user, Topic $topic)
     {
-        return AccessResponse::allow();
+        return has_min_access(RoleLevel::Editor, $this->module, $user) || $topic->creator_id == $user->id
+            ? AccessResponse::allow() : AccessResponse::deny($this->errorMessage);
     }
 }

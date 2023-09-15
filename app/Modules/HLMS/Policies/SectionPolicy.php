@@ -10,7 +10,7 @@ use App\Modules\HLMS\Entities\Section;
 use Illuminate\Support\Facades\Gate;
 
 // TODO: develop SectionPolicies.
-class SectionPolicies
+class SectionPolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)

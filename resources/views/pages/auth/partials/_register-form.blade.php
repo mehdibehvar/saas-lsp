@@ -31,13 +31,13 @@
     @if(in_array('password', $registrationFields))
         <div class="inputs">
             <div class="input lg">
-                <input type="password" name="password" class="ltr" autocomplete="new">
+                <input type="password" name="password" class="ltr" autocomplete="new-password">
                 <label>رمز عبور</label>
             </div>
         </div>
         <div class="inputs">
             <div class="input lg">
-                <input type="password" name="password_confirmation" class="ltr" autocomplete="new">
+                <input type="password" name="password_confirmation" class="ltr" autocomplete="new-password">
                 <label>تکرار رمز عبور</label>
             </div>
         </div>

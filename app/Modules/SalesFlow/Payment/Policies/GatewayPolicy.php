@@ -1,14 +1,13 @@
 <?php
 
-namespace App\Modules\Accounting\Policies;
+namespace App\Modules\SalesFlow\Payment\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\Accounting\Entities\AccountingCoding;
-use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 
-// TODO: develop AccountingCodingPolicies.
-class DocumentPolicies
+// TODO: develop GatewayPolicies.
+class GatewayPolicy
 {
     public function viewAny(User $user): AccessResponse
     {
@@ -21,12 +20,12 @@ class DocumentPolicies
         return AccessResponse::allow();
     }
 
-    public function update(User $user, AccountingDocument $accountingDocument): AccessResponse
+    public function update(User $user, Gateway $gateway): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, AccountingDocument $accountingDocument): AccessResponse
+    public function delete(User $user, Gateway $gateway): AccessResponse
     {
         return AccessResponse::allow();
     }

@@ -24,7 +24,7 @@
                 data-after-success="wizard" data-wizard=".card-verification"
                 data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
             <span>ارسال مجدد (</span>
-            <span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
+            <span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
             <span>)</span>
         </button>
     </div>

@@ -48,10 +48,10 @@ class BadgeController
     {
         $validator = BadgeValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'name_fa', 'name_en', 'badge_group',
-                                     'order_in_group', 'is_active', 'icon_image',
-                                     'icon_code', 'payload', 'assignment_conditions',
-                                 ]);
+            'name_fa', 'name_en', 'badge_group',
+            'order_in_group', 'is_active', 'icon_image',
+            'icon_code', 'payload', 'assignment_conditions',
+        ]);
 
         $badge->name_en = $data['name_en'];
         $badge->name_fa = $data['name_fa'];
