@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\Support\Entities\Reply;
@@ -85,7 +86,14 @@ class Faculty extends Model
 
     public function products()
     {
-        return Product::query()->whereJsonContains('faculty->mentors', $this->id)->get();
+        $productIds = Product::query()
+            ->where(function ($query) {
+                $query->whereRaw('JSON_UNQUOTE(JSON_EXTRACT(mentors, "$[0]")) = ?', [$this->user_id]);
+            })
+            ->pluck('id')
+            ->toArray();
+
+        return Product::query()->findMany($productIds);
     }
 
     /*Functions*/
@@ -120,8 +128,8 @@ class Faculty extends Model
             ->count();
     }
 
-    public function getProductsTitleAttribute(): string
+    public function getProductsTitleAttribute()
     {
-        return implode(' - ', $this->products()->pluck('title')->toArray());
+        return $this->products()->pluck('title')->toArray();
     }
 }

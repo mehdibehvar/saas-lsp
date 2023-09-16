@@ -21,13 +21,12 @@ class MentorController extends Controller
     {
         $mentors = (new MentorFilter)
             ->search($request->get('s'))
-            ->paginate(config('pagination.default_per_page'));
+            ->paginate(100);
 
         $mentorsLevel = Level::cases();
-        $users = User::all();
         $products = Product::all();
 
-        return WebResponse::view('modules.lms.mentor.list', compact('mentors', 'mentorsLevel', 'users', 'products'));
+        return WebResponse::view('modules.lms.mentor.list', compact('mentors', 'mentorsLevel', 'products'));
     }
 
     public function changeLevel(Request $request, Faculty $faculty)
@@ -84,10 +83,15 @@ class MentorController extends Controller
     public function assignMentorToAProduct(Request $request)
     {
         $assignMentorToAProductValidator = AssignMentorToAProductValidator::validateOrFail($request->all());
-        $user = User::find($assignMentorToAProductValidator->get('user_id')[0]);
-        $product = Product::find($assignMentorToAProductValidator->get('product_id')[0]);
+        $user = User::find($assignMentorToAProductValidator->get('user_id'));
+        $product = Product::find($assignMentorToAProductValidator->get('product_id'));
 
-        Faculty::new($user, $product, Level::from($assignMentorToAProductValidator->get('level')[0]), $assignMentorToAProductValidator->get('is_assistant'));
+        Faculty::new(
+            $user,
+            $product,
+            Level::from($assignMentorToAProductValidator->get('level')),
+            $assignMentorToAProductValidator->get('is_assistant')
+        );
 
         return JsonResponse::success('منتور به دوره اضافه شد');
     }

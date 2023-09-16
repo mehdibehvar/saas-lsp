@@ -21,6 +21,7 @@ class ServicesSettingsSeeder extends Seeder
         $this->seedLinkShortener();
         $this->seedVideoStreaming();
         $this->seedClientKeys();
+        $this->seedGoogleRecaptcha();
     }
 
     public function seedSMS(): void
@@ -291,6 +292,32 @@ class ServicesSettingsSeeder extends Seeder
             'android' => config('clients.client_android_key'),
             'tv' => config('clients.client_tv_key'),
             'dev' => config('clients.client_dev_key'),
+        ]);
+    }
+
+    public function seedGoogleRecaptcha(): void
+    {
+        Setting::query()->firstOrCreate(['key' => 'google_recaptcha_v3_status'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'وضعیت گوگل ریکپچا ورژن ۳',
+            'options' => [true, false],
+            'value' => false,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'google_recaptcha_v3_site_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'site key گوگل ریکپچا ورژن ۳',
+            'value' => null,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'google_recaptcha_v3_secret_key'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'secret key گوگل ریکپچا ورژن ۳',
+            'value' => null,
         ]);
     }
 }
