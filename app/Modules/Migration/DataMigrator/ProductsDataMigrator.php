@@ -4,6 +4,7 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
@@ -178,6 +179,25 @@ class ProductsDataMigrator extends Command
             Faculty::query()->firstOrCreate([
                 'user_id' => $userId
             ], $mentor);
+
+            $mentorAsUser = User::find($userId);
+            if (!$mentorAsUser) {
+                return;
+            }
+            Employee::query()->updateOrCreate([
+                'user_id' => $mentorAsUser->id
+            ], [
+                'full_name' => $mentorAsUser->real_name,
+                'infos' => [
+                    'mobile' => $mentorAsUser->mobile,
+                    'gender' => $mentorAsUser->gender == 'male' ? 'm' : 'f',
+                ],
+                'position_id' => 11, // lms support
+                'status' => 'hired',
+                'contract_type' => 'part_time',
+                'salary' => 1000,
+            ]);
+
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
@@ -193,6 +213,25 @@ class ProductsDataMigrator extends Command
                     'type' => 'teacher',
                     'level' => 'senior',
                     'status' => Status::Active->value,
+                ]);
+
+                $teacherAsUser = User::find($teacher['id']);
+                if (!$teacherAsUser) {
+                    continue;
+                }
+
+                Employee::query()->updateOrCreate([
+                    'user_id' => $teacher['id']
+                ], [
+                    'full_name' => $teacherAsUser->real_name,
+                    'infos' => [
+                        'mobile' => $teacherAsUser->mobile,
+                        'gender' => $teacherAsUser->gender == 'male' ? 'm' : 'f',
+                    ],
+                    'position_id' => 9, // teacher
+                    'status' => 'hired',
+                    'contract_type' => 'part_time',
+                    'salary' => 1000,
                 ]);
             }
         }
