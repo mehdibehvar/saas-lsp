@@ -21,7 +21,7 @@
     <div class="">
         @relativeInclude('_verify-opt-section')
         @php($btnText = $isReset ? 'بازیابی' : 'ورود')
-        @if(setting('google_recaptcha_v3_status') && app()->isProduction())
+        @if(setting('google_recaptcha_v3_status'))
             {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit((isset($isReset) && $isReset ? 'reset-form' : 'login-form'), '<span>'.$btnText.'</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
 
             {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}

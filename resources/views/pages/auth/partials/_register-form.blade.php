@@ -43,7 +43,7 @@
         </div>
     @endif
 
-    @if(setting('google_recaptcha_v3_status') && app()->isProduction())
+    @if(setting('google_recaptcha_v3_status'))
         {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit('register-form', '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
 
         {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}
