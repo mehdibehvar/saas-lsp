@@ -53,5 +53,6 @@
                 async="" defer=""></script>
         <script>function submitLoginForm(){$('#login-form').trigger('submit');}</script>
         <script>function submitRegisterForm(){$('#register-form').trigger('submit');}</script>
+        <script>function submitVerificationForm(){$('#verification-form').trigger('submit');}</script>
     @endif
 @endsection
