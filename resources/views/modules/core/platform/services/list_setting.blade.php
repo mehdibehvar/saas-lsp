@@ -22,6 +22,12 @@
                     </div>
                 </div>
                 <div class="tab item">
+                    <i class="icon si-google"></i>
+                    <div class="text">
+                        <span class="title">گوگل ریکپچا</span>
+                    </div>
+                </div>
+                <div class="tab item">
                     <i class="icon si-video-library"></i>
                     <div class="text">
                         <span class="title">استریم ویدیو</span>
@@ -56,6 +62,12 @@
                 @include('components._settings_render', [
                     'module' => $module,
                     'settings' => $mailSettings
+                ])
+            </div>
+            <div class="content padding tab-content">
+                @include('components._settings_render', [
+                    'module' => $module,
+                    'settings' => $googleRecaptchaV3Setting
                 ])
             </div>
             <div class="content padding tab-content">
