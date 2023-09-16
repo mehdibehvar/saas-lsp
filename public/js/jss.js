@@ -1043,11 +1043,13 @@ const Utils = {
             ajaxForm.reset();
             let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
-                window[fnName](({"tag": tag, "response": response.responseJSON.data}));
+                window[fnName](({"tag": tag, "response": response.responseJSON.data ?? null}));
             }
-            Utils.dumpErrors(response.responseJSON.message)
-            if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
-                console.log(response.responseJSON)
+            if (response.responseJSON) {
+                Utils.dumpErrors(response.responseJSON.message)
+                if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
+                    console.log(response.responseJSON)
+                }
             }
         })
         ajaxForm.submit();
@@ -1206,7 +1208,9 @@ const Utils = {
                     toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;
                 }
-                Utils.dumpErrors(response.responseJSON.message)
+                if (response.responseJSON) {
+                    Utils.dumpErrors(response.responseJSON.message)
+                }
                 tag.removeClass('spinner-left');
             }
         })
