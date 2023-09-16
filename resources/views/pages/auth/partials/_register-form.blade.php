@@ -44,9 +44,10 @@
     @endif
 
     @if(setting('google_recaptcha_v3_status'))
-        {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit('register-form', '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
-
-        {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}
+        <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
+                data-callback="submitRegisterForm" data-sitekey="{{ config('captcha.sitekey') }}">
+            <span>ثبت نام</span><i class="si-arrow-left-r"></i>
+        </button>
     @else
         <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
     @endif
