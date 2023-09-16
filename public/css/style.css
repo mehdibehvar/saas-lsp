@@ -15896,6 +15896,12 @@ a.badge-message:hover {
   height: 34px;
   background: var(--secondary-7);
 }
+.card-wizard > * {
+  display: flex;
+}
+.card-wizard > :not(.active) {
+  display: none;
+}
 
 .tab-content:not(.active) {
   display: none !important;
