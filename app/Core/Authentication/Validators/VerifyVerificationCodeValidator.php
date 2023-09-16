@@ -4,7 +4,6 @@ namespace App\Core\Authentication\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Facades\App;
 
 class VerifyVerificationCodeValidator extends EntityValidator
 {
@@ -14,7 +13,7 @@ class VerifyVerificationCodeValidator extends EntityValidator
             'input' => 'required',
             'otp' => 'required|numeric',
             'g-recaptcha-response' => [
-                (setting('google_recaptcha_v3_status') && App::isProduction() ? 'required' : 'sometimes'),
+                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
                 'captcha',
             ],
         ];
