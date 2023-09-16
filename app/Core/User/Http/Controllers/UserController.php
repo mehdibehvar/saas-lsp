@@ -60,6 +60,9 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
+        $request->merge([
+            'mobile' => str_replace('+98', '0', $request->get('mobile'))
+        ]);
         $createUserValidator = CreateUserValidator::validateOrFail($request->all());
 
         try {
@@ -193,6 +196,9 @@ class UserController extends Controller
 
     public function updateMobileDirectly(Request $request)
     {
+        $request->merge([
+            'mobile' => str_replace('+98', '0', $request->get('mobile'))
+        ]);
         $updateMobileDirectlyValidator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));

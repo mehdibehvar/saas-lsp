@@ -1,4 +1,4 @@
-<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off"
+<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
@@ -43,5 +43,11 @@
         </div>
     @endif
 
-    <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
+    @if(setting('google_recaptcha_v3_status') && app()->isProduction())
+        {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit('register-form', '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
+
+        {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}
+    @else
+        <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
+    @endif
 </form>

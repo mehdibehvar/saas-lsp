@@ -18,12 +18,12 @@ class UserService
         return Auth::guard($guard)->user() ?? Auth::guard('sanctum')->user();
     }
 
-    public function userId($guard = null): int
+    public function userId($guard = null): ?int
     {
         if (!(auth()->check() or auth('sanctum')->check()) and !App::isProduction()) {
             return User::first()->id;
         }
-        return Auth::guard($guard)->user()->id ?? Auth::guard('sanctum')->user()->id;
+        return Auth::guard($guard)->user()->id ?? (Auth::guard('sanctum')->user()->id ?? null);
     }
 
     public function logout(): void

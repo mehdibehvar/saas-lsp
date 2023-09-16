@@ -1,6 +1,6 @@
 @php($isReset = isset($reset) && $reset)
 <form action="{{ $isReset ? route('auth.reset-password.verify') : route('auth.login') }}" method="post"
-      data-jsc="ajax-form" data-after-success="refresh"
+      data-jsc="ajax-form" data-after-success="refresh" id="{{ $isReset ? 'reset-form' : 'login-form' }}"
       class="card wizard-item card-verification">
     @csrf
     <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset-password.form') : url('') }}">
@@ -19,7 +19,17 @@
     </div>
 
     <div class="">
-        @relativeInclude('_verify-opt-section', ['btnText' => $isReset ? 'بازیابی' : 'ورود'])
+        @relativeInclude('_verify-opt-section')
+        @php($btnText = $isReset ? 'بازیابی' : 'ورود')
+        @if(setting('google_recaptcha_v3_status') && app()->isProduction())
+            {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit((isset($isReset) && $isReset ? 'reset-form' : 'login-form'), '<span>'.$btnText.'</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
+
+            {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}
+        @else
+            <button class="btn-primary w-100"><span>{{ $btnText }}</span><i class="si-arrow-left-r"></i></button>
+        @endif
+
+
         <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                 data-after-success="wizard" data-wizard=".card-verification"
                 data-ajax='{"route":"{{ route('verification.send.code') }}"}'>

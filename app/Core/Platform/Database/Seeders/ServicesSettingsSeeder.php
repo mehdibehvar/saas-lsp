@@ -305,14 +305,15 @@ class ServicesSettingsSeeder extends Seeder
             'options' => [true, false],
             'value' => false,
         ]);
-        Setting::query()->firstOrCreate(['key' => 'google_recaptcha_v3_site_key'], [
+        Setting::query()->whereIn('key', ['google_recaptcha_v3_site_key', 'google_recaptcha_v3_secret_key'])->delete();
+        Setting::query()->firstOrCreate(['key' => '_env_google_recaptcha_v3_site_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'type' => SettingType::Text,
             'title' => 'site key گوگل ریکپچا ورژن ۳',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => 'google_recaptcha_v3_secret_key'], [
+        Setting::query()->firstOrCreate(['key' => '_env_google_recaptcha_v3_secret_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'type' => SettingType::Text,

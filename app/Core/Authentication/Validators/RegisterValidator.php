@@ -4,6 +4,7 @@ namespace App\Core\Authentication\Validators;
 
 use App\Core\Authentication\Enums\AuthProviders;
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
 
 class RegisterValidator extends EntityValidator
@@ -36,7 +37,7 @@ class RegisterValidator extends EntityValidator
             ],
             'mobile' => [
                 Rule::requiredIf(fn() => in_array('mobile', $requiredRegistrationFields)),
-                'nullable', 'numeric', 'regex:/^(\+98|0)?9\d{9}$/', 'unique:users,mobile'
+                'nullable', 'numeric', 'mobile', 'unique:users,mobile'
             ],
             'password' => [
                 Rule::requiredIf(fn() => in_array('password', $requiredRegistrationFields)),
@@ -45,6 +46,10 @@ class RegisterValidator extends EntityValidator
             'sex' => [
                 Rule::requiredIf(fn() => in_array('sex', $requiredRegistrationFields)),
                 'nullable', 'in:male,female'
+            ],
+            'g-recaptcha-response' => [
+                (setting('google_recaptcha_v3_status') && App::isProduction() ? 'required' : 'sometimes'),
+                'captcha',
             ],
         ];
     }

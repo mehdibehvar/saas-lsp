@@ -53,7 +53,8 @@
                                                         <input type="hidden" name="auth_method" value="OtpBased">
                                                         <input type="hidden" name="input" value="{{ $user->mobile }}">
 
-                                                        @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->mobile])
+                                                        @relativeInclude('partials._verify-opt-section', ['userLogin' => $user->mobile])
+                                                        <button class="btn-primary w-100"><span>تایید</span><i class="si-arrow-left-r"></i></button>
                                                         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","auth_method":"OtpBased"}'>
@@ -103,7 +104,8 @@
                                                         <input type="hidden" name="auth_method" value="OtpBased">
                                                         <input type="hidden" name="input" value="{{ $user->email }}">
 
-                                                        @relativeInclude('partials._verify-opt-section', ['btnText' => 'تایید', 'userLogin' => $user->email])
+                                                        @relativeInclude('partials._verify-opt-section', ['userLogin' => $user->email])
+                                                        <button class="btn-primary w-100"><span>تایید</span><i class="si-arrow-left-r"></i></button>
                                                         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request" data-after-failed="failedSentToken"
                                                                 data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"
                                                                 data-ajax='{"route":"{{ route('verification.send.code') }}","input":"{{ $user->email }}"}'>

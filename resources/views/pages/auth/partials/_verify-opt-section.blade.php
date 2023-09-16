@@ -10,7 +10,3 @@
 </div>
 
 <input type="hidden" name="otp" value="">
-<button class="btn-primary w-100">
-    <span>{{ $btnText }}</span>
-    <i class="si-arrow-left-r"></i>
-</button>
