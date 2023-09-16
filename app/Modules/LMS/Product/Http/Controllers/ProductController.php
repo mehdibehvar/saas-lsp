@@ -424,7 +424,7 @@ class ProductController extends Controller
 
         $videosCount = sizeof($channelVideos);
         foreach ($channelVideos as $round => $video)
-            ImportProductItem::dispatch($video, $product, $parent, $videosCount - ++$round);
+            ImportProductItem::dispatch($video, $product, $parent, auth()->id(), $videosCount - ++$round);
 
         $product->stream_id = $request->get('channel_id');
         $product->save();
