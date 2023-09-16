@@ -26,7 +26,8 @@ class ImportProductItem implements ShouldQueue
         private readonly array       $video,
         private readonly Product     $product,
         private readonly ProductItem $parent,
-        private readonly int         $order = 0
+        private readonly int         $creator_id,
+        private readonly int         $order = 0,
     )
     {
         //
@@ -46,7 +47,7 @@ class ImportProductItem implements ShouldQueue
             'type' => ProductItemType::Video,
             'title' => $videoTitle,
             'order' => $this->order,
-            'creator_id' => auth()->id(),
+            'creator_id' => $this->creator_id,
             'published_at' => now(),
             'created_at' => now(),
             'updated_at' => now()
@@ -60,7 +61,7 @@ class ImportProductItem implements ShouldQueue
             'duration' => $this->video['duration'],
             'size' => $this->video['size'] ?? 0,
             'type' => AttachmentType::MAIN_VIDEO,
-            'created_by' => auth()->id(),
+            'created_by' => $this->creator_id,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
