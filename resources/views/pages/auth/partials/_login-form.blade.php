@@ -22,9 +22,10 @@
         </div>
 
         @if(setting('google_recaptcha_v3_status'))
-            {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::displaySubmit('login-form', '<span>ورود</span><i class="si-arrow-left-r"></i>', ['data-size' => 'invisible', 'class' => 'btn-primary w-100']) !!}
-
-            {!! \Anhskohbo\NoCaptcha\Facades\NoCaptcha::renderJs(config('app.locale')) !!}
+            <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
+                    data-callback="submitLoginForm" data-sitekey="{{ config('captcha.sitekey') }}">
+                <span>ورود</span><i class="si-arrow-left-r"></i>
+            </button>
         @else
             <button class="btn-primary w-100"><span>ورود</span><i class="si-arrow-left-r"></i></button>
         @endif
