@@ -374,9 +374,11 @@ $(document).ready(function ($) {
             next.focus();
         } else {
             _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
-            _this.parent().parent().parent().submit();
         }
         updateOtpInput();
+        if ($('input[name=otp]').val().length == 6) {
+            _this.parent().parent().parent().submit();
+        }
     });
 
     $(document).on('click', '.reload-coupon-code', function () {
