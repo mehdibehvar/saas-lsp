@@ -25,10 +25,11 @@ class ServicesSettingController extends Controller
         $linkShortenerSettingKeys = ['_env_link_shortener_provider', '_env_link_shortener_api_key', '_env_link_shortener_default_short_domain'];
         $sentrySettingKeys = ['_env_sentry_laravel_dsn'];
         $clientSettingKeys = ['_env_client_web_key', '_env_client_pwa_key', '_env_client_flutter_key', '_env_client_ios_key', '_env_client_android_key', '_env_client_tv_key', '_env_client_dev_key'];
+        $googleRecaptchaV3SettingKeys = ['google_recaptcha_v3_status', 'google_recaptcha_v3_site_key', 'google_recaptcha_v3_secret_key'];
 
         $settings = Setting::query()
             ->where('module', 'platform.services')
-            ->whereIn('key', array_merge($smsSettingKeys, $mailSettingKeys, $linkShortenerSettingKeys, $sentrySettingKeys, $videoStreamingSettingKeys, $clientSettingKeys))
+            ->whereIn('key', array_merge($smsSettingKeys, $mailSettingKeys, $linkShortenerSettingKeys, $sentrySettingKeys, $videoStreamingSettingKeys, $clientSettingKeys, $googleRecaptchaV3SettingKeys))
             ->get();
 
         $smsSettings = $settings->whereIn('key', $smsSettingKeys);
@@ -37,11 +38,12 @@ class ServicesSettingController extends Controller
         $linkShortenerSettings = $settings->whereIn('key', $linkShortenerSettingKeys);
         $sentrySettings = $settings->whereIn('key', $sentrySettingKeys);
         $clientSettings = $settings->whereIn('key', $clientSettingKeys);
+        $googleRecaptchaV3Setting = $settings->whereIn('key', $googleRecaptchaV3SettingKeys);
         $module = 'platform.services';
 
         return WebResponse::view(
             'modules.core.platform.services.list_setting',
-            compact('settings', 'module', 'smsSettings', 'mailSettings', 'linkShortenerSettings', 'sentrySettings', 'videoStreamingSettings', 'clientSettings')
+            compact('settings', 'module', 'smsSettings', 'mailSettings', 'linkShortenerSettings', 'sentrySettings', 'videoStreamingSettings', 'clientSettings', 'googleRecaptchaV3Setting')
         );
     }
 

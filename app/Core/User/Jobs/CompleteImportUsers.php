@@ -13,6 +13,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Hash;
+use function PHPUnit\Framework\isFalse;
 
 class CompleteImportUsers implements ShouldQueue
 {
@@ -30,12 +31,14 @@ class CompleteImportUsers implements ShouldQueue
      */
     public function handle(): void
     {
-        $user = User::query()->firstOrCreate($this->user);
-        $user->code = $user->generateCode();
-        $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
-        $user->save();
+        if (!$this->isUserExist($this->user)) {
+            $user = User::query()->firstOrCreate($this->user);
+            $user->code = $user->generateCode();
+            $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
+            $user->save();
 
-        $this->addPositionToUser($user, $this->userPosition->id);
+            $this->addPositionToUser($user, $this->userPosition->id);
+        }
     }
 
     private function addPositionToUser(User $user, string $positionId)
@@ -50,5 +53,17 @@ class CompleteImportUsers implements ShouldQueue
         ]);
 
         UserPositionUpdated::dispatch($user->id, Position::find($positionId)->roles);
+    }
+
+    private function isUserExist(array $userData): bool
+    {
+        $query = User::query();
+
+        if (!empty($userData['mobile'])) $query->orWhere('mobile', $userData['mobile']);
+        if (!empty($userData['email'])) $query->orWhere('email', $userData['email']);
+        if (!empty($userData['username'])) $query->orWhere('username', $userData['username']);
+        if (!empty($userData['national_code'])) $query->orWhere('national_code', $userData['national_code']);
+        
+        return !is_null($query->first());
     }
 }
