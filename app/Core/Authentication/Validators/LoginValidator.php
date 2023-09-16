@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Validators;
 use App\Core\Authentication\Enums\AuthProviders;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
 
 class LoginValidator extends EntityValidator
@@ -16,6 +17,10 @@ class LoginValidator extends EntityValidator
             'auth_method' => 'required|in:' . implode(',', array_column(AuthProviders::cases(), 'value')),
             'password' => [Rule::requiredIf(fn() => $this->get('auth_method') == AuthProviders::PasswordProvider->value), 'string'],
             'otp' => [Rule::requiredIf(fn() => $this->get('auth_method') == AuthProviders::OtpProvider->value), 'numeric'],
+            'g-recaptcha-response' => [
+                (setting('google_recaptcha_v3_status') && App::isProduction() ? 'required' : 'sometimes'),
+                'captcha',
+            ],
         ];
     }
 

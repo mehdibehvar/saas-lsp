@@ -3,13 +3,18 @@
 namespace App\Core\Authentication\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Support\Facades\App;
 
 class SendVerificationCodeValidator extends EntityValidator
 {
     public function rules(): array
     {
         return [
-            'input' => 'required|string'
+            'input' => 'required|string',
+//            'g-recaptcha-response' => [
+//                (setting('google_recaptcha_v3_status') && App::isProduction() ? 'required' : 'sometimes'),
+//                'captcha',
+//            ],
         ];
     }
 
