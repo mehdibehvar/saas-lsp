@@ -7,10 +7,10 @@
   --spinner-color: white;
 }
 
-.spinner, [class^=spinner-], [class*=" spinner-"], .btn-submit:disabled {
+.spinner, [class^=spinner-], [class*=" spinner-"], .btn-submit:disabled, .btn-submit[disabled] {
   position: relative !important;
 }
-.spinner:before, [class^=spinner-]:before, [class*=" spinner-"]:before, .btn-submit:disabled:before {
+.spinner:before, [class^=spinner-]:before, [class*=" spinner-"]:before, .btn-submit:disabled:before, .btn-submit[disabled]:before {
   content: "";
   box-sizing: border-box;
   position: absolute;
@@ -25,20 +25,20 @@
   border-bottom-color: var(--spinner-color);
   animation: spinner 0.45s linear infinite;
 }
-.spinner.sm, [class^=spinner-].sm, [class*=" spinner-"].sm, .btn-submit:disabled.sm {
+.spinner.sm, [class^=spinner-].sm, [class*=" spinner-"].sm, .btn-submit:disabled.sm, .btn-submit[disabled].sm {
   --spinner-size: 14px;
   --spinner-border: 2px;
   --spinner-m-t: -7px;
   --spinner-p: 42px;
   --spinner-pos: 14px;
 }
-.spinner.secondary, [class^=spinner-].secondary, [class*=" spinner-"].secondary, .btn-submit:disabled.secondary {
+.spinner.secondary, [class^=spinner-].secondary, [class*=" spinner-"].secondary, .btn-submit:disabled.secondary, .btn-submit[disabled].secondary {
   --spinner-color: var(--secondary);
 }
-.spinner.gray, [class^=spinner-].gray, [class*=" spinner-"].gray, .btn-submit:disabled.gray {
+.spinner.gray, [class^=spinner-].gray, [class*=" spinner-"].gray, .btn-submit:disabled.gray, .btn-submit[disabled].gray {
   --spinner-color: var(--secondary-50);
 }
-.spinner.success, [class^=spinner-].success, [class*=" spinner-"].success, .btn-submit:disabled.success {
+.spinner.success, [class^=spinner-].success, [class*=" spinner-"].success, .btn-submit:disabled.success, .btn-submit[disabled].success {
   --spinner-color: var(--success);
 }
 
@@ -49,11 +49,15 @@
   right: var(--spinner-pos);
 }
 
-.spinner-left, .btn-submit:disabled {
+.spinner-left, .btn-submit:disabled, .btn-submit[disabled] {
   padding-left: var(--spinner-p) !important;
 }
-.spinner-left:before, .btn-submit:disabled:before {
+.spinner-left:before, .btn-submit:disabled:before, .btn-submit[disabled]:before {
   left: var(--spinner-pos);
+}
+
+.btn-submit:disabled i, .btn-submit[disabled] i {
+  display: none;
 }
 
 @keyframes spinner {
