@@ -17,6 +17,7 @@ use App\Modules\Dashboard\View\Widgets\StaticBanner;
 use App\Modules\Dashboard\View\Widgets\SupportStats;
 use App\Modules\Dashboard\View\Widgets\SupportSummary;
 use App\Modules\Dashboard\View\Widgets\SwiperBanner;
+use App\Modules\Dashboard\View\Widgets\TeacherCourses;
 use App\Modules\Dashboard\View\Widgets\UserAndLeads;
 use App\Modules\Dashboard\View\Widgets\UserInsight;
 use Illuminate\Support\Facades\Blade;
@@ -49,6 +50,7 @@ class DashboardServiceProvider extends ServiceProvider
             'static-banner' => StaticBanner::class,
             'support-summary' => SupportSummary::class,
             'swiper-banner' => SwiperBanner::class,
+            'teacher-courses' => TeacherCourses::class,
         ]);
     }
 
