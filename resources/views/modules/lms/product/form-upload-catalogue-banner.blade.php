@@ -324,7 +324,7 @@
                                             @endif
                                         </div>
                                         <div class="col-12 d-flex">
-                                            <input type="color" style="padding: 0 !important" name="color"
+                                            <input type="text" style="padding: 0 !important" name="color"
                                                    value="{{ $product->color }}">
                                         </div>
                                     </div>
