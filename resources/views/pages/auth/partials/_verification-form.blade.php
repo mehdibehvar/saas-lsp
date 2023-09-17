@@ -30,13 +30,10 @@
             <button class="btn-primary w-100"><span>{{ $btnText }}</span><i class="si-arrow-left-r"></i></button>
         @endif
 
-        <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
-                data-after-success="wizard" data-wizard=".card-verification"
-                data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
-            <span>ارسال مجدد (</span>
-            <span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
-            <span>)</span>
-        </button>
+        @relativeInclude('_send-verification-code-btn', [
+            'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
+            'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
+        ])
     </div>
 
 </form>
