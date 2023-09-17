@@ -11,7 +11,7 @@ class UpdatePasswordValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'current_password' => 'required',
+//            'current_password' => 'required',
             'password' => 'required|confirmed|min:6',
         ];
     }
@@ -19,12 +19,12 @@ class UpdatePasswordValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        $currentUser = UserService::user();
-        if (!Hash::check($this->requestData['current_password'], $currentUser->password)) {
-            $this->setError('رمزعبور فعلی نادرست میباشد');
-
-            return true;
-        }
+//        $currentUser = UserService::user();
+//        if (!Hash::check($this->requestData['current_password'], $currentUser->password)) {
+//            $this->setError('رمزعبور فعلی نادرست میباشد');
+//
+//            return true;
+//        }
 
         return false;
     }
