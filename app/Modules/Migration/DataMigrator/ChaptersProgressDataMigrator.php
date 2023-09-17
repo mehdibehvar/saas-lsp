@@ -118,6 +118,7 @@ class ChaptersProgressDataMigrator extends Command
                 ->where('enrollment_id', $enrollment->id)
                 ->where('user_id', $user->id)
                 ->whereIn('product_item_id', $itemsIds)
+                ->whereNotNull('completed_at')
                 ->count();
 
             EnrollmentLog::query()
