@@ -14,6 +14,7 @@ class RegisterValidator extends EntityValidator
     {
         $passwordRegex = $this->getRegex();
         $requiredRegistrationFields = get_required_registration_fields();
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
 
         return [
             'auth_method' => 'required|in:' . implode(',', array_column(AuthProviders::cases(), 'value')),
@@ -47,8 +48,8 @@ class RegisterValidator extends EntityValidator
                 'nullable', 'in:male,female'
             ],
             'g-recaptcha-response' => [
-                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
-                'captcha',
+                ($recaptchaStatus ? 'required' : 'sometimes'),
+                ($recaptchaStatus ? 'captcha' : null),
             ],
         ];
     }
