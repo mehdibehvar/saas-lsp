@@ -49,6 +49,9 @@ class AuthController
 
     public function register(Request $request)
     {
+        $request->merge([
+            'mobile' => str_replace('+98', '0', $request->get('mobile'))
+        ]);
         $validator = RegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);

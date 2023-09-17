@@ -42,6 +42,6 @@ class VerificationCodeNotification extends Notification
             ->from(config('mail.from.address'), config('mail.from.name'))
             ->subject('Verification code')
             ->line('Otp notification')
-            ->line('code: ' . $this->otp->code);
+            ->line("<p>code: <strong>{$this->otp->code}</strong></p>");
     }
 }

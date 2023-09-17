@@ -1,7 +1,7 @@
 <?php
 
 use App\Core\Authentication\Http\Controllers\AuthController;
-use App\Core\Authentication\Http\Controllers\PasswordRestController;
+use App\Core\Authentication\Http\Controllers\PasswordResetController;
 use App\Core\Authentication\Http\Controllers\UserInformationController;
 use App\Core\Authentication\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
@@ -41,19 +41,19 @@ Route::name('verification.')->group(function () {
 });
 
 Route::name('auth.')->group(function () {
-    Route::get('reset-password', [PasswordRestController::class, 'requestForm'])
+    Route::get('reset-password', [PasswordResetController::class, 'requestForm'])
         ->name('reset-password.request')
         ->middleware('guest');
 
-    Route::post('reset-password/verify', [PasswordRestController::class, 'verifyRequest'])
+    Route::post('reset-password/verify', [PasswordResetController::class, 'verifyRequest'])
         ->name('reset-password.verify')
         ->middleware('guest');
 
-    Route::get('reset-password/form', [PasswordRestController::class, 'resetForm'])
+    Route::get('reset-password/form', [PasswordResetController::class, 'resetForm'])
         ->name('reset-password.form')
         ->middleware('auth');
 
-    Route::post('reset-password', [PasswordRestController::class, 'reset'])
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])
         ->name('reset-password')
         ->middleware('auth');
 });

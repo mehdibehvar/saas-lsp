@@ -128,6 +128,8 @@ return [
     */
 
     'custom' => [
+        'g-recaptcha-response.required' => 'احراز هویت شما به درستی انجام نشده است.',
+        'g-recaptcha-response.captcha' => 'احراز هویت شما به درستی انجام نشده است.',
     ],
 
     /*

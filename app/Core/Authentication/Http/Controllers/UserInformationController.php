@@ -13,6 +13,9 @@ class UserInformationController
 {
     public function mobileUpdate(Request $request)
     {
+        $request->merge([
+            'mobile' => str_replace('+98', '0', $request->get('mobile'))
+        ]);
         $validator = MobileUpdateValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);

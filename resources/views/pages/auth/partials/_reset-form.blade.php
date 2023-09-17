@@ -1,4 +1,4 @@
-<form class="card card-reset wizard-item active" action="{{ route('verification.send.code') }}"
+<form class="card card-reset wizard-item active" action="{{ route('verification.send.code') }}" id="reset-form"
       method="post" data-jsc="ajax-form" data-after-success="wizard" data-wizard=".card-verification">
     @csrf
     <input type="hidden" name="auth_method" value="OtpBased">
@@ -14,6 +14,13 @@
             </div>
         </div>
 
-        <button class="btn-primary w-100"><span>بازیابی</span><i class="si-arrow-left-r"></i></button>
+        @if(setting('google_recaptcha_v3_status'))
+            <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
+                    data-callback="submitResetForm" data-sitekey="{{ config('captcha.sitekey') }}">
+                <span>بازیابی</span><i class="si-arrow-left-r"></i>
+            </button>
+        @else
+            <button class="btn-primary w-100"><span>بازیابی</span><i class="si-arrow-left-r"></i></button>
+        @endif
     </div>
 </form>

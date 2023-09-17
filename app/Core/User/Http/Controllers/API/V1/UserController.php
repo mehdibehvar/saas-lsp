@@ -213,6 +213,9 @@ class UserController extends Controller
 
     public function sendOtpForMobileNumber(Request $request)
     {
+        $request->merge([
+            'mobile' => str_replace('+98', '0', $request->get('mobile'))
+        ]);
         $updateMobileNumberValidator = UpdateMobileNumberValidator::fromRequest($request->all());
         if ($updateMobileNumberValidator->hasErrors()) {
             return JsonResponse::unprocessableEntity($updateMobileNumberValidator->errorsForApi()[0]);

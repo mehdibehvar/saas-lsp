@@ -38,14 +38,5 @@
     </div>
 @endsection
 @section('footer')
-    <style>
-        .card-wizard > * {
-            display: flex;
-        }
-
-        .card-wizard > :not(.active) {
-            display: none;
-        }
-    </style>
     @include('Script::auth')
 @endsection

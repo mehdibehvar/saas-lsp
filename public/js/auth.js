@@ -29,6 +29,9 @@ $(document).on('click', '.item.left', function () {
 
 $(document).ready(function () {
     updateInputs($('.card-auth input[name=input]').val());
+
+    // Reset
+    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
 });
 
 $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=input]', function () {
@@ -37,34 +40,6 @@ $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=in
 
 $(document).on('change', '.card-auth input[name=input], .card-reset input[name=input]', function () {
     updateInputs($(this).val());
-});
-
-function updateInputs(input) {
-    $('.card-verification input[name=input]').val(input);
-    $('.card-login input[name=input]').val(input);
-    $('.user-login').text(input);
-
-    $('button.send-code').each(function (i, elm) {
-        let _verificationBtn = $(elm),
-            dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
-
-        dataTag.input = input;
-        _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
-    });
-}
-
-function addInputValue(data) {
-    let _this = data.tag,
-        dataTag = JSON.parse(_this.attr('data-ajax')),
-        input = $('input[name=input]').val();
-
-    dataTag.input = input;
-    _this.attr('data-ajax', JSON.stringify(dataTag));
-}
-
-// Reset
-$(document).ready(function () {
-    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
 });
 
 $(document).on('keyup', '.card-reset input[name=input]', function () {
@@ -99,6 +74,29 @@ $(document).on('click', '.input-edit', function () {
     group.find('button[type=submit]').removeClass('d-none');
     group.find('button[type=button]').addClass('d-none');
 });
+
+function updateInputs(input) {
+    $('.card-verification input[name=input]').val(input);
+    $('.card-login input[name=input]').val(input);
+    $('.user-login').text(input);
+
+    $('button.send-code').each(function (i, elm) {
+        let _verificationBtn = $(elm),
+            dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
+
+        dataTag.input = input;
+        _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
+    });
+}
+
+function addInputValue(data) {
+    let _this = data.tag,
+        dataTag = JSON.parse(_this.attr('data-ajax')),
+        input = $('input[name=input]').val();
+
+    dataTag.input = input;
+    _this.attr('data-ajax', JSON.stringify(dataTag));
+}
 
 function onChangeInputUpdate(_this) {
     _this.parent().parent().parent().find('input[type=hidden][name=input]').val(_this.val())
@@ -155,3 +153,20 @@ function resendVerificationCode(data) {
 
     _this.find('[data-jsc=countdown]').text(120);
 }
+
+function submitLoginForm() {
+    $('#login-form').trigger('submit');
+}
+
+function submitRegisterForm() {
+    $('#register-form').trigger('submit');
+}
+
+function submitVerificationForm() {
+    $('#verification-form').trigger('submit');
+}
+
+function sendVerificationCode(){
+    $($('button.send-code')[0]).data('data-jsc', 'ajax-request').trigger('click');
+}
+

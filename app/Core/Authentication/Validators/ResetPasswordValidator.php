@@ -12,9 +12,7 @@ class ResetPasswordValidator extends EntityValidator
     {
         $passwordRegex = $this->getRegex();
 
-        return [
-            'password' => 'required', "regex:/$passwordRegex/", 'confirmed',
-        ];
+        return ['password' => 'required', "regex:/$passwordRegex/", 'confirmed'];
     }
 
     public function messages(): array

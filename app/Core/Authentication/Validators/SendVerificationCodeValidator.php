@@ -9,7 +9,11 @@ class SendVerificationCodeValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'input' => 'required|string'
+            'input' => 'required|string',
+//            'g-recaptcha-response' => [
+//                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
+//                'captcha',
+//            ],
         ];
     }
 
@@ -23,5 +27,12 @@ class SendVerificationCodeValidator extends EntityValidator
         }
 
         return false;
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label(),
+        ];
     }
 }

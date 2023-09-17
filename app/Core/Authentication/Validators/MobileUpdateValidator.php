@@ -12,11 +12,7 @@ class MobileUpdateValidator extends EntityValidator
         $user = UserService::user();
 
         return [
-            'input' => [
-                'required',
-                'regex:/^(\+98|0)?9\d{9}$/',
-                'unique:users,mobile,' . $user->id,
-            ]
+            'input' => ['required', 'mobile', 'unique:users,mobile,' . $user->id]
         ];
     }
 

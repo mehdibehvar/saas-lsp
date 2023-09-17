@@ -15825,7 +15825,7 @@ a.badge-message:hover {
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  gap: var(--base-gutter);
+  gap: calc(var(--base-gutter) * 1.5);
 }
 .card-enrollment > .header .icon {
   width: 60px;
@@ -15895,6 +15895,16 @@ a.badge-message:hover {
   width: 1px;
   height: 34px;
   background: var(--secondary-7);
+}
+.card-enrollment.success {
+  background: var(--success-5);
+  border-color: var(--success-20);
+}
+.card-wizard > * {
+  display: flex;
+}
+.card-wizard > :not(.active) {
+  display: none;
 }
 
 .tab-content:not(.active) {

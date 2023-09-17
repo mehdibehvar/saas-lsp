@@ -42,6 +42,53 @@
                 <x-dynamic-component :component="$widget"/>
             @endforeach
 
+            <section>
+                <div class="header p-0 card-info sticky-header">
+                    <div class="item active">
+                        <span class="title">دوره‌های مدرس</span>
+                    </div>
+                </div>
+                <div class="padding-x padding-bottom">
+                    <div class="table-responsive">
+                        <table class="text-center hover-focus header-sm">
+                            <thead>
+                            <tr>
+                                <th class="text-end">دوره</th>
+                                <th style="width: 140px">ویرایش</th>
+                                <th style="width: 140px">مشاهده</th>
+                                <th style="width: 140px">لندینگ</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @for($i=0;$i<=4;$i++)
+                                <tr>
+                                    <td class="text-end">{{ FAKER('course') }}</td>
+                                    <td>
+                                        <a href="" class="btn-light-primary sm">
+                                            <i class="si-edit-3-r"></i>
+                                            ویرایش جلسات
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a href="" class="btn-light-primary sm">
+                                            <i class="si-tv-r"></i>
+                                            مشاهده
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a href="" class="btn-light-primary sm">
+                                            <i class="si-monitor-r"></i>
+                                            لندینگ دوره
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endfor
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             @if(auth()->user()->hasPosition('platform_owner'))
                 <div class="card-add-section justify-content-center py-5"
                      data-jsc="modal#widget-manager">
