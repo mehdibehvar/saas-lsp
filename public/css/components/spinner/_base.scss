@@ -6,7 +6,7 @@
     --spinner-size: 24px;
     --spinner-color: white;
 }
-.spinner, [class^="spinner-"], [class*=" spinner-"]{
+.spinner, [class^="spinner-"], [class*=" spinner-"], .btn-submit:disabled{
     position: relative !important;
     &:before {
         content: '';
@@ -47,7 +47,7 @@
             right: var(--spinner-pos);
         }
     }
-    &-left {
+    &-left, .btn-submit:disabled {
         padding-left: var(--spinner-p) !important;
         &:before {
             left: var(--spinner-pos);
