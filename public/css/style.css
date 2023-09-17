@@ -238,8 +238,8 @@ progress {
   display: none !important;
 }
 
-disabled,
-[disabled] {
+disabled:not(.btn-submit),
+[disabled]:not(.btn-submit) {
   color: var(--secondary-70) !important;
   border: 1px solid var(--secondary-10) !important;
   background: var(--secondary-5) !important;
@@ -17904,10 +17904,10 @@ table.fix-x, .table-responsive-all.fix-x {
   --spinner-color: white;
 }
 
-.spinner, [class^=spinner-], [class*=" spinner-"] {
+.spinner, [class^=spinner-], [class*=" spinner-"], .btn-submit:disabled, .btn-submit[disabled] {
   position: relative !important;
 }
-.spinner:before, [class^=spinner-]:before, [class*=" spinner-"]:before {
+.spinner:before, [class^=spinner-]:before, [class*=" spinner-"]:before, .btn-submit:disabled:before, .btn-submit[disabled]:before {
   content: "";
   box-sizing: border-box;
   position: absolute;
@@ -17922,20 +17922,20 @@ table.fix-x, .table-responsive-all.fix-x {
   border-bottom-color: var(--spinner-color);
   animation: spinner 0.45s linear infinite;
 }
-.spinner.sm, [class^=spinner-].sm, [class*=" spinner-"].sm {
+.spinner.sm, [class^=spinner-].sm, [class*=" spinner-"].sm, .btn-submit:disabled.sm, .btn-submit[disabled].sm {
   --spinner-size: 14px;
   --spinner-border: 2px;
   --spinner-m-t: -7px;
   --spinner-p: 42px;
   --spinner-pos: 14px;
 }
-.spinner.secondary, [class^=spinner-].secondary, [class*=" spinner-"].secondary {
+.spinner.secondary, [class^=spinner-].secondary, [class*=" spinner-"].secondary, .btn-submit:disabled.secondary, .btn-submit[disabled].secondary {
   --spinner-color: var(--secondary);
 }
-.spinner.gray, [class^=spinner-].gray, [class*=" spinner-"].gray {
+.spinner.gray, [class^=spinner-].gray, [class*=" spinner-"].gray, .btn-submit:disabled.gray, .btn-submit[disabled].gray {
   --spinner-color: var(--secondary-50);
 }
-.spinner.success, [class^=spinner-].success, [class*=" spinner-"].success {
+.spinner.success, [class^=spinner-].success, [class*=" spinner-"].success, .btn-submit:disabled.success, .btn-submit[disabled].success {
   --spinner-color: var(--success);
 }
 
@@ -17945,11 +17945,16 @@ table.fix-x, .table-responsive-all.fix-x {
 .spinner-right:before {
   right: var(--spinner-pos);
 }
-.spinner-left {
+
+.spinner-left, .btn-submit:disabled, .btn-submit[disabled] {
   padding-left: var(--spinner-p) !important;
 }
-.spinner-left:before {
+.spinner-left:before, .btn-submit:disabled:before, .btn-submit[disabled]:before {
   left: var(--spinner-pos);
+}
+
+.btn-submit:disabled i, .btn-submit[disabled] i {
+  display: none;
 }
 
 @keyframes spinner {
