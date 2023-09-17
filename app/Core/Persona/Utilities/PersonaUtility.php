@@ -66,7 +66,7 @@ class PersonaUtility
 
             $userAnswers->personaAnswers[$questionId]["options"] = $answer;
         }
-        $userAnswers->personaUpdatedAt = now()->format('Y-m-d h:i:s');
+        $userAnswers->personaUpdatedAt = now()->format('Y-m-d H:i:s');
 
         return $userAnswers;
     }
@@ -87,7 +87,7 @@ class PersonaUtility
     public static function updatePersonaMatch(User $user, int $matchPercent, int $personaId)
     {
         $user->persona_match->personaMatch[$personaId] = $matchPercent;
-        $user->persona_match->personaMatchedAt = now()->format('Y-m-d h:i:s');
+        $user->persona_match->personaMatchedAt = now()->format('Y-m-d H:i:s');
         $user->save();
     }
 }

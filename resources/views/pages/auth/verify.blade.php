@@ -21,11 +21,11 @@
 
                                     @php($verificationFields = get_verification_fields())
                                     @if(in_array('mobile', $verificationFields))
-                                        @relativeInclude('partials._verify-email')
+                                        @relativeInclude('partials._verify-mobile')
                                     @endif
 
                                     @if(in_array('email', $verificationFields))
-                                        @relativeInclude('partials._verify-mobile')
+                                        @relativeInclude('partials._verify-email')
                                     @endif
 
                                 </div>

@@ -63,7 +63,7 @@
         <div class="input-group">
             <label for="expires_at">انقضا</label>
             <input type="text" name="expires_at" class="datepicker-end ltr"
-                   value="{{ $coupon->expires_at ?? now()->addDays(3)->format('Y-m-d h:i:s') }}">
+                   value="{{ $coupon->expires_at ?? now()->addDays(3)->format('Y-m-d H:i:s') }}">
         </div>
     </div>
 

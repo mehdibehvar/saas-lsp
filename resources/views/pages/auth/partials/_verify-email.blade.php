@@ -22,7 +22,7 @@
         </div>
     </form>
     @if(!$user->emailVerified())
-        <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none"
+        <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none" id="email-form"
               method="post" data-jsc="ajax-form" data-after-success="closure" data-fn="verifyAction">
             @csrf
 
@@ -31,7 +31,7 @@
                 <input type="hidden" name="input" value="{{ $user->email }}">
 
                 @relativeInclude('_verify-opt-section', ['userLogin' => $user->email])
-                <button class="btn-primary w-100"><span>تایید</span><i class="si-arrow-left-r"></i></button>
+                @relativeInclude('_submit-btn', ['content' => '<span>تایید</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitEmailForm'])
                 @relativeInclude('_send-verification-code-btn', [
                     'text' => '<span>ارسال مجدد (</span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span><span>ثانیه</span><span>)</span>',
                     'attributes' => 'data-after-failed="failedSentToken" data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"'
