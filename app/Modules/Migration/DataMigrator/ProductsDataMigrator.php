@@ -174,7 +174,9 @@ class ProductsDataMigrator extends Command
     public function persistMentorToFaculty($mentor)
     {
         $userId = $mentor['user_id'];
+        $mentorId = $mentor['id'];
         unset($mentor['user_id']);
+        unset($mentor['id']);
         try {
             Faculty::query()->firstOrCreate([
                 'user_id' => $userId
@@ -221,7 +223,7 @@ class ProductsDataMigrator extends Command
                 }
 
                 Employee::query()->updateOrCreate([
-                    'user_id' => $teacher['id']
+                    'user_id' => $teacherAsUser->id,
                 ], [
                     'full_name' => $teacherAsUser->real_name,
                     'infos' => [
