@@ -60,7 +60,7 @@ class UserDataMigrator extends Command
             'email' => $user->user_email,
             'code' => User::generateCodeWithId($user->ID),
             'display_name' => $user->display_name,
-            'password' => md5($user->user_pass),
+            'password' => null,
             'real_name' => sprintf("%s %s", $userMeta->where('meta_key', 'first_name')->first()?->meta_value ?? '', $userMeta->where('meta_key', 'last_name')->first()?->meta_value ?? ''),
             'mobile' => $userMeta->where('meta_key', 'u_mobile')->first()?->meta_value ?? null,
             'created_at' => Carbon::parse($user->user_registered),
