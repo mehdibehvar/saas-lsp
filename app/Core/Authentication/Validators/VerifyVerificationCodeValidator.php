@@ -12,6 +12,10 @@ class VerifyVerificationCodeValidator extends EntityValidator
         return [
             'input' => 'required',
             'otp' => 'required|numeric',
+            'g-recaptcha-response' => [
+                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
+                'captcha',
+            ],
         ];
     }
 
@@ -31,5 +35,12 @@ class VerifyVerificationCodeValidator extends EntityValidator
         }
 
         return false;
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label(),
+        ];
     }
 }

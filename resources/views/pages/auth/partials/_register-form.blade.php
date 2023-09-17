@@ -1,4 +1,4 @@
-<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off"
+<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
@@ -43,5 +43,12 @@
         </div>
     @endif
 
-    <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
+    @if(setting('google_recaptcha_v3_status'))
+        <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
+                data-callback="submitRegisterForm" data-sitekey="{{ config('captcha.sitekey') }}">
+            <span>ثبت نام</span><i class="si-arrow-left-r"></i>
+        </button>
+    @else
+        <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
+    @endif
 </form>
