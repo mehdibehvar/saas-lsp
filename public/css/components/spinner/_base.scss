@@ -40,18 +40,16 @@
         --spinner-color: var(--success);
     }
 }
-.spinner{
-    &-right {
-        padding-right: var(--spinner-p) !important;
-        &:before {
-            right: var(--spinner-pos);
-        }
+.spinner-right {
+    padding-right: var(--spinner-p) !important;
+    &:before {
+        right: var(--spinner-pos);
     }
-    &-left, .btn-submit:disabled {
-        padding-left: var(--spinner-p) !important;
-        &:before {
-            left: var(--spinner-pos);
-        }
+}
+.spinner-left, .btn-submit:disabled{
+    padding-left: var(--spinner-p) !important;
+    &:before {
+        left: var(--spinner-pos);
     }
 }
 

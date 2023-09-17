@@ -17945,10 +17945,11 @@ table.fix-x, .table-responsive-all.fix-x {
 .spinner-right:before {
   right: var(--spinner-pos);
 }
-.spinner-left, .spinner .btn-submit:disabled {
+
+.spinner-left, .btn-submit:disabled {
   padding-left: var(--spinner-p) !important;
 }
-.spinner-left:before, .spinner .btn-submit:disabled:before {
+.spinner-left:before, .btn-submit:disabled:before {
   left: var(--spinner-pos);
 }
 
