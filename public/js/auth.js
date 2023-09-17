@@ -1,8 +1,16 @@
 // Global
 $(document).on('click', '.wizard-cta', function () {
-    let wizard = $(this).attr("data-wizard");
+    let _this = $(this),
+        wizard = _this.attr("data-wizard"),
+        required = _this.parent().parent().find('.required-field');
 
-    $(this).closest('.wizard-item').hide().fadeOut();
+    if (required.length > 0 && required.val() === '') {
+        let label = required.parent().find('label').text();
+        toast('فیلد ' + label + ' وارد نشده است.', 'danger');
+        return;
+    }
+
+    _this.closest('.wizard-item').hide().fadeOut();
     $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
 });
 
@@ -177,6 +185,15 @@ function submitVerificationForm() {
 }
 
 function submitResetForm() {
+    let form = $('#reset-form'),
+        input = form.find('input[name=input]'),
+        label = form.find('label').text();
+
+    if (input.length > 0 && input.val() === '') {
+        toast('فیلد ' + label + ' وارد نشده است.', 'danger');
+        return;
+    }
+
     $('#reset-form').trigger('submit');
 }
 
