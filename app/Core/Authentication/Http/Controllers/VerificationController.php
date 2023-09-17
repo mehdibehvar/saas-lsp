@@ -30,8 +30,8 @@ class VerificationController
         }
 
         $otp = TemporaryCode::new($input, UserService::userId());
-        Notification::route($otp->type->channel(), $input)
-            ->notify(new VerificationCodeNotification($otp));
+//        Notification::route($otp->type->channel(), $input)
+//            ->notify(new VerificationCodeNotification($otp));
 
         return JsonResponse::success('کد احراز هویت ارسال شد.');
     }

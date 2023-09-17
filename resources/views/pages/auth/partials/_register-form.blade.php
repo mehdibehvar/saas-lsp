@@ -15,7 +15,8 @@
         @endif
         <div class="inputs">
             <div class="input lg">
-                <input type="{{ $field == 'email' ? 'email' : 'text' }}" class="{{ in_array($field, ['email', 'mobile']) ? 'ltr' : '' }}"
+                <input type="{{ $field == 'email' ? 'email' : 'text' }}"
+                       class="{{ in_array($field, ['email', 'mobile']) ? 'ltr' : '' }} {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}"
                        name="{{ $field }}" autocomplete="new">
                 <label>{{ $availableRegistrationFields[$field] ?? $field }}</label>
             </div>
@@ -31,24 +32,19 @@
     @if(in_array('password', $registrationFields))
         <div class="inputs">
             <div class="input lg">
-                <input type="password" name="password" class="ltr" autocomplete="new-password">
+                <input type="password" name="password" class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}"
+                       autocomplete="new-password">
                 <label>رمز عبور</label>
             </div>
         </div>
         <div class="inputs">
             <div class="input lg">
-                <input type="password" name="password_confirmation" class="ltr" autocomplete="new-password">
+                <input type="password" name="password_confirmation" class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}"
+                       autocomplete="new-password">
                 <label>تکرار رمز عبور</label>
             </div>
         </div>
     @endif
 
-    @if(setting('google_recaptcha_v3_status'))
-        <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
-                data-callback="submitRegisterForm" data-sitekey="{{ config('captcha.sitekey') }}">
-            <span>ثبت نام</span><i class="si-arrow-left-r"></i>
-        </button>
-    @else
-        <button class="btn-primary w-100"><span>ثبت نام</span><i class="si-arrow-left-r"></i></button>
-    @endif
+    @relativeInclude('_submit-btn', ['content' => '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm'])
 </form>

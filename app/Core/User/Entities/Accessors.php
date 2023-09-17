@@ -20,7 +20,7 @@ class Accessors
 
     public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
     {
-        $this->user->meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
+        $this->user->meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d H:i:s');
     }
 
     public function setMobileVerifiedAttribute(bool $verified)

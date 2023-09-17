@@ -60,9 +60,12 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
-        $request->merge([
-            'mobile' => str_replace('+98', '0', $request->get('mobile'))
-        ]);
+        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $createUserValidator = CreateUserValidator::validateOrFail($request->all());
 
         try {
@@ -196,9 +199,12 @@ class UserController extends Controller
 
     public function updateMobileDirectly(Request $request)
     {
-        $request->merge([
-            'mobile' => str_replace('+98', '0', $request->get('mobile'))
-        ]);
+        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $updateMobileDirectlyValidator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));

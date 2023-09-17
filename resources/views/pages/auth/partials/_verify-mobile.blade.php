@@ -21,7 +21,7 @@
         </div>
     </form>
     @if(!$user->mobileVerified())
-        <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none"
+        <form action="{{ route('verification.fields.verify') }}" class="verify mt-3 d-none" id="mobile-form"
               method="post" data-jsc="ajax-form" data-after-success="closure" data-fn="verifyAction">
             @csrf
 
@@ -30,7 +30,7 @@
                 <input type="hidden" name="input" value="{{ $user->mobile }}">
 
                 @relativeInclude('_verify-opt-section', ['userLogin' => $user->mobile])
-                <button class="btn-primary w-100"><span>تایید</span><i class="si-arrow-left-r"></i></button>
+                @relativeInclude('_submit-btn', ['content' => '<span>تایید</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitMobileForm'])
                 @relativeInclude('_send-verification-code-btn', [
                     'text' => '<span>ارسال مجدد (</span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span><span>ثانیه</span><span>)</span>',
                     'attributes' => 'data-after-failed="failedSentToken" data-after-success="closure" data-fn="resendVerificationCode" data-before-send="addInputValue"'

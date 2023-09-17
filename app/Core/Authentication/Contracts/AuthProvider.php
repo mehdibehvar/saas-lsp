@@ -7,7 +7,7 @@ use App\Core\Authentication\Service\AuthStore;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Exception;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 abstract class AuthProvider
 {
@@ -24,10 +24,11 @@ abstract class AuthProvider
             $user = User::new($data);
             $user->assignDefaultPosition();
             $token = $user->createToken(config('sanctum.token_name'));
-            Auth::loginUsingId($user->id, true);
+            UserService::loginUsingId($user->id, true);
             $this->store->store($token);
             $user->setRelation('plainTextToken', $token->plainTextToken);
         }catch (Exception $e) {
+            Log::error($e->getMessage());
             throw AuthExceptions::registeredFailed();
         }
 

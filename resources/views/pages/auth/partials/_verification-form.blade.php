@@ -21,15 +21,7 @@
     <div class="">
         @relativeInclude('_verify-opt-section')
         @php($btnText = $isReset ? 'بازیابی' : 'ورود')
-        @if(setting('google_recaptcha_v3_status'))
-            <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
-                    data-callback="submitVerificationForm" data-sitekey="{{ config('captcha.sitekey') }}">
-                <span>{{ $btnText }}</span><i class="si-arrow-left-r"></i>
-            </button>
-        @else
-            <button class="btn-primary w-100"><span>{{ $btnText }}</span><i class="si-arrow-left-r"></i></button>
-        @endif
-
+        @relativeInclude('_submit-btn', ['content' => '<span>'.$btnText.'</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm'])
         @relativeInclude('_send-verification-code-btn', [
             'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
             'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'

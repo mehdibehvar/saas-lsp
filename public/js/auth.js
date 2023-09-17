@@ -75,6 +75,16 @@ $(document).on('click', '.input-edit', function () {
     group.find('button[type=button]').addClass('d-none');
 });
 
+$(document).on('keydown', '.recaptcha-submit', function (e) {
+    console.log()
+    if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        $(this).parent().parent().parent().parent().find('.g-recaptcha').trigger('click');
+
+        return false;
+    }
+});
+
 function updateInputs(input) {
     $('.card-verification input[name=input]').val(input);
     $('.card-login input[name=input]').val(input);
@@ -166,7 +176,29 @@ function submitVerificationForm() {
     $('#verification-form').trigger('submit');
 }
 
-function sendVerificationCode(){
-    $($('button.send-code')[0]).data('data-jsc', 'ajax-request').trigger('click');
+function submitResetForm() {
+    $('#reset-form').trigger('submit');
 }
 
+function submitEmailForm() {
+    $('#email-form').trigger('submit');
+}
+
+function submitMobileForm() {
+    $('#mobile-form').trigger('submit');
+}
+
+function sendVerificationCode(elm){
+    let _this = $(elm),
+        siteKey = _this.data('sitekey'),
+        data = JSON.parse(_this.attr('data-ajax'))
+
+    grecaptcha.ready(function() {
+        grecaptcha.execute(siteKey, {action: 'submit'}).then(function(token) {
+            data['g-recaptcha-response'] = token;
+            _this.attr('data-ajax', JSON.stringify(data));
+            _this.removeAttr('onclick');
+            _this.attr('data-jsc', 'ajax-request').trigger('click');
+        });
+    });
+}

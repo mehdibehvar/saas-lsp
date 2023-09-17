@@ -13,9 +13,12 @@ class UserInformationController
 {
     public function mobileUpdate(Request $request)
     {
-        $request->merge([
-            'mobile' => str_replace('+98', '0', $request->get('mobile'))
-        ]);
+        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $validator = MobileUpdateValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
