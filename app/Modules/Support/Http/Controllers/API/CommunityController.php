@@ -107,7 +107,7 @@ class CommunityController extends Controller
 
         } elseif (CommunityTopicOrder::NoReplies->value == $request->get('filter_by')) {
             $topics = $topics
-                ->where('reply_count', 0)
+                ->where('reply_count', '=', 0)
                 ->orderByDesc('created_at')
                 ->paginate(($request->get('per_page') ?? config('pagination.default_per_page')), ['*'], 'page', $request->get('page'));
         } else {
