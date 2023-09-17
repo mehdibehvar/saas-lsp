@@ -39,11 +39,4 @@
 @endsection
 @section('footer')
     @include('Script::auth')
-    @if(setting('google_recaptcha_v3_status'))
-        <script src="https://www.google.com/recaptcha/api.js?hl={{ config('app.locale') }}"
-                async="" defer=""></script>
-        <script>function submitLoginForm(){$('#login-form').trigger('submit');}</script>
-        <script>function submitRegisterForm(){$('#register-form').trigger('submit');}</script>
-        <script>function submitVerificationForm(){$('#verification-form').trigger('submit');}</script>
-    @endif
 @endsection
