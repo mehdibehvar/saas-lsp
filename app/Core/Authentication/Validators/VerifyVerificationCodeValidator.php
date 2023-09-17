@@ -9,12 +9,14 @@ class VerifyVerificationCodeValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
+
         return [
             'input' => 'required',
             'otp' => 'required|numeric',
             'g-recaptcha-response' => [
-                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
-                'captcha',
+                ($recaptchaStatus ? 'required' : 'sometimes'),
+                ($recaptchaStatus ? 'captcha' : null),
             ],
         ];
     }

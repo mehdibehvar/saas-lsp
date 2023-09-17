@@ -101,10 +101,9 @@ class CommunityRichCollector extends RichCollector
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
 
         } elseif (CommunityTopicOrder::NoReplies->value == $data['filter_by']) {
-            $topics = $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
-                ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
-                ->orderBy('topic_replies_count')
-                ->groupBy('support_topics.id')
+            $topics = $topics
+                ->where('reply_count',0)
+                ->orderByDesc('created_at')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } else {
             $topics = $topics

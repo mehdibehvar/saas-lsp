@@ -200,8 +200,8 @@ progress {
 [hidden] {
   display: none !important;
 }
-disabled,
-[disabled]{
+disabled:not(.btn-submit),
+[disabled]:not(.btn-submit){
     color: var(--secondary-70) !important;
     border: 1px solid var(--secondary-10) !important;
     background: var(--secondary-5) !important;

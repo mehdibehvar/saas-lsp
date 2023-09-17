@@ -6,7 +6,7 @@
     --spinner-size: 24px;
     --spinner-color: white;
 }
-.spinner, [class^="spinner-"], [class*=" spinner-"]{
+.spinner, [class^="spinner-"], [class*=" spinner-"], .btn-submit:disabled, .btn-submit[disabled]{
     position: relative !important;
     &:before {
         content: '';
@@ -40,21 +40,23 @@
         --spinner-color: var(--success);
     }
 }
-.spinner{
-    &-right {
-        padding-right: var(--spinner-p) !important;
-        &:before {
-            right: var(--spinner-pos);
-        }
-    }
-    &-left {
-        padding-left: var(--spinner-p) !important;
-        &:before {
-            left: var(--spinner-pos);
-        }
+.spinner-right {
+    padding-right: var(--spinner-p) !important;
+    &:before {
+        right: var(--spinner-pos);
     }
 }
-
+.spinner-left, .btn-submit:disabled, .btn-submit[disabled]{
+    padding-left: var(--spinner-p) !important;
+    &:before {
+        left: var(--spinner-pos);
+    }
+}
+.btn-submit:disabled, .btn-submit[disabled]{
+    i{
+        display: none;
+    }
+}
 @keyframes spinner {
     to {
         transform: rotate(360deg);

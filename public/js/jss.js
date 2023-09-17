@@ -377,7 +377,7 @@ $(document).ready(function ($) {
         }
         updateOtpInput();
         if ($('input[name=otp]').val().length == 6) {
-            _this.parent().parent().parent().submit();
+            _this.parent().parent().parent().find('button.btn-submit').trigger('click');
         }
     });
 
@@ -1041,6 +1041,13 @@ const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
             ajaxForm.reset();
+            switch (ajaxForm.form.data('after-success')) {
+                case 'wizard':
+                    ajaxForm.form.closest('.wizard-item').hide().fadeOut();
+                    let wizard = ajaxForm.form.attr("data-wizard");
+                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    break;
+            }
             let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
                 window[fnName](({"tag": tag, "response": response.responseJSON.data ?? null}));

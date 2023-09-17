@@ -14,22 +14,15 @@
     <div class="">
         <div class="inputs">
             <div class="input lg align-items-center">
-                <input type="password" name="password" class="ltr" style="border-left: solid 1px var(--input-group-child-border) !important;">
+                <input type="password" name="password" style="border-left: solid 1px var(--input-group-child-border) !important;"
+                       class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}">
                 <label>رمز عبور</label>
                 <a href="{{ route('auth.reset-password.request') }}" class="transparent fs-13 "
                    style="width: 180px;line-height: 54px;">فراموش کردید؟</a>
             </div>
         </div>
 
-        @if(setting('google_recaptcha_v3_status'))
-            <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
-                    data-callback="submitLoginForm" data-sitekey="{{ config('captcha.sitekey') }}">
-                <span>ورود</span><i class="si-arrow-left-r"></i>
-            </button>
-        @else
-            <button class="btn-primary w-100"><span>ورود</span><i class="si-arrow-left-r"></i></button>
-        @endif
-
+        @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitLoginForm'])
         @php($userLoginFields = get_user_login_fields())
         @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
             @relativeInclude('_send-verification-code-btn', [

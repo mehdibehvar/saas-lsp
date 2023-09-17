@@ -11,14 +11,16 @@ class LoginValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
+
         return [
             'input' => 'required|string',
             'auth_method' => 'required|in:' . implode(',', array_column(AuthProviders::cases(), 'value')),
             'password' => [Rule::requiredIf(fn() => $this->get('auth_method') == AuthProviders::PasswordProvider->value), 'string'],
             'otp' => [Rule::requiredIf(fn() => $this->get('auth_method') == AuthProviders::OtpProvider->value), 'numeric'],
             'g-recaptcha-response' => [
-                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
-                'captcha',
+                ($recaptchaStatus ? 'required' : 'sometimes'),
+                ($recaptchaStatus ? 'captcha' : null),
             ],
         ];
     }

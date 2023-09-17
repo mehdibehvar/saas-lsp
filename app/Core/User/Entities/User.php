@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
@@ -121,17 +122,16 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function new(array $data): self
     {
-        $user = new self;
-        $user->mobile = $data['mobile'] ?? null;
-        $user->email = $data['email'] ?? null;
-        $user->national_code = $data['national_code'] ?? null;
-        $user->username = $data['username'] ?? null;
-        $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
-        $user->real_name = $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null);
-        $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
-        $user->save();
-
-        return $user;
+        return self::query()
+            ->create([
+                'mobile' => $data['mobile'] ?? null,
+                'email' => $data['email'] ?? null,
+                'national_code' => $data['national_code'] ?? null,
+                'username' => $data['username'] ?? null,
+                'display_name' => $data['name'] ?? ($data['display_name'] ?? null),
+                'real_name' => $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null),
+                'password' => isset($data['password']) ? Hash::make($data['password']) : null,
+            ]);
     }
 
     public static function findByEmail(string $email): ?User
@@ -470,7 +470,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function allowToPasswordReset()
     {
-        $this->addMeta('allow_to_password_reset', now()->addHour()->format('Y-m-d h:i:s'));
+        $this->addMeta('allow_to_password_reset', now()->addHour()->format('Y-m-d H:i:s'));
 
         return $this;
     }
@@ -532,7 +532,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function setOtpExpiresAtAttribute(Carbon $otpExpiresAt): void
     {
-        $this->addMeta('otp_expires_at', $otpExpiresAt->format('Y-m-d h:i:s'));
+        $this->addMeta('otp_expires_at', $otpExpiresAt->format('Y-m-d H:i:s'));
     }
 
     public function setRoles(array $newRoles): self

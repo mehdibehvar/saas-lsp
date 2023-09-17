@@ -59,7 +59,6 @@ class EnrollmentLog extends Model
             $log->ip = $ip;
             $log->save();
 
-//            $enrollment->updateProgressPercent()->save();
             $enrollment->updateLastLogDate()->save();
             return;
         }
@@ -75,7 +74,6 @@ class EnrollmentLog extends Model
             'visit_count' => 1,
         ]);
 
-//        $enrollment->updateProgressPercent()->save();
         $enrollment->updateLastLogDate()->save();
     }
 
@@ -130,7 +128,6 @@ class EnrollmentLog extends Model
             $log->ip = $ip;
             $log->save();
 
-//            $enrollment->updateProgressPercent()->save();
             $enrollment->updateLastLogDate()->save();
             self::updateChapterProgressPercent($productItem, $enrollment, $user);
             return;
@@ -146,7 +143,6 @@ class EnrollmentLog extends Model
             'last_played_at' => Carbon::now(),
         ]);
 
-//        $enrollment->updateProgressPercent()->save();
         $enrollment->updateLastLogDate()->save();
         self::updateChapterProgressPercent($productItem, $enrollment, $user);
     }

@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Services;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
@@ -14,7 +13,6 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;

@@ -2,6 +2,7 @@
       method="post" data-jsc="ajax-form" data-after-success="wizard" data-wizard=".card-verification">
     @csrf
     <input type="hidden" name="auth_method" value="OtpBased">
+    <input type="hidden" name="backurl" value="{{ route('auth.reset-password.form') }}">
 
     <i class="icon si-tablet-r"></i>
     <h3 class="title">بازیابی رمز عبور</h3>
@@ -14,13 +15,6 @@
             </div>
         </div>
 
-        @if(setting('google_recaptcha_v3_status'))
-            <button class="g-recaptcha btn-primary w-100" type="button" data-size="invisible"
-                    data-callback="submitResetForm" data-sitekey="{{ config('captcha.sitekey') }}">
-                <span>بازیابی</span><i class="si-arrow-left-r"></i>
-            </button>
-        @else
-            <button class="btn-primary w-100"><span>بازیابی</span><i class="si-arrow-left-r"></i></button>
-        @endif
+        @relativeInclude('_submit-btn', ['content' => '<span>بازیابی</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitResetForm'])
     </div>
 </form>

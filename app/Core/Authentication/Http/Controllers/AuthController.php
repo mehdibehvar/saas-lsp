@@ -49,9 +49,12 @@ class AuthController
 
     public function register(Request $request)
     {
-        $request->merge([
-            'mobile' => str_replace('+98', '0', $request->get('mobile'))
-        ]);
+        // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $validator = RegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -65,12 +68,11 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        $backUrl = $request->cookie('auth_referer');
         remove_shared_cookie('auth_referer');
 
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
-            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $backUrl]
+            ['token' => $user->getRelation('plainTextToken')]
         );
     }
 

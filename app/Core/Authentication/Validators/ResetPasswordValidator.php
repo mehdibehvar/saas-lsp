@@ -12,13 +12,7 @@ class ResetPasswordValidator extends EntityValidator
     {
         $passwordRegex = $this->getRegex();
 
-        return [
-            'password' => 'required', "regex:/$passwordRegex/", 'confirmed',
-            'g-recaptcha-response' => [
-                (setting('google_recaptcha_v3_status') ? 'required' : 'sometimes'),
-                'captcha',
-            ],
-        ];
+        return ['password' => 'required', "regex:/$passwordRegex/", 'confirmed'];
     }
 
     public function messages(): array
