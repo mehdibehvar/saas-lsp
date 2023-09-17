@@ -166,8 +166,7 @@ function submitVerificationForm() {
     $('#verification-form').trigger('submit');
 }
 
-function sendVerificationCode(e){
-    $(e.currentTarget).data('data-jsc', 'ajax-request');
-    $(e.currentTarget).trigger('click');
+function sendVerificationCode(){
+    $($('button.send-code')[0]).data('data-jsc', 'ajax-request').trigger('click');
 }
 
