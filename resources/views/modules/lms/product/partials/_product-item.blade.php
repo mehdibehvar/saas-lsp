@@ -2,7 +2,10 @@
     <div class="content">
         <div class="scrollable">
             {{--            <img class="avatar lg" src="<?=asset('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">--}}
-            <i class="icon {{ $product->icon ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>
+            {{--<i class="icon {{ $product->icon_multi_color ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>--}}
+            @if($product->icon_multi_color)
+                <img src="{{ $product->icon_multi_color }}" alt="{{ $product->title }}" class="avatar lg">
+            @endif
             <div class="list-col lg">
                 <small class="subtitle">{{ $product->mainTeacher()?->real_name }} ({{ $product->type->toPersian() }})
                 </small>

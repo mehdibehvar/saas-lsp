@@ -3,8 +3,14 @@
         <div class="content {{ $community->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col lg d-flex">
-                    <div class="title fw-700">
-                        <span>{!! $community->icon_code !!}</span>
+                    <div class="title md">
+                        @if($community->icon_code)
+                            <span>{!! $community->icon_code !!}</span>
+                        @endif
+                        @if(!$community->icon_code && $community->icon_image)
+                            <img class="icon" src="{{ storage_url($community->icon_image) }}"
+                                 alt="{{ $community->name_fa }}">
+                        @endif
                         <span>
                             <div class="md">{{ $community->name_fa }}</div>
                             <small class="subtitle">{{ $community->name_en }}</small>
@@ -12,7 +18,8 @@
                     </div>
                 </div>
                 <i class="separator"></i>
-                <div class="list-col md fs-14 fw-700 {{ $community->is_active ? 'text-success' : 'text-danger' }}">{{ $community->is_active ? 'فعال' : 'غیرفعال' }}</div>
+                <div
+                    class="list-col md fs-14 fw-700 {{ $community->is_active ? 'text-success' : 'text-danger' }}">{{ $community->is_active ? 'فعال' : 'غیرفعال' }}</div>
                 <div class="list-col sm fw-700">{{ $community->topics_count }}</div>
             </div>
             @if($community->children->count() > 0)
