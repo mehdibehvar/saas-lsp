@@ -31,9 +31,9 @@
         @endif
 
         @relativeInclude('_send-verification-code-btn', [
-                'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
-                'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
-            ])
+            'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
+            'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
+        ])
     </div>
 
 </form>

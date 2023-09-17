@@ -19,9 +19,9 @@
             @php($userLoginFields = get_user_login_fields())
             @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
                 @relativeInclude('_send-verification-code-btn', [
-                        'text' => '<span>ورود با کد یکبار مصرف</span>',
-                        'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
-                    ])
+                    'text' => '<span>ورود با کد یکبار مصرف</span>',
+                    'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
+                ])
             @endif
         @endif
 
