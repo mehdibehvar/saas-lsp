@@ -46,7 +46,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 2,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/user-insight.png')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/user-dashboard.png')],
         ]);
 
         Widget::query()->where('slug', '=', 'hlms-user-courses')->delete();
@@ -58,7 +58,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 2,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/lms-user-course.jpeg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/my-course.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'support-summary'], [
@@ -68,7 +68,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 3,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/support-summary.jpg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/latest-support-tickets.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'collective-sales'], [
@@ -78,7 +78,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 4,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/collective-sales.jpeg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/collective-sale.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'crm-stats'], [
@@ -92,7 +92,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['crm'],
             'order' => 5,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/crm-stats.jpg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/crm-follow-ups.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'user-and-leads'], [
@@ -102,7 +102,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 6,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/user-and-leads.jpg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/users-and-leads.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'lms-stats'], [
@@ -112,7 +112,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms|hlms'],
             'order' => 7,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/lms-stats.png')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/education-system-statistics.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'finance'], [
@@ -122,7 +122,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['salesflow'],
             'order' => 8,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/finance.jpeg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/turnover.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'customer-sale-times'], [
@@ -132,7 +132,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['salesflow'],
             'order' => 9,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/customer-sale-times.jpg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/customer-purchase-time.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'support-stats'], [
@@ -142,7 +142,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['support'],
             'order' => 10,
             'is_active' => 0,
-            'payload' => ['thumbnail' => asset('img/widget-manager/support-stats.avif')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/support-statistics.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'hlms-stats'], [
@@ -151,6 +151,16 @@ class WidgetTableSeeder extends Seeder
             'allowed_users' => [],
             'required_modules' => ['hlms'],
             'order' => 10,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => asset('img/widget-manager/hlms-stats.webp')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'teacher-courses'], [
+            'title' => 'دوره‌های مدرس',
+            'allowed_roles' => [],
+            'allowed_users' => [],
+            'required_modules' => [],
+            'order' => 11,
             'is_active' => 0,
             'payload' => ['thumbnail' => asset('img/widget-manager/hlms-stats.webp')],
         ]);
