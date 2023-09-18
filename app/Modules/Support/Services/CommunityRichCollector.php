@@ -58,11 +58,17 @@ class CommunityRichCollector extends RichCollector
 
     public function list(Request $request, array $data): void
     {
+        $withCount = $args['withCount'] ?? [];
+        if (!in_array('topics', $withCount)) {
+            $withCount[] = 'topics';
+        }
+
         $this->data['list'] = (new CommunitiesFilter)
             ->with($args['with'] ?? [])
-            ->withCount($args['withCount'] ?? [])
+            ->withCount($withCount)
             ->search($args['s'] ?? null)
-            ->orderBy('created_at', 'DESC')
+            ->cloneQuery()
+            ->orderByDesc('topics_count')
             ->get()
             ->toArray();
     }
@@ -102,7 +108,7 @@ class CommunityRichCollector extends RichCollector
 
         } elseif (CommunityTopicOrder::NoReplies->value == $data['filter_by']) {
             $topics = $topics
-                ->where('reply_count',0)
+                ->where('reply_count', 0)
                 ->orderByDesc('created_at')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } else {
