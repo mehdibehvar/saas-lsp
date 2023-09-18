@@ -383,13 +383,20 @@ class Product extends Model
 
     public function nextItem(ProductItem $productItem)
     {
-        return ProductItem::query()
+        $nextItem = ProductItem::query()
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('parent_id', $productItem->parent_id)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
             ->first();
+
+        if (!$nextItem) {
+            $nextChapter = $this->nextChapter($productItem);
+            $nextItem = $nextChapter->firstItemOfChapter();
+        }
+
+        return $nextItem;
     }
 
     public function prevItem(ProductItem $productItem)
