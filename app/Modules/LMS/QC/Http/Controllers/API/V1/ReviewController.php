@@ -101,7 +101,7 @@ class ReviewController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success('بروزرسانی انجام شد');
+        return JsonResponse::success('بروزرسانی انجام شد', $review->toArray());
     }
 
     public function getByType(Request $request, $id, $type)
