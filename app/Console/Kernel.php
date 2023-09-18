@@ -17,6 +17,7 @@ use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
 use App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
 use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
+use App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
@@ -47,6 +48,7 @@ class Kernel extends ConsoleKernel
         CouponDataMigrator::class,
         GatherAllProductItemTimeDuration::class,
         ChaptersProgressDataMigrator::class,
+        UpdateEnrollmentProgressPercent::class,
     ];
 
     /**
