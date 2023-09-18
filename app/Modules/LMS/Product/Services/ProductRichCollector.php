@@ -95,7 +95,11 @@ class ProductRichCollector
 
     public function param(Request $request)
     {
-        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's', 'dir'];
+        $exceptList = [
+            'with', 'per_page', 'page', 'utm_medium',
+            'categories', 'order-by', 'persona', 'utm_source',
+            'product_type', 's', 'dir', 'utm_campaign'
+        ];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
             ->search($request->get('s'))
@@ -328,10 +332,15 @@ class ProductRichCollector
 
     public function demoVideos(Request $request, array $data)
     {
-        if (is_numeric($data['product_id'])) {
-            $product = Product::find($data['product_id']);
-        } else {
+        /* @var ?Product $product */
+        if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
+        }else {
+            $product = Product::query()->find($data['product_id']);
+        }
+
+        if (!$product){
+            return;
         }
 
         $demoVideos = $product
