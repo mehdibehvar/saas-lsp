@@ -397,7 +397,7 @@ class PositionSeeder extends Seeder
 
         Position::query()->updateOrCreate(['name_en' => 'developer'], [
             'name_fa' => 'برنامه نویس',
-            'name_en' => 'user',
+            'name_en' => 'developer',
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',

@@ -8,6 +8,7 @@ use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class ReplyPolicy extends Policy
@@ -27,6 +28,14 @@ class ReplyPolicy extends Policy
 
     public function verify(User $user, Topic $topic, Reply $reply)
     {
+        if ($topic->status == TopicStatus::RESOLVED) {
+            return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
+        }
+        if ($topic->status == TopicStatus::CLOSED) {
+            return AccessResponse::deny('تیکت شما بسته شده است.');
+        }
+
+
         return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny($this->errorMessage);
     }
