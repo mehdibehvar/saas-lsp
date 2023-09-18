@@ -194,6 +194,7 @@ class ProductController extends Controller
             ->with($with)
             ->where('product_id', $product->id)
             ->where('parent_id', $chapter->id)
+            ->orderBy('order')
             ->whereNotNull('published_at')
             ->get();
 
@@ -205,7 +206,7 @@ class ProductController extends Controller
             $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
 
             $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-            $mainVideo['full_url'] = Storage::url($mainVideo->url);
+            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
             $item->main_video = $mainVideo;
 
             $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
