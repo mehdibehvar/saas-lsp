@@ -13,6 +13,7 @@ use App\Modules\Support\Events\ReplyDeleted;
 use App\Modules\Support\Events\ReplyDisliked;
 use App\Modules\Support\Events\ReplyLiked;
 use App\Modules\Support\Validators\ReplyValidator;
+use Exception;
 use Illuminate\Http\Request;
 
 class ReplyController
@@ -77,8 +78,11 @@ class ReplyController
 
     public function verify(Topic $topic, Reply $reply)
     {
-        $user = UserService::user();
-        $reply->verify();
+        try {
+            $reply->verify();
+        }catch (Exception $e) {
+            return JsonResponse::unprocessableEntity('مشکلی رخ داده است.');
+        }
 
         return JsonResponse::success('پاسخ تایید شد.');
     }
