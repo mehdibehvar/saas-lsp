@@ -11,6 +11,7 @@ class PaymentFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Payment::query()
+            ->has('cart')
             ->with([
                        'cart', 'cart.items', 'cart.items.entity',
                        'cart.items.coupon', 'cart.coupon',
