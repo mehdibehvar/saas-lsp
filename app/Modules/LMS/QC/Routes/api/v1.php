@@ -9,4 +9,5 @@ Route::prefix('v1/lms/review')->group(function () {
     Route::get('{id}/item/stats', [APIReviewController::class, 'stats']);
     Route::get('', [APIReviewController::class, 'list']);
     Route::post('', [APIReviewController::class, 'create'])->middleware('auth:sanctum');
+    Route::put('', [APIReviewController::class, 'update'])->middleware('auth:sanctum');
 });
