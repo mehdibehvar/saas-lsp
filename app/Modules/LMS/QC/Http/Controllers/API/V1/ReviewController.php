@@ -86,7 +86,10 @@ class ReviewController extends Controller
             return JsonResponse::unprocessableEntity('آیدی فیدبک الزامی است');
         }
         try {
-            $review = Review::query()->find($request->has('review_id'));
+            $review = Review::query()->find($request->get('review_id'));
+            if(!$review){
+                return JsonResponse::notFound('فیدبک پیدا نشد');
+            }
 
             $review?->update([
                 'rate' => $request->get('rate') ?? $review?->rate,
