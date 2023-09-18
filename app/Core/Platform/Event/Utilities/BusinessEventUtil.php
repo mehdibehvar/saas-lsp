@@ -35,7 +35,7 @@ class BusinessEventUtil
     {
         $varName = $businessEvent::entityVarName();
 
-        return $businessEvent->$varName;
+        return $businessEvent->$varName ?? null;
     }
 
     public static function getTargetUser(BusinessEvent $businessEvent, Event $currentEvent, string $userIdColumn): ?User
@@ -75,7 +75,7 @@ class BusinessEventUtil
 
     public static function areRequireConditionTrue(BusinessEvent $businessEvent, array $properties): bool
     {
-        if (! $properties || empty($properties)) {
+        if (empty($properties)) {
             return true;
         }
 
