@@ -130,12 +130,14 @@ class EnrollmentLogController extends Controller
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
             ->where('user_id', UserService::userId())
-            ->orderByDesc('id')
+            ->orderByDesc('updated_at')
             ->first();
 
         if ($latestLog->productItem->type == ProductItemType::Chapter) {
             $nextItemOfChapter = ProductItem::query()
                 ->where('parent_id', $latestLog->productItem->id)
+                ->where('product_id', $latestLog->productItem->product_id)
+                ->whereNotNull('published_at')
                 ->orderBy('order')
                 ->first();
 
@@ -147,6 +149,8 @@ class EnrollmentLogController extends Controller
 
         $productItemChapter = ProductItem::query()
             ->where('id', $latestLog->productItem->parent_id)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
             ->first();
 
         return JsonResponse::success('', [
