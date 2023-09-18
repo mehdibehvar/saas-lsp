@@ -4,6 +4,7 @@ namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthManager;
+use App\Core\Authentication\Service\AuthStore;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
