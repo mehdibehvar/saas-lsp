@@ -332,10 +332,15 @@ class ProductRichCollector
 
     public function demoVideos(Request $request, array $data)
     {
-        if (is_numeric($data['product_id'])) {
-            $product = Product::find($data['product_id']);
-        } else {
+        /* @var ?Product $product */
+        if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
+        }else {
+            $product = Product::query()->find($data['product_id']);
+        }
+
+        if (!$product){
+            return;
         }
 
         $demoVideos = $product
