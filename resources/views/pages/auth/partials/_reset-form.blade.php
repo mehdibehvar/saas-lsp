@@ -10,7 +10,7 @@
     <div class="">
         <div class="inputs">
             <div class="input lg">
-                <input type="text" name="input" class="ltr">
+                <input type="text" name="input" class="ltr en-number">
                 <label>{{ auth_label() }}</label>
             </div>
         </div>
