@@ -189,7 +189,10 @@ class ProductController extends Controller
     public function chapter(Request $request, Product $product, $chapterId)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $chapter = ProductItem::find($chapterId);
+        $chapter = ProductItem::query()->find($chapterId);
+        if (!$chapter) {
+            return JsonResponse::notFound('سرفصل پیدا نشد');
+        }
         $chapterItems = ProductItem::query()
             ->with($with)
             ->where('product_id', $product->id)
