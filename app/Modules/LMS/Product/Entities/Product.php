@@ -85,6 +85,18 @@ class Product extends Model
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
 
+    protected $fillable = [
+        'type', 'supertype', 'age_range', 'support_type', 'slug',
+        'title', 'description', 'stream_service', 'stream_id', 'starts_at',
+        'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
+        'tags', 'gift_products', 'teachers', 'mentors', 'estimated_time',
+        'faculty', 'meta',
+        'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'is_downloadable',
+        'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
+        'seo', 'community_id',
+    ];
+
     protected static function newFactory()
     {
         return ProductFactory::new();
