@@ -394,6 +394,24 @@ class PositionSeeder extends Seeder
             'meta' => '{"min_salary": 0, "max_salary": 0}',
             'roles' => $this->getRoleIds([]),
         ]);
+
+        Position::query()->updateOrCreate(['name_en' => 'developer'], [
+            'name_fa' => 'برنامه نویس',
+            'name_en' => 'user',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => $this->getRoleIds(['platform_reader']),
+        ]);
+
+        Position::query()->updateOrCreate(['name_en' => 'dev_team_lead'], [
+            'name_fa' => 'مدیر تیم برنامه نویسی',
+            'name_en' => 'dev_team_lead',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => $this->getRoleIds(['platform_supervisor']),
+        ]);
     }
 
     public function getRoleIds(array $roleName): array
