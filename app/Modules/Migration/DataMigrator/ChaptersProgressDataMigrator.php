@@ -94,6 +94,7 @@ class ChaptersProgressDataMigrator extends Command
                 $itemsCount = $this->chapterItemsCount[$chapterId];
             } else {
                 $this->chapterItemsCount[$chapterId] = ProductItem::query()
+                    ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
                     ->where('parent_id', $chapterId)
                     ->whereNotNull('published_at')
                     ->count();
@@ -105,6 +106,7 @@ class ChaptersProgressDataMigrator extends Command
                 $itemsIds = $this->chapterItemsIds[$chapterId];
             } else {
                 $this->chapterItemsIds[$chapterId] = ProductItem::query()
+                    ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
                     ->where('parent_id', $chapterId)
                     ->whereNotNull('published_at')
                     ->orderBy('order')
