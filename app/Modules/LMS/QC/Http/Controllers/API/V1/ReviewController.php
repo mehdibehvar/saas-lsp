@@ -80,6 +80,37 @@ class ReviewController extends Controller
         return JsonResponse::success('ایجاد شد', $createdReview->toArray());
     }
 
+    public function update(Request $request)
+    {
+        $addReviewValidator = AddReviewValidator::fromRequest($request->all());
+        if ($addReviewValidator->hasErrors() or $addReviewValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($addReviewValidator->errorsForApi()[0]);
+        }
+        try {
+            $user = $request->user();
+
+            $productItem = ProductItem::find($addReviewValidator->get('item_id'));
+
+            $review = Review::query()
+                ->where('user_id', $user->id)
+                ->where('item_id', $productItem->id)
+                ->where('product_id', $productItem->product_id)
+                ->first();
+
+            $review?->update([
+                'rate' => $addReviewValidator->get('rate') ?? $review->rate,
+                'comment' => $addReviewValidator->get('comment') ?? $review->comment,
+            ]);
+
+            UpdateProductOverallReview::dispatch($productItem);
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('بروزرسانی انجام شد');
+    }
+
     public function getByType(Request $request, $id, $type)
     {
         if (!in_array($type, [ReviewType::ItemReview->value, ReviewType::ProductReview->value])) {
