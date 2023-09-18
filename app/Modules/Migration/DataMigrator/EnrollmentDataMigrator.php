@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -59,7 +60,8 @@ class EnrollmentDataMigrator extends Command
             'organization_id' => $enrollment->company_id,
             'description' => $enrollment->description,
             'pay_amount' => $enrollment->current_paid,
-            'cart_id' => $enrollment->cart_id,
+//            'cart_id' => $enrollment->cart_id,
+            'cart_id' => null,
             'access_percent' => $enrollment->access_percent,
             'progress_percent' => $this->calculateProgressPercent($enrollment->product_id, $enrollment->completed_count),
             'payload' => json_encode([]),
@@ -75,7 +77,22 @@ class EnrollmentDataMigrator extends Command
     public function persistDataToNewSchema($enrollment): void
     {
         try {
-            DB::table('lms_enrollments')->insertOrIgnore($enrollment);
+            if (!User::find($enrollment['user_id'])) {
+                return;
+            }
+
+            $userId = $enrollment['user_id'];
+            $entityId = $enrollment['entity_id'];
+            unset($enrollment['user_id']);
+            unset($enrollment['entity_id']);
+
+            DB::table('lms_enrollments')->updateOrInsert(
+                [
+                    'user_id' => $userId,
+                    'entity_type' => 'lms_products',
+                    'entity_id' => $entityId
+                ],
+                $enrollment);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }

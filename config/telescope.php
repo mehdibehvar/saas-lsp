@@ -1,8 +1,6 @@
 <?php
 
 use App\Http\Middleware\Authenticate;
-use App\Http\Middleware\CheckIfUserIsGod;
-use Laravel\Telescope\Http\Middleware\Authorize;
 use Laravel\Telescope\Watchers;
 
 return [
@@ -81,7 +79,7 @@ return [
         'web',
         //Authorize::class,
         Authenticate::class,
-        CheckIfUserIsGod::class
+        \App\Http\Middleware\TelescopeAuthorize::class,
     ],
 
     /*
