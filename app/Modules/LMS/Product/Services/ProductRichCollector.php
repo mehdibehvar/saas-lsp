@@ -70,7 +70,7 @@ class ProductRichCollector
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
-            foreach ($request->get('condition') as $method => $condition){
+            foreach ($request->get('condition') as $method => $condition) {
                 $products->{$method}(($condition[0] ?? null), ($condition[1] ?? null), ($condition[2] ?? null));
             }
         }
@@ -130,6 +130,10 @@ class ProductRichCollector
             ->orWhere('slug', $data['id'])
             ->orWhere('id', $data['id'])
             ->first();
+
+        if (!$product) {
+            return $this->data['find'] = null;
+        }
 
         $this->data['find'] = (new ProductsResource($product))->toArray($request);
     }
@@ -320,7 +324,7 @@ class ProductRichCollector
         /* @var ?Product $product */
         if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
-        }else {
+        } else {
             $product = Product::query()->find($data['product_id']);
         }
 
@@ -335,11 +339,12 @@ class ProductRichCollector
         /* @var ?Product $product */
         if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
-        }else {
+        } else {
             $product = Product::query()->find($data['product_id']);
         }
 
-        if (!$product){
+        if (!$product) {
+            $this->data['demo_videos'] = null;
             return;
         }
 
