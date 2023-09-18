@@ -215,7 +215,7 @@ class ProductController extends Controller
             $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
 
             foreach ($otherAttachments as $attachment) {
-                $attachment['full_url'] = Storage::url($attachment->url);
+                $attachment['full_url'] = Storage::url($attachment?->url);
             }
         });
 
