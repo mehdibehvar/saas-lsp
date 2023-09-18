@@ -403,6 +403,7 @@ class Product extends Model
             ->whereNotNull('published_at')
             ->first();
 
+
         if (!$nextItem) {
             $nextChapter = $this->nextChapter($productItem);
             $nextItem = $nextChapter->firstItemOfChapter();
