@@ -397,12 +397,11 @@ class Product extends Model
     {
         $nextItem = ProductItem::query()
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->where('parent_id', $productItem->parent_id)
+            ->where('product_id', $productItem->product_id)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
             ->first();
-
 
         if (!$nextItem) {
             $nextChapter = $this->nextChapter($productItem);
