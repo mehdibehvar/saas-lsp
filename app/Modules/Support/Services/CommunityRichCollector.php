@@ -59,8 +59,8 @@ class CommunityRichCollector extends RichCollector
     public function list(Request $request, array $data): void
     {
         $withCount = $args['withCount'] ?? [];
-        if (!in_array('topics', $withCount)) {
-            $withCount[] = 'topics';
+        if (!in_array('children', $withCount)) {
+            $withCount[] = 'children';
         }
 
         $this->data['list'] = (new CommunitiesFilter)
@@ -68,7 +68,7 @@ class CommunityRichCollector extends RichCollector
             ->withCount($withCount)
             ->search($args['s'] ?? null)
             ->cloneQuery()
-            ->orderByDesc('topics_count')
+            ->orderByDesc('children_count')
             ->get()
             ->toArray();
     }

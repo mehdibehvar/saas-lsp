@@ -177,7 +177,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
             return null;
         $result = $result->json();
         $video = $result['response'][0];
-        if (!$video['progress']['ready_to_play']) {
+        if (!isset($video['progress']['ready_to_play']) || !$video['progress']['ready_to_play']) {
             return false;
         } else {
             return $video['embed_script'];
