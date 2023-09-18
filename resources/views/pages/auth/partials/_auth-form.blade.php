@@ -6,7 +6,7 @@
     <div class="">
         <div class="inputs">
             <div class="input lg">
-                <input type="text" name="input" class="ltr required-field">
+                <input type="text" name="input" class="ltr required-field en-number">
                 <label>{{ auth_label() }}</label>
             </div>
         </div>
