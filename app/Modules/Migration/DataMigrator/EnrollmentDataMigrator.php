@@ -83,11 +83,14 @@ class EnrollmentDataMigrator extends Command
 
             $userId = $enrollment['user_id'];
             $entityId = $enrollment['entity_id'];
+            $enrollmentId = $enrollment['id'];
             unset($enrollment['user_id']);
             unset($enrollment['entity_id']);
+            unset($enrollment['id']);
 
             DB::table('lms_enrollments')->updateOrInsert(
                 [
+                    'id' => $enrollmentId,
                     'user_id' => $userId,
                     'entity_type' => 'lms_products',
                     'entity_id' => $entityId
