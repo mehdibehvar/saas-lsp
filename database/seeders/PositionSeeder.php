@@ -193,13 +193,13 @@ class PositionSeeder extends Seeder
         ]);
 
         // marketing
-        Position::query()->firstOrCreate(['name_en' => 'marketing_manager'], [
+        Position::query()->updateOrCreate(['name_en' => 'marketing_manager'], [
             'name_fa' => 'مدیر مارکتینگ',
             'name_en' => 'marketing_manager',
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
+            'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor', 'crm_manager']),
         ]);
 
         Position::query()->firstOrCreate(['name_en' => 'marketing_expert'], [
@@ -265,13 +265,13 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_reader', 'support_reader', 'lms_reader', 'salesflow_reader']),
         ]);
 
-        Position::query()->firstOrCreate(['name_en' => 'crm_expert'], [
+        Position::query()->updateOrCreate(['name_en' => 'crm_expert'], [
             'name_fa' => 'کارشناس crm',
             'name_en' => 'crm_expert',
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'salesflow_reader', 'support_reader']),
+            'roles' => $this->getRoleIds(['okb_author', 'salesflow_reader', 'support_reader', 'crm_author', 'marketing_author']),
         ]);
 
         // payment
