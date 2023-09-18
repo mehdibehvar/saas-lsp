@@ -15,15 +15,15 @@ class AddEmployeeValidator extends EntityValidator
             'user_id' => 'required|exists:users,id',
             'mobile' => 'required|mobile',
             'gender' => 'required',
-            'address' => 'required|string',
+            'address' => 'nullable|string',
             'team' => 'nullable|exists:hr_teams,id',
             'position_id' => 'required|exists:hr_positions,id',
             'other_positions' => 'nullable|array',
             'salary' => 'required|numeric',
             'contract_type' => 'required',
             'supervisor' => 'nullable|exists:hr_employees,id',
-            'starts_at' => 'required|date',
-            'ends_at' => 'required|date',
+            'starts_at' => 'nullable|date',
+            'ends_at' => 'nullable|date',
         ];
     }
 
