@@ -293,6 +293,7 @@ class Enrollment extends Model
         $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
         $productItemCount = $this->entity->items()->whereNotIn('type', [
             ProductItemType::Heading,
+            ProductItemType::Chapter,
         ])->count();
 
         $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);

@@ -82,25 +82,21 @@ class ReviewController extends Controller
 
     public function update(Request $request)
     {
-        $addReviewValidator = AddReviewValidator::fromRequest($request->all());
-        if ($addReviewValidator->hasErrors() or $addReviewValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addReviewValidator->errorsForApi()[0]);
+        if (!$request->has('review_id')) {
+            return JsonResponse::unprocessableEntity('آیدی فیدبک الزامی است');
         }
         try {
-            $user = $request->user();
-
-            $productItem = ProductItem::find($addReviewValidator->get('item_id'));
-
-            $review = Review::query()
-                ->where('user_id', $user->id)
-                ->where('item_id', $productItem->id)
-                ->where('product_id', $productItem->product_id)
-                ->first();
+            $review = Review::query()->find($request->get('review_id'));
+            if(!$review){
+                return JsonResponse::notFound('فیدبک پیدا نشد');
+            }
 
             $review?->update([
-                'rate' => $addReviewValidator->get('rate') ?? $review->rate,
-                'comment' => $addReviewValidator->get('comment') ?? $review->comment,
+                'rate' => $request->get('rate') ?? $review?->rate,
+                'comment' => $request->get('comment') ?? $review?->comment,
             ]);
+
+            $productItem = ProductItem::query()->find($review->item_id);
 
             UpdateProductOverallReview::dispatch($productItem);
 
@@ -108,7 +104,7 @@ class ReviewController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success('بروزرسانی انجام شد');
+        return JsonResponse::success('بروزرسانی انجام شد', $review->toArray());
     }
 
     public function getByType(Request $request, $id, $type)
