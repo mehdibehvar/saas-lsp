@@ -68,7 +68,7 @@ class CommunityRichCollector extends RichCollector
             ->withCount($withCount)
             ->search($args['s'] ?? null)
             ->cloneQuery()
-            ->orderByDesc('topics_count')
+            ->orderByDesc('children_count')
             ->get()
             ->toArray();
     }
