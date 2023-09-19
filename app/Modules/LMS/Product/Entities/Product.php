@@ -746,12 +746,28 @@ class Product extends Model
             ->count();
     }
 
+    public function getAllChaptersCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->where('type', ProductItemType::Chapter)
+            ->count();
+    }
+
     public function getItemsCountAttribute()
     {
         return ProductItem::query()
             ->where('product_id', $this->id)
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
+            ->count();
+    }
+
+    public function getAllItemsCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->count();
     }
 
