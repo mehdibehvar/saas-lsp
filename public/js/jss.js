@@ -147,7 +147,7 @@ $(document).ready(function ($) {
                 tempInput = document.createElement("input");
 
             tempInput.value = value;
-            document.body.querySelector('.dash-screen').append(tempInput);
+            document.body.append(tempInput);
             tempInput.select();
             document.execCommand("copy");
             tempInput.remove();
@@ -156,6 +156,7 @@ $(document).ready(function ($) {
                 _this.removeClass("text-success");
             }, 1000)
         } catch (e) {
+            console.log(e)
         }
     });
 
@@ -391,7 +392,9 @@ $(document).ready(function ($) {
             input = form.find('.number-format');
 
         if (input.length > 0) {
-            toNumberFormat(input);
+            input.each(function (index, elm) {
+                toNumberFormat($(elm))
+            });
 
             input.on('keyup', function (event) {
                 // When user select text in the document, also abort.
