@@ -79,7 +79,7 @@ class TaskController
         $task->email = $data['email'] ?? null;
         $task->description = $data['description'] ?? '';
         $task->priority = $data['priority'] ?? TaskPriority::Medium;
-        $task->variable_values = $data['variable_values'];
+        $task->variable_values = $data['variable_values'] ?? null;
         $task->next_followup_date = $data['next_followup_date'];
         $task->must_done_at = now()->addSeconds($workflow->max_duration);
         $task->save();

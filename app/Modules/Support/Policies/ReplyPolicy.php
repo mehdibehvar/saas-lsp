@@ -26,6 +26,12 @@ class ReplyPolicy extends Policy
         return $user->id == $topic->creator_id;
     }
 
+    public function delete(User $user, Model $entity): AccessResponse
+    {
+        return has_min_access(RoleLevel::Editor, $this->module, $user) || $this->isOwner($user, $entity)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
     public function verify(User $user, Topic $topic, Reply $reply)
     {
         if ($topic->status == TopicStatus::RESOLVED) {
@@ -35,8 +41,7 @@ class ReplyPolicy extends Policy
             return AccessResponse::deny('تیکت شما بسته شده است.');
         }
 
-
         return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)
-            ? AccessResponse::allow() : AccessResponse::deny($this->errorMessage);
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 }

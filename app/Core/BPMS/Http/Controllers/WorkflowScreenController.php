@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -9,6 +10,7 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,6 +36,7 @@ class WorkflowScreenController
 
     public function screen(Workflow $workflow, Request $request)
     {
+        /* @var User $currentUser */
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
         $filter = $request->get('filter');
@@ -55,10 +58,14 @@ class WorkflowScreenController
             'delayed_to_a_month' => [now()->subDays(30)->startOfDay(), now()->endOfDay()],
             'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfYear(), now()->subDays(30)->startOfDay()],
         ];
+        $showAny = $request->get('showAny');
         $workflow
             ->loadCount([
-                'tasks' => function ($query) use ($searchKey, $filterMap, $filter) {
+                'tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser) {
                     $query
+                        ->when(!$showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
+                            $query->where('owner_id', '=', $currentUser->id);
+                        })
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
                         ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
                             $query
@@ -86,9 +93,12 @@ class WorkflowScreenController
             ->load([
                 'variables', 'states', 'states.tasks.user',
                 'states.tasks.entity', 'states.tasks.owner',
-                'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter) {
+                'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser) {
                     $query
                         ->withCount('followups')
+                        ->when(!$showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
+                            $query->where('owner_id', '=', $currentUser->id);
+                        })
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
                         ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
                             $query
@@ -136,9 +146,16 @@ class WorkflowScreenController
         $followups = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query->where('mobile', '=', $task->mobile)
-                    ->where('email', '=', $task->email)
-                    ->where('user_id', '=', $task->user_id);
+                $query
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
+                    })
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
+                    })
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
+                    });
             })
             ->orderByDesc('created_at')
             ->get();
@@ -154,9 +171,16 @@ class WorkflowScreenController
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query->where('mobile', '=', $task->mobile)
-                    ->orWhere('email', '=', $task->email)
-                    ->orWhere('user_id', '=', $task->user_id);
+                $query
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
+                    })
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
+                    })
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
+                    });
             })
             ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')

@@ -22,6 +22,15 @@
                     @endif
                 </span>
             </div>
+            <div class="separator"></div>
+            <div class="list-col">
+                <span class="title">{{ to_persian($product->all_chapters_count) }} سرفصل
+                    | {{ to_persian($product->chapters_count) }} منتشر شده
+                </span>
+                <span class="subtitle">{{ to_persian($product->all_items_count) }} جلسه
+                    | {{ to_persian($product->items_count) }} منتشر شده
+                </span>
+            </div>
         </div>
         <?php /*=rand(1,50)%2==0 ? */ ?>
         <span class="title text-success d-none d-md-inline-flex">{{ $product->status->toPersian() }}</span>

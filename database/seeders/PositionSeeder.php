@@ -212,7 +212,7 @@ class PositionSeeder extends Seeder
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'sales_expert'], [
-            'name_fa' => 'گارشناس فروش',
+            'name_fa' => 'کارشناس فروش',
             'name_en' => 'sales_expert',
             'is_hiring' => 0,
             'hidden' => false,
@@ -394,6 +394,11 @@ class PositionSeeder extends Seeder
             'meta' => '{"min_salary": 0, "max_salary": 0}',
             'roles' => $this->getRoleIds([]),
         ]);
+
+        Position::query()
+            ->where('name_fa', '=', 'برنامه نویس')
+            ->where('name_en', '=', 'user')
+            ->delete();
 
         Position::query()->updateOrCreate(['name_en' => 'developer'], [
             'name_fa' => 'برنامه نویس',

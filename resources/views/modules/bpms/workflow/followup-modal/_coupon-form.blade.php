@@ -5,7 +5,9 @@
     @csrf
 
     <input type="hidden" name="capacity" value="1">
-    <input type="hidden" name="applicable_users[]" value="{{ $task->user?->id }}">
+    @if($task->user_id)
+        <input type="hidden" name="applicable_users[]" value="{{ $task->user_id }}">
+    @endif
     <input type="hidden" name="source" value="task:{{ $task->id }}">
 
     <div class="col-lg-4 col-md-6 col-12">

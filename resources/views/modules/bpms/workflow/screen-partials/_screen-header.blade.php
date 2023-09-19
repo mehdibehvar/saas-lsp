@@ -38,6 +38,13 @@
     </div>
 </form>
 <div class="col-lg-6 col-md-4 col-sm-2 align-items-center d-flex justify-content-end gap-5 pe-0">
+    @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
+        @if(request('showAny') == 1)
+            <a class="sm" href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 0])) }}">تسک‌های من</a>
+        @else
+            <a class="sm" href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 1])) }}">همه تسک‌ها</a>
+        @endif
+    @endif
     <div class="text-secondary-50 d-none d-lg-flex">
         <span>امروز،</span>
         <span class="fa-number ms-2">{{ nice_date(now()) }}</span>
