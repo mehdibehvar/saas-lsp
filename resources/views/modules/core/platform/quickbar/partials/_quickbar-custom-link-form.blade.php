@@ -3,11 +3,14 @@
       action="{{ isset($quickbarLink) ? route('platform.quickbar.update', $quickbarLink->id) : route('platform.quickbar.store') }}">
     @csrf
     <input type="hidden" name="backurl" value="{{ route('platform.quickbar.list') }}">
-
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label style="min-width: auto">ایکون</label>
-            <select name="icon_class" class="select2_template_icon"></select>
+            <select name="icon_class" class="select2_template_icon">
+                @isset($quickbarLink)
+                    <option value="{{ $quickbarLink->icon_class }}">{{ $quickbarLink->icon_class }}</option>
+                @endisset
+            </select>
         </div>
     </div>
 

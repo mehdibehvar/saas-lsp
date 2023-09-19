@@ -131,6 +131,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                 'display_name' => $data['name'] ?? ($data['display_name'] ?? null),
                 'real_name' => $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null),
                 'password' => isset($data['password']) ? Hash::make($data['password']) : null,
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
     }
 

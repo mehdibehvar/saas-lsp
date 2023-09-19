@@ -36,7 +36,7 @@
                 </form>
 
                 {{--Test block--}}
-                <div class="padding-x mt-4 dd" id="nestable2">
+                {{--<div class="padding-x mt-4 dd" id="nestable2">
                     <ol class="dd-list">
                         @foreach($quickbarLinks as $quickbarLink)
                             <li class="dd-item" data-id="{{ $quickbarLink->id }}">
@@ -44,7 +44,8 @@
                             </li>
                         @endforeach
                     </ol>
-                </div>
+                </div>--}}
+
             </div>
         </section>
     </div>
@@ -169,9 +170,9 @@
             content: "\e968";
         }
     </style>
-    <script src="{{ asset('js/nestable.min.js') }}"></script>
+{{--    <script src="{{ asset('js/nestable.min.js') }}"></script>--}}
     <script>
-        var old = $('#nestable-output').val();
+/*        var old = $('#nestable-output').val();
         let updateOutput = (e) => {
             let list = e.length ? e : $(e.target),
                 output = list.data('output');
@@ -195,7 +196,7 @@
         $('#nestable').nestable({maxDepth: 1}).on('change', updateOutput);
         updateOutput($('#nestable').data('output', $('#nestable-output')));
 
-        $('#nestable2').nestable({maxDepth: 1});
+        $('#nestable2').nestable({maxDepth: 1});*/
 
         $(document).ready(function () {
             $(".select2_template_icon").select2({
@@ -210,7 +211,7 @@
                     processResults: function (data) {
                         let results = data.data.data.data.map(item => {
                             return {
-                                id: item.id,
+                                id: item.class,
                                 class: item.class,
                                 text: $("<div class='select2-custom-option'><i class='"+item.class+"'></i>"+item.class+"</div>"),
                             };
@@ -220,7 +221,9 @@
                     }
                 },
                 templateSelection: function (data) {
-                    return $("<div class='select2-custom-option'><i class='"+data.class+"'></i>"+data.class+"</div>");
+                    let icon = data.class ?? data.text;
+
+                    return $("<div class='select2-custom-option'><i class='"+icon+"'></i>"+icon+"</div>");
                 }
             });
 

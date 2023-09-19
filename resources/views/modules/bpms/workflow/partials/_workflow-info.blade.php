@@ -31,7 +31,7 @@
                             <label for="type">نوع فرایند</label>
                             <select name="type" id="type" class="select2">
                                 @foreach(\App\Core\BPMS\Enums\WorkflowType::cases() as $type)
-                                    <option value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                                    <option value="{{ $type->value }}" {{ isset($workflow->type) && $workflow->type == $type ? 'selected' : '' }}>{{ $type->toPersian() }}</option>
                                 @endforeach
                             </select>
                         </div>
