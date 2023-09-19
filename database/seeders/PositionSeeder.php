@@ -395,6 +395,11 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds([]),
         ]);
 
+        Position::query()
+            ->where('name_fa', '=', 'برنامه نویس')
+            ->where('name_en', '=', 'user')
+            ->delete();
+
         Position::query()->updateOrCreate(['name_en' => 'developer'], [
             'name_fa' => 'برنامه نویس',
             'name_en' => 'developer',
