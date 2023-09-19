@@ -4,15 +4,18 @@ namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\Accounting\Http\Filters\DocumentFilter;
+use App\Modules\Accounting\Listeners\RegisterAccountingDocumentAfterSalesFlowCompleted;
 use App\Modules\Accounting\Validators\DocumentValidator;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
+use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class DocumentController
 {
@@ -122,5 +125,22 @@ class DocumentController
         $table = $account->account_related_entity?->toTableName();
 
         return JsonResponse::success('', compact('data', 'table'));
+    }
+
+    public function manualRegistration(Payment $payment)
+    {
+        $event = new \stdClass();
+        $event->cart = $payment->cart;
+        $event->user = $payment->cart->user;
+
+        try {
+            (new RegisterAccountingDocumentAfterSalesFlowCompleted())->handle($event);
+        } catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            return JsonResponse::unprocessableEntity('مشکلی رخ داده است');
+        }
+
+        return JsonResponse::success('سند پرداخت با موفقیت ثبت شد.');
     }
 }
