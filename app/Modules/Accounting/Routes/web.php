@@ -72,6 +72,10 @@ Route::prefix('accounting/document')
         Route::post('{accountingDocument}/delete', [DocumentController::class, 'delete'])
             ->can('delete', 'accountingDocument')
             ->name('delete');
+
+        Route::post('manual-registration/{payment:id}', [DocumentController::class, 'manualRegistration'])
+            ->can('manualRegistration', AccountingDocument::class.',payment')
+            ->name('manualRegistration');
         /*Route::post('{accountingDocument}/add-record', [RecordController::class, 'createOrUpdate'])
             ->can('create', AccountingRecord::class)
             ->name('record.store');*/

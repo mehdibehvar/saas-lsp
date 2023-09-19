@@ -15,7 +15,7 @@ class PaymentFilter extends EntityFilter
             ->with([
                        'cart', 'cart.items', 'cart.items.entity',
                        'cart.items.coupon', 'cart.coupon',
-                       'cart.user', 'gateway',
+                       'cart.user', 'gateway', 'documents', 'documents.records'
                    ]);
     }
 
