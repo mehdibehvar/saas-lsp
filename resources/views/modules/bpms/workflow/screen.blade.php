@@ -10,7 +10,7 @@
 
 @section('content')
     <div class="dash-content p-stable flex-column">
-        <div class="row pt-4">
+        <div class="row pt-4" style="margin-right: -.25rem;margin-left: -.25rem;">
             @relativeInclude('screen-partials._screen-header')
         </div>
         <div class="board">

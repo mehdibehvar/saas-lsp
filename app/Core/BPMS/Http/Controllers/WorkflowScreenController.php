@@ -40,6 +40,8 @@ class WorkflowScreenController
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
         $filter = $request->get('filter');
+        $relatedTo = $request->get('related_to');
+
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)
             ->select('name_fa', 'id')->pluck('name_fa', 'id')
@@ -61,10 +63,15 @@ class WorkflowScreenController
         $showAny = $request->get('showAny');
         $workflow
             ->loadCount([
-                'tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser) {
+                'tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
                         ->when(!$showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
+                        })
+                        ->when($relatedTo, function (Builder $query) use ($relatedTo) {
+                            $data = explode(',', $relatedTo);
+                            $query->where('entity_type', '=', $data[0])
+                                ->where('entity_id', '=', $data[1]);
                         })
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
                         ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
@@ -93,11 +100,16 @@ class WorkflowScreenController
             ->load([
                 'variables', 'states', 'states.tasks.user',
                 'states.tasks.entity', 'states.tasks.owner',
-                'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser) {
+                'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
                         ->withCount('followups')
                         ->when(!$showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
+                        })
+                        ->when($relatedTo, function (Builder $query) use ($relatedTo) {
+                            $data = explode(',', $relatedTo);
+                            $query->where('entity_type', '=', $data[0])
+                                ->where('entity_id', '=', $data[1]);
                         })
                         ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
                         ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {

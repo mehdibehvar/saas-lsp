@@ -20,6 +20,18 @@
     <div class="footer footinfo" style="display: none;">
         <div class="mt-3">
             @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items])
+            @if($payment->documents->count() > 0)
+                <div class="alert mt-3 fa-number">{{ $payment->documentRecordCount() }} سند برای این پرداخت ثبت شده است.</div>
+            @else
+                <div class="alert bg-warning mt-3 d-flex">
+                    <span>سندی برای این پرداخت ثبت نشده است.</span>
+                    <form action="{{ route('accounting.document.manualRegistration', $payment->id) }}"
+                          method="post" data-jsc="ajax-form" data-after-success="refresh" class="me-auto">
+                        @csrf
+                        <button type="submit" class="btn-danger sm">ثبت سند</button>
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
 </div>
