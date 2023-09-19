@@ -137,17 +137,14 @@ class WorkflowScreenController
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('user_id')
-                            ->where('user_id', '=', $task->user_id);
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
                     })
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('mobile')
-                            ->where('mobile', '=', $task->mobile);
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
                     })
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('email')
-                            ->where('email', '=', $task->email);
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
                     });
             })
             ->orderByDesc('created_at')
@@ -165,17 +162,14 @@ class WorkflowScreenController
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('user_id')
-                            ->where('user_id', '=', $task->user_id);
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
                     })
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('mobile')
-                            ->where('mobile', '=', $task->mobile);
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
                     })
-                    ->orWhere(function (Builder $query) use ($task) {
-                        $query->whereNotNull('email')
-                            ->where('email', '=', $task->email);
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
                     });
             })
             ->where('type', '=', FollowupType::Notice->value)
