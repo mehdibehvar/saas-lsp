@@ -945,8 +945,12 @@ if (!function_exists('auth_label')) {
 }
 
 if (!function_exists('do_shortcode')) {
-    function do_shortcode(string $content): string
+    function do_shortcode(?string $content): string
     {
+        if (is_null($content) || empty($content)) {
+            return '';
+        }
+
         return DoShortcode::parse($content);
     }
 }
