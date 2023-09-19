@@ -22,6 +22,6 @@ class TopicPolicy extends Policy
     public function close(User $user, Topic $topic)
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user) || $topic->creator_id == $user->id
-            ? AccessResponse::allow() : AccessResponse::deny($this->errorMessage);
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 }
