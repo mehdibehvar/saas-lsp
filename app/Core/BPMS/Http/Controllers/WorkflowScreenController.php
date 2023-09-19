@@ -136,9 +136,16 @@ class WorkflowScreenController
         $followups = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query->where('mobile', '=', $task->mobile)
-                    ->where('email', '=', $task->email)
-                    ->where('user_id', '=', $task->user_id);
+                $query
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
+                    })
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
+                    })
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
+                    });
             })
             ->orderByDesc('created_at')
             ->get();
@@ -154,9 +161,16 @@ class WorkflowScreenController
         $notices = Followup::query()
             ->with('task', 'task.entity', 'task.user', 'task.owner')
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query->where('mobile', '=', $task->mobile)
-                    ->orWhere('email', '=', $task->email)
-                    ->orWhere('user_id', '=', $task->user_id);
+                $query
+                    ->when($task->user_id, function (Builder $query) use ($task) {
+                        $query->where('user_id', '=', $task->user_id);
+                    })
+                    ->when($task->mobile, function (Builder $query) use ($task) {
+                        $query->where('mobile', '=', $task->mobile);
+                    })
+                    ->when($task->email, function (Builder $query) use ($task) {
+                        $query->where('email', '=', $task->email);
+                    });
             })
             ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')

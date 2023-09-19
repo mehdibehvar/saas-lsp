@@ -17,10 +17,17 @@ Route::prefix('support/topic')->group(function () {
 
 Route::prefix('support/topic/{topic:id}/reply')->group(function () {
     Route::post('', [ReplyController::class, 'reply']);
-    Route::put('{reply:id}', [ReplyController::class, 'update']);
+
+    Route::put('{reply:id}', [ReplyController::class, 'update'])
+        ->can('update', Reply::class.',topic,reply');
+
     Route::post('{reply:id}', [ReplyController::class, 'like']);
-    Route::delete('{reply:id}', [ReplyController::class, 'delete']);
-    Route::put('{reply:id}/verify', [ReplyController::class, 'verify']);
+
+    Route::delete('{reply:id}', [ReplyController::class, 'delete'])
+        ->can('delete', Reply::class.',topic,reply');
+
+    Route::put('{reply:id}/verify', [ReplyController::class, 'verify'])
+        ->can('verify', Reply::class.',topic,reply');
 });
 
 Route::prefix('support/community')->group(function () {

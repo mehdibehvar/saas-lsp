@@ -28,7 +28,10 @@ class FollowupController
             'channel', 'state', 'result',
         ]);
 
-        Followup::new($task, FollowupType::Followup, $data, UserService::userId());
+        $followup = Followup::new($task, FollowupType::Followup, $data, UserService::userId());
+
+        $task->state_id = $followup->next_state_id;
+        $task->save();
 
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
@@ -43,9 +46,7 @@ class FollowupController
 
         $followup = Followup::new($task, FollowupType::Refer, $data, UserService::userId());
 
-        if ($followup->next_state_id != $task->state_id) {
-            $task->state_id = $followup->next_state_id;
-        }
+        $task->state_id = $followup->next_state_id;
         $task->owner_id = $data['refer_to_id'];
         $task->save();
 
