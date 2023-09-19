@@ -391,7 +391,9 @@ $(document).ready(function ($) {
             input = form.find('.number-format');
 
         if (input.length > 0) {
-            toNumberFormat(input);
+            input.each(function (index, elm) {
+                toNumberFormat($(elm))
+            });
 
             input.on('keyup', function (event) {
                 // When user select text in the document, also abort.
