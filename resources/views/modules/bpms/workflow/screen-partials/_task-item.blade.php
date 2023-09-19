@@ -3,7 +3,12 @@
     <div class="title">
         <img class="avatar"
              src="{{ $task->user ? $task->user->avatar : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
-             alt="{{ $task->username }}">{{ $task->username }}</div>
+             alt="{{ $task->username }}">
+        <span>{{ $task->username }}</span>
+        @if($task->user_id)
+            <i class="si-user-check text-primary-85 me-auto"></i>
+        @endif
+    </div>
     <div class="content">
         <small class="subtitle">{{ $task->getEntityTitle() }}</small>
         <p class="paragraph">{!! $task->description ?? '' !!}</p>

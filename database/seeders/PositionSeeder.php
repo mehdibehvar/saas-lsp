@@ -212,7 +212,7 @@ class PositionSeeder extends Seeder
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'sales_expert'], [
-            'name_fa' => 'گارشناس فروش',
+            'name_fa' => 'کارشناس فروش',
             'name_en' => 'sales_expert',
             'is_hiring' => 0,
             'hidden' => false,
