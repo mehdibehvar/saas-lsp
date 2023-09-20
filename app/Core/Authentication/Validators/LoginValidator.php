@@ -49,7 +49,7 @@ class LoginValidator extends EntityValidator
             }
         }
 
-        $this->setError('مشخصات وارد شده با اطلاعات ما سازگار نیست.');
+        $this->setError('کاربری با این مشخصات یافت نشد!');
 
         return true;
     }
