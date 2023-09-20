@@ -34,14 +34,14 @@ class EnrollmentLogController extends Controller
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get()
-            ->keyBy('id')
-            ->toArray();
+            ->keyBy('id');
+//            ->toArray();
 
         $data = [
             'enrollment_id' => $enrollment->id,
-            'logs' => $items,
+            'logs' => $items->toArray(),
             'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items[0]?->id
+            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items?->first()?->id
         ];
         return JsonResponse::success('', $data);
     }
@@ -132,6 +132,31 @@ class EnrollmentLogController extends Controller
             ->where('user_id', UserService::userId())
             ->orderByDesc('updated_at')
             ->first();
+
+        if (!$latestLog) {
+            // get first item and first chapter and send response
+            /* @var Product $product */
+            $product = $enrollment->entity;
+
+            /* @var ProductItem $productItem */
+            $productItem = $product->items()
+                ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->orderBy('order')
+                ->first();
+
+            $productItemChapter = ProductItem::query()
+                ->where('type', '=', ProductItemType::Chapter)
+                ->where('id', '=', $productItem->parent_id)
+                ->whereNotNull('published_at')
+                ->orderBy('order')
+                ->first();
+
+            return JsonResponse::success('', [
+                'chapter' => $productItemChapter,
+                'item' => $productItem,
+            ]);
+        }
 
         if ($latestLog->productItem->type == ProductItemType::Chapter) {
             $nextItemOfChapter = ProductItem::query()
