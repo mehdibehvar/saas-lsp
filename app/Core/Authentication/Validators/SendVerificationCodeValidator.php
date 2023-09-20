@@ -8,14 +8,14 @@ class SendVerificationCodeValidator extends EntityValidator
 {
     public function rules(): array
     {
-//        $recaptchaStatus = setting('google_recaptcha_v3_status');
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
 
         return [
             'input' => 'required|string',
-//            'g-recaptcha-response' => [
-//                ($recaptchaStatus ? 'required' : 'sometimes'),
-//                ($recaptchaStatus ? 'captcha' : null),
-//            ],
+            'g-recaptcha-response' => [
+                ($recaptchaStatus ? 'required' : 'sometimes'),
+                ($recaptchaStatus ? 'captcha' : null),
+            ],
         ];
     }
 
