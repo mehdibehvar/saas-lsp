@@ -405,6 +405,18 @@ class Product extends Model
 
         if (!$nextItem) {
             $nextChapter = $this->nextChapter($productItem);
+            if (!$nextChapter) {
+                // get first item of current chapter when next chapter doesn't exist.
+                /* @var ProductItem $currentChapter */
+                $currentChapter = ProductItem::query()
+                    ->where('type', '=', ProductItemType::Chapter)
+                    ->where('id', '=', $productItem->parent_id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->first();
+
+                return $currentChapter->firstItemOfChapter();
+            }
             $nextItem = $nextChapter->firstItemOfChapter();
         }
 
