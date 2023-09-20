@@ -168,7 +168,11 @@ class ProductRichCollector
             $data['productItem'] = ProductItem::find($data['product_item_id']);
         }
 
-        $this->data['next_chapter'] = $data['product']->nextChapter($data['productItem'])?->toArray() ?? [];
+        $nextChapter = $data['product']->nextChapter($data['productItem']);
+        if($nextChapter){
+            $nextChapter->first_item = $nextChapter->firstItemOfChapter()?->toArray();
+        }
+        $this->data['next_chapter'] = $nextChapter?->toArray() ?? [];
     }
 
     public function prevItem(Request $request, array $data)
@@ -200,7 +204,11 @@ class ProductRichCollector
             $data['productItem'] = ProductItem::find($data['product_item_id']);
         }
 
-        $this->data['prev_chapter'] = $data['product']->prevChapter($data['productItem'])?->toArray() ?? [];
+        $prevChapter = $data['product']->prevChapter($data['productItem']);
+        if($prevChapter){
+            $prevChapter->first_item = $prevChapter->firstItemOfChapter()?->toArray();
+        }
+        $this->data['prev_chapter'] = $prevChapter?->toArray() ?? [];
     }
 
     public function chapterStats(Request $request, array $data)
