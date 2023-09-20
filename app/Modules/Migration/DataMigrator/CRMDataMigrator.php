@@ -131,19 +131,12 @@ class CRMDataMigrator extends Command
     {
         try {
             $taskId = $task['id'];
-            $createdBy = $task['created_by'];
-            $userId = $task['user_id'];
             unset($task['id']);
-            unset($task['created_by']);
-            unset($task['user_id']);
             DB::table('bpms_tasks')->updateOrInsert([
                 'id' => $taskId,
-                'created_by' => $createdBy,
-                'user_id' => $userId,
             ], $task);
         } catch (\Exception $exception) {
-            print_r($createdBy);
-            die;
+            dump($task['created_by']);
             dd($exception->getMessage());
         }
     }
