@@ -59,7 +59,7 @@ class CRMDataMigrator extends Command
     {
         return [
             'id' => $task->id,
-            'created_by' => $task->creator_id,
+            'created_by' => ($task->creator_id == 0) ? null : $task->creator_id,
             'owner_id' => $task->owner_id,
             'workflow_id' => $task->workflow_id,
             'state_id' => $this->convertWorkflowState($task->workflow_state_id),
@@ -73,7 +73,7 @@ class CRMDataMigrator extends Command
             'failure_reasons' => $task->failure_reason,
             'variable_values' => $task->vars, // convert json
             'payload' => $this->convertPayload($task),
-            'payment_id' => $task->cart_id, // check this
+            'payment_id' => null, // check this
             'paid_at' => $task->paid_at,
             'income' => $task->income,
             'seconds_to_done' => $task->seconds_to_win,
@@ -81,6 +81,8 @@ class CRMDataMigrator extends Command
             'current_success_probability' => $task->success_probability,
             'last_followup_date' => $task->last_action_date,
             'next_followup_date' => $task->next_action_date,
+            'entity_type' => !is_null($task->product_id) ? 'lms_products' : null,
+            'entity_id' => $task->product_id,
 //            'must_done_at' => $task->
 //            'finalized_at' =>
             'updated_at' => $task->updated_at,
@@ -128,8 +130,20 @@ class CRMDataMigrator extends Command
     private function persistTaskDataToNewSchema(array $task): void
     {
         try {
-            DB::table('bpms_tasks')->insertOrIgnore($task);
+            $taskId = $task['id'];
+            $createdBy = $task['created_by'];
+            $userId = $task['user_id'];
+            unset($task['id']);
+            unset($task['created_by']);
+            unset($task['user_id']);
+            DB::table('bpms_tasks')->updateOrInsert([
+                'id' => $taskId,
+                'created_by' => $createdBy,
+                'user_id' => $userId,
+            ], $task);
         } catch (\Exception $exception) {
+            print_r($createdBy);
+            die;
             dd($exception->getMessage());
         }
     }
