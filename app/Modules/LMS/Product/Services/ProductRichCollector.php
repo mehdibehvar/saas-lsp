@@ -129,6 +129,7 @@ class ProductRichCollector
             ->cloneQuery()
             ->orWhere('slug', $data['id'])
             ->orWhere('id', $data['id'])
+            ->where('is_on_sale', 1)
             ->first();
 
         if (!$product) {
