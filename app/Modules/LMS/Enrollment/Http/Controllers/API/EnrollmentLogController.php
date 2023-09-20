@@ -34,14 +34,14 @@ class EnrollmentLogController extends Controller
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get()
-            ->keyBy('id')
-            ->toArray();
+            ->keyBy('id');
+//            ->toArray();
 
         $data = [
             'enrollment_id' => $enrollment->id,
-            'logs' => $items,
+            'logs' => $items->toArray(),
             'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items[0]?->id
+            'continue_course' => $latestEnrollmentLog?->product_item_id ?? $items?->first()?->id
         ];
         return JsonResponse::success('', $data);
     }
