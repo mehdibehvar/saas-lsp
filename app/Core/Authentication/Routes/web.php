@@ -11,6 +11,10 @@ Route::name('auth.')->group(function () {
         ->name('login.form')
         ->middleware('guest');
 
+    Route::post('pre/login', [AuthController::class, 'preLogin'])
+        ->name('pre.login')
+        ->middleware('guest');
+
     Route::post('login', [AuthController::class, 'login'])
         ->name('login')
         ->middleware('guest');

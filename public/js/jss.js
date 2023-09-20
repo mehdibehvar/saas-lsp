@@ -979,7 +979,9 @@ const Utils = {
         ajaxForm.onSuccess(function (response) {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
-            toast(response.message)
+            if (response.message) {
+                toast(response.message)
+            }
             switch (ajaxForm.afterSuccessAction) {
                 case 'closure' :
                     let fnName = formTag.data('fn');
@@ -1046,6 +1048,9 @@ const Utils = {
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
+                    if (ajaxForm.form.data('stable') === true) {
+                        break;
+                    }
                     ajaxForm.form.closest('.wizard-item').hide().fadeOut();
                     let wizard = ajaxForm.form.attr("data-wizard");
                     $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
@@ -1200,6 +1205,9 @@ const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
+                        if (ajaxForm.form.data('stable') === true) {
+                            break;
+                        }
                         tag.closest('.wizard-item').hide().fadeOut();
                         let wizard = tag.attr("data-wizard");
                         $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
