@@ -176,6 +176,10 @@ function submitLoginForm() {
     $('#login-form').trigger('submit');
 }
 
+function submitPreLoginForm() {
+    $('#pre-login').trigger('submit');
+}
+
 function submitRegisterForm() {
     $('#register-form').trigger('submit');
 }

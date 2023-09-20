@@ -73,6 +73,7 @@ class DashAuthMiddleware
         return in_array($url, [
             url('api/documentation'),
             route('auth.login.form'),
+            route('auth.pre.login'),
             route('auth.login'),
             route('auth.logout'),
             route('auth.register'),
