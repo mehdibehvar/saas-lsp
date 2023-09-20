@@ -103,7 +103,7 @@ class WorkflowScreenController
                 'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
                         ->withCount('followups')
-                        ->when(!$showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
+                        ->when(!$showAny || !has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
                         })
                         ->when($relatedTo, function (Builder $query) use ($relatedTo) {
