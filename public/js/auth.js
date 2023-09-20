@@ -87,7 +87,7 @@ $(document).on('keydown', '.recaptcha-submit', function (e) {
     console.log()
     if (e.key === 'Enter' || e.keyCode === 13) {
         e.preventDefault();
-        $(this).parent().parent().parent().parent().find('.g-recaptcha').trigger('click');
+        $(this).closest('form').find('.g-recaptcha').trigger('click');
 
         return false;
     }
