@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Http\Controllers;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthManager;
 use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\Validators\InputValidator;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
@@ -23,6 +24,16 @@ class AuthController
         }
 
         return WebResponse::view('pages.auth.index');
+    }
+
+    public function preLogin(Request $request)
+    {
+        $validator = InputValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
+        return JsonResponse::success('');
     }
 
     public function login(Request $request)

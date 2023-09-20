@@ -10,7 +10,8 @@
     <div class="">
         <div class="inputs">
             <div class="input lg">
-                <input type="text" name="input" class="ltr en-number">
+                <input type="text" name="input"
+                       class="ltr en-number {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}">
                 <label>{{ auth_label() }}</label>
             </div>
         </div>

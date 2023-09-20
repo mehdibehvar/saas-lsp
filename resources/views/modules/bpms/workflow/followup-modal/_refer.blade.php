@@ -9,13 +9,24 @@
                   data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
                 @csrf
 
-                <div class="col-xl-6 col-lg-12 col-md-6">
+                <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>همکار</label>
                         <select name="refer_to_id" class="users-refer"></select>
                     </div>
                 </div>
-                <div class="col-xl-6 col-lg-12 col-md-6">
+                <div class="col-lg-4 col-12">
+                    <div class="input-group">
+                        <label>اولویت</label>
+                        <select name="priority" class="select2">
+                            @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
+                                <option {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
+                                        value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>مرحله</label>
                         <select name="state">

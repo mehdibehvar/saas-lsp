@@ -187,5 +187,11 @@ return [
         'name_fa'               => 'نام فارسی',
         'name_en'               => 'نام انگلیسی',
         'type'                  => 'نوع',
+        'status'                => 'وضعیت',
+        'priority'              => 'اولویت',
+        'channel'               => 'کانال پیگیری',
+        'state'                 => 'وضعیت',
+        'next_followup_date'    => 'تاریخ پیگیری بعدی',
+        'success_probability'   => 'احتمال موفقیت پیگیری',
     ],
 ];

@@ -32,7 +32,8 @@
     @if(in_array('password', $registrationFields))
         <div class="inputs">
             <div class="input lg">
-                <input type="password" name="password" class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}"
+                <input type="password" name="password"
+                       class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}"
                        autocomplete="new-password">
                 <label>رمز عبور</label>
             </div>

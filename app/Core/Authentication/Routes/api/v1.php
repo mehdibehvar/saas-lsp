@@ -7,6 +7,10 @@ use App\Core\Authentication\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
+    Route::post('pre/login', [AuthController::class, 'preLogin'])
+        ->name('pre.login')
+        ->middleware('guest');
+
     Route::post('login', [AuthController::class, 'login'])
         ->middleware('guest');
 
