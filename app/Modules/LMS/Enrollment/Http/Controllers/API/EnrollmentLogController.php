@@ -133,6 +133,31 @@ class EnrollmentLogController extends Controller
             ->orderByDesc('updated_at')
             ->first();
 
+        if (!$latestLog) {
+            // get first item and first chapter and send response
+            /* @var Product $product */
+            $product = $enrollment->entity;
+
+            /* @var ProductItem $productItem */
+            $productItem = $product->items()
+                ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->orderBy('order')
+                ->first();
+
+            $productItemChapter = ProductItem::query()
+                ->where('type', '=', ProductItemType::Chapter)
+                ->where('id', '=', $productItem->parent_id)
+                ->whereNotNull('published_at')
+                ->orderBy('order')
+                ->first();
+
+            return JsonResponse::success('', [
+                'chapter' => $productItemChapter,
+                'item' => $productItem,
+            ]);
+        }
+
         if ($latestLog->productItem->type == ProductItemType::Chapter) {
             $nextItemOfChapter = ProductItem::query()
                 ->where('parent_id', $latestLog->productItem->id)
