@@ -4,7 +4,7 @@
       class="card wizard-item card-verification">
     @csrf
     <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset-password.form') : url('') }}">
-    <input type="hidden" name="input" value="">
+    <input type="hidden" name="input" value="" id="verification-user-input">
     <input type="hidden" name="auth_method" value="otp">
     @if($isReset)
         <input type="hidden" name="password-reset" value="1">
