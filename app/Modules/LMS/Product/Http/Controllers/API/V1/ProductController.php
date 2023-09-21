@@ -18,6 +18,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
@@ -142,48 +143,16 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
-        $userId = UserService::userId();
-        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
-
-        $chapters = $product
-            ->items()
+        $chapters = ProductItem::query()
+            ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->get()
-            ->each(function ($chapter) use ($enrollment, $userId) {
-                $chapter->first_item = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->orderBy('order')
-                    ->first();
+            ->get();
 
-                $progressPercent = EnrollmentLog::query()
-                    ->where('enrollment_id', $enrollment->id)
-                    ->where('product_item_id', $chapter->id)
-                    ->where('user_id', $userId)
-                    ->first()
-                    ?->progress_percent ?? 0;
+        $chapters = ChapterWithUserDataResource::collection($chapters);
 
-                $chapter->progress_percent = $progressPercent;
-                $chapter->completed_items = EnrollmentLog::query()->
-                whereIn('product_item_id', ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->pluck('id')
-                    ->toArray()
-                )
-                    ->where('enrollment_id', $enrollment->id)
-                    ->whereNotNull('completed_at')
-                    ->count();
-
-                $chapter->items_count = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->count();
-            });
-
-        return JsonResponse::success('', $chapters->toArray());
+        return JsonResponse::success('', ($chapters?->toArray($request) ?? []));
     }
 
     public function chapter(Request $request, Product $product, $chapterId)
