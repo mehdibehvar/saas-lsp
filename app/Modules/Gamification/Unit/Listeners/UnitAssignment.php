@@ -110,6 +110,9 @@ class UnitAssignment implements ShouldQueue
         }
         $antiEvent = BusinessEventUtil::getEvent($antiAction);
         $entityVarName = $gamificationEvent::entityVarName();
+        if (is_null($gamificationEvent->$entityVarName)) {
+            return;
+        }
 
         UserUnit::query()
             ->where('type', '=', UserUnitType::EARN->value)

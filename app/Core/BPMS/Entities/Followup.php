@@ -80,10 +80,10 @@ class Followup extends Model
         }
 
         if ($this->type->isNotice()) {
-            return $this->payload['content'];
+            return $this->payload['content'] ?? '';
         }
 
-        return ' ';
+        return '';
     }
 
     public function creator(): BelongsTo
