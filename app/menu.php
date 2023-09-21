@@ -74,7 +74,7 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'marketing'])],
     ],
     "salesflow" => [
-        ["icon" => "si-shopping-cart-r", "title" => "سفارشات", "url" => route('salesflow.cart.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-shopping-cart-r", "title" => "سفارشات", "url" => route('salesflow.cart.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Author],
         ["icon" => "si-procent-circle-r", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Author],
         ["icon" => "si-cash-r", "title" => "پرداخت ها", "url" => route('salesflow.payment.list'), 'sub_module' => 'payment', 'min_access' => RoleLevel::Author],
         ["icon" => "si-credit-card-outcome-r", "title" => "لینک پرداخت مستقیم", "url" => '', 'min_access' => RoleLevel::Author],
