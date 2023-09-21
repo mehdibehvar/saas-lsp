@@ -64,7 +64,8 @@
                                   data-jsc="footer.collapse-content-role"></span>
                             <span class="row-icon btn-circle sm si-edit-3"
                                   data-jsc="footer.collapse-content-info"></span>
-                            <a href="{{ route('core.user.resume.form', $user->id) }}" class="row-icon btn-circle sm si-clipboard-check"></a >
+                            <a href="{{ route('core.user.resume.form', $user->id) }}"
+                               class="row-icon btn-circle sm si-clipboard-check"></a>
                         </div>
                         {{--                    active--}}
                         <div class="footer">
@@ -222,6 +223,34 @@
                                     <label>
                                         <input type="checkbox" name="check">
                                         مطمئنم
+                                    </label>
+                                </div>
+                                <div class="col-xl-1 col-md-2 col-sm-2">
+                                    <button class="btn-primary w-100">ذخیره</button>
+                                </div>
+                            </form>
+                            <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-verification-info') }}" data-jsc="ajax-form">
+                                @csrf
+                                @method('PUT')
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
+                                <div class="col-xl-2 col-md-3">
+                                <span class="card-title">
+                                <i class="si-info"></i>
+                                تایید کاربر :</span>
+                                </div>
+                                <div class="col-xl-2 col-md-3 col-sm-3 col-5">
+                                    <label>
+                                        <input type="checkbox" name="email_verified"
+                                               value="true" @if($user->emailVerified()) checked="checked" @endif>
+                                        تایید ایمیل
+                                    </label>
+                                </div>
+                                <div class="col-xl-2 col-md-3 col-sm-3 col-5">
+                                    <label>
+                                        <input type="checkbox" name="mobile_verified"
+                                               value="true" @if($user->mobileVerified()) checked="checked" @endif>
+                                        تایید شماره همراه
                                     </label>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-sm-2">

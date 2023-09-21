@@ -283,4 +283,16 @@ class UserController extends Controller
         foreach ($users as $user) CompleteImportUsers::dispatch($user, $position);
         return redirect()->route('core.user.import')->with('message', sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', sizeof($users)));
     }
+
+    public function updateVerificationInfo(Request $request)
+    {
+        $user = User::find($request->get('user_id'));
+
+        $request->has('mobile_verified') ? $user->verifyMobile() : $user->unVerifyMobile();
+        $request->has('email_verified') ? $user->verifyEmail() : $user->unVerifyEmail();
+
+        $user->save();
+
+        return JsonResponse::success('ذخیره شد');
+    }
 }
