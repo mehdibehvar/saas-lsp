@@ -241,21 +241,29 @@
                                 </div>
                                 <div class="col-xl-2 col-md-3 col-sm-3 col-5">
                                     <label>
-                                        <input type="checkbox" name="email_verified"
-                                               value="true" @if($user->emailVerified()) checked="checked" @endif>
-                                        تایید ایمیل
+                                        @if(!$user->emailVerified())
+                                            <input type="checkbox" name="email_verified" value="true">
+                                            تایید ایمیل
+                                        @else
+                                            ایمیل تایید شده
+                                        @endif
                                     </label>
                                 </div>
-                                <div class="col-xl-2 col-md-3 col-sm-3 col-5">
+                                <div class="col-xl-2 col-md-3 col-sm-3 col-5 me-2">
                                     <label>
-                                        <input type="checkbox" name="mobile_verified"
-                                               value="true" @if($user->mobileVerified()) checked="checked" @endif>
-                                        تایید شماره همراه
+                                        @if(!$user->mobileVerified())
+                                            <input type="checkbox" name="mobile_verified" value="true">
+                                            تایید شماره همراه
+                                        @else
+                                            شماره تایید شده
+                                        @endif
                                     </label>
                                 </div>
-                                <div class="col-xl-1 col-md-2 col-sm-2">
-                                    <button class="btn-primary w-100">ذخیره</button>
-                                </div>
+                                @if(!$user->emailVerified() or !$user->mobileVerified())
+                                    <div class="col-xl-1 col-md-2 col-sm-2">
+                                        <button class="btn-primary w-100">ذخیره</button>
+                                    </div>
+                                @endif
                             </form>
                         </div>
                     </div>
