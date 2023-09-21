@@ -140,22 +140,12 @@ class CRMDataMigrator extends Command
                 }
             }
 
-            unset($task['id']);
-            $attributes = [
-                'id' => $taskId,
-            ];
-
-            if (isset($task['user_id']) and !is_null($task['user_id'])) {
-                $attributes['user_id'] = $task['user_id'];
-            }
-
-            DB::table('bpms_tasks')->updateOrInsert($attributes, [
+            DB::table('bpms_tasks')->find($taskId)?->update([
                 'current_state_position' => $task['current_state_position'],
                 'entity_type' => $task['entity_type'],
                 'entity_id' => $task['entity_id'],
             ]);
         } catch (\Exception $exception) {
-            dump(($task['user_id'] ?? null));
             dd(
                 $exception->getMessage(),
                 $exception->getFile(),
