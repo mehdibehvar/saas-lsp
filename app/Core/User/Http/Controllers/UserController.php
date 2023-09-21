@@ -288,8 +288,11 @@ class UserController extends Controller
     {
         $user = User::find($request->get('user_id'));
 
-        $request->has('mobile_verified') ? $user->verifyMobile() : $user->unVerifyMobile();
-        $request->has('email_verified') ? $user->verifyEmail() : $user->unVerifyEmail();
+        if ($request->has('mobile_verified'))
+            $user->verifyMobile();
+
+        if ($request->has('email_verified'))
+            $user->verifyEmail();
 
         $user->save();
 
