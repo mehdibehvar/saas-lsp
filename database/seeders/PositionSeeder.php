@@ -271,7 +271,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'salesflow_reader', 'support_reader', 'crm_author', 'marketing_author', 'salesflow_author']),
+            'roles' => $this->getRoleIds(['okb_author', 'support_reader', 'crm_author', 'marketing_author', 'salesflow_author']),
         ]);
 
         // payment
