@@ -43,6 +43,7 @@ class ProductRichCollector
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
             ->orderBy('created_at', 'desc')
+            ->onSale()
             ->get();
 
         $products->each(function ($product) {
@@ -67,6 +68,7 @@ class ProductRichCollector
     {
         $apiDto = APIDTO::fromRequest($request);
         $productsFilter = new ProductsFilter();
+        $productsFilter->onSale();
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
@@ -79,8 +81,7 @@ class ProductRichCollector
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-//        ->where('status', ProductStatus::Completed)
-        $products = $products->where('is_on_sale', 1);
+//        $products = $products->where('is_on_sale', '=', 1);
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
@@ -103,6 +104,7 @@ class ProductRichCollector
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
             ->search($request->get('s'))
+            ->onSale()
             ->queryParams($request->except($exceptList) ?? [])
             ->terms($request->get('categories'))
             ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
@@ -112,7 +114,6 @@ class ProductRichCollector
         }
 
         $products = $products->cloneQuery()
-            ->where('is_on_sale', 1)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         ProductsResource::collection($products);
@@ -126,14 +127,14 @@ class ProductRichCollector
         $productsFilter = new ProductsFilter();
         $product = $productsFilter
             ->with($apiDTO->getWith())
+            ->onSale()
             ->cloneQuery()
-            ->orWhere('slug', $data['id'])
+            ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])
-            ->where('is_on_sale', 1)
             ->first();
 
         if (!$product) {
-            return $this->data['find'] = null;
+            return $this->data['find'] = [];
         }
 
         $this->data['find'] = (new ProductsResource($product))->toArray($request);
@@ -169,7 +170,7 @@ class ProductRichCollector
         }
 
         $nextChapter = $data['product']->nextChapter($data['productItem']);
-        if($nextChapter){
+        if ($nextChapter) {
             $nextChapter->first_item = $nextChapter->firstItemOfChapter()?->toArray();
         }
         $this->data['next_chapter'] = $nextChapter?->toArray() ?? [];
@@ -205,7 +206,7 @@ class ProductRichCollector
         }
 
         $prevChapter = $data['product']->prevChapter($data['productItem']);
-        if($prevChapter){
+        if ($prevChapter) {
             $prevChapter->first_item = $prevChapter->firstItemOfChapter()?->toArray();
         }
         $this->data['prev_chapter'] = $prevChapter?->toArray() ?? [];

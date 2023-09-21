@@ -83,7 +83,7 @@ class Product extends Model
         'teachers' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
-    protected $guarded = [];
+//    protected $guarded = [];
 
     protected $fillable = [
         'type', 'supertype', 'age_range', 'support_type', 'slug',
@@ -385,11 +385,12 @@ class Product extends Model
 
     public function prevChapter(ProductItem $productItem)
     {
-        return $this->items()
+        return ProductItem::query()
+            ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
-            ->orderBy('order')
             ->whereNotNull('published_at')
+            ->orderByDesc('order')
             ->first();
     }
 
