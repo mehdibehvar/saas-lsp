@@ -1205,7 +1205,7 @@ const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
-                        if (ajaxForm.form.data('stable') === true) {
+                        if (tag.data('stable') === true) {
                             break;
                         }
                         tag.closest('.wizard-item').hide().fadeOut();
