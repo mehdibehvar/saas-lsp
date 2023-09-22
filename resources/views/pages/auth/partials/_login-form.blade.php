@@ -2,7 +2,7 @@
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
-    <input type="hidden" name="input" value="">
+    <input type="hidden" name="input" value="" id="login-user-input">
 
     <div class="header d-flex align-items-center">
         <button type="button" class="icon sm lg white btn-circle wizard-cta m-0" data-wizard=".card-auth">
