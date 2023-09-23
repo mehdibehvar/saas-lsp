@@ -7,10 +7,13 @@ use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -111,12 +114,17 @@ class EnrollmentLogController extends Controller
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
-            EnrollmentLog::{$request->get('signal')}(
+            $enrollmentLogService = new EnrollmentLogService();
+
+            $enrolmentLogDto = new EnrollmentLogDTO(
+                Product::find($productItemId),
                 ProductItem::find($productItemId),
-                $enrollment,
-                $request->user(),
-                new Ip($request->ip())
+                UserService::user(),
+                $request->ip(),
+                EnrollmentLogType::tryFrom($request->get('signal'))
             );
+
+            $enrollmentLogService->log($enrolmentLogDto);
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
