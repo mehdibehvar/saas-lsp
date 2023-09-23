@@ -134,6 +134,7 @@ class WorkflowScreenController
                                     $query->where('display_name', 'LIKE', "%$searchKey%");
                                 });
                         })
+                        ->orderByDesc('priority')
                         ->limit(1500);
                 },
             ]);
