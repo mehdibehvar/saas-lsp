@@ -4,12 +4,12 @@ namespace App\Modules\Dashboard\Entities;
 
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
-use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\factories\WidgetFactory;
-use Illuminate\Database\Eloquent\Builder;
+use App\Modules\Dashboard\Traits\HasUserAccess;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property-read integer $id
@@ -27,14 +27,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
+ *
+ * @property-read Collection|Dashboard[] $dashboards
  */
 class Widget extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUserAccess;
 
     protected static array $activeModules = [];
 
-    protected $table = 'dashboard_widgets';
+    protected $table = 'lsp_widgets';
 
     protected $guarded = ['id'];
 
@@ -79,17 +81,11 @@ class Widget extends Model
         });
     }
 
-    public function scopeUserHaveAccess(Builder $query, User $user)
+    public function dashboards(): BelongsToMany
     {
-        $userPosition = $user->position?->name_en;
-        $userId = $user->id;
-
-        return $query
-            ->where(function (Builder $query) use ($userPosition, $userId) {
-                $query->whereNull('allowed_roles')
-                    ->orWhereJsonLength('allowed_roles', '=', 0)
-                    ->orWhereJsonContains('allowed_roles', $userPosition)
-                    ->orWhereJsonContains('allowed_users', $userId);
-            });
+        return $this->belongsToMany(
+            Dashboard::class, 'lsp_dashboard_widgets',
+            'widget_id', 'dashboard_id'
+        );
     }
 }
