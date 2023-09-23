@@ -316,6 +316,38 @@ class ProductItem extends Model
         return !is_null($this->scheduled_for);
     }
 
+    public function userCompletedChapterItems(int $enrollmentId): int
+    {
+        if (!in_array($this->type, [ProductItemType::Chapter])) {
+            return 0;
+        }
+        return EnrollmentLog::query()
+            ->whereIn('product_item_id',
+                ProductItem::query()
+                    ->where('parent_id', $this->id)
+                    ->whereNotNull('published_at')
+                    ->pluck('id')
+                    ->toArray()
+            )
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('completed_at')
+            ->count();
+    }
+
+    public function userChapterProgressPercent(int $enrollmentId): int
+    {
+        if (!in_array($this->type, [ProductItemType::Chapter])) {
+            return 0;
+        }
+
+        return EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->where('product_item_id', $this->id)
+            ->where('user_id', UserService::userId())
+            ->first()
+            ?->progress_percent ?? 0;
+    }
+
     /* Accessors */
     public function getUriAttribute(): string
     {

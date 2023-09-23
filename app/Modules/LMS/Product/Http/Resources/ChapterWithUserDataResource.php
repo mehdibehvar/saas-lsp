@@ -10,17 +10,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChapterWithUserDataResource extends JsonResource
 {
-    private ?Enrollment $enrollment = null;
-
-    public function __construct($resource)
-    {
-        parent::__construct($resource);
-
-        if (is_null($this->enrollment)) {
-            $this->enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $this->product_id);
-        }
-    }
-
     public function toArray($request)
     {
         return [
@@ -44,34 +33,9 @@ class ChapterWithUserDataResource extends JsonResource
             'is_published' => $this->is_published,
             'items_count' => $this->children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
-            'progress_percent' => $this->progressPercent(),
-            'completed_items' => $this->completedItems(),
-            'first_item' => $this->firstItemOfChapter(),
+            'progress_percent' => $this->progress_percent,
+            'completed_items' => $this->completed_items,
+            'first_item' => $this->first_item,
         ];
-    }
-
-    private function completedItems(): int
-    {
-        return EnrollmentLog::query()
-            ->whereIn('product_item_id',
-                ProductItem::query()
-                    ->where('parent_id', $this->id)
-                    ->whereNotNull('published_at')
-                    ->pluck('id')
-                    ->toArray()
-        )
-            ->where('enrollment_id', $this->enrollment->id)
-            ->whereNotNull('completed_at')
-            ->count();
-    }
-
-    private function progressPercent(): int
-    {
-        return EnrollmentLog::query()
-            ->where('enrollment_id', $this->enrollment->id)
-            ->where('product_item_id', $this->id)
-            ->where('user_id', UserService::userId())
-            ->first()
-            ?->progress_percent ?? 0;
     }
 }

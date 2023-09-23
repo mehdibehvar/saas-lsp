@@ -144,6 +144,8 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+
         $chapters = ProductItem::query()
             ->withCount(['children'])
             ->where('product_id', $product->id)
@@ -152,6 +154,12 @@ class ProductController extends Controller
             ->orderBy('order')
             ->having('children_count', '>', 0)
             ->get();
+
+        $chapters->each(function ($chapter) use ($enrollment) {
+            $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
+            $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
+            $chapter->first_item = $chapter->firstItemOfChapter();
+        });
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
 
