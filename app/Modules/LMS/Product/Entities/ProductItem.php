@@ -461,4 +461,9 @@ class ProductItem extends Model
     {
         return $this->hasMany(FormField::class, 'item_id');
     }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+    }
 }

@@ -144,6 +144,7 @@ class ProductController extends Controller
     public function chaptersWithUserData(Request $request, Product $product)
     {
         $chapters = ProductItem::query()
+            ->withCount(['children'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
