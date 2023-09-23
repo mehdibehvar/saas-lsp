@@ -11,7 +11,7 @@ Route::prefix('dashboard')
         Route::get('/', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('screen/{dashboard:slug}', [DashboardController::class, 'screen'])
+        Route::get('{dashboard:slug}', [DashboardController::class, 'screen'])
             ->can('screen', 'dashboard')
             ->name('dashboard.screen');
 
@@ -20,7 +20,7 @@ Route::prefix('dashboard')
             ->name('dashboard.widget.manage');
     });
 
-Route::prefix('dashboard')
+Route::prefix('dashboard/manager')
     ->name('dashboard.manager.')
     ->group(function () {
         Route::get('list', [DashboardManagerController::class, 'list'])
