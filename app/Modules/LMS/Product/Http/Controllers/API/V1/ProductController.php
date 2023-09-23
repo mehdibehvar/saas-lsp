@@ -149,7 +149,8 @@ class ProductController extends Controller
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->get();
+            ->get()
+            ->where('children_count', '>', 0);
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
 
