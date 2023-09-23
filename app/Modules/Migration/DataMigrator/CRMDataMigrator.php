@@ -2,6 +2,8 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\WorkflowState;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -67,7 +69,7 @@ class CRMDataMigrator extends Command
             'mobile' => $task->mobile,
             'email' => trim($task->email),
             'full_name' => $task->full_name,
-            'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status),
+            'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status, $task->workflow_state_id),
             'description' => $task->description,
             'priority' => $this->convertPriority($task->priority),
             'failure_reasons' => $task->failure_reason,
@@ -131,13 +133,25 @@ class CRMDataMigrator extends Command
     {
         try {
             $taskId = $task['id'];
-            unset($task['id']);
-            DB::table('bpms_tasks')->updateOrInsert([
-                'id' => $taskId,
-            ], $task);
+            $existedTask = Task::find($taskId);
+            if ($existedTask) {
+                if (!is_null($existedTask->entity_id) and !is_null($existedTask->entity_type)) {
+                    return;
+                }
+            }
+
+            DB::table('bpms_tasks')->find($taskId)?->update([
+                'current_state_position' => $task['current_state_position'],
+                'entity_type' => $task['entity_type'],
+                'entity_id' => $task['entity_id'],
+            ]);
         } catch (\Exception $exception) {
-            dump($task['created_by']);
-            dd($exception->getMessage());
+            dd(
+                $exception->getMessage(),
+                $exception->getFile(),
+                $exception->getLine(),
+                $exception->getCode()
+            );
         }
     }
 
@@ -161,7 +175,7 @@ class CRMDataMigrator extends Command
         };
     }
 
-    private function convertWorkflowFinalStatus($finalStatus): ?string
+    private function convertWorkflowFinalStatus($finalStatus, $workflowStateId): ?string
     {
         return match ($finalStatus) {
             1 => 'start',
@@ -169,7 +183,7 @@ class CRMDataMigrator extends Command
             3 => 'final-failed',
             4 => 'final-success',
             5 => 'final-closed',
-            null => null,
+            null => $this->convertWorkflowStateIdToPositionStatus($workflowStateId),
         };
     }
 
@@ -204,5 +218,10 @@ class CRMDataMigrator extends Command
             7 => 'linkedin', // missed
             8, 3 => 'face2face', // meeting, onsite
         };
+    }
+
+    private function convertWorkflowStateIdToPositionStatus($workflowStateId)
+    {
+        return WorkflowState::find($workflowStateId)->position->value;
     }
 }
