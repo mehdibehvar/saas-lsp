@@ -15,6 +15,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Log;
 
 class UnitAssignment implements ShouldQueue
 {
@@ -103,18 +104,33 @@ class UnitAssignment implements ShouldQueue
             ->get();
     }
 
-    private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): void
+    private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): bool
     {
+        $gamificationEventClass = class_basename($gamificationEvent);
+
         if (!class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
-            return;
+            Log::error(
+                "UnitAssignment handler tried to retrieving unit but failed because the antiAction is invalid. \n
+                antiAction value is:$antiAction on Event $gamificationEventClass",
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15)
+            );
+
+            return false;
         }
         $antiEvent = BusinessEventUtil::getEvent($antiAction);
         $entityVarName = $gamificationEvent::entityVarName();
         if (is_null($gamificationEvent->$entityVarName)) {
-            return;
+            // When the varName is invalid or null.
+            Log::error(
+                "UnitAssignment handler tried to retrieving unit but failed because the varName is invalid. \n
+                varName value is:$entityVarName on Event $gamificationEventClass",
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15)
+            );
+
+            return false;
         }
 
-        UserUnit::query()
+        return (bool)UserUnit::query()
             ->where('type', '=', UserUnitType::EARN->value)
             ->whereNull('from_id')
             ->where('event_id', '=', $antiEvent->getKey())
