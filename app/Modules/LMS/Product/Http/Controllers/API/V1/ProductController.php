@@ -388,7 +388,7 @@ class ProductController extends Controller
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            return JsonResponse::unprocessableEntity('لطفا مجدد تلاش کنید');
         }
     }
 
