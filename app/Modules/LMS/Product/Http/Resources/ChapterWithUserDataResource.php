@@ -52,12 +52,13 @@ class ChapterWithUserDataResource extends JsonResource
 
     private function completedItems(): int
     {
-        return EnrollmentLog::query()->
-        whereIn('product_item_id', ProductItem::query()
-            ->where('parent_id', $this->id)
-            ->whereNotNull('published_at')
-            ->pluck('id')
-            ->toArray()
+        return EnrollmentLog::query()
+            ->whereIn('product_item_id',
+                ProductItem::query()
+                    ->where('parent_id', $this->id)
+                    ->whereNotNull('published_at')
+                    ->pluck('id')
+                    ->toArray()
         )
             ->where('enrollment_id', $this->enrollment->id)
             ->whereNotNull('completed_at')

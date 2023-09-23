@@ -26,6 +26,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Builder;
 
 class ProductController extends Controller
 {
@@ -149,8 +150,8 @@ class ProductController extends Controller
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->get()
-            ->where('children_count', '>', 0);
+            ->having('children_count', '>', 0)
+            ->get();
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
 
