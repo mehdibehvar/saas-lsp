@@ -3,7 +3,9 @@
 namespace App\Modules\Dashboard\Traits;
 
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 trait HasUserAccess
 {
@@ -19,5 +21,51 @@ trait HasUserAccess
                     ->orWhereJsonContains('allowed_roles', $userPosition)
                     ->orWhereJsonContains('allowed_users', $userId);
             });
+    }
+
+    public static function loadAllowedRoles(array $entities): void
+    {
+        $rolesNames = array_merge(...array_column($entities, 'allowed_roles'));
+        $roles = Position::query()->whereIn('name_en', $rolesNames)->get(['name_en', 'name_fa']);
+        /* @var Model $entity */
+        foreach ($entities as $entity) {
+            $entity->setRelation('allowedRoles', $roles->whereIn('name_en', $entity->allowed_roles));
+        }
+    }
+
+    public function allowedRoles()
+    {
+        if (isset($this->relations['allowedRoles']) && $this->relations['allowedRoles']) {
+            return $this->relations['allowedRoles'];
+        }
+
+        $this->relations['allowedRoles'] = Position::query()
+            ->whereIn('name_en', $this->allowed_roles)
+            ->get(['name_fa', 'name_en']);
+
+        return $this->relations['allowedRoles'];
+    }
+
+    public static function loadAllowedUsers(array $entities): void
+    {
+        $userIds = array_merge(...array_column($entities, 'allowed_users'));
+        $users = User::query()->whereIn('id', $userIds)->get(['id', 'email', 'display_name']);
+        /* @var Model $entity */
+        foreach ($entities as $entity) {
+            $entity->setRelation('allowedUsers', $users->whereIn('id', $entity->allowed_users));
+        }
+    }
+
+    public function allowedUsers()
+    {
+        if (isset($this->relations['allowedUsers']) && $this->relations['allowedUsers']) {
+            return $this->relations['allowedUsers'];
+        }
+
+        $this->relations['allowedUsers'] = User::query()
+            ->whereIn('id', $this->allowed_users)
+            ->get(['id', 'email', 'display_name']);
+
+        return $this->relations['allowedUsers'];
     }
 }

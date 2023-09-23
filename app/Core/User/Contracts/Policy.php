@@ -48,7 +48,10 @@ abstract class Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    abstract protected function isOwner(User $user, Model $entity): bool;
+    protected function isOwner(User $user, Model $entity): bool
+    {
+        return false;
+    }
 
     // Force child class to define property module
     public function __get($key)

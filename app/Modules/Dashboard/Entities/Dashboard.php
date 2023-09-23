@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -15,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property string $name_en
  * @property string $name_fa
  * @property int $order
+ * @property boolean $is_active
  * @property array $allowed_roles
  * @property array $allowed_users
  *
@@ -34,6 +36,7 @@ class Dashboard extends Model
     protected $casts = [
         'allowed_users' => 'array',
         'allowed_roles' => 'array',
+        'is_active' => 'boolean',
     ];
 
     public static function newFactory()

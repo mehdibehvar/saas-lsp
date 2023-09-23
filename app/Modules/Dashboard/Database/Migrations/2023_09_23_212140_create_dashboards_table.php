@@ -15,11 +15,11 @@ return new class extends Migration {
             $table->string('name_en', 256);
 
             $table->unsignedInteger('order');
+            $table->boolean('is_active')->default(0);
 
             $table->json('allowed_roles');
             $table->json('allowed_users');
 
-            $table->softDeletes();
             $table->timestamps();
         });
     }
