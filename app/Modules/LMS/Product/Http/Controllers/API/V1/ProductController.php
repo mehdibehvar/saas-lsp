@@ -24,9 +24,11 @@ use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Builder;
+use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
 {
@@ -368,7 +370,8 @@ class ProductController extends Controller
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            Integration::captureUnhandledException($exception);
+            return JsonResponse::unprocessableEntity('لطفا مجدد تلاش کنید');
         }
     }
 
