@@ -33,7 +33,7 @@ class EnrollmentLogService
 
     public function logChapterProgress(Product $product, ProductItem $productItem, User $user = null, Enrollment $enrollment = null): void
     {
-        (new UpdateChapterProgressPercentJob($productItem, $enrollment, $user))->handle();
+        UpdateChapterProgressPercentJob::dispatch($productItem, $enrollment, $user);
     }
 
     private function visited(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
