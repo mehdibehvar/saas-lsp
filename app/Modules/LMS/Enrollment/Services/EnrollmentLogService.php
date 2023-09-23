@@ -13,7 +13,7 @@ use Carbon\Carbon;
 
 class EnrollmentLogService
 {
-    private function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
+    public function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
         $enrollment = $this->getUserEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
         if (!$enrollment) {
