@@ -5,6 +5,7 @@ namespace App\Core\Notification\Entities;
 use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read  int $id
@@ -24,8 +25,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property array $channels
  * @property boolean $is_active
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class NotificationMessage extends Model
 {

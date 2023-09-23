@@ -23,15 +23,9 @@ class UserRegistrationSMSNotification extends Notification implements ShouldQueu
     public function toSms($notifiable)
     {
         return [
-            'pattern' => '',
+            'type' => 'message',
             'to' => [$notifiable->mobile],
-            'message' => "شما با شماره موبایل {$this->mobile} و رمز عبور {$this->password}‌ ثبت نام شده اید",
-            'data' => [
-                '%token' => '',
-                '%token2' => '',
-                '%token3' => '',
-            ],
-            'template-slug' => '',
+            'message' => sprintf("شما با شماره موبایل %s و رمز عبور %s ثبت نام شده اید", $this->mobile, $this->password),
         ];
     }
 }
