@@ -14,7 +14,7 @@ class WorkflowValidator extends EntityValidator
             'name_en' => 'required|string|max:256',
             'max_duration' => 'required|numeric',
             'type' => 'required|in:'.implode(',', array_column(WorkflowType::cases(), 'value')),
-            'allowed_initiators' => 'required|array',
+            'allowed_initiators' => 'nullable|array',
             'allowed_initiators.*' => 'string|exists:hr_positions,name_en',
             'workflow_manager' => 'required|numeric|exists:users,id',
         ];
