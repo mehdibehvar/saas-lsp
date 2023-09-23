@@ -30,11 +30,13 @@ class UpdateChapterProgressPercentJob implements ShouldQueue
             $chapterId = $this->productItem->parent_id;
 
             $itemsCount = ProductItem::query()
+                ->where('product_id', $this->productItem->product_id)
                 ->where('parent_id', $chapterId)
                 ->whereNotNull('published_at')
                 ->count();
 
             $itemsIds = ProductItem::query()
+                ->where('product_id', $this->productItem->product_id)
                 ->where('parent_id', $chapterId)
                 ->whereNotNull('published_at')
                 ->orderBy('order')

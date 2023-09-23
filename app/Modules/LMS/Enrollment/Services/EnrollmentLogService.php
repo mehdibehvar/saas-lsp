@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 
 class EnrollmentLogService
@@ -30,6 +31,10 @@ class EnrollmentLogService
         return $log;
     }
 
+    public function logChapterProgress(Product $product, ProductItem $productItem, User $user = null, Enrollment $enrollment = null): void
+    {
+        (new UpdateChapterProgressPercentJob($productItem, $enrollment, $user))->handle();
+    }
 
     private function visited(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
