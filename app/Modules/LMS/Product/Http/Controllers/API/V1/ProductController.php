@@ -163,7 +163,7 @@ class ProductController extends Controller
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
 
-        return JsonResponse::success('', ($chapters?->toArray($request) ?? []));
+        return JsonResponse::success('', $chapters->toArray($request));
     }
 
     public function chapter(Request $request, Product $product, $chapterId)
