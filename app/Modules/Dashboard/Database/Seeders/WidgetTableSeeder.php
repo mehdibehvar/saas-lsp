@@ -36,8 +36,12 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 1,
             'is_active' => 1,
-            'payload' => ['thumbnail' => asset('img/widget-manager/business-insight.jpg')],
+            'payload' => ['thumbnail' => asset('img/widget-manager/business-insight.png')],
         ]);
+
+        Widget::query()
+            ->where('slug', 'business-insight')
+            ->update(['payload' => ['thumbnail' => asset('img/widget-manager/business-insight.png')]]);
 
         Widget::query()->updateOrCreate(['slug' => 'user-insight'], [
             'title' => 'فعالیت کاربر',

@@ -4,7 +4,9 @@ namespace App\Modules\Dashboard\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Dashboard\Entities\Dashboard;
+use App\Modules\Dashboard\Entities\Widget;
 use App\Modules\Dashboard\Http\Filters\DashboardFilter;
 use App\Modules\Dashboard\Validators\DashboardValidator;
 use Illuminate\Http\Request;
@@ -29,14 +31,22 @@ class DashboardManagerController
 
     public function add()
     {
-        return WebResponse::view('modules.dashboard-manager.form');
+        $widgets = Widget::query()->get(['id', 'title', 'payload']);
+
+        return WebResponse::view(
+            'modules.dashboard-manager.form',
+            compact('widgets')
+        );
     }
 
     public function edit(Dashboard $dashboard)
     {
+        $widgets = Widget::query()->get(['id', 'title', 'payload']);
+        $dashboard->load(['widgets']);
+
         return WebResponse::view(
             'modules.dashboard-manager.form',
-            compact('dashboard')
+            compact('dashboard', 'widgets')
         );
     }
 
@@ -44,7 +54,7 @@ class DashboardManagerController
     {
         $validator = DashboardValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'slug', 'name_en', 'name_fa', 'order',
+            'slug', 'name_en', 'name_fa', 'order', 'widgets',
             'is_active', 'allowed_roles', 'allowed_users',
         ]);
 
@@ -56,6 +66,8 @@ class DashboardManagerController
         $dashboard->allowed_roles = $data['allowed_roles'] ?? [];
         $dashboard->allowed_users = $data['allowed_users'] ?? [];
         $dashboard->save();
+
+        $dashboard->widgets()->sync($data['widgets']);
 
         return JsonResponse::success('داشبورد با موفقیت ذخیره شد.');
     }

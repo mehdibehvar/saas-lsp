@@ -11,6 +11,10 @@ Route::prefix('dashboard')
         Route::get('/', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+        Route::get('screen/{dashboard:slug}', [DashboardController::class, 'screen'])
+            ->can('screen', 'dashboard')
+            ->name('dashboard.screen');
+
         Route::post('widget/manage', [DashboardController::class, 'widgetManager'])
             ->can('manage', Widget::class)
             ->name('dashboard.widget.manage');

@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <div class="list-col md">
+            <div class="list-col sm">
                 <span class="title">{{ $dashboard->name_fa }}</span>
                 <span class="subtitle">{{ $dashboard->name_en }}</span>
             </div>
@@ -13,6 +13,7 @@
                 @endforeach
             </div>
         </div>
+        <a href="{{ route('dashboard.screen', $dashboard->slug) }}" class="row-icon ha-show btn-circle sm si-eye"></a>
         <a href="{{ route('dashboard.manager.edit', $dashboard->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ route('dashboard.manager.delete', $dashboard->id) }}","backurl":"{{ route('dashboard.manager.list') }}","header":"حذف پرسونا","message":"آیا قصد دارید این داشبورد را حذف کنید؟","btn":"حذف"}'></a>

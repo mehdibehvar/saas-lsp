@@ -2,7 +2,7 @@
 @section('title', 'داشبورد')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['داشبورد'])
+        @slot('items', ['مدیریت داشبورد ها'])
     @endcomponent
 @endsection
 @section('content')

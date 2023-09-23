@@ -1,7 +1,5 @@
 @extends('layouts.base')
-
 @section('title', 'داشبورد')
-
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard'=>true])
         @slot('items', ['داشبورد'])

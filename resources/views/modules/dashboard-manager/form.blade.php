@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('dashboard.manager.list') => 'داشبورد', $title])
+        @slot('items', [route('dashboard.manager.list') => 'مدیریت داشبورد ها', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -75,6 +75,23 @@
                                             @endforeach
                                         @endif
                                     </select>
+                                </div>
+                            </div>
+
+                            <p>ویجت های این داشبورد را انتخاب کنید:</p>
+                            <div class="gap-0">
+                                <div class="card-grid-activable" style="--item-w: 170px !important">
+                                    @foreach($widgets as $widget)
+                                        <div>
+                                            <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
+                                                   class="switch cursor-pointer"
+                                                {{ isset($dashboard) && in_array($widget->id, $dashboard->widgets->pluck('id')->toArray()) ? 'checked' : '' }}>
+                                            <img src="{{ $widget->payload['thumbnail'] }}" alt="">
+                                            <span class="title">{{ $widget->title }}</span>
+                                            <div class="shape"></div>
+                                            <div class="toggle-input"></div>
+                                        </div>
+                                    @endforeach
                                 </div>
                             </div>
 

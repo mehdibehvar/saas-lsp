@@ -26,6 +26,8 @@ class DashboardValidator extends EntityValidator
             'allowed_roles.*' => 'string|exists:hr_positions,name_en',
             'allowed_users' => 'nullable|array',
             'allowed_users.*' => 'numeric|exists:users,id',
+            'widgets' => 'required|array',
+            'widgets.*' => 'numeric|exists:lsp_widgets,id',
         ];
     }
 }
