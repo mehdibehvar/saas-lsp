@@ -1,5 +1,5 @@
 <section data-jsc="tabs">
-    <div class="header p-0 card-info sticky-header">
+    <div class="header p-0 card-info sticky-header overflow-inherit">
         <div class="tab item active">
             <span class="title">تاپیک‌های پشتیبانی</span>
         </div>
@@ -9,31 +9,33 @@
         <div class="tab ps-2 d-none d-md-flex">
             <span class="title text-secondary-50 fw-400">۲۲۵ فروش تا امروز</span>
         </div>
-        <div class="tab py-0">
-            <button class="btn-circle sm si-filter-2 m-0" onclick="toggleClass(this, '#support_thread_statistics_filter', 'd-none')"></button>
-        </div>
-    </div>
-    <div class="padding-x tab-content active">
-        <div class="col-12 pb-4 d-none" id="support_thread_statistics_filter">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
+        <div class="sticky-action position-relative mx-3 bottom-end">
+            <button class="action-btn btn-circle sm si-filter-2 shadow-none"></button>
+            <div class="action-content card">
+                <div class="card-info">
+                    <div class="tab active">
+                        <span class="title">فیلتر کردن نمودارها</span>
+                    </div>
                 </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <button class="btn-primary sm w-100">نمایش <span class="d-none d-sm-flex me-neg-3">اطلاعات</span></button>
+                <div>
+                    <div class="d-flex flex-column gap-1">
+                        <div class="input-group sm">
+                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                                <input type="radio" name="order" value="day" checked> روزانه
+                            </label>
+                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                                <input type="radio" name="order" value="day"> ماهانه
+                            </label>
+                        </div>
+                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
+                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
+                        <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="padding-x tab-content active">
         <div class="col-12 pt-4">
             <p class="justify-content-center t-text w-100 mb-4 text-secondary-50 d-md-none">
                 ۲۲۵ فروش تا امروز

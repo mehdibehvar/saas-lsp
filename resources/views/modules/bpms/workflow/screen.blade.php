@@ -99,6 +99,8 @@
             });
 
             $('.related_to').select2({
+                placeholder: 'مربوط به',
+                selectionCssClass: "sm",
                 ajax: {
                     url: '{{ route('getAvailableForPurchase') }}',
                     dataType: 'json',

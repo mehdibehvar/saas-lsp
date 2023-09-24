@@ -1,5 +1,5 @@
 <section data-jsc="tabs">
-    <div class="header card-info p-0">
+    <div class="header card-info p-0 overflow-inherit">
         <a class="item active">
             <div class="text">
                 <span class="title">ثبت نام سیستم آموزشی ویدیویی</span>
@@ -10,53 +10,38 @@
                 <span class="title">ثبت نام سیستم آموزشی هاروارد</span>
             </div>
         </a>
-    </div>
-    <div class="padding tab-content active">
-        <div class="col-12 pb-5">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
+        <div class="sticky-action position-relative ms-3 bottom-end me-auto">
+            <button class="action-btn btn-circle sm si-filter-2 shadow-none"></button>
+            <div class="action-content card">
+                <div class="card-info">
+                    <div class="tab active">
+                        <span class="title">فیلتر کردن نمودارها</span>
+                    </div>
                 </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                <div>
+                    <div class="d-flex flex-column gap-1">
+                        <div class="input-group sm">
+                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                                <input type="radio" name="order" value="day" checked> روزانه
+                            </label>
+                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                                <input type="radio" name="order" value="day"> ماهانه
+                            </label>
+                        </div>
+                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
+                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
+                        <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="padding tab-content active">
         <div class="col-12">
             <div id="system_registration_statistics"></div>
         </div>
     </div>
     <div class="padding tab-content">
-        <div class="col-12 pb-5">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
-                </div>
-            </div>
-        </div>
         <div class="col-12">
             <div id="system_registration_statistics_harvard"></div>
         </div>
