@@ -140,11 +140,14 @@ class CRMDataMigrator extends Command
                 }
             }
 
-            DB::table('bpms_tasks')->find($taskId)?->update([
-                'current_state_position' => $task['current_state_position'],
-                'entity_type' => $task['entity_type'],
-                'entity_id' => $task['entity_id'],
-            ]);
+            DB::table('bpms_tasks')
+                ->where('id', $taskId)
+                ->update(
+                    [
+                        'current_state_position' => $task['current_state_position'],
+                        'entity_type' => $task['entity_type'],
+                        'entity_id' => $task['entity_id'],
+                    ]);
         } catch (\Exception $exception) {
             dd(
                 $exception->getMessage(),

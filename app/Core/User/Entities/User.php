@@ -336,9 +336,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Address::class);
     }
 
-    public function resume(): HasMany
+    public function resume(): HasOne
     {
-        return $this->hasMany(Resume::class);
+        return $this->hasOne(Resume::class)->orderByDesc('id');
     }
 
     public function bankAccounts()
