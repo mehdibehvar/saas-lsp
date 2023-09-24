@@ -32,7 +32,7 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        ProductResource::collection($products);
+        //ProductResource::collection($products);
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
