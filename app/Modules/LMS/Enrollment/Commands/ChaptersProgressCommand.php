@@ -19,7 +19,6 @@ class ChaptersProgressCommand extends Command
     protected $description = 'Persist all chapters progress data';
 
     private EnrollmentLogService $enrollmentLogService;
-    private $products;
 
     public function __construct()
     {
@@ -45,9 +44,9 @@ class ChaptersProgressCommand extends Command
         $progressBar->start($this->getCountOfAffectableEnrollments($productId));
         $this->info("\n");
 
-        $this->getProducts($productId);
+        $products = $this->getProducts($productId);
 
-        $this->startCalculation($progressBar);
+        $this->startCalculation($products, $progressBar);
 
         $progressBar->finish();
 
@@ -55,8 +54,10 @@ class ChaptersProgressCommand extends Command
         $this->info("Chapters progress data persisted successfully\n");
     }
 
-    private function getProducts(int $productId = null): void
+    private function getProducts(int $productId = null): array
     {
+        $productsWithItems = [];
+
         Product::query()
             ->orderBy('id')
             ->where(function ($query) use ($productId) {
@@ -64,20 +65,22 @@ class ChaptersProgressCommand extends Command
                     $query->where('id', $productId);
                 }
             })
-            ->chunk(100, function ($products) use ($productId) {
+            ->chunk(100, function ($products) use ($productId, &$productsWithItems) {
                 foreach ($products as $product) {
-                    $this->products[$product->id] = ProductItem::query()
+                    $productsWithItems[$product->id] = ProductItem::query()
                         ->where('product_id', $product->id)
                         ->whereNotNull('published_at')
                         ->orderBy('order')
                         ->get();
                 }
             });
+
+        return $productsWithItems;
     }
 
-    public function startCalculation(&$progressBar): void
+    public function startCalculation($products, &$progressBar): void
     {
-        foreach ($this->products as $productId => $productItems) {
+        foreach ($products as $productId => $productItems) {
             Enrollment::query()
                 ->with(['user', 'entity'])
                 ->where('entity_type', 'lms_products')
