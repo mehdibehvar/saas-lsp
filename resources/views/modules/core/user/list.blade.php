@@ -36,10 +36,12 @@
                             <div class="scrollable">
                                 <img class="avatar lg"
                                      src="{{ !is_null($user->email) ?  \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) : 'https://www.gravatar.com/avatar/03cb9a9e92b27c603bf2f87b5f4a4c66.jpg?s=80&d=mp&r=g' }}"
-                                     alt="{{ $user->real_name }}">
+                                     alt="{{ $user->real_name }}" data-tooltip="یوز آیدی: {{ $user->id }}">
                                 <div class="list-col">
-                                    <span class="title">{{ $user->real_name }}</span>
-                                    <span class="subtitle">{{ $user->display_name }}</span>
+                                    <span class="title"
+                                          data-tooltip="یوز آیدی: {{ $user->id }}">{{ $user->real_name }}</span>
+                                    <span class="subtitle"
+                                          data-tooltip="یوز آیدی: {{ $user->id }}">{{ $user->display_name }}</span>
                                 </div>
                                 <div class="separator"></div>
                                 <div class="list-col">
@@ -58,14 +60,14 @@
                             @if(!$user->hasPosition('platform_owner'))
                                 <a href="{{ route('core.user.login-as', $user->id) }}"
                                    class="row-icon btn-circle sm si-user-arrow-right"
-                                   title="ورود به اکانت {{ $user->real_name }}"></a>
+                                   data-tooltip="ورود به اکانت {{ $user->real_name }}"></a>
                             @endif
                             <span class="row-icon btn-circle sm si-shield-check"
-                                  data-jsc="footer.collapse-content-role"></span>
+                                  data-jsc="footer.collapse-content-role" data-tooltip="نقش کاربر"></span>
                             <span class="row-icon btn-circle sm si-edit-3"
-                                  data-jsc="footer.collapse-content-info"></span>
+                                  data-jsc="footer.collapse-content-info" data-tooltip="ویرایش کاربر"></span>
                             <a href="{{ route('core.user.resume.form', $user->id) }}"
-                               class="row-icon btn-circle sm si-clipboard-check"></a>
+                               class="row-icon btn-circle sm si-clipboard-check" data-tooltip="رزومه"></a>
                         </div>
                         {{--                    active--}}
                         <div class="footer">
@@ -125,21 +127,21 @@
 
                                 @csrf
                                 @method('PUT')
-                                <div class="col-xl-2 col-md-3">
-                                    <span class="card-title">نقش های فعلی</span>
-                                </div>
                                 <input type="hidden" name="user_id" value="{{ $user->id }}">
-                                <div class="col-xl-3 col-md-4 col-8">
-                                    <select name="position_id" id="" class="select2" data-placeholder="انتخاب نقش‌ها">
-                                        <option></option>
-                                        @foreach($positions as $position)
-                                            <option
-                                                value="{{ $position->id }}" {{ $user->position?->id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="col-xl-4 col-md-4 col-8">
+                                    <div class="input-group">
+                                        <label>نقش فعلی</label>
+                                        <select name="position_id" class="select2">
+                                            <option></option>
+                                            @foreach($positions as $position)
+                                                <option
+                                                    value="{{ $position->id }}" {{ $user->position?->id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-xl-1 col-md-2 col-4">
-                                    <button class="btn-primary w-100">ذخیره</button>
+                                    <button class="btn-primary w-100 sm">ذخیره</button>
                                 </div>
                             </form>
                         </div>
