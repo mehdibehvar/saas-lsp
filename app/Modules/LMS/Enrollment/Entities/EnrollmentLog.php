@@ -87,6 +87,55 @@ class EnrollmentLog extends Model
         return (new EnrollmentLogService())->log($enrollmentLogDto);
     }
 
+    public function addVisit(): self
+    {
+        $this->visit_count = +1;
+
+        return $this;
+    }
+
+    public function updateFirstVisitedAt(Carbon $carbon): self
+    {
+        $this->first_visited_at = $carbon;
+
+        return $this;
+    }
+
+    public function updateLastVisitedAt(Carbon $carbon): self
+    {
+        $this->last_visited_at = $carbon;
+
+        return $this;
+    }
+
+    public function updateFirstPlayedAt(Carbon $carbon): self
+    {
+        $this->first_played_at = $carbon;
+
+        return $this;
+    }
+
+    public function updateLastPlayedAt(Carbon $carbon): self
+    {
+        $this->last_played_at = $carbon;
+
+        return $this;
+    }
+
+    public function updateCompletedAt(Carbon $carbon): self
+    {
+        $this->completed_at = $carbon;
+
+        return $this;
+    }
+
+    public function setNewIp(string $ip): self
+    {
+        $this->ip = $ip;
+
+        return $this;
+    }
+
     public function productItem(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'product_item_id');

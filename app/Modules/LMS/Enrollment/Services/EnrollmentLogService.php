@@ -47,10 +47,11 @@ class EnrollmentLogService
         $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         if ($log) {
-            $log->visit_count += 1;
-            $log->last_visited_at = Carbon::now();
-            $log->ip = $enrollmentLogDTO->getIp();
-            $log->save();
+            $log
+                ->addVisit()
+                ->updateLastVisitedAt(Carbon::now())
+                ->setNewIp($enrollmentLogDTO->getIp())
+                ->save();
 
             return $log;
         }
@@ -73,11 +74,12 @@ class EnrollmentLogService
 
         if ($log) {
             if (is_null($log->first_played_at)) {
-                $log->first_played_at = Carbon::now();
+                $log->updateFirstVisitedAt(Carbon::now());
             }
-            $log->last_played_at = Carbon::now();
-            $log->ip = $enrollmentLogDTO->getIp();
-            $log->save();
+            $log
+                ->updateLastPlayedAt(Carbon::now())
+                ->setNewIp($enrollmentLogDTO->getIp())
+                ->save();
 
             return $log;
         }
@@ -98,9 +100,10 @@ class EnrollmentLogService
         $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         if ($log) {
-            $log->completed_at = Carbon::now();
-            $log->ip = $enrollmentLogDTO->getIp();
-            $log->save();
+            $log
+                ->updateCompletedAt(Carbon::now())
+                ->setNewIp($enrollmentLogDTO->getIp())
+                ->save();
 
             return $log;
         }
