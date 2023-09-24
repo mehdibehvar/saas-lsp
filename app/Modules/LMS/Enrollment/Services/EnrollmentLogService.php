@@ -2,14 +2,16 @@
 
 namespace App\Modules\LMS\Enrollment\Services;
 
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Carbon\Carbon;
 
 class EnrollmentLogService
@@ -21,28 +23,28 @@ class EnrollmentLogService
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
-        $log = $this->{$enrollmentLogDTO->getEnrollmentLogType()->value}($enrollment, $enrollmentLogDTO);
+        $log = match ($enrollmentLogDTO->getEnrollmentLogType()) {
+            EnrollmentLogType::Visited => $this->visited($enrollment, $enrollmentLogDTO),
+            EnrollmentLogType::Played => $this->played($enrollment, $enrollmentLogDTO),
+            EnrollmentLogType::Completed => $this->completed($enrollment, $enrollmentLogDTO),
+        };
 
         $this
             ->updateEnrollmentLastLogDate($enrollment)
             ->updateEnrollmentProgress($enrollment)
-            ->updateChapterProgress($enrollment, $enrollmentLogDTO);
+            ->updateChapterProgress($enrollment, $enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         return $log;
     }
 
-    public function logChapterProgress(Product $product, ProductItem $productItem, User $user = null, Enrollment $enrollment = null): void
+    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): void
     {
-        UpdateChapterProgressPercentJob::dispatch($productItem, $enrollment, $user);
+        $this->updateChapterProgress($enrollment, $product, $productItem, $user);
     }
 
     private function visited(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
-        $log = EnrollmentLog::query()->where([
-            'product_item_id' => $enrollmentLogDTO->getProductItem()->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $enrollmentLogDTO->getUser()->id,
-        ])->first();
+        $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         if ($log) {
             $log->visit_count += 1;
@@ -67,11 +69,7 @@ class EnrollmentLogService
 
     private function played(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
-        $log = EnrollmentLog::query()->where([
-            'product_item_id' => $enrollmentLogDTO->getProductItem()->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $enrollmentLogDTO->getUser()->id,
-        ])->first();
+        $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         if ($log) {
             if (is_null($log->first_played_at)) {
@@ -97,11 +95,7 @@ class EnrollmentLogService
 
     private function completed(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
-        $log = EnrollmentLog::query()->where([
-            'product_item_id' => $enrollmentLogDTO->getProductItem()->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $enrollmentLogDTO->getUser()->id,
-        ])->first();
+        $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
         if ($log) {
             $log->completed_at = Carbon::now();
@@ -133,11 +127,34 @@ class EnrollmentLogService
         return $this;
     }
 
-    private function updateChapterProgress(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): self
+    private function updateChapterProgress(Enrollment $enrollment, Product $product, ProductItem $productItem, User $user): void
     {
-        UpdateChapterProgressPercentJob::dispatch($enrollmentLogDTO->getProductItem(), $enrollment, $enrollmentLogDTO->getUser());
+        if (in_array($productItem->type, [
+            ProductItemType::Chapter,
+            ProductItemType::Heading
+        ])) {
+            return;
+        }
 
-        return $this;
+        $chapterId = $productItem->parent_id;
+
+        $itemsCount = $this->getProductItemsCount($product, $productItem);
+
+        $itemsIds = $this->getProductItemsIds($product, $productItem);
+
+        $enrollmentLogsCount = $this->getUserEnrollmentLogsCount($enrollment, $user, $itemsIds);
+
+        EnrollmentLog::query()
+            ->where('enrollment_id', $enrollment->id)
+            ->where('product_item_id', $chapterId)
+            ->where('user_id', $user->id)
+            ->updateOrInsert([
+                'enrollment_id' => $enrollment->id,
+                'product_item_id' => $chapterId,
+                'user_id' => $user->id,
+            ], [
+                'progress_percent' => PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount),
+            ]);
     }
 
     private function updateEnrollmentProgress($enrollment): self
@@ -145,5 +162,51 @@ class EnrollmentLogService
         $enrollment->updateProgressPercent()->save();
 
         return $this;
+    }
+
+    private function getProductItemsCount(Product $product, ProductItem $chapter): int
+    {
+        if ($chapter->type != ProductItemType::Chapter) {
+            throw new \InvalidArgumentException('Product item is not a chapter');
+        }
+
+        return ProductItem::query()
+            ->where('product_id', $product->id)
+            ->where('parent_id', $chapter->id)
+            ->whereNotNull('published_at')
+            ->count();
+    }
+
+    private function getProductItemsIds(Product $product, ProductItem $chapter): array
+    {
+        if ($chapter->type != ProductItemType::Chapter) {
+            throw new \InvalidArgumentException('Product item is not a chapter');
+        }
+
+        return ProductItem::query()
+            ->where('product_id', $product->id)
+            ->where('parent_id', $chapter->id)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->pluck('id')
+            ->toArray();
+    }
+
+    private function getUserEnrollmentLogsCount(Enrollment $enrollment, User $user, array $itemsIds): int
+    {
+        return EnrollmentLog::query()
+            ->where('enrollment_id', $enrollment->id)
+            ->where('user_id', $user->id)
+            ->whereIn('product_item_id', $itemsIds)
+            ->count();
+    }
+
+    private function getLogOfProductItemForUser(Enrollment $enrollment, ProductItem $productItem, User $user): EnrollmentLog
+    {
+        return EnrollmentLog::query()->where([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ])->first();
     }
 }
