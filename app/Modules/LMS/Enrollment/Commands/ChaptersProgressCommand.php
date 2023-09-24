@@ -45,7 +45,7 @@ class ChaptersProgressCommand extends Command
         $progressBar->start($this->getCountOfAffectableEnrollments($productId));
         $this->info("\n");
 
-        $this->gatherProducts($productId);
+        $this->getProducts($productId);
 
         $this->startCalculation($progressBar);
 
@@ -55,10 +55,16 @@ class ChaptersProgressCommand extends Command
         $this->info("Chapters progress data persisted successfully\n");
     }
 
-    private function gatherProducts(int $productId = null): void
+    private function getProducts(int $productId = null): void
     {
-        if (is_null($productId)) {
-            Product::query()->orderBy('id')->chunk(100, function ($products) {
+        Product::query()
+            ->orderBy('id')
+            ->where(function ($query) use ($productId) {
+                if ($productId) {
+                    $query->where('id', $productId);
+                }
+            })
+            ->chunk(100, function ($products) use ($productId) {
                 foreach ($products as $product) {
                     $this->products[$product->id] = ProductItem::query()
                         ->where('product_id', $product->id)
@@ -67,21 +73,6 @@ class ChaptersProgressCommand extends Command
                         ->get();
                 }
             });
-
-            return;
-        }
-
-        $product = Product::find($productId);
-
-        if (!$product) {
-            $this->error('Product does not exists');
-        }
-
-        $this->products[$product->id] = ProductItem::query()
-            ->where('product_id', $product->id)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->get();
     }
 
     public function startCalculation(&$progressBar): void

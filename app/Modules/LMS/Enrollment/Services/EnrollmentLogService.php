@@ -139,21 +139,21 @@ class EnrollmentLogService
             return;
         }
 
-        $chapterId = $productItem->parent_id;
+        $chapter = ProductItem::find($productItem->parent_id);
 
-        $itemsCount = $this->getProductItemsCount($product, $productItem);
+        $itemsCount = $this->getProductItemsCount($product, $chapter);
 
-        $itemsIds = $this->getProductItemsIds($product, $productItem);
+        $itemsIds = $this->getProductItemsIds($product, $chapter);
 
         $enrollmentLogsCount = $this->getUserEnrollmentLogsCount($enrollment, $user, $itemsIds);
 
         EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
-            ->where('product_item_id', $chapterId)
+            ->where('product_item_id', $chapter->id)
             ->where('user_id', $user->id)
             ->updateOrInsert([
                 'enrollment_id' => $enrollment->id,
-                'product_item_id' => $chapterId,
+                'product_item_id' => $chapter->id,
                 'user_id' => $user->id,
             ], [
                 'progress_percent' => PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount),
