@@ -28,7 +28,9 @@ class IconControllers
     {
         $data = (new IconFilter())
             ->search($request->get('s'))
-            ->get(['class', 'id']);
+            ->select(['class', 'id'])
+            ->paginate(50)
+            ->toArray();
 
         return JsonResponse::success('', compact('data'));
     }

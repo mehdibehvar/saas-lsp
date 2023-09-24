@@ -13,4 +13,9 @@ class MobileVerificationCodeValidator extends EntityValidator
             'input' => 'required'
         ];
     }
+
+    public function attributes(): array
+    {
+        return ['input' => 'شماره موبایل'];
+    }
 }

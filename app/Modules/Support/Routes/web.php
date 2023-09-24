@@ -88,7 +88,7 @@ Route::prefix('support/topic/{topic}')
             ->name('reply.verify');
 
         Route::post('{reply}/like', [ReplyController::class, 'like'])
-            ->can('like', Reply::class.',topic,reply')
+            ->can('like', Reply::class.',reply')
             ->name('reply.like');
     });
 

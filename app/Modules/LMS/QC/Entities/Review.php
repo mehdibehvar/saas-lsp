@@ -32,7 +32,7 @@ class Review extends Model
 {
     public $table = 'lms_reviews';
 
-//    protected $guarded = ['id'];
+    protected $guarded = [];
 
     protected $casts = [
         'type' => ReviewType::class,

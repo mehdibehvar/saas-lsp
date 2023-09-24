@@ -96,7 +96,13 @@ class ProductController extends Controller
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
-        $teachers = Employee::where('position_id', Position::where('name_en', 'teacher')->first()->id)->get();
+        $teachers = Employee::query()->whereIn('position_id', [
+            1,
+            2,
+            9,
+            11,
+            17
+        ])->get();
         $communites = Community::all();
 
         return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
@@ -179,7 +185,9 @@ class ProductController extends Controller
             $videoStreamService = new VideoStream();
             $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product', 'deleteCode', 'channels'));
+        $meta = json_decode($product?->meta);
+        $seo = json_decode($product?->seo);
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('seo', 'meta', 'product', 'deleteCode', 'channels'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -422,7 +430,7 @@ class ProductController extends Controller
 
         $videosCount = sizeof($channelVideos);
         foreach ($channelVideos as $round => $video)
-            ImportProductItem::dispatch($video, $product, $parent, $videosCount - ++$round);
+            ImportProductItem::dispatch($video, $product, $parent, auth()->id(), $videosCount - ++$round);
 
         $product->stream_id = $request->get('channel_id');
         $product->save();
@@ -430,5 +438,25 @@ class ProductController extends Controller
         return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $videosCount), [
             'backUrl' => route('lms.product.editor', $product->slug)
         ]);
+    }
+
+
+    public function metadata(Request $request, Product $product)
+    {
+        $meta = json_decode($product?->meta, true) ?? [];
+        $seo = json_decode($product?->seo, true) ?? [];
+        $meta['slogan'] = strip_tags($request->get('slogan'));
+        $meta['short_description'] = $request->get('short_description');
+        $meta['demo_video_urls'] = explode("\r\n", $request->get('demo_video_urls'));
+
+        $seo['title'] = $request->get('seo_title');
+        $seo['description'] = $request->get('seo_description');
+
+        $product->meta = json_encode($meta);
+        $product->seo = json_encode($seo);
+        $product->description = $request->get('description');
+        $product->save();
+
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 }

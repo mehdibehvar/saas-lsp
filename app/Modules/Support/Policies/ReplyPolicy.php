@@ -2,47 +2,46 @@
 
 namespace App\Modules\Support\Policies;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
+use Illuminate\Database\Eloquent\Model;
 
-// TODO: develop ReplyPolicy.
-class ReplyPolicy
+class ReplyPolicy extends Policy
 {
-    public function viewAny(User $user): AccessResponse
+    protected string $module = 'support';
+
+    protected function isOwner(User $user, Model $entity): bool
     {
-        // return AccessResponse::deny('message');
-        return AccessResponse::allow();
+        /* @var Reply $entity */
+        return $user->id == $entity->replier_id;
     }
 
-    public function view(User $user, Topic $topic): AccessResponse
+    protected function isTopicOwner(User $user, Topic $topic): bool
     {
-        return AccessResponse::allow();
+        return $user->id == $topic->creator_id;
     }
 
-    public function create(User $user, Topic $topic): AccessResponse
+    public function delete(User $user, Model $entity): AccessResponse
     {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, Topic $topic, Reply $reply): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function delete(User $user, Topic $topic, Reply $reply): AccessResponse
-    {
-        return AccessResponse::allow();
+        return has_min_access(RoleLevel::Editor, $this->module, $user) || $this->isOwner($user, $entity)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
     public function verify(User $user, Topic $topic, Reply $reply)
     {
-        return AccessResponse::allow();
-    }
+        if ($topic->status == TopicStatus::RESOLVED) {
+            return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
+        }
+        if ($topic->status == TopicStatus::CLOSED) {
+            return AccessResponse::deny('تیکت شما بسته شده است.');
+        }
 
-    public function like(User $user, Topic $topic, Reply $reply)
-    {
-        return AccessResponse::allow();
+        return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 }

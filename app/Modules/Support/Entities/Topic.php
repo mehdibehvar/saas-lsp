@@ -180,7 +180,7 @@ class Topic extends Model implements HasAttachmentContract
     public function resolve($reply): self
     {
         if (TopicStatus::CLOSED === $this->status) {
-            throw new RuntimeException('Closed topic can not be resolved!');
+            throw new RuntimeException('تاپیک مورد نظر شما بسته شده است.');
         }
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();

@@ -46,7 +46,8 @@ class Kernel extends HttpKernel
         'api' => [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             ClientApiKeyAuthorization::class,
-            'throttle:api',
+           'throttle:api',
+        //    'throttle:1,1',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\TrackLastActiveAt::class,
         ],

@@ -16,6 +16,8 @@ use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 class EnrolledCartItemsAfterCartPaid
 {
@@ -49,7 +51,11 @@ class EnrolledCartItemsAfterCartPaid
             }
         }
 
-        event(new SalesFlowCompleted($cart, $user));
+        try {
+            event(new SalesFlowCompleted($cart, $user));
+        }catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+        }
     }
 
     /**

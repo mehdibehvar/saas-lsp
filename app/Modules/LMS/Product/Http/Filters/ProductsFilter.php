@@ -90,4 +90,11 @@ class ProductsFilter extends EntityFilter
 
         return $this;
     }
+
+    public function onSale(): self
+    {
+        $this->query->where('is_on_sale', '=', 1);
+
+        return $this;
+    }
 }

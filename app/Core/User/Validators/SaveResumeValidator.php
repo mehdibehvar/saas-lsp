@@ -10,6 +10,7 @@ class SaveResumeValidator extends EntityValidator
     public function rules(): array
     {
         return [
+            'avatar_url' => 'nullable',
             'full_name' => 'nullable|string',
             'position' => 'nullable|string',
             'mobile' => 'nullable|mobile',

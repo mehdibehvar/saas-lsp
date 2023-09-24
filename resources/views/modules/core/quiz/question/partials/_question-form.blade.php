@@ -51,8 +51,8 @@
                 <div class="{{ isset($question) ? 'col-sm-4' : 'col-sm-3' }} col-12 d-flex align-items-center">
                     <div class="input-group" style="width: auto">
                         <label class="btn px-5 primary full position-relative">
-                            <i class="si-user-circle"></i>
-                            <span>انتخاب فایل پیوست</span>
+                            <i class="si-link-2-r"></i>
+                            <span>پیوست</span>
                             <input type="file" name="file" class="d-none">
                         </label>
                     </div>
@@ -66,7 +66,7 @@
                 <div class="{{ isset($question) ? 'col-sm-8' : 'col-sm-9' }} col-12 d-flex align-items-center">
                     <div class="row justify-content-end me-auto w-100">
                         @if($type != \App\Core\Quiz\Enums\QuestionType::Likert)
-                            <div class="col-lg-5 col-12 difficulty-level {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                            <div class="col-lg-4 col-12 difficulty-level {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
                                 <div class="input-group">
                                     <label style="min-width: auto">سختی سوال</label>
                                     <select name="difficulty_level">
@@ -80,7 +80,7 @@
                             </div>
                         @endif
 
-                        <div class="col-lg-4 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                        <div class="col-lg-3 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
                             <div class="input-group">
                                 <label style="min-width: auto;">
                                     <i class="si-star-r"></i>

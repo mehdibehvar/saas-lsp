@@ -19,7 +19,7 @@ class SectionController
         $module = $section->lesson->module;
         $course = $section->lesson->module->course;
 
-        /* @var Quiz $quiz*/
+        /* @var Quiz $quiz */
         $quiz = Quiz::query()->where('entity_type', '=', 'hlms_sections')
             ->where('entity_id', '=', $section->id)->first();
         $questions = $quiz?->questions->sortByDesc('created_at');
@@ -34,21 +34,21 @@ class SectionController
     {
         $validator = SectionValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'lesson_id', 'name_en',
-                                     'name_fa', 'content', 'is_active',
-                                 ]);
-        $inCourseScreen = ! $section->exists;
+            'lesson_id', 'name_en',
+            'name_fa', 'content', 'is_active',
+        ]);
+        $inCourseScreen = !$section->exists;
 
         $section->created_by = UserService::userId();
         $section->lesson_id = $data['lesson_id'];
         $section->name_en = $data['name_en'];
         $section->name_fa = $data['name_fa'];
-        $section->content = $data['content'] ?? null;
+        $section->content = $data['content'] ? str_replace(['<p>&nbsp;</p>'], '', $data['content']) : null;
         $section->order = $section->order ?? Section::getNextOrder($data['lesson_id']);
         $section->is_active = isset($data['is_active']);
         $section->save();
 
-        if (! $inCourseScreen) {
+        if (!$inCourseScreen) {
             return JsonResponse::success('محتوا مورد نظر با موفقیت ذخیره شد.');
         }
         $html = Course::getCourseContent($section->lesson->module->course, $section->lesson->module_id, $section->lesson_id, $section->id);

@@ -12,9 +12,9 @@ class CommentCreated extends BaseBusinessEvent
 {
     use SerializesModels, CommentCustomVariables;
 
-    public User $creator;
+    public ?User $creator;
 
-    public function __construct(public Comment $comment, User $creator = null)
+    public function __construct(public Comment $comment, ?User $creator = null)
     {
         $this->creator = $creator ?? UserService::user();
     }

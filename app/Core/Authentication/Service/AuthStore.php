@@ -28,6 +28,6 @@ class AuthStore
 
     public function forget()
     {
-        setcookie(self::AuthTokenName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
+        remove_shared_cookie(self::AuthTokenName);
     }
 }

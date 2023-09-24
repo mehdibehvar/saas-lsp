@@ -27,14 +27,14 @@
                                     <div class="inputs">
                                         <div class="input-group">
                                             <label>رمز عبور جدید</label>
-                                            <input type="password" name="password">
+                                            <input type="password" name="password" class="text-center">
                                         </div>
                                     </div>
 
                                     <div class="inputs">
                                         <div class="input-group">
                                             <label>تکرار رمز عبور</label>
-                                            <input type="password" name="password_confirmation">
+                                            <input type="password" name="password_confirmation" class="text-center">
                                         </div>
                                     </div>
 

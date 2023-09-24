@@ -49,7 +49,7 @@ class AccountingAccount extends Model
     {
         // TODO: optimize query
         $latestNode = $accountCodes
-            ->where('parent_id', '=', $this->code)
+            ->where('parent_id', '=', $this->id)
             ->sortByDesc('code')
             ->first();
         if ($latestNode) {

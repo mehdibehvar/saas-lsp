@@ -2,6 +2,8 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\WorkflowState;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -59,7 +61,7 @@ class CRMDataMigrator extends Command
     {
         return [
             'id' => $task->id,
-            'created_by' => $task->creator_id,
+            'created_by' => ($task->creator_id == 0) ? null : $task->creator_id,
             'owner_id' => $task->owner_id,
             'workflow_id' => $task->workflow_id,
             'state_id' => $this->convertWorkflowState($task->workflow_state_id),
@@ -67,13 +69,13 @@ class CRMDataMigrator extends Command
             'mobile' => $task->mobile,
             'email' => trim($task->email),
             'full_name' => $task->full_name,
-            'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status),
+            'current_state_position' => $this->convertWorkflowFinalStatus($task->workflow_final_status, $task->workflow_state_id),
             'description' => $task->description,
             'priority' => $this->convertPriority($task->priority),
             'failure_reasons' => $task->failure_reason,
             'variable_values' => $task->vars, // convert json
             'payload' => $this->convertPayload($task),
-            'payment_id' => $task->cart_id, // check this
+            'payment_id' => null, // check this
             'paid_at' => $task->paid_at,
             'income' => $task->income,
             'seconds_to_done' => $task->seconds_to_win,
@@ -81,6 +83,8 @@ class CRMDataMigrator extends Command
             'current_success_probability' => $task->success_probability,
             'last_followup_date' => $task->last_action_date,
             'next_followup_date' => $task->next_action_date,
+            'entity_type' => !is_null($task->product_id) ? 'lms_products' : null,
+            'entity_id' => $task->product_id,
 //            'must_done_at' => $task->
 //            'finalized_at' =>
             'updated_at' => $task->updated_at,
@@ -128,9 +132,29 @@ class CRMDataMigrator extends Command
     private function persistTaskDataToNewSchema(array $task): void
     {
         try {
-            DB::table('bpms_tasks')->insertOrIgnore($task);
+            $taskId = $task['id'];
+            $existedTask = Task::find($taskId);
+            if ($existedTask) {
+                if (!is_null($existedTask->entity_id) and !is_null($existedTask->entity_type)) {
+                    return;
+                }
+            }
+
+            DB::table('bpms_tasks')
+                ->where('id', $taskId)
+                ->update(
+                    [
+                        'current_state_position' => $task['current_state_position'],
+                        'entity_type' => $task['entity_type'],
+                        'entity_id' => $task['entity_id'],
+                    ]);
         } catch (\Exception $exception) {
-            dd($exception->getMessage());
+            dd(
+                $exception->getMessage(),
+                $exception->getFile(),
+                $exception->getLine(),
+                $exception->getCode()
+            );
         }
     }
 
@@ -154,7 +178,7 @@ class CRMDataMigrator extends Command
         };
     }
 
-    private function convertWorkflowFinalStatus($finalStatus): ?string
+    private function convertWorkflowFinalStatus($finalStatus, $workflowStateId): ?string
     {
         return match ($finalStatus) {
             1 => 'start',
@@ -162,7 +186,7 @@ class CRMDataMigrator extends Command
             3 => 'final-failed',
             4 => 'final-success',
             5 => 'final-closed',
-            null => null,
+            null => $this->convertWorkflowStateIdToPositionStatus($workflowStateId),
         };
     }
 
@@ -197,5 +221,10 @@ class CRMDataMigrator extends Command
             7 => 'linkedin', // missed
             8, 3 => 'face2face', // meeting, onsite
         };
+    }
+
+    private function convertWorkflowStateIdToPositionStatus($workflowStateId)
+    {
+        return WorkflowState::find($workflowStateId)->position->value;
     }
 }

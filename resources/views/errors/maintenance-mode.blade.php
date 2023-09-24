@@ -7,11 +7,12 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>درحال بروزرسانی زیرساخت هستیم، لطفا چند دقیقه دیگر مجددا تلاش کنید...</title>
     <style>
-        *{
+        * {
             padding: 0;
             margin: 0;
         }
-        body{
+
+        body {
             background: #2b2f36;
             display: -webkit-flex;
             display: flex;
@@ -25,6 +26,7 @@
             font-family: 'iransansxv', tahoma !important;
             padding: 10vh 12vw;
         }
+
         @font-face {
             font-family: 'iransansxv';
             src: url('{{ asset('css/fonts/iransans/iransansxv.woff') }}') format('woff-variations'),
@@ -32,51 +34,62 @@
             font-weight: 100 900;
             font-display: fallback;
         }
-        .icon{
+
+        .icon {
             width: 150px;
             margin-bottom: 40px;
         }
-        .title{
+
+        .title {
             color: white;
             font-weight: 600;
             font-size: 32px;
             line-height: 44px;
         }
-        .subtitle{
+
+        .subtitle {
             color: white;
             font-weight: 300;
             font-size: 22px;
             line-height: 34px;
             opacity: .4;
         }
+
         @media (max-width: 1599.98px) {
-            body{
+            body {
                 gap: 24px;
             }
-            .icon{
+
+            .icon {
                 width: 100px;
                 margin-bottom: 20px;
             }
-            .title{
+
+            .title {
                 font-size: 27px;
             }
-            .subtitle{
+
+            .subtitle {
                 font-size: 19px;
             }
         }
+
         @media (max-width: 575.98px) {
-            body{
+            body {
                 gap: 10px;
             }
-            .icon{
+
+            .icon {
                 width: 65px;
             }
-            .title{
+
+            .title {
                 font-weight: 500;
                 font-size: 20px;
                 line-height: 40px;
             }
-            .subtitle{
+
+            .subtitle {
                 font-size: 15px;
             }
         }
@@ -86,5 +99,10 @@
 <img src="{{ asset('img/icons/server.svg') }}" alt="" class="icon">
 <span class="title">درحال بروزرسانی زیرساخت هستیم</span>
 <span class="subtitle">لطفا چند دقیقه دیگر مجددا تلاش کنید...</span>
+<script>
+    setTimeout(() => {
+        window.location.reload();
+    }, 60000);
+</script>
 </body>
 </html>

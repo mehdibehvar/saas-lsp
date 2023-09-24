@@ -10,8 +10,8 @@ use App\Modules\SalesFlow\Cart\Policies\CartPolicy;
 use App\Modules\SalesFlow\Cart\Policies\CouponPolicy;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Policies\GatewayPolicies;
-use App\Modules\SalesFlow\Payment\Policies\PaymentPolicies;
+use App\Modules\SalesFlow\Payment\Policies\GatewayPolicy;
+use App\Modules\SalesFlow\Payment\Policies\PaymentPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class SalesFlowPoliciesServiceProvider extends AuthServiceProvider
@@ -20,8 +20,8 @@ class SalesFlowPoliciesServiceProvider extends AuthServiceProvider
         Cart::class => CartPolicy::class,
         CartItem::class => CartItemPolicy::class,
         Coupon::class => CouponPolicy::class,
-        Gateway::class => GatewayPolicies::class,
-        Payment::class => PaymentPolicies::class,
+        Gateway::class => GatewayPolicy::class,
+        Payment::class => PaymentPolicy::class,
     ];
 
     public function boot()

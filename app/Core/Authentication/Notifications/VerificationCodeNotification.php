@@ -3,7 +3,6 @@
 namespace App\Core\Authentication\Notifications;
 
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Notification\Channels\KavenegarChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -24,22 +23,21 @@ class VerificationCodeNotification extends Notification
     public function toSms($notifiable)
     {
         return [
-            'pattern' => '',
+            'type' => 'pattern',
             'to' => [$this->otp->value],
-            'message' => '',
             'data' => [
-                '%token' => $this->otp->code,
-                '%token2' => '',
-                '%token3' => '',
+                'token' => $this->otp->code,
             ],
-            'template-slug' => 'verification-code',
+            'template-slug' => config('services.sms.pattern'),
         ];
     }
 
     public function toMail($notifiable)
     {
         return (new MailMessage)
+            ->from(config('mail.from.address'), config('mail.from.name'))
+            ->subject('Verification code')
             ->line('Otp notification')
-            ->line('code: ' . $this->otp->code);
+            ->line("<p>code: <strong>{$this->otp->code}</strong></p>");
     }
 }

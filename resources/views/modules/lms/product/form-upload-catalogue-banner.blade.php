@@ -15,6 +15,12 @@
             <section data-jsc="tabs">
                 <div class="header p-0 card-info border-radius-0">
                     <a class="item active">
+                        <i class="icon si-info"></i>
+                        <div class="text">
+                            <span class="title">اطلاعات دوره</span>
+                        </div>
+                    </a>
+                    <a class="item">
                         <i class="icon si-image-3"></i>
                         <div class="text">
                             <span class="title">بنر</span>
@@ -54,8 +60,10 @@
                         </a>
                     @endif
                 </div>
+                {{--متادیتا--}}
+                @relativeInclude('partials._course_metadata_form', compact('product','meta'))
                 {{--بنر--}}
-                <form class="content tab-content padding-x col-12 ajax-form active" method="post"
+                <form class="content tab-content padding-x col-12 ajax-form" method="post"
                       action="{{ route('lms.product.banner.upload', $product->id) }}"
                       data-jsc="ajax-form"
                       enctype="multipart/form-data"
@@ -137,7 +145,7 @@
                                     <div class="col-md-3">
                                         <label class="btn sm w-100 position-relative">
                                             <i class="si-image-download"></i>
-                                            آپلود ویدیو معرفی
+                                            انتخاب ویدیو
                                             <input type="file" name="file" id="banner_file" class="d-none">
                                         </label>
                                     </div>
@@ -316,7 +324,7 @@
                                             @endif
                                         </div>
                                         <div class="col-12 d-flex">
-                                            <input type="color" style="padding: 0 !important" name="color"
+                                            <input type="text" class="ltr text-center" name="color"
                                                    value="{{ $product->color }}">
                                         </div>
                                     </div>
@@ -401,4 +409,5 @@
 @endsection
 
 @section('footer')
+    @include('Script::ckeditor')
 @endsection

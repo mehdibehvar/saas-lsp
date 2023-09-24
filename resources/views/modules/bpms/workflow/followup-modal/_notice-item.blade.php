@@ -11,7 +11,7 @@
             </div>
             <div class="separator {{ $notice->channel?->toIcon() ?? 'si-comment-text-r' }}"></div>
             <div class="list-col lg">
-                <p class="subtitle">{{ $notice->payload['content'] }}</p>
+                <p class="subtitle">{{ $notice->payload['content'] ?? null }}</p>
             </div>
             <div class="list-col">{{ nice_date($notice->created_at) }}</div>
         </div>

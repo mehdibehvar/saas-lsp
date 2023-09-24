@@ -27,7 +27,6 @@ class QuizController
         $entityId = $data['entity_id'] ?? null;
 
         if ($entityId) {
-            /* @var Model $entity */
             $entity = DB::table($entityType)->find($entityId);
             $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
         }else {

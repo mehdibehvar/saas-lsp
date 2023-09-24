@@ -25,10 +25,14 @@ class FollowupController
         $validator = FollowupValidator::validateOrFail($request->all());
         $data = $validator->only([
             'success_probability', 'next_followup_date',
-            'channel', 'state', 'result',
+            'channel', 'state', 'result', 'priority',
         ]);
 
-        Followup::new($task, FollowupType::Followup, $data, UserService::userId());
+        $followup = Followup::new($task, FollowupType::Followup, $data, UserService::userId());
+
+        $task->state_id = $followup->next_state_id;
+        $task->priority = $data['priority'] ?? $task->priority;
+        $task->save();
 
         return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
     }
@@ -37,15 +41,14 @@ class FollowupController
     {
         $validator = FollowupReferValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'refer_to_id', 'state', 'result',
+            'refer_to_id', 'state', 'result', 'priority',
             'next_followup_date', 'success_probability',
         ]);
 
         $followup = Followup::new($task, FollowupType::Refer, $data, UserService::userId());
 
-        if ($followup->next_state_id != $task->state_id) {
-            $task->state_id = $followup->next_state_id;
-        }
+        $task->state_id = $followup->next_state_id;
+        $task->priority = $data['priority'] ?? $task->priority;
         $task->owner_id = $data['refer_to_id'];
         $task->save();
 

@@ -6,7 +6,6 @@ use App\Core\General\Contracts\EntityValidator;
 
 class CreateUserValidator extends EntityValidator
 {
-
     public function rules(): array
     {
         return [

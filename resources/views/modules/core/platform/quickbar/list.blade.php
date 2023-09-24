@@ -36,7 +36,7 @@
                 </form>
 
                 {{--Test block--}}
-                <div class="padding-x mt-4 dd" id="nestable2">
+                {{--<div class="padding-x mt-4 dd" id="nestable2">
                     <ol class="dd-list">
                         @foreach($quickbarLinks as $quickbarLink)
                             <li class="dd-item" data-id="{{ $quickbarLink->id }}">
@@ -44,7 +44,8 @@
                             </li>
                         @endforeach
                     </ol>
-                </div>
+                </div>--}}
+
             </div>
         </section>
     </div>
@@ -169,9 +170,9 @@
             content: "\e968";
         }
     </style>
-    <script src="{{ asset('js/nestable.min.js') }}"></script>
+{{--    <script src="{{ asset('js/nestable.min.js') }}"></script>--}}
     <script>
-        var old = $('#nestable-output').val();
+/*        var old = $('#nestable-output').val();
         let updateOutput = (e) => {
             let list = e.length ? e : $(e.target),
                 output = list.data('output');
@@ -195,7 +196,7 @@
         $('#nestable').nestable({maxDepth: 1}).on('change', updateOutput);
         updateOutput($('#nestable').data('output', $('#nestable-output')));
 
-        $('#nestable2').nestable({maxDepth: 1});
+        $('#nestable2').nestable({maxDepth: 1});*/
 
         $(document).ready(function () {
             $(".select2_template_icon").select2({
@@ -208,15 +209,54 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
+                        let results = data.data.data.data.map(item => {
                             return {
-                                id: item.id,
-                                text: item.class,
+                                id: item.class,
+                                class: item.class,
+                                text: $("<div class='select2-custom-option'><i class='"+item.class+"'></i>"+item.class+"</div>"),
                             };
                         });
 
                         return {results: results};
                     }
+                },
+                templateSelection: function (data) {
+                    let icon = data.class ?? data.text;
+
+                    return $("<div class='select2-custom-option'><i class='"+icon+"'></i>"+icon+"</div>");
+                }
+            });
+
+            $(".menu-items").select2({
+                ajax: {
+                    url: '{{ route('platform.quickbar.menuForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.icon+'_'+item.title+'_'+item.url,
+                                icon: item.icon,
+                                title: item.title,
+                                text: $("<div class='select2-custom-option'><i class='"+item.icon+"'></i>"+item.title+"</div>"),
+                            };
+                        });
+
+                        return {results: results};
+                    },
+                },
+                templateSelection: function (data) {
+                    if(data.title && data.icon) {
+                        return $("<div class='select2-custom-option'><i class='"+data.icon+"'></i>"+data.title+"</div>");
+                    }
+
+                    data = data.text.split('_');
+
+                    return $("<div class='select2-custom-option'><i class='"+data[0]+"'></i>"+data[1]+"</div>");
                 }
             });
         });

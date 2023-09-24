@@ -34,6 +34,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  * @property ProductType type
  * @property string slug
  * @property string title
+ * @property string description
  * @property string stream_service
  * @property string stream_id
  * @property Carbon starts_at
@@ -83,6 +84,18 @@ class Product extends Model
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
+
+    protected $fillable = [
+        'type', 'supertype', 'age_range', 'support_type', 'slug',
+        'title', 'description', 'stream_service', 'stream_id', 'starts_at',
+        'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
+        'tags', 'gift_products', 'teachers', 'mentors', 'estimated_time',
+        'faculty', 'meta',
+        'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'is_downloadable',
+        'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
+        'seo', 'community_id', 'creator_id',
+    ];
 
     protected static function newFactory()
     {
@@ -366,31 +379,59 @@ class Product extends Model
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
     {
-        return $this->items()
+        return ProductItem::query()
+            ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
-            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->orderByDesc('order')
             ->first();
     }
 
     public function nextItem(ProductItem $productItem)
     {
-        return ProductItem::where('parent_id', $productItem->parent_id)
+        $nextItem = ProductItem::query()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->where('product_id', $productItem->product_id)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
+            ->whereNotNull('published_at')
             ->first();
+
+        if (!$nextItem) {
+            $nextChapter = $this->nextChapter($productItem);
+            if (!$nextChapter) {
+                // get first item of current chapter when next chapter doesn't exist.
+                /* @var ProductItem $currentChapter */
+                $currentChapter = ProductItem::query()
+                    ->where('type', '=', ProductItemType::Chapter)
+                    ->where('id', '=', $productItem->parent_id)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->first();
+
+                return $currentChapter->firstItemOfChapter();
+            }
+            $nextItem = $nextChapter->firstItemOfChapter();
+        }
+
+        return $nextItem;
     }
 
     public function prevItem(ProductItem $productItem)
     {
-        return ProductItem::where('parent_id', $productItem->parent_id)
+        return ProductItem::query()
+            ->where('product_id', $productItem->product_id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $productItem->order)
-            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->orderByDesc('order')
             ->first();
     }
 
@@ -718,12 +759,28 @@ class Product extends Model
             ->count();
     }
 
+    public function getAllChaptersCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->where('type', ProductItemType::Chapter)
+            ->count();
+    }
+
     public function getItemsCountAttribute()
     {
         return ProductItem::query()
             ->where('product_id', $this->id)
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
+            ->count();
+    }
+
+    public function getAllItemsCountAttribute()
+    {
+        return ProductItem::query()
+            ->where('product_id', $this->id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->count();
     }
 

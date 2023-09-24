@@ -5,10 +5,11 @@
         <section class="parent p-stable">
             <section class="course-header bg-secondary"
                      style="--banner: url('{{ $product->banner_url }}')">
-                <img src="{{ $product->icon_multi_color }}" alt="" class="course-icon">
                 <div class="text primary">
                     <span class="title">{{ $product->title }}</span>
-                    <small class="subtitle">{{ $product->mainTeacher()?->full_name }}</small>
+                    @if(!is_null($product->mainTeacher()?->full_name))
+                        <small class="subtitle">{{ $product->mainTeacher()?->full_name }}</small>
+                    @endif
                 </div>
                 <div class="divider">
                     <div class="text">

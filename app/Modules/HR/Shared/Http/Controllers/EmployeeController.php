@@ -11,6 +11,7 @@ use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
+use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -19,7 +20,9 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
-        $employees = Employee::paginate(config('pagination.default_per_page'));
+        $employees = (new EmployeeFilter)
+            ->search($request->get('s'))
+            ->paginate(config('pagination.default_per_page'));
 
         return WebResponse::view('modules.hr.employees.list', compact('employees'));
     }

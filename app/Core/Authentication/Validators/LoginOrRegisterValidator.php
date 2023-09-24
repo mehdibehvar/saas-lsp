@@ -30,4 +30,11 @@ class LoginOrRegisterValidator extends EntityValidator
 
         return false;
     }
+
+    public function attributes(): array
+    {
+        return [
+            'input' => auth_label(),
+        ];
+    }
 }

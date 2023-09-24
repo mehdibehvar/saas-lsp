@@ -5,7 +5,9 @@ namespace App\Console;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
+use App\Modules\Migration\DataMigrator\ChaptersProgressDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
+use App\Modules\Migration\DataMigrator\CouponDataMigrator;
 use App\Modules\Migration\DataMigrator\CRMDataMigrator;
 use App\Modules\Migration\DataMigrator\FAQDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
@@ -15,6 +17,7 @@ use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
 use App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
 use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
+use App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
@@ -42,7 +45,10 @@ class Kernel extends ConsoleKernel
         ShahreBabakPostDataMigrator::class,
         SumProductItemAttachmentsDataMigrator::class,
         UserItemsDataMigrator::class,
+        CouponDataMigrator::class,
         GatherAllProductItemTimeDuration::class,
+        ChaptersProgressDataMigrator::class,
+        UpdateEnrollmentProgressPercent::class,
     ];
 
     /**

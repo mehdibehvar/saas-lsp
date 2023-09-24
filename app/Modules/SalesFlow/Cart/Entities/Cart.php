@@ -59,7 +59,7 @@ class Cart extends Model
             ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->first();
 
-        if (! $cart) {
+        if (!$cart) {
             $cart = new self;
             $cart->user_id = $user->id;
             $cart->ip = $ip;
@@ -120,6 +120,31 @@ class Cart extends Model
         return $this;
     }
 
+    public function getAllCoupons(): array
+    {
+        $this->loadMissing(['items', 'items.coupon']);
+        $coupons = [$this->coupon];
+        foreach ($this->items as $item) {
+            /* @var CartItem $item */
+            $coupons[] = $item->coupon;
+        }
+
+        return array_filter($coupons);
+    }
+
+    public function hasInactiveCoupon(): bool
+    {
+        /* @var Coupon[] $coupons */
+        $coupons = $this->getAllCoupons();
+        foreach ($coupons as $coupon) {
+            if (!$coupon->isActive()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -160,7 +185,7 @@ class Cart extends Model
             return $item->quantity * $item->final_price;
         });
 
-        if (! $this->coupon) {
+        if (!$this->coupon) {
             return $finalItemsPrice;
         }
 

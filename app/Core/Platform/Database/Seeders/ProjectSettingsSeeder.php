@@ -13,7 +13,7 @@ class ProjectSettingsSeeder extends Seeder
 {
     public function run()
     {
-        Cache::forget('settings.all:'.App::getLocale());
+        Cache::forget('settings.all:' . App::getLocale());
         Setting::query()->firstOrCreate(['key' => 'business_type'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -75,15 +75,6 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'توضیحات وبسایت (سئو)',
             'value' => 'سون لرن مرجع تخصصی آموزش برنامه نویسی و طراحی وب از جمله پایتون، PHP ،HTML و CSS ، جاوا اسکریپت، Ajax و وردپرس و محلی برای پاسخگویی سوالات شماست.',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_mail_from_address'], [
-            'module' => 'platform',
-            'hidden' => 1,
-            'type' => SettingType::Text,
-            'title' => 'ایمیل ادمین وبسایت',
-            'value' => config('mail.from.address'),
-            'payload' => ['is_ltr' => 1],
-            'description' => 'آدرس ایمیل فرستنده ایمیل های وبسایت'
-        ]);
         Setting::query()->firstOrCreate(['key' => 'logo_url'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -141,6 +132,19 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::Text,
             'title' => 'لیبل نام کاربری',
             'value' => "نام کاربری",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'password_difficulty'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Select,
+            'title' => 'سختی رمز عبور',
+            'options' => [
+                '^.{6,}' => 'حداقل ۶ حرف',
+                '^.{8,}' => 'حداقل ۸ حرف',
+                '^(?=.*[a-z|A-Z])(?=.*[0-9]).{8,}' => 'حداقل ۸ حرف حاوی حروف و اعداد',
+                '^(?=.*[a-z|A-Z])(?=.*[0-9])(?=.*[\W]).{8,}' => 'حداقل ۸ حرف حاوی حروف، اعداد و کاراکترهای خاص'
+            ],
+            'value' => '^.{8,}',
         ]);
         Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
             'module' => 'platform',

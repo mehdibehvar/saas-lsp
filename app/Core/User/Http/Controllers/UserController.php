@@ -6,7 +6,6 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Jobs\CompleteImportUsers;
 use App\Core\User\Services\ImportUserService;
-use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -15,7 +14,6 @@ use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use App\Core\User\Validators\ImportUsersValidator;
-use App\Core\User\Validators\UpdateDirectInfoValidator;
 use App\Core\User\Validators\UpdateEmailDirectlyValidator;
 use App\Core\User\Validators\UpdateMobileDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordDirectlyValidator;
@@ -27,9 +25,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use League\Csv\Reader;
 use League\Csv\UnavailableStream;
 use PHPUnit\Exception;
 
@@ -60,6 +56,12 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
+        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $createUserValidator = CreateUserValidator::validateOrFail($request->all());
 
         try {
@@ -132,7 +134,10 @@ class UserController extends Controller
 
     public function updatePassword(Request $request)
     {
-        $updatePasswordValidator = UpdatePasswordValidator::validateOrFail($request->all());
+        $updatePasswordValidator = UpdatePasswordValidator::fromRequest($request->all());
+        if ($updatePasswordValidator->hasErrors() or $updatePasswordValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($updatePasswordValidator->errorsForApi()[0]);
+        }
 
         try {
             $currentUser = UserService::user();
@@ -190,6 +195,12 @@ class UserController extends Controller
 
     public function updateMobileDirectly(Request $request)
     {
+        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        if ($request->has('mobile')) {
+            $request->merge([
+                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+            ]);
+        }
         $updateMobileDirectlyValidator = UpdateMobileDirectlyValidator::validateOrFail($request->all());
 
         $user = User::find($updateMobileDirectlyValidator->get('user_id'));
@@ -271,5 +282,20 @@ class UserController extends Controller
         $position = Position::query()->where('name_en', $request->get('position') ?? 'user')->firstOrFail();
         foreach ($users as $user) CompleteImportUsers::dispatch($user, $position);
         return redirect()->route('core.user.import')->with('message', sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', sizeof($users)));
+    }
+
+    public function updateVerificationInfo(Request $request)
+    {
+        $user = User::find($request->get('user_id'));
+
+        if ($request->has('mobile_verified'))
+            $user->verifyMobile();
+
+        if ($request->has('email_verified'))
+            $user->verifyEmail();
+
+        $user->save();
+
+        return JsonResponse::success('ذخیره شد');
     }
 }

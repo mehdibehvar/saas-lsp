@@ -1,12 +1,16 @@
 <?php
 
 use App\Core\Authentication\Http\Controllers\AuthController;
-use App\Core\Authentication\Http\Controllers\PasswordRestController;
+use App\Core\Authentication\Http\Controllers\PasswordResetController;
 use App\Core\Authentication\Http\Controllers\UserInformationController;
 use App\Core\Authentication\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
+    Route::post('pre/login', [AuthController::class, 'preLogin'])
+        ->name('pre.login')
+        ->middleware('guest');
+
     Route::post('login', [AuthController::class, 'login'])
         ->middleware('guest');
 
@@ -21,11 +25,11 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::prefix('auth')->group(function () {
-    Route::post('reset-password/verify', [PasswordRestController::class, 'verifyRequest'])
+    Route::post('reset-password/verify', [PasswordResetController::class, 'verifyRequest'])
         ->name('reset-password.verify')
         ->middleware('guest');
 
-    Route::post('reset-password', [PasswordRestController::class, 'reset'])
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])
         ->middleware('auth:sanctum');
 });
 

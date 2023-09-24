@@ -28,9 +28,11 @@ class NotificationSender implements ShouldQueue
             ->where('event_id', '=', $currentEvent->id)
             ->where(function (Builder $query) use ($eventEntity) {
                 $query->whereNull('entity_type')
-                    ->orWhere(function (Builder $query) use ($eventEntity) {
-                        $query->where('entity_type', '=', $eventEntity->getMorphClass())
-                            ->where('entity_id', '=', $eventEntity->getKey());
+                    ->when($eventEntity, function (Builder $query) use ($eventEntity) {
+                        $query->orWhere(function (Builder $query) use ($eventEntity) {
+                            $query->where('entity_type', '=', $eventEntity->getMorphClass())
+                                ->where('entity_id', '=', $eventEntity->getKey());
+                        });
                     });
             })
             ->where('is_active', '=', 1)

@@ -15,7 +15,7 @@
                             <option value="">فیلتر وضعیت</option>
                             @foreach(\App\Modules\SalesFlow\Cart\Enums\CartStatus::cases() as $case)
                                 <option value="{{ $case->value }}"
-                                        {{ request('status') == $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                    {{ request('status') == $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </form>
@@ -43,10 +43,12 @@
                             <input type="hidden" name="coupon"
                                    value="{{ \App\Modules\SalesFlow\Cart\Entities\Coupon::query()->inRandomOrder()->first()->id ?? null }}">
                         @endif
-                        <button class="btn-secondary sm">
-                            <i class="si-plus-r"></i>
-                            <span>سفارش جدید</span>
-                        </button>
+                        @if(config('app.env') == 'local')
+                            <button class="btn-secondary sm">
+                                <i class="si-plus-r"></i>
+                                <span>سفارش جدید</span>
+                            </button>
+                        @endif
                     </form>
                 </div>
             </div>

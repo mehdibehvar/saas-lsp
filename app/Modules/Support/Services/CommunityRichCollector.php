@@ -58,11 +58,17 @@ class CommunityRichCollector extends RichCollector
 
     public function list(Request $request, array $data): void
     {
+        $withCount = $args['withCount'] ?? [];
+        if (!in_array('children', $withCount)) {
+            $withCount[] = 'children';
+        }
+
         $this->data['list'] = (new CommunitiesFilter)
             ->with($args['with'] ?? [])
-            ->withCount($args['withCount'] ?? [])
+            ->withCount($withCount)
             ->search($args['s'] ?? null)
-            ->orderBy('created_at', 'DESC')
+            ->cloneQuery()
+            ->orderByDesc('children_count')
             ->get()
             ->toArray();
     }
@@ -101,10 +107,9 @@ class CommunityRichCollector extends RichCollector
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
 
         } elseif (CommunityTopicOrder::NoReplies->value == $data['filter_by']) {
-            $topics = $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
-                ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
-                ->orderBy('topic_replies_count')
-                ->groupBy('support_topics.id')
+            $topics = $topics
+                ->where('reply_count', 0)
+                ->orderByDesc('created_at')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } else {
             $topics = $topics
@@ -183,5 +188,13 @@ class CommunityRichCollector extends RichCollector
             ->groupBy('users.id')
             ->get()
             ->toArray();
+    }
+
+    public function participantsCount(Request $request)
+    {
+        $this->data['participants_count'] = Reply::query()
+            ->select(['replier_id'])
+            ->groupBy('replier_id')
+            ->count();
     }
 }

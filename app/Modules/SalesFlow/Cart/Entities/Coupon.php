@@ -110,12 +110,19 @@ class Coupon extends Model
 
     public function isActive()
     {
-        return (! $this->expires_at || $this->expires_at > now()) && $this->available_count > 0;
+        return (!$this->expires_at || $this->expires_at > now()) && $this->available_count > 0;
+    }
+
+    public function decrementAvailableCount()
+    {
+        --$this->available_count;
+
+        return $this;
     }
 
     public function isApplicableUser(User $user): bool
     {
-        return ! $this->applicable_users || in_array($user->id, $this->applicable_users);
+        return !$this->applicable_users || in_array($user->id, $this->applicable_users);
     }
 
     public function isApplicableCartEntities(Cart $cart): bool
@@ -129,11 +136,11 @@ class Coupon extends Model
                 continue;
             }
 
-            if (! in_array($table, EntitiesMap::allTableName())) {
+            if (!in_array($table, EntitiesMap::allTableName())) {
                 continue;
             }
 
-            if (! $cart->items()
+            if (!$cart->items()
                 ->where('entity_type', '=', $table)
                 ->whereIn('entity_id', $ids)
                 ->exists()) {
@@ -146,12 +153,12 @@ class Coupon extends Model
 
     public function isEmptyApplicableEntities()
     {
-        if (! $this->applicable_entities) {
+        if (!$this->applicable_entities) {
             return true;
         }
 
         foreach ($this->applicable_entities as $ids) {
-            if (is_array($ids) && ! empty($ids)) {
+            if (is_array($ids) && !empty($ids)) {
                 return false;
             }
         }
@@ -170,12 +177,12 @@ class Coupon extends Model
                 continue;
             }
 
-            if (! in_array($table, EntitiesMap::allTableName())) {
+            if (!in_array($table, EntitiesMap::allTableName())) {
                 continue;
             }
 
             // TODO: check ignore refunded enrollment
-            if (! Enrollment::query()
+            if (!Enrollment::query()
                 ->where('user_id', '=', $user->id)
                 ->whereIn('entity_id', $ids)
                 ->where('entity_type', $table)
@@ -189,12 +196,12 @@ class Coupon extends Model
 
     public function isEmptyMostHaveEntities()
     {
-        if (! $this->must_have_entities) {
+        if (!$this->must_have_entities) {
             return true;
         }
 
         foreach ($this->must_have_entities as $ids) {
-            if (is_array($ids) && ! empty($ids)) {
+            if (is_array($ids) && !empty($ids)) {
                 return false;
             }
         }

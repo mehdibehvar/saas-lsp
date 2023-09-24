@@ -1,10 +1,10 @@
 @php($isReset = isset($reset) && $reset)
 <form action="{{ $isReset ? route('auth.reset-password.verify') : route('auth.login') }}" method="post"
-      data-jsc="ajax-form" data-after-success="refresh"
+      data-jsc="ajax-form" data-after-success="refresh" id="verification-form"
       class="card wizard-item card-verification">
     @csrf
     <input type="hidden" name="backurl" value="{{ $isReset ? route('auth.reset-password.form') : url('') }}">
-    <input type="hidden" name="input" value="">
+    <input type="hidden" name="input" value="" id="verification-user-input">
     <input type="hidden" name="auth_method" value="otp">
     @if($isReset)
         <input type="hidden" name="password-reset" value="1">
@@ -19,14 +19,13 @@
     </div>
 
     <div class="">
-        @relativeInclude('_verify-opt-section', ['btnText' => $isReset ? 'بازیابی' : 'ورود'])
-        <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
-                data-after-success="wizard" data-wizard=".card-verification"
-                data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
-            <span>ارسال مجدد (</span>
-            <span><span class="text-danger-80" data-start="120" data-jsc="countdown">120</span> ثانیه</span>
-            <span>)</span>
-        </button>
+        @relativeInclude('_verify-opt-section')
+        @php($btnText = $isReset ? 'بازیابی' : 'ورود')
+        @relativeInclude('_submit-btn', ['content' => '<span>'.$btnText.'</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm'])
+        @relativeInclude('_send-verification-code-btn', [
+            'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
+            'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
+        ])
     </div>
 
 </form>

@@ -4,6 +4,7 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -17,7 +18,6 @@ class UserDataMigrator extends Command
 
     public function handle()
     {
-//        $this->migrateProblematicUsers();
         $this->migrateUsers();
     }
 
@@ -36,33 +36,6 @@ class UserDataMigrator extends Command
 
         $this->info("\n");
         $this->info("Users data migrated successfully\n");
-    }
-
-    public function migrateProblematicUsers()
-    {
-        DB::connection('migration_source_db')->table('7learn_temp_users')->orderBy('ID')->chunk(100, function ($users) {
-            foreach ($users as $user) {
-                $enrollment = Enrollment::where('user_id', $user->ID)->first();
-                if (!is_null($enrollment)) {
-                    dd($user);
-                }
-
-                $teacher = DB::connection('migration_source_db')
-                    ->table('products')
-                    ->where('teacher_id', $user->ID)
-                    ->orWhere('teacher2_id', $user->ID)
-                    ->orWhere('teacher3_id', $user->ID)
-                    ->first();
-
-                if (!is_null($teacher)) {
-                    $userMeta = DB::connection('migration_source_db')->table('lo7l_usermeta')->where('user_id', $user->ID)->get();
-
-                    $user = $this->mapOldSchemaToNew($user, $userMeta);
-
-                    $this->persistDataToNewSchema($user);
-                }
-            }
-        });
     }
 
     public function startMigration(&$progressBar): void
@@ -87,10 +60,10 @@ class UserDataMigrator extends Command
             'email' => $user->user_email,
             'code' => User::generateCodeWithId($user->ID),
             'display_name' => $user->display_name,
-            'password' => md5($user->user_pass),
+            'password' => null,
             'real_name' => sprintf("%s %s", $userMeta->where('meta_key', 'first_name')->first()?->meta_value ?? '', $userMeta->where('meta_key', 'last_name')->first()?->meta_value ?? ''),
             'mobile' => $userMeta->where('meta_key', 'u_mobile')->first()?->meta_value ?? null,
-            'created_at' => $user->user_registered,
+            'created_at' => Carbon::parse($user->user_registered),
         ];
     }
 

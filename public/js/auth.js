@@ -1,8 +1,16 @@
 // Global
 $(document).on('click', '.wizard-cta', function () {
-    let wizard = $(this).attr("data-wizard");
+    let _this = $(this),
+        wizard = _this.attr("data-wizard"),
+        required = _this.parent().parent().find('.required-field');
 
-    $(this).closest('.wizard-item').hide().fadeOut();
+    if (required.length > 0 && required.val() === '') {
+        let label = required.parent().find('label').text();
+        toast('فیلد ' + label + ' وارد نشده است.', 'danger');
+        return;
+    }
+
+    _this.closest('.wizard-item').hide().fadeOut();
     $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
 });
 
@@ -29,6 +37,9 @@ $(document).on('click', '.item.left', function () {
 
 $(document).ready(function () {
     updateInputs($('.card-auth input[name=input]').val());
+
+    // Reset
+    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
 });
 
 $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=input]', function () {
@@ -37,34 +48,6 @@ $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=in
 
 $(document).on('change', '.card-auth input[name=input], .card-reset input[name=input]', function () {
     updateInputs($(this).val());
-});
-
-function updateInputs(input) {
-    $('.card-verification input[name=input]').val(input);
-    $('.card-login input[name=input]').val(input);
-    $('.user-login').text(input);
-
-    $('button.send-code').each(function (i, elm) {
-        let _verificationBtn = $(elm),
-            dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
-
-        dataTag.input = input;
-        _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
-    });
-}
-
-function addInputValue(data) {
-    let _this = data.tag,
-        dataTag = JSON.parse(_this.attr('data-ajax')),
-        input = $('input[name=input]').val();
-
-    dataTag.input = input;
-    _this.attr('data-ajax', JSON.stringify(dataTag));
-}
-
-// Reset
-$(document).ready(function () {
-    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
 });
 
 $(document).on('keyup', '.card-reset input[name=input]', function () {
@@ -100,6 +83,39 @@ $(document).on('click', '.input-edit', function () {
     group.find('button[type=button]').addClass('d-none');
 });
 
+$(document).on('keydown', '.recaptcha-submit', function (e) {
+    console.log()
+    if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        $(this).closest('form').find('.g-recaptcha').trigger('click');
+
+        return false;
+    }
+});
+
+function updateInputs(input) {
+    $('#verification-user-input').val(input);
+    $('#login-user-input').val(input);
+    $('.user-login').text(input);
+
+    $('button.send-code').each(function (i, elm) {
+        let _verificationBtn = $(elm),
+            dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
+
+        dataTag.input = input;
+        _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
+    });
+}
+
+function addInputValue(data) {
+    let _this = data.tag,
+        dataTag = JSON.parse(_this.attr('data-ajax')),
+        input = $('input[name=input]').val();
+
+    dataTag.input = input;
+    _this.attr('data-ajax', JSON.stringify(dataTag));
+}
+
 function onChangeInputUpdate(_this) {
     _this.parent().parent().parent().find('input[type=hidden][name=input]').val(_this.val())
 }
@@ -127,7 +143,14 @@ function afterSentToken(data) {
         form = _this.parent().parent().parent().find('form.verify');
 
     form.removeClass('d-none');
-    form.find('[data-jsc=countdown]').text(120);
+    form.find('[data-jsc=countdown]').text(parseInt(form.find('[data-jsc=countdown]').data('start')));
+}
+
+function failedSentToken(data) {
+    let _this = data.tag,
+        form = _this.parent().parent().parent().find('form.verify');
+
+    form.removeClass('d-none');
 }
 
 function verifyAction(data) {
@@ -147,4 +170,56 @@ function resendVerificationCode(data) {
     let _this = data.tag;
 
     _this.find('[data-jsc=countdown]').text(120);
+}
+
+function submitLoginForm() {
+    $('#login-form').trigger('submit');
+}
+
+function submitPreLoginForm() {
+    $('#pre-login').trigger('submit');
+}
+
+function submitRegisterForm() {
+    $('#register-form').trigger('submit');
+}
+
+function submitVerificationForm() {
+    $('#verification-form').trigger('submit');
+}
+
+function submitResetForm() {
+    let form = $('#reset-form'),
+        input = form.find('input[name=input]'),
+        label = form.find('label').text();
+
+    if (input.length > 0 && input.val() === '') {
+        toast('فیلد ' + label + ' وارد نشده است.', 'danger');
+        return;
+    }
+
+    $('#reset-form').trigger('submit');
+}
+
+function submitEmailForm() {
+    $('#email-form').trigger('submit');
+}
+
+function submitMobileForm() {
+    $('#mobile-form').trigger('submit');
+}
+
+function sendVerificationCode(elm){
+    let _this = $(elm),
+        siteKey = _this.data('sitekey'),
+        data = JSON.parse(_this.attr('data-ajax'))
+
+    grecaptcha.ready(function() {
+        grecaptcha.execute(siteKey, {action: 'submit'}).then(function(token) {
+            data['g-recaptcha-response'] = token;
+            _this.attr('data-ajax', JSON.stringify(data));
+            _this.removeAttr('onclick');
+            _this.attr('data-jsc', 'ajax-request').trigger('click');
+        });
+    });
 }

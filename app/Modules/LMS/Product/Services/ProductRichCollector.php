@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Services;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
@@ -14,7 +13,6 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
@@ -45,6 +43,7 @@ class ProductRichCollector
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
             ->orderBy('created_at', 'desc')
+            ->onSale()
             ->get();
 
         $products->each(function ($product) {
@@ -69,10 +68,11 @@ class ProductRichCollector
     {
         $apiDto = APIDTO::fromRequest($request);
         $productsFilter = new ProductsFilter();
+        $productsFilter->onSale();
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
-            foreach ($request->get('condition') as $method => $condition){
+            foreach ($request->get('condition') as $method => $condition) {
                 $products->{$method}(($condition[0] ?? null), ($condition[1] ?? null), ($condition[2] ?? null));
             }
         }
@@ -81,8 +81,7 @@ class ProductRichCollector
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-//        ->where('status', ProductStatus::Completed)
-        $products = $products->where('is_on_sale', 1);
+//        $products = $products->where('is_on_sale', '=', 1);
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
@@ -97,10 +96,15 @@ class ProductRichCollector
 
     public function param(Request $request)
     {
-        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's', 'dir'];
+        $exceptList = [
+            'with', 'per_page', 'page', 'utm_medium',
+            'categories', 'order-by', 'persona', 'utm_source',
+            'product_type', 's', 'dir', 'utm_campaign'
+        ];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
             ->search($request->get('s'))
+            ->onSale()
             ->queryParams($request->except($exceptList) ?? [])
             ->terms($request->get('categories'))
             ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
@@ -110,7 +114,6 @@ class ProductRichCollector
         }
 
         $products = $products->cloneQuery()
-            ->where('is_on_sale', 1)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         ProductsResource::collection($products);
@@ -124,10 +127,15 @@ class ProductRichCollector
         $productsFilter = new ProductsFilter();
         $product = $productsFilter
             ->with($apiDTO->getWith())
+            ->onSale()
             ->cloneQuery()
-            ->orWhere('slug', $data['id'])
+            ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])
             ->first();
+
+        if (!$product) {
+            return $this->data['find'] = [];
+        }
 
         $this->data['find'] = (new ProductsResource($product))->toArray($request);
     }
@@ -161,7 +169,11 @@ class ProductRichCollector
             $data['productItem'] = ProductItem::find($data['product_item_id']);
         }
 
-        $this->data['next_chapter'] = $data['product']->nextChapter($data['productItem'])?->toArray() ?? [];
+        $nextChapter = $data['product']->nextChapter($data['productItem']);
+        if ($nextChapter) {
+            $nextChapter->first_item = $nextChapter->firstItemOfChapter()?->toArray();
+        }
+        $this->data['next_chapter'] = $nextChapter?->toArray() ?? [];
     }
 
     public function prevItem(Request $request, array $data)
@@ -193,7 +205,11 @@ class ProductRichCollector
             $data['productItem'] = ProductItem::find($data['product_item_id']);
         }
 
-        $this->data['prev_chapter'] = $data['product']->prevChapter($data['productItem'])?->toArray() ?? [];
+        $prevChapter = $data['product']->prevChapter($data['productItem']);
+        if ($prevChapter) {
+            $prevChapter->first_item = $prevChapter->firstItemOfChapter()?->toArray();
+        }
+        $this->data['prev_chapter'] = $prevChapter?->toArray() ?? [];
     }
 
     public function chapterStats(Request $request, array $data)
@@ -315,24 +331,31 @@ class ProductRichCollector
 
     public function faculty(Request $request, array $data)
     {
-        if (is_numeric($data['product_id'])) {
-            $product = Product::find($data['product_id']);
-        } else {
+        /* @var ?Product $product */
+        if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
+        } else {
+            $product = Product::query()->find($data['product_id']);
         }
 
         $this->data['faculty'] = [
-            'main_teacher' => $product->mainTeacher(),
-            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+            'main_teacher' => $product?->mainTeacher(),
+            'others' => $product?->allFacultyMembersExceptsMainTeacher(),
         ];
     }
 
     public function demoVideos(Request $request, array $data)
     {
-        if (is_numeric($data['product_id'])) {
-            $product = Product::find($data['product_id']);
-        } else {
+        /* @var ?Product $product */
+        if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
+        } else {
+            $product = Product::query()->find($data['product_id']);
+        }
+
+        if (!$product) {
+            $this->data['demo_videos'] = null;
+            return;
         }
 
         $demoVideos = $product

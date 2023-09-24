@@ -23,6 +23,13 @@
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
                             <div class="row align-items-center">
+                                <div class="col-md-12">
+                                    <label class="btn sm w-100 position-relative">
+                                        <i class="si-image-download"></i>
+                                        آپلود تصویر
+                                        <input type="file" name="avatar_url" class="d-none">
+                                    </label>
+                                </div>
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="full_name" value="{{ $resume->full_name ?? ''  }}">

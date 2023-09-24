@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Http\Filters\ChapterEnrollmentFilter;
@@ -15,14 +16,16 @@ class ChapterEnrollmentController extends Controller
     public function getUserChapterEnrollments(Request $request)
     {
         $chapterEnrollments = ChapterEnrollment::query()
-            ->where('user_id', $request->user()->id)
+            ->with(['item.product'])
+            ->where('user_id', UserService::userId())
             ->get();
 
         $userChapterEnrollments = [];
         foreach ($chapterEnrollments as $chapterEnrollment) {
-            $productItem = ProductItem::find($chapterEnrollment->chapter_id);
-            $product = Product::find($productItem->product_id);
-            $userChapterEnrollments[$product->title][] = $productItem->toArray();
+            $product = $chapterEnrollment->item->product;
+            $chapter = $chapterEnrollment->item->toArray();
+            $chapter['first_item'] = $chapterEnrollment->item->firstItemOfChapter()?->toArray();
+            $userChapterEnrollments[$product->title][] = $chapter;
         }
 
         return JsonResponse::success('', $userChapterEnrollments);

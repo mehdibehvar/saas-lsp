@@ -81,9 +81,9 @@ class CartController
             $cart->status = CartStatus::DRAFT;
             $cart->save();
 
-            $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
-            event(new AddedItemToCart($cart, $item, $user));
+            $item = CartItem::newItem($cart, $product, $coupon);
             event(new CartCreated($cart, $user));
+            event(new AddedItemToCart($cart, $item, $user));
         } catch (Exception $e) {
             DB::rollBack();
         }
@@ -109,7 +109,7 @@ class CartController
                 ++$item->quantity;
                 $item->save();
             } else {
-                $item = CartItem::newItem($cart, $product, $cart->coupon, rand(1, 3));
+                $item = CartItem::newItem($cart, $product, $cart->coupon);
             }
             event(new AddedItemToCart($cart, $item, UserService::user()));
         } catch (Exception $e) {

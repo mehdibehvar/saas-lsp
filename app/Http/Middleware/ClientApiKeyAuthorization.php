@@ -21,6 +21,12 @@ class ClientApiKeyAuthorization
      */
     public function handle(Request $request, Closure $next)
     {
+        try {
+            $request = $this->setJwtHeaders($request);
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity('Expired jwt token');
+        }
+
         $appUrl = $this->getAppUrl();
         if ($appUrl['http'] == $request->getSchemeAndHttpHost() or $appUrl['https'] == $request->getSchemeAndHttpHost()) {
             return $next($request);
@@ -30,12 +36,6 @@ class ClientApiKeyAuthorization
 
         if (!$request->hasHeader('Api-Key') or !in_array($request->header('Api-Key'), $clientKeys)) {
             return JsonResponse::forbidden('You need to pass Api-Key to get access to apis');
-        }
-
-        try {
-            $request = $this->setJwtHeaders($request);
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity('Expired jwt token');
         }
 
         return $next($request);

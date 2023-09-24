@@ -148,7 +148,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($contractTypes as $name => $persianName)
                                             <option
-                                                value="{{ $name }}" {{ $employee?->contract_type->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
+                                                value="{{ $name }}" {{ $employee?->contract_type?->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>

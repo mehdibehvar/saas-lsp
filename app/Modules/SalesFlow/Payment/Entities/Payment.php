@@ -2,12 +2,15 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
+use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * @property-read int $id
@@ -30,6 +33,7 @@ use Illuminate\Support\Carbon;
  *
  * @property Cart $cart
  * @property Gateway $gateway
+ * @property AccountingDocument[]|Collection $documents
  */
 class Payment extends Model
 {
@@ -77,5 +81,24 @@ class Payment extends Model
     public function gateway(): BelongsTo
     {
         return $this->belongsTo(Gateway::class, 'gateway_id');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(AccountingDocument::class, 'payment_id');
+    }
+
+    public function documentRecordCount(): int
+    {
+        if ($this->documents->count() < 0) {
+            return 0;
+        }
+
+        $records = 0;
+        foreach ($this->documents as $document) {
+            $records += $document->records->count();
+        }
+
+        return $records;
     }
 }

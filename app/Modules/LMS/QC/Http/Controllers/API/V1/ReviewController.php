@@ -80,6 +80,33 @@ class ReviewController extends Controller
         return JsonResponse::success('ایجاد شد', $createdReview->toArray());
     }
 
+    public function update(Request $request)
+    {
+        if (!$request->has('review_id')) {
+            return JsonResponse::unprocessableEntity('آیدی فیدبک الزامی است');
+        }
+        try {
+            $review = Review::query()->find($request->get('review_id'));
+            if(!$review){
+                return JsonResponse::notFound('فیدبک پیدا نشد');
+            }
+
+            $review?->update([
+                'rate' => $request->get('rate') ?? $review?->rate,
+                'comment' => $request->get('comment') ?? $review?->comment,
+            ]);
+
+            $productItem = ProductItem::query()->find($review->item_id);
+
+            UpdateProductOverallReview::dispatch($productItem);
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('بروزرسانی انجام شد', $review->toArray());
+    }
+
     public function getByType(Request $request, $id, $type)
     {
         if (!in_array($type, [ReviewType::ItemReview->value, ReviewType::ProductReview->value])) {

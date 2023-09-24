@@ -4,7 +4,7 @@
     @csrf
 
     <div class="row">
-        <div class="col-sm-6 col-12">
+        <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label for="">کانال پیگیری</label>
                 <select class="sm" name="channel">
@@ -14,13 +14,24 @@
                 </select>
             </div>
         </div>
-        <div class="col-sm-6 col-12">
+        <div class="col-lg-4 col-12">
+            <div class="input-group">
+                <label>اولویت</label>
+                <select name="priority" class="select2">
+                    @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
+                        <option {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
+                                value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+        <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label for="">وضعیت</label>
                 <select name="state">
                     @foreach($workflow->states as $state)
                         <option
-                            {{ $task->state_id == $state->id ? 'selected' : '' }} value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                                {{ $task->state_id == $state->id ? 'selected' : '' }} value="{{ $state->id }}">{{ $state->name_fa }}</option>
                     @endforeach
                 </select>
             </div>
@@ -34,7 +45,7 @@
                 <div class="col-lg-6 col-12">
                     <label class="fw-500">چقدر احتمال میدی پیگیری موفق باشه؟</label>
                     <div
-                        class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
+                            class="d-flex justify-content-center justify-content-sm-end justify-content-xl-start gap-2 mb-4 mb-sm-0">
                         @foreach(\App\Core\BPMS\Enums\SuccessProbability::cases() as $case)
                             <input type="radio" name="success_probability" class="radio-image"
                                    value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"

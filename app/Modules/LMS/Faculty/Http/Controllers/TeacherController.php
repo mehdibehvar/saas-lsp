@@ -15,7 +15,7 @@ class TeacherController extends Controller
     public function index(Request $request)
     {
         $teachersFilter = new TeachersFilter();
-        $teachers = $teachersFilter->search($request->get('s'))->paginate(config('pagination.default_per_page'));
+        $teachers = $teachersFilter->search($request->get('s'))->paginate(100);
 
         return WebResponse::view('modules.lms.teacher.list', compact('teachers'));
     }

@@ -18,12 +18,37 @@ class QuickbarLinkControllers
             ->search($request->get('s'))
             ->orderBy('order')
             ->get();
-        $icons = Icon::getForSelect();
 
         return WebResponse::view(
             'modules.core.platform.quickbar.list',
-            compact('quickbarLinks', 'icons')
+            compact('quickbarLinks')
         );
+    }
+
+    public function menuForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+
+        $data = [];
+        foreach (routes() as $key => $items) {
+            foreach ($items as $id => $item) {
+                if (!isset($item['url'])) {
+                    continue;
+                }
+                if (isset($item['sub_module']) && !modules($item['sub_module'])?->is_active) {
+                    continue;
+                }
+                if (isset($item['min_access']) && !has_min_access($item['min_access'], $item['sub_module'] ?? $key)) {
+                    continue;
+                }
+                if ($searchKey && (!str_contains($item['title'] ,$searchKey) && !str_contains($item['icon'], $searchKey))) {
+                    continue;
+                }
+                $data[] = $item;
+            }
+        }
+
+        return JsonResponse::success('', ['data' => collect($data)]);
     }
 
     public function createOrUpdate(Request $request, QuickbarLink $quickbarLink)

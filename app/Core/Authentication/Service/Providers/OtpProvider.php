@@ -3,14 +3,13 @@
 namespace App\Core\Authentication\Service\Providers;
 
 use App\Core\Authentication\Contracts\AuthProvider;
-use App\Core\Authentication\Contracts\BaseProvider;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Facades\Auth;
+use App\Core\User\Facades\UserService;
 
-class OtpProvider extends BaseProvider implements AuthProvider
+class OtpProvider extends AuthProvider
 {
     /**
      * @throws AuthExceptions
@@ -24,7 +23,8 @@ class OtpProvider extends BaseProvider implements AuthProvider
         TemporaryCode::verify($data);
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));
-        Auth::loginUsingId($user->id, true);
+        UserService::loginUsingId($user->id, true);
+        $this->store->forget();
         $this->store->store($token);
         $user->setRelation('plainTextToken', $token->plainTextToken);
 
@@ -46,7 +46,8 @@ class OtpProvider extends BaseProvider implements AuthProvider
         }
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));
-        Auth::loginUsingId($user->id, true);
+        UserService::loginUsingId($user->id, true);
+        $this->store->forget();
         $this->store->store($token);
         $user->setRelation('plainTextToken', $token->plainTextToken);
 

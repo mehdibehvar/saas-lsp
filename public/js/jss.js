@@ -18,13 +18,14 @@ $(document).ready(function ($) {
 
     $('[data-jsc=countdown]').each(function (index, elm) {
         let _elm = $(elm);
-        let countdown = setInterval(function () {
+        setInterval(function () {
             let val = parseInt(_elm.text())
 
-            if (val <= 1) {
-                clearInterval(countdown);
+            if (val <= 0) {
+                _elm.text(0)
+            } else {
+                _elm.text(val - 1)
             }
-            _elm.text(val - 1)
         }, 1000)
     });
 
@@ -146,7 +147,7 @@ $(document).ready(function ($) {
                 tempInput = document.createElement("input");
 
             tempInput.value = value;
-            document.body.querySelector('.dash-screen').append(tempInput);
+            document.body.append(tempInput);
             tempInput.select();
             document.execCommand("copy");
             tempInput.remove();
@@ -155,6 +156,7 @@ $(document).ready(function ($) {
                 _this.removeClass("text-success");
             }, 1000)
         } catch (e) {
+            console.log(e)
         }
     });
 
@@ -375,6 +377,9 @@ $(document).ready(function ($) {
             _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
         }
         updateOtpInput();
+        if ($('input[name=otp]').val().length == 6) {
+            _this.parent().parent().parent().find('button.btn-submit').trigger('click');
+        }
     });
 
     $(document).on('click', '.reload-coupon-code', function () {
@@ -387,7 +392,9 @@ $(document).ready(function ($) {
             input = form.find('.number-format');
 
         if (input.length > 0) {
-            toNumberFormat(input);
+            input.each(function (index, elm) {
+                toNumberFormat($(elm))
+            });
 
             input.on('keyup', function (event) {
                 // When user select text in the document, also abort.
@@ -425,6 +432,7 @@ class AjaxForm {
         this.beforeFilesUploadHandler = null;
         this.afterFilesUploadHandler = null;
         this.onSuccessHandler = null;
+        this.onErrorHandler = null;
         this.onFailedFileUploadHandler = null;
     }
 
@@ -495,20 +503,16 @@ class AjaxForm {
             processData: false,
             contentType: false,
             success: this.onSuccessHandler,
-            error: function (response) {
-                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
-                _this.form.find('.upload-progress').remove();
-                _this.reset();
-                Utils.dumpErrors(response.responseJSON.message)
-                if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
-                    console.log(response.responseJSON)
-                }
-            },
+            error: this.onErrorHandler,
         })
     }
 
     onSuccess(callback) {
         this.onSuccessHandler = callback;
+    }
+
+    onError(callback) {
+        this.onErrorHandler = callback;
     }
 
     onFailedFileUpload(callback) {
@@ -975,7 +979,9 @@ const Utils = {
         ajaxForm.onSuccess(function (response) {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('.upload-progress').remove();
-            toast(response.message)
+            if (response.message) {
+                toast(response.message)
+            }
             switch (ajaxForm.afterSuccessAction) {
                 case 'closure' :
                     let fnName = formTag.data('fn');
@@ -1026,15 +1032,41 @@ const Utils = {
                     break;
                 case 'wizard':
                     formTag.closest('.wizard-item').hide().fadeOut();
-                    let wizard = formTag.attr("data-wizard");
-                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                    $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                    let wizard = $(formTag.attr("data-wizard"));
+                    wizard.trigger('reset');
+                    wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                     break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response)
             }
         });
+        ajaxForm.onError(function (response) {
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
+            ajaxForm.reset();
+            switch (ajaxForm.form.data('after-success')) {
+                case 'wizard':
+                    if (ajaxForm.form.data('stable') === true) {
+                        break;
+                    }
+                    ajaxForm.form.closest('.wizard-item').hide().fadeOut();
+                    let wizard = ajaxForm.form.attr("data-wizard");
+                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    break;
+            }
+            let fnName = ajaxForm.form.data('after-failed');
+            if (fnName && window[fnName]) {
+                window[fnName](({"tag": tag, "response": response.responseJSON.data ?? null}));
+            }
+            if (response.responseJSON) {
+                Utils.dumpErrors(response.responseJSON.message)
+                if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
+                    console.log(response.responseJSON)
+                }
+            }
+        })
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
@@ -1156,19 +1188,36 @@ const Utils = {
                         break;
                     case 'wizard':
                         tag.closest('.wizard-item').hide().fadeOut();
-                        let wizard = tag.attr("data-wizard");
-                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
+                        let wizard = $(tag.attr("data-wizard"));
+                        wizard.trigger('reset');
+                        wizard.hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                         break;
                 }
-                $('select.select2').select2({
-                    placeholder: 'انتخاب کنید'
-                });
+                if ($.isFunction('select2')) {
+                    $('select.select2').select2({
+                        placeholder: 'انتخاب کنید'
+                    });
+                }
             },
             error: function (response) {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
-                if (response.responseJSON.data.backUrl != undefined) {
+                switch (tag.data('after-success')) {
+                    case 'wizard':
+                        if (tag.data('stable') === true) {
+                            break;
+                        }
+                        tag.closest('.wizard-item').hide().fadeOut();
+                        let wizard = tag.attr("data-wizard");
+                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        break;
+                }
+                let fnName = tag.data('after-failed');
+                if (fnName && window[fnName]) {
+                    window[fnName](({"tag": tag, "response": response.responseJSON.data}));
+                }
+                if (response.responseJSON.data && response.responseJSON.data.backUrl != undefined) {
                     setTimeout(function () {
                         location.replace(response.responseJSON.data.backUrl);
                     }, 700);
@@ -1177,7 +1226,9 @@ const Utils = {
                     toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;
                 }
-                Utils.dumpErrors(response.responseJSON.message)
+                if (response.responseJSON) {
+                    Utils.dumpErrors(response.responseJSON.message)
+                }
                 tag.removeClass('spinner-left');
             }
         })

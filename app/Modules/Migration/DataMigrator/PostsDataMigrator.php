@@ -66,6 +66,7 @@ class PostsDataMigrator extends Command
             'deadline' => $post->post_date,
             'meta' => json_encode([
                 'is_featured' => false,
+                'views' => $this->getViewsFromPostMeta($postMeta),
             ]),
             'created_at' => $post->post_date,
             'updated_at' => $post->post_modified,
@@ -100,7 +101,7 @@ class PostsDataMigrator extends Command
 
             DB::table('termmables')
                 ->insert([
-                    'entity_type' => Post::class,
+                    'entity_type' => (new Post())->getMorphClass(),
                     'entity_id' => $post['id'],
                     'term_id' => $fromTermTable->id,
                     'term_type' => $fromTermTable->type,
@@ -153,5 +154,10 @@ class PostsDataMigrator extends Command
         $unserializedMetaValue = unserialize($metaValue->meta_value);
 
         return isset($unserializedMetaValue['file']) ? ("https://s.7learn.com/uploads/" . $unserializedMetaValue['file']) : null;
+    }
+
+    private function getViewsFromPostMeta($postMeta)
+    {
+        return (int)($postMeta->where('meta_key', 'visits')->first()?->meta_value ?? 0);
     }
 }

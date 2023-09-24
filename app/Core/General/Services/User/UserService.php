@@ -18,12 +18,12 @@ class UserService
         return Auth::guard($guard)->user() ?? Auth::guard('sanctum')->user();
     }
 
-    public function userId($guard = null): int
+    public function userId($guard = null): ?int
     {
         if (!(auth()->check() or auth('sanctum')->check()) and !App::isProduction()) {
             return User::first()->id;
         }
-        return Auth::guard($guard)->user()->id ?? Auth::guard('sanctum')->user()->id;
+        return Auth::guard($guard)->user()->id ?? (Auth::guard('sanctum')->user()->id ?? null);
     }
 
     public function logout(): void
@@ -31,9 +31,9 @@ class UserService
         Auth::guard()->logout();
     }
 
-    public function loginUsingId(int $id, string $guard = null): Authenticatable|bool
+    public function loginUsingId(int $id, bool $remember = false, string $guard = null): Authenticatable|bool
     {
-        return Auth::guard($guard)->loginUsingId($id);
+        return Auth::guard($guard)->loginUsingId($id, $remember);
     }
 
     public function findByMobileAndEmail(string $mobile, string $email): ?User

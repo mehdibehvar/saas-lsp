@@ -15,7 +15,6 @@
                                 request()->get('menu') == ($menuTitle ?? '') ||
                                 ($item && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
-{{--                        @if(isset($subMenus[0]['module']))--}}
             @if(has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
 
                 <div class="label">

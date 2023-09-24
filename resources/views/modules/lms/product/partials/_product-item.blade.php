@@ -2,7 +2,10 @@
     <div class="content">
         <div class="scrollable">
             {{--            <img class="avatar lg" src="<?=asset('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">--}}
-            <i class="icon {{ $product->icon ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>
+            {{--<i class="icon {{ $product->icon_multi_color ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>--}}
+            @if($product->icon_multi_color)
+                <img src="{{ $product->icon_multi_color }}" alt="{{ $product->title }}" class="avatar lg">
+            @endif
             <div class="list-col lg">
                 <small class="subtitle">{{ $product->mainTeacher()?->real_name }} ({{ $product->type->toPersian() }})
                 </small>
@@ -17,6 +20,15 @@
                     @else
                         {{ $product->main_price_in_persian }} تومان
                     @endif
+                </span>
+            </div>
+            <div class="separator"></div>
+            <div class="list-col">
+                <span class="title">{{ to_persian($product->all_chapters_count) }} سرفصل
+                    | {{ to_persian($product->chapters_count) }} منتشر شده
+                </span>
+                <span class="subtitle">{{ to_persian($product->all_items_count) }} جلسه
+                    | {{ to_persian($product->items_count) }} منتشر شده
                 </span>
             </div>
         </div>

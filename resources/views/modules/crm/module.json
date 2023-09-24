@@ -1,0 +1,1 @@
+{"name":"CRM","alias":"crm","description":"ماژول CRM","keywords":[],"priority":0,"providers":["App\\Modules\\CRM\\Providers\\CRMServiceProvider"],"files":[],"type":"module","slug":"crm","name_en":"CRM","name_fa":"CRM","namespace":"App\\Modules\\CRM","icon_class":"","route_name":"","is_active":1}

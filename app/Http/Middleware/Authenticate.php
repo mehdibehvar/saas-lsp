@@ -27,8 +27,6 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
-            \app(AuthStore::class)->forget();
-
             return route('auth.login.form');
         }
     }

@@ -12,4 +12,9 @@ class UpdateMobileNumberValidator extends EntityValidator
             'input' => 'required|mobile|unique:users,mobile'
         ];
     }
+
+    public function attributes(): array
+    {
+        return ['input' => 'شماره موبایل'];
+    }
 }

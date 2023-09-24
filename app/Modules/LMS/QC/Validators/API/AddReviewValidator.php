@@ -15,7 +15,7 @@ class AddReviewValidator extends EntityValidator
         return [
             'product_id' => 'required|exists:lms_products,id',
             'item_id' => 'required|exists:lms_product_items,id',
-            'rate' => 'required|numeric',
+            'rate' => 'nullable|numeric',
             'type' => 'nullable|string',
             'comment' => 'nullable|string:min:3',
         ];
