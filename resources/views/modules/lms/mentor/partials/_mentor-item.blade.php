@@ -23,7 +23,7 @@
             <div class="list-col">
                 <small class="subtitle">دوره</small>
                 <span class="title">
-                    <?php $mentorProductsTitle = $mentor->products_title;?>
+                    <?php $mentorProductsTitle = $mentor->products_title; ?>
                     <ul>
                         @foreach($mentorProductsTitle as $title)
                             <li>{{ $title }}</li>
@@ -33,7 +33,9 @@
             </div>
         </div>
         <span class="title text-success d-none d-md-flex">{{ $mentor->type->toPersian() }}</span>
-        <span class="row-icon btn-circle sm si-edit-3 " data-jsc="footer.footedit"></span>
+        <span class="row-icon btn-circle sm si-edit-3 " data-jsc="footer.footedit" data-tooltip="ویرایش منتور"></span>
+        <a href="{{ route('core.user.resume.form', $mentor->user->id) }}"
+           class="row-icon btn-circle sm si-clipboard-check" data-tooltip="رزومه"></a>
     </div>
 
     {{--    active--}}
