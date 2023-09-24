@@ -134,7 +134,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author']),
+            'roles' => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author', 'lms_editor']),
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'educational_manager'], [
@@ -416,6 +416,15 @@ class PositionSeeder extends Seeder
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',
             'roles' => $this->getRoleIds(['platform_supervisor']),
+        ]);
+
+        Position::query()->updateOrCreate(['name_en' => 'user_manager'], [
+            'name_fa' => 'مدیر کاربران',
+            'name_en' => 'user_manager',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => ['core_reader', 'user_supervisor'],
         ]);
     }
 
