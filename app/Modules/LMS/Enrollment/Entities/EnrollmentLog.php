@@ -4,7 +4,10 @@ namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
+use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -45,111 +48,43 @@ class EnrollmentLog extends Model
         return $query->get();
     }
 
-    public static function visited(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    public static function visited(ProductItem $productItem, Enrollment $enrollment, User $user, string $ip): self
     {
-        $log = self::query()->where([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ])->first();
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $productItem->product,
+            $productItem,
+            $user,
+            $ip,
+            EnrollmentLogType::Visited
+        );
 
-        if ($log) {
-            $log->visit_count += 1;
-            $log->last_visited_at = Carbon::now();
-            $log->ip = $ip;
-            $log->save();
-
-            $enrollment->updateLastLogDate()->save();
-            return;
-        }
-
-        self::query()->firstOrCreate([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ], [
-            'ip' => $ip,
-            'first_visited_at' => Carbon::now(),
-            'last_visited_at' => Carbon::now(),
-            'visit_count' => 1,
-        ]);
-
-        $enrollment->updateLastLogDate()->save();
+        return (new EnrollmentLogService())->log($enrollmentLogDto);
     }
 
-    public static function completed(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    public static function completed(ProductItem $productItem, Enrollment $enrollment, User $user, string $ip): self
     {
-        $log = self::query()->where([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ])->first();
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $productItem->product,
+            $productItem,
+            $user,
+            $ip,
+            EnrollmentLogType::Completed
+        );
 
-        if ($log) {
-            $log->completed_at = Carbon::now();
-            $log->ip = $ip;
-            $log->save();
-
-            $enrollment->updateProgressPercent()->save();
-            $enrollment->updateLastLogDate()->save();
-            self::updateChapterProgressPercent($productItem, $enrollment, $user);
-
-            return;
-        }
-
-        self::query()->firstOrCreate([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ], [
-            'ip' => $ip,
-            'completed_at' => Carbon::now(),
-        ]);
-
-
-        $enrollment->updateProgressPercent()->save();
-        $enrollment->updateLastLogDate()->save();
-        self::updateChapterProgressPercent($productItem, $enrollment, $user);
+        return (new EnrollmentLogService())->log($enrollmentLogDto);
     }
 
-    public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, string $ip): self
     {
-        $log = self::query()->where([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ])->first();
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $productItem->product,
+            $productItem,
+            $user,
+            $ip,
+            EnrollmentLogType::Played
+        );
 
-        if ($log) {
-            if (is_null($log->first_played_at)) {
-                $log->first_played_at = Carbon::now();
-            }
-            $log->last_played_at = Carbon::now();
-            $log->ip = $ip;
-            $log->save();
-
-            $enrollment->updateLastLogDate()->save();
-            self::updateChapterProgressPercent($productItem, $enrollment, $user);
-            return;
-        }
-
-        self::query()->firstOrCreate([
-            'product_item_id' => $productItem->id,
-            'enrollment_id' => $enrollment->id,
-            'user_id' => $user->id,
-        ], [
-            'ip' => $ip,
-            'first_played_at' => Carbon::now(),
-            'last_played_at' => Carbon::now(),
-        ]);
-
-        $enrollment->updateLastLogDate()->save();
-        self::updateChapterProgressPercent($productItem, $enrollment, $user);
-    }
-
-    public static function updateChapterProgressPercent(ProductItem $productItem, Enrollment $enrollment, User $user): void
-    {
-        UpdateChapterProgressPercentJob::dispatch($productItem, $enrollment, $user);
+        return (new EnrollmentLogService())->log($enrollmentLogDto);
     }
 
     public function productItem(): BelongsTo

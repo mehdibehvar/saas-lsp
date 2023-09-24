@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\DTOs;
 
+use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Product\Entities\Product;
@@ -36,7 +37,7 @@ class EnrollmentLogDTO
 
     public function getIp(): string
     {
-        return $this->ip;
+        return (new Ip($this->ip));
     }
 
     public function getEnrollmentLogType(): EnrollmentLogType
