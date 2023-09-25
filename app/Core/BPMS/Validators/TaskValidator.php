@@ -22,6 +22,7 @@ class TaskValidator extends EntityValidator
             'mobile' => ['required','string','max:16', 'regex:/09[\d]{9}/'],
             'email' => 'nullable|email|max:255',
             'variable_values' => 'nullable|array',
+            'state' => 'required|numeric|exists:bpms_workflow_states,id',
         ];
     }
 
