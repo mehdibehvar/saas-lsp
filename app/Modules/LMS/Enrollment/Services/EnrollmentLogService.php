@@ -155,11 +155,13 @@ class EnrollmentLogService
 
     private function updateEnrollmentProgress($enrollment): self
     {
-        $enrollmentLogCount = EnrollmentLog::query()
-            ->where('enrollment_id', $enrollment->id)
-            ->whereNotNull('completed_at')
-            ->where('progress_percent', '=', 0)
-            ->orWhereNull('progress_percent')
+        $enrollmentLogCount = ProductItem::query()
+            ->join('lms_enrollment_logs', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
+            ->selectRaw('count(lms_product_items.id) as lms_product_items_ids')
+            ->whereNotIn('lms_product_items.type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->where('lms_enrollment_logs.enrollment_id', $enrollment->id)
+            ->whereNotNull('lms_product_items.published_at')
+            ->whereNotNull('lms_enrollment_logs.completed_at')
             ->count();
 
         $productItemCount = $enrollment
