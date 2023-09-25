@@ -81,8 +81,6 @@ class ProductRichCollector
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-//        $products = $products->where('is_on_sale', '=', 1);
-
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
             $products = ProductsResource::collection($products);
