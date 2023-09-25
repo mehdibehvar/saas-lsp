@@ -7,6 +7,11 @@ use Exception;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Http;
 
+/* TODO: Implement sms service to be able to use different providers
+ * Use strategy design pattern
+ * And choice provider from configs.
+ */
+
 class SmsChannel
 {
     public function send(object $notifiable, Notification $notification): void
