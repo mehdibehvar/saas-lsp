@@ -21,7 +21,7 @@ class SeoSettingsSeeder extends Seeder
 
         $this->seedCache();
         $this->seedStaticCache();
-        $this->seedRobotTxt();
+        $this->seedRobotsTxt();
     }
 
     /**
@@ -192,11 +192,12 @@ class SeoSettingsSeeder extends Seeder
         ]);
     }
 
-    private function seedRobotTxt()
+    private function seedRobotsTxt(): void
     {
         Setting::query()->firstOrCreate(['key' => 'client_robots_txt'], [
             'module' => 'marketing.seo',
             'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
             'type' => SettingType::TextArea,
             'title' => 'محتوای Robots.Txt',
             'value' => null,
