@@ -84,21 +84,21 @@ class SeoController extends Controller
         );
     }
 
-    public function robotTxt(Request $request)
+    public function robotsTxt(Request $request)
     {
-        $robotTxtSettingKeys = ['client_robot_txt'];
+        $robotsTxtSettingKeys = ['client_robots_txt'];
         $module = 'marketing.seo';
         $settings = Setting::query()
             ->where('module', $module)
-            ->whereIn('key', array_merge($robotTxtSettingKeys))
+            ->whereIn('key', array_merge($robotsTxtSettingKeys))
             ->orderBy('type')
             ->get();
 
-        $robotTxtSetting = $settings->whereIn('key', $robotTxtSettingKeys);
+        $robotsTxtSetting = $settings->whereIn('key', $robotsTxtSettingKeys);
 
         return WebResponse::view(
-            'modules.marketing.Seo.robot-txt-setting',
-            compact('settings', 'module', 'robotTxtSetting')
+            'modules.marketing.Seo.robots-txt-setting',
+            compact('settings', 'module', 'robotsTxtSetting')
         );
     }
 }

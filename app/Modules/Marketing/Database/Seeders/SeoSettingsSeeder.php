@@ -194,11 +194,11 @@ class SeoSettingsSeeder extends Seeder
 
     private function seedRobotTxt()
     {
-        Setting::query()->firstOrCreate(['key' => 'client_robot_txt'], [
+        Setting::query()->firstOrCreate(['key' => 'client_robots_txt'], [
             'module' => 'marketing.seo',
             'hidden' => 1,
             'type' => SettingType::TextArea,
-            'title' => 'محتوای Robot.Txt',
+            'title' => 'محتوای Robots.Txt',
             'value' => null,
         ]);
     }

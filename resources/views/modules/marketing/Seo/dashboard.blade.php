@@ -30,8 +30,8 @@
                         <span class="title">Static Cache</span>
                     </div>
                 </a>
-                <a href="{{ route('marketing.seo.robot-txt') }}"
-                   class="item @if(request()->url() == route('marketing.seo.robot-txt')) active @endif">
+                <a href="{{ route('marketing.seo.robots-txt') }}"
+                   class="item @if(request()->url() == route('marketing.seo.robots-txt')) active @endif">
                     <i class="icon si-flag-2"></i>
                     <div class="text">
                         <span class="title">Robot.Txt</span>

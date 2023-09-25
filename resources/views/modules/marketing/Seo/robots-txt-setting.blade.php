@@ -2,6 +2,6 @@
 @section('tab-content')
     @include('components._settings_render', [
         'module' => $module,
-        'settings' => $robotTxtSetting
+        'settings' => $robotsTxtSetting
     ])
 @endsection
