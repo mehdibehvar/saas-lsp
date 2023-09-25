@@ -19,7 +19,6 @@ class ProductParamService
     ];
 
     private array $acceptedParams = [
-        'on_sale',
         'super_type',
         'terms',
         'product_type',
@@ -33,14 +32,14 @@ class ProductParamService
     public function result()
     {
         $products = (new ProductsFilter())
-            ->with($request->get('with') ?? [])
-            ->search($request->get('s'))
+            ->with($this->with())
+            ->search($this->searchKey())
             ->onSale()
-            ->queryParams($request->only($this->acceptedParams) ?? [])
-            ->terms($request->get('categories'))
-            ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
+            ->queryParams($this->queryParams())
+            ->terms($this->terms())
+            ->filter(['persona' => $this->persona(), 'product_type' => $this->productType()]);
 
-        if ($request->has('order-by')) {
+        if ($this->hasOrderBy()) {
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
         }
 
@@ -50,8 +49,43 @@ class ProductParamService
         ProductsResource::collection($products);
     }
 
-    private function sanitizeData()
+    private function with(): array
     {
+        return $this->request->get('with') ?? [];
+    }
 
+    private function searchKey(): string
+    {
+        return $this->request->get('s') ?? '';
+    }
+
+    private function queryParams(): array
+    {
+        return $this->request->only($this->acceptedParams) ?? [];
+    }
+
+    private function terms(): array
+    {
+        return $this->request->get('categories') ?? [];
+    }
+
+    private function persona()
+    {
+        return $this->request->get('persona');
+    }
+
+    private function productType()
+    {
+        return $this->request->get('product_type');
+    }
+
+    private function hasOrderBy(): bool
+    {
+        return $this->request->has('order-by');
+    }
+
+    private function orderBy(): string
+    {
+        return $this->request->get('order-by');
     }
 }
