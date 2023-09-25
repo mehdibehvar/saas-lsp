@@ -8,6 +8,7 @@ use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Dashboard\Entities\Dashboard;
 use App\Modules\Dashboard\Entities\Widget;
 use App\Modules\Dashboard\Http\Filters\DashboardFilter;
+use App\Modules\Dashboard\Utilities\DashboardUtility;
 use App\Modules\Dashboard\Validators\DashboardValidator;
 use Illuminate\Http\Request;
 
@@ -20,8 +21,8 @@ class DashboardManagerController
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
-        Dashboard::loadAllowedRoles($dashboards->items());
-        Dashboard::loadAllowedUsers($dashboards->items());
+        DashboardUtility::loadAllowedRoles($dashboards->items());
+        DashboardUtility::loadAllowedUsers($dashboards->items());
 
         return WebResponse::view(
             'modules.dashboard-manager.list',
