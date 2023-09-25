@@ -49,13 +49,12 @@ class BusinessEventNotification extends Notification
 
     public function toSms($notifiable)
     {
+        $message = $this->compileMessage($this->notificationMessage->content_sms);
+
         return [
-            'pattern' => 'xxxxxxxxxxxxx',
+            'type' => 'message',
             'to' => [$notifiable->mobile],
-            // pattern vars
-            'input_data' => [
-                'name' => $notifiable->display_name,
-            ],
+            'message' => $message,
         ];
     }
 
