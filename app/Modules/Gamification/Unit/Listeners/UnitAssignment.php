@@ -21,15 +21,20 @@ class UnitAssignment implements ShouldQueue
 {
     use Dispatchable, Queueable;
 
-    public function handle(BusinessEvent $gamificationEvent)
+    public function handle(BusinessEvent $gamificationEvent): void
     {
         $currentEvent = BusinessEventUtil::getEvent(get_class($gamificationEvent));
         if (!$currentEvent) {
             return;
         }
 
+        if (!BusinessEventUtil::validateEntityVarName($gamificationEvent)) {
+            return;
+        }
+
         if (BusinessEventUtil::isAntiAction($gamificationEvent)) {
-            return $this->retrievingUnitFromTheUser($gamificationEvent);
+            $this->retrievingUnitFromTheUser($gamificationEvent);
+            return;
         }
 
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
@@ -107,7 +112,6 @@ class UnitAssignment implements ShouldQueue
     private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): bool
     {
         $gamificationEventClass = class_basename($gamificationEvent);
-
         if (!class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
             Log::error(
                 "UnitAssignment handler tried to retrieving unit but failed because the antiAction is invalid. \n
@@ -119,16 +123,6 @@ class UnitAssignment implements ShouldQueue
         }
         $antiEvent = BusinessEventUtil::getEvent($antiAction);
         $entityVarName = $gamificationEvent::entityVarName();
-        if (is_null($gamificationEvent->$entityVarName)) {
-            // When the varName is invalid or null.
-            Log::error(
-                "UnitAssignment handler tried to retrieving unit but failed because the varName is invalid. \n
-                varName value is:$entityVarName on Event $gamificationEventClass",
-                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15)
-            );
-
-            return false;
-        }
 
         return (bool)UserUnit::query()
             ->where('type', '=', UserUnitType::EARN->value)

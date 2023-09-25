@@ -23,6 +23,10 @@ class NotificationSender implements ShouldQueue
             return;
         }
 
+        if (!BusinessEventUtil::validateEntityVarName($notificationEvent)) {
+            return;
+        }
+
         $eventEntity = BusinessEventUtil::getEntity($notificationEvent);
         $notificationMessages = NotificationMessage::query()
             ->where('event_id', '=', $currentEvent->id)
