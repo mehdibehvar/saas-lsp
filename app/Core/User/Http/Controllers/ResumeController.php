@@ -2,12 +2,14 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\Resume;
 use App\Core\User\Entities\User;
 use App\Core\User\Validators\SaveResumeValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ResumeController
 {
@@ -24,7 +26,7 @@ class ResumeController
 
         $resume = $resumeValidator->asDTO();
 
-        Resume::query()->updateOrCreate([
+        $createdResume = Resume::query()->updateOrCreate([
             'user_id' => $user->id,
         ], [
             'type' => $resume->getType($user), // fix it
@@ -43,6 +45,15 @@ class ResumeController
             'contact_info' => $resume->getContactInfo(),
             'social_info' => $resume->getSocialInfo(),
         ]);
+
+        if ($request->has('avatar_url')) {
+            $catalogue = json_decode($resumeValidator->get('avatar_url'), true);
+            $attachmentAvatarUrl = Attachment::createOrUpdate($catalogue);
+            $avatarFullUrl = Storage::url($attachmentAvatarUrl->url);
+
+            $createdResume->avatar_url = $avatarFullUrl;
+            $createdResume->save();
+        }
 
         return JsonResponse::success('ذخیره شد');
     }

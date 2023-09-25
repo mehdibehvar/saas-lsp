@@ -66,12 +66,6 @@
 </div>
 
 <form class="col-lg-2 col-md-4 col-sm-5 sm px-1" action="{{ url()->current() }}" method="get">
-    <input type="hidden" name="filter" value="{{ request('filter') }}">
-    <input type="hidden" name="related_to" value="{{ request('related_to') }}">
-    @if(request()->has('showAny'))
-        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-    @endif
-
     <div class="input-group sm border-0">
         <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="{{ old('s') ?? request('s') }}">
         <button class="sm si-search-r"></button>
