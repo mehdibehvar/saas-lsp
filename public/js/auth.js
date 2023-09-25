@@ -94,8 +94,8 @@ $(document).on('keydown', '.recaptcha-submit', function (e) {
 });
 
 function updateInputs(input) {
-    $('.card-verification input[name=input]').val(input);
-    $('.card-login input[name=input]').val(input);
+    $('#verification-user-input').val(input);
+    $('#login-user-input').val(input);
     $('.user-login').text(input);
 
     $('button.send-code').each(function (i, elm) {

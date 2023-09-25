@@ -78,7 +78,7 @@ class WorkflowController
         $workflow->name_en = $data['name_en'];
         $workflow->max_duration = $data['max_duration'] * 3600;
         $workflow->workflow_manager = $data['workflow_manager'];
-        $workflow->allowed_initiators = $data['allowed_initiators'];
+        $workflow->allowed_initiators = $data['allowed_initiators'] ?? [];
         $workflow->save();
 
         return JsonResponse::success('فرایند با موفقیت ذخیره شد.',

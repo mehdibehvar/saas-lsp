@@ -17,10 +17,14 @@
                 <span class="title">{{ $teacher->user->email }}</span>
             </div>
         </div>
-        <span href="" class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footedit"></span>
+        <span href="" class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footedit"
+              data-tooltip="ویرایش استاد"></span>
+        <a href="{{ route('core.user.resume.form', $teacher->user->id) }}"
+           class="row-icon btn-circle sm si-clipboard-check" data-tooltip="رزومه"></a>
     </div>
     <div class="footer footedit">
-        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.teacher.update', $teacher->id) }}">
+        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
+              action="{{ route('lms.teacher.update', $teacher->id) }}">
             @csrf
             @method('put')
             <div class="col-12">

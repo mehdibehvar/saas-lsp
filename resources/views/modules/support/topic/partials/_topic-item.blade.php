@@ -22,9 +22,9 @@
             </div>
         @endif
         @if($topic->replies_count > 0)
-            <span class="subtitle d-none d-lg-flex" title="{{ $topic->last_replier->display_name }}">
-            <span class="fa-number">{{ nice_date($topic->last_replied_at) }}</span>
-            <img class="avatar sm left" src="{{ $topic->last_replier->avatar }}">
+            <span class="subtitle d-none d-lg-flex" title="{{ $topic?->last_replier?->display_name }}">
+            <span class="fa-number">{{ nice_date($topic?->last_replied_at) }}</span>
+            <img class="avatar sm left" src="{{ $topic?->last_replier?->avatar }}">
         </span>
         @else
             <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>

@@ -3,6 +3,7 @@
 namespace App\Core\Providers;
 
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
+use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -114,7 +115,7 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service) {
-            $service->extend('sms', static fn($app) => $app->make(SmsChannel::class));
+            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service) {

@@ -94,7 +94,7 @@ class Product extends Model
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'is_downloadable',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'seo', 'community_id',
+        'seo', 'community_id', 'creator_id',
     ];
 
     protected static function newFactory()
@@ -385,11 +385,12 @@ class Product extends Model
 
     public function prevChapter(ProductItem $productItem)
     {
-        return $this->items()
+        return ProductItem::query()
+            ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
-            ->orderBy('order')
             ->whereNotNull('published_at')
+            ->orderByDesc('order')
             ->first();
     }
 

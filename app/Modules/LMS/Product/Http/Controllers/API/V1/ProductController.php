@@ -18,13 +18,17 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Builder;
+use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
 {
@@ -142,48 +146,26 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
-        $userId = UserService::userId();
-        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
-        $chapters = $product
-            ->items()
+        $chapters = ProductItem::query()
+            ->withCount(['children'])
+            ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->get()
-            ->each(function ($chapter) use ($enrollment, $userId) {
-                $chapter->first_item = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->orderBy('order')
-                    ->first();
+            ->having('children_count', '>', 0)
+            ->get();
 
-                $progressPercent = EnrollmentLog::query()
-                    ->where('enrollment_id', $enrollment->id)
-                    ->where('product_item_id', $chapter->id)
-                    ->where('user_id', $userId)
-                    ->first()
-                    ?->progress_percent ?? 0;
+        $chapters->each(function ($chapter) use ($enrollment) {
+            $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
+            $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
+            $chapter->first_item = $chapter->firstItemOfChapter();
+        });
 
-                $chapter->progress_percent = $progressPercent;
-                $chapter->completed_items = EnrollmentLog::query()->
-                whereIn('product_item_id', ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->pluck('id')
-                    ->toArray()
-                )
-                    ->where('enrollment_id', $enrollment->id)
-                    ->whereNotNull('completed_at')
-                    ->count();
+        $chapters = ChapterWithUserDataResource::collection($chapters);
 
-                $chapter->items_count = ProductItem::query()
-                    ->where('parent_id', $chapter->id)
-                    ->whereNotNull('published_at')
-                    ->count();
-            });
-
-        return JsonResponse::success('', $chapters->toArray());
+        return JsonResponse::success('', $chapters->toArray($request));
     }
 
     public function chapter(Request $request, Product $product, $chapterId)
@@ -388,7 +370,8 @@ class ProductController extends Controller
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            Integration::captureUnhandledException($exception);
+            return JsonResponse::unprocessableEntity('لطفا مجدد تلاش کنید');
         }
     }
 
