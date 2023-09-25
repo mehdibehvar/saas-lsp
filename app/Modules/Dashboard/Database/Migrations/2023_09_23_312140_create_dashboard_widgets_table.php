@@ -20,6 +20,8 @@ return new class extends Migration {
                 ->references('id')
                 ->noActionOnDelete();
 
+            $table->timestamp('created_at')->useCurrent();
+
             $table->primary(['dashboard_id', 'widget_id']);
         });
     }
