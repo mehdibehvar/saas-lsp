@@ -24,10 +24,6 @@ class PercentageCalculation
 
     public function calculate(): int
     {
-        if (is_null($this->part) or is_null($this->whole)) {
-            throw new \InvalidArgumentException('Part and whole numbers are required');
-        }
-
         if (($this->part == 0 and $this->whole == 0) or ($this->whole == 0)) {
             return 0;
         }
