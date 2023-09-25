@@ -266,7 +266,7 @@ class ProductRichCollector
                     ->where('user_id', auth('sanctum')->user()->id)
                     ->whereIn('product_item_id', collect($chapter['items'])->pluck('id')->toArray())
                     ->count();
-                $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
+                $chapters['items'][$key]['progress_percent'] = PercentageCalculation::part($chapterItemLogsCount)->whole($productItemsCount)->calculate();
             }
 
             foreach ($chapter['items'] as $itemKey => $item) {

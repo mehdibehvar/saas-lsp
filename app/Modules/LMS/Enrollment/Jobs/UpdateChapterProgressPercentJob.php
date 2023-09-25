@@ -58,7 +58,7 @@ class UpdateChapterProgressPercentJob implements ShouldQueue
                     'product_item_id' => $chapterId,
                     'user_id' => $this->user->id,
                 ], [
-                    'progress_percent' => PercentageCalculation::twoNumber($enrollmentLogsCount, $itemsCount),
+                    'progress_percent' => PercentageCalculation::part($enrollmentLogsCount)->whole($itemsCount)->calculate(),
                 ]);
         }
     }

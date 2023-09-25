@@ -198,7 +198,7 @@ class UserEnrollmentController
                 $chapterItemsLog->push($log);
             }
         }
-        $chapter->progress_percent = PercentageCalculation::twoNumber($chapterItemsLog->count(), $chapter->items->count());
+        $chapter->progress_percent = PercentageCalculation::part($chapterItemsLog->count())->whole($chapter->items->count())->calculate();
 
         return $chapter;
     }
