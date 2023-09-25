@@ -141,11 +141,9 @@ class EnrollmentLogService
 
         $chapter = ProductItem::find($productItem->parent_id);
 
-        $itemsIds = $this->getProductItemsIds($product, $chapter);
+        $itemsCount = $this->getChapterItemsCount($product, $chapter);
 
-        $itemsCount = count($itemsIds);
-
-        $enrollmentLogsCount = $this->getUserCompletedEnrollmentLogsCount($enrollment, $user, $itemsIds);
+        $enrollmentLogsCount = $this->getUserCompletedEnrollmentLogsCount($enrollment, $user, $chapter);
 
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
@@ -181,7 +179,7 @@ class EnrollmentLogService
         return $this;
     }
 
-    private function getProductItemsIds(Product $product, ProductItem $chapter): array
+    private function getChapterItemsCount(Product $product, ProductItem $chapter): int
     {
         if ($chapter->type != ProductItemType::Chapter) {
             throw new \InvalidArgumentException('Product item is not a chapter');
@@ -191,18 +189,24 @@ class EnrollmentLogService
             ->where('product_id', $product->id)
             ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->pluck('id')
-            ->toArray();
+            ->count();
     }
 
-    private function getUserCompletedEnrollmentLogsCount(Enrollment $enrollment, User $user, array $itemsIds): int
+    private function getUserCompletedEnrollmentLogsCount(Enrollment $enrollment, User $user, ProductItem $chapter): int
     {
-        return EnrollmentLog::query()
-            ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', $user->id)
-            ->whereIn('product_item_id', $itemsIds)
-            ->whereNotNull('completed_at')
+        if ($chapter->type != ProductItemType::Chapter) {
+            throw new \InvalidArgumentException('Product item is not a chapter');
+        }
+
+        return ProductItem::query()
+            ->join('lms_enrollment_logs', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
+            ->selectRaw('count(lms_product_items.id) as lms_product_items_ids')
+            ->where('lms_product_items.product_id', $enrollment->entity->id)
+            ->where('lms_product_items.parent_id', $chapter->id)
+            ->where('lms_enrollment_logs.enrollment_id', $enrollment->id)
+            ->where('lms_enrollment_logs.user_id', $user->id)
+            ->whereNotNull('lms_product_items.published_at')
+            ->whereNotNull('lms_enrollment_logs.completed_at')
             ->count();
     }
 
