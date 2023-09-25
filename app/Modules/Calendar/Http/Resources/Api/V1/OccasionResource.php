@@ -20,16 +20,9 @@ class OccasionResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
-            /*  'title_fa' => $this->title_fa,
-              'title_en' => $this->title_en,
-              'slug' => $this->slug,
-              'short_description' => $this->short_description,
-              'long_description' => $this->long_description,
-              'recommended_products' => self::collection($this->recommended_products),
-              'images' => GalleryImageResource::collection($this->whenLoaded('images')),
-              'variants' => VariantResource::collection($this->whenLoaded('variants')),
-              'attributes' => ProductPropertyAttribute::collection($this->whenLoaded('attributes')),
-              'created_at' => $this->created_at->timestamp,*/
+            'type'=> $this->type,
+            'date'=> $this->date->timestamp,
+            'days_before_notification'=> $this->days_before_notification,
         ];
     }
 }

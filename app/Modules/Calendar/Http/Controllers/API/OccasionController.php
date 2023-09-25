@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Calendar\Http\Filters\OccasionFilter;
+use App\Modules\Calendar\Http\Resources\Api\V1\OccasionResource;
 use App\Modules\Calendar\Validators\API\V1\CreateOrUpdateOccasionValidator;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
@@ -34,10 +35,9 @@ class OccasionController extends Controller
             $occasions = $occasions->orderByDesc('id');
         }
 
-        $occasions = $occasions->get();
+        $occasionArray = OccasionResource::collection($occasions->get())->toArray($request);
 
-
-        return JsonResponse::success('', ($occasions?->toArray() ?? []));
+        return JsonResponse::success('', $occasionArray);
     }
 
     public function create(Request $request)
@@ -57,10 +57,11 @@ class OccasionController extends Controller
         return JsonResponse::success('مناسبت با موفقیت ذخیره شد.');
     }
 
-    public function edit($id)
+    public function edit($id,Request $request)
     {
         $occasion = auth()->user()->occasions()->findOrFail($id);
-        return JsonResponse::success('', ($occasion?->toArray() ?? []));
+        $occasion = OccasionResource::make($occasion)->toArray($request);
+        return JsonResponse::success('',$occasion );
     }
 
     public function update(Request $request, $id)
