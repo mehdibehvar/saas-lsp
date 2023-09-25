@@ -145,7 +145,7 @@ class EnrollmentLogService
 
         $itemsCount = count($itemsIds);
 
-        $enrollmentLogsCount = $this->getUserEnrollmentLogsCount($enrollment, $user, $itemsIds);
+        $enrollmentLogsCount = $this->getUserCompletedEnrollmentLogsCount($enrollment, $user, $itemsIds);
 
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
@@ -196,12 +196,13 @@ class EnrollmentLogService
             ->toArray();
     }
 
-    private function getUserEnrollmentLogsCount(Enrollment $enrollment, User $user, array $itemsIds): int
+    private function getUserCompletedEnrollmentLogsCount(Enrollment $enrollment, User $user, array $itemsIds): int
     {
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->where('user_id', $user->id)
             ->whereIn('product_item_id', $itemsIds)
+            ->whereNotNull('completed_at')
             ->count();
     }
 
