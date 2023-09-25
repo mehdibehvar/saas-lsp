@@ -4,6 +4,7 @@ namespace App\Modules\Calendar\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Calendar\Http\Filters\OccasionFilter;
 use App\Modules\Calendar\Validators\API\V1\CreateOrUpdateOccasionValidator;
@@ -16,6 +17,7 @@ use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class OccasionController extends Controller
 {
@@ -40,8 +42,18 @@ class OccasionController extends Controller
 
     public function create(Request $request)
     {
-        $storeOccasionValidator = CreateOrUpdateOccasionValidator::validateOrFail($request->all());
-        auth()->user()->occasions()->create($storeOccasionValidator->validated());
+        $storeOccasionValidator = CreateOrUpdateOccasionValidator::fromRequest($request->all());
+
+        if ($storeOccasionValidator->hasErrors() or $storeOccasionValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($storeOccasionValidator->errorsForApi()[0]);
+        }
+
+        try {
+            auth()->user()->occasions()->create($storeOccasionValidator->validated());
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
         return JsonResponse::success('مناسبت با موفقیت ذخیره شد.');
     }
 
@@ -54,11 +66,20 @@ class OccasionController extends Controller
     public function update(Request $request, $id)
     {
         $occasion = auth()->user()->occasions()->findOrFail($id);
-        $updateOccasionValidators = CreateOrUpdateOccasionValidator::validateOrFail($request->all());
-        $occasion->update($updateOccasionValidators->validated());
+
+        $updateOccasionValidators = CreateOrUpdateOccasionValidator::fromRequest($request->all());
+
+        if ($updateOccasionValidators->hasErrors() or $updateOccasionValidators->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($updateOccasionValidators->errorsForApi()[0]);
+        }
+
+        try {
+            $occasion->update($updateOccasionValidators->validated());
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
 
         return JsonResponse::success('مناسبت با موفقیت ویرایش شد.');
-
     }
 
     public function delete($id)
