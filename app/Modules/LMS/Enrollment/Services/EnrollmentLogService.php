@@ -130,7 +130,7 @@ class EnrollmentLogService
         return $this;
     }
 
-    private function updateChapterProgress(Enrollment $enrollment, Product $product, ProductItem $productItem, User $user): void
+    private function updateChapterProgress(Enrollment $enrollment, Product $product, ProductItem $productItem, User $user)
     {
         if (in_array($productItem->type, [
             ProductItemType::Chapter,
@@ -141,13 +141,13 @@ class EnrollmentLogService
 
         $chapter = ProductItem::find($productItem->parent_id);
 
-        $itemsCount = $this->getProductItemsCount($product, $chapter);
-
         $itemsIds = $this->getProductItemsIds($product, $chapter);
+
+        $itemsCount = count($itemsIds);
 
         $enrollmentLogsCount = $this->getUserEnrollmentLogsCount($enrollment, $user, $itemsIds);
 
-        EnrollmentLog::query()
+        return EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->where('product_item_id', $chapter->id)
             ->where('user_id', $user->id)
@@ -162,22 +162,23 @@ class EnrollmentLogService
 
     private function updateEnrollmentProgress($enrollment): self
     {
-        $enrollment->updateProgressPercent()->save();
+        $enrollmentLogCount = EnrollmentLog::query()->where('enrollment_id', $enrollment->id)->count();
 
-        return $this;
-    }
-
-    private function getProductItemsCount(Product $product, ProductItem $chapter): int
-    {
-        if ($chapter->type != ProductItemType::Chapter) {
-            throw new \InvalidArgumentException('Product item is not a chapter');
-        }
-
-        return ProductItem::query()
-            ->where('product_id', $product->id)
-            ->where('parent_id', $chapter->id)
+        $productItemCount = $enrollment
+            ->entity
+            ->items()
+            ->whereNotIn('type', [
+                ProductItemType::Heading,
+                ProductItemType::Chapter,
+            ])
             ->whereNotNull('published_at')
             ->count();
+
+        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
+        $enrollment->progress_percent = $progressPercent;
+        $enrollment->save();
+
+        return $this;
     }
 
     private function getProductItemsIds(Product $product, ProductItem $chapter): array

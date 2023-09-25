@@ -74,7 +74,7 @@ class UserItemsDataMigrator extends Command
     {
         Enrollment::query()->orderBy('id')->chunk(100, function ($enrollments){
             foreach ($enrollments as $enrollment){
-                $enrollment->updateProgressPercent()->save();
+//                $enrollment->updateProgressPercent()->save();
             }
         });
     }
