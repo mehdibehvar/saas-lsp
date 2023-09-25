@@ -27,7 +27,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('lms_product_items', function (Blueprint $table) {
-            $table->dropForeign('parent_id');
+            $table->dropForeign('lms_product_items_parent_id_foreign');
         });
     }
 };
