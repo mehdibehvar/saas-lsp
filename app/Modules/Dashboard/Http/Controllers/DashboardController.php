@@ -12,7 +12,7 @@ use Illuminate\Routing\Controller;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function customBuilt()
     {
         $widgets = Widget::query()
             ->userHaveAccess(UserService::user())
@@ -28,7 +28,7 @@ class DashboardController extends Controller
         );
     }
 
-    public function screen(Dashboard $dashboard)
+    public function dedicated(Dashboard $dashboard)
     {
         $widgets = $dashboard->widgets()->userHaveAccess(UserService::user())->get();
         $widgets = Widget::checkRequiredModules($widgets)

@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('dashboard')
     ->group(function () {
-        Route::get('/', [DashboardController::class, 'index'])
+        Route::get('/', [DashboardController::class, 'customBuilt'])
             ->name('dashboard');
 
-        Route::get('{dashboard:slug}', [DashboardController::class, 'screen'])
+        Route::get('{dashboard:slug}', [DashboardController::class, 'dedicated'])
             ->can('screen', 'dashboard')
             ->name('dashboard.screen');
 
