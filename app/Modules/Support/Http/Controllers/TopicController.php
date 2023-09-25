@@ -2,6 +2,8 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
+use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -22,12 +24,13 @@ use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\Organization\Entities\OrganizationResource;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class TopicController
 {
     public function list(Request $request)
     {
+        event(new UserRegistered(User::query()->find(32470)));
+
         $user = UserService::user();
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
