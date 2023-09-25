@@ -21,6 +21,7 @@ class SeoSettingsSeeder extends Seeder
 
         $this->seedCache();
         $this->seedStaticCache();
+        $this->seedRobotTxt();
     }
 
     /**
@@ -188,6 +189,17 @@ class SeoSettingsSeeder extends Seeder
             'type' => SettingType::Number,
             'title' => 'مدت زمان اعتبار استاتیک کش به دقیقه',
             'value' => 60,
+        ]);
+    }
+
+    private function seedRobotTxt()
+    {
+        Setting::query()->firstOrCreate(['key' => 'client_robot_txt'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::TextArea,
+            'title' => 'محتوای Robot.Txt',
+            'value' => null,
         ]);
     }
 }
