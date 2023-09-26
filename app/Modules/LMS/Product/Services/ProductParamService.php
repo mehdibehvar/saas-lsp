@@ -20,16 +20,13 @@ class ProductParamService
 
     private array $acceptedParams = [
         'super_type',
-        'terms',
-        'product_type',
-        'persona',
     ];
 
     public function __construct(private Request $request)
     {
     }
 
-    public function result()
+    public function result(): array
     {
         $products = (new ProductsFilter())
             ->with($this->with())
@@ -40,13 +37,15 @@ class ProductParamService
             ->filter(['persona' => $this->persona(), 'product_type' => $this->productType()]);
 
         if ($this->hasOrderBy()) {
-            $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+            $products = $products->orderBy($this->orderBy(), $this->dir());
         }
 
         $products = $products->cloneQuery()
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+            ->paginate($this->perPage(), ['*'], 'page', $this->page());
 
         ProductsResource::collection($products);
+
+        return $products?->toArray() ?? [];
     }
 
     private function with(): array
@@ -54,9 +53,9 @@ class ProductParamService
         return $this->request->get('with') ?? [];
     }
 
-    private function searchKey(): string
+    private function searchKey(): ?string
     {
-        return $this->request->get('s') ?? '';
+        return $this->request->get('s');
     }
 
     private function queryParams(): array
@@ -87,5 +86,20 @@ class ProductParamService
     private function orderBy(): string
     {
         return $this->request->get('order-by');
+    }
+
+    private function dir(): string
+    {
+        return $this->request->get('dir') ?? 'asc';
+    }
+
+    private function perPage(): int
+    {
+        return $this->request->get('per_page') ?? config('pagination.default_per_page');
+    }
+
+    private function page(): int
+    {
+        return $this->request->get('page') ?? 1;
     }
 }
