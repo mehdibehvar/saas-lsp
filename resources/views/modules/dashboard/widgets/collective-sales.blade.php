@@ -9,31 +9,7 @@
         <div class="tab ps-2 d-none d-md-flex">
             <span class="title text-secondary-50 fw-400">۲۲۵ فروش تا امروز</span>
         </div>
-        <div class="sticky-action position-relative mx-3 bottom-end">
-            <button class="action-btn btn-circle sm si-filter-2 shadow-none"></button>
-            <div class="action-content card">
-                <div class="card-info">
-                    <div class="tab active">
-                        <span class="title">فیلتر کردن نمودارها</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="d-flex flex-column gap-1">
-                        <div class="input-group sm">
-                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                                <input type="radio" name="order" value="day" checked> روزانه
-                            </label>
-                            <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                                <input type="radio" name="order" value="day"> ماهانه
-                            </label>
-                        </div>
-                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
-                        <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
-                        <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @relativeInclude('partials._widget-filter', ['inputName'=>'filterA'])
     </div>
     <div class="padding-x tab-content active">
         <div class="col-12 pt-4">
