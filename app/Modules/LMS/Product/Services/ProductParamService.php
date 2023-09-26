@@ -8,15 +8,15 @@ use Illuminate\Http\Request;
 
 class ProductParamService
 {
-    private array $acceptedRequestData = [
-        'with',
-        's',
-        'categories',
-        'order-by',
-        'dir',
-        'per_page',
-        'page',
-    ];
+    private array $with;
+    private ?string $searchKey;
+    private array $categories;
+    private $persona;
+    private ?int $productType;
+    private ?string $orderBy;
+    private string $dir;
+    private int $perPage;
+    private int $page;
 
     private array $acceptedParams = [
         'super_type',
@@ -24,6 +24,15 @@ class ProductParamService
 
     public function __construct(private Request $request)
     {
+        $this->with = $this->request->get('with') ?? [];
+        $this->searchKey = $this->request->get('s');
+        $this->categories = $this->request->get('categories') ?? [];
+        $this->persona = $this->request->get('persona');
+        $this->productType = $this->request->get('product_type');
+        $this->orderBy = $this->request->get('order-by');
+        $this->dir = $this->request->get('dir') ?? 'asc';
+        $this->perPage = $this->request->get('per_page') ?? config('pagination.default_per_page');
+        $this->page = $this->request->get('page') ?? 1;
     }
 
     public function result(): array
@@ -48,34 +57,34 @@ class ProductParamService
         return $products?->toArray() ?? [];
     }
 
-    private function with(): array
-    {
-        return $this->request->get('with') ?? [];
-    }
-
-    private function searchKey(): ?string
-    {
-        return $this->request->get('s');
-    }
-
     private function queryParams(): array
     {
         return $this->request->only($this->acceptedParams) ?? [];
     }
 
+    private function with(): array
+    {
+        return $this->with;
+    }
+
+    private function searchKey(): ?string
+    {
+        return $this->searchKey;
+    }
+
     private function terms(): array
     {
-        return $this->request->get('categories') ?? [];
+        return $this->categories;
     }
 
     private function persona()
     {
-        return $this->request->get('persona');
+        return $this->persona;
     }
 
-    private function productType()
+    private function productType(): ?int
     {
-        return $this->request->get('product_type');
+        return $this->productType;
     }
 
     private function hasOrderBy(): bool
@@ -85,21 +94,21 @@ class ProductParamService
 
     private function orderBy(): string
     {
-        return $this->request->get('order-by');
+        return $this->orderBy;
     }
 
     private function dir(): string
     {
-        return $this->request->get('dir') ?? 'asc';
+        return $this->dir;
     }
 
     private function perPage(): int
     {
-        return $this->request->get('per_page') ?? config('pagination.default_per_page');
+        return $this->perPage;
     }
 
     private function page(): int
     {
-        return $this->request->get('page') ?? 1;
+        return $this->page;
     }
 }
