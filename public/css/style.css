@@ -5534,7 +5534,7 @@ disabled:not(.btn-submit),
   --input-card-checked-bg-hover: var(--secondary-2);
   --input-card-checked-bg-checked: var(--success);
   --card-info-color-active: var(--primary);
-  --card-info-bg-hover: var(--secondary-3);
+  --card-info-bg-hover: var(--primary-15);
   --card-info-border-bottom: var(--secondary-5);
   --card-text-pattern-primary-bg: 104, 180, 246;
   --card-text-pattern-warning-bg: 236, 182, 105;
@@ -15645,6 +15645,21 @@ a.badge-message:hover {
 }
 .card-info .item.shadow-action:hover, .card-info .item.shadow-action.active, .card-info .tab.shadow-action:hover, .card-info .tab.shadow-action.active {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+.card-info .item.hover-action .ha-show, .card-info .tab.hover-action .ha-show {
+  position: absolute;
+  inset: 0;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  background: rgb(184, 213, 249);
+  background: linear-gradient(90deg, rgb(184, 213, 249) 20%, rgba(184, 213, 249, 0) 70%);
+  padding-left: 12px;
+  gap: 4px;
+}
+.card-info .item.hover-action .ha-show > *, .card-info .tab.hover-action .ha-show > * {
+  margin: 0;
 }
 .card-info a.item, .card-info .tab.item {
   cursor: pointer;

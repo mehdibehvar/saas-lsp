@@ -12,7 +12,6 @@
             width: 100%;
             height: 100%;
         }
-
         .swiper-slide {
             text-align: center;
             font-size: 18px;
@@ -21,7 +20,6 @@
             justify-content: center;
             align-items: center;
         }
-
         .swiper-slide img {
             display: block;
             width: 100%;
@@ -36,6 +34,30 @@
     <div class="dash-content p-stable">
         <section class="parent">
 
+            <section class="card-info bg-primary-10 flex-row gap-0 overflow-hidden">
+                <div class="tab item active hover-action">
+                    <span class="title fw-900">داشبورد مدیریت</span>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
+                    </span>
+                </div>
+                <div class="tab item hover-action">
+                    <span class="title fw-400">داشبورد مدرس</span>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
+                    </span>
+                </div>
+                <div class="tab item hover-action">
+                    <span class="title fw-400">داشبورد کاربری</span>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
+                    </span>
+                </div>
+                <a href="#" class="btn-circle transparent si-plus-r me-auto ms-2"></a>
+            </section>
             @foreach($widgets as $widget)
                 <x-dynamic-component :component="$widget"/>
             @endforeach
