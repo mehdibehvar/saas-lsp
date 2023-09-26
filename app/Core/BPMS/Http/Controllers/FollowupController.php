@@ -28,9 +28,8 @@ class FollowupController
             'channel', 'state', 'result', 'priority',
         ]);
 
-        $followup = Followup::new($task, FollowupType::Followup, $data, UserService::userId());
+        Followup::new($task, FollowupType::Followup, $data, UserService::userId());
 
-        $task->state_id = $followup->next_state_id;
         $task->priority = $data['priority'] ?? $task->priority;
         $task->save();
 

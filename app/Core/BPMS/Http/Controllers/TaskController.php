@@ -6,6 +6,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -55,6 +56,9 @@ class TaskController
             'owner', 'full_name', 'mobile', 'email',
         ]);
 
+        /* @var User $currentUser */
+        $currentUser = UserService::user();
+
         /* @var User $user */
         $user = User::query()
             ->where('mobile', '=', $data['mobile'])
@@ -67,10 +71,10 @@ class TaskController
         $state = WorkflowState::query()->find($data['state']);
 
         $task->workflow_id = $workflow->id;
-        $task->created_by = UserService::userId();
+        $task->created_by = $task->created_by ?? $currentUser->id;
         $task->entity_type = $data['entity_type'];
         $task->entity_id = $data['entity_id'];
-        $task->owner_id = $data['owner'] ?? UserService::userId();
+        $task->owner_id = $data['owner'] ?? $currentUser->id;
         $task->state_id = $state->id;
         $task->current_state_position = $state->position;
         $task->user_id = $user?->id;
@@ -83,6 +87,8 @@ class TaskController
         $task->next_followup_date = $data['next_followup_date'];
         $task->must_done_at = now()->addSeconds($workflow->max_duration);
         $task->save();
+
+        event(new TaskUpdated($task, $data, $currentUser));
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }
