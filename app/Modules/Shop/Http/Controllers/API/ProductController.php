@@ -32,7 +32,7 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        ProductResource::collection($products);
+        //ProductResource::collection($products);
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
@@ -41,19 +41,20 @@ class ProductController extends Controller
     {
         $apiDTO = APIDTO::fromRequest($request);
 
-        $postsFilter = new ProductFilter();
-        $post = $postsFilter
+        $productFilter = new ProductFilter();
+        $product = $productFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
             ->orWhere('slug', $id)
             ->orWhere('id', $id)
             ->first();
 
-        if (is_null($post)) {
+        if (is_null($product)) {
             return JsonResponse::notFound('');
         }
 
-        return ProductResource::make($post)
-            ->additional(['success' => 'true', 'message' => '']);
+       // ProductResource::make($product);
+
+        return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 }
