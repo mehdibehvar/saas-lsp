@@ -81,8 +81,6 @@ class ProductRichCollector
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-//        $products = $products->where('is_on_sale', '=', 1);
-
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
             $products = ProductsResource::collection($products);
@@ -96,29 +94,9 @@ class ProductRichCollector
 
     public function param(Request $request)
     {
-        $exceptList = [
-            'with', 'per_page', 'page', 'utm_medium',
-            'categories', 'order-by', 'persona', 'utm_source',
-            'product_type', 's', 'dir', 'utm_campaign'
-        ];
-        $products = (new ProductsFilter())
-            ->with($request->get('with') ?? [])
-            ->search($request->get('s'))
-            ->onSale()
-            ->queryParams($request->except($exceptList) ?? [])
-            ->terms($request->get('categories'))
-            ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
+        $productParamService = new ProductParamService($request);
 
-        if ($request->has('order-by')) {
-            $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
-        }
-
-        $products = $products->cloneQuery()
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
-
-        ProductsResource::collection($products);
-
-        $this->data['param'] = ($products?->toArray() ?? []);
+        $this->data['param'] = $productParamService->result();
     }
 
     public function find(Request $request, array $data)
