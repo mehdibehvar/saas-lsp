@@ -381,7 +381,7 @@ class Product extends Model
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
-            ->having('children_counts', '>', 0)
+            ->having('children_count', '>', 0)
             ->first();
     }
 
@@ -394,7 +394,7 @@ class Product extends Model
             ->where('order', '<', $productItem->order)
             ->whereNotNull('published_at')
             ->orderByDesc('order')
-            ->having('children_counts', '>', 0)
+            ->having('children_count', '>', 0)
             ->first();
     }
 
