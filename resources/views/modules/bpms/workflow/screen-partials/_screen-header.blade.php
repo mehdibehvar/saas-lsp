@@ -40,7 +40,7 @@
                                     <button class="sm si-search-r"></button>
                                 </div>
                             </form>
-                            <div class="row">
+                            <div class="d-flex gap-1 flex-column flex-sm-row">
                                 <div class="col-lg-6">
                                     <input type="text" name="" class="datepicker sm ltr text-center" placeholder="از تاریخ">
                                 </div>
