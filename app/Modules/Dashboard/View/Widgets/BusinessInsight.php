@@ -15,6 +15,9 @@ class BusinessInsight extends Component
         $userStats = [
             'usersCountRegisteredToday' => User::query()
                 ->whereDate('created_at', '>=', now()->startOfDay())->count(),
+            'usersCountRegisteredYesterday' => User::query()
+                ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
+                ->count(),
             'usersCountRegisteredCurrentMonth' => User::query()
                 ->whereDate('created_at', '>=', now()->startOfMonth())->count(),
             'usersCountRegisteredCurrentYear' => User::query()
@@ -28,6 +31,15 @@ class BusinessInsight extends Component
             'paymentsAmountToday' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
                 ->whereDate('created_at', '>=', now()->startOfDay())->sum('amount'),
+
+            'paymentsCountYesterday' => Payment::query()
+                ->where('status', '=', PaymentStatus::PAID->value)
+                ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
+                ->count(),
+            'paymentsAmountYesterday' => Payment::query()
+                ->where('status', '=', PaymentStatus::PAID->value)
+                ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
+                ->sum('amount'),
 
             'paymentsCountCurrentMonth' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
