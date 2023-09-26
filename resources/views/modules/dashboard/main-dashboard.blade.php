@@ -58,25 +58,14 @@
                 </div>
                 <a href="#" class="btn-circle transparent si-plus-r me-auto ms-2"></a>
             </section>
+
             @foreach($widgets as $widget)
                 <x-dynamic-component :component="$widget"/>
             @endforeach
-
-            @if(auth()->user()->hasPosition('platform_owner'))
-                <div class="card-add-section justify-content-center py-5"
-                     data-jsc="modal#widget-manager">
-                    <i class="si-plus-r"></i><span class="title">افزودن</span>
-                </div>
-            @endif
+            {{--auth()->user()->hasPosition('platform_owner')--}}
 
         </section>
     </div>
-@endsection
-
-@section('modals')
-    @if(auth()->user()->hasPosition('platform_owner'))
-        <x-widget-manager/>
-    @endif
 @endsection
 
 @section('footer')

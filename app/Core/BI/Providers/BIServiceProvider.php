@@ -33,7 +33,6 @@ class BIServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(core_path('BI/Database/Migrations'));
 
         Blade::components([
-            'widget-manager' => WidgetManager::class,
             'business-insight' => BusinessInsight::class,
             'user-insight' => UserInsight::class,
             'collective-sales' => CollectiveSales::class,
