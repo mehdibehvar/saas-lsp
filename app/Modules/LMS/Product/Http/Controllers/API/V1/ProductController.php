@@ -165,7 +165,7 @@ class ProductController extends Controller
             $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
             $chapter->first_item = $chapter->firstItemOfChapter();
-            $chapter->locked = PercentageCalculation::part($chapter->order)->whole($totalCount)->calculate() < $enrollment->access_percent;
+            $chapter->locked = PercentageCalculation::part($chapter->order)->whole($totalCount)->calculate() > $enrollment->access_percent;
         });
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
@@ -194,8 +194,8 @@ class ProductController extends Controller
 
         $enrollment = null;
         $totalCount = 0;
-        if ($request->user()) {
-            $enrollment = Enrollment::findByUserAndProduct($request->user()->id, $product->id);
+        if (UserService::user()) {
+            $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
             $totalCount = ProductItem::query()
                 ->publishedItems($product->id)
                 ->count();
@@ -211,7 +211,7 @@ class ProductController extends Controller
             $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
 
             if ($enrollment && $totalCount > 0) {
-                $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() < $enrollment->access_percent;
+                $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() > $enrollment->access_percent;
             }
 
             foreach ($otherAttachments as $attachment) {
