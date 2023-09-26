@@ -148,6 +148,11 @@ class ProductController extends Controller
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
+        $totalCount = ProductItem::query()
+            ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
+            ->whereNotNull('published_at')
+            ->count();
+
         $chapters = ProductItem::query()
             ->withCount(['children'])
             ->where('product_id', $product->id)
@@ -157,10 +162,11 @@ class ProductController extends Controller
             ->having('children_count', '>', 0)
             ->get();
 
-        $chapters->each(function ($chapter) use ($enrollment) {
+        $chapters->each(function ($chapter) use ($enrollment, $totalCount) {
             $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
             $chapter->first_item = $chapter->firstItemOfChapter();
+            $chapter->locked = PercentageCalculation::part($chapter->order)->whole($totalCount)->calculate() < $enrollment->access_percent;
         });
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
