@@ -20,7 +20,7 @@
                                 @endif
 
                                 <select name="related_to" class="select2-sm related_to">
-                                    <option value="">مربوط به</option>
+                                    <option value="">انتخاب محصول</option>
                                     @if(request()->has('course') && isset($relatedTo))
                                         <option value="{{ request('course') }}"
                                         >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>

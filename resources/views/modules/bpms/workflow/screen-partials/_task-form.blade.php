@@ -40,7 +40,7 @@
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>مربوط به</label>
+            <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required>
                 @if(isset($task) && $task->entity)
                     <option value="{{ $task->entity->getMorphClass().','.$task->entity->id }}"

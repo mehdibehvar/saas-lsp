@@ -29,7 +29,7 @@
                         <span class="title">والد</span>
                     </div>
                     <div class="list-col md align-items-center">
-                        <span class="title">مربوط به</span>
+                        <span class="title">انتخاب محصول</span>
                     </div>
                     <div class="list-col xs me-auto">
                         <span class="title justify-content-center">تعداد</span>
