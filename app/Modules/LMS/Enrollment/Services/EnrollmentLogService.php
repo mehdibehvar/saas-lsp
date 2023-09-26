@@ -29,21 +29,20 @@ class EnrollmentLogService
             EnrollmentLogType::Completed => $this->completed($enrollment, $enrollmentLogDTO),
         };
 
-        $this
-            ->updateEnrollmentLastLogDate($enrollment)
-            ->updateEnrollmentProgress($enrollment)
-            ->logChapterProgress($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser(), $enrollment);
+        $this->updateEnrollmentLastLogDate($enrollment);
+        $this->updateEnrollmentProgress($enrollment);
+        $this->logChapterProgress($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser(), $enrollment);
 
         return $log;
     }
 
-    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment)
+    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): bool
     {
         if (in_array($productItem->type, [
             ProductItemType::Chapter,
             ProductItemType::Heading
         ])) {
-            return;
+            return false;
         }
 
         $chapter = ProductItem::find($productItem->parent_id);
@@ -146,14 +145,12 @@ class EnrollmentLogService
         return Enrollment::findByUserAndProduct($user->id, $product->id);
     }
 
-    private function updateEnrollmentLastLogDate(Enrollment $enrollment): self
+    private function updateEnrollmentLastLogDate(Enrollment $enrollment): bool
     {
-        $enrollment->updateLastLogDate()->save();
-
-        return $this;
+        return $enrollment->updateLastLogDate()->save();
     }
 
-    private function updateEnrollmentProgress($enrollment): self
+    private function updateEnrollmentProgress($enrollment): bool
     {
         $enrollmentLogCount = ProductItem::query()
             ->join('lms_enrollment_logs', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
@@ -176,9 +173,7 @@ class EnrollmentLogService
 
         $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($productItemCount)->calculate();
         $enrollment->progress_percent = $progressPercent;
-        $enrollment->save();
-
-        return $this;
+        return $enrollment->save();
     }
 
     private function getChapterItemsCount(Product $product, ProductItem $chapter): int

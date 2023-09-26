@@ -12,9 +12,22 @@ return new class extends Migration {
      */
     public function up()
     {
-        \Illuminate\Support\Facades\DB::table('lms_product_items')
-            ->where('parent_id', 2320)
-            ->delete();
+        $ids = \Illuminate\Support\Facades\DB::table('lms_product_items')
+            ->select('parent_id')
+            ->distinct()
+            ->whereNotNull('parent_id')
+            ->whereNotIn('parent_id', function ($query) {
+                $query->select('id')->from('lms_product_items');
+            })
+            ->get()
+            ->pluck('parent_id')
+            ->toArray();
+
+        foreach ($ids as $id) {
+            \Illuminate\Support\Facades\DB::table('lms_product_items')
+                ->where('parent_id', $id)
+                ->delete();
+        }
     }
 
     /**
