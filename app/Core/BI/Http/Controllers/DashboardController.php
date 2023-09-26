@@ -10,7 +10,7 @@ use Illuminate\Routing\Controller;
 
 class DashboardController extends Controller
 {
-    public function customBuilt()
+    public function mainDashboard()
     {
         $widgets = Widget::query()
             ->userHaveAccess(UserService::user())

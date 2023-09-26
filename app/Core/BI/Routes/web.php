@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('dashboard')
     ->group(function () {
-        Route::get('/', [DashboardController::class, 'customBuilt'])
+        Route::get('/', [DashboardController::class, 'mainDashboard'])
             ->name('dashboard');
 
         Route::get('{dashboard:slug}', [DashboardController::class, 'dedicated'])
