@@ -431,6 +431,13 @@ class ProductItem extends Model
             ->orWhere('type', ProductItemType::Contest);
     }
 
+    public function scopePublishedItems($query, int $productId)
+    {
+        return $query->where('product_id', $productId)
+            ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
+            ->whereNotNull('published_at');
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

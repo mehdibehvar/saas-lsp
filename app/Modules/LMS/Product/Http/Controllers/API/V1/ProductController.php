@@ -149,9 +149,7 @@ class ProductController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
         $totalCount = ProductItem::query()
-            ->where('product_id', $product->id)
-            ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
-            ->whereNotNull('published_at')
+            ->publishedItems($product->id)
             ->count();
 
         $chapters = ProductItem::query()
@@ -190,11 +188,20 @@ class ProductController extends Controller
             ->whereNotNull('published_at')
             ->get();
 
-        if (!$chapterItems) {
+        if ($chapterItems->isEmpty()) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        $chapterItems->each(function ($item) {
+        $enrollment = null;
+        $totalCount = 0;
+        if ($request->user()) {
+            $enrollment = Enrollment::findByUserAndProduct($request->user()->id, $product->id);
+            $totalCount = ProductItem::query()
+                ->publishedItems($product->id)
+                ->count();
+        }
+
+        $chapterItems->each(function ($item) use ($enrollment, $totalCount) {
             $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
 
             $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
@@ -202,6 +209,10 @@ class ProductController extends Controller
             $item->main_video = $mainVideo;
 
             $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
+
+            if ($enrollment && $totalCount > 0) {
+                $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() < $enrollment->access_percent;
+            }
 
             foreach ($otherAttachments as $attachment) {
                 $attachment['full_url'] = Storage::url($attachment?->url);
