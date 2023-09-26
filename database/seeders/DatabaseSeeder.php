@@ -20,7 +20,7 @@ use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
-use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
+use App\Core\BI\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
