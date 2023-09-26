@@ -496,6 +496,6 @@ class ProductItem extends Model
 
     public function children(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id')->whereNotNull('published_at');
     }
 }

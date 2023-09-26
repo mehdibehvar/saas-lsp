@@ -376,21 +376,25 @@ class Product extends Model
     public function nextChapter(ProductItem $productItem)
     {
         return $this->items()
+            ->withCount('children')
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
+            ->having('children_counts', '>', 0)
             ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
     {
         return ProductItem::query()
+            ->withCount('children')
             ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
             ->whereNotNull('published_at')
             ->orderByDesc('order')
+            ->having('children_counts', '>', 0)
             ->first();
     }
 
