@@ -270,6 +270,23 @@
                     box-shadow: 0 0 8px rgba(0, 0, 0, .15);
                 }
             }
+            &.hover-action{
+                .ha-show{
+                    position: absolute;
+                    inset: 0;
+                    display: -webkit-flex;
+                    display: flex;
+                    align-items: center;
+                    justify-content: end;
+                    background: rgb(184,213,249);
+                    background: linear-gradient(90deg, rgba(184,213,249,1) 20%, rgba(184,213,249,0) 70%);
+                    padding-left: 12px;
+                    gap: 4px;
+                    > * {
+                        margin: 0;
+                    }
+                }
+            }
         }
 
         a.item, .tab.item {

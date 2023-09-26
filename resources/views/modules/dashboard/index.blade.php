@@ -14,7 +14,6 @@
             width: 100%;
             height: 100%;
         }
-
         .swiper-slide {
             text-align: center;
             font-size: 18px;
@@ -23,7 +22,6 @@
             justify-content: center;
             align-items: center;
         }
-
         .swiper-slide img {
             display: block;
             width: 100%;
@@ -41,23 +39,23 @@
             <section class="card-info bg-primary-10 flex-row gap-0 overflow-hidden">
                 <div class="tab item active hover-action">
                     <span class="title fw-900">داشبورد مدیریت</span>
-                    <span class="ha-show position-absolute h-100 w-100 end-0 d-flex align-items-center justify-content-end" style="background: linear-gradient(90deg, rgba(248,248,249,1) 33%, rgba(248,248,249,0) 100%);">
-                        <a href="#" class="btn-circle xs si-pin-r m-0 ms-2"></a>
-                        <a href="#" class="btn-circle xs si-edit-3-r m-0 ms-3"></a>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
                     </span>
                 </div>
                 <div class="tab item hover-action">
                     <span class="title fw-400">داشبورد مدرس</span>
-                    <span class="ha-show position-absolute h-100 w-100 end-0 d-flex align-items-center justify-content-end" style="background: linear-gradient(90deg, rgba(248,248,249,1) 33%, rgba(248,248,249,0) 100%);">
-                        <a href="#" class="btn-circle xs si-pin-r m-0 ms-2"></a>
-                        <a href="#" class="btn-circle xs si-edit-3-r m-0 ms-3"></a>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
                     </span>
                 </div>
                 <div class="tab item hover-action">
                     <span class="title fw-400">داشبورد کاربری</span>
-                    <span class="ha-show position-absolute h-100 w-100 end-0 d-flex align-items-center justify-content-end" style="background: linear-gradient(90deg, rgba(248,248,249,1) 33%, rgba(248,248,249,0) 100%);">
-                        <a href="#" class="btn-circle xs si-pin-r m-0 ms-2"></a>
-                        <a href="#" class="btn-circle xs si-edit-3-r m-0 ms-3"></a>
+                    <span class="ha-show">
+                        <a href="#" class="btn-circle btn-light-primary xs si-pin-r"></a>
+                        <a href="#" class="btn-circle btn-light-primary xs si-edit-3-r"></a>
                     </span>
                 </div>
                 <a href="#" class="btn-circle transparent si-plus-r me-auto ms-2"></a>
