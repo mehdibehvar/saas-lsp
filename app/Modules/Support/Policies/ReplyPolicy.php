@@ -10,6 +10,7 @@ use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class ReplyPolicy extends Policy
 {
