@@ -35,8 +35,8 @@ class ChapterWithUserDataResource extends JsonResource
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,
+            'locked' => $this->locked,
             'first_item' => $this->first_item,
-            'locked' => $this->locked
         ];
     }
 }

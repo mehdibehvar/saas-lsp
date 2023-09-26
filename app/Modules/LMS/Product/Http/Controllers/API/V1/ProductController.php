@@ -149,6 +149,7 @@ class ProductController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
         $totalCount = ProductItem::query()
+            ->where('product_id', $product->id)
             ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
             ->whereNotNull('published_at')
             ->count();
