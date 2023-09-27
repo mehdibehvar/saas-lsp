@@ -221,7 +221,7 @@ class ProductItem extends Model
     {
         return $this->userNotes(UserService::userId());
     }
-    
+
     public function togglePublish(): void
     {
         if (!$this->isPublished() && empty($this->mainVideo()) && $this->type == ProductItemType::Video) {
