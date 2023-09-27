@@ -3,8 +3,11 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -106,8 +109,8 @@ class ProductItemController extends Controller
         $productItem->remove();
 //        Enrollment::updateMainItemsCount($productItem->product);
 
-        return JsonResponse::success('جلسه حذف شد',[
-            'stats'=> (new ProductEditorController())->getAllItems($productItem->product)['stats']
+        return JsonResponse::success('جلسه حذف شد', [
+            'stats' => (new ProductEditorController())->getAllItems($productItem->product)['stats']
         ]);
     }
 
@@ -159,5 +162,27 @@ class ProductItemController extends Controller
         }
 
         return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->persianScheduleDate()));
+    }
+
+    public function locked(Request $request, ProductItem $productItem)
+    {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $productItem->product_id);
+        if (!$enrollment) {
+            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
+
+        $totalCount = $productItem
+            ->product
+            ->publishedItems()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->count();
+
+        $locked = PercentageCalculation::part($productItem->order)
+                ->whole($totalCount)
+                ->calculate() > $enrollment->access_percent;
+
+        return JsonResponse::success('', [
+            'locked' => $locked,
+        ]);
     }
 }

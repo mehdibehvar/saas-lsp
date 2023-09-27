@@ -38,6 +38,7 @@ Route::prefix('lms/product')->name('api.lms.product.')->group(function () {
 });
 
 Route::prefix('lms/product-item/{productItem:id}')->middleware('auth:sanctum')->name('api.lms.product-item.')->group(function () {
+    Route::get('locked', [ProductItemController::class, 'locked'])->name('locked');
     Route::put('toggle', [ProductItemController::class, 'toggle'])->name('toggle');
     Route::put('schedule', [ProductItemController::class, 'schedule'])->name('schedule');
     Route::delete('delete', [ProductItemController::class, 'delete'])->name('delete');
