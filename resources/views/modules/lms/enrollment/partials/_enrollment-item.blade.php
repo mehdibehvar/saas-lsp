@@ -3,13 +3,11 @@
         <div class="scrollable">
             <img class="avatar lg" src="{{ $enrollment->user?->avatar  }}"
                  alt="{{ $enrollment->user?->real_name }}">
-            <div class="list-col">
-                <span class="title">{{ $enrollment->user?->real_name }}</span>
+            <div class="list-col md">
+                <span class="title">{{ $enrollment->user?->real_name }}
+                    <small class="subtitle">({{ to_persian($enrollment->user?->mobile) }})</small>
+                </span>
                 <small class="subtitle">{{ $enrollment->user?->email }}</small>
-            </div>
-            <div class="list-col">
-                <span class="title">موبایل</span>
-                <small class="subtitle">{{ $enrollment->user?->mobile }}</small>
             </div>
             <div class="separator"></div>
             <div class="list-col">
@@ -21,8 +19,10 @@
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
         </div>
-        <span
-            class="title {{ $enrollment->is_active ? 'text-success' : 'text-danger' }} d-none d-md-flex">{{ $enrollment->is_active_in_persian }}</span>
+        <label class="ms-4" data-tooltip="فعال/غیرفعال">
+            <input type="checkbox" class="switch success" name="is_active" value="">
+        </label>
+        @include('Component::progress-circle', ['percent' => rand(1,100)])
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
            class="row-icon btn-circle sm si-user-arrow-right"
            title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
