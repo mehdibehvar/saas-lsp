@@ -10,7 +10,6 @@ use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
 
 class ReplyPolicy extends Policy
 {
@@ -37,9 +36,6 @@ class ReplyPolicy extends Policy
     {
         if ($topic->status == TopicStatus::RESOLVED) {
             return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
-        }
-        if ($topic->status == TopicStatus::CLOSED) {
-            return AccessResponse::deny('تیکت شما بسته شده است.');
         }
 
         return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)

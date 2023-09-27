@@ -52,7 +52,7 @@ class TopicController
         $user = UserService::user();
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topic->addViews();
+        $topic->addViews()->save();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
