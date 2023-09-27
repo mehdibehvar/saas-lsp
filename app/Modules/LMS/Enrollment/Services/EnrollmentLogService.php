@@ -36,13 +36,13 @@ class EnrollmentLogService
         return $log;
     }
 
-    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): bool
+    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): ?EnrollmentLog
     {
         if (in_array($productItem->type, [
             ProductItemType::Chapter,
             ProductItemType::Heading
         ])) {
-            return false;
+            return null;
         }
 
         $chapter = ProductItem::find($productItem->parent_id);
@@ -51,7 +51,7 @@ class EnrollmentLogService
 
         $enrollmentLogsCount = $this->getUserCompletedEnrollmentLogsCount($enrollment, $user, $chapter);
 
-        $effectedLog = EnrollmentLog::query()
+        return EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->where('product_item_id', $chapter->id)
             ->where('user_id', $user->id)
@@ -62,8 +62,6 @@ class EnrollmentLogService
             ], [
                 'progress_percent' => PercentageCalculation::part($enrollmentLogsCount)->whole($itemsCount)->calculate(),
             ]);
-
-        return ($effectedLog instanceof EnrollmentLog) ? true : $effectedLog;
     }
 
     private function visited(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
