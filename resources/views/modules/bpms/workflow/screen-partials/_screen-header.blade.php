@@ -4,7 +4,6 @@
         <div class="col-4 px-1">
             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                 <input type="hidden" name="filter" value="{{ request('filter') }}">
-                <input type="hidden" name="s" value="{{ request('s') }}">
                 @if(request()->has('showAny'))
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
@@ -17,7 +16,6 @@
         </div>
         <div class="col-4 px-1">
             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="s" value="{{ request('s') }}">
                 @if(request()->has('showAny'))
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
@@ -48,7 +46,6 @@
         <div class="col-4 px-1">
             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                 <input type="hidden" name="filter" value="{{ request('filter') }}">
-                <input type="hidden" name="s" value="{{ request('s') }}">
                 @if(request()->has('showAny'))
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
