@@ -503,6 +503,13 @@ class ProductItem extends Model
 
     public function children(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id', 'id')->whereNotNull('published_at');
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+    }
+
+    public function publishedChildren(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id')
+            ->whereNotNull('published_at')
+            ->orderBy('order');
     }
 }

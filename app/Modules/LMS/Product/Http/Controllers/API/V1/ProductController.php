@@ -153,12 +153,12 @@ class ProductController extends Controller
             ->count();
 
         $chapters = ProductItem::query()
-            ->withCount(['children'])
+            ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->having('children_count', '>', 0)
+            ->having('published_children_count', '>', 0)
             ->get();
 
         $chapters->each(function ($chapter) use ($enrollment, $totalCount) {
@@ -176,19 +176,9 @@ class ProductController extends Controller
     public function chapter(Request $request, Product $product, $chapterId)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $chapter = ProductItem::query()->find($chapterId);
+        $with[] = 'publishedChildren';
+        $chapter = ProductItem::query()->with($with)->find($chapterId);
         if (!$chapter) {
-            return JsonResponse::notFound('سرفصل پیدا نشد');
-        }
-        $chapterItems = ProductItem::query()
-            ->with($with)
-            ->where('product_id', $product->id)
-            ->where('parent_id', $chapter->id)
-            ->orderBy('order')
-            ->whereNotNull('published_at')
-            ->get();
-
-        if ($chapterItems->isEmpty()) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
@@ -201,7 +191,7 @@ class ProductController extends Controller
                 ->count();
         }
 
-        $chapterItems->each(function ($item) use ($enrollment, $totalCount) {
+        $chapter->published_children->each(function ($item) use ($enrollment, $totalCount) {
             $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
 
             $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
