@@ -5,7 +5,6 @@ namespace App\Core\BI\Entities;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
 use App\Core\BI\Database\factories\WidgetFactory;
-use App\Core\BI\Traits\HasUserAccess;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,7 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Widget extends Model
 {
-    use HasFactory, SoftDeletes, HasUserAccess;
+    use HasFactory, SoftDeletes;
 
     protected static array $activeModules = [];
 
@@ -42,8 +41,6 @@ class Widget extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'allowed_roles' => 'array',
-        'allowed_users' => 'array',
         'required_modules' => 'array',
         'payload' => 'array',
         'is_active' => 'boolean',
@@ -85,7 +82,7 @@ class Widget extends Model
     public function dashboards(): BelongsToMany
     {
         return $this->belongsToMany(
-            Dashboard::class, 'lsp_dashboard_widgets',
+            Dashboard::class, 'bi_dashboard_widgets',
             'widget_id', 'dashboard_id'
         );
     }
