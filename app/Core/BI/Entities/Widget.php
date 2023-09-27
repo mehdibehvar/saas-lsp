@@ -37,7 +37,7 @@ class Widget extends Model
 
     protected static array $activeModules = [];
 
-    protected $table = 'lsp_widgets';
+    protected $table = 'bi_widgets';
 
     protected $guarded = ['id'];
 

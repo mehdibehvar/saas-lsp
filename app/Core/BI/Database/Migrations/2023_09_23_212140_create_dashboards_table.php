@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up()
     {
-        Schema::create('lsp_dashboards', function (Blueprint $table) {
+        Schema::create('bi_dashboards', function (Blueprint $table) {
             $table->id();
 
             $table->string('slug', 256)->unique();
@@ -26,6 +26,6 @@ return new class extends Migration {
 
     public function down()
     {
-        Schema::dropIfExists('lsp_dashboards');
+        Schema::dropIfExists('bi_dashboards');
     }
 };

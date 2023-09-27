@@ -30,7 +30,7 @@ class Dashboard extends Model
 
     protected $guarded = ['id'];
 
-    protected $table = 'lsp_dashboards';
+    protected $table = 'bi_dashboards';
 
     protected $casts = [
         'allowed_users' => 'array',

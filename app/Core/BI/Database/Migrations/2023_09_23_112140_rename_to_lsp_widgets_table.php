@@ -6,11 +6,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up()
     {
-        Schema::rename('dashboard_widgets', 'lsp_widgets');
+        Schema::rename('dashboard_widgets', 'bi_widgets');
     }
 
     public function down()
     {
-        Schema::rename('lsp_widgets', 'dashboard_widgets');
+        Schema::rename('bi_widgets', 'dashboard_widgets');
     }
 };
