@@ -8,12 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('dashboard')
     ->group(function () {
-        Route::get('/', [DashboardController::class, 'mainDashboard'])
+        Route::get('/', [DashboardController::class, 'redirectToDefault'])
             ->name('dashboard');
 
-        Route::get('{dashboard:slug}', [DashboardController::class, 'dedicated'])
+        Route::get('{dashboard:slug}', [DashboardController::class, 'screen'])
             ->can('screen', 'dashboard')
             ->name('dashboard.screen');
+
+        Route::get('pin/{dashboard:slug}', [DashboardController::class, 'pin'])
+            ->can('pin', 'dashboard')
+            ->name('dashboard.pin');
     });
 
 Route::prefix('dashboard/manager')

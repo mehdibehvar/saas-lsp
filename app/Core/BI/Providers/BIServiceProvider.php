@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Providers;
 
+use App\Core\BI\View\DashboardSelector;
 use App\Core\BI\View\WidgetManager;
 use App\Core\BI\View\Widgets\BusinessInsight;
 use App\Core\BI\View\Widgets\CollectiveSales;
@@ -49,6 +50,7 @@ class BIServiceProvider extends ServiceProvider
             'support-summary' => SupportSummary::class,
             'swiper-banner' => SwiperBanner::class,
             'teacher-courses' => TeacherCourses::class,
+            'dashboard-selector' => DashboardSelector::class,
         ]);
     }
 

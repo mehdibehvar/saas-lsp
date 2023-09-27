@@ -10,31 +10,53 @@ use Illuminate\Routing\Controller;
 
 class DashboardController extends Controller
 {
-    public function mainDashboard()
+    public function redirectToDefault()
     {
-        $widgets = Widget::query()
-            ->userHaveAccess(UserService::user())
+        // TODO: get pined dashboard from storage.
+        $pinedDashboard = null;
+        $user = UserService::user();
+        $defaultDashboard = null;
+        if ($pinedDashboard) {
+            $defaultDashboard = Dashboard::query()
+                ->userHaveAccess($user)
+                ->where('slug', '=', $pinedDashboard)
+                ->where('is_active', '=', true)
+                ->first();
+        }
+        $defaultDashboard = $defaultDashboard ?? Dashboard::query()
+            ->userHaveAccess($user)
             ->where('is_active', '=', true)
             ->orderBy('order')
-            ->get();
-        $widgets = Widget::checkRequiredModules($widgets)
-            ->pluck('slug')->toArray();
+            ->first();
+        if (!$defaultDashboard) {
+            abort(403, 'شما به داشبورد دسترسی ندارید!');
+        }
 
-        return WebResponse::view(
-            'modules.dashboard.main-dashboard',
-            compact('widgets')
+        return WebResponse::redirectWithParameter(
+            'dashboard.screen',
+            ['dashboard' => $defaultDashboard->slug],
         );
     }
 
-    public function dedicated(Dashboard $dashboard)
+    public function screen(Dashboard $dashboard)
     {
-        $widgets = $dashboard->widgets()->userHaveAccess(UserService::user())->get();
-        $widgets = Widget::checkRequiredModules($widgets)
+        $widgets = Widget::checkRequiredModules($dashboard->widgets)
             ->pluck('slug')->toArray();
 
         return WebResponse::view(
             'modules.dashboard.screen',
             compact('dashboard', 'widgets')
+        );
+    }
+
+    public function pin(Dashboard $dashboard)
+    {
+        // TODO: store pined dashboard
+
+        return WebResponse::redirectWithParameter(
+            'dashboard.screen',
+            ['dashboard' => $dashboard->slug],
+            ['success' => 'داشبورد با موفقیت پین شد.']
         );
     }
 }
