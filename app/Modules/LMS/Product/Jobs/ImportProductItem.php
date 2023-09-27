@@ -23,13 +23,12 @@ class ImportProductItem implements ShouldQueue
      * @return void
      */
     public function __construct(
-        private readonly array       $video,
-        private readonly Product     $product,
+        private readonly array $video,
+        private readonly Product $product,
         private readonly ProductItem $parent,
-        private readonly int         $creator_id,
-        private readonly int         $order = 0,
-    )
-    {
+        private readonly int $creator_id,
+        private readonly int $order = 0,
+    ) {
         //
     }
 
@@ -41,11 +40,12 @@ class ImportProductItem implements ShouldQueue
     public function handle()
     {
         $videoTitle = str_replace(['-480p', '-720p', '-1080p', '.mp4'], '', $this->video['title']);
-        $this->productItem = ProductItem::create([
+        $this->productItem = ProductItem::query()->firstOrCreate([
             'product_id' => $this->product->id,
             'parent_id' => $this->parent->id,
             'type' => ProductItemType::Video,
             'title' => $videoTitle,
+        ], [
             'order' => $this->order,
             'creator_id' => $this->creator_id,
             'published_at' => now(),
@@ -53,14 +53,15 @@ class ImportProductItem implements ShouldQueue
             'updated_at' => now()
         ]);
 
-        $this->productItem->attachments()->create([
+        $this->productItem->attachments()->firstOrCreate([
+            'type' => AttachmentType::MAIN_VIDEO,
             'title' => sprintf('ویدیوی اصلی برای %s برای دوره %s', $videoTitle, $this->product->title),
             'stream_service' => config('services.video_streaming.provider'),
             'stream_id' => $this->video['id'],
+        ], [
             'url' => $this->video['download_url'],
             'duration' => $this->video['duration'],
             'size' => $this->video['size'] ?? 0,
-            'type' => AttachmentType::MAIN_VIDEO,
             'created_by' => $this->creator_id,
             'created_at' => now(),
             'updated_at' => now(),
