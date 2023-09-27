@@ -79,17 +79,18 @@ class Dashboard extends Model
         );
     }
 
-    public function scopeUserHaveAccess(Builder $query, User $user)
+    public function scopeUserHaveAccess(Builder $query, User $user): Builder
     {
         $userPosition = $user->position?->name_en;
         $userId = $user->id;
 
         return $query
             ->where(function (Builder $query) use ($userPosition, $userId) {
-                $query->whereNull('allowed_roles')
+                $query
+                    ->whereNull('allowed_roles')
                     ->orWhereJsonLength('allowed_roles', '=', 0)
                     ->orWhereJsonContains('allowed_roles', $userPosition)
-                    ->orWhereJsonContains('allowed_users', $userId);
+                    ->orWhereJsonContains('allowed_users', "$userId");
             });
     }
 }

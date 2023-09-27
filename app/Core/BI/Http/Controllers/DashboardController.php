@@ -15,7 +15,6 @@ class DashboardController extends Controller
     {
         $user = UserService::user();
         $pinedDashboard = UserSetting::getValue($user->id, 'pined_dashboard');
-        $defaultDashboard = null;
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
