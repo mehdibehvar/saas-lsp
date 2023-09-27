@@ -9,6 +9,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
+use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -335,6 +336,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function occasions(): HasMany
+    {
+        return $this->hasMany(Occasion::class);
     }
 
     public function resume(): HasOne

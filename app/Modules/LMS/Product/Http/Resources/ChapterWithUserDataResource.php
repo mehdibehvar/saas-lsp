@@ -31,7 +31,7 @@ class ChapterWithUserDataResource extends JsonResource
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'is_published' => $this->is_published,
-            'items_count' => $this->children_count,
+            'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,

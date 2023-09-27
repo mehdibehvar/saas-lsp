@@ -21,7 +21,7 @@
             @endif
         </div>
         <div class="row justify-content-between align-items-center">
-            @if(! $topic->isResolved())
+            @if(!$topic->status->isResolved())
                 <div class="col-12">
                     <div class="col-xl-6 col-lg-9 col-md-6 col-sm-8 col-12">
                         <div class="alert bg-success flex-wrap flex-sm-nowrap">

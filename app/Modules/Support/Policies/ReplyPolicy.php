@@ -37,9 +37,6 @@ class ReplyPolicy extends Policy
         if ($topic->status == TopicStatus::RESOLVED) {
             return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
         }
-        if ($topic->status == TopicStatus::CLOSED) {
-            return AccessResponse::deny('تیکت شما بسته شده است.');
-        }
 
         return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);

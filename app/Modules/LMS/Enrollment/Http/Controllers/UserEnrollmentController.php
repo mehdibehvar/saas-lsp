@@ -7,7 +7,10 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
+use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -24,6 +27,13 @@ use Illuminate\Support\Facades\DB;
 
 class UserEnrollmentController
 {
+    private EnrollmentLogService $enrollmentLogService;
+
+    public function __construct()
+    {
+        $this->enrollmentLogService = new EnrollmentLogService();
+    }
+
     public function list(Request $request)
     {
         $enrollments = Enrollment::query()
@@ -120,7 +130,14 @@ class UserEnrollmentController
         $reviews = Review::itemReviews($item->id, null, ['user']);
         $reviewsCount = $reviews->groupBy('rate');
 
-        EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $product,
+            $item,
+            UserService::user(),
+            $request->ip(),
+            EnrollmentLogType::Visited,
+        );
+        $this->enrollmentLogService->log($enrollmentLogDto);
 
         return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
     }
@@ -128,9 +145,15 @@ class UserEnrollmentController
     public function completeItem(Request $request, Product $product, $itemId)
     {
         $productItem = ProductItem::find($itemId);
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
-        EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $product,
+            $productItem,
+            UserService::user(),
+            $request->ip(),
+            EnrollmentLogType::Completed,
+        );
+        $this->enrollmentLogService->log($enrollmentLogDto);
 
         if ($request->has('rate')) {
             $currentItem = ProductItem::find($itemId);
@@ -175,7 +198,7 @@ class UserEnrollmentController
                 $chapterItemsLog->push($log);
             }
         }
-        $chapter->progress_percent = PercentageCalculation::twoNumber($chapterItemsLog->count(), $chapter->items->count());
+        $chapter->progress_percent = PercentageCalculation::part($chapterItemsLog->count())->whole($chapter->items->count())->calculate();
 
         return $chapter;
     }

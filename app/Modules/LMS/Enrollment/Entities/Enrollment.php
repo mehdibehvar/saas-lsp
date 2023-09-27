@@ -288,19 +288,6 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function updateProgressPercent(): self
-    {
-        $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
-        $productItemCount = $this->entity->items()->whereNotIn('type', [
-            ProductItemType::Heading,
-            ProductItemType::Chapter,
-        ])->count();
-
-        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
-        $this->progress_percent = $progressPercent;
-        return $this;
-    }
-
     public function updateLastLogDate(): self
     {
         $this->last_log_date = Carbon::now();
