@@ -61,7 +61,7 @@ class KavimoVideoCollectionDTO
                 'channel_title' => null,
                 'download_url' => $data['embed_url'],
                 'player_url' => $data['embed_script'],
-                'duration'=> $data['duration'],
+                'duration'=> $data['duration'] ?? null,
             ];
         })->toArray();
     }
