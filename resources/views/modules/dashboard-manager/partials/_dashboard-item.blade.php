@@ -12,6 +12,9 @@
                           data-tooltip="{{ $user->email }}">{{ $user->display_name }}{{ !$loop->last ? ', ' : '' }}</span>
                 @endforeach
             </div>
+            <div class="list-col sm text-{{ $dashboard->is_active ? 'success' : 'danger' }}">
+                {{ $dashboard->is_active ? 'فعال' : 'غیرفعال' }}
+            </div>
         </div>
         <a href="{{ route('dashboard.screen', $dashboard->slug) }}" target="_blank" class="row-icon ha-show btn-circle sm si-eye"></a>
         <a href="{{ route('dashboard.manager.edit', $dashboard->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
