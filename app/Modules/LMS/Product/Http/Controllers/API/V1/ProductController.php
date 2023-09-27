@@ -149,12 +149,12 @@ class ProductController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
         $chapters = ProductItem::query()
-            ->withCount(['children'])
+            ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->having('children_count', '>', 0)
+            ->having('published_children_count', '>', 0)
             ->get();
 
         $chapters->each(function ($chapter) use ($enrollment) {
