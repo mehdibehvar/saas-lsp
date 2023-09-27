@@ -89,6 +89,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read string $avatar
  * @property string $avatar_url
  * @property-read Collection|Enrollment[] $enrollments
+ * @property-read Collection|UserSetting[] $userSettings
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -652,5 +653,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
         unset($meta[$key]);
         $this->meta = $meta;
+    }
+
+    public function userSettings(): HasMany
+    {
+        return $this->hasMany(UserSetting::class, 'user_id');
     }
 }

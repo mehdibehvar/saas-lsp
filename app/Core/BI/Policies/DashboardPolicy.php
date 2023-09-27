@@ -13,7 +13,7 @@ class DashboardPolicy extends Policy
 
     public function screen(User $user, Dashboard $dashboard)
     {
-        if (!in_array($user->id, $dashboard->allowed_users) && !in_array($user->position?->name_en, $dashboard->allowed_roles)) {
+        if (!$this->doseUserHaveAccess($user, $dashboard)) {
             return AccessResponse::deny(static::forbiddenMessage);
         }
 
@@ -23,5 +23,11 @@ class DashboardPolicy extends Policy
     public function pin(User $user, Dashboard $dashboard)
     {
         return $this->screen($user, $dashboard);
+    }
+
+    private function doseUserHaveAccess(User $user, Dashboard $dashboard): bool
+    {
+        return in_array($user->id, $dashboard->allowed_users) ||
+            in_array($user->position?->name_en, $dashboard->allowed_roles);
     }
 }

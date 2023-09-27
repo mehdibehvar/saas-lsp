@@ -3,6 +3,7 @@
 namespace App\Core\BI\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\UserSetting;
 use App\Core\User\Facades\UserService;
 use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
@@ -12,9 +13,8 @@ class DashboardController extends Controller
 {
     public function redirectToDefault()
     {
-        // TODO: get pined dashboard from storage.
-        $pinedDashboard = null;
         $user = UserService::user();
+        $pinedDashboard = UserSetting::getValue($user->id, 'pined_dashboard');
         $defaultDashboard = null;
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
@@ -51,7 +51,7 @@ class DashboardController extends Controller
 
     public function pin(Dashboard $dashboard)
     {
-        // TODO: store pined dashboard
+        UserSetting::setValue(UserService::userId(), 'pined_dashboard', $dashboard->slug);
 
         return WebResponse::redirectWithParameter(
             'dashboard.screen',
