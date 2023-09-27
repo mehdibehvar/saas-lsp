@@ -75,6 +75,7 @@ class DashboardManagerController
 
     public function delete(Dashboard $dashboard)
     {
+        $dashboard->widgets()->detach();
         $dashboard->delete();
 
         return JsonResponse::success('داشبورد با موفقیت حذف شد.');
