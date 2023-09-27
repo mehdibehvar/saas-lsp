@@ -176,52 +176,15 @@ class ProductController extends Controller
 
     public function chapter(Request $request, Product $product, $chapterId)
     {
-        $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $chapter = ProductItem::query()->with(array_merge(['publishedChildren', 'attachments'], $with))->find($chapterId);
+        $withFromRequest = json_decode($request->get('with') ?? '', true) ?? [];
+        $with = array_unique(array_merge(['publishedChildren', 'publishedChildren.attachments', 'attachments'], $withFromRequest));
+
+        $chapter = ProductItem::query()->with($with)->find($chapterId);
         if (!$chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        if (UserService::user()) {
-            $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-            $totalCount = ProductItem::query()
-                ->publishedItems($product->id)
-                ->count();
-
-            $chapter->published_children->each(function ($item) use ($enrollment, $totalCount) {
-                if ($enrollment && $totalCount > 0) {
-                    $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() > $enrollment->access_percent;
-                }
-            });
-
-            ChapterResourceCollection::collection($chapter);
-
-            return JsonResponse::success('', $chapter->toArray());
-        }
-
-        $chapter->published_children->each(function ($item) {
-//            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
-
-//            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-//            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
-//            $item->main_video = $mainVideo;
-
-            $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
-
-            if ($enrollment && $totalCount > 0) {
-                $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() > $enrollment->access_percent;
-            }
-
-            foreach ($otherAttachments as $attachment) {
-                $attachment['full_url'] = Storage::url($attachment?->url);
-            }
-        });
-
-//        $chapter['items'] = $chapterItems->toArray();
-//        $chapter['items_count'] = count($chapterItems);
-//        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
-
-        return JsonResponse::success('', $chapter->toArray());
+        return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
     }
 
     public function chapterStats(Request $request, Product $product, $productItem)
