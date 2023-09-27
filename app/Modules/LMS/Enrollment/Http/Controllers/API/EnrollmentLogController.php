@@ -116,9 +116,10 @@ class EnrollmentLogController extends Controller
 
             $enrollmentLogService = new EnrollmentLogService();
 
+            $productItem = ProductItem::find($productItemId);
             $enrolmentLogDto = new EnrollmentLogDTO(
-                Product::find($productItemId),
-                ProductItem::find($productItemId),
+                $productItem->product,
+                $productItem,
                 UserService::user(),
                 $request->ip(),
                 EnrollmentLogType::tryFrom($request->get('signal'))
