@@ -33,6 +33,7 @@ class ChapterResourceCollection extends JsonResource
             'completed_items' => $this->completed_items,
             'locked' => $this->locked,
             'first_item' => $this->first_item,
+            'items' => ProductItemResourceCollection::collection($this->publishedChildren)
         ];
     }
 }

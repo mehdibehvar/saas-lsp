@@ -18,6 +18,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
@@ -176,27 +177,34 @@ class ProductController extends Controller
     public function chapter(Request $request, Product $product, $chapterId)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $with[] = 'publishedChildren';
-        $chapter = ProductItem::query()->with($with)->find($chapterId);
+        $chapter = ProductItem::query()->with(array_merge(['publishedChildren', 'attachments'], $with))->find($chapterId);
         if (!$chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        $enrollment = null;
-        $totalCount = 0;
         if (UserService::user()) {
             $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
             $totalCount = ProductItem::query()
                 ->publishedItems($product->id)
                 ->count();
+
+            $chapter->published_children->each(function ($item) use ($enrollment, $totalCount) {
+                if ($enrollment && $totalCount > 0) {
+                    $item->locked = PercentageCalculation::part($item->order)->whole($totalCount)->calculate() > $enrollment->access_percent;
+                }
+            });
+
+            ChapterResourceCollection::collection($chapter);
+
+            return JsonResponse::success('', $chapter->toArray());
         }
 
-        $chapter->published_children->each(function ($item) use ($enrollment, $totalCount) {
-            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
+        $chapter->published_children->each(function ($item) {
+//            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
 
-            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
-            $item->main_video = $mainVideo;
+//            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+//            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
+//            $item->main_video = $mainVideo;
 
             $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
 
@@ -209,9 +217,9 @@ class ProductController extends Controller
             }
         });
 
-        $chapter['items'] = $chapterItems->toArray();
-        $chapter['items_count'] = count($chapterItems);
-        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
+//        $chapter['items'] = $chapterItems->toArray();
+//        $chapter['items_count'] = count($chapterItems);
+//        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
 
         return JsonResponse::success('', $chapter->toArray());
     }
