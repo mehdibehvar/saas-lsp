@@ -7,10 +7,10 @@
             <span class="title">{!! $record->description !!}</span>
         </div>
         <div class="list-col sm">
-            <span class="title">{{ $record->debtor_amount }}</span>
+            <span class="title">{{ number_format($record->debtor_amount) }}</span>
         </div>
         <div class="list-col sm">
-            <span class="title">{{ $record->creditor_amount }}</span>
+            <span class="title">{{ number_format($record->creditor_amount) }}</span>
         </div>
     </div>
 </div>
