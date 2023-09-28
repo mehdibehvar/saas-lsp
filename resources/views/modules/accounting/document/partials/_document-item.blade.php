@@ -52,7 +52,7 @@
                         <div class="list-row bg-primary-3">
                             <div class="content align-items-center">
                                 <div class="list-col md">
-                                    <span class="title">Σ:</span>
+                                    <span class="title fs-15">مجموع:</span>
                                 </div>
                                 <div class="list-col flex-grow-1"></div>
                                 <div class="list-col sm">

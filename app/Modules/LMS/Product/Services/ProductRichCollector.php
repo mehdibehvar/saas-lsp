@@ -54,6 +54,7 @@ class ProductRichCollector
         $productItems = $this->productItemsFilter
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
+            ->type($request->get('type'))
             ->chapters($request->get('with_chapter') ?? false)
             ->orderBy('lms_product_items.created_at', 'desc')
             ->get();

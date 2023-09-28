@@ -77,7 +77,7 @@
                             <tr class="footer">
                                 <th colspan="4">
                                     <span>مجموع: </span>
-                                    <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }}</span>
+                                    <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }} رکورد</span>
                                     <span id="balance" class="me-4">
                                         (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
                                     </span>

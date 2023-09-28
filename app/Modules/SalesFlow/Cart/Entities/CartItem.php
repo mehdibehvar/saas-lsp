@@ -84,7 +84,7 @@ class CartItem extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        if (! $this->coupon) {
+        if (!$this->coupon) {
             return $this->price;
         }
 
@@ -93,5 +93,29 @@ class CartItem extends Model
         }
 
         return $this->price - $this->coupon->value;
+    }
+
+    public function amountPaidForThisItem()
+    {
+        // When have special coupon for this item.
+        if ($this->coupon) {
+            return $this->final_price;
+        }
+
+        $cart = $this->cart;
+        $cartCoupon = $cart->coupon;
+        if (!$cartCoupon) {
+            return $this->final_price;
+        }
+
+        // When have coupon for cart.
+        if ($cartCoupon->type->isPercent()) {
+            // When coupon type is percent.
+            return floor($this->final_price - (($this->final_price * $cartCoupon->value) / 100));
+        }
+
+        // When coupon type is amount.
+        $percent = ($cart->coupon->value * 100) / $cart->total_price;
+        return floor($this->final_price - (($this->final_price * $percent) / 100));
     }
 }

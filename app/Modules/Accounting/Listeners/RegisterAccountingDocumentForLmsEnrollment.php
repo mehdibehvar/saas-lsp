@@ -19,17 +19,18 @@ class RegisterAccountingDocumentForLmsEnrollment
 
     public function handle()
     {
-        $amount = $this->item->cart->final_price;
-        if ($amount <= 0) {
+        if ($this->item->final_price <= 0) {
             return;
         }
+        $amount = $this->item->amountPaidForThisItem();
+
         $this->issuePayDocument($amount);
     }
 
-    public function issuePayDocument(int $amount)
+    public function issuePayDocument(int|float $amount)
     {
         $document = AccountingDocument::new(
-            $this->item, $this->user, DocumentType::Sale,
+            $this->item, $this->user, DocumentType::Sale, $amount,
             "سند پرداخت {$this->item->entity->title}"
         );
 
@@ -80,4 +81,5 @@ class RegisterAccountingDocumentForLmsEnrollment
             }
         }
     }
+
 }
