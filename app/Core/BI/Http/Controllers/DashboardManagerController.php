@@ -8,7 +8,9 @@ use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Http\Filters\DashboardFilter;
 use App\Core\BI\Validators\DashboardValidator;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class DashboardManagerController
 {
@@ -73,8 +75,14 @@ class DashboardManagerController
 
     public function delete(Dashboard $dashboard)
     {
-        $dashboard->widgets()->detach();
-        $dashboard->delete();
+        try {
+            $dashboard->widgets()->detach();
+            $dashboard->delete();
+        }catch (QueryException $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
+        }
 
         return JsonResponse::success('داشبورد با موفقیت حذف شد.');
     }
