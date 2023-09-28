@@ -9,7 +9,7 @@ return new class extends Migration{
 
     public function up()
     {
-        Schema::create('themes', function (Blueprint $table) {
+        Schema::create('core_themes', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('created_by');
@@ -33,6 +33,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('themes');
+        Schema::dropIfExists('core_themes');
     }
 };

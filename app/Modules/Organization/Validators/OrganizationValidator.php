@@ -14,7 +14,7 @@ class OrganizationValidator extends EntityValidator
         $organization = request()->route('organization');
 
         return [
-            'parent_id' => 'nullable|exists:organizations,id',
+            'parent_id' => 'nullable|exists:org_organizations,id',
             'max_discount_percent' => 'required|nullable',
             'slug' => [
                 'required', 'max:64',

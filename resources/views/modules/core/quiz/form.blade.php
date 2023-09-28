@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="row padding-x pt-lg-3 justify-content-center">
-                @if(! $quiz->is_wrapper)
+                @if(!$quiz->is_wrapper)
                     <div class="col-xl-11 col-12">
                         @relativeInclude('partials._quiz-form')
                     </div>
@@ -32,17 +32,61 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
     <style>
         .ck-editor__editable {
-            min-height: 150px;
+            min-height: 155px;
         }
     </style>
     <script>
         function getId(name) {
             return name.replace('payload[options][', '').replace(']', '').replace('[text]', '');
         }
+
+        function likertUpdate(_this) {
+            console.log(_this.parent().parent().parent().parent().find('.max_label'))
+            let val = _this.val(),
+                i = val,
+                maxLabel = _this.parent().parent().parent().parent().find('.max_label').val(),
+                minLabel = _this.parent().parent().parent().parent().find('.min_label').val(),
+                label = '',
+                ratingbarContent = _this.parent().parent().parent().parent().find('.max_range_ratingbar_content');
+            ratingbarContent.html('');
+
+            while (i > 0) {
+                if (i == 1) {
+                    label = minLabel;
+                } else if (i == val) {
+                    label = maxLabel;
+                }
+
+                ratingbarContent.append('<input type="radio" name="ratingbar" value="' + i + '" data-content="' + label + '">');
+                label = '';
+                --i;
+            }
+        }
+
+        function updateMaxLabel(_this) {
+            _this.parent().parent().parent().parent().find('.max_range_ratingbar_content input:first-of-type')
+                .attr('data-content', _this.val());
+        }
+
+        function updateMinLabel(_this) {
+            _this.parent().parent().parent().parent().find('.max_range_ratingbar_content input:last-of-type')
+                .attr('data-content', _this.val());
+        }
+
+        $(document).ready(function () {
+            $('.max_range_ratingbar').each(function (index, elm) {
+                likertUpdate($(elm));
+            });
+            $('.max_label').each(function (index, elm) {
+                updateMaxLabel($(elm));
+            });
+            $('.min_label').each(function (index, elm) {
+                updateMinLabel($(elm));
+            });
+        });
 
         $(document).on('click', '.add-option', function (e) {
             e.preventDefault();
@@ -99,6 +143,22 @@
             e.preventDefault();
             $(this).parent().addClass('d-none')
             $(this).parent().parent().find('.answer.d-none').removeClass('d-none');
+        });
+
+        $(document).on('change', '.max_range_ratingbar', function () {
+            likertUpdate($(this));
+        });
+
+        $(document).on('change', '.max_label', function () {
+            updateMaxLabel($(this));
+        });
+
+        $(document).on('change', '.min_label', function () {
+            updateMinLabel($(this));
+        });
+
+        $(document).on('change', 'input[name=is_survey]', function () {
+            $('.difficulty-level, .max-point').toggleClass('d-none');
         });
     </script>
 @endsection

@@ -3,9 +3,14 @@
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswerFactory;
+use App\Core\Quiz\Enums\AnswerStatus;
+use App\Core\Quiz\Enums\QuestionType;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -17,10 +22,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $point
  *
  * @property array $answer
- * @property boolean $is_correct
+ * @property array $corrected_answer
+ * @property AnswerStatus $status
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ *
+ * @property Question $question
+ * @property Answersheet $answersheet
+ * @property User $user
+ * @property Quiz $quiz
+ * @property HasMany $logs
  */
 class Answer extends Model
 {
@@ -32,11 +44,85 @@ class Answer extends Model
 
     protected $casts = [
         'answer' => 'array',
-        'is_correct' => 'boolean',
+        'status' => AnswerStatus::class,
     ];
+
+    private const MIN_PERCENT_CORRECT = 80;
+    private const MIN_PERCENT_SEMI_CORRECT = 40;
 
     protected static function newFactory()
     {
         return AnswerFactory::new();
+    }
+
+    public function setStatusAfterCorrection($point = null): void
+    {
+        if ($this->question->type->isMultiChoice()) {
+            $this->status = $this->question->isAnswerCorrect($this->answer) ?
+                AnswerStatus::Correct : AnswerStatus::Incorrect;
+
+            return;
+        }
+
+        if (!is_null($point) && $this->question->type->needToBeCorrection()) {
+            $earnPercent = ($point * 100) / $this->question->max_point;
+
+            if ($earnPercent >= $this::MIN_PERCENT_CORRECT) {
+                $this->status = AnswerStatus::Correct;
+            } elseif ($earnPercent >= $this::MIN_PERCENT_SEMI_CORRECT) {
+                $this->status = AnswerStatus::SemiCorrect;
+            } else {
+                $this->status = AnswerStatus::Incorrect;
+            }
+
+            return;
+        }
+
+        $this->status = AnswerStatus::Survey;
+    }
+
+    public function getEarnPercent(): int|float
+    {
+        // If point zero or null
+        if (!$this->point) {
+            return 0;
+        }
+
+        return ($this->point * 100) / $this->question->max_point;
+    }
+
+    public function normalizeAnswer()
+    {
+        $answer = $this->answer;
+        if (is_array($answer)) {
+            return implode(', ', $answer);
+        }
+
+        return $answer;
+    }
+
+    public function question(): BelongsTo
+    {
+        return $this->belongsTo(Question::class, 'question_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function quiz(): BelongsTo
+    {
+        return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
+
+    public function answersheet(): BelongsTo
+    {
+        return $this->belongsTo(Answersheet::class, 'answersheet_id');
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(AnswerLog::class, 'answer_id');
     }
 }

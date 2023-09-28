@@ -16,12 +16,16 @@ class UpdateSurveyDTO
     private ?string $banner;
     private Carbon $starts_at;
     private Carbon $ends_at;
+    private bool $required_login;
+    private ?bool $auto_correct;
+    private bool $is_one_time_submission;
     private ?array $allowed_roles;
     private ?array $candidates;
     private ?int $max_recommendations;
-    private ?int $delay_show_candidate;
+    private ?int $result_display_delay;
     private ?int $quiz_success_percent;
     private ?int $max_answer_time;
+    private ?int $max_selected_candidates;
 
     public static function fromRequest(array $data): self
     {
@@ -35,11 +39,15 @@ class UpdateSurveyDTO
         $updateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
         $updateSurveyDTO->candidates = $data['candidates'] ?? null;
         $updateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $updateSurveyDTO->max_selected_candidates = $data['max_selected_candidates'] ?? null;
         $updateSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
-        $updateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $updateSurveyDTO->result_display_delay = $data['result_display_delay'] ?? null;
         $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
         $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
         $updateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        $updateSurveyDTO->required_login = $data['required_login'];
+        $updateSurveyDTO->auto_correct = $data['auto_correct']?? 0;
+        $updateSurveyDTO->is_one_time_submission = $data['is_one_time_submission'];
         return $updateSurveyDTO;
     }
 
@@ -56,9 +64,13 @@ class UpdateSurveyDTO
             'starts_at' => $this->getStartsAt(),
             'ends_at' => $this->getEndsAt(),
             'max_recommendations' => $this->getMaxRecommendations(),
-            'delay_show_candidate' => $this->getDelayShowCandidate(),
+            'max_selected_candidates' => $this->getMaxSelectedCandidates(),
+            'result_display_delay' => $this->getResultDisplayDelay(),
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
+            'required_login' => $this->getRequiredLogin(),
+            'auto_correct' => $this->getAutoCorrect(),
+            'is_one_time_submission' => $this->getIsOneTimeSubmission(),
         ];
     }
 
@@ -154,6 +166,14 @@ class UpdateSurveyDTO
     /**
      * @return int|null
      */
+    public function getMaxSelectedCandidates(): ?int
+    {
+        return $this->max_selected_candidates;
+    }
+
+    /**
+     * @return int|null
+     */
     public function getMaxAnswerTime(): ?int
     {
         return $this->max_answer_time;
@@ -162,9 +182,9 @@ class UpdateSurveyDTO
     /**
      * @return int|null
      */
-    public function getDelayShowCandidate(): ?int
+    public function getResultDisplayDelay(): ?int
     {
-        return $this->delay_show_candidate;
+        return $this->result_display_delay;
     }
 
     /**
@@ -175,4 +195,21 @@ class UpdateSurveyDTO
         return $this->quiz_success_percent;
     }
 
+    /**
+     * @return bool
+     */
+    public function getRequiredLogin(): bool
+    {
+        return $this->required_login;
+    }
+
+    public function getAutoCorrect(): bool
+    {
+        return $this->auto_correct;
+    }
+
+    public function getIsOneTimeSubmission(): bool
+    {
+        return $this->is_one_time_submission;
+    }
 }

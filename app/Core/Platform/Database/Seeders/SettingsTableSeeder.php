@@ -31,6 +31,7 @@ class SettingsTableSeeder extends Seeder
         $fakerFa = Factory::create('fa_IR');
         $modules = Platform::query()
             ->with(['parent'])
+            ->whereNotIn('slug', ['crm', 'crmtasks', 'saletasks'])
             ->where('type', '=', PlatformType::Module)
             ->orWhere('type', '=', PlatformType::SubModule)
             ->get();
@@ -39,17 +40,18 @@ class SettingsTableSeeder extends Seeder
             $submodule = $module->parent_id ? $module->slug : null;
             $type = Arr::random(SettingType::cases())->value;
             $isSelectable = in_array($type, [SettingType::Select, SettingType::CheckBox, SettingType::Radio]);
-            Setting::query()->updateOrCreate([
-                                                 'module' => $moduleName,
-                                                 'sub_module' => $submodule,
-                                                 'key' => $submodule ? "{$submodule}_test" : "{$moduleName}_test",
-                                             ], [
-                                                 'type' => $type,
-                                                 'title' => "تست $module->name_fa",
-                                                 'value' => $isSelectable ? null : 'test',
-                                                 'options' => $isSelectable ? ['test' => 'test'] : null,
-                                                 'description' => $fakerFa->realText(rand(50, 150)),
-                                             ]);
+            Setting::query()
+                ->firstOrCreate([
+                    'module' => $moduleName,
+                    'sub_module' => $submodule,
+                    'key' => $submodule ? "{$submodule}_test" : "{$moduleName}_test",
+                ], [
+                    'type' => $type,
+                    'title' => "تست $module->name_fa",
+                    'value' => $isSelectable ? null : 'test',
+                    'options' => $isSelectable ? ['test' => 'test'] : null,
+                    'description' => $fakerFa->realText(rand(50, 150)),
+                ]);
         }
     }
 }

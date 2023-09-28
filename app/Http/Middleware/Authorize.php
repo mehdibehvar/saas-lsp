@@ -11,7 +11,7 @@ class Authorize extends \Illuminate\Auth\Middleware\Authorize
     public function handle($request, Closure $next, $ability, ...$models)
     {
         $response = $this->gate->inspect($ability, $this->getGateArguments($request, $models));
-        if (! $response->denied()) {
+        if (!$response->denied()) {
             return $next($request);
         }
 
@@ -20,10 +20,10 @@ class Authorize extends \Illuminate\Auth\Middleware\Authorize
             return JsonResponse::forbidden($response->message() ?? 'شما دسترسی ندارید.');
         }
 
-        if (method_exists('getRouteName', $response)) {
-            return WebResponse::redirectFailed($response->getRouteName(), $response->message());
+        if (method_exists($response, 'getRouteName') && $response->getRouteName()) {
+            return WebResponse::redirectForbidden($response->getRouteName(), $response->message());
         }
 
-        return abort(403);
+        return abort(403, ($response->message() ?? ''));
     }
 }

@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
@@ -34,6 +33,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+//        Relation::enforceMorphMap([
+//            'cms_posts' => Post::class,
+//            'lms_products' => Product::class,
+//            'lms_product_items' => ProductItem::class,
+//        ]);
+
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
         $this->forceHttps();
@@ -73,14 +78,14 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
         if (!Cache::get('platform_modules')) {
-            if (Platform::all()->count() > 1) {
+            if (Platform::query()->count() > 1) {
                 Cache::forever('platform_modules', Platform::all());
             }
         }
 
         if (Cache::get('platform_modules')) {
             $modules = Cache::get('platform_modules');
-            if ($modules->count() != Platform::all()->count()) {
+            if ($modules->count() != Platform::query()->count()) {
                 Cache::delete('platform_modules');
                 Cache::forever('platform_modules', Platform::all());
             }

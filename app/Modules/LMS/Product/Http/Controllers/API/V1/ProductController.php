@@ -2,32 +2,71 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-use App\Core\General\DTOs\APIDTO;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\Lang;
-use App\Core\Platform\Entities\Setting;
+use App\Core\General\Utilities\Paginator;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Modules\LMS\Product\Http\Filters\ChaptersFilter;
-use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
-use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
+use App\Modules\LMS\Product\Services\ProductRichCollector;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Builder;
+use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
 {
     private array $terms = [];
+    private ProductRichCollector $productRichCollector;
+
+    public function __construct()
+    {
+        $this->productRichCollector = new ProductRichCollector();
+    }
+
+    public function rich(Request $request)
+    {
+        $methods = $request->get('methods');
+
+        if (is_null($methods)) {
+            return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
+        }
+
+        try {
+            foreach ($methods as $methodName => $methodArgs) {
+                if (method_exists($this->productRichCollector, Str::camel($methodName))) {
+                    if (str_ends_with($methodArgs, '%')) {
+                        $methodArgs = json_decode(rtrim($methodArgs, '%'), true);
+                    } else {
+                        $methodArgs = json_decode($methodArgs, true);
+                    }
+
+                    $this->productRichCollector->{Str::camel($methodName)}($request, $methodArgs);
+                }
+            }
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+
+        return JsonResponse::success('', $this->productRichCollector->result());
+    }
 
     /**
      * @OA\Get(
@@ -53,46 +92,32 @@ class ProductController extends Controller
      */
     public function search(Request $request)
     {
-        $productsFilter = new ProductsFilter();
-        $productItemsFiler = new ProductItemsFilter();
+        $this->productRichCollector->search($request);
 
-        $products = $productsFilter
-            ->applyRequestFilters($request)
-            ->search($request->get('s'))
-            ->superType($request->get('supertype'))
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        $products->each(function ($product) {
-            $product->item_type = 'product';
-        });
-
-        $productItems = $productItemsFiler
-            ->search($request->get('s'))
-            ->superType($request->get('supertype'))
-            ->orderBy('lms_product_items.created_at', 'desc')
-            ->get();
-
-        $productItems->each(function ($productItem) {
-            $productItem->item_type = 'product_item';
-        });
-
-
-        return JsonResponse::success('', array_merge($products->toArray(), $productItems->toArray()));
+        return JsonResponse::success('', $this->productRichCollector->result('search'));
     }
 
     public function list(Request $request)
     {
-        $apiDto = APIDTO::fromRequest($request);
-        $products = $apiDto->filterInstance(new ProductsFilter());
+        $this->productRichCollector->list($request);
 
-        if ($request->has('order_by')) {
-            $products = $products->orderBy('id', $request->get('order_by'));
-        }
+        return JsonResponse::success('', $this->productRichCollector->result('list'));
+    }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+    public function find(Request $request, $id)
+    {
+        $this->productRichCollector->find($request, [
+            'id' => $id,
+        ]);
 
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+        return JsonResponse::success('', $this->productRichCollector->result('find'));
+    }
+
+    public function param(Request $request)
+    {
+        $this->productRichCollector->param($request);
+
+        return JsonResponse::success('', $this->productRichCollector->result('param'));
     }
 
     /**
@@ -111,66 +136,90 @@ class ProductController extends Controller
      */
     public function chapters(Request $request, Product $product)
     {
-        $chaptersFilter = new ChaptersFilter();
-        $chaptersQuery = $chaptersFilter->search($request->get('s'))->cloneQuery();
-        $chaptersQueryResult = $chaptersQuery
+        $this->productRichCollector->chapters($request, [
+            'product_id' => $product,
+            'with' => $request->get('with')
+        ]);
+
+        return JsonResponse::success('', $this->productRichCollector->result('chapters'));
+    }
+
+    public function chaptersWithUserData(Request $request, Product $product)
+    {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+
+        $chapters = ProductItem::query()
+            ->withCount(['children'])
             ->where('product_id', $product->id)
-            ->orderBy('order');
-        $headingsQueryResult = ProductItem::where('type', ProductItemType::Heading)->whereNull('root_item');
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->having('children_count', '>', 0)
+            ->get();
 
-        $chapters['stats'] = [
-            'chapters_count' => $chaptersQueryResult->count(),
-            'headings_count' => $headingsQueryResult->count(),
-        ];
+        $chapters->each(function ($chapter) use ($enrollment) {
+            $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
+            $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
+            $chapter->first_item = $chapter->firstItemOfChapter();
+        });
 
-        $chapters['chapters'] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
+        $chapters = ChapterWithUserDataResource::collection($chapters);
 
-        $chapters['headings'] = $headingsQueryResult
-            ->get(['id', 'title', 'title as text']);
-
-        return JsonResponse::success('', $chapters);
+        return JsonResponse::success('', $chapters->toArray($request));
     }
 
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/items",
-     *     summary="Get product's items",
-     *     tags={"Product"},
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function items(Request $request, Product $product)
+    public function chapter(Request $request, Product $product, $chapterId)
     {
-        $chapters = $product->organizedChapters();
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
+        $chapter = ProductItem::query()->find($chapterId);
+        if (!$chapter) {
+            return JsonResponse::notFound('سرفصل پیدا نشد');
+        }
+        $chapterItems = ProductItem::query()
+            ->with($with)
+            ->where('product_id', $product->id)
+            ->where('parent_id', $chapter->id)
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->get();
 
-        return JsonResponse::success('', $chapters);
+        if (!$chapterItems) {
+            return JsonResponse::notFound('سرفصل پیدا نشد');
+        }
+
+        $chapterItems->each(function ($item) {
+            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
+
+            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
+            $item->main_video = $mainVideo;
+
+            $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
+
+            foreach ($otherAttachments as $attachment) {
+                $attachment['full_url'] = Storage::url($attachment?->url);
+            }
+        });
+
+        $chapter['items'] = $chapterItems->toArray();
+        $chapter['items_count'] = count($chapterItems);
+        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
+
+        return JsonResponse::success('', $chapter->toArray());
     }
 
-    public function plans(Request $request)
+    public function chapterStats(Request $request, Product $product, $productItem)
     {
-        $user = $request->user()->id;
-        if (!$user->isTeamMember()) {
-            return JsonResponse::forbidden('شما به این بخش دسترسی ندارید');
+        try {
+            $this->productRichCollector->chapterStats($request, [
+                'product_id' => $product,
+                'chapter_id' => $productItem,
+            ]);
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        $keyword = $request->get('query') ?? '!!!';
-
-        $plans = \App\Modules\LMS\Http\Controllers\API\V1\PaymentPlan::where('is_global', 0)->get();
-        $result = [];
-        foreach ($plans as $plan) {
-            $type = ($plan->installment_count > 1) ? "اقساطی (" . Lang::toPersian($plan->installment_count) . " قسط)" : 'نقدی';
-            $title = "$type: {$plan->product->title_short} " . Lang::toPersianPrice($plan->finalPrice);
-            if (str_contains($title, $keyword))
-                $result[] = ['id' => $plan->id, 'name' => $title, 'text' => $title];
-        }
-
-        return JsonResponse::success('', $result);
+        return JsonResponse::success('', $this->productRichCollector->result('chapter_stats'));
     }
 
     /**
@@ -301,11 +350,10 @@ class ProductController extends Controller
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
         }
-
         $productInfo = $addProductValidator->asDTO();
 
         if ($request->has('categories')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+            $this->prepareTerms(TermType::Category, [$request->get('categories')], $request->get('categories'));
         }
         if ($request->has('tags')) {
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
@@ -322,7 +370,8 @@ class ProductController extends Controller
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            Integration::captureUnhandledException($exception);
+            return JsonResponse::unprocessableEntity('لطفا مجدد تلاش کنید');
         }
     }
 
@@ -351,34 +400,91 @@ class ProductController extends Controller
         }
     }
 
-    public function find(Request $request, $id)
+    public function getNextItem(Request $request, Product $product, $productItemId)
     {
-        $apiDTO = APIDTO::fromRequest($request);
-        $productsFilter = new ProductsFilter();
-        $product = $productsFilter
-            ->with($apiDTO->getWith())
-            ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
-            ->first();
+        $this->productRichCollector->nextItem($request, [
+            'product_id' => $product,
+            'product_item_id' => $productItemId,
+        ]);
 
-        return JsonResponse::success('', ($product?->toArray() ?? []));
+        return JsonResponse::success('', $this->productRichCollector->result('next_item'));
     }
 
-    public function param(Request $request)
+    public function getPrevItem(Request $request, Product $product, $productItemId)
     {
-        $products = (new ProductsFilter())
-            ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
-            ->terms($request->get('categories'));
+        $this->productRichCollector->prevItem($request, [
+            'product_id' => $product,
+            'product_item_id' => $productItemId,
+        ]);
 
-        if ($request->has('order-by')) {
-            $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+        return JsonResponse::success('', $this->productRichCollector->result('prev_item'));
+    }
+
+    public function getFaculty(Request $request, Product $product)
+    {
+        //TODO: Avatar
+        return JsonResponse::success('', [
+            'main_teacher' => $product->mainTeacher(),
+            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+        ]);
+    }
+
+    public function getDemoVideos(Request $request, Product $product)
+    {
+        $demoVideos = $product
+            ->items()
+            ->with('attachments')
+            ->where('type', ProductItemType::Video)
+            ->where('is_demo', 1)
+            ->inRandomOrder()
+            ->take(($request->get('count') ?? 7))
+            ->get()
+            ->toArray();
+
+        return JsonResponse::success('', $demoVideos);
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
+    }
+
+    public function stats(Request $request)
+    {
+        return JsonResponse::success('', [
+            'on_sale_products_count' => Product::where('is_on_sale', 1)->count(),
+        ]);
+    }
+
+    public function byHighestStudentAmount(Request $request)
+    {
+        $bestSell = Enrollment::query()
+            ->join('lms_products', 'lms_products.id', '=', 'lms_enrollments.entity_id')
+            ->where('lms_enrollments.entity_type', 'lms_products')
+            ->selectRaw('lms_enrollments.entity_id, count(lms_enrollments.entity_id) as product_enrollment_count')
+            ->orderBy('product_enrollment_count', 'desc')
+            ->groupBy('lms_enrollments.entity_id')
+            ->get()
+            ->toArray();
+
+        $productsByBestSellOrder = collect();
+        foreach ($bestSell as $item) {
+            $product = Product::find($item['entity_id']);
+            $product->total_duration = $product->total_attachments_durations;
+
+            $productsByBestSellOrder->push($product);
         }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+        $perPage = $request->get('per_page') ?? config('pagination.default_per_page');
+        $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+        return JsonResponse::success('', $paginator->toArray());
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
@@ -419,18 +525,8 @@ class ProductController extends Controller
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
             'persona_ids' => $productInfo->getPersonaIds(),
+            'community_id' => $productInfo->getCommunityId(),
         ]);
         return $product;
-    }
-
-    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
-    {
-        foreach ($terms as $term) {
-            $this->terms[] = [
-                'term_id' => $term,
-                'term_type' => $type->value,
-                'is_main' => $mainTerm == $term
-            ];
-        }
     }
 }

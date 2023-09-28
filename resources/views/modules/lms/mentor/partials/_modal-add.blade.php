@@ -9,15 +9,13 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="user_id" id="" class="select-js-user">
-                    @foreach($users as $user)
-                        <option value="{{ $user->id }}">{{ $user->real_name }}</option>
-                    @endforeach
+                <select name="user_id" class="select2" id="users_list">
                 </select>
             </div>
             <div class="input-group">
                 <label>دوره</label>
-                <select name="product_id" id="" class="select-js-courses">
+                <select name="product_id" id="" class="select2">
+                    <option></option>
                     @foreach($products as $product)
                         <option value="{{ $product->id }}">{{ $product->title }}</option>
                     @endforeach
@@ -25,7 +23,8 @@
             </div>
             <div class="input-group">
                 <label>سطح مانیتورینگ</label>
-                <select name="level" id="" class="select-js-level">
+                <select name="level" id="" class="select2">
+                    <option></option>
                     @foreach($mentorsLevel as $level)
                         <option value="{{ $level->value }}">{{ $level->value }}</option>
                     @endforeach

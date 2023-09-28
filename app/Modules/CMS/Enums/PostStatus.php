@@ -18,7 +18,7 @@ enum PostStatus: string
             PostStatus::Pending => 'منتظر تایید',
             PostStatus::Verified => 'تایید شده',
             PostStatus::Published => 'منتشر شده',
-            PostStatus::Archived => 'بایگانی شده',
+            PostStatus::Archived => 'آرشیو شده',
             PostStatus::Trash => 'حذف شده',
         };
     }

@@ -6,13 +6,10 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class PaymentException extends BusinessException
 {
-    const NOT_POSSIBLE_PAY_THIS_CART = 'سبد مورد نظر شما قبلا پرداخت شده است.';
+    const PAYMENT_CANNOT_BE_PAID = 'سبد شما قابل پرداخت نمی باشد.';
 
-    /**
-     * @throws \App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException
-     */
-    public static function notPossiblePayThisCart()
+    public static function paymentCannotBePaid()
     {
-        throw new self(self::NOT_POSSIBLE_PAY_THIS_CART);
+        throw new self(self::PAYMENT_CANNOT_BE_PAID);
     }
 }

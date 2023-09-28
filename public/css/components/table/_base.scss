@@ -211,6 +211,15 @@ table {
             }
         }
     }
+    &.header-sm{
+        thead{
+            tr > * {
+                font-size: 14px;
+                font-weight: 300;
+                color: var(--secondary-40)
+            }
+        }
+    }
 }
 .table-responsive-all{
     overflow-x: auto;

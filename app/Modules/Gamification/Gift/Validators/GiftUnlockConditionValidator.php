@@ -9,7 +9,7 @@ class GiftUnlockConditionValidator extends EntityValidator
     public function rules(): array
     {
         return  [
-            'event' => 'required|exists:events,id',
+            'event' => 'required|exists:core_events,id',
             'user_id_column' => 'required|string|max:128',
             'condition' => 'nullable|array',
             'title' => 'required|max:512',

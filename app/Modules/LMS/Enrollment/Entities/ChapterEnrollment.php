@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Enrollment\Entities;
 
 
-
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

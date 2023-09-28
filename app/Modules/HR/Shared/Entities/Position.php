@@ -21,10 +21,14 @@ class Position extends Model
 
     protected $guarded = [];
 
-
     public static function newFactory(): PositionFactory
     {
         return PositionFactory::new();
+    }
+
+    public static function getForSelect()
+    {
+        return static::query()->pluck('name_fa', 'name_en')->toArray();
     }
 
     public function getWorkHoursAttribute(): string

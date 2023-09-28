@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('payment_id')->nullable();
             $table->foreign('payment_id')
-                ->on('payments')
+                ->on('salesflow_payments')
                 ->references('id')
                 ->cascadeOnDelete();
 

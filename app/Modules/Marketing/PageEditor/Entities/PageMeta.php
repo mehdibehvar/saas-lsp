@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\PageEditor\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
 use App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory;
 use App\Modules\Marketing\PageEditor\Enums\MetaType;
@@ -30,7 +31,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class PageMeta extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     protected $table = 'marketing_page_meta';
 

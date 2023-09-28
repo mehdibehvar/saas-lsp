@@ -28,8 +28,7 @@ class SuperTypeFilter extends EntityFilter
     public function type($entity): static
     {
         $this->query->when($entity, function (Builder $query) use ($entity) {
-            $map = config('superType.model_map', []);
-            $query->where('entity', '=', $map[$entity]);
+            $query->where('entity_type', '=', $entity);
         });
 
         return $this;

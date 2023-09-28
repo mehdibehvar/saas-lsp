@@ -2,7 +2,9 @@
     <div class="content">
         <input type="checkbox" name="" class="ms-3 ms-sm-4">
         @if($attachment->fileIs(['pdf', 'zip', 'rar', 'mp4', 'mp3']))
-            <img class="lg" src="{{ config('attachment.defaults.'.$attachment->ext, config('attachment.defaults.default')) }}" alt="">
+            <img class="lg"
+                 src="{{ config('attachment.defaults.'.$attachment->ext, config('attachment.defaults.default')) }}"
+                 alt="">
         @else
             <img class="lg" src="{{ Storage::url($attachment->url) }}" alt="">
         @endif
@@ -21,23 +23,26 @@
                 <a href="{{ Storage::url($attachment->url) }}" target="_blank">نمایش</a>
             </div>
         </div>
+        @php($entity = $attachment->entities->first()?->entity)
+
         <div class="list-col md">
-            @if($persona = $attachment->personas->first())
-                <a href="{{ route('core.persona.edit', $persona->id) }}" class="subtitle text-primary-dark">
-                    <span class="title">پرسونا {{ $persona->name }}</span>
-                </a>
+            @if($entity)
+                <span>{{ $entity->getMorphClass() }}:{{ $entity->id }}</span>
+                <span class="subtitle text-primary-dark">{{ $entity->name_fa ?? ($entity->name ?? ($entity->title ?? 'نامشخص')) }}</span>
             @else
-                <span class="subtitle text-primary-dark">نامشخص</span>
+                نامشخص
             @endif
         </div>
         <div class="list-col sm align-items-center">
             <span class="subtitle">
                 {{ ceil($attachment->size / 1000) }}KB
-                @if($attachment->duration), {{ $attachment->duration }}s @endif
+                @if($attachment->duration)
+                    , {{ $attachment->duration }}s
+                @endif
             </span>
         </div>
         <div class="list-col align-items-end">
-            <span class="subtitle"><?= verta($attachment->created_at)->format('h:i:s Y-m-d') ?></span>
+            <span class="subtitle">{{ nice_date($attachment->created_at) }}</span>
             @if($attachment->creator)
                 <a href="#" class="subtitle text-primary-dark">{{ $attachment->creator->display_name }}</a>
             @endif

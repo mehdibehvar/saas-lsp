@@ -13,6 +13,7 @@ use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 /**
  * @property-read string name
  * @property-read string name_fa
+ * @property-read string name_en
  * @property-read array permissions
  * @property-read \Illuminate\Support\Carbon created_at
  * @property-read \Illuminate\Support\Carbon updated_at

@@ -10,7 +10,9 @@ class NotificationMessageFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = NotificationMessage::query()->with('event');
+        $this->query = NotificationMessage::query()
+            ->with('event')
+            ->where('entity_type', '=', null);
     }
 
     public function search(string $searchKey = null): static

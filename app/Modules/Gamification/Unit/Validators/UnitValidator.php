@@ -25,7 +25,7 @@ class UnitValidator extends EntityValidator
             'payload.description' => 'nullable|string|max:4096',
             // roles
             'access_for' => 'required|array',
-            'access_for.roles.*' => 'string|exists:user_roles,name_en',
+            'access_for.positions.*' => 'string|exists:hr_positions,name_en',
             // convert conditions
             'convert_conditions' => 'required|array',
             'convert_conditions.can_convert' => 'required|in:0,1',
@@ -34,8 +34,8 @@ class UnitValidator extends EntityValidator
             // transfer conditions
             'transfer_conditions.can_transfer' => 'required|in:0,1',
             'transfer_conditions.daily_limit' => 'nullable|numeric',
-            'transfer_conditions.roles' => 'nullable|array',
-            'transfer_conditions.roles.*' => 'string|exists:user_roles,name_en',
+            'transfer_conditions.positions' => 'nullable|array',
+            'transfer_conditions.positions.*' => 'string|exists:hr_positions,name_en',
         ];
     }
 }

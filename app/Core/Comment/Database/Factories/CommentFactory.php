@@ -17,7 +17,7 @@ class CommentFactory extends Factory
 
         return [
             'entity_id' => 0,
-            'entity_type' => Post::class,
+            'entity_type' => 'cms_posts',
             'author_id' => 0,
             'author_email' => $this->faker->email,
             'author_name' => $faker_fa->name,

@@ -38,7 +38,7 @@
       font-size: 12px !important;
     }
   }
-  &-text{
+    &-text{
     @include typography('','');
       &.md{
           font-size: 19px !important;
@@ -46,4 +46,7 @@
           --icon-size: 25px;
       }
   }
+}
+.lh-lg{
+    line-height: 44px;
 }

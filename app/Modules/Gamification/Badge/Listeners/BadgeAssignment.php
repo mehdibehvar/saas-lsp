@@ -25,8 +25,8 @@ class BadgeAssignment implements ShouldQueue
             ->get();
 
         foreach ($badges as $badge) {
-            $roles = $badge->assignment_conditions['roles'] ?? null;
-            if (! BusinessEventUtil::UserRoleIsValid($user, $roles)) {
+            $positions = $badge->assignment_conditions['positions'] ?? null;
+            if (!BusinessEventUtil::userPositionIsValid($user, $positions)) {
                 continue;
             }
 
@@ -34,7 +34,7 @@ class BadgeAssignment implements ShouldQueue
                 continue;
             }
 
-            if (! $this->hasUserEarnRequiredUnits($badge, $user)) {
+            if (!$this->hasUserEarnRequiredUnits($badge, $user)) {
                 continue;
             }
 
@@ -53,7 +53,7 @@ class BadgeAssignment implements ShouldQueue
 
     private function hasUserEarnRequiredUnits(mixed $badge, User $user): bool
     {
-        if (! isset($badge->assignment_conditions['required_units'])) {
+        if (!isset($badge->assignment_conditions['required_units'])) {
             return false;
         }
 

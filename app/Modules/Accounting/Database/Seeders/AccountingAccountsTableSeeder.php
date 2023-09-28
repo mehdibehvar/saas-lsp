@@ -2,8 +2,9 @@
 
 namespace App\Modules\Accounting\Database\Seeders;
 
+use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Enums\SettingType;
 use App\Modules\Accounting\Entities\AccountingAccount;
-use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use App\Modules\Accounting\Enums\AccountSide;
 use App\Modules\Accounting\Enums\AccountType;
 use Illuminate\Database\Seeder;
@@ -12,10 +13,22 @@ class AccountingAccountsTableSeeder extends Seeder
 {
     public function run()
     {
+        Setting::query()
+            ->firstOrCreate([
+                'module' => 'accounting',
+                'sub_module' => null,
+                'key' => 'value_added_tax_percentage',
+            ], [
+                'type' => SettingType::Number->value,
+                'title' => 'درصد مالیات بر ارزش افزوده',
+                'value' => 9,
+                'options' => null,
+                'description' => null,
+            ]);
+
         AccountingAccount::unguard();
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '11'],
+            ->firstOrCreate(['code' => '11'],
                 [
                     'title' => 'دارایی‌های جاری',
                     'editable' => 1,
@@ -25,8 +38,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '12'],
+            ->firstOrCreate(['code' => '12'],
                 [
                     'title' => 'دارایی‌های غیرجاری',
                     'editable' => 1,
@@ -36,8 +48,17 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '13'],
+            ->firstOrCreate(['code' => '21'],
+                [
+                    'title' => 'بدهی‌های جاری',
+                    'editable' => 1,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Creditor,
+                ]
+            );
+
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => '22'],
                 [
                     'title' => 'بدهی‌های غیرجاری',
                     'editable' => 1,
@@ -47,8 +68,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '31'],
+            ->firstOrCreate(['code' => '31'],
                 [
                     'title' => 'حقوق صاحبان سهام',
                     'editable' => 1,
@@ -57,9 +77,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
 
-        $income = AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 41],
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => 41],
                 [
                     'title' => 'درآمدها',
                     'editable' => 1,
@@ -68,47 +87,18 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
 
-        $income2 = AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 4101],
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => 51],
                 [
-                    'title' => 'درآمد فروش',
+                    'title' => 'بهای تمام شده کالا و خدمات فروش رفته',
                     'editable' => 1,
-                    'parent_code' => 41,
-                    'type' => AccountType::Kol,
-                    'side' => AccountSide::Creditor,
-                ]
-            );
-
-        $income3 = AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 410101],
-                [
-                    'title' => 'درآمد فروش دوره',
-                    'editable' => 1,
-                    'parent_code' => 4101,
-                    'account_related_entity' => AccountRelatedEntity::LmsProduct,
-                    'type' => AccountType::Moein,
-                    'side' => AccountSide::Creditor,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Debtor,
                 ]
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 41010101],
-                [
-                    'title' => 'درآمد فروش دوره تفصیلی',
-                    'editable' => 1,
-                    'parent_code' => 410101,
-                    'account_related_entity' => AccountRelatedEntity::LmsProduct,
-                    'type' => AccountType::Tafsili,
-                    'side' => AccountSide::Creditor,
-                ]
-            );
-
-        AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 61],
+            ->firstOrCreate(['code' => 61],
                 [
                     'title' => 'هزینه‌ها',
                     'editable' => 1,
@@ -116,26 +106,13 @@ class AccountingAccountsTableSeeder extends Seeder
                     'side' => AccountSide::Debtor,
                 ]
             );
+
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 6101],
+            ->firstOrCreate(['code' => 91],
                 [
-                    'title' => 'هزینه‌ها کل',
+                    'title' => 'حساب‌های انتظامی',
                     'editable' => 1,
-                    'parent_code' => 61,
-                    'type' => AccountType::Kol,
-                    'side' => AccountSide::Debtor,
-                ]
-            );
-        AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 610101],
-                [
-                    'title' => 'هزینه‌ها معین',
-                    'editable' => 1,
-                    'parent_code' => 6101,
-                    'account_related_entity' => AccountRelatedEntity::User,
-                    'type' => AccountType::Moein,
+                    'type' => AccountType::Group,
                     'side' => AccountSide::Debtor,
                 ]
             );

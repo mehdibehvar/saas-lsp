@@ -21,7 +21,7 @@
             @endif
         </div>
         <div class="list-col md">{{ $resource->persian_type }} جدید</div>
-        <div class="list-col sm">{{ $resource->expired_at ? verta($resource->expired_at)->format('Y-m-d') : 'بدون تاریخ انقضا' }}</div>
-        <div class="list-col sm">{{ verta($resource->created_at)->format('Y-m-d') }}</div>
+        <div class="list-col sm">{{ $resource->expired_at ? nice_date($resource->expired_at) : 'بدون تاریخ انقضا' }}</div>
+        <div class="list-col sm">{{ nice_date($resource->created_at) }}</div>
     </div>
 </div>

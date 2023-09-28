@@ -2,112 +2,60 @@
 
 namespace App\Modules\Dashboard\Providers;
 
+use App\Modules\Dashboard\View\WidgetList;
+use App\Modules\Dashboard\View\WidgetManager;
+use App\Modules\Dashboard\View\Widgets\BusinessInsight;
+use App\Modules\Dashboard\View\Widgets\CollectiveSales;
+use App\Modules\Dashboard\View\Widgets\CrmStats;
+use App\Modules\Dashboard\View\Widgets\CustomerSaleTimes;
+use App\Modules\Dashboard\View\Widgets\Finance;
+use App\Modules\Dashboard\View\Widgets\HlmsStats;
+use App\Modules\Dashboard\View\Widgets\HlmsUserCourses;
+use App\Modules\Dashboard\View\Widgets\LmsStats;
+use App\Modules\Dashboard\View\Widgets\LmsUserCourse;
+use App\Modules\Dashboard\View\Widgets\StaticBanner;
+use App\Modules\Dashboard\View\Widgets\SupportStats;
+use App\Modules\Dashboard\View\Widgets\SupportSummary;
+use App\Modules\Dashboard\View\Widgets\SwiperBanner;
+use App\Modules\Dashboard\View\Widgets\TeacherCourses;
+use App\Modules\Dashboard\View\Widgets\UserAndLeads;
+use App\Modules\Dashboard\View\Widgets\UserInsight;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class DashboardServiceProvider extends ServiceProvider
 {
-    /**
-     * @var string $moduleName
-     */
-    protected $moduleName = 'Dashboard';
+    protected string $moduleName = 'Dashboard';
 
-    /**
-     * @var string $moduleNameLower
-     */
-    protected $moduleNameLower = 'dashboard';
+    protected string $moduleNameLower = 'dashboard';
 
-    /**
-     * Boot the application events.
-     *
-     * @return void
-     */
     public function boot()
     {
-        $this->registerTranslations();
-        $this->registerConfig();
-        $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+
+        Blade::components([
+            'widget-manager' => WidgetManager::class,
+            'business-insight' => BusinessInsight::class,
+            'user-insight' => UserInsight::class,
+            'collective-sales' => CollectiveSales::class,
+            'crm-stats' => CrmStats::class,
+            'user-and-leads' => UserAndLeads::class,
+            'lms-stats' => LmsStats::class,
+            'finance' => Finance::class,
+            'customer-sale-times' => CustomerSaleTimes::class,
+            'support-stats' => SupportStats::class,
+            'hlms-stats' => HlmsStats::class,
+            'hlms-user-courses' => HlmsUserCourses::class,
+            'lms-user-course' => LmsUserCourse::class,
+            'static-banner' => StaticBanner::class,
+            'support-summary' => SupportSummary::class,
+            'swiper-banner' => SwiperBanner::class,
+            'teacher-courses' => TeacherCourses::class,
+        ]);
     }
 
-    /**
-     * Register the service provider.
-     *
-     * @return void
-     */
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
-    }
-
-    /**
-     * Register config.
-     *
-     * @return void
-     */
-    protected function registerConfig()
-    {
-        $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
-        ], 'config');
-        $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
-        );
-    }
-
-    /**
-     * Register themes.
-     *
-     * @return void
-     */
-    public function registerViews()
-    {
-        $viewPath = resource_path('themes/modules/' . $this->moduleNameLower);
-
-        $sourcePath = module_path($this->moduleName, 'Resources/themes');
-
-        $this->publishes([
-            $sourcePath => $viewPath
-        ], ['themes', $this->moduleNameLower . '-module-themes']);
-
-        $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->moduleNameLower);
-    }
-
-    /**
-     * Register translations.
-     *
-     * @return void
-     */
-    public function registerTranslations()
-    {
-        $langPath = resource_path('lang/modules/' . $this->moduleNameLower);
-
-        if (is_dir($langPath)) {
-            $this->loadTranslationsFrom($langPath, $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom($langPath, $this->moduleNameLower);
-        } else {
-            $this->loadTranslationsFrom(module_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom(module_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
-        }
-    }
-
-    /**
-     * Get the services provided by the provider.
-     *
-     * @return array
-     */
-    public function provides()
-    {
-        return [];
-    }
-
-    private function getPublishableViewPaths(): array
-    {
-        $paths = [];
-        foreach (\Config::get('view.paths') as $path) {
-            if (is_dir($path . '/modules/' . $this->moduleNameLower)) {
-                $paths[] = $path . '/modules/' . $this->moduleNameLower;
-            }
-        }
-        return $paths;
     }
 }

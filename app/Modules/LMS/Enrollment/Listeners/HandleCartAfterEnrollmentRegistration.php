@@ -12,12 +12,13 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 
 class HandleCartAfterEnrollmentRegistration
 {
     public function handle($event)
     {
-        $coupon = null;
         $product = Product::query()->find($event->enrollment->entity_id);
         $user = $event->enrollment->user;
 
@@ -25,16 +26,18 @@ class HandleCartAfterEnrollmentRegistration
             return JsonResponse::error('محصولی یافت نشد.');
         }
 
-        $cart = new Cart();
-        $cart->user_id = $user->id;
-        $cart->coupon_id = $coupon?->id ?? null;
-        $cart->ip = $event->ip;
-        $cart->status = CartStatus::DRAFT;
-        $cart->save();
+        // $cart = Cart::create([
+        //     'user_id' => $user->id,
+        //     'ip' => $event->ip,
+        //     'status' => CartStatus::PAID,
+        // ]);
 
-        $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
-        event(new AddedItemToCart($cart, $item, $user));
-        event(new CartCreated($cart, $user));
-        event(new CartPaid($cart, $user));
+        // $item = CartItem::newItem($cart, $product);
+        // event(new CartCreated($cart, $user));
+        // event(new AddedItemToCart($cart, $item, $user));
+
+
+        // $cart = Cart::find($cart->id);
+        // event(new SalesFlowCompleted($cart, $user));
     }
 }

@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.notificationMessage.list') => 'اطلاعیه‌ها', $title])
+        @slot('items', [route('core.notificationMessage.list') => 'نوتیفیکیشن‌ها', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -13,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن اطلاعیه‌' }}</span>
+                        <span class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن نوتیفیکیشن‌' }}</span>
                     </div>
                 </div>
             </div>
@@ -30,18 +30,4 @@
 
 @section('modals')
     @include('Component::action-modal')
-@endsection
-
-@section('footer')
-    <script>
-        $(document).on('change', '.channels input[type=checkbox]', function () {
-            let _this = $(this);
-
-            if (this.checked == true) {
-                $('.' + _this.val()).removeClass('d-none');
-            } else {
-                $('.' + _this.val()).addClass('d-none');
-            }
-        });
-    </script>
 @endsection

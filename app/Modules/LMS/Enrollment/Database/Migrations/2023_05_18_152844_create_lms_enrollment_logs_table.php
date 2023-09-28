@@ -14,8 +14,8 @@ return new class extends Migration {
     {
         Schema::create('lms_enrollment_logs', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('product_item_id')->unique();
-            $table->unsignedBigInteger('enrollment_id')->unique()->nullable();
+            $table->unsignedBigInteger('product_item_id'); //->unique()
+            $table->unsignedBigInteger('enrollment_id')->nullable(); //->unique()
             $table->unsignedBigInteger('user_id');
             $table->unsignedInteger('visit_count')->default(0);
             $table->dateTime('first_visited_at')->nullable();

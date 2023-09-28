@@ -57,7 +57,6 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
     @if($site && $site->in_process)
         <script>
             setInterval(function () {

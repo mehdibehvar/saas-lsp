@@ -25,6 +25,8 @@ class Shortlink extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected $table = 'core_shortlinks';
+
     protected $guarded = [];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {

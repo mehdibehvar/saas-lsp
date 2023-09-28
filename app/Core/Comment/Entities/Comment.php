@@ -8,13 +8,10 @@ use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Comment\Database\Factories\CommentFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Comment extends Model
 {
     use HasFactory, SoftDeletes;
-    use EntityHasMetadataTrait;
 
     protected $table = 'core_comments';
     protected $perPage = 20;
@@ -33,19 +30,14 @@ class Comment extends Model
         'ip'
     ];
 
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Comment', 'دیدگاه');
-	}
-
     protected static function newFactory()
     {
         return CommentFactory::new();
     }
 
-    public function commentable()
+    public function commentable(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
-        return $this->morphTo(Comment::class, 'entity_type', 'entity_id');
+        return $this->morphTo('entity');
     }
 
     public function user()
@@ -53,6 +45,12 @@ class Comment extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    public function getRateAttribute()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['rate'] ?? null;
+    }
 
     public function getProfileImageAttribute()
     {

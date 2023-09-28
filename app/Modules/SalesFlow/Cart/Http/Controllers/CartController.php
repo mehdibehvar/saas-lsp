@@ -24,13 +24,17 @@ class CartController
 {
     public function list(Request $request)
     {
-        $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $carts = (new CartFilter)
+        $query = Cart::query()
+            ->with([
+                       'items', 'items.coupon', 'items.entity', 'user',
+                       'payments', 'payments.gateway', 'coupon',
+                   ]);
+        $carts = (new CartFilter($query))
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
             ->orderBy('created_at', 'DESC')
-            ->paginate($paginatePerPage);
+            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }
@@ -77,9 +81,9 @@ class CartController
             $cart->status = CartStatus::DRAFT;
             $cart->save();
 
-            $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
-            event(new AddedItemToCart($cart, $item, $user));
+            $item = CartItem::newItem($cart, $product, $coupon);
             event(new CartCreated($cart, $user));
+            event(new AddedItemToCart($cart, $item, $user));
         } catch (Exception $e) {
             DB::rollBack();
         }
@@ -105,7 +109,7 @@ class CartController
                 ++$item->quantity;
                 $item->save();
             } else {
-                $item = CartItem::newItem($cart, $product, $cart->coupon, rand(1, 3));
+                $item = CartItem::newItem($cart, $product, $cart->coupon);
             }
             event(new AddedItemToCart($cart, $item, UserService::user()));
         } catch (Exception $e) {

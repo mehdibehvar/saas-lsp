@@ -22,8 +22,8 @@ class UserFactory extends Factory
             'real_name' => $fakerFa->name,
             'display_name' => $fakerFa->name,
             'mobile' => $fakerFa->phoneNumber,
-            'code' => rand(111111, 999999),
             'email' => $this->faker->email,
+            'mobile' => $this->faker->phoneNumber,
             'password' => $this->faker->password,
         ];
     }

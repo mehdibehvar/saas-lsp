@@ -2,7 +2,7 @@
     <div class="content">
         <div class="scrollable">
             <div class="list-col lg">
-                <small class="subtitle">{{$answersheet->created_at_in_persian}}</small>
+                <small class="subtitle">{{$answersheet?->created_at_in_persian}}</small>
                 <span class="title">{{$answersheet->user->display_name}}</span>
             </div>
             <div

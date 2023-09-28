@@ -90,19 +90,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-courses').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-students').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

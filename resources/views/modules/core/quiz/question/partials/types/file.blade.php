@@ -1,7 +1,7 @@
 <div class="col-lg-6 col-12">
     <div class="input-group">
         <label>فرمت های قابل قبول</label>
-        <select name="payload[allowed_file_formats][]" multiple="multiple" class="select-js">
+        <select name="payload[allowed_file_formats][]" multiple="multiple" class="select2">
             {{--TODO: read from settings--}}
             @foreach([
                         'png' => 'Png', 'jpg' => 'Jpg', 'zip' => 'Zip', 'pdf' => 'Pdf',
@@ -33,5 +33,7 @@
 </div>
 
 <div class="col-12 mb-5">
-    <textarea name="question" class="mini-editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+        <textarea name="question" class="editor" placeholder="متن سوال"
+                  data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
+                  data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>

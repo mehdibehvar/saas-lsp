@@ -8,7 +8,7 @@ use Illuminate\Database\Migrations\Migration;
 return new class extends Migration{
     public function up()
     {
-        Schema::create('coupons', function (Blueprint $table) {
+        Schema::create('salesflow_coupons', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('creator_id');
@@ -41,6 +41,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('coupons');
+        Schema::dropIfExists('salesflow_coupons');
     }
 };

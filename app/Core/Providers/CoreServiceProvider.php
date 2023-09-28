@@ -2,13 +2,21 @@
 
 namespace App\Core\Providers;
 
+use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
+use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
+use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
+use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
+use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
+use App\Core\Quiz\View\UserParticipateQuizForm;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
@@ -26,6 +34,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
+        $this->app->register(AutoActionEventServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
@@ -34,10 +43,20 @@ class CoreServiceProvider extends ServiceProvider
 
     public function boot()
     {
+        $this->enforceMorphMap();
         $this->LoadMigrations();
-        $this->commands(FetchEvents::class);
-        Blade::component('current-theme', CurrentTheme::class);
-        Blade::component('theme-changer', ThemeChanger::class);
+        $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
+        Blade::components([
+            'current-theme' => CurrentTheme::class,
+            'theme-changer' => ThemeChanger::class,
+            'quickbar-links' => QuickbarLinks::class,
+            'user-participate-quiz-form' => UserParticipateQuizForm::class,
+        ]);
+    }
+
+    private function enforceMorphMap()
+    {
+        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 
     private function registerConfigs(): void
@@ -47,6 +66,7 @@ class CoreServiceProvider extends ServiceProvider
             'attachment' => 'Attachment/Config/attachment.php',
             'superType' => 'SuperType/Config/super_type.php',
             'platform' => 'Platform/Config/config.php',
+            'autoAction' => 'AutoAction/Config/autoAction.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
@@ -59,6 +79,7 @@ class CoreServiceProvider extends ServiceProvider
             'Access/Database/Migrations',
             'ActionLog/Database/Migrations',
             'Attachment/Database/Migrations',
+            'Authentication/Database/Migrations',
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',
@@ -69,10 +90,22 @@ class CoreServiceProvider extends ServiceProvider
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
+            'Platform/EntitiesMap/Database/Migrations',
+            'Platform/Icon/Database/Migrations',
+            'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',
+            'Announcement/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
+            'Attribute/Database/Migrations',
             'Quiz/Database/Migrations',
+            'GalleryImage/Database/Migrations',
+            'Bookmark/Database/Migrations',
+            'RelatedEntity/Database/Migrations',
+            'BPMS/Database/Migrations',
+            'AutoAction/Database/Migrations',
+            'CustomStatus/Database/Migrations',
+            'Brand/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));
@@ -82,7 +115,7 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service) {
-            $service->extend('sms', static fn($app) => $app->make(SmsChannel::class));
+            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service) {

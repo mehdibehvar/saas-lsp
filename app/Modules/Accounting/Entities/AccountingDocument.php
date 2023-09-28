@@ -4,12 +4,14 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\DocumentType;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -28,17 +30,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $description1
  * @property string $description2
  *
- * @property \Illuminate\Support\Carbon $paid_at
- * @property \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $paid_at
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read Model $entity
  * @property-read Payment $payment
- * @property-read AccountingRecord $parent
+ * @property-read self $parent
  * @property-read User $user
- * @property-read \Illuminate\Database\Eloquent\Collection $children
- * @property-read \Illuminate\Database\Eloquent\Collection $records
+ * @property-read HasMany $children
+ * @property-read HasMany $records
  */
 class AccountingDocument extends Model
 {
@@ -51,9 +53,50 @@ class AccountingDocument extends Model
 
     protected $dates = ['paid_at'];
 
-    public static function getForSelect()
+    public static function newDocId()
     {
-        return self::query()->select(['doc_id', 'id', 'description1'])->get()->toArray();
+        return rand(10000, 99999);
+    }
+
+    public static function new(
+        CartItem $item, User $user, DocumentType $type,
+        ?string $description1 = null, ?string $description2 = null
+    ): self
+    {
+        $payment = $item->cart->successPayment();
+
+        $document = new self();
+        $document->doc_id = AccountingDocument::newDocId();
+        $document->user_id = $user->id;
+        $document->entity_type = $item->entity->getMorphClass();
+        $document->entity_id = $item->entity->getKey();
+        $document->payment_id = $payment->id;
+        $document->type = $type;
+        $document->paid_at = $payment->verified_at;
+        $document->description1 = $description1;
+        $document->description2 = $description2;
+        $document->save();
+
+        return $document;
+    }
+
+    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, string $entityType = null, int $entityId = null, ?string $description = null)
+    {
+        $record = new AccountingRecord();
+        $record->document_id = $this->id;
+        $record->account_id = $accountId;
+        $record->entity_type = $entityType;
+        $record->entity_id = $entityId;
+        $record->row_order = $this->relations['documentOrder'] ?? 1;
+        $record->creditor_amount = $creditorAmount;
+        $record->debtor_amount = $debtorAmount;
+        $record->description = $description;
+        $record->save();
+
+        $this->relations['documentOrder'] = isset($this->relations['documentOrder'])
+            ? $this->relations['documentOrder'] + 1 : 2;
+
+        return $this;
     }
 
     public function payment(): BelongsTo

@@ -34,17 +34,17 @@ class WebResponse
 
     public static function redirectSuccess(string $toRoute, string $msg = null): RedirectResponse
     {
-        return self::redirect($toRoute, ['success' => $msg], Response::HTTP_OK);
+        return self::redirect($toRoute, ['success' => $msg]);
     }
 
-    public static function redirectFailed(string $toRoute, string $msg = null): RedirectResponse
+    public static function redirectFailed(string $toRoute, string $error = null): RedirectResponse
     {
-        return self::redirect($toRoute, ['error' => $msg], Response::HTTP_UNPROCESSABLE_ENTITY);
+        return self::redirect($toRoute, [], Response::HTTP_UNPROCESSABLE_ENTITY)->withErrors($error);
     }
 
-    public static function redirectForbidden(string $toRoute, string $msg = null): RedirectResponse
+    public static function redirectForbidden(string $toRoute, string $error = null): RedirectResponse
     {
-        return self::redirect($toRoute, ['error' => $msg], Response::HTTP_FORBIDDEN);
+        return self::redirect($toRoute, [], Response::HTTP_FORBIDDEN)->withErrors($error);
     }
 
     public static function download($file, $name = null, array $headers = [], $disposition = 'attachment')

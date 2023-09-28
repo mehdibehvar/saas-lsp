@@ -12,6 +12,11 @@ enum PaymentStatus: int
         return $this == self::PAID;
     }
 
+    public function isUnpaid()
+    {
+        return $this == self::UNPAID;
+    }
+
     public function toPersian()
     {
         return match ($this) {

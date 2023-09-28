@@ -7,11 +7,10 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>مشترک</label>
-            <select name="user_id" class="select2">
-                <option></option>
-                @foreach($users as $user)
-                    <option value="{{ $user['id'] }}" {{ isset($subscription->user_id) && $user['id'] == $subscription->user_id ? 'selected' : '' }}>{{ $user['display_name'].' - '.$user['email'] }}</option>
-                @endforeach
+            <select name="user_id">
+                @isset($subscription)
+                    <option value="{{ $subscription->user_id }}" selected>{{ $subscription->user->display_name }} _ {{ $subscription->user->email }}</option>
+                @endisset
             </select>
         </div>
     </div>
@@ -19,11 +18,10 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>دوره</label>
-            <select name="course_id" class="select2">
-                <option></option>
-                @foreach($courses as $id => $name_fa)
-                    <option value="{{ $id }}" {{ isset($subscription->course_id) && $id == $subscription->course_id ? 'selected' : '' }}>{{ $name_fa }}</option>
-                @endforeach
+            <select name="course_id">
+                @isset($subscription)
+                    <option value="{{ $subscription->course_id }}" selected>{{ $subscription->entity->name_fa }}</option>
+                @endisset
             </select>
         </div>
     </div>
@@ -38,8 +36,8 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="expires_at">تاریخ انقضا</label>
-            <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
-                   value="{{ isset($subscription->expires_at) ? $subscription->expires_at->format('Y-m-d') : '' }}">
+            <input type="text" name="expiration_date" id="expires_at" class="datepicker-end"
+                   value="{{ isset($subscription->expiration_date) ? $subscription->expiration_date->format('Y-m-d') : '' }}">
         </div>
     </div>
 
@@ -48,7 +46,7 @@
             <div class="col-sm-8">
                 <label>
                     <input class="switch" type="checkbox"
-                           name="is_active" {{ isset($lesson) && $lesson->is_active ? 'checked' : '' }}>
+                           name="is_active" {{ !isset($subscription) || $subscription->is_active ? 'checked' : '' }}>
                     وضعیت فعال
                 </label>
             </div>
@@ -60,3 +58,55 @@
         </div>
     </div>
 </form>
+
+@push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('select[name=user_id]').select2({
+                ajax: {
+                    url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('select[name=course_id]').select2({
+                ajax: {
+                    url: '{{ route('hlms.course.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
+@endpush

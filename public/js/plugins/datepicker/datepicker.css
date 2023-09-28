@@ -29,7 +29,7 @@
     position: absolute;
     direction: rtl;
     color: var(--calendar-color) !important;
-    z-index: 99999;
+    z-index: 99999999;
     -moz-box-shadow: var(--calendar-shadow);
     box-shadow: var(--calendar-shadow);
     border-radius: var(--calendar-radius);

@@ -1,7 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content">
-            <div class="scrollable" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')">
+        <div class="content nestable-collapse-toggle">
+            <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title d-flex flex-column justify-content-start">
                         <span>{{$address->user->display_name}}</span>

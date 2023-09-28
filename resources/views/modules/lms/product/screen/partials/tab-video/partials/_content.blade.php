@@ -1,0 +1,45 @@
+<div class="row align-items-center">
+    <div class="col-5">
+        @if(!is_null($item->log) && !is_null($item->log->completed_at))
+            <div class="alert bg-success w-fit">
+                تکمیل شده
+                <i class="si-check-circle d-none d-sm-flex"></i>
+            </div>
+        @else
+            <form method="post" action="{{ route('course.complete-item', [$product->slug, $item->id]) }}"
+                  class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
+                @csrf
+                @method('put')
+
+            </form>
+            <button class="btn-outline-primary sm video-screen-rating-show">
+                تکمیل جلسه
+                <i class="si-check-r d-none d-sm-flex"></i>
+            </button>
+        @endif
+    </div>
+    <div class="col-7 d-flex justify-content-end">
+        @if(!is_null($prevItem))
+            <a href="{{ route('course.item',[$product->slug,$chapter->id,$prevItem->id]) }}"
+               class="btn sm transparent light pe-0 ps-2 ps-sm-4" data-tooltip="{{ $prevItem->title }}">
+                <i class="si-chevron-right-r"></i>
+                جلسه قبل
+            </a>
+        @endif
+        @if(!is_null($nextItem))
+            <a href="{{ route('course.item',[$product->slug,$chapter->id,$nextItem->id]) }}"
+               class="btn sm transparent light ps-0 pe-2 pe-sm-4" data-tooltip="{{ $nextItem->title }}">
+                جلسه بعد
+                <i class="si-chevron-left-r"></i>
+            </a>
+        @endif
+    </div>
+    <div class="col-12 mt-5 mb-2">
+        <h3 class="t-title lg">
+            {{ $item->title }}
+        </h3>
+    </div>
+    <div class="col-12 t-text text-secondary-70">
+        {!! $item->description !!}
+    </div>
+</div>

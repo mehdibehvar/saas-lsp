@@ -1,0 +1,54 @@
+<ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
+    data-tooltip="
+    تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
+    \
+    ایجاد کننده تسک: {{ $task->creator->display_name }}
+    \
+    تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i:s') }}
+    ">
+    <li class="header">
+        <span class="subtitle">{{ $task->state->name_fa }}</span>
+        <span class="badge-{{ $task->priority->toClass() }}-light sm me-auto">{{ $task->priority->toPersian() }}</span>
+    </li>
+</ul>
+<ul class="board-tabs-vertical">
+    <li class="header py-4">
+        <div class="avatar-info xxl">
+            <img class="avatar ms-2" alt="{{ $task->username }}"
+                 src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
+            @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
+            @if($lastFollowup && $lastFollowup->success_probability)
+                <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
+                     style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
+            @endif
+        </div>
+        <span class="title lg d-flex flex-column">
+            <span>{{ $task->username }}</span>
+            <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16 fa-number">{{ $task->mobile }}</a>
+        </span>
+    </li>
+    <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
+        <i class="si-clipboard-text-r"></i>
+        <span class="title">پرونده کاربر</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
+        <i class="si-arrow-swap-r"></i>
+        <span class="title">ارجاع به همکار</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
+        <i class="si-credit-card-r"></i>
+        <span class="title">خریدها و اقدامات کاربر</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'coupons' ? 'active' : '' }}">
+        <i class="si-procent-circle-r"></i>
+        <span class="title">صدور کد تخفیف</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
+        <i class="si-comment-text-r"></i>
+        <span class="title">ارسال پیام</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">
+        <i class="si-edit-3-r"></i>
+        <span class="title">ویرایش تسک</span>
+    </li>
+</ul>

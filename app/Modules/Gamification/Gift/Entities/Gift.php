@@ -48,7 +48,8 @@ class Gift extends Model
         'gift_meta' => 'array',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Gift', 'هدیه');
 	}
 

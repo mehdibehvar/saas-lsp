@@ -30,15 +30,15 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
                 'label' => 'واحد مورد نظر',
                 'input_type' => 'select',
                 'choices' => Unit::query()->pluck('name_fa', 'id')->toArray(),
-                'callback' => function (self $event, array $condition) {
-                    return $condition['unit_id'] == $event->userUnit->unit_id;
+                'callback' => function (self $event, array $conditions) {
+                    return $conditions['unit_id'] == $event->userUnit->unit_id;
                 },
             ],
             'count_unit' => [
                 'label' => 'حداقل تعداد واحد کسب شده',
                 'input_type' => 'number',
-                'callback' => function(self $event, array $condition) {
-                    return Unit::getSumEarnUnits($event->user, $event->userUnit->unit_id) >= $condition['count_unit'];
+                'callback' => function(self $event, array $conditions) {
+                    return Unit::getSumEarnUnits($event->user, $event->userUnit->unit_id) >= $conditions['count_unit'];
                 }
             ]
         ];

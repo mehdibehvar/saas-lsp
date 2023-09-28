@@ -1,15 +1,15 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
-                 alt="{{ $enrollment->user->real_name }}">
+            <img class="avatar lg" src="{{ $enrollment->user?->avatar  }}"
+                 alt="{{ $enrollment->user?->real_name }}">
             <div class="list-col">
-                <span class="title">{{ $enrollment->user->real_name }}</span>
-                <small class="subtitle">{{ $enrollment->user->email }}</small>
+                <span class="title">{{ $enrollment->user?->real_name }}</span>
+                <small class="subtitle">{{ $enrollment->user?->email }}</small>
             </div>
             <div class="list-col">
                 <span class="title">موبایل</span>
-                <small class="subtitle">{{ $enrollment->user->mobile }}</small>
+                <small class="subtitle">{{ $enrollment->user?->mobile }}</small>
             </div>
             <div class="separator"></div>
             <div class="list-col">
@@ -26,6 +26,9 @@
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
            class="row-icon btn-circle sm si-user-arrow-right"
            title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
+        <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
+           class="row-icon btn-circle sm si-activity"
+           title="گزارش عملکرد {{ $enrollment->user->real_name }}"></a>
         <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
         <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content"></span>
     </div>

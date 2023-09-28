@@ -5,10 +5,10 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration{
+return new class extends Migration {
     public function up()
     {
-        Schema::create('carts', function (Blueprint $table) {
+        Schema::create('salesflow_carts', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('user_id');
@@ -19,7 +19,7 @@ return new class extends Migration{
 
             $table->unsignedBigInteger('coupon_id')->nullable();
             $table->foreign('coupon_id')
-                ->on('coupons')
+                ->on('salesflow_coupons')
                 ->references('id')
                 ->nullOnDelete();
 
@@ -38,6 +38,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('carts');
+        Schema::dropIfExists('salesflow_carts');
     }
 };

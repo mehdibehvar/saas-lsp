@@ -24,7 +24,7 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItemsAsFlat($product);
+        $allItems = $this->getAllItemsAsFlat($product, [], false, ['attachments']);
         $assessment = $this->getAssessment($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
@@ -323,7 +323,8 @@ class ProductEditorController extends Controller
     {
         $productItemsFiler = new ProductItemsFilter();
 
-        $chapters = $productItemsFiler->search($request->get('s'))
+        $chapters = $productItemsFiler
+            ->searchWithoutRelation($request->get('s'))
             ->cloneQuery()
             ->where('type', ProductItemType::Chapter)
             ->where('product_id', '!=', $product->id)
@@ -447,32 +448,49 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product): array
+    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = [], $withStats = true): array
     {
-        $stats = [
-            'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
-            'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
-            'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
-            'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
-            'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
-            'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
-        ];
+        $stats = [];
+        if ($withStats) {
+            $stats = [
+                'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
+                'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
+                'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
+                'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
+                'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
+                'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
+            ];
+        }
+
+        $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
 
         $items = $product
             ->items()
-            ->with('attachments')
-            ->whereIn('type', [
-                ProductItemType::Chapter,
-                ProductItemType::Heading,
-                ProductItemType::Contest,
-                ProductItemType::Assessment])
-            ->orderBy('order')
-            ->get()
-            ->each(function ($item) use ($stats) {
-                if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+            ->with($with)
+            ->whereIn('type', $defaultType)
+            ->orderBy('order');
 
-                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) use ($stats) {
-                        $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+        if ($justPublished) {
+            $items = $items->whereNotNull('published_at')->get();
+        } else {
+            $items = $items->get();
+        }
+
+
+        $items = $items->each(function ($item) use ($justPublished, $with) {
+            if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+                $items = $item->items()->with($with)->orderBy('order');
+                if ($justPublished) {
+                    $items = $items->whereNotNull('published_at')->get();
+                } else {
+                    $items = $items->get();
+                }
+
+                $item->items = $items->each(function ($item) use ($with) {
+                    $item->chapter_url = $item->chapter_url;
+                    $item->item_url = $item->item_url;
+                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
+                    if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
                         foreach ($attachments as $attachment) {
@@ -484,10 +502,11 @@ class ProductEditorController extends Controller
                                 $attachmentsCount[$attachment->type->name] = 1;
                         }
                         $item->attachments_count = $attachmentsCount;
+                    }
 
-                    })->toArray();
-                }
-            })->toArray();
+                })->toArray();
+            }
+        })->toArray();
 
         return [
             'stats' => $stats,
@@ -539,7 +558,7 @@ class ProductEditorController extends Controller
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
         return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
-            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
             $attachments = $item->attachments;
             $attachmentsCount = [];
             foreach ($attachments as $attachment) {

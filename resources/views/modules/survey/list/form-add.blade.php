@@ -19,41 +19,8 @@
                         <div class="row flex-column">
 
                             <div class="row align-items-center">
-                                @if(request('type') == \App\Modules\Survey\Enums\SurveyType::Quiz->toEnglish())
-                                    <div class="col-xl-4">
-                                        <div class="input-group">
-                                            <label>درصد قبولی</label>
-                                            <input type="number" name="quiz_success_percent">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-5">
-                                        <div class="input-group">
-                                            <label>حداکثر زمان پاسخدهی</label>
-                                            <input type="number" name="max_answer_time">
-                                            <label class="min-w-fit">دقیقه</label>
-                                        </div>
-                                    </div>
-                                @elseif(request('type') == \App\Modules\Survey\Enums\SurveyType::SmartForm->toEnglish())
-                                    <div class="col-xl-4">
-                                        <div class="input-group">
-                                            <label>تعداد پیشنهادات</label>
-                                            <input type="number" name="max_recommendations">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-5">
-                                        <div class="input-group">
-                                            <label>تاخیر در نمایش کاندیدا</label>
-                                            <input type="number" name="delay_show_candidate">
-                                            <label class="min-w-fit">ساعت</label>
-                                        </div>
-                                    </div>
-                                @endif
-
                                 <input type="hidden" name="type"
                                        value="{{\App\Modules\Survey\Enums\SurveyType::getQueryString(request('type'))}}">
-                                <div class="col-12">
-                                    <div class="line-separator first empty"></div>
-                                </div>
                                 <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>عنوان</label>
@@ -76,7 +43,8 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-                                            <select name="candidates[]" class="select-js-candidate">
+                                            <select name="candidates[]" multiple class="select2">
+                                                <option></option>
                                                 @foreach($candidates as $candidate)
                                                     <option
                                                         value="{{ $candidate->id }}">{{$candidate->title}}</option>
@@ -85,18 +53,28 @@
                                         </div>
                                     </div>
                                 @endisset
-                                <div class="col-lg-6">
-                                    <div class="input-group">
-                                        <label>نحوه نمایش</label>
-                                        <select name="show_type">
-                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
-                                                <option
-                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
-                                            @endforeach
-                                        </select>
+                                @if(request('type') == \App\Modules\Survey\Enums\SurveyType::Quiz->toEnglish())
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>درصد قبولی آزمون</label>
+                                            <input type="number" name="quiz_success_percent">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-lg-6">
+<!--                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>حداکثر زمان پاسخدهی (دقیقه)</label>
+                                            <input type="number" name="max_answer_time">
+                                        </div>
+                                    </div>-->
+                                @elseif(request('type') == \App\Modules\Survey\Enums\SurveyType::SmartForm->toEnglish())
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>تعداد پیشنهادات</label>
+                                            <input type="number" name="max_recommendations">
+                                        </div>
+                                    </div>
+                                @endif
+                                <div class="col-lg-12">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
                                         <input type="text" name="banner" id="banner_file" class="ltr">
@@ -104,14 +82,18 @@
                                            target="_blank"></a>
                                     </div>
                                 </div>
-                                <div class="col-lg-6">
+                                <div class="col-lg-12">
                                     <div class="input-group">
-                                        <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" class="select-js-candidate" multiple>
-                                            @foreach($roles as $role)
-                                                <option value="{{ $role->name_en }}">{{ $role->name_en }}</option>
-                                            @endforeach
-                                        </select>
+                                        <label>فعال در بازه زمانی</label>
+                                        <input type="text" name="starts_at" class="datepicker-start ltr">
+                                        <label class="min-w-fit">تا</label>
+                                        <input type="text" name="ends_at" class="datepicker-end ltr">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>تاخیر در نمایش (دقیقه)</label>
+                                        <input type="number" name="result_display_delay">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
@@ -127,12 +109,55 @@
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label>فعال در بازه زمانی</label>
-                                        <input type="text" name="starts_at" class="datepicker ltr">
-                                        <label class="min-w-fit">تا</label>
-                                        <input type="text" name="ends_at" class="datepicker ltr">
+                                        <label>نحوه نمایش</label>
+                                        <select name="show_type">
+                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
+                                                <option
+                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
+                                <div class="col-lg-12">
+                                    <div class="input-group">
+                                        <label>فعال برای نقش های خاص</label>
+                                        <select name="allowed_roles[]" id="" class="select2" multiple>
+                                            <option></option>
+                                            @foreach($roles as $role)
+                                                <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="required_login" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="required_login">
+                                        لاگین کاربر ضروری است
+                                    </label>
+                                </div>
+                                <div class="col-lg-4 col-12">
+                                    <label>
+                                        <input type="hidden" name="is_one_time_submission" value="0"/>
+                                        <input class="switch" type="checkbox"
+                                               value="1"
+                                               name="is_one_time_submission" checked>
+                                        فقط یکبار پاسخدهی به ازای هر کاربر
+                                    </label>
+                                </div>
+                                @if(request('type') == \App\Modules\Survey\Enums\SurveyType::Quiz->toEnglish())
+                                    <div class="col-lg-4 col-12">
+                                        <label>
+                                            <input type="hidden" name="auto_correct" value="0"/>
+                                            <input class="switch" type="checkbox"
+                                                   value="1"
+                                                   name="auto_correct">
+                                            تصحیح خودکار
+                                        </label>
+                                    </div>
+                                @endif
                             </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-12 mt-4">
@@ -148,12 +173,5 @@
 @endsection
 @section('footer')
     @include('Script::ckeditor-mini')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-    <script>
-        $('.select-js-candidate').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

@@ -18,13 +18,13 @@ class CreateOrUpdateAttachmentValidator extends EntityValidator
             'url' => 'nullable|string',
             'size' => 'nullable|string',
             'duration' => 'nullable|numeric',
-            'type' => 'required|numeric',
+            'type' => 'required',
         ];
     }
 
     public function hasCustomError(): bool
     {
-        if (!in_array($this->requestData['type'], [
+        /*if (!in_array($this->requestData['type'], [
             AttachmentType::MAIN_VIDEO->value,
             AttachmentType::VOICE->value,
             AttachmentType::ATTACHMENT->value,
@@ -33,7 +33,7 @@ class CreateOrUpdateAttachmentValidator extends EntityValidator
             $this->setError('نوع پیوست نادرست است');
 
             return true;
-        }
+        }*/
 
         return false;
     }

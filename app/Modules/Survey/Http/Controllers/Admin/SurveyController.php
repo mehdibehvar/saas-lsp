@@ -5,6 +5,7 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 use App\Core\Access\Facades\AccessService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\Survey\DTOs\Admin\CreateSurveyDTO;
 use App\Modules\Survey\DTOs\Admin\UpdateSurveyDTO;
 use App\Modules\Survey\Entities\Candidate;
@@ -43,7 +44,7 @@ class SurveyController extends Controller
             || !in_array($request->get('type'), SurveyType::list()))
             abort(404);
 
-        $roles = AccessService::roles();
+        $roles = Position::select(['id', 'name_fa', 'name_en'])->get();
         if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
             $candidates = Candidate::all();
         }
@@ -67,7 +68,7 @@ class SurveyController extends Controller
 
     public function edit(Survey $survey)
     {
-        $roles = AccessService::roles();
+        $roles = Position::select(['id', 'name_fa', 'name_en'])->get();
         $surveyItemType = SurveyItemType::englishList();
         if ($survey->type === SurveyType::SmartForm->value) {
             $candidates = Candidate::all();
@@ -130,6 +131,15 @@ class SurveyController extends Controller
         }
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+    }
+
+    public function builder(Survey $survey)
+    {
+        $surveyItemType = SurveyItemType::englishList();
+        if ($survey->type === SurveyType::SmartForm->value) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::view('modules.survey.builder.index', get_defined_vars());
     }
 
 }

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -22,13 +23,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $description
  * @property boolean $is_active
  *
- * @property \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * relations
- * @property \Illuminate\Database\Eloquent\Collection $topics
  * @property self $parent
+ * @property HasMany|Topic[] $topics
+ * @property HasMany|self[] $children
  */
 class Community extends Model
 {
@@ -43,6 +45,11 @@ class Community extends Model
     protected static function newFactory()
     {
         return CommunityFactory::new();
+    }
+
+    public static function findBySlug(string $slug): ?Community
+    {
+        return self::where('slug', $slug)->first();
     }
 
     public static function getForSelect($justActive = true): array

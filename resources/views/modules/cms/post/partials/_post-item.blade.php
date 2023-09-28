@@ -1,17 +1,17 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
-        <input type="checkbox" name="" class="ms-4">
+        <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>
         <div class="list-col flex-grow-1">
             <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
                 <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">حذف برای همیشه</a>
                 @else
                     <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">افزودن به زباله‌دان</a>
                 @endif
                 <a href="#">پیش‌نمایش</a>
@@ -33,7 +33,7 @@
         </div>
         <div class="list-col xs align-items-center">
             @if($post->totalComments != '۰')
-                <a href="{{ route('core.comment.list', ['et' => 'post', 'ei' => $post->id]) }}"
+                <a href="{{ route('core.comment.list', ['et' => 'cms_posts', 'ei' => $post->id]) }}"
                    class="badge-message" target="_blank">{{ $post->totalComments }}</a>
             @else
                 -

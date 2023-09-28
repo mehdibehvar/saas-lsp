@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -15,10 +16,10 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\Support\Database\Factories\TopicFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
+use RuntimeException;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 /**
  * @property-read int $id
@@ -27,6 +28,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property TopicSection $section
  * @property boolean $hide_in_community
  * @property string $title
+ * @property string $slug
  * @property string $content
  * @property string $entity_type
  * @property int $entity_id
@@ -34,7 +36,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property int|null $second
  * @property int $views
  * @property int $likes
- * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
+ * @property LikesLogObject $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -52,7 +54,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property Reply[]|\Illuminate\Database\Eloquent\Collection $replies
+ * @property Reply[]|HasMany $replies
  * @property User $creator
  * @property Community $community
  * @property User|null $latestReplier
@@ -60,8 +62,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  */
 class Topic extends Model implements HasAttachmentContract
 {
-    use SoftDeletes, HasAttachment, HasFactory;
-    use EntityHasMetadataTrait;
+    use SoftDeletes, HasAttachment, HasFactory, Sluggable;
 
     protected $table = 'support_topics';
 
@@ -79,14 +80,18 @@ class Topic extends Model implements HasAttachmentContract
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
 
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Topic', 'مبحث');
-	}
-
     protected static function newFactory()
     {
         return TopicFactory::new();
+    }
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'title'
+            ]
+        ];
     }
 
     public function replies(): HasMany
@@ -94,9 +99,12 @@ class Topic extends Model implements HasAttachmentContract
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function getRepliesCountAttribute()
+    public function getUriAttribute()
     {
-        return $this->replies->count();
+        $uri = '';
+        $firstCommunity = $this->community;
+        $uri .= sprintf("/%s/", $firstCommunity?->slug);
+        return $uri . $this->attributes['slug'] . '-' . $this->id;
     }
 
     public function creator(): BelongsTo
@@ -119,10 +127,14 @@ class Topic extends Model implements HasAttachmentContract
         return $this->belongsTo(User::class, 'last_replied_by');
     }
 
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by');
+    }
+
     public function markAsReplied(Reply $reply): self
     {
         $this->status = $reply->replier->is($this->creator) ? TopicStatus::OWNER_REPLIED : TopicStatus::OTHERS_REPLIED;
-        $this->updated_at = $reply->replied_at;
         if (is_null($this->first_replied_by) && $this->creator->isNot($reply->replier)) {
             $this->first_replied_by = $reply->replier_id;
             $this->first_replied_at = $reply->replied_at;
@@ -167,8 +179,8 @@ class Topic extends Model implements HasAttachmentContract
 
     public function resolve($reply): self
     {
-        if(TopicStatus::CLOSED === $this->status){
-            throw new \RuntimeException('Closed topic can not be resolved!');
+        if (TopicStatus::CLOSED === $this->status) {
+            throw new RuntimeException('تاپیک مورد نظر شما بسته شده است.');
         }
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();

@@ -19,7 +19,7 @@ class CartItemFactory extends Factory
         return [
             'cart_id' => $cart->getKey(),
             'coupon_id' => null,
-            'entity_type' => Product::class,
+            'entity_type' => 'lms_products',
             'entity_id' => $entity->getKey(),
             'price' => $entity->price,
             'quantity' => $quantity = rand(1, 5),

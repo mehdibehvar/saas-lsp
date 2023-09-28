@@ -52,10 +52,8 @@ class CommentFilter extends EntityFilter
 
     public function byEntityType(string $entityType = null): static
     {
-        if (!is_null($entityType)) {
-            $entityType = ucfirst($entityType);
+        if (!is_null($entityType))
             $this->query->where('entity_type', 'LIKE', "%$entityType");
-        }
         return $this;
     }
 

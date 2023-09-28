@@ -48,10 +48,4 @@
     </div>
 @endsection
 @section('footer')
-    <script>
-        $('.select-js-filter').magicSuggest({
-            placeholder: 'فیلتر دوره',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

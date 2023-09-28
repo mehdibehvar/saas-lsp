@@ -16,9 +16,10 @@
                 @foreach($employees as $employee)
                     @relativeInclude('partials._employees-item')
                 @endforeach
+
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{--@include('Component::pagination')--}}
+                        {{ $employees->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>
@@ -28,111 +29,82 @@
 @section('modals')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
+    @include('Script::apexcharts')
     <script>
-        $('.select-js-course-header').magicSuggest({
-            placeholder: 'دوره‌ها...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-subscription-header').magicSuggest({
-            placeholder: 'نوع ثبت‌نام...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-certificate-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-index').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
-    @include('Script::chartjs')
-    <script>
-        var ctx = $("#canvas");
-        var data = {
-            labels: ["مدیریت", "مهارت سخت", "مهارت نرم", "شخصیت"],
-            datasets: [
-                {
-                    label: "شایستگی کارمند",
-                    backgroundColor: "rgba(252,161,32,.5)",
-                    pointBackgroundColor: "#FCA120",
-                    data: [66, 90, 100, 79],
-                },
-                {
-                    label: "مدل شایستگی",
-                    backgroundColor: "rgba(18,115,235,.5)",
-                    pointBackgroundColor: "#1273EB",
-                    data: [95, 77, 89, 100]
-                }
-            ]
-        };
-        var options = {
-            responsive: true,
-            title: {
-                display: true,
-                fontColor: '#999',
-                fontStyle: 'regular',
-                fullWidth: false,
-                text: 'CHART TITLE'
-            },
-            scales: {
-                r: {
-                    pointLabels: {
-                        font: {
-                            family: "'iransansxv', tahoma",
-                            size: 16,
-                            weight: 600
-                        },
-                        padding: 10
+        $(document).ready(function ($) {
+
+            var radar_multiple_series_options = {
+                series: [{
+                    name: 'مدل شایستگی',
+                    data: [80, 50, 30, 40],
+                }, {
+                    name: 'شایستگی کارمند',
+                    data: [20, 30, 40, 80],
+                }],
+                chart: {
+                    fontFamily: 'var(--base-font-family)',
+                    height: 400,
+                    type: 'radar',
+                    toolbar: {
+                        show: false,
+                    },
+                    dropShadow: {
+                        enabled: true,
+                        blur: 1,
+                        left: 1,
+                        top: 1
                     }
                 },
-                ticks: {
+                stroke: {
+                    width: 2
+                },
+                fill: {
+                    opacity: 0.1
+                },
+                xaxis: {
+                    categories: ['مدیریت', 'مهارت سخت', 'مهارت نرم', 'شخصیت'],
+                    tickPlacement: 'between',
+                    position: 'left',
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: ["var(--secondary)", "var(--secondary)", "var(--secondary)", "var(--secondary)"],
+                            fontSize: "16px",
+                            fontWeight: 700,
+                            cssClass: 'apexcharts-radar-xaxis-label',
+                        },
+                    },
+                },
+                yaxis: {
                     min: 0,
                     max: 100,
-                    stepSize: 10,
-                    display: false,
-                    font: {
-                        family: "'iransansxv', tahoma",
-                        size: 14,
-                        weight: 600
-                    },
-                }
-            },
-            plugins: {
+                    opposite: true,
+                    tickAmount: 5,
+
+                },
                 legend: {
-                    labels: {
-                        font: {
-                            family: "'iransansxv', tahoma",
-                            size: 14
-                        },
-                        boxHeight: 25,
-                        boxWidth: 25,
-                        padding: 20,
+                    show: true,
+                    position: 'bottom',
+                    horizontalAlign: 'center',
+                    fontSize: '14px',
+                    markers: {
+                        width: 12,
+                        height: 12,
+                        strokeWidth: 0,
+                        strokeColor: '#fff',
+                        fillColors: undefined,
+                        radius: 12,
+                        offsetX: 8,
+                        offsetY: 0
+                    },
+                    itemMargin: {
+                        horizontal: 16,
+                        vertical: 14
                     }
-                }
-            }
-        };
-        var myRadarChart = new Chart($("#canvas"), {
-            type: 'radar',
-            data: data,
-            options: options
+                },
+            };
+            var radar_multiple_series = new ApexCharts(document.querySelector("#radar_multiple_series"), radar_multiple_series_options);
+            radar_multiple_series.render();
         });
     </script>
 @endsection

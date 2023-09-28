@@ -54,7 +54,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware('web')
             ->namespace($this->productNamesapce)
-        ->group(module_path('LMS', 'Product/Routes/web.php'));
+            ->group(module_path('LMS', 'Product/Routes/web.php'));
 
         Route::middleware('web')
             ->namespace($this->assessmentNamespace)
@@ -86,34 +86,39 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
+        Route::prefix('api/v1')
             ->middleware('api')
             ->namespace($this->productNamesapce)
-            ->group(module_path('LMS', 'Product/Routes/api/v1.php'));
+            ->group(module_path('LMS', 'Product/Routes/api/v1/product.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Product/Routes/api/v1/career_path.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->assessmentNamespace)
             ->group(module_path('LMS', 'Assessment/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->enrollmentNamespace)
             ->group(module_path('LMS', 'Enrollment/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->facultyNamespace)
             ->group(module_path('LMS', 'Faculty/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->productNamesapce)
+            ->namespace($this->qcNamespace)
             ->group(module_path('LMS', 'QC/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->sharedNamespace)
-            ->group(module_path('LMS', 'Shared/Routes/api.php'));
+            ->group(module_path('LMS', 'Shared/Routes/web.php'));
     }
 }

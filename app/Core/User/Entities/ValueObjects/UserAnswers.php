@@ -2,8 +2,7 @@
 
 namespace App\Core\User\Entities\ValueObjects;
 
-use App\Core\Persona\Entities\UserQuestion;
-
+// TODO: fix UserAnswers to persona question
 class UserAnswers
 {
     public function __construct(

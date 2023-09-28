@@ -29,6 +29,8 @@ class Theme extends Model
 {
     use SoftDeletes, HasFactory;
 
+    protected $table = 'core_themes';
+
     protected $guarded = 'id';
 
     protected $casts = [

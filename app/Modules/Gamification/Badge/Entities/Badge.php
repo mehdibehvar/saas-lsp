@@ -2,12 +2,14 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -23,8 +25,8 @@ use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
  * @property json $assignment_conditions
  * @property json $payload
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class Badge extends Model
 {
@@ -41,12 +43,26 @@ class Badge extends Model
         'assignment_conditions' => 'array',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Badge', 'نشان');
-	}
-
     protected static function newFactory()
     {
         return BadgeFactory::new();
     }
+
+    public function metadata(): EntityMetadata
+    {
+        return new EntityMetadata('Badge', 'نشان');
+	}
+
+    public function getAssignmentConditionsPositions(): array
+    {
+        $positions = $this->assignment_conditions['positions'] ?? [];
+        if (count($positions) <= 0) {
+            return [];
+        }
+
+        return Position::query()
+            ->whereIn('name_en', $positions)
+            ->get(['name_en', 'name_fa', 'id'])->toArray();
+    }
+
 }

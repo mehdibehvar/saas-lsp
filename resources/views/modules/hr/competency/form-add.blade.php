@@ -31,7 +31,8 @@
                             <div class="col-12">
                                 <div class="input-group">
                                     <label>نوع</label>
-                                    <select name="type" class="select-js-type">
+                                    <select name="type" class="select2">
+                                        <option></option>
                                         <option value="personality">شخصیت</option>
                                         <option value="soft_skill">مهارت نرم</option>
                                         <option value="hard_skill">مهارت سخت</option>
@@ -57,19 +58,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-manger_id').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-color').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-icon').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
 @endsection

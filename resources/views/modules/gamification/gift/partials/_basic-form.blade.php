@@ -12,7 +12,7 @@
                     <div class="input-group">
                         <label style="min-width:60px">نوع</label>
                         <select name="gift_type" id="gift_type" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#basicForm"
-                                data-ajax='{"route":"{{ route('gamification.gift.updateForm', ['gift' => $gift->id ?? null]) }}","_token":"{{ csrf_token() }}"}'>
+                                data-ajax='{"route":"{{ route('gamification.gift.updateForm', ['gift' => $gift->id ?? null]) }}"}'>
                             <option value="">انتخاب کنید ...</option>
                             @foreach(\App\Modules\Gamification\Gift\Enums\GiftType::cases() as $case)
                                 @php($type = $type ?? ($gift->gift_type->value ?? null) )

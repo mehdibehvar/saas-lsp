@@ -53,13 +53,31 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>
-        $('.select-js').magicSuggest({
-            placeholder: 'انتخاب کنید',
-            cls: 'select-js w-100',
-            single: true
+        $(document).ready(function () {
+            $('#applicable_products, #must_have_products').select2({
+                ajax: {
+                    url: '{{ route('getAvailableForPurchase') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.table + ',' + item.id,
+                                text: item.table_fa + ' > ' + item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
         });
     </script>
 @endsection

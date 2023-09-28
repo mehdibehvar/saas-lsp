@@ -5,12 +5,17 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -22,17 +27,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $ip
  * @property CartStatus $status
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
- * @property User $user
- * @property Coupon $coupon
- * @property HasMany $items
- * @property HasMany $payments
+ * @property-read User $user
+ * @property-read Coupon $coupon
+ * @property-read Collection|CartItem[] $items
+ * @property-read HasMany $payments
  */
 class Cart extends Model
 {
     use HasFactory, SoftDeletes;
+
+    protected $table = 'salesflow_carts';
 
     protected $guarded = ['id'];
 
@@ -45,12 +52,97 @@ class Cart extends Model
         return CartFactory::new();
     }
 
+    public static function init(User $user, $ip): self
+    {
+        $cart = self::query()
+            ->where('user_id', '=', $user->id)
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
+            ->first();
+
+        if (!$cart) {
+            $cart = new self;
+            $cart->user_id = $user->id;
+            $cart->ip = $ip;
+            $cart->status = CartStatus::DRAFT;
+            $cart->save();
+        }
+
+        return $cart;
+    }
+
     public function findItem(Model $entity): ?CartItem
     {
         return $this->items()
-            ->where('entity_type', '=', get_class($entity))
+            ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->id)
             ->first();
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function pending()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PENDING;
+
+        return $this;
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function paid()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PAID;
+
+        return $this;
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function failed()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBeFailed();
+        }
+
+        $this->status = CartStatus::FAILED;
+
+        return $this;
+    }
+
+    public function getAllCoupons(): array
+    {
+        $this->loadMissing(['items', 'items.coupon']);
+        $coupons = [$this->coupon];
+        foreach ($this->items as $item) {
+            /* @var CartItem $item */
+            $coupons[] = $item->coupon;
+        }
+
+        return array_filter($coupons);
+    }
+
+    public function hasInactiveCoupon(): bool
+    {
+        /* @var Coupon[] $coupons */
+        $coupons = $this->getAllCoupons();
+        foreach ($coupons as $coupon) {
+            if (!$coupon->isActive()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function user(): BelongsTo
@@ -73,6 +165,13 @@ class Cart extends Model
         return $this->hasMany(Payment::class, 'cart_id');
     }
 
+    public function successPayment(): Payment
+    {
+        return $this->payments
+            ->where('status', '=', PaymentStatus::PAID)
+            ->first();
+    }
+
     public function calculateTotalPrice()
     {
         return $this->items->sum(function ($item) {
@@ -82,8 +181,18 @@ class Cart extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        return $this->items->sum(function ($item) {
+        $finalItemsPrice = $this->items->sum(function ($item) {
             return $item->quantity * $item->final_price;
         });
+
+        if (!$this->coupon) {
+            return $finalItemsPrice;
+        }
+
+        if ($this->coupon->type == CouponType::PERCENT) {
+            return floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100));
+        }
+
+        return $finalItemsPrice - $this->coupon->value;
     }
 }

@@ -12,7 +12,7 @@ class UpdatePostDTO
     private string $slug;
     private string $content;
     private PostType|string $type;
-    private array $categories;
+    private string $categories;
     private array $tags;
     private string $mainCategory;
     private PostStatus $status;

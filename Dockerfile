@@ -39,30 +39,5 @@ RUN docker-php-ext-install pdo_mysql mbstring zip exif pcntl \
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Add user for Laravel application
-RUN groupadd -g 1000 www \
-    && useradd -u 1000 -ms /bin/bash -g www www
-
-# Copy application files
-COPY . ./
-
-# Set permissions
-RUN chown -R www:www /var/www \
-    && chmod -R 755 /var/www \
-    && chmod -R 777 storage bootstrap/cache
-
-# Change current user to www
-USER www
-
-# Run yarn install and build
-
-
-# Copy entrypoint script
-COPY ./entrypoint.sh /
-
-# Expose port 9000 and start PHP-FPM server
-EXPOSE 9000
+# Start php-fpm server
 CMD ["php-fpm"]
-
-# Set entrypoint script
-ENTRYPOINT ["/entrypoint.sh"]

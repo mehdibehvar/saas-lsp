@@ -5,3 +5,11 @@
     margin: 0 3px 3px 0;
   }
 }
+.sticky-action{
+    left: calc(var(--base-gutter) * 3);
+    bottom: calc(var(--base-gutter) * 3);
+    .action-content{
+        left: 24px;
+        bottom: 24px;
+    }
+}

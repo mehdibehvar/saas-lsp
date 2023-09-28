@@ -2,11 +2,13 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -17,14 +19,18 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollGiftsValidator;
+use App\Modules\LMS\Enrollment\Validators\ImportEnrollmentsValidator;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use League\Csv\Exception;
+use League\Csv\UnavailableStream;
 
 class EnrollmentController extends Controller
 {
@@ -37,6 +43,7 @@ class EnrollmentController extends Controller
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->type($request->get('type'))
+            ->orderBy('id', 'desc')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = Product::query()->select(['id', 'title'])->get()->map(function ($item) {
@@ -46,9 +53,8 @@ class EnrollmentController extends Controller
         $onSaleProducts = Product::getOnSaleProducts();
         $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
         $enrollmentTypes = EnrollmentType::persianList();
-        $users = User::all();
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'onSaleProductsAndChapter'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'onSaleProductsAndChapter'));
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)
@@ -73,7 +79,7 @@ class EnrollmentController extends Controller
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
         if (Enrollment::exists($newUser->id, $enrollment->entity_id)) {
-            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->product->title));
+            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->entity->title));
         }
 
         $updatedEnrollment = Enrollment::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
@@ -86,7 +92,7 @@ class EnrollmentController extends Controller
     public function mine(Request $request)
     {
         $user = UserService::user();
-        $enrollments = Enrollment::with('product', 'invoices')
+        $enrollments = Enrollment::with('entity', 'invoices')
             ->where('user_id', $user->id)
             ->where('refunded_at', null)
             ->get();
@@ -105,9 +111,9 @@ class EnrollmentController extends Controller
     {
         $enrollFreelyValidator = EnrollFreelyValidator::validateOrFail($request->all());
 
-        $user = User::find($enrollFreelyValidator->get('user_id')[0]);
+        $user = User::find($enrollFreelyValidator->get('user_id'));
 
-        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, $enrollFreelyValidator->get('pay_amount'));
+        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, ($enrollFreelyValidator->get('pay_amount') ?? 0));
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
 
@@ -125,7 +131,11 @@ class EnrollmentController extends Controller
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
-        $enrollments = Enrollment::where('entity_id', $enrollGiftsValidator->get('src_product_id'))->where('entity_type', Product::class)->whereNull('refunded_at')->get();
+        $enrollments = Enrollment::query()
+            ->where('entity_id', $enrollGiftsValidator->get('src_product_id'))
+            ->where('entity_type', 'lms_products')
+            ->whereNull('refunded_at')
+            ->get();
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
@@ -174,7 +184,7 @@ class EnrollmentController extends Controller
         $courseName = Product::find($addCertificationValidator->get('product_id')[0])->title;
 
         Certification::create([
-            'user_id' => $addCertificationValidator->get('user_id')[0],
+            'user_id' => $addCertificationValidator->get('user_id'),
             'username' => $addCertificationValidator->get('fullname'),
             'course_name' => $courseName,
             'grade' => $grade ?? 'B',
@@ -185,7 +195,7 @@ class EnrollmentController extends Controller
 
         $link = "https://7Learn.com/crt?h=$hash";
 
-        $user = User::find($addCertificationValidator->get('user_id')[0]);
+        $user = User::find($addCertificationValidator->get('user_id'));
 
         return JsonResponse::success(sprintf("آدرس گواهی صادر شده: %s", $link));
     }
@@ -203,5 +213,33 @@ class EnrollmentController extends Controller
         }
 
         return JsonResponse::success('انصراف ثبت شد');
+    }
+
+    public function importFrom()
+    {
+        return WebResponse::view('modules.lms.enrollment.import-form');
+    }
+
+    /**
+     * @throws UnavailableStream
+     * @throws Exception
+     * @throws ValidateException
+     */
+    public function import(Request $request)
+    {
+        $request->validate(['file' => 'required|mimes:csv']);
+        $enrollmentService = ImportEnrollmentService::make($request->all());
+        ImportEnrollmentsValidator::validateOrFail([
+            'enrollments' => $enrollmentService->getEnrollmentsData()
+        ]);
+        $enrollments = $enrollmentService->getCreationData();
+        foreach ($enrollments as $enr)
+            try {
+                $newEnrollments[] = Enrollment::direct($enr['entity'], $enr['user'], $enr['type'], $enr['price'], $enr['isFree'], $enr['paidAt'])->save();
+            } catch (EnrollmentApplicationException $e) {
+                $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
+            }
+        !isset($errors) ?: throw new ValidateException($errors);
+        return WebResponse::view('modules.lms.enrollment.import-form', ['newEnrollments' => $newEnrollments ?? []]);
     }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('shortlinks', function (Blueprint $table) {
+        Schema::create('core_shortlinks', function (Blueprint $table) {
             $table->string('id', 32)->primary();
             $table->unsignedBigInteger('zaya_id')->unique();
             $table->string('url', 512);
@@ -41,6 +41,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('shortlinks');
+        Schema::dropIfExists('core_shortlinks');
     }
 };

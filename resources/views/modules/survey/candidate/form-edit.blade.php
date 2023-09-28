@@ -5,19 +5,13 @@
         <v-candidate-form action-form="update"
                           :users='@json($users)'
                           :candidate='@json($candidate)'
+                          :candidate-type='@json($candidateType)'
+                          :selected-entity='@json($selectedEntity)'
         ></v-candidate-form>
     </div>
 @endsection
 @section('footer')
     @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-    <script>
-
-        $('.select-js-add-voice').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
     @include("Script::vitejs")
 @endsection

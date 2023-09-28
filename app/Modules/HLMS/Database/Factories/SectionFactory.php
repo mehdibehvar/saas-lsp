@@ -19,7 +19,7 @@ class SectionFactory extends Factory
             'order' => rand(1,5),
             'name_en' => $this->faker->realText(rand(20, 40)),
             'name_fa' => $fakerFa->realText(rand(35, 50)),
-            'content' => $fakerFa->realText(rand(500, 750)),
+            'content' => $fakerFa->realText(rand(150, 200)),
             'video' => null,
             'is_active' => 1,
         ];

@@ -234,6 +234,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
 @endsection
 

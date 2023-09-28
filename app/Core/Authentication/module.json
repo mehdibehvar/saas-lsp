@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"Authentication","alias":"authentication","slug":"authentication","name_en":"Authentication","name_fa":"","namespace":"App\\Core\\Authentication","icon_class":"","route_name":"","is_active":1,"entities":{"TemporaryCode":{"name_en":"TemporaryCode","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

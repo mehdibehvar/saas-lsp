@@ -7,12 +7,12 @@ use Illuminate\Database\Migrations\Migration;
 return new class extends Migration{
     public function up()
     {
-        Schema::create('organization_resources', function (Blueprint $table) {
+        Schema::create('org_organization_resources', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('organization_id');
             $table->foreign('organization_id')
-                ->on('organizations')
+                ->on('org_organizations')
                 ->references('id')
                 ->cascadeOnDelete();
 
@@ -21,7 +21,7 @@ return new class extends Migration{
             $table->index([
                               'entity_type',
                               'entity_id',
-                          ], 'organization_resources_entity_type_entity_id_index');
+                          ], 'org_organization_resources_entity_type_entity_id_index');
 
             $table->json('payload')->nullable();
 
@@ -32,6 +32,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('organization_resources');
+        Schema::dropIfExists('org_organization_resources');
     }
 };

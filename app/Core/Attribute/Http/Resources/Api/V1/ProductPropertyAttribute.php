@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Core\Attribute\Http\Resources\Api\V1;
+
+use App\Core\Attribute\Entities\AttributeValue;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ProductPropertyAttribute extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param \Illuminate\Http\Request
+     *
+     * @return array
+     */
+    public function toArray($request)
+    {
+       // dd($this);
+        return [
+            'id' => $this->id,
+            'name_fa' => $this->name_fa,
+            'name_en' => $this->name_en,
+            'value'=> $this->whenPivotLoaded('core_entity_attribute_values',function (){
+                $value = AttributeValue::find($this->pivot->value_id);
+                return AttributeValueResource::make($value);
+            }),
+        ];
+    }
+}

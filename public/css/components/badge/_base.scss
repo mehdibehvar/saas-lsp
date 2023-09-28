@@ -2,9 +2,9 @@
   &:not(.badge-message,.badge-info){
     @include typography('fs','');
     @include typography('lh','');
-    font-weight: 600;
+    font-weight: 500;
     padding: 5px 16px 3px 16px;
-    border-radius: 16px;
+    border-radius: var(--input-radius);
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -28,6 +28,9 @@
       padding: 4px 8px;
       gap: 4px;
     }
+      &.rounded{
+          border-radius: 50px !important;
+      }
   }
 }
 .badge{
@@ -49,8 +52,8 @@
       }
     }
     &-#{$color-name}-light{
-      background: var(--#{$color-name}-10);
-      color: var(--#{$color-name}-70) !important;
+      background: var(--#{$color-name}-7);
+      color: var(--#{$color-name}) !important;
     }
   }
 }
@@ -67,6 +70,7 @@
   position: relative;
   font-size: 12px;
   line-height: 24px;
+    font-weight: 420;
   color: white !important;
   min-width: 30px;
   text-align: center;

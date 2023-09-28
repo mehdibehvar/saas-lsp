@@ -24,6 +24,11 @@ class OrganizationController extends Controller
             ->parent($request->get('parent'))
             ->paginate($pageSize);
 
+        if ($request->ajax()){
+            return JsonResponse::json('',200,[
+                'organizations'=> $organizations,
+            ]);
+        }
         return WebResponse::view(
             'modules.organization.list',
             compact('organizations')

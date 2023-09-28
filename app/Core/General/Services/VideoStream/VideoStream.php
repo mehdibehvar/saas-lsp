@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Core\General\Services\VideoStream;
+
+use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
+use App\Core\General\Services\VideoStream\Factories\VideoStreamFactory;
+
+class VideoStream
+{
+
+    public VideoStreamProviderInterface $streamer;
+
+    public function __construct()
+    {
+        $this->streamer = $this->createStreamer();
+    }
+
+
+    protected function createStreamer(): VideoStreamProviderInterface
+    {
+        $factory = VideoStreamFactory::create();
+        return $factory->createStreamer();
+    }
+
+    public function getChannels(int $page = null, $perPage = null)
+    {
+        return $this->streamer->getChannels($page, $perPage);
+    }
+
+    public function getChannel($channelId)
+    {
+        return $this->streamer->getChannel($channelId);
+    }
+
+    public function createChannel(string $name, string $description = null, array $payload = null)
+    {
+        return $this->streamer->createChannel($name, $description, $payload);
+    }
+
+    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
+    {
+        return $this->streamer->updateChannel($channelId, $name, $description, $payload);
+    }
+
+    public function deleteChannel($channelId): bool
+    {
+        return $this->streamer->deleteChannel($channelId);
+    }
+
+    public function getVideos(string $channelId, int $page = null, $perPage = null)
+    {
+        return $this->streamer->getVideos($channelId, $page, $perPage);
+    }
+
+    public function getVideo(string $videoId)
+    {
+        return $this->streamer->getVideo($videoId);
+    }
+
+    public function createVideo(string $channelId, string $title, string $url, array $payload = null)
+    {
+        return $this->streamer->createVideo($channelId, $title, $url, $payload);
+    }
+
+    public function updateVideo(string $videoId, string $title, string $description = null)
+    {
+        return $this->streamer->updateVideo($videoId, $title, $description);
+    }
+
+    public function deleteVideo(string $videoId): bool
+    {
+        return $this->streamer->deleteVideo($videoId);
+    }
+
+    public function getVideoPlayerScript(string $videoId)
+    {
+        return $this->streamer->getVideoPlayerScript($videoId);
+    }
+}

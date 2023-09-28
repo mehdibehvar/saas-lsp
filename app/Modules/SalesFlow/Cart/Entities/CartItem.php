@@ -8,6 +8,8 @@ use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -19,15 +21,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $final_price
  * @property int $quantity
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property Cart $cart
  * @property Coupon $coupon
+ * @property Model $entity
  */
 class CartItem extends Model
 {
     use HasFactory;
+
+    protected $table = 'salesflow_cart_items';
 
     protected $guarded = ['id'];
 
@@ -36,16 +41,25 @@ class CartItem extends Model
         return CartItemFactory::new();
     }
 
-    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon, $quantity): self
+    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, $quantity = 1): self
     {
-        $item = new CartItem();
+        $item = self::query()
+            ->where('cart_id', '=', $cart->id)
+            ->where('entity_type', '=', $entity->getMorphClass())
+            ->where('entity_id', '=', $entity->id)
+            ->first();
+        if ($item) {
+            return $item;
+        }
+
+        $item = new self();
         $item->cart_id = $cart->id;
         if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
             $item->coupon_id = $coupon->id;
         }
-        $item->entity_type = get_class($entity);
+        $item->entity_type = $entity->getMorphClass();
         $item->entity_id = $entity->id;
-        $item->price = $entity->price;
+        $item->price = $entity->price ?? $entity->payload['price'];
         $item->final_price = $item->calculateFinalPrice();
         $item->quantity = $quantity;
         $item->save();
@@ -53,9 +67,9 @@ class CartItem extends Model
         return $item;
     }
 
-    public function entity()
+    public function entity(): MorphTo
     {
-        return $this->morphTo(self::class, 'entity_type', 'entity_id');
+        return $this->morphTo('entity');
     }
 
     public function cart(): BelongsTo

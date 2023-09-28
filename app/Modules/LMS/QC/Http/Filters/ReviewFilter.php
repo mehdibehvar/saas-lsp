@@ -16,7 +16,6 @@ class ReviewFilter extends EntityFilter
     {
         $this->query
             ->orWhere('comment', 'like', "%$keyword%")
-            ->orWhere('teachers_comment', 'like', "%$keyword%")
             ->orWhere('criticism', 'like', "%$keyword%")
             ->orWhere('audio_url', 'like', "%$keyword%")
             ->orWhere('video_url', 'like', "%$keyword%");

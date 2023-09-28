@@ -4923,19 +4923,19 @@ S2.define('select2/i18n/en',[],function () {
       return message;
     },
     noResults: function () {
-      return 'No results found';
+      return 'نتیجه‌ای پیدا نشد';
     },
     searching: function () {
-      return 'Searching…';
+      return 'در حال جستجو ...';
     },
     removeAllItems: function () {
-      return 'Remove all items';
+      return 'حذف همه آیتم‌ها';
     },
     removeItem: function () {
-      return 'Remove item';
+      return 'حذف آیتم';
     },
     search: function() {
-      return 'Search';
+      return 'جستجو';
     }
   };
 });

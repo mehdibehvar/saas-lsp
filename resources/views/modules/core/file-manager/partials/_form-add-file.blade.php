@@ -1,4 +1,5 @@
-<form method="post" action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
+<form method="post"
+      action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
       class="list-row-simple collapse collapsed pb-3" data-jsc="ajax-form"
       data-after-success="refresh" enctype="multipart/form-data">
     @csrf
@@ -58,7 +59,7 @@
 @section('footer')
     <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
     <script>
-        const validation = new window.JustValidate('.ajax-form');
+        const validation = new window.JustValidate('form[data-jsc=ajax-form]');
         validation
             .addField('input[name=title]', [
                 {
@@ -71,12 +72,7 @@
                     errorMessage: 'نام بسیار طولانی است.',
                 },
             ])
-        @if(! isset($attachment))
             .addField('input[name=file]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'test',
-                },
                 {
                     rule: 'files',
                     value: {
@@ -99,6 +95,5 @@
                     errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
                 },
             ])
-        @endif
     </script>
 @endsection

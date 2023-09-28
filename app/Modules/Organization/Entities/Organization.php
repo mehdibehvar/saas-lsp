@@ -46,6 +46,8 @@ class Organization extends Model
     use HasFactory, HasAttachment, SoftDeletes;
     use EntityHasMetadataTrait;
 
+    protected $table = 'org_organizations';
+
     protected $guarded = ['id'];
 
     protected $casts = [
@@ -54,7 +56,8 @@ class Organization extends Model
         'type' => OrganizationType::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Organization', 'سازمان');
 	}
 
@@ -80,6 +83,6 @@ class Organization extends Model
 
     public function users(): MorphTo
     {
-        return $this->morphedByMany(User::class, 'entity', 'organization_resources');
+        return $this->morphedByMany(User::class, 'entity', 'org_organization_resources');
     }
 }

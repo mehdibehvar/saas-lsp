@@ -25,5 +25,6 @@ class GamificationServiceProvider extends ServiceProvider
     {
         $this->app->register(GamificationRouteServiceProvider::class);
         $this->app->register(GamificationEventServiceProvider::class);
+        $this->app->register(GamificationPoliciesServiceProvider::class);
     }
 }

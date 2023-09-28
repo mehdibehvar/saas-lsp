@@ -18,6 +18,8 @@ enum SurveyItemType: int
     case Page = 11;
     case WelcomePage = 12;
     case ThanksPage = 13;
+    case SelectCandidate = 14;
+    case QuizResult = 15;
 
     public function toPersian(): string
     {
@@ -36,6 +38,8 @@ enum SurveyItemType: int
             SurveyItemType::Page => 'صفحه',
             SurveyItemType::WelcomePage => 'صفحه خوش آمدگویی',
             SurveyItemType::ThanksPage => 'صفحه تشکر',
+            SurveyItemType::SelectCandidate => 'پیشنهاد کاندیدا',
+            SurveyItemType::QuizResult => 'نتایج آزمون کاربر'
         };
     }
 

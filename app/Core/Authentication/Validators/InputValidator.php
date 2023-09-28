@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Core\Authentication\Validators;
+
+use App\Core\General\Contracts\EntityValidator;
+
+class InputValidator extends EntityValidator
+{
+    use HasInput;
+
+    public function rules(): array
+    {
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
+
+        return [
+            'input' => 'required|string',
+            'g-recaptcha-response' => [
+                ($recaptchaStatus ? 'required' : 'sometimes'),
+                ($recaptchaStatus ? 'captcha' : null),
+            ],
+        ];
+    }
+}

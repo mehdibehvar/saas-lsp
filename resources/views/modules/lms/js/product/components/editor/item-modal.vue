@@ -10,9 +10,9 @@
                 <i class="close si-cross-r"></i>
             </div>
             <div>
-                <div class="input">
-                    <input type="text" name="title" v-model="fields.title">
+                <div class="input-group">
                     <label>عنوان آیتم</label>
+                    <input type="text" name="title" v-model="fields.title">
                 </div>
                 <div class="editor-box">
                     <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"

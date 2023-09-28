@@ -28,7 +28,7 @@ class EnrollFreelyValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        [$entityId, $type] = explode('-', $this->requestData['product_id'][0]);
+        [$entityId, $type] = explode('-', $this->requestData['product_id']);
         $entityType = match ($type) {
             'product' => Product::class,
             'product_item', 'session' => ProductItem::class,
@@ -46,7 +46,7 @@ class EnrollFreelyValidator extends EntityValidator
             $this->entity = ProductItem::find($entityId);
         }
 
-        if (Enrollment::exists($this->requestData['user_id'][0], $entityId, $entityType)) {
+        if (Enrollment::exists($this->requestData['user_id'], $entityId, $entityType)) {
             $this->setError("این کاربر قبلا در محصول {$this->entity->title} ثبت نام شده است.");
 
             return true;

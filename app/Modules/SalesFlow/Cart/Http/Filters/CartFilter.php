@@ -3,19 +3,13 @@
 namespace App\Modules\SalesFlow\Cart\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Builder;
 
 class CartFilter extends EntityFilter
 {
-    public function __construct()
+    public function __construct(Builder $query)
     {
-        $this->query = Cart::query()
-            ->with([
-                       'items', 'items.coupon', 'items.entity',
-                       'payments', 'payments.gateway',
-                       'user', 'coupon',
-                   ]);
+        $this->query = $query;
     }
 
     public function search($searchKey): static

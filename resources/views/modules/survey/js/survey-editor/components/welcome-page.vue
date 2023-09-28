@@ -20,7 +20,10 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <QuillEditor theme="snow" v-model:content="fields.description" contentType="html"/>
+                                <textarea style="height: 120px;resize: none" v-model="fields.description"
+                                          class="sm w-100"
+                                          cols="10"
+                                          rows="10"></textarea>
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">متن دکمه</label>

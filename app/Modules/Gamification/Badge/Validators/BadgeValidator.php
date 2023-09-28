@@ -24,15 +24,15 @@ class BadgeValidator extends EntityValidator
             'assignment_conditions' => 'nullable|array',
             'assignment_conditions.required_units' => 'required_with:assignment_conditions|array',
             'assignment_conditions.required_units.*' => 'numeric',
-            'assignment_conditions.roles' => 'required_with:assignment_conditions|array',
-            'assignment_conditions.roles.*' => 'string|exists:user_roles,name_en',
+            'assignment_conditions.positions' => 'required_with:assignment_conditions|array',
+            'assignment_conditions.positions.*' => 'string|exists:hr_positions,name_en',
         ];
     }
 
     public function hasCustomError(): bool
     {
 
-        $conditions = request('assignment_conditions');
+        $conditions = $this->get('assignment_conditions');
         if ($conditions) {
             $requiredUnits = $conditions['required_units'] ?? [];
             foreach ($requiredUnits as $unit => $value) {

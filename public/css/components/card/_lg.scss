@@ -1,6 +1,6 @@
 .card {
   &-info {
-    .item {
+    .item, .tab {
       padding: 14px 20px;
       gap: 8px;
 
@@ -94,6 +94,16 @@
         .subtitle {
             line-height: 12px;
             font-size: 9px;
+        }
+        &.sm{
+            .title {
+                font-size: 10px;
+                line-height: 8px;
+            }
+            .subtitle {
+                font-size: 7px;
+                line-height: 6px;
+            }
         }
     }
 }

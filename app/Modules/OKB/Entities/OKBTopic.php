@@ -36,7 +36,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property \Illuminate\Support\Carbon|null $deleted_at
  *
  * relations
- * @property OKBReply[]|\Illuminate\Database\Eloquent\Collection $replies
+ * @property OKBReply[]|HasMany $replies
  * @property User $creator
  * @property Model $entity
  * @property SuperType $customType

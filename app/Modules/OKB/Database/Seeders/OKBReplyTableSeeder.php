@@ -2,19 +2,23 @@
 
 namespace App\Modules\OKB\Database\Seeders;
 
-use App\Core\User\Entities\User;
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\OKB\Entities\OKBReply;
-use App\Modules\Support\Entities\Topic;
+use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Seeder;
 
 class OKBReplyTableSeeder extends Seeder
 {
     public function run()
     {
-        OKBReply::factory()
-            ->set('replier_id', User::query()->inRandomOrder()->first()->getKey())
-            ->set('okb_topic_id', Topic::query()->inRandomOrder()->first()->getKey())
-            ->count(30)
-            ->create();
+        $topicIds = OKBTopic::query()->pluck('id');
+        $usersIds = SevenGuysSeeder::getRandomUserId(15);
+
+        $topicIds->each(fn($topicId) => OKBReply::factory()
+            ->count(rand(1, 3))
+            ->create([
+                'replier_id' => $usersIds->random(),
+                'okb_topic_id' => $topicId,
+            ]));
     }
 }

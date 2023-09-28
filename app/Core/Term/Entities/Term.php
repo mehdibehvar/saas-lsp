@@ -2,9 +2,13 @@
 
 namespace App\Core\Term\Entities;
 
+use App\Core\Attribute\Entities\Attribute;
 use App\Core\Term\Enums\TermModule;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
@@ -12,7 +16,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Term extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
     protected $table = 'core_terms';
     protected $perPage = 20;
@@ -31,9 +35,30 @@ class Term extends Model
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
     }
 
+    public function hooks()
+    {
+        return $this->morphedByMany(Hook::class, 'entity', 'termmables');
+    }
+
     public function products()
     {
         return $this->morphedByMany(Product::class, 'entity', 'termmables');
+    }
+
+    public function shopProducts()
+    {
+        return $this->hasMany(ShopProduct::class, 'category_id');
+    }
+
+    public function onSaleShopProducts()
+    {
+        return $this->hasMany(ShopProduct::class, 'category_id')
+            ->where('status', ProductStatus::OnSale->value);
+    }
+
+    public function attributes()
+    {
+        return $this->morphedByMany(Attribute::class, 'entity', 'termmables');
     }
 
     // relation for term children

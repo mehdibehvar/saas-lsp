@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\Facade;
  *
  * @method static user($guard = null)
  * @method static userId()
+ * @method static logout()
  * @method static can(array|string $permission, User $user = null, string $guard = null)
  * @method static hasRole(string|array $role)
- * @method static loginUsingId(int $id, string $guard = null): Authenticatable|bool
+ * @method static loginUsingId(int $id, bool $remember = false, string $guard = null): Authenticatable|bool
  * @method static findByMobileAndEmail(string $mobile, string $email): ?User
  * @method static find(int $id): ?User
  *

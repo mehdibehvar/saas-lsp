@@ -1,11 +1,12 @@
-<div class="nestable" data-id="{{ $account->code }}">
+<div class="nestable mb-2" data-id="{{ $account->code }}">
     <div class="list-row sm grid">
-        <div class="content">
-            <div class="scrollable" @if($account->children->count() > 0) onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+        <div class="content {{ $account->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+            <div class="scrollable">
                 <div class="list-col lg">
-                <span class="title fw-700">
-                    <span class="badge-message after-none ms-2">{{ $account->code }}</span>
-                    {{ $account->title }}</span>
+                    <div class="title fw-700">
+                        <span class="badge-message after-none ms-2">{{ $account->code }}</span>
+                        <span>{{ $account->title }}</span>
+                    </div>
                 </div>
                 <i class="separator si-chart-bar-r"></i>
                 <div class="list-col sm">
@@ -16,7 +17,7 @@
                 </div>
             </div>
             @if($account->children->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
             @endif
             @if($account->editable)
                 <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footer-edit"></button>
@@ -38,8 +39,9 @@
                 @relativeInclude('form', [
                 'node' => null,
                 'currentType' => $account->type->getSubType(),
-                'currentCode' => $account->newCode(),
-                'parentCode' => $account->code
+                'currentCode' => $account->newCode($accountCodes),
+                'parentId' => $account->id,
+                'currentSide' => $account->side,
                 ])
             </div>
         @endif

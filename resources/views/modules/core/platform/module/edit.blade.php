@@ -14,6 +14,7 @@
             <div class="content tab-content padding active">
                 <form class="ajax-form" method="post"
                       action="{{ route('platform.module.update',['module' => $module->id]) }}"
+                      data-after-success="refresh"
                       data-jsc="ajax-form">
                     @csrf
                     <div class="row mb-4 align-items-center">
@@ -89,13 +90,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-route-names').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1
-        });
-    </script>
 @endsection
 

@@ -9,7 +9,7 @@ class SignalValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'type' => 'required|string|in:like,dislike,visit,rate,bookmark',
+            'type' => 'required|string|in:likes,dislikes,views,rates,bookmarks',
             'value' => 'required',
         ];
     }

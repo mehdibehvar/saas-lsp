@@ -1,15 +1,30 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\CouponController;
+use Illuminate\Support\Facades\Route;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\CartController;
 
-Route::prefix('v1/cart')->group(function () {
-    Route::get('', [CartController::class, 'list']);
-    Route::get('{id}', [CartController::class, 'find']);
-});
+Route::prefix('cart')
+    ->middleware('auth:sanctum')
+    ->group(function () {
+        Route::get('screen', [CartController::class, 'screen'])
+            ->can('view', Cart::class);
 
-Route::prefix('v1/coupon')->group(function () {
-    Route::get('', [CouponController::class, 'list']);
-    Route::get('{id}', [CouponController::class, 'find']);
-});
+        Route::post('add', [CartController::class, 'addItem']);
+
+        Route::delete('delete/{cartItem}', [CartController::class, 'deleteItem'])
+            ->can('delete', 'cartItem');
+
+        //Route::get('{id}', [CartController::class, 'find']);
+    });
+
+Route::prefix('coupon')
+    ->middleware('auth:sanctum')
+    ->group(function () {
+        Route::post('apply/{cart}', [CouponController::class, 'apply']);
+
+        Route::delete('unapply/{cart}/{coupon}', [CouponController::class, 'unapply'])
+            ->can('unapply', Coupon::class.',coupon,cart');
+    });

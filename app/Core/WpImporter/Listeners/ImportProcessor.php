@@ -272,7 +272,7 @@ class ImportProcessor implements ShouldQueue
             $post = $log->destination_id;
         }
         $entity->entity_id = $post;
-        $entity->entity_type = Post::class;
+        $entity->entity_type = 'cms_posts';
 
         $entity->content = $wpEntity['comment_content'];
         $entity->ip = $wpEntity['comment_author_IP'];

@@ -29,9 +29,7 @@ class ResourcesFilter extends EntityFilter
     public function type(string $type = null): static
     {
         $this->query->when($type, function (Builder $query) use ($type) {
-            $class = OrganizationResource::typeClass($type);
-
-            $query->where('entity_type', '=', $class);
+            $query->where('entity_type', '=', $type);
         });
 
         return $this;

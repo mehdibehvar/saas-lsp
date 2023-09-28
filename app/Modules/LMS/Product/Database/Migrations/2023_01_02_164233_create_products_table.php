@@ -42,7 +42,6 @@ return new class extends Migration {
             $table->boolean('is_on_sale')->default(1);
             $table->json('interviewer_ids')->nullable();
             $table->unsignedTinyInteger('requires_crm')->default(0);
-            $table->unsignedTinyInteger('period_months')->default(0);
             $table->unsignedBigInteger('creator_id');
             $table->timestamps();
         });

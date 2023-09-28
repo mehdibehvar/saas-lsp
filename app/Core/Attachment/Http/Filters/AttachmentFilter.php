@@ -11,7 +11,7 @@ class AttachmentFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Attachment::query()
-            ->with(['personas', 'creator']);
+            ->with(['entities', 'entities.entity', 'creator']);
     }
 
     public function latest(): static
@@ -33,9 +33,11 @@ class AttachmentFilter extends EntityFilter
     public function search(string $searchKey = null): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('id', '=', $searchKey)
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('url', 'LIKE', "%$searchKey%");
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('title', 'LIKE', "%$searchKey%")
+                    ->orWhere('url', 'LIKE', "%$searchKey%");
+            });
         });
 
         return $this;

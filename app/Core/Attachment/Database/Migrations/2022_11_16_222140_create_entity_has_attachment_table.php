@@ -6,15 +6,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::create('entity_has_attachment', function (Blueprint $table) {
+        Schema::create('core_entity_has_attachment', function (Blueprint $table) {
             $table->unsignedBigInteger('attachment_id');
+            $table->foreign('attachment_id')
+                ->on('core_attachments')
+                ->references('id')
+                ->cascadeOnDelete();
+
             $table->unsignedBigInteger('entity_id');
             $table->string('entity_type', 191);
 
@@ -22,13 +22,8 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
-        Schema::dropIfExists('entity_has_attachment');
+        Schema::dropIfExists('core_entity_has_attachment');
     }
 };

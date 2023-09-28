@@ -57,4 +57,17 @@ return [
 //        'url' => 'https://s.madamcakes.com',
         'url' => 'https://storage.7learn.com',
     ],
+
+    'video_streaming' => [
+        'provider' => env('VIDEO_STREAMING_PROVIDER', 'kavimo'),
+        'api_key' => env('VIDEO_STREAMING_API_KEY')
+    ],
+
+    'sms' => [
+        'provider' => env('SMS_PROVIDER', 'kavenegar'),
+        'api_key' => env('SMS_API_KEY'),
+        'sender' => env('SMS_SENDER'),
+        'pattern' => env('SMS_VERIFICATION_CODE_PATTERN_KEY'),
+        'verification_code_length' => env('SMS_VERIFICATION_CODE_LENGTH'),
+    ],
 ];

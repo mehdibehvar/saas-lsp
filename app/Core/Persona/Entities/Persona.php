@@ -10,6 +10,7 @@ use App\Core\Persona\Database\Factories\PersonaFactory;
 
 /**
  * @property string $name
+ * @property string $public_name
  * @property string $image
  * @property string $description
  * @property json $persona_answers
@@ -18,6 +19,8 @@ use App\Core\Persona\Database\Factories\PersonaFactory;
 class Persona extends Model
 {
     use HasAttachment, HasFactory;
+
+    protected $table = 'core_personas';
 
     protected $guarded = ['id'];
 
@@ -29,10 +32,5 @@ class Persona extends Model
     protected static function newFactory()
     {
         return PersonaFactory::new();
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'id';
     }
 }

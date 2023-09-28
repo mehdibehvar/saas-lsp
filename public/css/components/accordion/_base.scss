@@ -7,6 +7,13 @@
       font-size: 15px;
     }
   }
+    &.hoverable-accordions{
+        .accordion > * {
+            &:hover{
+                background: var(--primary-3);
+            }
+        }
+    }
 }
 .accordion{
   display: -webkit-flex;
@@ -36,6 +43,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+        transition: opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
+
     }
     .badge{
       margin-right: auto;
@@ -63,6 +72,9 @@
       }
       &.active{
         background: var(--primary-15);
+        .icon{
+          color: var(--primary);
+        }
         .text{
           font-weight: 600;
         }
@@ -70,14 +82,26 @@
     }
   }
   .label{
-    padding: 0 16px 0 8px;
+    padding: 0 20px 0 8px;
     cursor: pointer;
     color: var(--secondary-50);
     font-weight: 600;
     font-size: 17px;
+      .icon{
+          color: var(--secondary-50);
+      }
+  }
+  &.active .label {
+    color: var(--secondary);
+    .icon{
+      color: var(--primary-70);
+    }
   }
   &.expanded .label,.label:hover{
     color: var(--secondary);
+      .icon{
+          color: var(--primary-70);
+      }
   }
   &.expanded{
     > * {
@@ -88,6 +112,19 @@
       &:last-child{
         margin-bottom: 24px;
       }
+        &.custom-info{
+            flex-wrap: wrap;
+            height: inherit !important;
+            padding: 16px 0;
+            .info {
+                width: 100%;
+                display: -webkit-flex;
+                display: flex;
+                i{
+                    font-size: 16px;
+                }
+            }
+        }
     }
   }
 }

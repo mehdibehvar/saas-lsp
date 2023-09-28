@@ -55,3 +55,31 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
+@push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('.access_for').select2({
+                ajax: {
+                    url: '{{ route('hr.position.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.name_en,
+                                text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
+@endpush

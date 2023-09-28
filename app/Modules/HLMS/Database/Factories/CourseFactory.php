@@ -20,9 +20,10 @@ class CourseFactory extends Factory
             'name_en' => $this->faker->realText(rand(20, 40)),
             'name_fa' => $fakerFa->realText(rand(35, 50)),
             'description' => $fakerFa->realText(rand(150, 250)),
-            'teachers' => [1,2,3],
+            'teachers' => [1, 2, 3],
             'price' => $this->faker->numberBetween(100000, 99999999),
             'status' => $this->faker->randomElement(array_column(CourseStatus::cases(), 'value')),
+            'is_sequential' => rand(0, 1),
         ];
     }
 }

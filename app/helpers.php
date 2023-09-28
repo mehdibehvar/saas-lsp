@@ -1,15 +1,78 @@
 <?php
 
-use App\Modules\HR\Shared\Entities\Employee;
+use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
+use App\Core\General\Services\Shortcode\DoShortcode;
+use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Sanctum\PersonalAccessToken;
 use App\Core\Access\Enums\RoleLevel;
 
-if (!function_exists('has_min_access')) {
-    function has_min_access(RoleLevel $roleLevel, string $module): bool
+if (!function_exists('convert_seconds_to_hour')) {
+    function convert_seconds_to_hour($seconds)
     {
-        $user = \Illuminate\Support\Facades\Auth::user();
+        $hours = $seconds / 3600;
+        if ($hours <= 1) {
+            return 1;
+        }
+
+        return floor($hours);
+    }
+}
+
+if (!function_exists('convert_byte')) {
+    function convert_byte($bytes, $decimals = 2)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $persianUnits = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
+
+        $kilobytes = $bytes / 1024;
+        $megabytes = $kilobytes / 1024;
+
+        $selectedUnit = 0;
+        $formattedValue = $bytes;
+
+        if ($bytes >= 1024) {
+            while ($kilobytes >= 1024 && $selectedUnit < count($units) - 1) {
+                $kilobytes /= 1024;
+                $megabytes /= 1024;
+                $selectedUnit++;
+            }
+
+            $formattedValue = $selectedUnit === 1 ? round($kilobytes, $decimals) : round($megabytes, $decimals);
+        }
+
+        return [
+            'unit' => $persianUnits[$selectedUnit],
+            'size' => Lang::toPersian($formattedValue),
+        ];
+    }
+}
+
+if (!function_exists('convert_seconds_to_persian_time')) {
+    function convert_seconds_to_persian_time($seconds)
+    {
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
+        $remainingSeconds = $seconds % 60;
+
+        if ($hours > 0) {
+            $time = \Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+        } else {
+            $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
+        }
+
+        return Lang::toPersian($time);
+    }
+}
+
+if (!function_exists('has_min_access')) {
+    function has_min_access(RoleLevel $roleLevel, string $module, ?User $user = null): bool
+    {
+        $user = $user ?? UserService::user();
         $userPermissions = collect($user->permissions);
 
         $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
@@ -45,8 +108,8 @@ if (!function_exists('modules')) {
     {
         $modules = Cache::get('platform_modules');
         if (is_null($modules)) {
-            exec("sudo docker-compose exec app php artisan module:persist-to-table");
-            exec("sudo docker-compose exec app php artisan module:persist-to-table");
+            \Illuminate\Support\Facades\Artisan::call('module:persist-to-table');
+            \Illuminate\Support\Facades\Artisan::call('module:persist-to-table');
             $modules = \App\Core\Platform\Entities\Platform::all();
             Cache::forever('platform_modules', $modules);
         }
@@ -58,7 +121,7 @@ if (!function_exists('modules')) {
 }
 
 if (!function_exists('has_access')) {
-    function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
+    function has_access(string $permission, string $module, User $user = null): bool
     {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
@@ -88,7 +151,25 @@ if (!function_exists('is_valid_email')) {
 if (!function_exists('is_valid_mobile')) {
     function is_valid_mobile(string $mobile): bool
     {
-        return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $mobile);
+        return preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
+    }
+}
+
+if (!function_exists('is_valid_national_code')) {
+    function is_valid_national_code(string $national_code): bool
+    {
+        if (!preg_match('/^[0-9]{10}$/', $national_code))
+            return false;
+        for ($i = 0; $i < 10; $i++)
+            if (preg_match('/^' . $i . '{10}$/', $national_code))
+                return false;
+        for ($i = 0, $sum = 0; $i < 9; $i++)
+            $sum += ((10 - $i) * intval(substr($national_code, $i, 1)));
+        $ret = $sum % 11;
+        $parity = intval(substr($national_code, 9, 1));
+        if (($ret < 2 && $ret == $parity) || ($ret >= 2 && $ret == 11 - $parity))
+            return true;
+        return false;
     }
 }
 
@@ -121,12 +202,12 @@ if (!function_exists('upload_file')) {
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
-        return \App\Core\General\Utilities\Lang::toPersian($number);
+        return Lang::toPersian($number);
     }
 }
 
 if (!function_exists('can')) {
-    function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
+    function can(string|array $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
             throw new InvalidArgumentException('User is not login');
@@ -479,6 +560,27 @@ if (!function_exists('FAKER')) {
                 "آشنایی با وایرفریم ، انواع آن و ابزارهای مورد نیاز",
                 "گردش کاربر (Userflow)",
             ],
+            "chapters" => [
+                "قدم صفر برنامه‌نویسی: آشنایی با مسیر و پیش‌نیازهای آن",
+                "مفاهیم پایه و پروتکل های وب",
+                "نصب و راه اندازی بستر برنامه نویسی PHP",
+                "آموزش کار با VSCode",
+                "آموزش Git",
+                "جعبه ابزار PHP",
+                "مفاهیم پایگاه داده",
+                "آموزش SQL مقدماتی",
+                "اتصال به پایگاه داده MySQL با رابط های mysqli و PDO",
+                "آشنایی با HTML , CSS و جاوااسکریپت برای استفاده در PHP",
+                "آموزش Composer",
+                "پروژه 7Map: ثبت و جستجوی لایو لوکیشن ها در نقشه تحت وب (PHP, Javascript & Ajax, MySQL)",
+                "شی گرایی در PHP",
+                "وب اسکرپینگ در PHP",
+                "خطایابی و Error Handling در PHP",
+                "آموزش JWT در PHP",
+                "تست نویسی در PHP",
+                "الگوهای طراحی در PHP",
+                "بهینه سازی سرعت لود سایت های تحت PHP و وردپرسی",
+            ],
             "cat_fa" => [
                 "آموزش",
                 "برنامه نویسی",
@@ -650,6 +752,21 @@ if (!function_exists('FAKER')) {
                 "تم تابستان اسپلش",
                 "تم جزر و مد"
             ],
+            "icon" => [
+                "si-user-square-r",
+                "si-folder-r",
+                "si-image-3-r",
+                "si-video-library-r",
+                "si-email-r",
+                "si-comment-r",
+            ],
+            "feedback" => [
+                "خیلی جلسه خوبی بود واقعا ممنونم از استاد",
+                "محتوای دوره همون چیزی بود که میخواستم",
+                "ممنونم استاد",
+                "خیلی خلاصه توضیح داده شد",
+                "لطفا تایم جلسات رو کوتاه تر کنید",
+            ],
         ];
 
         return $array[$random][array_rand($array[$random], 1)];
@@ -659,7 +776,7 @@ if (!function_exists('FAKER')) {
 if (!function_exists('routes')) {
     function routes()
     {
-        return include_once __DIR__ . '/menu.php';
+        return include __DIR__ . '/menu.php';
     }
 }
 
@@ -736,16 +853,170 @@ if (!function_exists('setting')) {
     }
 }
 
-if (! function_exists('storage_url')) {
+if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
         return Storage::url($uri);
     }
 }
 
-if (! function_exists('base_storage_url')) {
+if (!function_exists('base_storage_url')) {
     function base_storage_url()
     {
-        return config('filesystems.disks.uploader.base_url').'/process.php';
+        return config('filesystems.disks.uploader.base_url');
+    }
+}
+
+if (!function_exists('get_cookie_domain')) {
+    function get_cookie_domain()
+    {
+        $host = parse_url(config('app.url'))['host'] ?? null;
+        $array = explode(".", $host);
+
+        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "") . "." . $array[count($array) - 1];
+    }
+}
+
+if (!function_exists('get_user_login_fields')) {
+    function get_user_login_fields()
+    {
+        $userLoginFields = json_decode(setting('user_login_fields'), true);
+
+        return !is_array($userLoginFields) || empty($userLoginFields)
+            ? config('platform.default_user_login_fields') : $userLoginFields;
+    }
+}
+
+if (!function_exists('get_registration_fields')) {
+    function get_registration_fields()
+    {
+        $registrationFields = json_decode(setting('registration_fields'), true);
+        if (!is_array($registrationFields) || empty($registrationFields)) {
+            $registrationFields = config('platform.default_registration_fields');
+        }
+        sort($registrationFields);
+
+        return $registrationFields;
+    }
+}
+
+if (!function_exists('get_required_registration_fields')) {
+    function get_required_registration_fields()
+    {
+        $requiredRegistrationFields = json_decode(setting('required_registration_fields'), true);
+
+        return !is_array($requiredRegistrationFields) || empty($requiredRegistrationFields) ?
+            config('platform.default_required_registration_fields') : $requiredRegistrationFields;
+    }
+}
+
+if (!function_exists('get_verification_fields')) {
+    function get_verification_fields()
+    {
+        $verificationFields = json_decode(setting('verification_fields'), true);
+
+        return !is_array($verificationFields) || empty($verificationFields)
+            ? config('platform.default_verification_fields') : $verificationFields;
+    }
+}
+
+if (!function_exists('auth_label')) {
+    function auth_label()
+    {
+        $userLoginFields = get_user_login_fields();
+        $usernameLabel = setting('username_label');
+        $availableUserLoginFields = config('platform.available_user_login_fields');
+        $text = '';
+        foreach ($userLoginFields as $field) {
+            if ($field == 'username') {
+                $trans = $usernameLabel ?? ($availableUserLoginFields[$field] ?? $field);
+            } else {
+                $trans = $availableUserLoginFields[$field] ?? $field;
+            }
+            if (empty($text)) {
+                $text .= $trans;
+                continue;
+            }
+            $text .= " یا $trans";
+        }
+
+        return $text;
+    }
+}
+
+if (!function_exists('do_shortcode')) {
+    function do_shortcode(?string $content): string
+    {
+        if (is_null($content) || empty($content)) {
+            return '';
+        }
+
+        return DoShortcode::parse($content);
+    }
+}
+
+if (!function_exists('serializeKeyValue')) {
+    function serializeKeyValue($data)
+    {
+        return KeyValueHelper::serialize($data);
+    }
+}
+
+if (!function_exists('deserializeKeyValue')) {
+    function deserializeKeyValue($str): array
+    {
+        return KeyValueHelper::deserialize($str);
+    }
+}
+
+if (!function_exists('nice_price')) {
+    function nice_price(int $tooman, string $format = '%.1f %s')
+    {
+        if ($tooman >= 1000000000000) {
+            $digit = round($tooman / 1000000000000, 1);
+            $string = 'هزار میلیارد تومان';
+        } elseif ($tooman >= 1000000000) {
+            $digit = round($tooman / 1000000000, 1);
+            $string = 'میلیارد تومان';
+        } elseif ($tooman >= 1000000) {
+            $digit = round($tooman / 1000000, 1);
+            $string = 'میلیون تومان';
+        } elseif ($tooman >= 1000) {
+            $digit = round($tooman / 1000, 1);
+            $string = 'هزار تومان';
+        } else {
+            $digit = 0;
+            $string = 'تومان';
+        }
+        if (!is_float($digit)) {
+            $format = str_replace('%.1f', '%d', $format);
+        }
+
+        return sprintf($format, $digit, $string);
+    }
+}
+
+if (!function_exists('nice_date')) {
+    function nice_date($date, string $pattern = '%d %B Y'): string
+    {
+        return verta($date)->format($pattern);
+    }
+}
+
+if (!function_exists('nice_remaining_time')) {
+    function nice_remaining_time(string|\Carbon\Carbon|Carbon $date): string
+    {
+        if (is_string($date)) {
+            $date = Carbon::parse($date);
+        }
+
+        return $date->diffForHumans();
+    }
+}
+
+if (!function_exists('remove_shared_cookie')) {
+    function remove_shared_cookie(string $cookieName)
+    {
+        setcookie($cookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
     }
 }

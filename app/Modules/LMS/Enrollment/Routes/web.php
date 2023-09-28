@@ -1,9 +1,24 @@
 <?php
 
 use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentController;
+use App\Modules\LMS\Enrollment\Http\Controllers\UserEnrollmentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
+Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
+    Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
+    Route::get('stats', [UserEnrollmentController::class, 'stats'])->name('stats');
+    Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
+});
+
+Route::prefix('course')->name('course.')->group(function () {
+    Route::get('{product:slug}/start', [UserEnrollmentController::class, 'start'])->name('start');
+    Route::get('{product:slug}/c-{chapterId}/start', [UserEnrollmentController::class, 'startChapter'])->name('chapter');
+    Route::get('{product:slug}/c-{chapterId}/i-{itemId}', [UserEnrollmentController::class, 'startItem'])->name('item');
+    Route::put('{product:slug}/{itemId}/complete', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
+    Route::get('{product:slug}/chapters', [UserEnrollmentController::class, 'chapters'])->name('chapters');
+});
+
+Route::prefix('lms/enrollment')->name('lms.enrollment.')->group(function () {
     Route::get('list', [EnrollmentController::class, 'index'])->name('list');
     Route::put('{enrollment:id}/update-activation', [EnrollmentController::class, 'updateActivation'])->name('update-activation');
     Route::put('{enrollment:id}/transfer-enrollment', [EnrollmentController::class, 'transferEnrollment'])->name('transfer');
@@ -12,4 +27,6 @@ Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
     Route::post('gift', [EnrollmentController::class, 'gift'])->name('gift');
     Route::post('free', [EnrollmentController::class, 'enrollFreely'])->name('free');
     Route::put('{enrollment:id}/emergency-refund', [EnrollmentController::class, 'emergencyRefund'])->name('emergency-refund');
+    Route::get('import', [EnrollmentController::class, 'importFrom'])->name('import');
+    Route::post('import', [EnrollmentController::class, 'import']);
 });

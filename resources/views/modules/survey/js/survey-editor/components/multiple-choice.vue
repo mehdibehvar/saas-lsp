@@ -61,8 +61,8 @@
                                         v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
-<!--                                            <label class="min-w-fit">{{ candidate.title }}</label>
-                                            <input type="number" v-model="option.candidates_values[index].value">-->
+                                            <!--                                            <label class="min-w-fit">{{ candidate.title }}</label>
+                                                                                        <input type="number" v-model="option.candidates_values[index].value">-->
                                             <label>
                                                 <span class="title">{{ candidate.title }}</span>
                                                 <input type="number" disabled
@@ -100,7 +100,7 @@
                                 <span class="t-title lg">
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                 </span>
-                                <p class="t-text md text-center mt-neg-6 mb-2">{{ fields.description }}</p>
+                                <p class="t-text md text-center mt-neg-6 mb-2" v-html="fields.description"></p>
                                 <div class="w-100">
                                     <template v-for="(option,index) in fields.options">
                                         <div class="card-checked simple mb-2">
@@ -110,7 +110,7 @@
                                                     index + 1
                                                 }}</button>{{ option.title }}</span>
                                             </div>
-                                            <input disabled class="hide" type="checkbox" :checked="option.is_correct"
+                                            <input  class="hide" type="checkbox" :checked="option.is_correct"
                                                    name="b" value="1">
                                         </div>
                                     </template>

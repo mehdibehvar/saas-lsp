@@ -19,6 +19,7 @@ class GenerateMetaDataCommand extends Command
         'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
+        'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak'
     ];
 
     protected const CORE = 'core';
@@ -44,7 +45,7 @@ class GenerateMetaDataCommand extends Command
         $core = Platform::firstOrCreate(['slug' => 'core', 'type' => self::MODULE], [
             'type' => self::MODULE,
             'name_en' => 'core',
-            'name_fa' => 'هسته',
+            'name_fa' => 'مدیریت',
             'namespace' => 'App\\Core',
             'icon_class' => '',
             'route_name' => '',
@@ -88,7 +89,7 @@ class GenerateMetaDataCommand extends Command
             $moduleNamespace = $baseModuleNamespace . '\\' . $module;
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::SUB_MODULE, $parent);
 
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $moduleNamespace);
@@ -100,6 +101,9 @@ class GenerateMetaDataCommand extends Command
         $baseModuleNamespace = config('modules.namespace');
 
         foreach ($modules as $module) {
+            if (in_array($module, $this->ignoreDirectories)) {
+                continue;
+            }
 
             $fullModulePath = sprintf("%s%s%s", $modulesPath, DIRECTORY_SEPARATOR, $module);
 
@@ -112,7 +116,7 @@ class GenerateMetaDataCommand extends Command
             $moduleNamespace = $baseModuleNamespace . '\\' . $module;
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
 
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $moduleNamespace);
@@ -138,7 +142,7 @@ class GenerateMetaDataCommand extends Command
             $namespace = $baseNamespace . '\\' . $module . '\\' . $submodule;
             $moduleJsonData = $this->persistData($submodule, $moduleJsonData, $namespace, self::SUB_MODULE);
             $this->updateParentId($moduleJsonData, $module);
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullSubmodulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $namespace);
@@ -214,7 +218,7 @@ class GenerateMetaDataCommand extends Command
         }
 
 
-        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson, JSON_UNESCAPED_UNICODE));
     }
 
     protected function persistData($file, $moduleData, string $namespace, string $type, Platform $parent = null): array

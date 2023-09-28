@@ -23,11 +23,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-filter').magicSuggest({
-            placeholder: 'انتخاب نقش کاربری...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

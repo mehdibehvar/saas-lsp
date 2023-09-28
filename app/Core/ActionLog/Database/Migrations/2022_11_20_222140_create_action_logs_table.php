@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('action_logs', function (Blueprint $table) {
+        Schema::create('core_action_logs', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('user_id');
@@ -36,6 +36,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('action_logs');
+        Schema::dropIfExists('core_action_logs');
     }
 };

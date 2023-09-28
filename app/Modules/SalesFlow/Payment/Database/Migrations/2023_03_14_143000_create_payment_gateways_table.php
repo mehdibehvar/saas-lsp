@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('payment_gateways', function (Blueprint $table) {
+        Schema::create('salesflow_payment_gateways', function (Blueprint $table) {
             $table->id();
             $table->string('name_en', 128)->nullable();
             $table->string('name_fa', 256)->nullable();
@@ -25,6 +25,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('payment_gateways');
+        Schema::dropIfExists('salesflow_payment_gateways');
     }
 };

@@ -10,11 +10,12 @@ enum ProductType: int
 
     case OnlineCourse = 10;
     case OnlineWebinar = 20;
-    case SubscriptionCourse = 30;
+    case SubscriptionChannel = 30;
     case InPersonCourse = 40;
     case InPersonWorkshop = 50;
     case InPersonConference = 60;
     case OnlineAssessment = 70;
+    case OnlineContest = 75;
     case DigitalProduct = 80;
 
     public function toPersian(): string
@@ -22,11 +23,12 @@ enum ProductType: int
         return match ($this) {
             self::OnlineCourse => 'مجازی - دوره آموزشی',
             self::OnlineWebinar => 'مجازی - وبینار',
-            self::SubscriptionCourse => 'مجازی - کانال اشتراکی',
+            self::SubscriptionChannel => 'مجازی - کانال اشتراکی',
             self::InPersonCourse => 'حضوری - دوره آموزشی',
             self::InPersonWorkshop => 'حضوری - کارگاه',
             self::InPersonConference => 'حضوری - همایش',
             self::OnlineAssessment => 'آزمون و ارزیابی آنلاین',
+            self::OnlineContest => 'مسابقه آنلاین',
             self::DigitalProduct => 'محصول دیجیتال - کتاب',
         };
     }

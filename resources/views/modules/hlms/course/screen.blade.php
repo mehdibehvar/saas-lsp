@@ -12,7 +12,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">جزییات</span>
+                        <span class="title">مدیریت محتوای دوره {{ $course->name_fa }}</span>
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-2 col-2 me-auto px-3">
@@ -23,17 +23,15 @@
                 </div>
             </div>
             <div class="content">
-                <div class="padding-x">
-                    @foreach($course->modules as $module)
-                        @include('modules.hlms.module.partials._module-item')
-                    @endforeach
+                <div class="padding-x" id="course-content">
+                    @relativeInclude('partials._course-content')
                 </div>
             </div>
         </section>
     </div>
 @endsection
 @section('modals')
-    @include('Component::action-modal')
+    @include('Component::action-modal-replace', ['target' => '#course-content'])
     <div class="modal stable lg" id="createModule">
         <div class="card">
             <div class="header">

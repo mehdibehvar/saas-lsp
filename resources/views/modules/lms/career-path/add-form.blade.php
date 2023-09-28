@@ -8,16 +8,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-user').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-parent').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100'
-        });
-    </script>
     @include("Script::vitejs")
 @endsection

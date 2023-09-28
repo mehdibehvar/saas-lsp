@@ -4,6 +4,10 @@ namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
+use App\Core\Term\Events\TermCreated;
+use App\Core\Term\Events\TermDeleted;
+use App\Core\Term\Events\TermUpdated;
 use App\Core\Term\Validators\CreateTermValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
@@ -19,27 +23,27 @@ class TermController extends Controller
 
     public function list(Request $request)
     {
-        if (!$request->has('type') || !$request->has('module'))
+        if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module')))
             abort(401);
 
-        $paginateTerms = (new TermFilter)
-            ->byType($request->get('type'))
-            ->byModule($request->get('module'))
-            ->search($request->get('s'))
-            ->with(['posts', 'term'])
-            ->latest()
-            ->paginate();
+        $module = $request->get('type') == TermType::Tag->value ? '' : $request->get('module');
 
-        $allTerms = (new TermFilter)
-            ->select(['id', 'name_en', 'name_fa', 'type'])
+        $terms = (new TermFilter)
+            ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'parent_id', 'slug'])
+            ->search($request->get('s'))
             ->byType($request->get('type'))
-            ->byModule($request->get('module'))
+            ->with(['terms'])
+            ->byModule($module)
             ->latest()
             ->get();
 
-        $modules = TermModule::cases();
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'terms' => $terms,
+            ]);
+        }
 
-        return WebResponse::view('modules.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
+        return WebResponse::view('modules.core.term.list', compact('terms'));
     }
 
     public function create(Request $request)
@@ -48,7 +52,12 @@ class TermController extends Controller
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
         $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
 
-        $result = Term::create($createTermValidator);
+        if ($createTermValidator['type'] == 'tag') $createTermValidator['module'] = TermModule::General->value;
+
+        $term = Term::create($createTermValidator);
+
+        event(new TermCreated($term));
+
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('core.term.list', ['type' => $createTermValidator['type'], 'module' => $createTermValidator['module']])
         ]);
@@ -56,7 +65,7 @@ class TermController extends Controller
 
     public function edit(Term $term)
     {
-        $terms = Term::where('type', $term->type)->where('module', $term->module)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
+        $terms = Term::where('type', $term->type)->where('module', $term->module)->where('id', '!=', $term->id)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
         $modules = TermModule::cases();
         return WebResponse::view('modules.core.term.edit', compact('term', 'terms', 'modules'));
     }
@@ -66,6 +75,9 @@ class TermController extends Controller
         $updateTermValidator = UpdateTermValidator::validateOrFail($request->all())->all();
         $updateTermValidator['parent_id'] = empty($updateTermValidator['parent_id']) ? null : $updateTermValidator['parent_id'];
         $term->update($updateTermValidator);
+
+        event(new TermUpdated($term));
+
         return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }
 
@@ -79,6 +91,9 @@ class TermController extends Controller
         }
 
         $term->delete();
+
+        event(new TermDeleted($term));
+
         return JsonResponse::json('عملیات حذف با موفقیت انجام شد', Response::HTTP_ACCEPTED);
     }
 

@@ -2,10 +2,13 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
+use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -15,10 +18,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property boolean $is_active
  * @property boolean $is_default
  *
- * @property array $auth_info
+ * @property KeyValueCast $auth_info
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property HasMany $payments
  */
@@ -26,14 +29,14 @@ class Gateway extends Model
 {
     use SoftDeletes;
 
-    protected $table = 'payment_gateways';
+    protected $table = 'salesflow_payment_gateways';
 
     protected $guarded = ['id'];
 
     protected $casts = [
         'is_active' => 'boolean',
         'is_default' => 'boolean',
-        'auth_info' => 'array',
+        'auth_info' => KeyValueCast::class,
     ];
 
     public static function getCurrent($name = null)
@@ -60,32 +63,20 @@ class Gateway extends Model
         return $gateway;
     }
 
-    public static function deserializeAuthInfo(string $info)
-    {
-        $data = [];
-        foreach (preg_split('/\n|\r/', $info, -1, PREG_SPLIT_NO_EMPTY) as $item) {
-            if (empty($item)) {
-                continue;
-            }
-            $configure = explode(':', $item);
-            $data[$configure[0]] = $configure[1];
-        }
-
-        return $data;
-    }
-
-    public function serializeAuthInfo()
-    {
-        $str = '';
-        foreach ($this->auth_info as $key => $value) {
-            $str .= "$key:$value\n";
-        }
-
-        return $str;
-    }
-
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'gateway_id');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey = null)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $searchKey = str_replace(' ', '%', $searchKey);
+            $query->where(function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+            });
+        });
     }
 }

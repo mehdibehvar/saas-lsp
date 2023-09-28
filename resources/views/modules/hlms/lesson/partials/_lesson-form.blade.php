@@ -1,5 +1,5 @@
 <form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
+      data-after-success="replace" data-target="#course-content" data-jsc="ajax-form"
       action="{{ isset($lesson) ? route('hlms.lesson.update', $lesson->id) : route('hlms.lesson.store') }}">
     @csrf
     <input type="hidden" name="backurl" value="{{ route('hlms.course.screen', $course->id) }}">
@@ -26,10 +26,15 @@
     <div class="col-12 mt-4">
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
-                <label>
+                <label class="ms-3">
                     <input class="switch" type="checkbox"
                            name="is_active" {{ isset($lesson) && $lesson->is_active ? 'checked' : '' }}>
                     وضعیت فعال
+                </label>
+                <label>
+                    <input class="switch" type="checkbox"
+                           name="is_published" {{ isset($lesson) && $lesson->is_published ? 'checked' : '' }}>
+                    منتشر شده
                 </label>
             </div>
             <div class="col-4 d-flex">

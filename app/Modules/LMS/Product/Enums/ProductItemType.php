@@ -87,7 +87,6 @@ enum ProductItemType: int
         };
     }
 
-
     public static function englishNameAndPersianValue(): array
     {
         $cases = [];

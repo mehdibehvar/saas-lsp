@@ -230,7 +230,7 @@ Sample:
 Sample:
 ```php
 <a href="#" data-jsc="ajax-request" data-after-success="replace" data-target="#request-content"
-   data-ajax='{"route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
+   data-ajax='{"route": "{{ route('uikit.response') }}"}'>Run</a>
 ```
 
 ### NOTE:

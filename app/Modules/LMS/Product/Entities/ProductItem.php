@@ -4,7 +4,11 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
+use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
+use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -77,6 +81,11 @@ class ProductItem extends Model
         ])->find($item_id);
     }
 
+    public static function getActiveItems()
+    {
+
+    }
+
     /*Functions*/
 
     public function addAttachment(Attachment $attachment)
@@ -85,6 +94,10 @@ class ProductItem extends Model
             throw ProductItemApplicationException::duplicateVideo();
         }
         $this->attachments()->save($attachment);
+
+        UpdateProductItemAttachmentDurationSum::dispatch($this);
+        UpdateChapterAttachmentDurationSum::dispatch(ProductItem::find($this->parent_id));
+        UpdateProductAttachmentDurationSum::dispatch(Product::find($this->product_id));
     }
 
     public function hasMainVideo(): bool
@@ -115,23 +128,83 @@ class ProductItem extends Model
 
     public function next()
     {
-        $ignore_types = [ProductItemType::Chapter, ProductItemType::Heading];
+        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+            [ProductItemType::Chapter, ProductItemType::Heading] :
+            [ProductItemType::Heading];
 
-        return self::where('product_id', $this->product_id)
-            ->whereNotIn('type', $ignore_types)
-            ->where('published_at', '!=', null)
+        if ($this->type == ProductItemType::Chapter) {
+            return self::query()
+                ->where('product_id', $this->product_id)
+                ->whereNotIn('type', $ignoreTypes)
+                ->whereIn('type', [ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->where('order', '>', $this->order)
+                ->orderBy('order')
+                ->first();
+        }
+
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', $ignoreTypes)
+            ->whereNotNull('published_at')
             ->where('order', '>', $this->order)
-            ->orderBy('order')->first();
+            ->orderBy('order')
+            ->first();
     }
 
     public function prev()
     {
-        $ignore_types = [ProductItemType::Chapter, ProductItemType::Heading];
-        return self::where('product_id', $this->product_id)
-            ->whereNotIn('type', $ignore_types)
-            ->where('published_at', '!=', null)
+        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+            [ProductItemType::Chapter, ProductItemType::Heading] :
+            [ProductItemType::Heading];
+
+        if ($this->type == ProductItemType::Chapter) {
+            return self::query()
+                ->where('product_id', $this->product_id)
+                ->whereNotIn('type', $ignoreTypes)
+                ->whereIn('type', [ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->where('order', '<', $this->order)
+                ->orderByDesc('order')
+                ->first();
+        }
+
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', $ignoreTypes)
+            ->whereNotNull('published_at')
             ->where('order', '<', $this->order)
-            ->orderByDesc('order')->first();
+            ->orderByDesc('order')
+            ->first();
+    }
+
+    public function firstItemOfChapter(): self
+    {
+        if ($this->type == ProductItemType::Chapter) {
+            $firstItemOfChapter = self::query()
+                ->where('product_id', $this->product_id)
+                ->where('parent_id', $this->id)
+                ->orderBy('order')
+                ->whereNotNull('published_at')
+                ->first();
+
+            if (is_null($firstItemOfChapter)) {
+                return self::query()
+                    ->where('product_id', $this->product_id)
+                    ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    ->orderBy('order')
+                    ->whereNotNull('published_at')
+                    ->first();
+            }
+            return $firstItemOfChapter;
+        }
+
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
     }
 
     public function noneVideoAttachments()
@@ -156,10 +229,10 @@ class ProductItem extends Model
 
     public function togglePublish(): void
     {
-//        && empty($this->mainVideo()
-        if (!$this->isPublished() && $this->type == ProductItemType::Video) {
+        if (!$this->isPublished() && empty($this->mainVideo()) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
+
         if ($this->isPublished()) {
             $this->published_at = null;
             if ($this->type == ProductItemType::Chapter) {
@@ -233,6 +306,47 @@ class ProductItem extends Model
         return Lang::toPersian($this->scheduled_for, '%d %B %Y');
     }
 
+    public function isPublished(): bool
+    {
+        return !is_null($this->published_at);
+    }
+
+    public function isScheduled(): bool
+    {
+        return !is_null($this->scheduled_for);
+    }
+
+    public function userCompletedChapterItems(int $enrollmentId): int
+    {
+        if (!in_array($this->type, [ProductItemType::Chapter])) {
+            return 0;
+        }
+        return EnrollmentLog::query()
+            ->whereIn('product_item_id',
+                ProductItem::query()
+                    ->where('parent_id', $this->id)
+                    ->whereNotNull('published_at')
+                    ->pluck('id')
+                    ->toArray()
+            )
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('completed_at')
+            ->count();
+    }
+
+    public function userChapterProgressPercent(int $enrollmentId): int
+    {
+        if (!in_array($this->type, [ProductItemType::Chapter])) {
+            return 0;
+        }
+
+        return EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->where('product_item_id', $this->id)
+            ->where('user_id', UserService::userId())
+            ->first()
+            ?->progress_percent ?? 0;
+    }
 
     /* Accessors */
     public function getUriAttribute(): string
@@ -283,14 +397,21 @@ class ProductItem extends Model
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
     }
 
-    public function isPublished(): bool
+    public function getAttachmentDurationSumAttribute()
     {
-        return !is_null($this->published_at);
+        return (json_decode($this->payload ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
     }
 
-    public function isScheduled(): bool
+    public function getChapterUrlAttribute(): string
     {
-        return !is_null($this->scheduled_for);
+        return is_null($this->parent_id) ? route('course.chapter', [$this->product->slug, $this->id]) : route('course.chapter', [$this->product->slug, $this->parent_id]);
+    }
+
+    public function getItemUrlAttribute(): string
+    {
+        return is_null($this->parent_id)
+            ? route('course.item', [$this->product->slug, $this->id, $this->firstItemOfChapter()?->id])
+            : route('course.item', [$this->product->slug, $this->parent_id, $this->id]);
     }
 
     /* Relations */
@@ -335,9 +456,19 @@ class ProductItem extends Model
         return $this->hasMany(ProductItem::class, 'parent_id');
     }
 
+    public function publishedItems(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id')->whereNotNull('published_at')->orderBy('order');
+    }
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'parent_id');
+    }
+
+    public function log(): HasOne
+    {
+        return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')->where('user_id', UserService::userId());
     }
 
     public function rootItem(): BelongsTo
@@ -361,5 +492,10 @@ class ProductItem extends Model
     public function fields(): HasMany
     {
         return $this->hasMany(FormField::class, 'item_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Core\SuperType\Http\Controllers;
 
+use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\SuperType\Http\Filters\SuperTypeFilter;
 use App\Core\SuperType\Validator\SuperTypeValidator;
@@ -25,19 +26,25 @@ class SuperTypeController
 
     public function add()
     {
-        return WebResponse::view('modules.core.super-type.form');
+        $icons = Icon::getForSelect();
+
+        return WebResponse::view('modules.core.super-type.form', compact('icons'));
     }
 
     public function edit(SuperType $superType)
     {
-        return WebResponse::view('modules.core.super-type.form', compact('superType'));
+        $icons = Icon::getForSelect();
+
+        return WebResponse::view(
+            'modules.core.super-type.form',
+            compact('superType', 'icons')
+        );
     }
 
     public function createOrUpdate(Request $request, SuperType $superType)
     {
         $validator = SuperTypeValidator::validateOrFail($request->all());
-        $data = $validator->only(['name_en', 'name_fa', 'entity', 'description']);
-        $map = config('superType.model_map', []);
+        $data = $validator->only(['name_en', 'name_fa', 'entity_type', 'description']);
         $values = $validator->get('values');
         $keys = $validator->get('keys');
         $payload = array_filter(array_combine($keys, $values));
@@ -47,7 +54,7 @@ class SuperTypeController
         $superType->creator_id = UserService::userId();
         $superType->name_en = $data['name_en'];
         $superType->name_fa = $data['name_fa'];
-        $superType->entity = $map[$data['entity']];
+        $superType->entity_type = $data['entity_type'];
         $superType->description = $data['description'];
         $superType->payload = $payload;
         $superType->save();

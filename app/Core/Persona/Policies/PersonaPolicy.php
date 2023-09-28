@@ -6,7 +6,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 
-// TODO: develop PersonaPolicies.
+// TODO: develop PersonaPolicy.
 class PersonaPolicy
 {
     // AccessResponse::deny('message', 'routeName');
@@ -21,6 +21,11 @@ class PersonaPolicy
     }
 
     public function view(User $user, Persona $persona): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function quiz(User $user, Persona $persona): AccessResponse
     {
         return AccessResponse::allow();
     }

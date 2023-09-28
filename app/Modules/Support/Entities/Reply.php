@@ -2,6 +2,9 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -13,19 +16,18 @@ use App\Modules\Support\Events\TopicVerified;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\Support\Database\Factories\ReplyFactory;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
- * @property int $replier_id
+ * @property int $g
  * @property int $topic_id
+ * @property int $replier_id
  * @property string $content
  * @property bool $is_verified
  * @property int $likes
- * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
+ * @property LikesLogObject $likes_log
  * @property Carbon|null $deleted_at
  * @property Carbon $replied_at
  *
@@ -36,7 +38,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class Reply extends Model
 {
     use HasAttachment, HasFactory;
-    use EntityHasMetadataTrait;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -48,34 +49,25 @@ class Reply extends Model
         'likes_log' => LikesLogCast::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Reply', 'پاسخ');
-	}
-
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
     {
         $reply = new Reply;
         $reply->content = $content;
         $reply->topic()->associate($topic);
-        $reply->replier()->associate($replier);
+        $reply->replier_id = $replier->id;
+//        $reply->replier()->associate($replier);
         $reply->save();
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }
 
         event(new ReplyCreated($reply->topic, $reply, $replier));
-
         return $reply;
     }
 
     protected static function newFactory()
     {
         return ReplyFactory::new();
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'id';
     }
 
     /**
@@ -114,6 +106,28 @@ class Reply extends Model
         return $builder->where('is_verified', true);
     }
 
+    public function isOwner(User $user): bool
+    {
+        return $user->id == $this->replier_id;
+    }
+
+    public function canEditBy(User $user): bool
+    {
+        if ($user->hasRole('administrator')) {
+            return true;
+        }
+        if (!$this->isOwner($user)) {
+            return false;
+        }
+        if ($user->hasRole('teacher') || $user->hasRole('mentor')) {
+            return true;
+        }
+        if ($this->replied_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT) {
+            return true;
+        }
+        return false;
+    }
+
     public function getSeenByTopicOwnerAttribute(): bool
     {
         if (is_null($this->topic->creator_last_seen_at)) {
@@ -127,26 +141,19 @@ class Reply extends Model
         return true;
     }
 
-    public function isOwner(User $user): bool
+    public function getReplierIdAttribute()
     {
-        return $user->id == $this->replier_id;
-    }
+        $teacher = Position::find(9);
+        $replierAsEmployee = Employee::query()
+            ->where('user_id', $this->attributes['replier_id'])
+            ->where('position_id', $teacher->id)
+            ->first();
+        if ($replierAsEmployee) {
+            $this->attributes['from_support'] = true;
+        } else {
+            $this->attributes['from_support'] = false;
+        }
 
-    public function canEditBy(User $user): bool
-    {
-        if($user->hasRole('administrator')){
-            return true;
-        }
-        if(!$this->isOwner($user)){
-            return false;
-        }
-        if($user->hasRole('teacher') || $user->hasRole('mentor')){
-            return true;
-        }
-        if($this->replied_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT)
-        {
-            return true;
-        }
-        return false;
+        return $this->attributes['replier_id'];
     }
 }

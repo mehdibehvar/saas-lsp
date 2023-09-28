@@ -1,0 +1,20 @@
+<div class="list-row">
+    <div class="content">
+        <div class="scrollable">
+            <div class="list-col lg">
+                <span class="title">{{ $hook->title_fa }}</span>
+                <small class="subtitle">{{ $hook->title_en }}</small>
+            </div>
+        </div>
+        <div class="list-col align-items-end">
+            <span class="title">وضعیت</span>
+            <small class="subtitle">{{ $hook->status->toPersian() }}</small>
+        </div>
+        <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
+        <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
+        <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
+        </a>
+    </div>
+</div>

@@ -10,11 +10,12 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>فقط برای دوره خاص</label>
-                        <select name="" id="" class="select-js-courses">
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
+                        <select name="" id="" class="select2">
+                            <option></option>
+                            <option value="1"><?=FAKER('course') ?></option>
+                            <option value="2"><?=FAKER('course') ?></option>
+                            <option value="3"><?=FAKER('course') ?></option>
+                            <option value="4"><?=FAKER('course') ?></option>
                         </select>
                     </div>
                 </div>
@@ -33,22 +34,24 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>فقط کاربر خاص</label>
-                        <select name="" id="" class="select-js-user">
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
+                        <select name="" id="" class="select2">
+                            <option></option>
+                            <option value="1"><?=FAKER('full_name') ?></option>
+                            <option value="2"><?=FAKER('full_name') ?></option>
+                            <option value="3"><?=FAKER('full_name') ?></option>
+                            <option value="4"><?=FAKER('full_name') ?></option>
                         </select>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>فقط دانشجویان خاص</label>
-                        <select name="" id="" class="select-js-students">
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
+                        <select name="" id="" class="select2">
+                            <option></option>
+                            <option value="1"><?=FAKER('course') ?></option>
+                            <option value="2"><?=FAKER('course') ?></option>
+                            <option value="3"><?=FAKER('course') ?></option>
+                            <option value="4"><?=FAKER('course') ?></option>
                         </select>
                     </div>
                 </div>

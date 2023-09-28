@@ -20,6 +20,12 @@ class CourseController
             ->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'products' => $courses,
+            ]);
+        }
+
         return WebResponse::view(
             'modules.hlms.course.list',
             compact('courses')
@@ -40,9 +46,9 @@ class CourseController
     {
         $validator = CourseValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'slug', 'name_en', 'name_fa',
-                                     'description', 'teachers', 'price', 'status',
-                                 ]);
+            'slug', 'name_en', 'name_fa', 'is_sequential',
+            'description', 'teachers', 'price', 'status',
+        ]);
 
         $course->created_by = UserService::userId();
         $course->slug = $data['slug'];
@@ -52,6 +58,7 @@ class CourseController
         $course->teachers = $data['teachers'] ?? null;
         $course->price = $data['price'];
         $course->status = $data['status'];
+        $course->is_sequential = isset($data['is_sequential']);
         $course->save();
 
         return JsonResponse::success('دوره مورد نظر با موفقیت ذخیره شد.');
@@ -62,5 +69,16 @@ class CourseController
         $course->delete();
 
         return JsonResponse::success('دوره حذف شد.');
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('searchKey');
+        $data = Course::query()
+            ->search($searchKey)
+            ->select(['id', 'slug', 'name_en', 'name_fa'])
+            ->get();
+
+        return JsonResponse::success('', compact('data'));
     }
 }

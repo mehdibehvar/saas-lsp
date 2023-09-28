@@ -9,7 +9,8 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="user_id" class="select-js-chapter-user">
+                <select name="user_id" class="select2">
+                    <option></option>
                     @foreach($users as $user)
                         <option value="{{ $user->id }}">{{ $user->real_name }} - {{ $user->email }}</option>
                     @endforeach
@@ -17,7 +18,8 @@
             </div>
             <div class="input-group">
                 <label>سرفصل</label>
-                <select name="chapter_ids" class="select-js-chapter-index">
+                <select name="chapter_ids" class="select2">
+                    <option></option>
                     @foreach($chapters as $productId => $productChapters)
                         @foreach($productChapters['roots'] ?? [] as $chapter)
                             <option value="{{ $chapter->id }}">{{ $chapter->title }}</option>

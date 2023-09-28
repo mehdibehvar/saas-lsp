@@ -11,7 +11,7 @@ class GiftValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'organization_id' => 'required|exists:organizations,id',
+            'organization_id' => 'required|exists:org_organizations,id',
             'title' => 'required|string|max:1024',
             'description' => 'nullable|string',
             'gift_type' => 'required|in:'.implode(',', array_column(GiftType::cases(), 'value')),

@@ -9,7 +9,7 @@ class UploadBannerValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'file' => 'required|mimes:jpg,jpeg,png',
+            'file' => 'required',
             'title' => 'required|string|min:3',
             'description' => 'nullable|min:3',
         ];
@@ -25,5 +25,4 @@ class UploadBannerValidator extends EntityValidator
         }
         return false;
     }
-
 }

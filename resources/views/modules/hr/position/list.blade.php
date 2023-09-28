@@ -28,41 +28,6 @@
 @section('modals')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-course-header').magicSuggest({
-            placeholder: 'دوره‌ها...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-subscription-header').magicSuggest({
-            placeholder: 'نوع ثبت‌نام...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-certificate-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-index').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
     @include('Script::chartjs')
     <script>
         var ctx = $("#canvas");

@@ -1,0 +1,157 @@
+<?php
+
+use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Http\Controllers\FollowupController;
+use App\Core\BPMS\Http\Controllers\TaskController;
+use App\Core\BPMS\Http\Controllers\WorkflowController;
+use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
+use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
+use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
+use App\Core\BPMS\Http\Controllers\WorkflowStateController;
+use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
+use Illuminate\Support\Facades\Route;
+
+// Workflow screen:
+Route::prefix('core/bpms/workflow')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('to-screen', [WorkflowScreenController::class, 'toScreen'])
+            ->name('toScreen');
+
+        Route::get('{workflow:id}/screen', [WorkflowScreenController::class, 'screen'])
+            ->can('screen', 'workflow')
+            ->name('screen');
+
+        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+            ->can('screen', 'workflow')
+            ->name('followup.modal');
+    });
+
+// Task routes:
+Route::prefix('core/bpms/workflow/{workflow:id}/task')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
+            ->can('create', Task::class . ',workflow')
+            ->name('task.available.owners');
+
+        Route::post('update-form', [TaskController::class, 'updateTaskForm'])
+            ->can('create', Task::class . ',workflow')
+            ->name('task.updateForm');
+
+        Route::post('add', [TaskController::class, 'createOrUpdateTask'])
+            ->can('create', Task::class . ',workflow')
+            ->name('task.store');
+
+        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdateTask'])
+            ->can('update', Task::class . ',workflow,task')
+            ->name('task.update');
+    });
+
+
+Route::prefix('core/bpms/workflow/{task:id}/followup')
+    ->name('bpms.workflow.followup.')
+    ->group(function () {
+        Route::post('add', [FollowupController::class, 'store'])
+            ->can('create', Followup::class . ',task')
+            ->name('store');
+
+        Route::post('refer', [FollowupController::class, 'refer'])
+            ->can('refer', Followup::class . ',task')
+            ->name('refer');
+
+        Route::post('coupon', [FollowupController::class, 'coupon'])
+            ->can('coupon', Followup::class . ',task')
+            ->name('coupon');
+
+        Route::post('send-message', [FollowupController::class, 'sendMessage'])
+            ->can('sendMessage', Followup::class . ',task')
+            ->name('sendMessage');
+    });
+
+// Workflow management routes:
+Route::prefix('core/bpms/workflow')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('list', [WorkflowController::class, 'list'])
+            ->can('viewAny', Workflow::class)
+            ->name('list');
+
+        Route::view('add', 'modules.bpms.workflow.form')
+            ->can('create', Workflow::class)
+            ->name('add');
+
+        Route::post('add', [WorkflowController::class, 'createOrUpdate'])
+            ->can('create', Workflow::class)
+            ->name('store');
+
+        Route::get('{workflow:id}/edit', [WorkflowController::class, 'edit'])
+            ->can('update', 'workflow')
+            ->name('edit');
+
+        Route::post('{workflow:id}/edit', [WorkflowController::class, 'createOrUpdate'])
+            ->can('update', 'workflow')
+            ->name('update');
+
+        Route::post('{workflow:id}/delete', [WorkflowController::class, 'delete'])
+            ->can('delete', 'workflow')
+            ->name('delete');
+    });
+
+// Workflow variables routes:
+Route::prefix('core/bpms/variable/{workflow:id}')
+    ->name('bpms.variable.')
+    ->group(function () {
+        Route::post('add', [WorkflowVariableController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+
+        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update');
+
+        Route::post('{variable:id}/delete', [WorkflowVariableController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete');
+    });
+
+// Workflow states routes
+Route::prefix('core/bpms/state/{workflow:id}')
+    ->name('bpms.state.')
+    ->group(function () {
+        Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+
+        Route::post('{state:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update');
+
+        Route::post('{state:id}/delete', [WorkflowStateController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete');
+
+        Route::post('{state:id}/toggle', [WorkflowStateController::class, 'toggle'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('toggle');
+    });
+
+// Workflow distribution routes
+Route::prefix('core/bpms/distribution/{workflow:id}')
+    ->name('bpms.distributionPlan.')
+    ->group(function () {
+        Route::post('store', [WorkflowDistributionPlanController::class, 'store'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+    });
+
+// TODO: refactor
+Route::prefix('core/bpms/state/{state:id}')
+    ->name('bpms.state.action.')
+    ->group(function () {
+        Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
+//            ->can('update', Workflow::class . ',workflow')
+            ->name('updateForm');
+    });

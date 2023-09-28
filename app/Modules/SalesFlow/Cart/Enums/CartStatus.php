@@ -11,9 +11,39 @@ enum CartStatus: string
     case FAILED = 'failed';
     case CANCELED = 'canceled';
 
-    public function is($status)
+    public function isDraft()
     {
-        return $this == $status;
+        return $this == self::DRAFT;
+    }
+
+    public function isPending()
+    {
+        return $this == self::PENDING;
+    }
+
+    public function isExpired()
+    {
+        return $this == self::EXPIRED;
+    }
+
+    public function isPaid()
+    {
+        return $this == self::PAID;
+    }
+
+    public function isFailed()
+    {
+        return $this == self::FAILED;
+    }
+
+    public function isCanceled()
+    {
+        return $this == self::CANCELED;
+    }
+
+    public function isLocked()
+    {
+        return $this->isCanceled() || $this->isExpired() || $this->isPaid();
     }
 
     public function toPersian(): string

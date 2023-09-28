@@ -27,11 +27,11 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'supertype' => 'nullable|numeric',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
-            'free_access' => 'required|array',
-            'categories' => 'nullable|array',
-            'pre_reqs' => 'nullable|numeric',
-            'tags' => 'nullable|array',
-            'gift_products' => 'nullable|array',
+            'free_access' => 'nullable|array',
+            'categories' => 'required|numeric',
+            'pre_reqs' => 'nullable',
+            'gift_products' => 'nullable',
+            'tags' => 'required|array',
             'estimated_time' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
             'status' => 'required|numeric',
@@ -52,6 +52,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'teacher2_share' => 'nullable|numeric',
             'teacher3_id' => 'nullable|numeric',
             'teacher3_share' => 'nullable|numeric',
+            'community_id' => 'nullable|numeric|exists:support_communities,id',
         ];
     }
 

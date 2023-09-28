@@ -4,9 +4,11 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\General\Utilities\Ip;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Entities\Setting;
@@ -33,14 +35,19 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Jobs\ImportProductItem;
+use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -51,7 +58,13 @@ class ProductController extends Controller
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
-            ->paginate($request->query->get('page_size') ?? 10);
+            ->paginate($request->query->get('page_size') ?? 100);
+
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'products' => $products,
+            ]);
+        }
 
         return WebResponse::view('modules.lms.product.list', compact('products'));
     }
@@ -69,9 +82,8 @@ class ProductController extends Controller
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $terms = Term::where('module', 'lms')->latest()->get();
-        $categories = $terms->where('type', 'category');
-        $tags = $terms->where('type', 'tag');
+        $categories = Term::where('type', 'category')->where('module', 'lms')->latest()->get();
+        $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $productStreamService = ProductStreamService::persianList();
         $productCycleDays = ProductCycleDays::persianList();
@@ -84,9 +96,16 @@ class ProductController extends Controller
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
-        $teachers = Employee::where('position_id', Position::where('name_en', 'teacher')->first()->id)->get();
+        $teachers = Employee::query()->whereIn('position_id', [
+            1,
+            2,
+            9,
+            11,
+            17
+        ])->get();
+        $communites = Community::all();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers'));
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -160,7 +179,15 @@ class ProductController extends Controller
 
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
-        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
+        $deleteCode = Str::random(10);
+        $channels = [];
+        if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
+            $videoStreamService = new VideoStream();
+            $channels = $videoStreamService->getChannels(perPage: 500)['data'];
+        }
+        $meta = json_decode($product?->meta);
+        $seo = json_decode($product?->seo);
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('seo', 'meta', 'product', 'deleteCode', 'channels'));
     }
 
     public function uploadCatalogue(Request $request, Product $product)
@@ -250,7 +277,7 @@ class ProductController extends Controller
             }
 
             if ($request->has('color')) {
-                $product->icon_single_color = $setColorValidator->get('color');
+                $product->color = $setColorValidator->get('color');
                 $product->save();
             }
         } catch (\Exception $exception) {
@@ -374,5 +401,62 @@ class ProductController extends Controller
                 }
             }
         }
+    }
+
+    public function delete(Request $request, Product $product)
+    {
+        $DeleteProductValidator = DeleteProductValidator::validateOrFail($request->all());
+        $product->delete();
+        return JsonResponse::success('محصول با موفقیت حذف شد', [
+            'backUrl' => route('lms.product.list')
+        ]);
+    }
+
+    public function importItems(Request $request, Product $product)
+    {
+        $videoStreamService = new VideoStream();
+        $channelVideos = $videoStreamService->getVideos($request->get('channel_id'), perPage: 500)['data'];
+
+        $parent = ProductItem::create([
+            'product_id' => $product->id,
+            'type' => ProductItemType::Chapter,
+            'title' => $product->title,
+            'order' => 0,
+            'creator_id' => auth()->id(),
+            'published_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        $videosCount = sizeof($channelVideos);
+        foreach ($channelVideos as $round => $video)
+            ImportProductItem::dispatch($video, $product, $parent, auth()->id(), $videosCount - ++$round);
+
+        $product->stream_id = $request->get('channel_id');
+        $product->save();
+
+        return JsonResponse::success(sprintf('%s جلسه با موفقیت ایمپورت شد!', $videosCount), [
+            'backUrl' => route('lms.product.editor', $product->slug)
+        ]);
+    }
+
+
+    public function metadata(Request $request, Product $product)
+    {
+        $meta = json_decode($product?->meta, true) ?? [];
+        $seo = json_decode($product?->seo, true) ?? [];
+        $meta['slogan'] = strip_tags($request->get('slogan'));
+        $meta['short_description'] = $request->get('short_description');
+        $meta['demo_video_urls'] = explode("\r\n", $request->get('demo_video_urls'));
+
+        $seo['title'] = $request->get('seo_title');
+        $seo['description'] = $request->get('seo_description');
+
+        $product->meta = json_encode($meta);
+        $product->seo = json_encode($seo);
+        $product->description = $request->get('description');
+        $product->save();
+
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 }

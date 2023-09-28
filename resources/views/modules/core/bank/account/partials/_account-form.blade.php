@@ -54,8 +54,8 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>وضعیت</label>
-            <select name="status" id="" class="select-js-department_id">
-                <option value="" selected disabled>انتخاب کن ...</option>
+            <select name="status" id="" class="select2">
+                <option></option>
                 @foreach($statuses as $name => $persianName)
                     <option
                         value="{{ $name }}" {{ $account?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
@@ -66,8 +66,8 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>نوع Iban</label>
-            <select name="iban" id="" class="select-js-department_id">
-                <option selected disabled value="">انتخاب کن ...</option>
+            <select name="iban" id="" class="select2">
+                <option></option>
                 @foreach($ibans as $name => $persianName)
                     <option
                         value="{{ $name }}" {{ $account?->iban == $name ? 'selected' : '' }}>{{ $persianName }}</option>

@@ -2,43 +2,26 @@
 
 namespace App\Modules\Dashboard\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
+use App\Modules\Dashboard\Entities\Widget;
 use Illuminate\Routing\Controller;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        //return view('dashboard::index');
-    }
+        $widgets = Widget::query()
+            ->userHaveAccess(UserService::user())
+            ->where('is_active', '=', true)
+            ->orderBy('order')
+            ->get();
+        $widgets = Widget::checkRequiredModules($widgets)
+            ->pluck('slug')->toArray();
 
-    public function create()
-    {
-        //return view('dashboard::create');
-    }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show($id)
-    {
-        //return view('dashboard::show');
-    }
-
-    public function edit($id)
-    {
-        //return view('dashboard::edit');
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
+        return WebResponse::view(
+            'modules.dashboard.index',
+            compact('widgets')
+        );
     }
 }

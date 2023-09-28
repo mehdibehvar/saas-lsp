@@ -24,24 +24,26 @@
                         <div class="col-lg-3">
                             <div class="input-group sm">
                                 <label class="min-w-fit">در سوال</label>
-                                <select name="" class="select-js-question">
-                                    <option value="">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
-                                    <option value="">نام خانوادگی</option>
-                                    <option value="">در کدام یک از تیم های مشغول به کار هستید؟</option>
-                                    <option value="">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
+                                <select name="" class="select2">
+                                    <option></option>
+                                    <option value="1">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
+                                    <option value="2">نام خانوادگی</option>
+                                    <option value="3">در کدام یک از تیم های مشغول به کار هستید؟</option>
+                                    <option value="4">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group sm">
                                 <label class="min-w-fit">پاسخ</label>
-                                <select name="" class="select-js-sm">
-                                    <option value="">معادل است با</option>
-                                    <option value="">معادل نیست با</option>
-                                    <option value="">شروع می‌شود با</option>
-                                    <option value="">تمام می‌شود با</option>
-                                    <option value="">شامل می‌شود</option>
-                                    <option value="">شامل نمی‌شود</option>
+                                <select name="" class="select2">
+                                    <option></option>
+                                    <option value="1">معادل است با</option>
+                                    <option value="2">معادل نیست با</option>
+                                    <option value="3">شروع می‌شود با</option>
+                                    <option value="4">تمام می‌شود با</option>
+                                    <option value="5">شامل می‌شود</option>
+                                    <option value="6">شامل نمی‌شود</option>
                                 </select>
                             </div>
                         </div>
@@ -63,24 +65,26 @@
                         <div class="col-lg-3">
                             <div class="input-group sm">
                                 <label class="min-w-fit">در سوال</label>
-                                <select name="" class="select-js-question">
-                                    <option value="">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
-                                    <option value="">نام خانوادگی</option>
-                                    <option value="">در کدام یک از تیم های مشغول به کار هستید؟</option>
-                                    <option value="">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
+                                <select name="" class="select2">
+                                    <option></option>
+                                    <option value="1">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
+                                    <option value="2">نام خانوادگی</option>
+                                    <option value="3">در کدام یک از تیم های مشغول به کار هستید؟</option>
+                                    <option value="4">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group sm">
                                 <label class="min-w-fit">پاسخ</label>
-                                <select name="" class="select-js-sm">
-                                    <option value="">معادل است با</option>
-                                    <option value="">معادل نیست با</option>
-                                    <option value="">شروع می‌شود با</option>
-                                    <option value="">تمام می‌شود با</option>
-                                    <option value="">شامل می‌شود</option>
-                                    <option value="">شامل نمی‌شود</option>
+                                <select name="" class="select2">
+                                    <option></option>
+                                    <option value="1">معادل است با</option>
+                                    <option value="2">معادل نیست با</option>
+                                    <option value="3">شروع می‌شود با</option>
+                                    <option value="4">تمام می‌شود با</option>
+                                    <option value="5">شامل می‌شود</option>
+                                    <option value="6">شامل نمی‌شود</option>
                                 </select>
                             </div>
                         </div>
@@ -97,11 +101,12 @@
                             <label class="fw-700">برو به</label>
                         </div>
                         <div class="col-lg-6">
-                            <select name="" class="select-js-question">
-                                <option value="">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
-                                <option value="">نام خانوادگی</option>
-                                <option value="">در کدام یک از تیم های مشغول به کار هستید؟</option>
-                                <option value="">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
+                            <select name="" class="select2">
+                                <option></option>
+                                <option value="1">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
+                                <option value="2">نام خانوادگی</option>
+                                <option value="3">در کدام یک از تیم های مشغول به کار هستید؟</option>
+                                <option value="4">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
                             </select>
                         </div>
                     </div>
@@ -116,11 +121,12 @@
                             <label class="fw-700">پس از پاسخ به این سوال، همیشه برو به</label>
                         </div>
                         <div class="col-lg-7">
-                            <select name="" class="select-js-question">
-                                <option value="">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
-                                <option value="">در کدام یک از تیم های مشغول به کار هستید؟</option>
-                                <option value="">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
-                                <option value="">نام ۲ نفر از افرادی که در خیلی قبولشون داری رو برامون بنویس</option>
+                            <select name="" class="select2">
+                                <option></option>
+                                <option value="1">نام کسب و کاری که در آن فعال هستید را وارد نمایید</option>
+                                <option value="2">در کدام یک از تیم های مشغول به کار هستید؟</option>
+                                <option value="3">در حال حاضر در چقدر حس و حالت خوبه؟ یه امتیاز حسی از ۱ تا ۱۰ بده</option>
+                                <option value="4">نام ۲ نفر از افرادی که در خیلی قبولشون داری رو برامون بنویس</option>
                             </select>
                         </div>
                     </div>

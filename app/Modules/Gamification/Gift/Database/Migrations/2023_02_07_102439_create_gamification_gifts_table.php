@@ -14,7 +14,7 @@ return new class extends Migration{
 
             $table->unsignedBigInteger('organization_id')->nullable();
             $table->foreign('organization_id')
-                ->on('organizations')
+                ->on('org_organizations')
                 ->references('id')
                 ->nullOnDelete();
 

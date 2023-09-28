@@ -6,14 +6,13 @@
 @if ($level === 'error')
 # @lang('Whoops!')
 @else
-# @lang('Hello!')
+@lang('Hello!')
 @endif
 @endif
 
 {{-- Intro Lines --}}
 @foreach ($introLines as $line)
-{{ $line }}
-
+{!! $line !!}
 @endforeach
 
 {{-- Action Button --}}
@@ -31,8 +30,7 @@
 
 {{-- Outro Lines --}}
 @foreach ($outroLines as $line)
-{{ $line }}
-
+{!! $line !!}
 @endforeach
 
 {{-- Salutation --}}

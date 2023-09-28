@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('organizations', function (Blueprint $table) {
+        Schema::create('org_organizations', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('owner_id');
@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->foreign('parent_id')
-                ->on('organizations')
+                ->on('org_organizations')
                 ->references('id')
                 ->nullOnDelete();
             $table->integer('max_discount_percent')->default(20);
@@ -44,6 +44,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('organizations');
+        Schema::dropIfExists('org_organizations');
     }
 };

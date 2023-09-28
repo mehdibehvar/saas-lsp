@@ -38,6 +38,12 @@ class TermFilter extends EntityFilter
         return $this;
     }
 
+    public function isParent(): static
+    {
+        $this->query->where('parent_id', '=', null);
+        return $this;
+    }
+
     public function byModule(string $module = null): static
     {
         if (!is_null($module) and !is_null(TermModule::tryFrom($module)))

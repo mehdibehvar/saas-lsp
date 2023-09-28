@@ -14,7 +14,7 @@ enum NotificationChannels: string
         return match ($this) {
             self::APP => 'درون برنامه',
             self::MAIL => 'ایمیل',
-            self::SMS => 'اس ام اس',
+            self::SMS => 'پیامک',
             self::TELEGRAM => 'تلگرام',
         };
     }

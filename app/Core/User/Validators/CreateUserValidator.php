@@ -6,7 +6,6 @@ use App\Core\General\Contracts\EntityValidator;
 
 class CreateUserValidator extends EntityValidator
 {
-
     public function rules(): array
     {
         return [
@@ -16,6 +15,7 @@ class CreateUserValidator extends EntityValidator
             'got_acceptance_to_create_user' => 'nullable|in:on',
             'mobile_verified' => 'nullable|in:on',
             'send_login_info' => 'nullable|in:on',
+            'password' => 'nullable|min:8'
         ];
     }
 }

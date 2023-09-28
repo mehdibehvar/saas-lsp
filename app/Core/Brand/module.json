@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"Brand","alias":"brand","slug":"brand","name_en":"Brand","name_fa":"","namespace":"App\\Core\\Brand","icon_class":"","route_name":"","is_active":1,"entities":{"Brand":{"name_en":"Brand","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

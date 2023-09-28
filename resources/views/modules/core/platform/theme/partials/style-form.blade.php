@@ -114,7 +114,7 @@
         <div class="input-group ltr">
             <label class="w-50 fs-15">base background</label>
             @relativeInclude('select-color', ['name' => 'base_bg', 'value' => $theme->variables->base_bg ?? '--primary-7'])
-            <label style="background: var(--base-bg);flex-grow: 1;"></label>
+            <label style="max-width: 30px;background: var(--base-bg);flex-grow: 1;"></label>
         </div>
     </div>
     <div class="col">
@@ -151,13 +151,6 @@
             <label class="w-50 fs-15">stickybar item bg hover</label>
             @relativeInclude('select-color', ['name' => 'stickybar_item_bg_hover', 'value' => $theme->variables->stickybar_item_bg_hover ?? '--primary-30'])
             <label style="background: var(--stickybar-item-bg-hover);flex-grow: 1;"></label>
-        </div>
-    </div>
-    <div class="col">
-        <div class="input-group ltr">
-            <label class="w-50 fs-15">sidebar background</label>
-            @relativeInclude('select-color', ['name' => 'sidebar_bg', 'value' => $theme->variables->sidebar_bg ?? '--primary-7'])
-            <label style="background: var(--sidebar-bg);flex-grow: 1;"></label>
         </div>
     </div>
     <div class="col">

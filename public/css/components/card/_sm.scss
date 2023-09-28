@@ -1,7 +1,9 @@
 .card{
   &-info {
-    .item .text {
-      gap: 8px;
+    .item, .tab {
+        .text {
+            gap: 8px;
+        }
     }
     &.responsive-sm {
       .item{
@@ -50,5 +52,28 @@
             line-height: 8px;
             font-size: 6px;
         }
+        &.sm{
+            .title {
+                font-size: 11px;
+                line-height: 10px;
+            }
+            .subtitle {
+                font-size: 5px;
+                line-height: 5px;
+            }
+        }
+    }
+}
+.card-grid-icons{
+    --item-w: 110px;
+}
+.card-grid-activable{
+    --item-w: 120px;
+    i{
+        font-size: 30px;
+    }
+    .title{
+        font-size: 15px;
+        line-height: 26px;
     }
 }

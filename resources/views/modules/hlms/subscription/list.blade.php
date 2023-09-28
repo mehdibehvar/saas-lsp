@@ -21,8 +21,12 @@
                     </form>
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
-                <div class="col-lg-2 col-sm-2 col-2 me-auto">
-                    <div class="btn-success sm w-100" onclick="toggleClass(this, '.list-row-simple', 'collapsed')">
+                <div class="col-lg-3 col-sm-2 col-2 me-auto text-start">
+                    <a class="btn-circle sm si-import-2"
+                       href="{{ route('lms.enrollment.import', ['type' => \App\Modules\LMS\Enrollment\Enums\EnrollmentType::HlmsCourse->value, 'menu' => 'hlms']) }}"
+                       data-tooltip="ایمپورت دسته جمعی دانش پذیران">
+                    </a>
+                    <div class="btn-primary sm" onclick="toggleClass(this, '.list-row-simple', 'collapsed')">
                         <i class="si-plus-r"></i>
                         <span>افزودن دانش پذیر</span>
                     </div>

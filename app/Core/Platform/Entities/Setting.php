@@ -50,14 +50,14 @@ class Setting extends Model
 
     public static function allCached()
     {
-        return Cache::remember('settings.all:'.App::getLocale(), 60 * 60 * 24 * 7, function () {
+        return Cache::remember('settings.all:' . App::getLocale(), 60 * 60 * 24 * 7, function () {
             return self::query()->pluck('value', 'key');
         });
     }
 
     public static function forgetCache()
     {
-        Cache::forget('settings.all:'.App::getLocale());
+        Cache::forget('settings.all:' . App::getLocale());
     }
 
     public static function setMany($settings)

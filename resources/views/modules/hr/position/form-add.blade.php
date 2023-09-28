@@ -35,7 +35,7 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>والد</label>
-                                    <select name="parent_id" class="select-js-parent">
+                                    <select name="parent_id" class="select2">
                                         @foreach($positions as $positionItem)
                                             <option
                                                     value="{{ $positionItem->id }}" {{ $position?->id == $positionItem->id ? 'selected' : '' }}>{{ $positionItem->name_fa }}</option>
@@ -46,7 +46,7 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>تیم</label>
-                                    <select name="team" class="select-js-department">
+                                    <select name="team" class="select2">
                                         @foreach($teams as $team)
                                             <option
                                                     value="{{ $team->id }}" {{ $position?->team_id == $team->id ? 'selected' : '' }}>{{ $team->name_fa }}</option>
@@ -56,8 +56,8 @@
                             </div>
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label>آیکن</label>
-                                    <select name="icon" class="select-js-icon">
+                                    <label>آیکون</label>
+                                    <select name="icon" class="select2">
                                         @for($i=0;$i<10;$i++)
                                             <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>
                                         @endfor
@@ -67,7 +67,7 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>رنگ</label>
-                                    <select name="color" class="select-js-color">
+                                    <select name="color" class="select2">
                                         @for($i=0;$i<10;$i++)
                                             <option class="" style="background: red"
                                                     value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
@@ -78,7 +78,7 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>نقش ها</label>
-                                    <select name="roles" class="select-js-color">
+                                    <select name="roles" class="select2">
                                         @foreach($roles as $role)
                                             <option class="" style="background: red"
                                                     value="{{ $role->id }}">{{ $role->name_en }}</option>
@@ -174,7 +174,8 @@
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
-                                                    <select class="select-js-competency">
+                                                    <select class="select2" data-placeholder="جستجوی شایستگی ...">
+                                                        <option></option>
                                                         <option value="#"></option>
                                                     </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
@@ -238,7 +239,8 @@
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
-                                                    <select class="select-js-competency">
+                                                    <select class="select2" data-placeholder="جستجوی شایستگی ...">
+                                                        <option></option>
                                                         <option value="#"></option>
                                                     </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
@@ -302,7 +304,8 @@
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
-                                                    <select class="select-js-competency">
+                                                    <select class="select2" data-placeholder="جستجوی شایستگی ...">
+                                                        <option></option>
                                                         <option value="#"></option>
                                                     </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
@@ -366,7 +369,8 @@
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
-                                                    <select class="select-js-competency">
+                                                    <select class="select2" data-placeholder="جستجوی شایستگی ...">
+                                                        <option></option>
                                                         <option value="#"></option>
                                                     </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
@@ -392,39 +396,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-parent').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-department').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-icon').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-color').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-competency').magicSuggest({
-            placeholder: 'جستجوی شایستگی ...',
-            cls: 'select-js w-100',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-    </script>
     @include('Script::chartjs')
     <script>
         var ctx = $("#canvas");

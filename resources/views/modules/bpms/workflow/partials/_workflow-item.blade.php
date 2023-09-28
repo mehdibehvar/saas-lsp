@@ -1,0 +1,29 @@
+<div class="list-row">
+    <div class="content">
+        <div class="scrollable">
+            <div class="list-col">
+                <span class="title">{{ $workflow->name_fa }}</span>
+                <small class="subtitle">{{ $workflow->name_en }}</small>
+            </div>
+            <div class="list-col full flex-row">
+                <div class="workflow-states without-icon">
+                     @foreach ($workflow->states as $state)
+                        <span style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
+                        {{ $state->name_fa }}
+                    </span>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="list-col sm fs-13">{{ $workflow->type->toPersian() }}</div>
+
+        <div class="d-flex align-items-center">
+            <a href="{{ route('bpms.workflow.screen', $workflow->id) }}" target="_blank" class="row-icon btn-circle sm si-eye"></a>
+            <a href="{{ route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+                  data-modal='{"action":"{{ route('bpms.workflow.delete', $workflow->id) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
+        </div>
+
+    </div>
+</div>

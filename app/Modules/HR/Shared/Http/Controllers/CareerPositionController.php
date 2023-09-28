@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Validators\AddCareerPositionValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class CareerPositionController extends Controller
@@ -72,5 +73,19 @@ class CareerPositionController extends Controller
         }
 
         return JsonResponse::successfullyCreated('فرصت شغلی ایجاد شد');
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+
+        $data = Position::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('name_en', 'LIKE', "%$searchKey%")
+                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+            })
+            ->get(['name_en', 'name_fa']);
+
+        return JsonResponse::success('', compact('data'));
     }
 }

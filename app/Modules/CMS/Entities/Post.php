@@ -2,6 +2,9 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -9,6 +12,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
+use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -21,16 +25,17 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Post extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
-    protected $guarded = [];
     protected $casts = [
         'seo' => 'array',
         'type' => PostType::class,
-        'status' => PostStatus::class
+        'status' => PostStatus::class,
+        'meta' => 'array',
     ];
+
     protected $fillable = [
         'slug',
         'type',
@@ -46,6 +51,8 @@ class Post extends Model
         'note',
         'deadline',
         'persona_ids',
+        'creator_id',
+        'published_at',
     ];
 
     protected static function newFactory()
@@ -59,11 +66,11 @@ class Post extends Model
         $meta = $this->getMetaAsArray();
 
         match ($type) {
-            'visit' => isset($meta['visit']) ? $meta['visit'] += $value : $meta['visit'] = $value,
-            'rate' => isset($meta['rate']) ? $meta['rate'] += $value : $meta['rate'] = $value,
-            'like' => isset($meta['like']) ? $meta['like'] += $value : $meta['like'] = $value,
-            'dislike' => isset($meta['dislike']) ? $meta['dislike'] += $value : $meta['dislike'] = $value,
-            'bookmark' => isset($meta['bookmark']) ? $meta['bookmark'] += $value : $meta['bookmark'] = $value,
+            'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
+            'rates' => isset($meta['rates']) ? $meta['rates'] += $value : $meta['rates'] = $value,
+            'likes' => isset($meta['likes']) ? $meta['likes'] += $value : $meta['likes'] = $value,
+            'dislikes' => isset($meta['dislikes']) ? $meta['dislikes'] += $value : $meta['dislikes'] = $value,
+            'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
         $this->attributes['meta'] = json_encode($meta);
@@ -80,6 +87,8 @@ class Post extends Model
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
+//            ->where('status', CommentStatus::Approved->value)
+//            ->orderByDesc('created_at');
     }
 
     public function user(): BelongsTo
@@ -87,8 +96,36 @@ class Post extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
-
     /*Accessor*/
+    public function getViewsAttribute()
+    {
+        return $this->getMetaAsArray()['views'] ?? 0;
+    }
+
+    public function getRatesAttribute()
+    {
+        return $this->getMetaAsArray()['rates'] ?? 0;
+    }
+
+    public function setRatesAttribute($value)
+    {
+        $meta = $this->getMetaAsArray();
+
+        $meta['rates'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getLikesAttribute()
+    {
+        return $this->getMetaAsArray()['likes'] ?? 0;
+    }
+
+    public function getDislikesAttribute()
+    {
+        return $this->getMetaAsArray()['dislikes'] ?? 0;
+    }
+
     public function getCreatedAtInPersianAttribute(): string
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
@@ -113,6 +150,7 @@ class Post extends Model
 
     public function getDeadlineInPersianAttribute(): string
     {
+        if (is_null($this->attributes['deadline'])) return '';
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
@@ -129,27 +167,67 @@ class Post extends Model
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
-    }
-
-    public function getMetaAsArray(): array
-    {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
     public function getCommentsWithChildrenAttribute()
     {
-        $parents = $this->comments->where('parent_id', null);
+        $parents = $this->comments()
+            ->orderByDesc('created_at')
+            ->where('status', CommentStatus::Approved->value)
+            ->where('parent_id', null)
+            ->get();
         return $this->findChildren($parents);
     }
 
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
-            $children = $this->comments->where('parent_id', $comment->id);
+            $user = User::findByEmail($comment->author_email);
+            if (!is_null($user)) {
+                $comment->avatar_url = $user->avatar_url;
+            } else {
+                $comment->avatar_url = asset('img/gravatar.jpeg');
+            }
+
+            $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
+            if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
+                $comment->from_support = true;
+            } else {
+                $comment->from_support = false;
+            }
+            $children = $this->comments()
+                ->orderBy('id')
+                ->where('status', CommentStatus::Approved->value)
+                ->where('parent_id', $comment->id)
+                ->get();
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });
         return CommentResource::collection($comments);
+    }
+
+    public function getIsFeaturedAttribute(): bool
+    {
+        $postMeta = json_decode($this->attributes['meta'], true);
+        if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
+            return true;
+        return false;
+    }
+
+    public function getPostAttachmentsAttribute()
+    {
+        $attachments = $this->attachments()->whereIn('type', [
+            AttachmentType::AUDIO,
+            AttachmentType::VIDEO,
+            AttachmentType::IMAGE,
+            AttachmentType::ATTACHMENT,
+        ])->toBase()->get();
+        return $attachments->groupBy('type');
+    }
+
+    public function getMetaAsArray(): array
+    {
+        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }

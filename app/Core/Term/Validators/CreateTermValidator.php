@@ -13,11 +13,11 @@ class CreateTermValidator extends EntityValidator
     {
         return [
             'type' => 'required',
-            'slug' => ['required', 'alpha_dash', Rule::unique('core_terms', 'slug')->where('type', $this->requestData['type'])->where('module', $this->requestData['module'])],
+            'slug' => ['required', Rule::unique('core_terms', 'slug')->where('type', $this->requestData['type'])->where('module', $this->requestData['module'])],
             'name_en' => 'required|min:2',
             'name_fa' => 'required|min:2',
             'related_keywords' => 'nullable',
-            'content' => 'required',
+            'content' => 'nullable',
             'media' => 'nullable',
             'meta' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('core_terms', 'id')->where('type', $this->requestData['type'])],
