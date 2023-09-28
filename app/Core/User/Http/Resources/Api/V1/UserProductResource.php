@@ -66,8 +66,16 @@ class UserProductResource extends JsonResource
         $enrollment = Enrollment::findByUserAndProduct($userId, $productId);
 
         return [
-            'items_count' => ProductItem::where('product_id', $productId)->where('type', '!=', ProductItemType::Heading)->count(),
-            'logs_count' => EnrollmentLog::where('enrollment_id', $enrollment->id)->where('user_id', $userId)->count(),
+            'items_count' => ProductItem::query()
+                ->where('product_id', $productId)
+                ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->count(),
+            'logs_count' => EnrollmentLog::query()
+                ->where('enrollment_id', $enrollment->id)
+                ->where('user_id', $userId)
+                ->whereNull('progress_percent')
+                ->count(),
         ];
     }
 }

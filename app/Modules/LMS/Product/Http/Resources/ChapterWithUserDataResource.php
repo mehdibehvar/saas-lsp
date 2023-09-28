@@ -36,6 +36,7 @@ class ChapterWithUserDataResource extends JsonResource
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,
             'first_item' => $this->first_item,
+            'items' => ProductItemWithoutAttachmentsResourceCollection::collection($this->publishedItems)
         ];
     }
 }

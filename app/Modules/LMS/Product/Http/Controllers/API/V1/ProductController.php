@@ -149,6 +149,7 @@ class ProductController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
         $chapters = ProductItem::query()
+            ->with(['publishedChildren'])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
