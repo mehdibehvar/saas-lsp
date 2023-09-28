@@ -11,6 +11,7 @@ class ProductItemApplicationException extends BusinessException
     private const COULD_NOT_PUBLISH_PRODUCT_ITEM = 'آیتم منتشر نشد';
     private const ITEM_DOES_NOT_HAVE_VIDEO = 'آیتم ویدیویی ندارد';
     private const DUPLICATE_VIDEO = 'ویدیو وجود دارد';
+    private const CAN_NOT_PUBLISH_CHAPTER_WITH_NO_PUBLISHED_ITEMS = 'سرصفل باید جلسه منتشر شده داشته باشد';
 
     public static function couldNotFindProductItem(): self
     {
@@ -30,5 +31,10 @@ class ProductItemApplicationException extends BusinessException
     public static function duplicateVideo(): self
     {
         return new self(self::DUPLICATE_VIDEO);
+    }
+
+    public static function canNotPublishChapterWithNoPublishedItems(): self
+    {
+        return new self(self::CAN_NOT_PUBLISH_CHAPTER_WITH_NO_PUBLISHED_ITEMS);
     }
 }
