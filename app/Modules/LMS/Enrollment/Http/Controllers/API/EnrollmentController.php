@@ -9,6 +9,7 @@ use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentStatus;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
@@ -52,6 +53,7 @@ class EnrollmentController extends Controller
             ->with($apiDto->getWith())
             ->cloneQuery()
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->find($id);
 
         return JsonResponse::success('', ($enrollment?->toArray() ?? []));
@@ -63,6 +65,7 @@ class EnrollmentController extends Controller
             ::with(['entity', 'entity.items'])
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 

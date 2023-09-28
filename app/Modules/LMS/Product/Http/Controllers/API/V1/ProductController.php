@@ -147,7 +147,9 @@ class ProductController extends Controller
     public function chaptersWithUserData(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-
+        if(!$enrollment){
+            JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
         $chapters = ProductItem::query()
             ->with(['publishedChildren'])
             ->withCount(['publishedChildren'])
