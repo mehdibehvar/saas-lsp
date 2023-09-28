@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Core\BI\Http\Controllers;
+
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Core\BI\Entities\Dashboard;
+use App\Core\BI\Entities\Widget;
+use Illuminate\Database\QueryException;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
+
+class DashboardController extends Controller
+{
+    public function redirectToDefault()
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        $pinedDashboard = $user->getSetting('pined_dashboard');
+        /* @var Dashboard $defaultDashboard */
+        if ($pinedDashboard) {
+            $defaultDashboard = Dashboard::query()
+                ->userHaveAccess($user)
+                ->where('slug', '=', $pinedDashboard)
+                ->where('is_active', '=', true)
+                ->first();
+        }
+        if (!isset($defaultDashboard) || !$defaultDashboard) {
+            $defaultDashboard = Dashboard::query()
+                ->userHaveAccess($user)
+                ->where('is_active', '=', true)
+                ->orderBy('order')
+                ->first();
+        }
+        if (!$defaultDashboard) {
+            // We are sure of the existence of this dashboard because it was created in Seeders.
+            $defaultDashboard = Dashboard::query()
+                ->where('slug', '=', 'user')
+                ->first();
+        }
+
+        return WebResponse::redirectWithParameter(
+            'dashboard.screen',
+            ['dashboard' => $defaultDashboard->slug],
+        );
+    }
+
+    public function screen(Dashboard $dashboard)
+    {
+        $widgets = Widget::checkRequiredModules($dashboard->widgets)
+            ->pluck('slug')->toArray();
+
+        return WebResponse::view(
+            'modules.dashboard.screen',
+            compact('dashboard', 'widgets')
+        );
+    }
+
+    public function pin(Dashboard $dashboard)
+    {
+        /* @var User $user*/
+        $user = UserService::user();
+
+        try {
+            $user->storeSetting('pined_dashboard', $dashboard->slug);
+        }catch (QueryException $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            return WebResponse::redirectBack()->withErrors('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
+        }
+
+        return WebResponse::redirectWithParameter(
+            'dashboard.screen',
+            ['dashboard' => $dashboard->slug],
+            ['success' => 'داشبورد با موفقیت پین شد.']
+        );
+    }
+}
