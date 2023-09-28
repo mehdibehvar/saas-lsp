@@ -22,11 +22,13 @@ class DashboardController extends Controller
                 ->where('is_active', '=', true)
                 ->first();
         }
-        $defaultDashboard = $defaultDashboard ?? Dashboard::query()
-            ->userHaveAccess($user)
-            ->where('is_active', '=', true)
-            ->orderBy('order')
-            ->first();
+        if (!isset($defaultDashboard) || !$defaultDashboard) {
+            $defaultDashboard = Dashboard::query()
+                ->userHaveAccess($user)
+                ->where('is_active', '=', true)
+                ->orderBy('order')
+                ->first();
+        }
         if (!$defaultDashboard) {
             abort(403, 'شما به داشبورد دسترسی ندارید!');
         }
