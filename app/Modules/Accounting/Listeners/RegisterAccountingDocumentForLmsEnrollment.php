@@ -27,10 +27,10 @@ class RegisterAccountingDocumentForLmsEnrollment
         $this->issuePayDocument($amount);
     }
 
-    public function issuePayDocument(int $amount)
+    public function issuePayDocument(int|float $amount)
     {
         $document = AccountingDocument::new(
-            $this->item, $this->user, DocumentType::Sale,
+            $this->item, $this->user, DocumentType::Sale, $amount,
             "سند پرداخت {$this->item->entity->title}"
         );
 

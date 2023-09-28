@@ -59,7 +59,7 @@ class AccountingDocument extends Model
     }
 
     public static function new(
-        CartItem $item, User $user, DocumentType $type,
+        CartItem $item, User $user, DocumentType $type, int|float $amount,
         ?string $description1 = null, ?string $description2 = null
     ): self
     {
@@ -71,6 +71,7 @@ class AccountingDocument extends Model
         $document->entity_type = $item->entity->getMorphClass();
         $document->entity_id = $item->entity->getKey();
         $document->payment_id = $payment->id;
+        $document->sum_amount = $amount;
         $document->type = $type;
         $document->paid_at = $payment->verified_at;
         $document->description1 = $description1;
