@@ -10,19 +10,11 @@
             <div class="input-group">
                 <label>هدیه به</label>
                 <select name="src_product_id" class="select2">
-                    <option></option>
-                    @foreach($onSaleProducts as $product)
-                        <option value="{{ $product->id }}">دانشچویان دوره {{ $product->title }}</option>
-                    @endforeach
                 </select>
             </div>
             <div class="input-group">
                 <label>دوره هدیه</label>
                 <select name="target_product_id" class="select2">
-                    <option></option>
-                    @foreach($onSaleProducts as $product)
-                        <option value="{{ $product->id }}">{{ $product->title }}</option>
-                    @endforeach
                 </select>
             </div>
             <label>
