@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->string('name_fa', 512);
             $table->string('name_en', 256);
 
-            $table->unsignedInteger('order');
+            $table->unsignedInteger('order')->index();
             $table->boolean('is_active')->default(0);
 
             $table->json('allowed_roles');
