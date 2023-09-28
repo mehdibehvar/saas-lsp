@@ -27,7 +27,10 @@ class DashboardPolicy extends Policy
 
     private function doseUserHaveAccess(User $user, Dashboard $dashboard): bool
     {
-        return in_array($user->id, $dashboard->allowed_users) ||
-            in_array($user->position?->name_en, $dashboard->allowed_roles);
+        if (empty($dashboard->allowed_roles) || in_array($user->position?->name_en, $dashboard->allowed_roles)) {
+            return true;
+        }
+
+        return in_array($user->id, $dashboard->allowed_users);
     }
 }

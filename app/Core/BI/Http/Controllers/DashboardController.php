@@ -15,9 +15,10 @@ class DashboardController extends Controller
 {
     public function redirectToDefault()
     {
-        /* @var User $user*/
+        /* @var User $user */
         $user = UserService::user();
         $pinedDashboard = $user->getSetting('pined_dashboard');
+        /* @var Dashboard $defaultDashboard */
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
@@ -33,7 +34,10 @@ class DashboardController extends Controller
                 ->first();
         }
         if (!$defaultDashboard) {
-            abort(403, 'شما به داشبورد دسترسی ندارید!');
+            // We are sure of the existence of this dashboard because it was created in Seeders.
+            $defaultDashboard = Dashboard::query()
+                ->where('slug', '=', 'user')
+                ->first();
         }
 
         return WebResponse::redirectWithParameter(

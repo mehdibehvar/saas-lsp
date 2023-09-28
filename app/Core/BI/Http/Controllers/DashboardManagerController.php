@@ -4,11 +4,9 @@ namespace App\Core\BI\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\BI\Database\Seeders\WidgetTableSeeder;
 use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Http\Filters\DashboardFilter;
-use App\Core\BI\Utilities\DashboardUtility;
 use App\Core\BI\Validators\DashboardValidator;
 use Illuminate\Http\Request;
 
