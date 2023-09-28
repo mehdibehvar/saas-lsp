@@ -240,4 +240,12 @@ class EnrollmentController extends Controller
         !isset($errors) ?: throw new ValidateException($errors);
         return WebResponse::view('modules.lms.enrollment.import-form', ['newEnrollments' => $newEnrollments ?? []]);
     }
+
+    public function toggleActive(Request $request, Enrollment $enrollment)
+    {
+        dd($request->all());
+        $enrollment->toggleActive()->save();
+
+        return JsonResponse::success('ذخیره شد');
+    }
 }

@@ -20,9 +20,13 @@
             </div>
         </div>
         <label class="ms-4" data-tooltip="فعال/غیرفعال">
-            <input type="checkbox" class="switch success" name="is_active" value="">
+            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" method="post" data-jsc="ajax-form">
+                @method('put')
+                @csrf
+                <input type="checkbox" class="switch success" name="is_active" onchange="">
+            </form>
         </label>
-        @include('Component::progress-circle', ['percent' => rand(1,100)])
+        @include('Component::progress-circle', ['percent' => $enrollment->progress_percent])
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
            class="row-icon btn-circle sm si-user-arrow-right"
            title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>

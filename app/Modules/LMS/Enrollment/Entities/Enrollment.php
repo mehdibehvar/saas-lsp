@@ -174,6 +174,11 @@ class Enrollment extends Model
 
     /*Functions*/
 
+    public function toggleActive()
+    {
+        return $this->isActive() ? $this->deactivate() : $this->activate();
+    }
+
     public function recalculateAmounts(): self
     {
         $this->must_paid = intval($this->invoices()->sum('amount'));
@@ -192,7 +197,7 @@ class Enrollment extends Model
         return $this->is_active;
     }
 
-    public function deactivate($description): self
+    public function deactivate($description = ''): self
     {
         $payload = $this->payload ?? [];
         $payload['inactivation_description'] = $description;
