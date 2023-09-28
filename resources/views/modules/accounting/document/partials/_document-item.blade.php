@@ -14,9 +14,9 @@
             </div>
         </div>
         <div class="list-col sm">{{ $document->type->toPersian() }}</div>
-        <div
-            class="list-col sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
         <div class="list-col sm fa-number">{{ number_format($document->sum_amount) }} تومان</div>
+        <div
+            class="list-col sm fs-14 {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
             <a href="{{ route('accounting.document.edit', $document->id) }}"

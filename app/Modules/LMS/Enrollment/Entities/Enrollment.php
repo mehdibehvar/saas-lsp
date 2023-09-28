@@ -87,7 +87,7 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null): Enrollment
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -104,6 +104,7 @@ class Enrollment extends Model
         $enrollment->entity_type = $entity->getMorphClass();
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
+        $enrollment->cart_id = $cartId;
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
