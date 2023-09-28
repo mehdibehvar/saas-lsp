@@ -151,7 +151,12 @@ class WorkflowScreenController
     {
         $currentTab = $request->get('tab');
         $workflow->load('states');
-        $task->load(['state', 'user', 'user.enrollments', 'user.enrollments.entity']);
+        $task->load([
+            'state', 'user',
+            'user.enrollments' => function ($query) {
+                $query->orderByDesc('created_by');
+            }, 'user.enrollments.entity'
+        ]);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->when($task->next_followup_date, function (Builder $query) use ($task) {
