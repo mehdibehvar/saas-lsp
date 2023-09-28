@@ -86,10 +86,11 @@
                     data: function (params) {
                         return {
                             s: params.term,
+                            type: 100,
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
+                        let results = data.data.map(item => {
                             return {
                                 id: item.id,
                                 text: item.title + " - " + item.type,
@@ -101,6 +102,55 @@
                     }
                 }
             });
+
+            $('#product_chapter_lists').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            type: 1,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id + '-' + item.item_type,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#src_product_id, #target_product_id').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            type: 100,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
         });
     </script>
 @endsection
