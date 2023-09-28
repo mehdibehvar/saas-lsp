@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -317,7 +318,7 @@ class ProductRichCollector
         }
 
         $this->data['faculty'] = [
-            'main_teacher' => $product?->mainTeacher(),
+            'main_teacher' => new UserResourceCollection($product?->mainTeacher()),
             'others' => $product?->allFacultyMembersExceptsMainTeacher(),
         ];
     }
