@@ -7,7 +7,7 @@ use Illuminate\Database\Migrations\Migration;
 return new class extends Migration {
     public function up()
     {
-        Schema::create('usermeta', function (Blueprint $table) {
+        Schema::create('user_metas', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('user_id');
@@ -18,7 +18,7 @@ return new class extends Migration {
 
             $table->string('meta_key', 256)->index();
             $table->text('meta_value');
-            $table->unsignedSmallInteger('type')
+            $table->unsignedSmallInteger('type')->index()
                 ->comment('value 1 is user settings.');
 
             $table->timestamps();
@@ -29,6 +29,6 @@ return new class extends Migration {
 
     public function down()
     {
-        Schema::dropIfExists('usermeta');
+        Schema::dropIfExists('user_metas');
     }
 };

@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class UserSetting extends Model
 {
-    protected $table = 'usermeta';
+    protected $table = 'user_metas';
 
     protected $guarded = ['id'];
 
