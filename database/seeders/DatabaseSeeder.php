@@ -5,6 +5,7 @@ namespace Database\Seeders;
 ini_set('memory_limit', '-1');
 
 use App\Core\Access\Database\Seeders\InitRoleSeeder;
+use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSDatabaseSeeder;
 use App\Core\Comment\Database\Seeders\CommentTableSeeder;
 use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
@@ -20,7 +21,6 @@ use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
-use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
             IconSeeder::class,
             QuickbarSeeder::class,
             MarketingDatabaseSeeder::class,
-            WidgetTableSeeder::class,
+            BiDatabaseSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
             SeoSettingsSeeder::class,

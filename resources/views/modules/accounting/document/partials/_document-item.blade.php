@@ -1,7 +1,8 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $document->creator ? $document->creator->avatar : asset('img/robot.svg') }}"
+            <img class="avatar xxl"
+                 src="{{ $document->creator ? $document->creator->avatar : asset('img/7l-robot-light.png') }}"
                  alt="{{ $document->creator->name ?? 'Robot' }}">
             <div class="list-col md">
                 <span class="title">{{ $document->creator->display_name ?? 'سیستم' }}</span>
@@ -13,11 +14,13 @@
             </div>
         </div>
         <div class="list-col sm">{{ $document->type->toPersian() }}</div>
-        <div class="list-col fa-number">{{ number_format($document->payment->amount) }} تومان</div>
-        <div class="list-col fs-13 sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
+        <div
+            class="list-col sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
+        <div class="list-col sm fa-number">{{ number_format($document->sum_amount) }} تومان</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
-            <a href="{{ route('accounting.document.edit', $document->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="{{ route('accounting.document.edit', $document->id) }}"
+               class="row-icon btn-circle sm si-edit-3"></a>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
                   data-modal='{"action":"{{ route('accounting.document.delete', $document->id) }}","header":"حذف سند","message":"آیا قصد دارید این سند را حذف کنید؟","btn":"حذف"}'></span>
         </div>
@@ -53,10 +56,12 @@
                                 </div>
                                 <div class="list-col flex-grow-1"></div>
                                 <div class="list-col sm">
-                                    <span class="title text-danger">{{ number_format($document->sumDebtorAmountRecords()) }}</span>
+                                    <span
+                                        class="title text-danger">{{ number_format($document->sumDebtorAmountRecords()) }}</span>
                                 </div>
                                 <div class="list-col sm">
-                                    <span class="title text-success">{{ number_format($document->sumCreditorAmountRecords()) }}</span>
+                                    <span
+                                        class="title text-success">{{ number_format($document->sumCreditorAmountRecords()) }}</span>
                                 </div>
                             </div>
                         </div>

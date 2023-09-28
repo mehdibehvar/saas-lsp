@@ -11,5 +11,12 @@ class EncryptCookies extends Middleware
      *
      * @var array<int, string>
      */
-    protected $except = ['themeMode', 'token', 'payment_back_url', 'logout_referer', 'auth_referer'];
+    protected $except = [
+        'themeMode',
+        'token',
+        'payment_back_url',
+        'logout_referer',
+        'auth_referer',
+        'pined_dashboard',
+    ];
 }
