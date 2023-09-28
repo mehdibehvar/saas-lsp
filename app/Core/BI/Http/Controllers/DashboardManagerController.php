@@ -21,8 +21,8 @@ class DashboardManagerController
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
-        DashboardUtility::loadAllowedRoles($dashboards->items());
-        DashboardUtility::loadAllowedUsers($dashboards->items());
+        Dashboard::loadAllowedRoles($dashboards->items());
+        Dashboard::loadAllowedUsers($dashboards->items());
 
         return WebResponse::view(
             'modules.dashboard-manager.list',
