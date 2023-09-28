@@ -195,6 +195,7 @@ class CommunityRichCollector extends RichCollector
         $this->data['participants_count'] = Reply::query()
             ->select(['replier_id'])
             ->groupBy('replier_id')
+            ->get()
             ->count();
     }
 }
