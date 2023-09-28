@@ -2,8 +2,8 @@
     <div class="content">
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
-                <img class="avatar ms-2" data-tooltip="{{ $followup->creator->display_name ?? 'سیستم' }}"
-                     src="{{ $followup->creator->avatar ?? asset('img/robot.svg') }}">
+                <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator->display_name ?? 'سیستم' }}"
+                     src="{{ $followup->creator->avatar ?? asset('img/7l-robot-light.png') }}">
             </div>
             <div class="list-col md">
                     <span class="title">{{ $followup->type->toPersian() }}
@@ -13,7 +13,8 @@
                     </span>
                 <small class="subtitle">{{ $followup->task->getEntityTitle() }}</small>
             </div>
-            <div class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
+            <div
+                class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
             <div class="list-col xl">
                 <p class="subtitle">{!! $followup->description() !!}</p>
             </div>
