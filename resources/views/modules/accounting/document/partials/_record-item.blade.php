@@ -1,6 +1,6 @@
 <div class="list-row">
     <div class="content">
-        <div class="list-col md">
+        <div class="list-col lg">
             <span class="title">{{ $record->account->code }}: {{ $record->account->title }}</span>
         </div>
         <div class="list-col flex-grow-1">
