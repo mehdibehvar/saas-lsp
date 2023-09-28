@@ -10,7 +10,7 @@ class DocumentFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = AccountingDocument::query()->with(['records', 'creator']);
+        $this->query = AccountingDocument::query()->with(['records', 'records.account', 'creator', 'payment', 'user']);
     }
 
     public function search($searchKey): self
