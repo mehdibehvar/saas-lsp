@@ -665,4 +665,31 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         return $this->hasMany(UserSetting::class, 'user_id');
     }
+
+    public function storeSetting(string $key, string $value)
+    {
+        return UserSetting::query()
+            ->updateOrCreate(
+                ['meta_key' => $key, 'user_id' => $this->id],
+                ['meta_value' => $value]
+            );
+    }
+
+    public function dropSetting(string $key)
+    {
+        return UserSetting::query()
+            ->where('user_id', '=', $this->id)
+            ->where('meta_key', '=', $key)
+            ->delete();
+    }
+
+    public function getSetting(string $key): ?string
+    {
+        /* @var ?UserSetting $setting */
+        $setting = $this->userSettings()
+            ->where('meta_key', '=', $key)
+            ->first();
+
+        return $setting?->meta_value;
+    }
 }

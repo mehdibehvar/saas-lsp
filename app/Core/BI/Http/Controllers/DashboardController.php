@@ -3,18 +3,21 @@
 namespace App\Core\BI\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\UserSetting;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
+use Illuminate\Database\QueryException;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 
 class DashboardController extends Controller
 {
     public function redirectToDefault()
     {
+        /* @var User $user*/
         $user = UserService::user();
-        $pinedDashboard = UserSetting::getValue($user->id, 'pined_dashboard');
+        $pinedDashboard = $user->getSetting('pined_dashboard');
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
@@ -52,7 +55,16 @@ class DashboardController extends Controller
 
     public function pin(Dashboard $dashboard)
     {
-        UserSetting::setValue(UserService::userId(), 'pined_dashboard', $dashboard->slug);
+        /* @var User $user*/
+        $user = UserService::user();
+
+        try {
+            $user->storeSetting('pined_dashboard', $dashboard->slug);
+        }catch (QueryException $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            return WebResponse::redirectBack()->withErrors('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
+        }
 
         return WebResponse::redirectWithParameter(
             'dashboard.screen',
