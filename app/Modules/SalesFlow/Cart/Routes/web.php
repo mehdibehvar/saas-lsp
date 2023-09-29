@@ -21,9 +21,6 @@ Route::prefix('salesflow/cart')
         // For Test :
         Route::post('add', [CartController::class, 'createOrUpdate'])
             ->name('store');
-
-        Route::post('add/item/{cart}', [CartController::class, 'addItem'])
-            ->name('addItem');
     });
 
 

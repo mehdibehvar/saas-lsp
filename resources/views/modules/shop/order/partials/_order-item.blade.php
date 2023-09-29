@@ -33,11 +33,6 @@
             <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card"></span>
         @endif
         <span data-jsc="footer.items" class="row-icon btn-circle sm si-info"></span>
-        <form action="{{ route('salesflow.cart.addItem', $cart->id) }}" method="post" data-jsc="ajax-form"
-              data-after-success="refresh">
-            @csrf
-            <button class="row-icon btn-circle sm si-plus-circle"></button>
-        </form>
     </div>
     <div class="footer items" style="display: none;">
         <div class="mt-3">
