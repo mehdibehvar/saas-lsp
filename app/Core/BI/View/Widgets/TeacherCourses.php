@@ -13,7 +13,9 @@ class TeacherCourses extends Component
     {
         $user = UserService::user();
         $products = Product::query()
-            ->whereRaw('JSON_CONTAINS(teachers, ?)', json_encode(['id' => $user->id]))
+            // TODO: check json columns.
+            ->whereJsonContains('teachers', ['id' => (string)$user->id])
+            ->orWhereJsonContains('teachers', ['id' => $user->id])
             ->limit(10)
             ->get();
 

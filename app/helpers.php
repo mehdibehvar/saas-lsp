@@ -915,8 +915,7 @@ if (!function_exists('get_verification_fields')) {
     {
         $verificationFields = json_decode(setting('verification_fields'), true);
 
-        return !is_array($verificationFields) || empty($verificationFields)
-            ? config('platform.default_verification_fields') : $verificationFields;
+        return $verificationFields ?? [];
     }
 }
 
