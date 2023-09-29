@@ -12,4 +12,9 @@ $(document).ready(function ($) {
     videoRatingCloseBtn.click(function (){
         videoRating.removeClass('show')
     });
+
+    $(".js-redirect").click(function(e) {
+        e.preventDefault();
+        window.location = $(this).data("link");
+    });
 })

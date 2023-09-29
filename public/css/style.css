@@ -15646,20 +15646,22 @@ a.badge-message:hover {
 .card-info .item.shadow-action:hover, .card-info .item.shadow-action.active, .card-info .tab.shadow-action:hover, .card-info .tab.shadow-action.active {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 }
-.card-info .item.hover-action .ha-show, .card-info .tab.hover-action .ha-show {
+.card-info .item .absolute-icon, .card-info .tab .absolute-icon {
   position: absolute;
-  inset: 0;
-  display: -webkit-flex;
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  background: rgb(184, 213, 249);
-  background: linear-gradient(90deg, rgb(184, 213, 249) 20%, rgba(184, 213, 249, 0) 70%);
-  padding-left: 12px;
-  gap: 4px;
+  top: 8px;
+  left: 8px;
+  opacity: 0 !important;
+  width: 12px;
+  height: 12px;
 }
-.card-info .item.hover-action .ha-show > *, .card-info .tab.hover-action .ha-show > * {
-  margin: 0;
+.card-info .item:hover .absolute-icon, .card-info .tab:hover .absolute-icon {
+  opacity: 0.35 !important;
+}
+.card-info .item:hover .absolute-icon:hover, .card-info .tab:hover .absolute-icon:hover {
+  opacity: 1 !important;
+}
+.card-info .item:hover .absolute-icon.active, .card-info .tab:hover .absolute-icon.active {
+  opacity: 1 !important;
 }
 .card-info a.item, .card-info .tab.item {
   cursor: pointer;
