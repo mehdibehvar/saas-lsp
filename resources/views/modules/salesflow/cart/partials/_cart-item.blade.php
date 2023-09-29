@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+            <img class="avatar lg" src="{{ $cart->user?->avatar }}"
                  alt="{{ $cart->user->display_name }}">
             <div class="list-col">
                 <span class="title">{{ $cart->user->display_name }}</span>
@@ -29,9 +29,10 @@
         </div>
         <span class="title d-none d-xl-block text-center">
             <span class="fs-14 d-block {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
-            <span class="fs-12 text-secondary-50" data-tooltip="{{ nice_remaining_time($cart->created_at) }}">{{ nice_date($cart->created_at) }}</span>
+            <span class="fs-12 text-secondary-50"
+                  data-tooltip="{{ nice_remaining_time($cart->created_at) }}">{{ nice_date($cart->created_at) }}</span>
         </span>
-{{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
+        {{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
         <span {{ $cart->payments->count() > 0 ? 'data-jsc=footer.payments' : '' }}
               class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"></span>
         <span data-jsc="footer.items" class="row-icon btn-circle sm si-info"></span>

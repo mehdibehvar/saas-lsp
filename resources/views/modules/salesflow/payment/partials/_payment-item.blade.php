@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+            <img class="avatar lg" src="{{ $payment->cart->user?->avatar }}"
                  alt="{{ $payment->cart->user->display_name }}">
             <div class="list-col">
                 <span class="title">{{ $payment->cart->user->display_name }}</span>
@@ -21,7 +21,9 @@
         <div class="mt-3">
             @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items])
             @if($payment->documents->count() > 0)
-                <div class="alert mt-3 fa-number">{{ $payment->documentRecordCount() }} سند برای این پرداخت ثبت شده است.</div>
+                <div class="alert mt-3 fa-number">{{ $payment->documentRecordCount() }} سند برای این پرداخت ثبت شده
+                    است.
+                </div>
             @else
                 <div class="alert bg-warning mt-3 d-flex">
                     <span>سندی برای این پرداخت ثبت نشده است.</span>
