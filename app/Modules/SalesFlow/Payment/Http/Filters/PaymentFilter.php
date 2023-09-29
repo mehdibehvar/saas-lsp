@@ -27,11 +27,7 @@ class PaymentFilter extends EntityFilter
                 ->orWhere('ip', 'LIKE', "%$searchKey%")
                 ->orWhereHas('cart', function (Builder $query) use ($searchKey) {
                     $query->whereHas('user', function (Builder $query) use ($searchKey) {
-                        $query->orWhere('mobile', 'like', "%$searchKey%")
-                            ->orWhere('email', 'like', "%$searchKey%")
-                            ->orWhere('display_name', 'like', "%$searchKey%")
-                            ->orWhere('real_name', 'like', "%$searchKey%")
-                            ->orWhere('slug', 'like', "%$searchKey%");
+                        $query->search($searchKey);
                     });
                 });
         });
