@@ -111,11 +111,11 @@ class CartItem extends Model
         // When have coupon for cart.
         if ($cartCoupon->type->isPercent()) {
             // When coupon type is percent.
-            return floor($this->final_price - (($this->final_price * $cartCoupon->value) / 100));
+            return max(floor($this->final_price - (($this->final_price * $cartCoupon->value) / 100)), 0);
         }
 
         // When coupon type is amount.
         $percent = ($cart->coupon->value * 100) / $cart->total_price;
-        return floor($this->final_price - (($this->final_price * $percent) / 100));
+        return max(floor($this->final_price - (($this->final_price * $percent) / 100)), 0);
     }
 }

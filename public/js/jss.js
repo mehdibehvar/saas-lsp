@@ -784,12 +784,8 @@ class Tooltipper {
         } else if (tooltipLeft < 4) {
             tooltipLeft = 4;
         }
-        let tooltipTop = elBounds.top + elBounds.height - window.scrollY;
-        if (tooltipTop + tipBounds.height > window.innerHeight - 4) {
-            tooltipTop = elBounds.top - tipBounds.height;
-        } else if (tooltipTop + tipBounds.height > window.scrollY) {
-            tooltipTop = elBounds.top + elBounds.height + window.scrollY;
-        }
+        let tooltipTop = elBounds.top + window.scrollY - (tipBounds.height + 3);
+
         tooltip.style.top = `${tooltipTop}px`;
         tooltip.style.left = `${tooltipLeft}px`;
     }

@@ -13,7 +13,7 @@ class TeacherCourses extends Component
     {
         $user = UserService::user();
         $products = Product::query()
-            ->whereJsonContains('teachers', [['id' => $user->id]])
+            ->whereRaw('JSON_CONTAINS(teachers, ?)', json_encode(['id' => $user->id]))
             ->limit(10)
             ->get();
 

@@ -24,8 +24,8 @@
                     <div class="input-group">
                         <select name="is_temporary" id="is_temporary" class="sm">
                             <option value="">وضعیت</option>
-                            <option value="0" {{ ! isset($accountingDocument) || ! $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
-                            <option value="1" {{ isset($accountingDocument) && $accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
+                            <option value="0" {{ !isset($accountingDocument) || $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
+                            <option value="1" {{ isset($accountingDocument) && !$accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
                         </select>
                     </div>
                 </div>
