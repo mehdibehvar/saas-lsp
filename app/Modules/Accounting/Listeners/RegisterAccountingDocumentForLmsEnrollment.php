@@ -19,10 +19,10 @@ class RegisterAccountingDocumentForLmsEnrollment
 
     public function handle()
     {
-        if ($this->item->final_price <= 0) {
+        $amount = $this->item->amountPaidForThisItem();
+        if ($amount <= 0) {
             return;
         }
-        $amount = $this->item->amountPaidForThisItem();
 
         $this->issuePayDocument($amount);
     }

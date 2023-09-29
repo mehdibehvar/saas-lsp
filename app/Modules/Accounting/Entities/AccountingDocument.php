@@ -76,6 +76,8 @@ class AccountingDocument extends Model
         $document->paid_at = $payment->verified_at;
         $document->description1 = $description1;
         $document->description2 = $description2;
+        $document->created_at = $payment->updated_at;
+        $document->updated_at = $payment->updated_at;
         $document->save();
 
         return $document;
