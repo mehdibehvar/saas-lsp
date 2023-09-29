@@ -27,11 +27,13 @@
                 <span class="text-primary" title="">{{ $cart->coupon->label ?? '' }}</span>
             </div>
         </div>
-        <span class="title d-none d-xl-flex fs-14 {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
+        <span class="title d-none d-xl-block text-center">
+            <span class="fs-14 d-block {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
+            <span class="fs-12 text-secondary-50">{{ nice_remaining_time($cart->created_at) }}</span>
+        </span>
 {{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
-        @if($cart->payments->count() > 0)
-            <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card"></span>
-        @endif
+        <span {{ $cart->payments->count() > 0 ? 'data-jsc=footer.payments' : '' }}
+              class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"></span>
         <span data-jsc="footer.items" class="row-icon btn-circle sm si-info"></span>
         <form action="{{ route('salesflow.cart.addItem', $cart->id) }}" method="post" data-jsc="ajax-form"
               data-after-success="refresh">
