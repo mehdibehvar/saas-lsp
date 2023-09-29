@@ -992,14 +992,14 @@ if (!function_exists('nice_price')) {
             $format = str_replace('%.1f', '%d', $format);
         }
 
-        return sprintf($format, $digit, $string);
+        return to_persian(sprintf($format, $digit, $string));
     }
 }
 
 if (!function_exists('nice_date')) {
     function nice_date($date, string $pattern = '%d %B Y'): string
     {
-        return verta($date)->format($pattern);
+        return to_persian(verta($date)->format($pattern));
     }
 }
 
@@ -1010,7 +1010,7 @@ if (!function_exists('nice_remaining_time')) {
             $date = Carbon::parse($date);
         }
 
-        return $date->diffForHumans();
+        return to_persian($date->diffForHumans());
     }
 }
 

@@ -91,32 +91,4 @@ class CartController
 
         return JsonResponse::success('اضافه شد.');
     }
-
-    public function addItem(Cart $cart)
-    {
-        $product = Product::query()
-            ->inRandomOrder()
-            ->first();
-
-        if (! $product) {
-            return JsonResponse::error('محصولی یافت نشد.');
-        }
-
-        DB::beginTransaction();
-        try {
-            $item = $cart->findItem($product);
-            if ($item) {
-                ++$item->quantity;
-                $item->save();
-            } else {
-                $item = CartItem::newItem($cart, $product, $cart->coupon);
-            }
-            event(new AddedItemToCart($cart, $item, UserService::user()));
-        } catch (Exception $e) {
-            DB::rollBack();
-        }
-        DB::commit();
-
-        return JsonResponse::success('اضافه شد.');
-    }
 }
