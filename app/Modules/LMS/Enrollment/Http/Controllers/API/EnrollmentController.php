@@ -60,7 +60,7 @@ class EnrollmentController extends Controller
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment
-            ::with(['entity', 'entity.items'])
+            ::with(['entity', 'entity.publishedItems'])
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->orderByDesc('last_log_date')
