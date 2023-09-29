@@ -20,7 +20,7 @@ class UserProductResource extends JsonResource
      */
     public function toArray($request)
     {
-        $data = [
+        return [
             'id' => $this->id,
             'type' => $this->type,
             'supertype' => $this->supertype,
@@ -57,31 +57,7 @@ class UserProductResource extends JsonResource
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'items_count' => count($this->publishedItems),
-        ];
-
-        if($request->get('with-user-progress')){
-            $data['progress_in_items'] = $this->calculateProgressInItems($request->user()->id, $this->id);
-        }
-
-        return $data;
-    }
-
-    private function calculateProgressInItems(int $userId, int $productId): array
-    {
-        $enrollment = Enrollment::findByUserAndProduct($userId, $productId);
-
-        return [
-            'items_count' => ProductItem::query()
-                ->where('product_id', $productId)
-                ->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
-                ->whereNotNull('published_at')
-                ->count(),
-            'logs_count' => EnrollmentLog::query()
-                ->where('enrollment_id', $enrollment->id)
-                ->where('user_id', $userId)
-                ->whereNull('progress_percent')
-                ->count(),
+            'items_count' => count($this->publishedItems->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])),
         ];
     }
 }
