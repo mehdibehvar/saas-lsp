@@ -22,6 +22,7 @@ class UpdateEnrollments extends Seeder
             ->whereIn('user_id', $carts->pluck('user_id')->toArray())
             ->get();
 
+        /* @var Enrollment $enrollment */
         foreach ($enrollments as $enrollment) {
             /* @var ?CartItem $item */
             $item = CartItem::query()
@@ -36,6 +37,7 @@ class UpdateEnrollments extends Seeder
                 continue;
             }
             $enrollment->timestamps = false;
+            $enrollment->cart_id = $item->cart_id;
             $enrollment->pay_amount = $item->amountPaidForThisItem();
             $enrollment->save();
         }
