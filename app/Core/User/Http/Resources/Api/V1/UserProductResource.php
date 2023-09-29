@@ -20,7 +20,7 @@ class UserProductResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
+        $data = [
             'id' => $this->id,
             'type' => $this->type,
             'supertype' => $this->supertype,
@@ -54,11 +54,17 @@ class UserProductResource extends JsonResource
             'color' => $this->color,
             'icon_single_color' => $this->icon_single_color,
             'icon_multi_color' => $this->icon_multi_color,
-            'progress_in_items' => $this->calculateProgressInItems($request->user()->id, $this->id),
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at
+            'updated_at' => $this->updated_at,
+            'items_count' => count($this->publishedItems),
         ];
+
+        if($request->get('with-user-progress')){
+            $data['progress_in_items'] = $this->calculateProgressInItems($request->user()->id, $this->id);
+        }
+
+        return $data;
     }
 
     private function calculateProgressInItems(int $userId, int $productId): array
