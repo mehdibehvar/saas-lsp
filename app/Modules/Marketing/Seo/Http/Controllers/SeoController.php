@@ -101,4 +101,9 @@ class SeoController extends Controller
             compact('settings', 'module', 'robotsTxtSetting')
         );
     }
+
+    public function monitor404(Request $request)
+    {
+        return WebResponse::view('modules.marketing.Seo.404-monitor');
+    }
 }

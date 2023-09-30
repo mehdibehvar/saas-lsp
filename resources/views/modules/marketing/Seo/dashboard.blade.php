@@ -37,6 +37,13 @@
                         <span class="title">Robot.Txt</span>
                     </div>
                 </a>
+                <a href="{{ route('marketing.seo.monitor-404') }}"
+                   class="item @if(request()->url() == route('marketing.seo.monitor-404')) active @endif">
+                    <i class="icon si-bug"></i>
+                    <div class="text">
+                        <span class="title">404</span>
+                    </div>
+                </a>
             </div>
             <div class="content padding tab-content active">
                 @yield('tab-content', '')

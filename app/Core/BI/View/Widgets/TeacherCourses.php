@@ -16,7 +16,6 @@ class TeacherCourses extends Component
             // TODO: check json columns.
             ->whereJsonContains('teachers', ['id' => (string)$user->id])
             ->orWhereJsonContains('teachers', ['id' => $user->id])
-            ->limit(10)
             ->get();
 
 
