@@ -12,6 +12,7 @@ use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RegisterAccountingDocumentAfterSalesFlowCompleted implements ShouldQueue
@@ -33,6 +34,7 @@ class RegisterAccountingDocumentAfterSalesFlowCompleted implements ShouldQueue
             return;
         }
 
+        DB::beginTransaction();
         try {
             /* @var CartItem $item */
             foreach ($cart->items()->with(['cart', 'entity', 'cart.payments', 'cart.payments.gateway'])->get() as $item) {
@@ -51,8 +53,10 @@ class RegisterAccountingDocumentAfterSalesFlowCompleted implements ShouldQueue
                 }
             }
         }catch (Exception $e) {
+            DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
         }
+        DB::commit();
 
     }
 }
