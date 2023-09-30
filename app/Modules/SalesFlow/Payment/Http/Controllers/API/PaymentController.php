@@ -64,7 +64,7 @@ class PaymentController
                 ->pay()->jsonSerialize();
 
             return JsonResponse::success('در حال انتقال به درگاه پرداخت...', $response);
-        } catch (PurchaseFailedException|Exception $e) {
+        } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
             $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage()
                 : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
@@ -93,7 +93,7 @@ class PaymentController
 
             event(new PaymentPaid($payment, $user));
 
-        } catch (InvalidPaymentException|InvoiceNotFoundException|PaymentException|CartException|Exception $e) {
+        } catch (Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 

@@ -120,7 +120,7 @@ class PaymentController
 
             event(new PaymentPaid($payment, $user));
 
-        } catch (InvalidPaymentException|PaymentException|CartException|Exception $e) {
+        } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
             $payment->error_message = $e->getMessage();
