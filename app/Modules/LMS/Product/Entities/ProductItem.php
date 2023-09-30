@@ -9,6 +9,7 @@ use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;

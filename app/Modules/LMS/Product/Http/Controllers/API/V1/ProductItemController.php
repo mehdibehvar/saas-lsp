@@ -8,6 +8,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -164,25 +165,16 @@ class ProductItemController extends Controller
         return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->persianScheduleDate()));
     }
 
-    public function locked(Request $request, ProductItem $productItem)
+    public function isLocked(Request $request, ProductItem $productItem)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $productItem->product_id);
         if (!$enrollment) {
             return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
         }
-
-        $totalCount = $productItem
-            ->product
-            ->publishedItems()
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->count();
-
-        $locked = PercentageCalculation::part($productItem->order)
-                ->whole($totalCount)
-                ->calculate() > $enrollment->access_percent;
+        $productItemLockService = new ProductItemLockService();
 
         return JsonResponse::success('', [
-            'locked' => $locked,
+            'locked' => $productItemLockService->isLock($enrollment, $productItem),
         ]);
     }
 }

@@ -32,7 +32,7 @@ class ChapterWithUserDataResource extends JsonResource
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,
             'locked' => $this->locked,
-            'first_item' => $this->first_item,
+            'first_item' => new ProductItemResourceCollection($this->first_item),
         ];
     }
 }

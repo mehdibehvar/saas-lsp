@@ -32,20 +32,23 @@ class ProductItemResourceCollection extends JsonResource
             'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'main_video' => $this->getMainVideo(),
-            'other_attachments' => $this->getOtherAttachments(),
-            'locked' => $this?->locked ?? false,
+            'other_attachments' => $this->getAttachmentsWithout(AttachmentType::MAIN_VIDEO),
+            'locked' => $this->locked,
         ];
     }
 
     private function getMainVideo(): string
     {
         $mainVideo = $this->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-        return $mainVideo['full_url'] = Storage::url($mainVideo?->url);
+        if (!$mainVideo?->url) {
+            return '';
+        }
+        return Storage::url($mainVideo->url);
     }
 
-    private function getOtherAttachments(): array
+    private function getAttachmentsWithout(AttachmentType ...$type): array
     {
-        $otherAttachments = $this->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
+        $otherAttachments = $this->attachments->whereNotIn('type', [$type]);
 
         foreach ($otherAttachments as $key => $attachment) {
             $otherAttachments[$key]['full_url'] = Storage::url($attachment?->url);
