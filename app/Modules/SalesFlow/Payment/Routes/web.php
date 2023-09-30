@@ -46,5 +46,6 @@ Route::prefix('salesflow/payment')
             ->name('directRequest');
 
         Route::get('direct/response/{payment}', [PaymentController::class, 'directResponse'])
+            ->can('responsePay', Gateway::class.',payment')
             ->name('directResponse');
     });

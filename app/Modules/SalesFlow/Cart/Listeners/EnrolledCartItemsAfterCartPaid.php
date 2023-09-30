@@ -50,12 +50,6 @@ class EnrolledCartItemsAfterCartPaid
                 $this->handleShopProduct($item, $entity, $user);
             }
         }
-
-        try {
-            event(new SalesFlowCompleted($cart, $user));
-        }catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-        }
     }
 
     /**
