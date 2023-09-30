@@ -7,6 +7,6 @@
     });
     player.hotkeys({
         volumeStep: 0.1,
-        seekStep: 5
+        seekStep: 10
     });
 </script>
