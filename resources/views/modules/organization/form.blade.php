@@ -51,7 +51,8 @@
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach($organizations as $id => $name_fa)
                                             <option
-                                                    {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name_fa }}</option>
+                                                {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }}
+                                                value="{{ $id }}">{{ $name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -63,7 +64,8 @@
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach(\App\Modules\Organization\Enums\OrganizationType::cases() as $case)
                                             <option
-                                                    {{ isset($organization) && $organization->type == $case ? 'selected' : '' }} value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                                                {{ isset($organization) && $organization->type == $case ? 'selected' : '' }}
+                                                value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -75,7 +77,8 @@
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach(\App\Modules\Organization\Enums\OrganizationSize::cases() as $case)
                                             <option
-                                                    {{ isset($organization) && $organization->size == $case ? 'selected' : '' }} value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                                                {{ isset($organization) && $organization->size == $case ? 'selected' : '' }}
+                                                value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -90,12 +93,7 @@
                             <div class="col-lg-8 col-12">
                                 <div class="input-group">
                                     <label>ناظران سازمان</label>
-                                    <select name="supervisors_id" class="select2">
-                                        <option></option>
-                                        @foreach($users as $user)
-                                            <option value="{{ $user['id'] }}" {{ isset($organization->supervisors_id) && in_array($user['id'], $organization->supervisors_id) ? 'selected' : '' }}>{{ $user['display_name'].' - '.$user['email'] }}</option>
-                                        @endforeach
-                                    </select>
+                                    <select name="supervisors_id" id="supervisors" multiple="multiple" class="select2"></select>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -122,4 +120,30 @@
 @endsection
 
 @section('footer')
+    <script>
+        $(document).ready(function () {
+            $('#supervisors').select2({
+                ajax: {
+                    url: '/api/v1/users',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.display_name + ' ' + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
 @endsection
