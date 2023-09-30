@@ -21,7 +21,7 @@
         <div class="mt-3">
             @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items])
             @if($payment->documents->count() > 0)
-                <div class="alert mt-3 fa-number">{{ $payment->documentRecordCount() }} سند برای این پرداخت ثبت شده
+                <div class="alert mt-3 fa-number">{{ $payment->documentRecordCount() }} رکورد برای سند این پرداخت ثبت شده
                     است.
                 </div>
             @else
