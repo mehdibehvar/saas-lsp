@@ -15,7 +15,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class RegisterAccountingDocumentAfterSalesFlowCompleted implements ShouldQueue
+class RegisterAccountingDocument implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
