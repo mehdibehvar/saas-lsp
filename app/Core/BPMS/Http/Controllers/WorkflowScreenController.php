@@ -154,7 +154,7 @@ class WorkflowScreenController
         $task->load([
             'state', 'user',
             'user.enrollments' => function ($query) {
-                $query->orderByDesc('created_by');
+                $query->orderByDesc('created_at');
             }, 'user.enrollments.entity'
         ]);
         $nextTask = $workflow->tasks()
