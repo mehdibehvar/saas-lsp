@@ -17,6 +17,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
+use Shetabit\Multipay\Exceptions\InvoiceNotFoundException;
+use Shetabit\Multipay\Exceptions\PurchaseFailedException;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment;
 
@@ -24,16 +26,34 @@ class PaymentController
 {
     public function payRequest(Cart $cart, Request $request)
     {
+        $user = UserService::user();
         $cart->pending()->save();
         $gateway = Gateway::getCurrent($request->get('gateway'));
+        /* @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
+        $callbackUrl = $request->get('callbackUrl');
+
+        if (0 === $payment->amount) {
+            $payment->verified_at = now();
+            $payment->paid()->save();
+
+            event(new PaymentPaid($payment, $user));
+            event(new SalesFlowCompleted($payment->cart, $user));
+
+            return JsonResponse::success(
+                'درحال ثبت نام شما در دوره هستیم ...',
+                [
+                    'method' => 'get',
+                    'action' => str_replace('response/###payment_id###', 'succeed', $callbackUrl),
+                    'inputs' => ['message' => 'ثبت نام شما انجام شد.']
+                ]
+            );
+        }
 
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
             $payment->save();
         };
-
-        $callbackUrl = $request->get('callbackUrl');
         $callbackUrl = str_replace('###payment_id###', $payment->id, $callbackUrl);
 
         try {
@@ -43,9 +63,13 @@ class PaymentController
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->jsonSerialize();
 
-            return JsonResponse::success('', $response);
-        } catch (Exception $e) {
-            return JsonResponse::unprocessableEntity('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
+            return JsonResponse::success('در حال انتقال به درگاه پرداخت...', $response);
+        } catch (PurchaseFailedException|Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+            $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage()
+                : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
+
+            return JsonResponse::unprocessableEntity($errorMessage);
         }
     }
 
@@ -69,7 +93,7 @@ class PaymentController
 
             event(new PaymentPaid($payment, $user));
 
-        } catch (InvalidPaymentException|PaymentException|CartException|Exception $e) {
+        } catch (InvalidPaymentException|InvoiceNotFoundException|PaymentException|CartException|Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
@@ -83,11 +107,7 @@ class PaymentController
         }
         DB::commit();
 
-        try {
-            event(new SalesFlowCompleted($payment->cart, $user));
-        }catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-        }
+        event(new SalesFlowCompleted($payment->cart, $user));
 
         return JsonResponse::success('پرداخت با موفقیت انجام شد.');
     }

@@ -65,7 +65,18 @@ class PaymentController
         $cart->pending()->save();
 
         $gateway = Gateway::getCurrent($request->get('gateway'));
+        /* @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
+
+        if (0 === $payment->amount) {
+            $payment->verified_at = now();
+            $payment->paid()->save();
+
+            event(new PaymentPaid($payment, $user));
+            event(new SalesFlowCompleted($payment->cart, $user));
+
+            return JsonResponse::success('پرداخت با موفقیت انجام شد.');
+        }
 
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
@@ -131,11 +142,7 @@ class PaymentController
             );
         }
 
-        try {
-            event(new SalesFlowCompleted($payment->cart, $user));
-        }catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-        }
+        event(new SalesFlowCompleted($payment->cart, $user));
 
         return WebResponse::view(
             'modules.salesflow.payment.success',
