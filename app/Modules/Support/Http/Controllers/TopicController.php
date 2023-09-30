@@ -2,8 +2,6 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -29,8 +27,6 @@ class TopicController
 {
     public function list(Request $request)
     {
-        event(new UserRegistered(User::query()->find(32470)));
-
         $user = UserService::user();
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
@@ -52,7 +48,7 @@ class TopicController
         $user = UserService::user();
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topic->addViews();
+        $topic->addViews()->save();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
@@ -82,13 +78,9 @@ class TopicController
 
     public function createOrUpdate(Request $request, Topic $topic)
     {
-        if (!$request->is('api/*')) {
-            $topicValidator = TopicValidator::validateOrFail($request->all());
-        } else {
-            $topicValidator = TopicValidator::fromRequest($request->all());
-            if ($topicValidator->hasErrors() or $topicValidator->hasCustomError()) {
-                return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
-            }
+        $topicValidator = TopicValidator::fromRequest($request->all());
+        if ($topicValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
         }
 
         $user = UserService::user();
@@ -100,22 +92,19 @@ class TopicController
 
         if (!$topic->exists && isset($data['entity_type'])) {
             $entity = DB::table($data['entity_type'])->find($data['entity_id']);
-//            $topic->entity()->associate($entity);
-            if($entity){
+            if ($entity) {
                 $topic->entity_type = $data['entity_type'];
                 $topic->entity_id = $data['entity_id'];
             }
         }
 
-        if (!$topic->exists) {
-            $topic->creator()->associate($user);
-        }
+        $topic->creator_id = $topic->creator_id ?? $user->id;
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
-        $topic->community_id = (isset($data['community']) and is_numeric($data['community'])) ? $data['community'] : null;
+        $topic->community_id = $data['community'] ?? null;
         $topic->save();
 
         if (isset($data['department'])) {

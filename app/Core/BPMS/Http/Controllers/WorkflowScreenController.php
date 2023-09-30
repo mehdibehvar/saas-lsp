@@ -65,16 +65,18 @@ class WorkflowScreenController
             ->loadCount([
                 'tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
-                        ->when(!$showAny || !has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
+                        ->when(!$searchKey && (!$showAny || !has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser)), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
                         })
-                        ->when($relatedTo, function (Builder $query) use ($relatedTo) {
+                        ->when(!$searchKey && $relatedTo, function (Builder $query) use ($relatedTo) {
                             $data = explode(',', $relatedTo);
                             $query->where('entity_type', '=', $data[0])
                                 ->where('entity_id', '=', $data[1]);
                         })
-                        ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
-                        ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
+                        ->when(!$searchKey, function (Builder $query) use ($filterMap, $filter) {
+                            $query->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today']);
+                        })
+                        ->when(!$searchKey && str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
                             $query
                                 ->whereHas('state', function (Builder $query) {
                                     $query->whereNotIn('position', [
@@ -149,10 +151,17 @@ class WorkflowScreenController
     {
         $currentTab = $request->get('tab');
         $workflow->load('states');
-        $task->load(['state', 'user', 'user.enrollments', 'user.enrollments.entity']);
+        $task->load([
+            'state', 'user',
+            'user.enrollments' => function ($query) {
+                $query->orderByDesc('created_by');
+            }, 'user.enrollments.entity'
+        ]);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
-            ->where('next_followup_date', '>', $task->next_followup_date)
+            ->when($task->next_followup_date, function (Builder $query) use ($task) {
+                $query->where('next_followup_date', '>', $task->next_followup_date);
+            })
             ->orderBy('next_followup_date')
             ->first();
 

@@ -83,4 +83,22 @@ class SeoController extends Controller
             compact('settings', 'module', 'staticCacheSetting')
         );
     }
+
+    public function robotsTxt(Request $request)
+    {
+        $robotsTxtSettingKeys = ['client_robots_txt'];
+        $module = 'marketing.seo';
+        $settings = Setting::query()
+            ->where('module', $module)
+            ->whereIn('key', array_merge($robotsTxtSettingKeys))
+            ->orderBy('type')
+            ->get();
+
+        $robotsTxtSetting = $settings->whereIn('key', $robotsTxtSettingKeys);
+
+        return WebResponse::view(
+            'modules.marketing.Seo.robots-txt-setting',
+            compact('settings', 'module', 'robotsTxtSetting')
+        );
+    }
 }

@@ -12,8 +12,8 @@ use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Events\ReplyDeleted;
 use App\Modules\Support\Events\ReplyDisliked;
 use App\Modules\Support\Events\ReplyLiked;
+use App\Modules\Support\Exceptions\ReplyVerificationException;
 use App\Modules\Support\Validators\ReplyValidator;
-use Exception;
 use Illuminate\Http\Request;
 
 class ReplyController
@@ -80,8 +80,8 @@ class ReplyController
     {
         try {
             $reply->verify();
-        }catch (Exception $e) {
-            return JsonResponse::unprocessableEntity('مشکلی رخ داده است.');
+        }catch (ReplyVerificationException $e) {
+            return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success('پاسخ تایید شد.');

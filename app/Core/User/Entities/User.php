@@ -9,6 +9,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
+use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -89,6 +90,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read string $avatar
  * @property string $avatar_url
  * @property-read Collection|Enrollment[] $enrollments
+ * @property-read Collection|UserSetting[] $userSettings
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -336,9 +338,14 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Address::class);
     }
 
-    public function resume(): HasMany
+    public function occasions(): HasMany
     {
-        return $this->hasMany(Resume::class);
+        return $this->hasMany(Occasion::class);
+    }
+
+    public function resume(): HasOne
+    {
+        return $this->hasOne(Resume::class)->orderByDesc('id');
     }
 
     public function bankAccounts()
@@ -652,5 +659,37 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
         unset($meta[$key]);
         $this->meta = $meta;
+    }
+
+    public function userSettings(): HasMany
+    {
+        return $this->hasMany(UserSetting::class, 'user_id');
+    }
+
+    public function storeSetting(string $key, string $value)
+    {
+        return UserSetting::query()
+            ->updateOrCreate(
+                ['meta_key' => $key, 'user_id' => $this->id],
+                ['meta_value' => $value]
+            );
+    }
+
+    public function dropSetting(string $key)
+    {
+        return UserSetting::query()
+            ->where('user_id', '=', $this->id)
+            ->where('meta_key', '=', $key)
+            ->delete();
+    }
+
+    public function getSetting(string $key): ?string
+    {
+        /* @var ?UserSetting $setting */
+        $setting = $this->userSettings()
+            ->where('meta_key', '=', $key)
+            ->first();
+
+        return $setting?->meta_value;
     }
 }

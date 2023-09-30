@@ -13,8 +13,6 @@
                     <div>
                         <div class="d-flex flex-column gap-1">
                             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                                <input type="hidden" name="filter" value="{{ request('filter') }}">
-                                <input type="hidden" name="s" value="{{ request('s') }}">
                                 @if(request()->has('showAny'))
                                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                                 @endif
@@ -29,12 +27,6 @@
                             </form>
 
                             <form action="{{ url()->current() }}" method="get">
-                                <input type="hidden" name="filter" value="{{ request('filter') }}">
-                                <input type="hidden" name="related_to" value="{{ request('related_to') }}">
-                                @if(request()->has('showAny'))
-                                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                                @endif
-
                                 <div class="input-group sm">
                                     <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="{{ old('s') ?? request('s') }}">
                                     <button class="sm si-search-r"></button>
@@ -57,7 +49,6 @@
         <div class="col-xxl-4 col-5">
             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                 <input type="hidden" name="filter" value="{{ request('filter') }}">
-                <input type="hidden" name="s" value="{{ request('s') }}">
                 @if(request()->has('showAny'))
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
@@ -70,7 +61,6 @@
         </div>
         <div class="col-xxl-4 col-5">
             <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="s" value="{{ request('s') }}">
                 @if(request()->has('showAny'))
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
@@ -100,7 +90,6 @@
         </div>
     </div>
 </div>
-
 
 <div class="col-xxl-6 col-lg-7 col-md-6 align-items-center d-flex justify-content-end gap-5">
     @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))

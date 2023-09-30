@@ -5534,7 +5534,7 @@ disabled:not(.btn-submit),
   --input-card-checked-bg-hover: var(--secondary-2);
   --input-card-checked-bg-checked: var(--success);
   --card-info-color-active: var(--primary);
-  --card-info-bg-hover: var(--secondary-3);
+  --card-info-bg-hover: var(--primary-15);
   --card-info-border-bottom: var(--secondary-5);
   --card-text-pattern-primary-bg: 104, 180, 246;
   --card-text-pattern-warning-bg: 236, 182, 105;
@@ -15649,6 +15649,23 @@ a.badge-message:hover {
 }
 .card-info .item.shadow-action:hover, .card-info .item.shadow-action.active, .card-info .tab.shadow-action:hover, .card-info .tab.shadow-action.active {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+.card-info .item .absolute-icon, .card-info .tab .absolute-icon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  opacity: 0 !important;
+  width: 12px;
+  height: 12px;
+}
+.card-info .item:hover .absolute-icon, .card-info .tab:hover .absolute-icon {
+  opacity: 0.35 !important;
+}
+.card-info .item:hover .absolute-icon:hover, .card-info .tab:hover .absolute-icon:hover {
+  opacity: 1 !important;
+}
+.card-info .item:hover .absolute-icon.active, .card-info .tab:hover .absolute-icon.active {
+  opacity: 1 !important;
 }
 .card-info a.item, .card-info .tab.item {
   cursor: pointer;

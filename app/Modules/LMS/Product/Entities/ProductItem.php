@@ -233,6 +233,10 @@ class ProductItem extends Model
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
+        if (($this->type == ProductItemType::Chapter) and ($this->publishedChildren()->count() <= 0)) {
+            throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
+        }
+
         if ($this->isPublished()) {
             $this->published_at = null;
             if ($this->type == ProductItemType::Chapter) {
@@ -497,5 +501,10 @@ class ProductItem extends Model
     public function children(): HasMany
     {
         return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+    }
+
+    public function publishedChildren(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id')->whereNotNull('published_at');
     }
 }

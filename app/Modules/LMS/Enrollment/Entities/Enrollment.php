@@ -87,7 +87,7 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null): Enrollment
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -104,6 +104,7 @@ class Enrollment extends Model
         $enrollment->entity_type = $entity->getMorphClass();
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
+        $enrollment->cart_id = $cartId;
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
@@ -285,19 +286,6 @@ class Enrollment extends Model
     public function registerLicence(string $licence): Enrollment
     {
         $this->licence = $licence;
-        return $this;
-    }
-
-    public function updateProgressPercent(): self
-    {
-        $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
-        $productItemCount = $this->entity->items()->whereNotIn('type', [
-            ProductItemType::Heading,
-            ProductItemType::Chapter,
-        ])->count();
-
-        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
-        $this->progress_percent = $progressPercent;
         return $this;
     }
 
