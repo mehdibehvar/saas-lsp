@@ -12,7 +12,7 @@
                     </div>
                     <div>
                         <div class="d-flex flex-column gap-1">
-                            <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                            <form action="{{ url()->current() }}">
                                 @if(request()->has('showAny'))
                                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                                 @endif
@@ -24,19 +24,13 @@
                                         >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>
                                     @endif
                                 </select>
-                            </form>
 
-                            <form action="{{ url()->current() }}" method="get">
                                 <div class="input-group sm">
                                     <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="{{ old('s') ?? request('s') }}">
                                     <button class="sm si-search-r"></button>
                                 </div>
-                            </form>
-                            <form action="{{ url()->current() }}" method="get">
+
                                 <input type="hidden" name="filter" value="custom_date">
-                                @if(request()->has('showAny'))
-                                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                                @endif
 
                                 <div class="d-flex gap-1 flex-column flex-sm-row">
                                     <div class="col-lg-6">
