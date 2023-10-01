@@ -36,7 +36,7 @@ return [
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['module' => 'shop', 'type' => 'category', 'menu' => 'shop', 'et' => 'shop_products']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-shopping-bag-2-r", "title" => "سفارشات", "url" => route('shop.order.list'), 'min_access' => RoleLevel::Author],
         ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list', ['et' => 'shop_orders']), 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey']), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'shop', 'menu' => 'shop']), 'min_access' => RoleLevel::Manager],
     ],
     "lms" => [
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Editor],
@@ -56,7 +56,7 @@ return [
         ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list'), 'min_access' => RoleLevel::Author],
         ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => route('hlms.answersheet.list', ['type' => QuestionType::Descriptive->value]), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => '#', 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms']), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms', 'menu' => 'hlms']), 'min_access' => RoleLevel::Manager],
     ],
     "support" => [
         ["icon" => "si-comments-r", "title" => "تاپیک ها", "url" => route('support.topic.list'), 'min_access' => RoleLevel::Reader],
