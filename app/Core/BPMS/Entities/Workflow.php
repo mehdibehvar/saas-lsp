@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
@@ -92,11 +93,32 @@ class Workflow extends Model
         return $this->relations['distributionPlanOwnerCandidates'];
     }
 
-    public function hasDistributionPlan()
+    public function hasDistributionPlan(): bool
     {
         return $this->distribution_plan &&
             (($this->distribution_plan['algorithm_1'] ?? false) || ($this->distribution_plan['algorithm_2'] ?? false)) &&
             ($this->distribution_plan['owner_candidates'] ?? false) && ($this->distribution_plan['hours'] ?? false);
+    }
+
+    public function defaultState(): ?WorkflowState
+    {
+        return $this->states()
+            ->where('position', '=', StatePosition::Start)
+            ->first();
+    }
+
+    public function variablesValidation(string $prefixKeys = ''): array
+    {
+        return $this->variables->map(function ($item) use ($prefixKeys) {
+            return ["$prefixKeys{$item->notmalizedName()}" => $item->validation];
+        })->collapse()->toArray();
+    }
+
+    public function errorMessagesVariablesValidation(string $prefixKeys = ''): array
+    {
+        return $this->variables->map(function ($item) use ($prefixKeys) {
+            return ["$prefixKeys{$item->notmalizedName()}" => sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa)];
+        })->collapse()->toArray();
     }
 
     public function creator(): BelongsTo

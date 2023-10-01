@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Core\BPMS\Validators;
+
+use App\Core\BPMS\Entities\Workflow;
+use App\Core\General\Contracts\EntityValidator;
+
+class ConsultationFormValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        $entity_type = $this->get('entity_type');
+        $emailRule = setting('crm_has_email_field', false) ? 'required' : 'nullable';
+        /* @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+
+        return array_merge(
+            [
+                'entity_type' => 'required|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
+                'entity_id' => "nullable|numeric|exists:$entity_type,id",
+                'full_name' => 'required|string|max:128',
+                'mobile' => 'required|mobile',
+                'email' => "$emailRule|email|max:255",
+                'variable_values' => 'nullable|array',
+            ],
+            $workflow->variablesValidation('variable_values.')
+        );
+    }
+
+    public function messages(): array
+    {
+        /* @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+
+        return $workflow->errorMessagesVariablesValidation('variable_values.');
+    }
+}

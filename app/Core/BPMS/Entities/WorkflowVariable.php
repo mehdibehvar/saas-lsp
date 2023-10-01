@@ -46,7 +46,7 @@ class WorkflowVariable extends Model
         return WorkflowVariableFactory::new();
     }
 
-    public function getNormalizeName()
+    public function notmalizedName()
     {
         return strtolower(str_replace(' ', '_', $this->name_en));
     }

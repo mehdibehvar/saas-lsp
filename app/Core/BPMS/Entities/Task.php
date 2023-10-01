@@ -83,6 +83,48 @@ class Task extends Model
         'must_done_at', 'finalized_at',
     ];
 
+    /**
+     * @param Workflow $workflow
+     * @param array $data
+     * @param User|null $creator
+     * @return Task
+     */
+    public function setData(
+        Workflow       $workflow,
+        array          $data,
+        ?User          $creator = null
+    ): Task
+    {
+        $user = User::findByMobile($data['mobile']);
+        if (!$user && isset($data['email'])) {
+            $user = User::findByEmail($data['email']);
+        }
+        $state = null;
+        if (isset($data['state'])) {
+            /* @var ?WorkflowState $state */
+            $state = WorkflowState::query()->find($data['state']);
+        }
+
+        $this->workflow_id = $workflow->id;
+        $this->created_by = $creator?->id;
+        $this->entity_type = $data['entity_type'] ?? null;
+        $this->entity_id = $data['entity_id'] ?? null;
+        $this->owner_id = $data['owner'] ?? $creator?->id;
+        $this->state_id = $state->id ?? $workflow->defaultState()?->id;
+        $this->current_state_position = $state->position ?? StatePosition::Start;
+        $this->user_id = $user?->id;
+        $this->full_name = $data['full_name'];
+        $this->mobile = $data['mobile'];
+        $this->email = $data['email'] ?? null;
+        $this->description = $data['description'] ?? '';
+        $this->priority = $data['priority'] ?? TaskPriority::Medium;
+        $this->variable_values = $data['variable_values'] ?? null;
+        $this->next_followup_date = $data['next_followup_date'];
+        $this->must_done_at = now()->addSeconds($workflow->max_duration);
+
+        return $this;
+    }
+
     public function getUsernameAttribute()
     {
         return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
