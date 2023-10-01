@@ -1,4 +1,4 @@
-@php($filter = request('filter', 'today'))
+@php($filter = request('filter'))
 <div class="col-xxl-6 col-lg-5 col-md-6">
     <div class="row">
         <div class="col-xxl-1 col-2 d-flex">
@@ -32,15 +32,22 @@
                                     <button class="sm si-search-r"></button>
                                 </div>
                             </form>
-                            <div class="d-flex gap-1 flex-column flex-sm-row">
-                                <div class="col-lg-6">
-                                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="از تاریخ">
+                            <form action="{{ url()->current() }}" method="get">
+                                <input type="hidden" name="filter" value="custom_date">
+                                @if(request()->has('showAny'))
+                                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
+                                @endif
+
+                                <div class="d-flex gap-1 flex-column flex-sm-row">
+                                    <div class="col-lg-6">
+                                        <input type="text" name="from_date" value="{{request('from_date')}}" class="datepicker sm ltr text-center" placeholder="از تاریخ">
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input type="text" name="to_date" value="{{request('to_date')}}" class="datepicker sm ltr text-center" placeholder="تا تاریخ">
+                                    </div>
                                 </div>
-                                <div class="col-lg-6">
-                                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تا تاریخ">
-                                </div>
-                            </div>
-                            <button class="btn-primary sm w-100 mt-3">اعمال فیلتر</button>
+                                <button class="btn-primary sm w-100 mt-3">اعمال فیلتر</button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -65,25 +72,16 @@
                     <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                 @endif
                 <select name="filter" class="select2-sm-solid">
+                    <option></option>
                     <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
-                    <option {{ $filter == 'yesterday' ? 'selected' : '' }} value="yesterday">تسک‌های دیروز</option>
                     <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
                     <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی
                     </option>
-                    <option {{ $filter == 'previous_week' ? 'selected' : '' }} value="previous_week">تسک‌های هفته قبل
+                    <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }} value="delayed_to_a_week">
+                        تسک‌های بیش از 7 روز عقب افتاده
                     </option>
-                    <option {{ $filter == 'next_week' ? 'selected' : '' }} value="next_week">تسک‌های هفته بعد</option>
-                    <option {{ $filter == 'previous_month' ? 'selected' : '' }} value="previous_month">تسک‌های ماه قبل
-                    </option>
-                    <option {{ $filter == 'next_month' ? 'selected' : '' }} value="next_month">تسک‌های ماه بعد</option>
-                    <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }}
-                            value="delayed_to_a_week">تسک‌های عقب افتاده تا یک هفته
-                    </option>
-                    <option {{ $filter == 'delayed_to_a_month' ? 'selected' : '' }}
-                            value="delayed_to_a_month">تسک‌های عقب افتاده تا یک ماه
-                    </option>
-                    <option {{ $filter == 'delayed_for_more_than_a_month' ? 'selected' : '' }}
-                            value="delayed_for_more_than_a_month">تسک‌های عقب افتاده بیش از یک ماه
+                    <option {{ $filter == 'delayed_to_a_month' ? 'selected' : '' }} value="delayed_to_a_month">
+                        تسک‌های بیش از 30 روز عقب افتاده
                     </option>
                 </select>
             </form>
