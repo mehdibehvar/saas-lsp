@@ -17,12 +17,15 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
     public function logs(Request $request, Enrollment $enrollment)
     {
+        $productItemLockService = new ProductItemLockService();
+
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
@@ -39,6 +42,10 @@ class EnrollmentLogController extends Controller
             ->get()
             ->keyBy('id');
 //            ->toArray();
+
+        $items->each(function ($item) use ($enrollment, $productItemLockService) {
+            $item->locked = $productItemLockService->isLock($enrollment, $item);
+        });
 
         $data = [
             'enrollment_id' => $enrollment->id,
