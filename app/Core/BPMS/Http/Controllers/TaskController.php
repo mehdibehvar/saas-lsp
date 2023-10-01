@@ -2,8 +2,10 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -11,6 +13,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class TaskController
 {
@@ -47,12 +50,24 @@ class TaskController
     public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
-        $data = $validator->only([
-            'priority', 'variable_values', 'next_followup_date',
-            'description', 'entity_type', 'entity_id', 'state',
-            'owner', 'full_name', 'mobile', 'email',
-        ]);
-        $task->setData($workflow, $data, UserService::user())->save();
+        $taskData = new TaskDTO(
+            $validator->get('full_name'),
+            $validator->get('mobile'),
+            $validator->get('email'),
+            $validator->get('entity_type'),
+            $validator->get('entity_id'),
+            $validator->get('variable_values'),
+            $validator->get('state'),
+            $validator->get('owner'),
+            Carbon::parse($validator->get('next_followup_date')),
+            TaskPriority::from($validator->get('priority')),
+            $validator->get('description'),
+        );
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
+        $task->prepareTask($workflow, $taskData, $user, UserService::user())->save();
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }
