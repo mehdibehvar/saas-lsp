@@ -19,10 +19,24 @@ class ChapterValidator extends EntityValidator
 
     public function rules(): array
     {
-        $with = implode(',', $this->acceptedRelations);
         return [
-            'with' => "nullable|in:$with"
+            'with' => 'nullable|string'
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        $with = $this->getWith();
+
+        foreach ($with as $item){
+            if(!in_array($item, $this->acceptedRelations)){
+                $this->setError('with معتبر نیست');
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getWith(): array

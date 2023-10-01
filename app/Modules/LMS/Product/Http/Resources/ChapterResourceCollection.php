@@ -6,9 +6,14 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChapterResourceCollection extends JsonResource
 {
+    public function __construct($resource, private bool $withChildren = true)
+    {
+        parent::__construct($resource);
+    }
+
     public function toArray($request)
     {
-        return [
+        $data = [
             'id' => $this->id,
             'root_item' => $this->root_item,
             'parent_id' => $this->parent_id,
@@ -33,7 +38,11 @@ class ChapterResourceCollection extends JsonResource
             'completed_items' => $this->completed_items,
             'locked' => $this->locked,
             'first_item' => $this->first_item,
-            'items' => ProductItemResourceCollection::collection($this->publishedChildren)
         ];
+        if ($this->withChildren) {
+            $data['items'] = ProductItemResourceCollection::collection($this->publishedChildren);
+        }
+
+        return $data;
     }
 }

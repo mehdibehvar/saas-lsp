@@ -16,6 +16,8 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
+use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
@@ -118,76 +120,54 @@ class ProductRichCollector
         $this->data['find'] = (new ProductsResource($product))->toArray($request);
     }
 
-    public function nextItem(Request $request, array $data)
-    {
-        if (!$data['product_id'] instanceof Product) {
-            $data['product'] = Product::find($data['product_id']);
-        } else {
-            $data['product'] = $data['product_id'];
-        }
-        if (!$data['product_item_id'] instanceof ProductItem) {
-            $data['productItem'] = ProductItem::find($data['product_item_id']);
-        } else {
-            $data['productItem'] = $data['product_item_id'];
-        }
-
-        if ($data['productItem']->type == ProductItemType::Chapter) {
-            $this->data['next_item'] = $data['product']->nextChapter($data['productItem'])?->toArray() ?? [];
-        } else {
-            $this->data['next_item'] = $data['product']->nextItem($data['productItem'])?->toArray() ?? [];
-        }
-    }
-
-    public function nextChapter(Request $request, array $data)
-    {
-        if (!$data['product_id'] instanceof Product) {
-            $data['product'] = Product::find($data['product_id']);
-        }
-        if (!$data['product_item_id'] instanceof ProductItem) {
-            $data['productItem'] = ProductItem::find($data['product_item_id']);
-        }
-
-        $nextChapter = $data['product']->nextChapter($data['productItem']);
-        if ($nextChapter) {
-            $nextChapter->first_item = $nextChapter->firstItemOfChapter()?->toArray();
-        }
-        $this->data['next_chapter'] = $nextChapter?->toArray() ?? [];
-    }
-
     public function prevItem(Request $request, array $data)
     {
-        if (!$data['product_id'] instanceof Product) {
-            $data['product'] = Product::find($data['product_id']);
-        } else {
-            $data['product'] = $data['product_id'];
-        }
-        if (!$data['product_item_id'] instanceof ProductItem) {
-            $data['productItem'] = ProductItem::find($data['product_item_id']);
-        } else {
-            $data['productItem'] = $data['product_item_id'];
+        $product = $this->findProduct($data['product_id']);
+        $productItem = $this->findProductItem($data['product_item_id']);
+
+        if (in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            $this->data['prev_item'] = null;
+            return;
         }
 
-        if ($data['productItem']->type == ProductItemType::Chapter) {
-            $this->data['prev_item'] = $data['product']->prevChapter($data['productItem'])?->toArray() ?? [];
-        } else {
-            $this->data['prev_item'] = $data['product']->prevItem($data['productItem'])?->toArray() ?? [];
+        $this->data['prev_item'] = (new ProductItemResourceCollection($product->prevItem($productItem)))->toArray($request);
+    }
+
+    public function nextItem(Request $request, array $data)
+    {
+        $product = $this->findProduct($data['product_id']);
+        $productItem = $this->findProductItem($data['product_item_id']);
+
+        if (in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            $this->data['next_item'] = null;
+            return;
         }
+        $this->data['next_item'] = (new ProductItemResourceCollection($product->nextItem($productItem)))->toArray($request);
     }
 
     public function prevChapter(Request $request, array $data)
     {
-        if (!$data['product_id'] instanceof Product) {
-            $data['product'] = Product::find($data['product_id']);
+        $product = $this->findProduct($data['product_id']);
+        $productItem = $this->findProductItem($data['product_item_id']);
+
+        $prevChapter = $product->prevChapter($productItem);
+        if ($prevChapter) {
+            $prevChapter->first_item = (new ProductItemResourceCollection($prevChapter->firstItemOfChapter()))->toArray($request);
         }
-        if (!$data['product_item_id'] instanceof ProductItem) {
-            $data['productItem'] = ProductItem::find($data['product_item_id']);
+        $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
+    }
+
+    public function nextChapter(Request $request, array $data)
+    {
+        $product = $this->findProduct($data['product_id']);
+        $productItem = $this->findProductItem($data['product_item_id']);
+
+        $nextChapter = $product->nextChapter($productItem);
+        if ($nextChapter) {
+            $nextChapter->first_item = (new ProductItemResourceCollection($nextChapter->firstItemOfChapter()))->toArray($request);
         }
 
-        $prevChapter = $data['product']->prevChapter($data['productItem']);
-        if ($prevChapter) {
-            $prevChapter->first_item = $prevChapter->firstItemOfChapter()?->toArray();
-        }
-        $this->data['prev_chapter'] = $prevChapter?->toArray() ?? [];
+        $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
     }
 
     public function chapterStats(Request $request, array $data)
@@ -223,7 +203,8 @@ class ProductRichCollector
 
     public function chapters(Request $request, array $data)
     {
-        $product = ($data['product_id'] instanceof Product) ? $data['product_id'] : Product::find($data['product_id']);
+        $product = $this->findProduct($data['product_id']);
+
         $with = [];
         if (isset($data['with']) and is_array($data['with'])) {
             $with = $data['with'];
@@ -352,5 +333,27 @@ class ProductRichCollector
     public function result(string $key = null): array
     {
         return is_null($key) ? $this->data : $this->data[$key];
+    }
+
+    private function findProduct($productId): Product
+    {
+        $product = Product::find($productId);
+
+        if (!$product) {
+            throw new \InvalidArgumentException('Product not found');
+        }
+
+        return $product;
+    }
+
+    private function findProductItem($productItemId): ProductItem
+    {
+        $productItem = ProductItem::find($productItemId);
+
+        if (!$productItem) {
+            throw new \InvalidArgumentException('Product item not found');
+        }
+
+        return $productItem;
     }
 }

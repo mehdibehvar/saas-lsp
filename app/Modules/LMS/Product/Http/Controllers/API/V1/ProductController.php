@@ -32,10 +32,12 @@ class ProductController extends Controller
 {
     private array $terms = [];
     private ProductRichCollector $productRichCollector;
+    private ProductItemLockService $productItemLockService;
 
     public function __construct()
     {
         $this->productRichCollector = new ProductRichCollector();
+        $this->productItemLockService = new ProductItemLockService();
     }
 
     public function rich(Request $request)
@@ -135,7 +137,7 @@ class ProductController extends Controller
     public function chapters(Request $request, Product $product)
     {
         $this->productRichCollector->chapters($request, [
-            'product_id' => $product,
+            'product_id' => $product->id,
             'with' => $request->get('with')
         ]);
 
@@ -186,6 +188,19 @@ class ProductController extends Controller
         if (!$chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
+
+        if (!UserService::user()) {
+            return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
+        }
+
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (!$enrollment) {
+            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
+
+        $chapter->publishedChildren->each(function ($item) use ($enrollment) {
+            $item->locked = $this->productItemLockService->isLock($enrollment, $item);
+        });
 
         return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
     }
@@ -384,22 +399,53 @@ class ProductController extends Controller
 
     public function getNextItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->nextItem($request, [
-            'product_id' => $product,
-            'product_item_id' => $productItemId,
-        ]);
+        $productItem = ProductItem::find($productItemId);
+        if (!$productItem) {
+            return JsonResponse::notFound('آیتم پیدا نشد');
+        }
 
-        return JsonResponse::success('', $this->productRichCollector->result('next_item'));
+        if ($productItem->type == ProductItemType::Chapter) {
+            $this->productRichCollector->nextChapter($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('next_chapter');
+        } else {
+            $this->productRichCollector->nextItem($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('next_item');
+        }
+
+        return JsonResponse::success('', $result);
     }
 
     public function getPrevItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->prevItem($request, [
-            'product_id' => $product,
-            'product_item_id' => $productItemId,
-        ]);
+        $productItem = ProductItem::find($productItemId);
+        if (!$productItem) {
+            return JsonResponse::notFound('آیتم پیدا نشد');
+        }
+        if ($productItem->type == ProductItemType::Chapter) {
+            $this->productRichCollector->prevChapter($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
 
-        return JsonResponse::success('', $this->productRichCollector->result('prev_item'));
+            $result = $this->productRichCollector->result('prev_chapter');
+        } else {
+            $this->productRichCollector->prevItem($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('prev_item');
+        }
+
+        return JsonResponse::success('', $result);
     }
 
     public function getFaculty(Request $request, Product $product)

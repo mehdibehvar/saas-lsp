@@ -9,40 +9,59 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class ProductItemLockService
 {
-    public function __construct()
-    {
-    }
+    private ?int $totalProductPublishedItemsCount = null;
+    private ?int $totalProductPublishedChaptersCount = null;
 
     public function isLock(Enrollment $enrollment, ProductItem $productItem): bool
     {
-        if (!in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
-            return $this->handleNonChapterLock($enrollment, $productItem);
+        if ($enrollment->entity_id != $productItem->product_id) {
+            throw new \InvalidArgumentException('Enrollment does not match with product item');
         }
 
-        return $this->handleChapterLock($enrollment, $productItem);
+        if (!in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            $totalProductPublishedItemsCount = $this->getTotalProductItemsCount($productItem);
+            return $this->handleNonChapterLock($enrollment, $productItem, $totalProductPublishedItemsCount);
+        }
+
+        $totalProductPublishedChaptersCount = $this->getTotalProductPublishedChaptersCount($productItem);
+        return $this->handleChapterLock($enrollment, $productItem, $totalProductPublishedChaptersCount);
     }
 
-    private function handleChapterLock(Enrollment $enrollment, ProductItem $productItem): bool
+    private function handleChapterLock(Enrollment $enrollment, ProductItem $productItem, $totalProductPublishedChaptersCount): bool
     {
-        $productPublishedItemsCount = ProductItem::query()
-            ->publishedItems($productItem->product_id)
-            ->count();
-
         return PercentageCalculation::part($productItem->order)
-                ->whole($productPublishedItemsCount)
+                ->whole($totalProductPublishedChaptersCount)
                 ->calculate() > $enrollment->access_percent;
     }
 
-    private function handleNonChapterLock(Enrollment $enrollment, ProductItem $productItem): bool
+    private function handleNonChapterLock(Enrollment $enrollment, ProductItem $productItem, int $totalProductItemsCount): bool
     {
-        $totalCount = $productItem
-            ->product
-            ->publishedItems()
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->count();
-
         return PercentageCalculation::part($productItem->order)
-                ->whole($totalCount)
+                ->whole($totalProductItemsCount)
                 ->calculate() > $enrollment->access_percent;
+    }
+
+    private function getTotalProductItemsCount(ProductItem $productItem): int
+    {
+        if (!$this->totalProductPublishedItemsCount) {
+            $this->totalProductPublishedItemsCount = ProductItem::query()
+                ->publishedItems($productItem->product_id)
+                ->count();
+        }
+
+        return $this->totalProductPublishedItemsCount;
+    }
+
+    private function getTotalProductPublishedChaptersCount(ProductItem $productItem): int
+    {
+        if (!$this->totalProductPublishedChaptersCount) {
+            $this->totalProductPublishedChaptersCount = ProductItem::query()
+                ->where('product_id', $productItem->product_id)
+                ->whereIn('type', [ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->count();
+        }
+
+        return $this->totalProductPublishedChaptersCount;
     }
 }
