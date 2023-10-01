@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -55,6 +56,7 @@ class ProductRichCollector
         $productItems = $this->productItemsFilter
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
+            ->type($request->get('type'))
             ->chapters($request->get('with_chapter') ?? false)
             ->orderBy('lms_product_items.created_at', 'desc')
             ->get();
@@ -129,8 +131,13 @@ class ProductRichCollector
             $this->data['prev_item'] = null;
             return;
         }
+        $prevItem = $product->prevItem($productItem);
+        if (!$prevItem) {
+            $this->data['prev_item'] = null;
+            return;
+        }
 
-        $this->data['prev_item'] = (new ProductItemResourceCollection($product->prevItem($productItem)))->toArray($request);
+        $this->data['prev_item'] = (new ProductItemResourceCollection($prevItem))->toArray($request);
     }
 
     public function nextItem(Request $request, array $data)
@@ -142,7 +149,13 @@ class ProductRichCollector
             $this->data['next_item'] = null;
             return;
         }
-        $this->data['next_item'] = (new ProductItemResourceCollection($product->nextItem($productItem)))->toArray($request);
+        $nextItem = $product->nextItem($productItem);
+        if (!$nextItem) {
+            $this->data['next_item'] = null;
+            return;
+        }
+
+        $this->data['next_item'] = (new ProductItemResourceCollection($nextItem))->toArray($request);
     }
 
     public function prevChapter(Request $request, array $data)
@@ -152,8 +165,17 @@ class ProductRichCollector
 
         $prevChapter = $product->prevChapter($productItem);
         if ($prevChapter) {
-            $prevChapter->first_item = (new ProductItemResourceCollection($prevChapter->firstItemOfChapter()))->toArray($request);
+            $firstItem = $prevChapter->firstItemOfChapter();
+            if ($firstItem) {
+                $prevChapter->first_item = $firstItem;
+            }
         }
+
+        if (!$prevChapter) {
+            $this->data['prev_chapter'] = null;
+            return;
+        }
+
         $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
     }
 
@@ -164,7 +186,15 @@ class ProductRichCollector
 
         $nextChapter = $product->nextChapter($productItem);
         if ($nextChapter) {
-            $nextChapter->first_item = (new ProductItemResourceCollection($nextChapter->firstItemOfChapter()))->toArray($request);
+            $firstItem = $nextChapter->firstItemOfChapter();
+            if ($firstItem) {
+                $nextChapter->first_item = $firstItem;
+            }
+        }
+
+        if (!$nextChapter) {
+            $this->data['next_chapter'] = null;
+            return;
         }
 
         $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
@@ -298,7 +328,7 @@ class ProductRichCollector
         }
 
         $this->data['faculty'] = [
-            'main_teacher' => $product?->mainTeacher(),
+            'main_teacher' => new UserResourceCollection($product?->mainTeacher()),
             'others' => $product?->allFacultyMembersExceptsMainTeacher(),
         ];
     }

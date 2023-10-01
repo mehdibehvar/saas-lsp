@@ -50,11 +50,9 @@ class EnrollmentController extends Controller
             return ['id' => $item->id, 'name' => $item->title];
         })->values()->toArray();
 
-        $onSaleProducts = Product::getOnSaleProducts();
-        $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
         $enrollmentTypes = EnrollmentType::persianList();
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'onSaleProductsAndChapter'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'enrollmentTypes'));
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)

@@ -25,7 +25,6 @@ class ProductItemsFilter extends EntityFilter
         return $this;
     }
 
-
     public function searchWithoutRelation(?string $keyword): self
     {
         if (!$keyword) {
@@ -36,7 +35,6 @@ class ProductItemsFilter extends EntityFilter
 
         return $this;
     }
-
 
     public function chapters(bool $chapters = false): self
     {
@@ -58,6 +56,15 @@ class ProductItemsFilter extends EntityFilter
         $this->query->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
             ->where('lms_products.supertype', $supertype);
 
+        return $this;
+    }
+
+    public function type(?int $type = null): self
+    {
+        if (!$type) {
+            return $this;
+        }
+        $this->query->where('type', ProductItemType::tryFrom($type));
         return $this;
     }
 }

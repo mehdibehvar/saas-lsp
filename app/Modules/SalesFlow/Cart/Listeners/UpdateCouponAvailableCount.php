@@ -9,7 +9,7 @@ class UpdateCouponAvailableCount
     public function handle($event)
     {
         /* @var Coupon[] $coupons */
-        $coupons = $event->payment->cart->getAllCoupons();
+        $coupons = $event->cart->getAllCoupons();
         foreach ($coupons as $coupon) {
             $coupon->decrementAvailableCount()->save();
         }

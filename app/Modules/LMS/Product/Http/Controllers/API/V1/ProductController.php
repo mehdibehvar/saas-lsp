@@ -154,6 +154,7 @@ class ProductController extends Controller
         $productItemLockService = new ProductItemLockService();
 
         $chapters = ProductItem::query()
+            ->with(['publishedChildren'])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
@@ -165,9 +166,11 @@ class ProductController extends Controller
         $chapters->each(function ($chapter) use ($enrollment, $productItemLockService) {
             $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
-            $chapter->first_item = $chapter->firstItemOfChapter();
-            $chapter->first_item->locked = $productItemLockService->isLock($enrollment, $chapter->first_item);
             $chapter->locked = $productItemLockService->isLock($enrollment, $chapter);
+
+            $chapter->publishedChildren->each(function ($item) use ($enrollment, $productItemLockService) {
+                $item->locked = $productItemLockService->isLock($enrollment, $item);
+            });
         });
 
         $chapters = ChapterWithUserDataResource::collection($chapters);

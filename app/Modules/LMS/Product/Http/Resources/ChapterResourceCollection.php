@@ -37,8 +37,11 @@ class ChapterResourceCollection extends JsonResource
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,
             'locked' => $this->locked,
-            'first_item' => $this->first_item,
         ];
+        if ($this->first_item) {
+            $data['first_item'] = (new ProductItemResourceCollection($this->first_item))->toArray($request);
+        }
+
         if ($this->withChildren) {
             $data['items'] = ProductItemResourceCollection::collection($this->publishedChildren);
         }

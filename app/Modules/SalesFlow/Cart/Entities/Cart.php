@@ -190,9 +190,9 @@ class Cart extends Model
         }
 
         if ($this->coupon->type == CouponType::PERCENT) {
-            return floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100));
+            return max(floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100)), 0);
         }
 
-        return $finalItemsPrice - $this->coupon->value;
+        return max($finalItemsPrice - $this->coupon->value, 0);
     }
 }

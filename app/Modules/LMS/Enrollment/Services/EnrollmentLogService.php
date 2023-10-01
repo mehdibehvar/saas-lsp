@@ -36,13 +36,13 @@ class EnrollmentLogService
         return $log;
     }
 
-    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): bool
+    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): ?EnrollmentLog
     {
         if (in_array($productItem->type, [
             ProductItemType::Chapter,
             ProductItemType::Heading
         ])) {
-            return false;
+            return null;
         }
 
         $chapter = ProductItem::find($productItem->parent_id);
@@ -55,7 +55,7 @@ class EnrollmentLogService
             ->where('enrollment_id', $enrollment->id)
             ->where('product_item_id', $chapter->id)
             ->where('user_id', $user->id)
-            ->updateOrInsert([
+            ->updateOrCreate([
                 'enrollment_id' => $enrollment->id,
                 'product_item_id' => $chapter->id,
                 'user_id' => $user->id,
@@ -207,7 +207,7 @@ class EnrollmentLogService
             ->count();
     }
 
-    private function getLogOfProductItemForUser(Enrollment $enrollment, ProductItem $productItem, User $user): EnrollmentLog
+    private function getLogOfProductItemForUser(Enrollment $enrollment, ProductItem $productItem, User $user): ?EnrollmentLog
     {
         return EnrollmentLog::query()->where([
             'product_item_id' => $productItem->id,

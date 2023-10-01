@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
@@ -130,6 +131,8 @@ class ProductItemController extends Controller
     {
         try {
             $productItem->togglePublish();
+        } catch (BusinessException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity('در حال حاضر امکان تغییر وضعیت جلسه وجود ندارد');
         }

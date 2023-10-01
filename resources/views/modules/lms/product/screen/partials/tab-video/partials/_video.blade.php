@@ -20,7 +20,7 @@
                         }, 120000);</script>
                 @endif
             @else
-                <video
+                <video id="video-js"
                     class="video-js w-100"
                     controls
                     preload="auto"

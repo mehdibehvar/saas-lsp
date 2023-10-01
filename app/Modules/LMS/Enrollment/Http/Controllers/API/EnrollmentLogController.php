@@ -123,9 +123,10 @@ class EnrollmentLogController extends Controller
 
             $enrollmentLogService = new EnrollmentLogService();
 
+            $productItem = ProductItem::find($productItemId);
             $enrolmentLogDto = new EnrollmentLogDTO(
-                Product::find($productItemId),
-                ProductItem::find($productItemId),
+                $productItem->product,
+                $productItem,
                 UserService::user(),
                 $request->ip(),
                 EnrollmentLogType::tryFrom($request->get('signal'))
@@ -147,6 +148,11 @@ class EnrollmentLogController extends Controller
             ->where('user_id', UserService::userId())
             ->orderByDesc('updated_at')
             ->first();
+
+        $logsCount = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollment->id)
+            ->whereNull('progress_percent')
+            ->count();
 
         if (!$latestLog) {
             // get first item and first chapter and send response
@@ -170,6 +176,7 @@ class EnrollmentLogController extends Controller
             return JsonResponse::success('', [
                 'chapter' => $productItemChapter,
                 'item' => $productItem,
+                'logs_count' => $logsCount,
             ]);
         }
 
@@ -184,6 +191,7 @@ class EnrollmentLogController extends Controller
             return JsonResponse::success('', [
                 'chapter' => $latestLog->productItem->id,
                 'item' => $nextItemOfChapter,
+                'logs_count' => $logsCount,
             ]);
         }
 
@@ -196,6 +204,7 @@ class EnrollmentLogController extends Controller
         return JsonResponse::success('', [
             'chapter' => $productItemChapter,
             'item' => $latestLog->productItem,
+            'logs_count' => $logsCount,
         ]);
     }
 
