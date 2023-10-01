@@ -80,8 +80,12 @@ class WorkflowScreenController
                                         ]);
                                     })
                                     ->where(function (Builder $query) use ($filterMap, $filter) {
-                                        $query->whereNull('next_followup_date')
-                                            ->orWhereDate('last_followup_date', '<', $filterMap[$filter]);
+                                        $query
+                                            ->where(function (Builder $query) use ($filterMap, $filter) {
+                                                $query->whereNull('next_followup_date')
+                                                    ->orWhereDate('next_followup_date', '<', $filterMap[$filter]);
+                                            })
+                                            ->whereDate('last_followup_date', '<', $filterMap[$filter]);
                                     });
                             }, fn ($query) => $query->whereBetween('next_followup_date', $filterMap[$filter]));
                         })
@@ -118,8 +122,12 @@ class WorkflowScreenController
                                     ]);
                                 })
                                 ->where(function (Builder $query) use ($filterMap, $filter) {
-                                    $query->whereNull('next_followup_date')
-                                        ->orWhereDate('last_followup_date', '<', $filterMap[$filter]);
+                                    $query
+                                        ->where(function (Builder $query) use ($filterMap, $filter) {
+                                            $query->whereNull('next_followup_date')
+                                                ->orWhereDate('next_followup_date', '<', $filterMap[$filter]);
+                                        })
+                                        ->whereDate('last_followup_date', '<', $filterMap[$filter]);
                                 });
                         }, fn ($query) => $query->whereBetween('next_followup_date', $filterMap[$filter]))
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
