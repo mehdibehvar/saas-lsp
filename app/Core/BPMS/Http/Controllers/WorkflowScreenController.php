@@ -13,6 +13,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -24,7 +25,7 @@ class WorkflowScreenController
         $workflow = Workflow::query()
             ->where('type', '=', $type)
             ->latest()->first();
-        if (!$workflow) {
+        if (! $workflow) {
             return WebResponse::redirectFailed('bpms.workflow.list', "فرایندی از نوع $type یافت نشد!");
         }
 
@@ -39,8 +40,14 @@ class WorkflowScreenController
         /* @var User $currentUser */
         $currentUser = UserService::user();
         $searchKey = $request->get('s');
-        $filter = $request->get('filter');
+        $filter = $request->get('filter', 'today');
         $relatedTo = $request->get('related_to');
+        $showAny = $request->get('showAny');
+        $request->merge(['filter' => $filter]);
+
+        if ($request->filter === 'custom_date' && $request->filled(['from_date', 'to_date'])) {
+            $filter =  'custom_date';
+        }
 
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)
@@ -48,45 +55,44 @@ class WorkflowScreenController
             ->toArray();
 
         $filterMap = [
-            'today' => [now()->startOfDay(), now()->endOfDay()],
-            'yesterday' => [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
-            'tomorrow' => [now()->addDay()->startOfDay(), now()->addDay()->endOfDay()],
-            'current_week' => [verta()->startWeek()->toCarbon(), verta()->endWeek()->toCarbon()],
-            'previous_week' => [verta()->subWeek()->startWeek()->toCarbon(), verta()->subWeek()->endWeek()->toCarbon()],
-            'next_week' => [verta()->addWeek()->startWeek()->toCarbon(), verta()->addWeek()->endWeek()->toCarbon()],
-            'previous_month' => [verta()->subMonth()->startMonth()->toCarbon(), verta()->subMonth()->endMonth()->toCarbon()],
-            'next_month' => [verta()->addMonth()->startMonth()->toCarbon(), verta()->addMonth()->endMonth()->toCarbon()],
-            'delayed_to_a_week' => [now()->subDays(7)->startOfDay(), now()->endOfDay()],
-            'delayed_to_a_month' => [now()->subDays(30)->startOfDay(), now()->endOfDay()],
-            'delayed_for_more_than_a_month' => [now()->subYears(10)->startOfYear(), now()->subDays(30)->startOfDay()],
+            'custom_date' => [Carbon::parse($request->from_date)->startOfDay(), Carbon::parse($request->to_date)->endOfDay()],
+            'today' => [now()->subDays(30)->startOfDay(), now()->endOfDay()],
+            'tomorrow' => [now()->subDays(30)->startOfDay(), now()->addDay()->endOfDay()],
+            'current_week' => [verta()->subDays(30)->startDay()->toCarbon(), verta()->endWeek()->toCarbon()],
+            'delayed_to_a_week' => now()->subDays(7)->startOfDay(),
+            'delayed_to_a_month' => now()->subDays(30)->startOfDay(),
         ];
-        $showAny = $request->get('showAny');
+
+        //TODO refactor
         $workflow
             ->loadCount([
                 'tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
-                        ->when(!$searchKey && (!$showAny || !has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser)), function (Builder $query) use ($currentUser) {
+                        ->when(! $searchKey && (! $showAny || ! has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser)), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
                         })
-                        ->when(!$searchKey && $relatedTo, function (Builder $query) use ($relatedTo) {
+                        ->when(! $searchKey && $relatedTo, function (Builder $query) use ($relatedTo) {
                             $data = explode(',', $relatedTo);
                             $query->where('entity_type', '=', $data[0])
                                 ->where('entity_id', '=', $data[1]);
                         })
-                        ->when(!$searchKey, function (Builder $query) use ($filterMap, $filter) {
-                            $query->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today']);
-                        })
-                        ->when(!$searchKey && str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
-                            $query
-                                ->whereHas('state', function (Builder $query) {
-                                    $query->whereNotIn('position', [
-                                        StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed
-                                    ]);
-                                })
-                                ->where(function (Builder $query) use ($filterMap, $filter) {
-                                    $query->whereNull('next_followup_date')
-                                        ->orWhereBetween('last_followup_date', $filterMap[$filter] ?? $filterMap['today']);
-                                });
+                        ->when(! $searchKey, function (Builder $query) use ($filterMap, $filter) {
+                            $query->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
+                                $query
+                                    ->whereHas('state', function (Builder $query) {
+                                        $query->whereNotIn('position', [
+                                            StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed
+                                        ]);
+                                    })
+                                    ->where(function (Builder $query) use ($filterMap, $filter) {
+                                        $query
+                                            ->where(function (Builder $query) use ($filterMap, $filter) {
+                                                $query->whereNull('next_followup_date')
+                                                    ->orWhereDate('next_followup_date', '<', $filterMap[$filter]);
+                                            })
+                                            ->whereDate('last_followup_date', '<', $filterMap[$filter]);
+                                    });
+                            }, fn ($query) => $query->whereBetween('next_followup_date', $filterMap[$filter]));
                         })
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
                             $query->where('user_id', '=', $searchKey)
@@ -105,7 +111,7 @@ class WorkflowScreenController
                 'states.tasks' => function ($query) use ($searchKey, $filterMap, $filter, $showAny, $currentUser, $relatedTo) {
                     $query
                         ->withCount('followups')
-                        ->when(!$showAny || !has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
+                        ->when(! $showAny || ! has_min_access(RoleLevel::Supervisor, 'bpms', $currentUser), function (Builder $query) use ($currentUser) {
                             $query->where('owner_id', '=', $currentUser->id);
                         })
                         ->when($relatedTo, function (Builder $query) use ($relatedTo) {
@@ -113,8 +119,7 @@ class WorkflowScreenController
                             $query->where('entity_type', '=', $data[0])
                                 ->where('entity_id', '=', $data[1]);
                         })
-                        ->whereBetween('next_followup_date', $filterMap[$filter] ?? $filterMap['today'])
-                        ->when(str_contains($filter, 'delayed'), function (Builder $query) use ($filterMap, $filter) {
+                        ->when(str_contains($filter, 'delayed'), function ($query) use ($filterMap, $filter) {
                             $query
                                 ->whereHas('state', function (Builder $query) {
                                     $query->whereNotIn('position', [
@@ -122,19 +127,22 @@ class WorkflowScreenController
                                     ]);
                                 })
                                 ->where(function (Builder $query) use ($filterMap, $filter) {
-                                    $query->whereNull('next_followup_date')
-                                        ->orWhereBetween('last_followup_date', $filterMap[$filter] ?? $filterMap['today']);
+                                    $query
+                                        ->where(function (Builder $query) use ($filterMap, $filter) {
+                                            $query->whereNull('next_followup_date')
+                                                ->orWhereDate('next_followup_date', '<', $filterMap[$filter]);
+                                        })
+                                        ->whereDate('last_followup_date', '<', $filterMap[$filter]);
                                 });
-                        })
+                        }, fn ($query) => $query->whereBetween('next_followup_date', $filterMap[$filter]))
                         ->when($searchKey, function (Builder $query) use ($searchKey) {
-                            $query
-                                ->where('user_id', '=', $searchKey)
+                            $query->where(fn ($query) => $query->where('user_id', '=', $searchKey)
                                 ->orWhere('email', 'LIKE', "%$searchKey%")
                                 ->orWhere('mobile', 'LIKE', "%$searchKey%")
                                 ->orWhere('full_name', 'LIKE', "%$searchKey%")
                                 ->orWhereHas('owner', function (Builder $query) use ($searchKey) {
                                     $query->where('display_name', 'LIKE', "%$searchKey%");
-                                });
+                                }));
                         })
                         ->orderByDesc('priority')
                         ->limit(1500);
@@ -151,7 +159,12 @@ class WorkflowScreenController
     {
         $currentTab = $request->get('tab');
         $workflow->load('states');
-        $task->load(['state', 'user', 'user.enrollments', 'user.enrollments.entity']);
+        $task->load([
+            'state', 'user',
+            'user.enrollments' => function ($query) {
+                $query->orderByDesc('created_at');
+            }, 'user.enrollments.entity'
+        ]);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->when($task->next_followup_date, function (Builder $query) use ($task) {

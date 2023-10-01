@@ -15,10 +15,7 @@
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="product" id="" class="select2 sm">
-                        @foreach($onSaleProducts as $product)
-                            <option value="{{ $product->id }}">{{ $product->title }}</option>
-                        @endforeach
+                    <select name="product" id="product_search" class="select2 sm">
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
@@ -81,6 +78,79 @@
                     }
                 }
             });
+
+            $('#product_search').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            type: 100,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.title + " - " + item.type,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#product_chapter_lists').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            type: 1,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id + '-' + item.item_type,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#src_product_id, #target_product_id').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            type: 100,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
         });
     </script>
 @endsection

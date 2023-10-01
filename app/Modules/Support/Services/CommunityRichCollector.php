@@ -192,9 +192,18 @@ class CommunityRichCollector extends RichCollector
 
     public function participantsCount(Request $request)
     {
-        $this->data['participants_count'] = Reply::query()
+        $repliesCount = (int)Reply::query()
             ->select(['replier_id'])
             ->groupBy('replier_id')
+            ->get()
             ->count();
+
+        $creatorCount = (int)Topic::query()
+            ->select(['creator_id'])
+            ->groupBy('creator_id')
+            ->get()
+            ->count();
+
+        $this->data['participants_count'] = $repliesCount + $creatorCount;
     }
 }

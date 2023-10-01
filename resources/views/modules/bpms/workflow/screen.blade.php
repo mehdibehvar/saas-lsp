@@ -99,6 +99,8 @@
             });
 
             $('.related_to').select2({
+                placeholder: 'انتخاب محصول',
+                selectionCssClass: "sm",
                 ajax: {
                     url: '{{ route('getAvailableForPurchase') }}',
                     dataType: 'json',
