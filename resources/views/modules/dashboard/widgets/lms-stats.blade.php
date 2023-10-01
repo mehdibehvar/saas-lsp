@@ -1,5 +1,5 @@
 <section data-jsc="tabs">
-    <div class="header card-info p-0">
+    <div class="header card-info p-0 overflow-inherit">
         <a class="item active">
             <div class="text">
                 <span class="title">ثبت نام سیستم آموزشی ویدیویی</span>
@@ -10,53 +10,14 @@
                 <span class="title">ثبت نام سیستم آموزشی هاروارد</span>
             </div>
         </a>
+        @relativeInclude('partials._widget-filter', ['inputName'=>'filterD'])
     </div>
     <div class="padding tab-content active">
-        <div class="col-12 pb-5">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
-                </div>
-            </div>
-        </div>
         <div class="col-12">
             <div id="system_registration_statistics"></div>
         </div>
     </div>
     <div class="padding tab-content">
-        <div class="col-12 pb-5">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
-                </div>
-            </div>
-        </div>
         <div class="col-12">
             <div id="system_registration_statistics_harvard"></div>
         </div>

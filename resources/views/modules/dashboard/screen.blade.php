@@ -47,8 +47,7 @@
 
 @section('footer')
     <div class="sticky-action">
-        <button class="action-btn btn-white btn-circle si-filter-2 m-0"
-                onclick="toggleClass(this, '.sticky-action','show')"></button>
+        <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>
         <div class="action-content card">
             <div class="card-info">
                 <div class="tab active">
@@ -59,14 +58,14 @@
                 <div class="d-flex flex-column gap-1">
                     <div class="input-group sm">
                         <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                            <input type="radio" name="order" value="day"> روزانه
+                            <input type="radio" name="order" value="day" checked> روزانه
                         </label>
                         <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
                             <input type="radio" name="order" value="day"> ماهانه
                         </label>
                     </div>
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
+                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
                     <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
                 </div>
             </div>

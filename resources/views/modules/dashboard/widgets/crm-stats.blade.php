@@ -1,5 +1,5 @@
 <section data-jsc="tabs">
-    <div class="header p-0 card-info sticky-header">
+    <div class="header p-0 card-info sticky-header overflow-inherit">
         <div class="tab item active">
             <span class="title">پیگیری‌های crm</span>
         </div>
@@ -9,31 +9,9 @@
         <div class="tab ps-2 d-none d-md-flex">
             <span class="title text-secondary-50 fw-400">۲۲۵ فروش تا امروز</span>
         </div>
-        <div class="tab py-0">
-            <button class="btn-circle sm si-filter-2 m-0" onclick="toggleClass(this, '#crm_follow_up_statistics_filter', 'd-none')"></button>
-        </div>
+        @relativeInclude('partials._widget-filter', ['inputName'=>'filterB'])
     </div>
     <div class="padding-x tab-content active">
-        <div class="col-12 pb-4 d-none" id="crm_follow_up_statistics_filter">
-            <div class="row justify-content-end">
-                <div class="col-md-2 col-sm-4 col-6">
-                    <select class="sm" name="">
-                        <option value="">روزانه</option>
-                        <option value="">ماهانه</option>
-                        <option value="">سالانه</option>
-                    </select>
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <button class="btn-primary sm w-100">نمایش <span class="d-none d-sm-flex me-neg-3">اطلاعات</span></button>
-                </div>
-            </div>
-        </div>
         <div class="col-12 pt-4">
             <p class="justify-content-center t-text w-100 mb-4 text-secondary-50 d-md-none">
                 ۲۲۵ فروش تا امروز
