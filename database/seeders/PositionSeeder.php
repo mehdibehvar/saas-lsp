@@ -98,7 +98,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['cms_author']),
+            'roles' => null,
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'senior_lms_support'], [
@@ -143,7 +143,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author', 'product_manager']),
+            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author', 'product_manager', 'enrollment_manager', 'assessment_manager']),
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'qc_expert'], [
