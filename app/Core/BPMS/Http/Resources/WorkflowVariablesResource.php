@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Core\BPMS\Http\Resources;
+
+use App\Core\BPMS\Entities\WorkflowVariable;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @property WorkflowVariable $resource
+ */
+class WorkflowVariablesResource extends JsonResource
+{
+    public function toArray($request)
+    {
+        return [
+            'id' => $this->resource->id,
+            'name_en' => $this->resource->name_en,
+            'name_fa' => $this->resource->name_fa,
+            'description' => $this->resource->description,
+            'type' => $this->resource->type,
+            'payload' => $this->resource->payload,
+        ];
+    }
+
+    public function with($request)
+    {
+        return [
+            'status' => 200
+        ];
+    }
+}

@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Http\Resources\WorkflowResource;
 use App\Core\BPMS\Services\AutomaticTaskDispatcher;
 use App\Core\BPMS\Validators\ConsultationFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -15,7 +16,9 @@ class TaskFormBuilderController
 {
     public function prepareForm(Workflow $workflow, Request $request)
     {
+        $workflow->load('variables');
 
+        return WorkflowResource::make($workflow);
     }
 
     public function store(Workflow $workflow, Request $request, Task $task)

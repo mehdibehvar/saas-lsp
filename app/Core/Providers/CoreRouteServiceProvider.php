@@ -46,6 +46,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'BPMS/Routes/web.php',
             'CustomStatus/Routes/custom_statuses.php',
             'Brand/Routes/brand.php',
+            'AutoAction/Routes/web.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
@@ -102,6 +103,6 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('AutoAction/Routes/web.php'));
+            ->group(core_path('BPMS/Routes/api/v1.php'));
     }
 }

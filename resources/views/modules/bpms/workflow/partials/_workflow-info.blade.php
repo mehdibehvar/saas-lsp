@@ -14,8 +14,8 @@
 
                     <div class="col-md-6">
                         <div class="input-group">
-                            <label>نام انگلیسی</label>
-                            <input class="ltr" type="text" name="name_en" value="{{ $workflow->name_en ?? '' }}">
+                            <input class="ltr slugify" type="text" name="name_en" value="{{ $workflow->name_en ?? '' }}">
+                            <label style="min-width: auto">SLUG</label>
                         </div>
                     </div>
 
