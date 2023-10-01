@@ -55,7 +55,7 @@ class BadgeController
 
         $badge->name_en = $data['name_en'];
         $badge->name_fa = $data['name_fa'];
-        $badge->icon_code = $data['icon_code'];
+        $badge->icon_code = $data['icon_code'] ?? '';
         $badge->badge_group = $data['badge_group'];
         $badge->order_in_group = $data['order_in_group'];
         $badge->is_active = isset($data['is_active']);

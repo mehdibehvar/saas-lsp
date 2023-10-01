@@ -13,7 +13,7 @@
                 <i class="separator"></i>
                 <div
                     class="list-col md fs-14 fw-700 text-secondary">
-                    <span class="text-secondary-20">مربوط به: </span>
+                    <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $customStatus->entity_type->toPersian() }}
                 </div>
             </div>
