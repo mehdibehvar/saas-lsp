@@ -402,10 +402,7 @@ class ProductController extends Controller
 
     public function getNextItem(Request $request, Product $product, $productItemId)
     {
-        $productItem = ProductItem::find($productItemId);
-        if (!$productItem) {
-            return JsonResponse::notFound('آیتم پیدا نشد');
-        }
+        $productItem = ProductItem::findOrFail($productItemId);
 
         if ($productItem->type == ProductItemType::Chapter) {
             $this->productRichCollector->nextChapter($request, [
@@ -428,10 +425,8 @@ class ProductController extends Controller
 
     public function getPrevItem(Request $request, Product $product, $productItemId)
     {
-        $productItem = ProductItem::find($productItemId);
-        if (!$productItem) {
-            return JsonResponse::notFound('آیتم پیدا نشد');
-        }
+        $productItem = ProductItem::findOrFail($productItemId);
+
         if ($productItem->type == ProductItemType::Chapter) {
             $this->productRichCollector->prevChapter($request, [
                 'product_id' => $product->id,

@@ -48,10 +48,14 @@ class ProductItemResourceCollection extends JsonResource
 
     private function getAttachmentsWithout(AttachmentType ...$type): array
     {
-        $otherAttachments = $this->attachments->whereNotIn('type', [$type]);
+        $otherAttachments = $this->attachments->whereNotIn('type', $type);
 
         foreach ($otherAttachments as $key => $attachment) {
-            $otherAttachments[$key]['full_url'] = Storage::url($attachment?->url);
+            if(is_null($attachment?->url)){
+                $otherAttachments[$key]['full_url'] = '';
+            }else{
+                $otherAttachments[$key]['full_url'] = Storage::url($attachment->url);
+            }
         }
 
         return $otherAttachments->toArray();
