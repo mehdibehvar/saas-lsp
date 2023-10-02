@@ -41,7 +41,7 @@
             <div class="col-xl-4 col-6 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+                        <img class="avatar" src="{{ $reply->replier->avatar_url }}">
                         <i class="si-user bg-secondary-70" title="مدرس دوره"></i>
                     </div>
                     <div class="text">

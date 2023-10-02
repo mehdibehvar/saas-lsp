@@ -2,7 +2,7 @@
     <div class="content">
         <div class="scrollable">
             <img class="avatar xxl"
-                 src="{{ $document->user?->avatar }}"
+                 src="{{ $document->user?->avatar_url }}"
                  alt="{{ $document->creator->name ?? 'Robot' }}"
                  data-tooltip="سند توسط {{ $document->creator->display_name ?? 'سیستم' }} با {{ to_persian(sizeof($document->records)) }} رکورد ایجاد شد.">
             <div class="list-col lg d-none d-md-flex">

@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+            <img class="avatar lg" src="{{ $answer->user->avatar_url }}"
                  alt="{{ $answer->user->display_name }}">
             <div class="list-col md">
                 <span class="title">{{ $answer->user->display_name }}</span>

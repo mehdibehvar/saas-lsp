@@ -14,6 +14,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Validators\API\MobileVerificationCodeValidator;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
@@ -105,16 +106,12 @@ class UserController extends Controller
     public function me(Request $request)
     {
         $user = $request->user();
-        if (is_null($user->avatar_url) && $user->email && is_valid_email($user->email)) {
-            $user->avatar_url = Gravatar::get($user->email);
-        }
+        $user->avatar_url = app(Avatar::class)->get($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
                     ->where('user_id', '=', $user->id);
             })->count();
-
-        unset($user['password']);
 
         return JsonResponse::success('', $user->toArray());
     }
