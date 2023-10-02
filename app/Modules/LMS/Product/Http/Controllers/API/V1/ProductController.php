@@ -175,6 +175,7 @@ class ProductController extends Controller
 
         $productItemLockService = new ProductItemLockService();
 
+
         $chapters = ProductItem::query()
             ->with(['publishedChildren'])
             ->withCount(['publishedChildren'])

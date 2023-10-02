@@ -160,6 +160,7 @@ class Enrollment extends Model
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
+            ->where('is_active', true)
             ->whereNull('refunded_at')
             ->first();
     }
@@ -174,6 +175,11 @@ class Enrollment extends Model
     }
 
     /*Functions*/
+
+    public function toggleActive()
+    {
+        return $this->isActive() ? $this->deactivate() : $this->activate();
+    }
 
     public function recalculateAmounts(): self
     {
@@ -193,11 +199,11 @@ class Enrollment extends Model
         return $this->is_active;
     }
 
-    public function deactivate($description): self
+    public function deactivate($description = ''): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $payload['inactivation_description'] = $description;
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         $this->is_active = false;
         return $this;
     }
@@ -209,10 +215,10 @@ class Enrollment extends Model
 
     public function activate(): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $this->is_active = true;
         $payload['inactivation_description'] = '';
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         return $this;
     }
 
@@ -294,6 +300,17 @@ class Enrollment extends Model
         $this->last_log_date = Carbon::now();
 
         return $this;
+    }
+
+    public function getPayloadAsArray(): array
+    {
+        if(is_array($this->payload) and empty($this->payload)){
+            $payload = '';
+        }else{
+            $payload = $this->payload;
+        }
+
+        return json_decode($payload, true) ?? [];
     }
 
     /*Accessors*/
