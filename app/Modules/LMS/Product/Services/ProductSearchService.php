@@ -96,7 +96,7 @@ class ProductSearchService
 
     private function parsePaginatedProductData(): array
     {
-        $products = $this->productsFilter->paginate($this->request->get('per_page') ?? 2)->items();
+        $products = $this->productsFilter->paginate($this->request->get('per_page') ?? 3)->items();
 
         $productsAsArray = [];
         foreach ($products as $product) {
