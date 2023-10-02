@@ -178,6 +178,16 @@ class ProductItemController extends Controller
         $productItemLockService = new ProductItemLockService();
 
         $chapter = $productItem->parent()->first();
+        $chapterFirstChild = $chapter->firstItemOfChapter();
+        $isFistItemOfChapterLocked = $productItemLockService->isLock($enrollment, $chapterFirstChild);
+        $isLocked = $productItemLockService->isLock($enrollment, $productItem);
+
+        if ($isLocked and $isFistItemOfChapterLocked) {
+            return JsonResponse::success('', [
+                'locked' => true,
+            ]);
+        }
+
         $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id);
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
@@ -185,12 +195,8 @@ class ProductItemController extends Controller
             ]);
         }
 
-        $chapterFirstChild = $chapter->firstItemOfChapter();
-        $isFistItemOfChapterLocked = $productItemLockService->isLock($enrollment, $chapterFirstChild);
-        $isLocked = $productItemLockService->isLock($enrollment, $productItem);
-
         return JsonResponse::success('', [
-            'locked' => ($isLocked and $isFistItemOfChapterLocked),
+            'locked' => false,
         ]);
     }
 }
