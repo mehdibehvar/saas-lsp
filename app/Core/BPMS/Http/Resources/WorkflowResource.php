@@ -24,7 +24,7 @@ class WorkflowResource extends JsonResource
     public function with($request)
     {
         return [
-            'status' => 200
+            'success' => 200
         ];
     }
 }
