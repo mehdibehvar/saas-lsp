@@ -22,6 +22,7 @@ class ConsultationFormValidator extends EntityValidator
                 'mobile' => 'required|mobile',
                 'email' => "$emailRule|email|max:255",
                 'variable_values' => 'nullable|array',
+                'time2call' => 'required|string',
             ],
             $workflow->variablesValidation('variable_values.', true)
         );
@@ -32,6 +33,9 @@ class ConsultationFormValidator extends EntityValidator
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
-        return $workflow->errorMessagesVariablesValidation('variable_values.', true);
+        return array_merge(
+            ['time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم.'],
+            $workflow->errorMessagesVariablesValidation('variable_values.', true)
+        );
     }
 }

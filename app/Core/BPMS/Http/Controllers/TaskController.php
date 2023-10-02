@@ -57,6 +57,7 @@ class TaskController
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
+            null,
             $validator->get('state'),
             $validator->get('owner'),
             Carbon::parse($validator->get('next_followup_date')),
