@@ -68,13 +68,9 @@ class ProductSearchService
 
     private function productItemSearchKeyword()
     {
-        $this->productItemsFilter->search($this->request->get('product_item_search_keyword'));
+        $this->productItemsFilter->searchWithoutRelation($this->request->get('product_item_search_keyword'));
     }
 
-    private function productItemSupertype()
-    {
-        $this->productItemsFilter->superType($this->request->get('product_item_supertype'));
-    }
 
     private function productItemType()
     {
