@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $payment->cart->user?->avatar }}"
+            <img class="avatar lg" src="{{ $payment->cart->user?->avatar_url }}"
                  alt="{{ $payment->cart->user->display_name }}">
             <div class="list-col">
                 <span class="title">{{ $payment->cart->user->display_name }}</span>

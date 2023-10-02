@@ -6,7 +6,7 @@
                 <span class="title">{{ FAKER('department_fa') }}</span>
                 <small class="subtitle">{{ FAKER('department_en') }}</small>
             </div>
-            <img class="avatar lg" src="<?=asset('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">
+            <img class="avatar lg" src="{{ $team->manager->avatar_url }}" alt="">
             <div class="list-col">
                 <span class="title">{{ $team->manager->full_name }}</span>
                 <small class="subtitle">مدیر تیم</small>

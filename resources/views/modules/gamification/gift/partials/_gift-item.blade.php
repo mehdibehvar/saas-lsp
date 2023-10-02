@@ -10,7 +10,7 @@
                     <span class="title md">{{ $gift->title }}</span>
                     <small class="subtitle">
                         <img class="avatar sm d-none d-sm-inline" title="{{ $gift->creator->display_name }}"
-                             src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+                             src="{{ $gift->creator->avatar_url }}">
                         {{ $gift->creator->display_name }}
                     </small>
                 </div>

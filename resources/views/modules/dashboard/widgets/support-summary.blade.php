@@ -25,7 +25,7 @@
             <div class="list-row">
                 <div class="content">
                     <div class="scrollable">
-                        <img class="avatar lg" src="{{ $review->user->avatar }}"
+                        <img class="avatar lg" src="{{ $review->user->avatar_url }}"
                              alt="{{ $review->user->display_name }}">
                         <div class="list-col">
                             <span class="title">{{ $review->user->display_name }}</span>
