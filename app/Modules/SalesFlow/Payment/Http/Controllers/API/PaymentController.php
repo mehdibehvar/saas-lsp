@@ -41,7 +41,7 @@ class PaymentController
             event(new SalesFlowCompleted($payment->cart, $user));
 
             return JsonResponse::success(
-                'درحال ثبت نام شما در دوره هستیم ...',
+                'در حال ثبت نام شما ...',
                 [
                     'method' => 'get',
                     'action' => str_replace('response/###payment_id###', 'succeed', $callbackUrl),
@@ -63,7 +63,7 @@ class PaymentController
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->jsonSerialize();
 
-            return JsonResponse::success('در حال انتقال به درگاه پرداخت...', $response);
+            return JsonResponse::success('در حال انتقال به درگاه پرداخت ...', $response);
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
             $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage()

@@ -7,7 +7,7 @@ use App\Core\SuperType\Entities\SuperType;
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
 return [
     "core" => [
-        ["icon" => "si-user-r", "title" => "داشبوردها", "url" => route('dashboard.manager.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-chart-column-r", "title" => "داشبوردها", "url" => route('dashboard.manager.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-folder-open-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
