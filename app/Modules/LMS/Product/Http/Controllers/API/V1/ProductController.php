@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
@@ -16,6 +15,8 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
+use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
@@ -92,9 +93,30 @@ class ProductController extends Controller
      */
     public function search(Request $request)
     {
-        $this->productRichCollector->search($request);
+        $products = (new ProductsFilter())
+            ->search($request->get('s'))
+            ->superType($request->get('supertype'))
+            ->onSale()
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-        return JsonResponse::success('', $this->productRichCollector->result('search'));
+        $products->each(function ($product) {
+            $product->item_type = 'product';
+        });
+
+        $productItems = (new ProductItemsFilter())
+            ->search($request->get('s'))
+            ->superType($request->get('supertype'))
+            ->type($request->get('type'))
+            ->chapters($request->get('with_chapter') ?? false)
+            ->orderBy('lms_product_items.created_at', 'desc')
+            ->get();
+
+        $productItems->each(function ($productItem) {
+            $productItem->item_type = 'product_item';
+        });
+
+        return JsonResponse::success('', array_merge($products->toArray(), $productItems->toArray()));
     }
 
     public function list(Request $request)

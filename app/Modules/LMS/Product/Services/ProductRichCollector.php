@@ -27,45 +27,12 @@ use Illuminate\Http\Request;
 
 class ProductRichCollector
 {
-    private ProductsFilter $productsFilter;
-    private ProductItemsFilter $productItemsFilter;
     private ProductEditorController $productEditorController;
     private array $data = [];
 
     public function __construct()
     {
-        $this->productsFilter = new ProductsFilter();
-        $this->productItemsFilter = new ProductItemsFilter();
         $this->productEditorController = new ProductEditorController();
-    }
-
-    public function search(Request $request)
-    {
-        $products = $this->productsFilter
-            ->applyRequestFilters($request)
-            ->search($request->get('s'))
-            ->superType($request->get('supertype'))
-            ->orderBy('created_at', 'desc')
-            ->onSale()
-            ->get();
-
-        $products->each(function ($product) {
-            $product->item_type = 'product';
-        });
-
-        $productItems = $this->productItemsFilter
-            ->search($request->get('s'))
-            ->superType($request->get('supertype'))
-            ->type($request->get('type'))
-            ->chapters($request->get('with_chapter') ?? false)
-            ->orderBy('lms_product_items.created_at', 'desc')
-            ->get();
-
-        $productItems->each(function ($productItem) {
-            $productItem->item_type = 'product_item';
-        });
-
-        $this->data['search'] = array_merge($products->toArray(), $productItems->toArray());
     }
 
     public function list(Request $request)

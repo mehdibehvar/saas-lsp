@@ -36,6 +36,7 @@ use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
+use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
@@ -67,6 +68,13 @@ class ProductController extends Controller
         }
 
         return WebResponse::view('modules.lms.product.list', compact('products'));
+    }
+
+    public function search(Request $request)
+    {
+        $productSearchService = new ProductSearchService($request);
+
+        return JsonResponse::success('', $productSearchService->result());
     }
 
     public function plans(Request $request, Product $product)
