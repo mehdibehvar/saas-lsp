@@ -87,6 +87,16 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
+    protected static function boot()
+    {
+        parent::boot();
+        static::saving(function ($model) {
+            if ($model->isDirty()) {
+                $model->last_log_date = Carbon::now();
+            }
+        });
+    }
+
     public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
@@ -295,13 +305,6 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function updateLastLogDate(): self
-    {
-        $this->last_log_date = Carbon::now();
-
-        return $this;
-    }
-
     public function getPayloadAsArray(): array
     {
         if(is_array($this->payload) and empty($this->payload)){
@@ -461,5 +464,10 @@ class Enrollment extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function enrollmentLogs(): HasMany
+    {
+        return $this->hasMany(EnrollmentLog::class);
     }
 }
