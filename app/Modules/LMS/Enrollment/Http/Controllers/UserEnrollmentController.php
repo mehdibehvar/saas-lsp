@@ -41,6 +41,7 @@ class UserEnrollmentController
             ->with(['entity'])
             ->where('user_id', $request->user()->id)
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->get();
 
@@ -50,6 +51,9 @@ class UserEnrollmentController
     public function start(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if(!$enrollment){
+            return redirect()->route('me.enrollment.list');
+        }
         $item = $this->getLastVisitedItem($enrollment);
 
         return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
@@ -66,6 +70,9 @@ class UserEnrollmentController
             ->get();
 
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if(!$enrollment){
+            return redirect()->route('me.enrollment.list');
+        }
 
         $chaptersLog = EnrollmentLog::query()
             ->whereIn('product_item_id', $chapters->pluck('id')->toArray())

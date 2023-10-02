@@ -17037,6 +17037,10 @@ input[type=checkbox]:checked ~ i, input[type=radio]:checked ~ i {
 input[type=checkbox]:checked ~ .show-after-check, input[type=radio]:checked ~ .show-after-check {
   display: inherit;
 }
+input[type=checkbox].success:checked, input[type=radio].success:checked {
+  background-color: var(--success);
+  border-color: var(--success);
+}
 input[type=checkbox] {
   background-image: url("../img/form_checkbox.svg") !important;
   background-size: 0;
