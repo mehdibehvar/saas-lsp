@@ -81,20 +81,29 @@
 
             $('#product_search').select2({
                 ajax: {
-                    url: '<?= route('api.lms.product.search') ?>',
+                    url: '<?= route('lms.product.search') ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
-                            s: params.term,
-                            type: 1,
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
                         };
                     },
                     processResults: function (data) {
                         let results = data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.title + " - " + item.type,
-                            };
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
+
                         });
                         return {
                             results: results,
@@ -105,20 +114,28 @@
 
             $('#product_chapter_lists').select2({
                 ajax: {
-                    url: '<?= route('api.lms.product.search') ?>',
+                    url: '<?= route('lms.product.search') ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
-                            s: params.term,
-                            type: 1,
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id + '-' + item.item_type,
-                                text: item.title,
-                            };
+                        let results = data.data.map(item => {
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
                         });
                         return {
                             results: results,
@@ -129,20 +146,28 @@
 
             $('#src_product_id, #target_product_id').select2({
                 ajax: {
-                    url: '<?= route('api.lms.product.search') ?>',
+                    url: '<?= route('lms.product.search') ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
-                            s: params.term,
-                            type: 1,
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.title,
-                            };
+                        let results = data.data.map(item => {
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
                         });
                         return {
                             results: results,
@@ -150,7 +175,6 @@
                     }
                 }
             });
-
         });
     </script>
 @endsection
