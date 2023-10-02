@@ -16,7 +16,9 @@ class TaskFormBuilderController
 {
     public function prepareForm(Workflow $workflow, Request $request)
     {
-        $workflow->load('variables');
+        $workflow->load(['variables' => function($query){
+            $query->where('display_in_client_form', '=', true);
+        }]);
 
         return WorkflowResource::make($workflow);
     }

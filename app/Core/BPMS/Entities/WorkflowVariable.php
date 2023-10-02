@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property WorkflowVariablesType $type
  * @property array $payload
+ * @property boolean $display_in_client_form
  * @property boolean $is_key
  *
  * @property-read Workflow $workflow
@@ -37,6 +38,7 @@ class WorkflowVariable extends Model
         'type' => WorkflowVariablesType::class,
         'payload' => 'array',
         'is_key' => 'boolean',
+        'display_in_client_form' => 'boolean',
     ];
 
     public $timestamps = false;
@@ -46,7 +48,7 @@ class WorkflowVariable extends Model
         return WorkflowVariableFactory::new();
     }
 
-    public function notmalizedName()
+    public function normalizedName()
     {
         return strtolower(str_replace(' ', '_', $this->name_en));
     }

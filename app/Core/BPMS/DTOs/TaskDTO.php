@@ -10,15 +10,15 @@ class TaskDTO
     public function __construct(
         public readonly string        $fullName,
         public readonly string        $mobile,
-        public readonly ?string       $email,
-        public readonly ?string       $entityType,
-        public readonly ?int          $entityId,
-        public readonly ?array        $variableValues,
-        public readonly ?int          $state,
-        public readonly ?int          $owner,
-        public readonly ?Carbon       $nextFollowupDate,
-        public readonly ?TaskPriority $priority,
-        public readonly ?string       $description,
+        public readonly ?string       $email = null,
+        public readonly ?string       $entityType = null,
+        public readonly ?int          $entityId = null,
+        public readonly ?array        $variableValues = null,
+        public readonly ?int          $state = null,
+        public readonly ?int          $owner = null,
+        public readonly ?Carbon       $nextFollowupDate = null,
+        public readonly ?TaskPriority $priority = null,
+        public readonly ?string       $description = null,
     )
     {
     }

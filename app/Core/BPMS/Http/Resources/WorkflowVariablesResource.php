@@ -14,11 +14,12 @@ class WorkflowVariablesResource extends JsonResource
     {
         return [
             'id' => $this->resource->id,
-            'name_en' => $this->resource->name_en,
+            'name_en' => $this->resource->normalizedName(),
             'name_fa' => $this->resource->name_fa,
             'description' => $this->resource->description,
             'type' => $this->resource->type,
             'payload' => $this->resource->payload,
+            'display_in_client_form' => $this->resource->display_in_client_form,
         ];
     }
 

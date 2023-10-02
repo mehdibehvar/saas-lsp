@@ -16,14 +16,14 @@ class ConsultationFormValidator extends EntityValidator
 
         return array_merge(
             [
-                'entity_type' => 'required|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
+                'entity_type' => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
                 'entity_id' => "nullable|numeric|exists:$entity_type,id",
                 'full_name' => 'required|string|max:128',
                 'mobile' => 'required|mobile',
                 'email' => "$emailRule|email|max:255",
                 'variable_values' => 'nullable|array',
             ],
-            $workflow->variablesValidation('variable_values.')
+            $workflow->variablesValidation('variable_values.', true)
         );
     }
 
@@ -32,6 +32,6 @@ class ConsultationFormValidator extends EntityValidator
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
-        return $workflow->errorMessagesVariablesValidation('variable_values.');
+        return $workflow->errorMessagesVariablesValidation('variable_values.', true);
     }
 }

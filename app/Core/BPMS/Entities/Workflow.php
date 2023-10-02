@@ -37,9 +37,9 @@ use Illuminate\Support\Carbon;
  *
  * @property-read User $creator
  * @property-read User $manager
- * @property-read Collection|WorkflowState[] $states
- * @property-read Collection|WorkflowVariable[] $variables
- * @property-read Collection|Task[] $tasks
+ * @property-read Collection<WorkflowState> $states
+ * @property-read Collection<WorkflowVariable> $variables
+ * @property-read Collection<Task> $tasks
  */
 class Workflow extends Model
 {
@@ -107,18 +107,28 @@ class Workflow extends Model
             ->first();
     }
 
-    public function variablesValidation(string $prefixKeys = ''): array
+    public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
-        return $this->variables->map(function ($item) use ($prefixKeys) {
-            return ["$prefixKeys{$item->notmalizedName()}" => $item->validation];
-        })->collapse()->toArray();
+        return $this->variables
+            ->when($isClientSide, function ($query) use ($isClientSide) {
+                return $query->where('display_in_client_form', '=', $isClientSide);
+            })
+            ->map(function ($item) use ($prefixKeys) {
+                /* @var WorkflowVariable $item */
+                return ["$prefixKeys{$item->normalizedName()}" => $item->validation];
+            })->collapse()->toArray();
     }
 
-    public function errorMessagesVariablesValidation(string $prefixKeys = ''): array
+    public function errorMessagesVariablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
-        return $this->variables->map(function ($item) use ($prefixKeys) {
-            return ["$prefixKeys{$item->notmalizedName()}" => sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa)];
-        })->collapse()->toArray();
+        return $this->variables
+            ->when($isClientSide, function ($query) use ($isClientSide) {
+                return $query->where('display_in_client_form', '=', $isClientSide);
+            })
+            ->map(function ($item) use ($prefixKeys) {
+                /* @var WorkflowVariable $item */
+                return ["$prefixKeys{$item->normalizedName()}" => sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa)];
+            })->collapse()->toArray();
     }
 
     public function creator(): BelongsTo

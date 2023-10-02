@@ -2,7 +2,7 @@
     data-tooltip="
     تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
-    ایجاد کننده تسک: {{ $task->creator->display_name }}
+    ایجاد کننده تسک: {{ $task->creator->display_name ?? 'سیستم' }}
     \
     تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i:s') }}
     ">
