@@ -171,23 +171,7 @@ class ProductItemController extends Controller
 
     public function isLocked(Request $request, ProductItem $productItem)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $productItem->product_id);
-        if (!$enrollment) {
-            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
-        }
-        $productItemLockService = new ProductItemLockService();
-
         $chapter = $productItem->parent()->first();
-        $chapterFirstChild = $chapter->firstItemOfChapter();
-        $isFistItemOfChapterLocked = $productItemLockService->isLock($enrollment, $chapterFirstChild);
-        $isLocked = $productItemLockService->isLock($enrollment, $productItem);
-
-        if ($isLocked and $isFistItemOfChapterLocked) {
-            return JsonResponse::success('', [
-                'locked' => true,
-            ]);
-        }
-
         $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id);
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
@@ -195,8 +179,15 @@ class ProductItemController extends Controller
             ]);
         }
 
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $productItem->product_id);
+        if (!$enrollment) {
+            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
+
+        $productItemLockService = new ProductItemLockService();
+
         return JsonResponse::success('', [
-            'locked' => false,
+            'locked' => $productItemLockService->isLock($enrollment, $productItem),
         ]);
     }
 }
