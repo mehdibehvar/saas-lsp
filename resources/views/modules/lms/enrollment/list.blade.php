@@ -86,7 +86,7 @@
                     data: function (params) {
                         return {
                             s: params.term,
-                            type: 100,
+                            type: 1,
                         };
                     },
                     processResults: function (data) {
@@ -114,7 +114,7 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.map(item => {
+                        let results = data.data.data.map(item => {
                             return {
                                 id: item.id + '-' + item.item_type,
                                 text: item.title,
@@ -134,11 +134,11 @@
                     data: function (params) {
                         return {
                             s: params.term,
-                            type: 100,
+                            type: 1,
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.map(item => {
+                        let results = data.data.data.map(item => {
                             return {
                                 id: item.id,
                                 text: item.title,
