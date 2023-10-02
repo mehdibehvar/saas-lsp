@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 
 class TaskFormBuilderController
 {
-    public function prepareForm(Workflow $workflow, Request $request)
+    public function prepareForm(Workflow $workflow)
     {
         $workflow->load(['variables' => function($query){
             $query->where('display_in_client_form', '=', true);
