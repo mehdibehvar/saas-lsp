@@ -96,7 +96,7 @@ class CommunityRichCollector extends RichCollector
 
         if (CommunityTopicOrder::Newest->value == $data['filter_by']) {
             $topics = $topics
-                ->orderByDesc('created_at')
+                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } elseif (CommunityTopicOrder::MostControversial->value == $data['filter_by']) {
 
@@ -113,7 +113,7 @@ class CommunityRichCollector extends RichCollector
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } else {
             $topics = $topics
-                ->orderByDesc('created_at')
+                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         }
 
