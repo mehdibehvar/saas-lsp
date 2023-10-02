@@ -12,6 +12,7 @@ use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
@@ -50,6 +51,7 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
+        app(Avatar::class)->get($user);
         $backUrl = $request->cookie('auth_referer');
         remove_shared_cookie('auth_referer');
 

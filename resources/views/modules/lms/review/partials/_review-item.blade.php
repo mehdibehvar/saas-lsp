@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ $review->user->real_name }}">
+            <img class="avatar lg" src="{{ $review->user->avatar_url }}" alt="{{ $review->user->real_name }}">
             <div class="list-col">
                 <span class="title">{{ $review->user->real_name }}</span>
                 <small class="subtitle">ثبت شده در {{ $review->created_at_in_persian }}</small>

@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator->display_name ?? 'سیستم' }}"
-                     src="{{ $followup->creator->avatar ?? asset('img/7l-robot-light.png') }}">
+                     src="{{ $followup->creator->avatar_url ?? asset('img/7l-robot-light.png') }}">
             </div>
             <div class="list-col md">
                     <span class="title">{{ $followup->type->toPersian() }}

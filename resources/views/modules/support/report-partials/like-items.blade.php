@@ -25,7 +25,7 @@
             </div>
             <div class="list-col md">
                 <a href="#" class="title text-primary-dark">
-                    <img class="mt-0 avatar" src="{{ asset('img/demo/avatar/'.FAKER('avatar')) }}" alt="{{ FAKER('full_name') }}">
+                    <img class="mt-0 avatar" src="{{ $topic->creator->avatar_url }}" alt="{{ FAKER('full_name') }}">
                     {{ $topic->creator->display_name }}
                 </a>
             </div>

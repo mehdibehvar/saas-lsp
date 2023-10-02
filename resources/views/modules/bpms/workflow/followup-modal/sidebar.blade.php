@@ -15,7 +15,7 @@
     <li class="header py-4">
         <div class="avatar-info xxl">
             <img class="avatar ms-2" alt="{{ $task->username }}"
-                 src="{{ $task->user ? $task->user->avatar : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
+                 src="{{ $task->user ? $task->user->avatar_url : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
             @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
             @if($lastFollowup && $lastFollowup->success_probability)
                 <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
