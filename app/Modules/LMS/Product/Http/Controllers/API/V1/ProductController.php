@@ -7,6 +7,7 @@ use App\Core\General\Utilities\Paginator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -215,13 +216,13 @@ class ProductController extends Controller
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        if (!UserService::user()) {
+        if (ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id)) {
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         if (!$enrollment) {
-            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+            return JsonResponse::forbidden('دسترسی ندارید');
         }
 
         $chapter->publishedChildren->each(function ($item) use ($enrollment) {
