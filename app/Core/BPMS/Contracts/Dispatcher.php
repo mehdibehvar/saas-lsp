@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 
 abstract class Dispatcher
@@ -18,47 +19,96 @@ abstract class Dispatcher
     abstract public function dispatch(): bool;
 
     /**
-     * @param array|Carbon[] $dateRange
+     * @param int $employeeId
+     * @return Carbon
+     */
+    protected function nextFollowUpDateRecognition(int $employeeId): Carbon
+    {
+        [$startRange, $endRange] = $this->availableDateRange();
+        $availableHours = $this->availableHours($startRange, $endRange);
+        $mostIdleEmployeeHourMap = $this->employeeHourMap($employeeId, $startRange, $endRange);
+        $hour = $this->getEmployeeMostIdleHour($mostIdleEmployeeHourMap, $availableHours);
+
+        return $startRange->setHour($hour)->startOfHour();
+    }
+
+    /**
+     * @param Carbon $startRange
+     * @param Carbon $endRange
      * @return ?User
      */
-    protected function findMostIdleEmployee(array $dateRange): ?User
+    protected function findMostIdleEmployee(Carbon $startRange, Carbon $endRange): ?User
     {
         return User::query()
             ->select(['id', 'display_name'])
-            ->withCount(['tasksToFollow' => function ($query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', $dateRange);
+            ->withCount(['tasksToFollow' => function ($query) use ($startRange, $endRange) {
+                $query->whereBetween('next_followup_date', [$startRange->startOfHour(), $endRange->endOfHour()]);
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
             ->get()->sortBy('tasks_to_follow_count')->first();
     }
 
     /**
-     * @return array|Carbon[]
+     * @return array<Carbon>
      */
     protected function availableDateRange(): array
     {
         $now = now();
         $i = 0;
+        $preferredTimeToCall = $this->getPreferredTimeToCall();
         while ($i < 7) {
-            $day = 0 != $i ? $now->addDay() : $now;
-            $availableDate = $this->distributionPlan['hours'][strtolower($day->format('l'))] ?? null;
-            if ($availableDate && ($availableDate['status'] ?? null) == 1) {
-                return [
-                    $now->setHour($availableDate['start'])->startOfHour(),
-                    (clone $now)->setHour($availableDate['end'])->startOfHour()
-                ];
+            $day = (0 != $i) ? $now->addDay() : $now;
+            $availableRangeTime = $this->distributionPlan['hours'][strtolower($day->format('l'))] ?? null;
+
+            if (!$availableRangeTime || ($availableRangeTime['status'] ?? null) != 1) {
+                ++$i;
+                continue;
             }
-            ++$i;
+
+            if (!empty($preferredTimeToCall)) {
+                [$startPreferred, $endPreferred] = explode('-', $preferredTimeToCall);
+                if ($endPreferred < $availableRangeTime['start']) {
+                    ++$i;
+                    continue;
+                }
+                if ($startPreferred > $availableRangeTime['start']) {
+                    $availableRangeTime['start'] = $startPreferred;
+                }
+                if ($endPreferred < $availableRangeTime['end']) {
+                    $availableRangeTime['end'] = $endPreferred;
+                }
+            }
+
+            $endRange = (clone $now)->setHour($availableRangeTime['end'])->startOfHour();
+            if ($endRange->isPast()) {
+                ++$i;
+                continue;
+            }
+
+            $startRange = $now->setHour($availableRangeTime['start'])->startOfHour();
+            if ($startRange->isPast()) {
+                $startRange = now()->addHour()->startOfHour();
+            }
+
+            return [$startRange, $endRange];
         }
 
-        return [now()->startOfDay(), now()->endOfDay()];
+        return [now(), now()->endOfDay()];
     }
 
-    public function availableHours($dateRange)
+    /**
+     * @param Carbon $startRange
+     * @param Carbon $endRange
+     * @return array
+     */
+    protected function availableHours(Carbon $startRange, Carbon $endRange): array
     {
         $hours = [];
-        $startRange = clone $dateRange[0];
-        $endRange = clone $dateRange[1];
+        $startRange = clone $startRange;
+        $endRange = clone $endRange;
+        if ($startRange->isToday()) {
+            $startRange = now()->addHour()->startOfHour();
+        }
         while ($startRange <= $endRange) {
             $hours[] = $startRange->format('H');
             $startRange->addHour();
@@ -69,15 +119,17 @@ abstract class Dispatcher
 
     /**
      * @param int $employeeId
-     * @param array|Carbon[] $dateRange
+     * @param Carbon $startRange
+     * @param Carbon $endRange
      * @return array
      */
-    protected function employeeHourMap(int $employeeId, array $dateRange): array
+    protected function employeeHourMap(int $employeeId, Carbon $startRange, Carbon $endRange): array
     {
+        /* @var Collection<Task> $mostIdleEmployeeTasks */
         $mostIdleEmployeeTasks = Task::query()
             ->where('owner_id', '=', $employeeId)
-            ->where(function (Builder $query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', $dateRange);
+            ->where(function (Builder $query) use ($startRange, $endRange) {
+                $query->whereBetween('next_followup_date', [$startRange->startOfHour(), $endRange->endOfHour()]);
             })
             ->select(['next_followup_date'])
             ->get();
@@ -106,12 +158,33 @@ abstract class Dispatcher
         return array_key_first($employeeHourMap);
     }
 
+    /**
+     * @return string|null
+     */
+    protected function getPreferredTimeToCall(): ?string
+    {
+        return $this->task->payload['timeToCall'] ?? '';
+    }
+
+    /**
+     * @param User $referTo
+     * @param Carbon $nextFollowupDate
+     * @return void
+     */
     protected function referToEmployee(User $referTo, Carbon $nextFollowupDate): void
     {
+        $preferredTimeToCall = $this->getPreferredTimeToCall();
+        if (!empty($preferredTimeToCall)) {
+            $preferredTimeToCall = str_replace('-', ' الی ', $preferredTimeToCall);
+            $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall) . '<br />';
+        }
         Followup::new($this->task, FollowupType::Refer, [
             'next_followup_date' => $nextFollowupDate,
             'refer_to_id' => $referTo->id,
-            'result' => "تسک مورد نظر توسط سیستم توزیع به $referTo->display_name ارجاع داده شد."
+            'result' => $preferredTimeToCall . sprintf(
+                    'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
+                    $referTo->display_name
+                ),
         ]);
         $this->task->owner_id = $referTo->id;
         $this->task->save();

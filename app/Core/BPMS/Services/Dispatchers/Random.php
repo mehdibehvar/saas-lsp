@@ -18,12 +18,11 @@ class Random extends Dispatcher
         if (!$employee) {
             return false;
         }
-        $availableDateRange = $this->availableDateRange();
-        $availableHours = $this->availableHours($availableDateRange);
-        $employeeHourMap = $this->employeeHourMap($employee->id, $availableDateRange);
-        $hour = $this->getEmployeeMostIdleHour($employeeHourMap, $availableHours);
 
-        $this->referToEmployee($employee, now()->setHour($hour)->startOfHour());
+        $this->referToEmployee(
+            $employee,
+            $this->nextFollowUpDateRecognition($employee->id)
+        );
 
         return true;
     }

@@ -3,22 +3,23 @@
 namespace App\Core\BPMS\Services\Dispatchers;
 
 use App\Core\BPMS\Contracts\Dispatcher;
-use App\Core\User\Entities\User;
 
 class MostIdleEmployeeCurrentWeek extends Dispatcher
 {
     public function dispatch(): bool
     {
-        $mostIdleEmployee = $this->findMostIdleEmployee([now()->startOfWeek(), now()->endOfWeek()]);
+        $mostIdleEmployee = $this->findMostIdleEmployee(
+            verta()->startWeek()->toCarbon(),
+            verta()->endWeek()->toCarbon()
+        );
         if (!$mostIdleEmployee) {
             return false;
         }
-        $availableDateRange = $this->availableDateRange();
-        $availableHours = $this->availableHours($availableDateRange);
-        $mostIdleEmployeeHourMap = $this->employeeHourMap($mostIdleEmployee->id, $availableDateRange);
-        $hour = $this->getEmployeeMostIdleHour($mostIdleEmployeeHourMap, $availableHours);
 
-        $this->referToEmployee($mostIdleEmployee, now()->setHour($hour)->startOfHour());
+        $this->referToEmployee(
+            $mostIdleEmployee,
+            $this->nextFollowUpDateRecognition($mostIdleEmployee->id)
+        );
 
         return true;
     }

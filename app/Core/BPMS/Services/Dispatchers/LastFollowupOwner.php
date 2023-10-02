@@ -4,7 +4,6 @@ namespace App\Core\BPMS\Services\Dispatchers;
 
 use App\Core\BPMS\Contracts\Dispatcher;
 use App\Core\BPMS\Entities\Followup;
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,6 +12,7 @@ class LastFollowupOwner extends Dispatcher
 {
     public function dispatch(): bool
     {
+        /* @var ?Followup $lastTracking */
         $lastTracking = Followup::query()
             ->whereNotNull('created_by')
             ->where('type', '=', [FollowupType::Followup->value])
@@ -37,20 +37,19 @@ class LastFollowupOwner extends Dispatcher
                     });
             })
             ->orderByDesc('created_at')->first();
-        if (!$lastTracking) {
+        if (!$lastTracking || !$lastTracking->task?->owner_id) {
             return false;
         }
-        $employee = User::query()->find($lastTracking->owner_id);
+        /* @var ?User $employee */
+        $employee = User::query()->find($lastTracking->task?->owner_id);
         if (!$employee) {
             return false;
         }
 
-        $availableDateRange = $this->availableDateRange();
-        $availableHours = $this->availableHours($availableDateRange);
-        $employeeHourMap = $this->employeeHourMap($employee->id, $availableDateRange);
-        $hour = $this->getEmployeeMostIdleHour($employeeHourMap, $availableHours);
-
-        $this->referToEmployee($employee, now()->setHour($hour)->startOfHour());
+        $this->referToEmployee(
+            $employee,
+            $this->nextFollowUpDateRecognition($employee->id)
+        );
 
         return true;
     }
