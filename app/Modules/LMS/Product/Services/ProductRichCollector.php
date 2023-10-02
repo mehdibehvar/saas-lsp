@@ -176,7 +176,19 @@ class ProductRichCollector
             return;
         }
 
+        if(!UserService::user()){
+            $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
+            return;
+        }
+
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (!$enrollment) {
+            return;
+        }
+        $prevChapter->locked = (new ProductItemLockService())->isLock($enrollment, $prevChapter);
+
         $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
+
     }
 
     public function nextChapter(Request $request, array $data)
@@ -196,6 +208,17 @@ class ProductRichCollector
             $this->data['next_chapter'] = null;
             return;
         }
+
+        if (!UserService::user()) {
+            $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
+            return;
+        }
+
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (!$enrollment) {
+            return;
+        }
+        $nextChapter->locked = (new ProductItemLockService())->isLock($enrollment, $nextChapter);
 
         $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
     }

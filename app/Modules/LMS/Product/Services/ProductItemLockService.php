@@ -31,14 +31,14 @@ class ProductItemLockService
     {
         return PercentageCalculation::part($productItem->order)
                 ->whole($totalProductPublishedChaptersCount)
-                ->calculate() > $enrollment->access_percent;
+                ->calculate() >= $enrollment->access_percent;
     }
 
     private function handleNonChapterLock(Enrollment $enrollment, ProductItem $productItem, int $totalProductItemsCount): bool
     {
         return PercentageCalculation::part($productItem->order)
                 ->whole($totalProductItemsCount)
-                ->calculate() > $enrollment->access_percent;
+                ->calculate() >= $enrollment->access_percent;
     }
 
     private function getTotalProductItemsCount(ProductItem $productItem): int
