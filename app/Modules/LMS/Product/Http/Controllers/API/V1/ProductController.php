@@ -220,7 +220,7 @@ class ProductController extends Controller
 
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         if (!$enrollment) {
-            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+            return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
         $chapter->publishedChildren->each(function ($item) use ($enrollment) {

@@ -6,6 +6,7 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -176,8 +177,20 @@ class ProductItemController extends Controller
         }
         $productItemLockService = new ProductItemLockService();
 
+        $chapter = $productItem->parent()->first();
+        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id);
+        if ($chapterEnrollment) {
+            return JsonResponse::success('', [
+                'locked' => false,
+            ]);
+        }
+
+        $chapterFirstChild = $chapter->firstItemOfChapter();
+        $isFistItemOfChapterLocked = $productItemLockService->isLock($enrollment, $chapterFirstChild);
+        $isLocked = $productItemLockService->isLock($enrollment, $productItem);
+
         return JsonResponse::success('', [
-            'locked' => $productItemLockService->isLock($enrollment, $productItem),
+            'locked' => ($isLocked and $isFistItemOfChapterLocked),
         ]);
     }
 }
