@@ -56,13 +56,26 @@ class EnrollmentLogService
                 ->whereNotNull('completed_at')
                 ->count();
 
-            EnrollmentLog::query()->updateOrCreate([
+            $enrollmentLogChapter = EnrollmentLog::query()->where([
                 'enrollment_id' => $enrollment->id,
                 'product_item_id' => $chapter->id,
                 'user_id' => $enrollment->user_id,
-            ], [
-                'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
-            ]);
+            ])->first();
+
+            if ($enrollmentLogChapter) {
+                $enrollmentLogChapter->update([
+                    'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
+                ]);
+            }
+
+            if (! $enrollmentLogChapter && $enrollmentLogCount !== 0) {
+                EnrollmentLog::query()->create([
+                    'enrollment_id' => $enrollment->id,
+                    'product_item_id' => $chapter->id,
+                    'user_id' => $enrollment->user_id,
+                    'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
+                ]);
+            }
         }
         $this->updateEnrollmentProgressPercent($enrollment);
     }
