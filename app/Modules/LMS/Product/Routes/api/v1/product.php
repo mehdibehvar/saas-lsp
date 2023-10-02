@@ -16,6 +16,7 @@ Route::prefix('lms/product')->middleware('auth:sanctum')->name('api.lms.product.
     Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
     Route::get('{product:id}/chapter/{id}/stats', [ProductController::class, 'chapterStats']);
     Route::get('{product:id}/chapters-with-user-data', [ProductController::class, 'chaptersWithUserData']);
+    Route::get('{product:id}/chapter/{chapterId}', [ProductController::class, 'chapter']);
 });
 
 Route::prefix('lms/product')->name('api.lms.product.')->group(function () {
@@ -24,7 +25,6 @@ Route::prefix('lms/product')->name('api.lms.product.')->group(function () {
     Route::get('{product:id}/faculty', [ProductController::class, 'getFaculty']);
     Route::get('{product:id}/demo', [ProductController::class, 'getDemoVideos']);
     Route::get('{product:id}/chapters', [ProductController::class, 'chapters']);
-    Route::get('{product:id}/chapter/{chapterId}', [ProductController::class, 'chapter']);
     Route::get('{product:id}/item/{id}/next', [ProductController::class, 'getNextItem']);
     Route::get('{product:id}/item/{id}/prev', [ProductController::class, 'getPrevItem']);
     Route::get('search', [ProductController::class, 'search'])->name('search');

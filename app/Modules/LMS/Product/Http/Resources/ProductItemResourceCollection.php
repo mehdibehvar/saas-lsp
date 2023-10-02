@@ -37,13 +37,18 @@ class ProductItemResourceCollection extends JsonResource
         ];
     }
 
-    private function getMainVideo(): string
+    private function getMainVideo(): array
     {
         $mainVideo = $this->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-        if (!$mainVideo?->url) {
-            return '';
+        if (!$mainVideo) {
+            return [];
         }
-        return Storage::url($mainVideo->url);
+        return [
+            'title' => $mainVideo->title,
+            'full_url' => Storage::url($mainVideo->url),
+            'stream_id' => $mainVideo->stream_id,
+            'duration' => $mainVideo->duration,
+        ];
     }
 
     private function getAttachmentsWithout(AttachmentType ...$type): array
