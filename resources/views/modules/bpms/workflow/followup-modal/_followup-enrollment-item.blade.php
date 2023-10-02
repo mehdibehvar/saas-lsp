@@ -4,7 +4,7 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar ms-2" data-tooltip="{{ $followup->user->display_name }}"
-                     src="{{ $followup->user->avatar }}">
+                     src="{{ $followup->user->avatar_url }}">
             </div>
             <div class="list-col md">
                 <span class="title">اقدامات کاربر</span>

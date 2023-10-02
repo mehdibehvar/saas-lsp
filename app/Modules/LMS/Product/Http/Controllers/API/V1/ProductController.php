@@ -2,15 +2,12 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -20,26 +17,28 @@ use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
+use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Builder;
 use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
 {
     private array $terms = [];
     private ProductRichCollector $productRichCollector;
+    private ProductItemLockService $productItemLockService;
 
     public function __construct()
     {
         $this->productRichCollector = new ProductRichCollector();
+        $this->productItemLockService = new ProductItemLockService();
     }
 
     public function rich(Request $request)
@@ -160,7 +159,7 @@ class ProductController extends Controller
     public function chapters(Request $request, Product $product)
     {
         $this->productRichCollector->chapters($request, [
-            'product_id' => $product,
+            'product_id' => $product->id,
             'with' => $request->get('with')
         ]);
 
@@ -170,6 +169,11 @@ class ProductController extends Controller
     public function chaptersWithUserData(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (!$enrollment) {
+            JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
+
+        $productItemLockService = new ProductItemLockService();
 
         $chapters = ProductItem::query()
             ->with(['publishedChildren'])
@@ -181,10 +185,14 @@ class ProductController extends Controller
             ->having('published_children_count', '>', 0)
             ->get();
 
-        $chapters->each(function ($chapter) use ($enrollment) {
+        $chapters->each(function ($chapter) use ($enrollment, $productItemLockService) {
             $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
-            $chapter->first_item = $chapter->firstItemOfChapter();
+            $chapter->locked = $productItemLockService->isLock($enrollment, $chapter);
+
+            $chapter->publishedChildren->each(function ($item) use ($enrollment, $productItemLockService) {
+                $item->locked = $productItemLockService->isLock($enrollment, $item);
+            });
         });
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
@@ -194,42 +202,32 @@ class ProductController extends Controller
 
     public function chapter(Request $request, Product $product, $chapterId)
     {
-        $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $chapter = ProductItem::query()->find($chapterId);
+        $chapterValidator = ChapterValidator::fromRequest($request->all());
+        if ($chapterValidator->hasErrors() or $chapterValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($chapterValidator->errorsForApi()[0]);
+        }
+
+        $with = array_unique(array_merge(['publishedChildren', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
+
+        $chapter = ProductItem::query()->with($with)->find($chapterId);
         if (!$chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
-        $chapterItems = ProductItem::query()
-            ->with($with)
-            ->where('product_id', $product->id)
-            ->where('parent_id', $chapter->id)
-            ->orderBy('order')
-            ->whereNotNull('published_at')
-            ->get();
 
-        if (!$chapterItems) {
-            return JsonResponse::notFound('سرفصل پیدا نشد');
+        if (!UserService::user()) {
+            return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
-        $chapterItems->each(function ($item) {
-            $item->attachment_duration_sum = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (!$enrollment) {
+            return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+        }
 
-            $mainVideo = $item->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
-            $mainVideo['full_url'] = Storage::url($mainVideo?->url);
-            $item->main_video = $mainVideo;
-
-            $otherAttachments = $item->attachments->where('type', '!=', AttachmentType::MAIN_VIDEO);
-
-            foreach ($otherAttachments as $attachment) {
-                $attachment['full_url'] = Storage::url($attachment?->url);
-            }
+        $chapter->publishedChildren->each(function ($item) use ($enrollment) {
+            $item->locked = $this->productItemLockService->isLock($enrollment, $item);
         });
 
-        $chapter['items'] = $chapterItems->toArray();
-        $chapter['items_count'] = count($chapterItems);
-        $chapter['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
-
-        return JsonResponse::success('', $chapter->toArray());
+        return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
     }
 
     public function chapterStats(Request $request, Product $product, $productItem)
@@ -426,22 +424,48 @@ class ProductController extends Controller
 
     public function getNextItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->nextItem($request, [
-            'product_id' => $product,
-            'product_item_id' => $productItemId,
-        ]);
+        $productItem = ProductItem::findOrFail($productItemId);
 
-        return JsonResponse::success('', $this->productRichCollector->result('next_item'));
+        if ($productItem->type == ProductItemType::Chapter) {
+            $this->productRichCollector->nextChapter($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('next_chapter');
+        } else {
+            $this->productRichCollector->nextItem($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('next_item');
+        }
+
+        return JsonResponse::success('', $result);
     }
 
     public function getPrevItem(Request $request, Product $product, $productItemId)
     {
-        $this->productRichCollector->prevItem($request, [
-            'product_id' => $product,
-            'product_item_id' => $productItemId,
-        ]);
+        $productItem = ProductItem::findOrFail($productItemId);
 
-        return JsonResponse::success('', $this->productRichCollector->result('prev_item'));
+        if ($productItem->type == ProductItemType::Chapter) {
+            $this->productRichCollector->prevChapter($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('prev_chapter');
+        } else {
+            $this->productRichCollector->prevItem($request, [
+                'product_id' => $product->id,
+                'product_item_id' => $productItem->id,
+            ]);
+
+            $result = $this->productRichCollector->result('prev_item');
+        }
+
+        return JsonResponse::success('', $result);
     }
 
     public function getFaculty(Request $request, Product $product)

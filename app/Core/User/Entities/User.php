@@ -71,6 +71,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property Carbon $birth_date
  * @property int $city
  * @property string $activation_key
+ * @property string $avatar_url
  * @property array $meta
  * @property int $payment_count
  * @property int $payment_sum
@@ -87,8 +88,6 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read array $permissions
  * @property-read int $total_spent
  * @property-read string $aff_id
- * @property-read string $avatar
- * @property string $avatar_url
  * @property-read Collection|Enrollment[] $enrollments
  * @property-read Collection|UserSetting[] $userSettings
  */
@@ -105,6 +104,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     protected $guarded = [];
 
     protected $primaryKey = 'id';
+
+    protected $hidden = ['password'];
 
     protected $dates = [
         'user_registered',
@@ -511,7 +512,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->employee?->position;
     }
 
-    public function getAvatarAttribute()
+    /*public function getAvatarAttribute()
     {
         if (isset($this->meta['avatar'])) {
             return $this->meta['avatar'];
@@ -532,7 +533,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->save();
 
         return $avatar;
-    }
+    }*/
 
     public function setOtpAttribute(int $otp): void
     {
@@ -622,7 +623,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return sprintf("%s %s %s", $day, $month, $year);
     }
 
-    public function getAvatarUrlAttribute($value)
+    /*public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
             if ((!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))) {
@@ -642,7 +643,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
 
         return $value;
-    }
+    }*/
 
     public function addMeta($key, $value)
     {

@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $coupon->creator->avatar }}"
+            <img class="avatar lg" src="{{ $coupon->creator->avatar_url }}"
                  alt="{{ $coupon->creator->display_name }}">
             <div class="list-col">
                 <span class="title">{{ $coupon->label }}</span>

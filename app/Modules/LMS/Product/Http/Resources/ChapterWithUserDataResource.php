@@ -2,10 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChapterWithUserDataResource extends JsonResource
@@ -35,8 +31,8 @@ class ChapterWithUserDataResource extends JsonResource
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'progress_percent' => $this->progress_percent,
             'completed_items' => $this->completed_items,
-            'first_item' => $this->first_item,
-            'items' => ProductItemWithoutAttachmentsResourceCollection::collection($this->publishedItems)
+            'locked' => $this->locked,
+            'items' => ProductItemWithoutAttachmentsResourceCollection::collection($this->publishedChildren)
         ];
     }
 }

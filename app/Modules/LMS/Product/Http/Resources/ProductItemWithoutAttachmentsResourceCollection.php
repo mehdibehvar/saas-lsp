@@ -31,6 +31,7 @@ class ProductItemWithoutAttachmentsResourceCollection extends JsonResource
             'is_published' => $this->is_published,
             'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
+            'locked' => $this->locked,
         ];
     }
 }
