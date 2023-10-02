@@ -32,7 +32,8 @@
                     </div>
                     <div class="text">
                         <span class="title">{{ $topic->creator->display_name }}</span>
-                        <span class="subtitle">{{ $topic->updated_at ? nice_remaining_time($topic->updated_at) : '' }}</span>
+                        <span
+                            class="subtitle">{{ $topic->updated_at ? nice_remaining_time($topic->updated_at) : '' }}</span>
                     </div>
                 </div>
             </div>
@@ -57,7 +58,8 @@
                     </div>
                 </div>
                 <div class="col-12">
-                    <textarea name="content" id="content" rows="4">{!! $topic->content !!}</textarea>
+                    <textarea name="content" class="mini-editor" id="content"
+                              rows="4">{!! $topic->content !!}</textarea>
                 </div>
                 <div class="col-lg-6 col-12">
                     <label class="btn w-100 full position-relative">
