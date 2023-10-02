@@ -178,12 +178,6 @@ class ProductItemController extends Controller
         $productItemLockService = new ProductItemLockService();
 
         $chapter = $productItem->parent()->first();
-        if (!$chapter) {
-            return JsonResponse::success('', [
-                'locked' => true,
-            ]);
-        }
-
         $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id);
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
