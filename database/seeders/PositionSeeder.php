@@ -7,6 +7,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 class PositionSeeder extends Seeder
 {
@@ -426,6 +427,8 @@ class PositionSeeder extends Seeder
             'meta' => '{"min_salary": 0, "max_salary": 0}',
             'roles' => ['core_reader', 'user_supervisor'],
         ]);
+
+        Artisan::call('employees:update-permission');
     }
 
     public function getRoleIds(array $roleName): array

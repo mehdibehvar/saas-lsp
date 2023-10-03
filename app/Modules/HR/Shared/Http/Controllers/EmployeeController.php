@@ -64,8 +64,7 @@ class EmployeeController extends Controller
 
             if ($addEmployeeValidator->get('employee_id')) {
                 Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
-
-                $mainPositionRoles = Position::find($addEmployeeValidator->get('position_id'))->roles;
+                $mainPositionRoles = Position::find($addEmployeeValidator->get('position_id'))->roles ?? [];
                 $otherPositionsRoles = Position::findMany($addEmployeeValidator->get('other_positions'))->pluck('roles')->toArray();
 
                 UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), array_merge($mainPositionRoles, ...$otherPositionsRoles));
