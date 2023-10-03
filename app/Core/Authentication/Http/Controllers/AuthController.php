@@ -5,6 +5,7 @@ namespace App\Core\Authentication\Http\Controllers;
 use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Service\AuthManager;
 use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\Utilities\AuthUtility;
 use App\Core\Authentication\Validators\InputValidator;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
@@ -14,7 +15,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
 
 class AuthController
 {
@@ -23,7 +23,7 @@ class AuthController
 
     public function screen(Request $request)
     {
-        $this->setReferer($request);
+        AuthUtility::setReferer($request);
 
         return WebResponse::view('pages.auth.index');
     }
@@ -56,7 +56,10 @@ class AuthController
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
-            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $this->getBackUrl($request)]
+            [
+                'token' => $user->getRelation('plainTextToken'),
+                'backUrl' => AuthUtility::getBackUrl($request)
+            ]
         );
     }
 
@@ -83,7 +86,10 @@ class AuthController
 
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
-            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $this->getBackUrl($request)]
+            [
+                'token' => $user->getRelation('plainTextToken'),
+                'backUrl' => AuthUtility::getBackUrl($request)
+            ]
         );
     }
 
@@ -107,7 +113,7 @@ class AuthController
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'backUrl' => $this->getBackUrl($request),
+                'backUrl' => AuthUtility::getBackUrl($request),
                 'token' => $user->getRelation('plainTextToken'),
                 'is_user_registered' => $user->getRelation('isUserRegistered'),
             ]
@@ -127,43 +133,10 @@ class AuthController
             $authStore->forget();
         }
 
-        if ($this->isOnLocalhost($referer)) {
+        if (!AuthUtility::isExternal($referer)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 
         return redirect()->to($backUrl);
-    }
-
-    /**
-     * @param Request $request
-     * @return void
-     */
-    private function setReferer(Request $request): void
-    {
-        $referer = $request->header('referer');
-
-        if (!$request->hasCookie(self::panelAuthReferer) && $this->isOnLocalhost($referer)) {
-            Cookie::queue(self::panelAuthReferer, $referer, time() + 3600);
-        }
-    }
-
-    private function isOnLocalhost(?string $url): bool
-    {
-        if (is_null($url)) {
-            return true;
-        }
-
-        $currentHost = parse_url(site_url(''))['host'] ?? null;
-        $hostReferer = parse_url($url)['host'] ?? null;
-
-        return $currentHost == $hostReferer;
-    }
-
-    private function getBackUrl(Request $request): string|null
-    {
-        $backUrl = $request->cookie(self::panelAuthReferer);
-        Cookie::queue(self::panelAuthReferer, null, time() - 3600);
-
-        return $backUrl;
     }
 }
