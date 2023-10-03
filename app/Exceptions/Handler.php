@@ -58,7 +58,7 @@ class Handler extends ExceptionHandler
         // Handle Entity Validator exceptions.
         if ($e instanceof ValidateException) {
             if ($request->ajax()) {
-                return JsonResponse::unprocessableEntity($e->getErrors());
+                return JsonResponse::unprocessableEntity($e->firstError());
             }
 
             return back()->withErrors($e->getErrors());
