@@ -425,7 +425,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',
-            'roles' => ['core_reader', 'user_supervisor'],
+            'roles' => $this->getRoleIds(['core_reader', 'user_supervisor']),
         ]);
 
         Artisan::call('employees:update-permission');
