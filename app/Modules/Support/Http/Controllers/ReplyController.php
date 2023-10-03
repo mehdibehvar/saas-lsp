@@ -66,8 +66,9 @@ class ReplyController
     {
         $user = UserService::user();
 
-        if ($user->id === $reply->replier->id)
+        if ($user->id === $reply->replier->id) {
             return JsonResponse::unprocessableEntity('شما نمی توانید پاسخ خود را لایک کنید');
+        }
 
         $isLiked = StoreLike::store($user, $reply);
         $html = WebResponse::view(
