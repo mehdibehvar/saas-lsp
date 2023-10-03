@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Modules\HR\Shared\Console;
+
+use App\Core\Access\Events\UserPositionUpdated;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Console\Command;
+
+class UpdateEmployeesPermissions extends Command
+{
+    protected $signature = 'employees:update-permission';
+
+    protected $description = 'Update all employees\' permissions';
+
+    public function handle()
+    {
+        $this->updatePermissions();
+
+        $this->info("\n");
+        $this->info("All employee's permission updated");
+    }
+
+    public function updatePermissions()
+    {
+        Employee::query()->orderBy('id')->chunk(100, function ($employees){
+            foreach ($employees as $employee)
+            {
+                $mainPositionRoles = Position::find($employee->position_id)->roles ?? [];
+                $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray();
+
+                UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
+            }
+        });
+    }
+}
