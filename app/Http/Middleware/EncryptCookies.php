@@ -16,7 +16,6 @@ class EncryptCookies extends Middleware
         'token',
         'payment_back_url',
         'logout_referer',
-        'auth_referer',
-        'pined_dashboard',
+        'panel_auth_referer',
     ];
 }

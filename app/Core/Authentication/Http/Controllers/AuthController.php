@@ -14,15 +14,16 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cookie;
 
 class AuthController
 {
+    public const panelAuthReferer = 'panel_auth_referer';
+    public const panelLogoutReferer = 'logout_referer';
+
     public function screen(Request $request)
     {
-        if (!$request->hasCookie('auth_referer')) {
-            setcookie('auth_referer', $request->header('referer'), time() + 3600, '/', get_cookie_domain(), App::isProduction());
-        }
+        $this->setReferer($request);
 
         return WebResponse::view('pages.auth.index');
     }
@@ -53,12 +54,9 @@ class AuthController
         }
         $avatar->setAfterResponse($user);
 
-        $backUrl = $request->cookie('auth_referer');
-        remove_shared_cookie('auth_referer');
-
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
-            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $backUrl]
+            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $this->getBackUrl($request)]
         );
     }
 
@@ -83,11 +81,9 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        remove_shared_cookie('auth_referer');
-
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
-            ['token' => $user->getRelation('plainTextToken')]
+            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $this->getBackUrl($request)]
         );
     }
 
@@ -108,36 +104,66 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        $backUrl = $request->cookie('auth_referer');
-        remove_shared_cookie('auth_referer');
-
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'backUrl' => $backUrl,
+                'backUrl' => $this->getBackUrl($request),
                 'token' => $user->getRelation('plainTextToken'),
                 'is_user_registered' => $user->getRelation('isUserRegistered'),
             ]
         );
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request, AuthStore $authStore)
     {
-        $backUrl = $request->cookie('logout_referer')
-            ?? (setting('client_url') ?? $request->header('referer'));
-        remove_shared_cookie('logout_referer');
+        $referer = $request->header('referer');
+        $backUrl = $request->cookie(self::panelLogoutReferer)
+            ?? (setting('client_url') ?? $referer);
+        remove_shared_cookie(self::panelLogoutReferer);
 
         if (UserService::userId()) {
             AuthManager::passwordProvider()->logout();
-        }else {
-            \app(AuthStore::class)->forget();
+        } else {
+            $authStore->forget();
         }
 
-        $hostReferer = parse_url($request->header('referer'))['host'] ?? false;
-        if ($hostReferer && $hostReferer == parse_url(site_url(''))['host']) {
+        if ($this->isOnLocalhost($referer)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 
         return redirect()->to($backUrl);
+    }
+
+    /**
+     * @param Request $request
+     * @return void
+     */
+    private function setReferer(Request $request): void
+    {
+        $referer = $request->header('referer');
+
+        if (!$request->hasCookie(self::panelAuthReferer) && $this->isOnLocalhost($referer)) {
+            Cookie::queue(self::panelAuthReferer, $referer, time() + 3600);
+        }
+    }
+
+    private function isOnLocalhost(?string $url): bool
+    {
+        if (is_null($url)) {
+            return true;
+        }
+
+        $currentHost = parse_url(site_url(''))['host'] ?? null;
+        $hostReferer = parse_url($url)['host'] ?? null;
+
+        return $currentHost == $hostReferer;
+    }
+
+    private function getBackUrl(Request $request): string|null
+    {
+        $backUrl = $request->cookie(self::panelAuthReferer);
+        Cookie::queue(self::panelAuthReferer, null, time() - 3600);
+
+        return $backUrl;
     }
 }
