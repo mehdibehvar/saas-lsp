@@ -37,7 +37,7 @@ class AuthController
         return JsonResponse::success('');
     }
 
-    public function login(Request $request)
+    public function login(Request $request, Avatar $avatar)
     {
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
@@ -51,7 +51,8 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
-        app(Avatar::class)->get($user);
+        $avatar->setAfterResponse($user);
+
         $backUrl = $request->cookie('auth_referer');
         remove_shared_cookie('auth_referer');
 

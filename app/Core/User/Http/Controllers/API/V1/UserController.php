@@ -103,10 +103,10 @@ class UserController extends Controller
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 
-    public function me(Request $request)
+    public function me(Request $request, Avatar $avatar)
     {
         $user = $request->user();
-        $user->avatar_url = app(Avatar::class)->get($user);
+        $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
