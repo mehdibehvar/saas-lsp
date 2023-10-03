@@ -23,6 +23,13 @@ class ProductItemLockService
 
     private function handleNonChapterLock(Enrollment $enrollment, ProductItem $productItem, int $totalProductItemsCount): bool
     {
+        if($productItem->type == ProductItemType::Chapter){
+            $firstItemOfChapter = $productItem->firstItemOfChapter();
+            return PercentageCalculation::part($firstItemOfChapter->order)
+                    ->whole($totalProductItemsCount)
+                    ->calculate() > $enrollment->access_percent;
+        }
+
         return PercentageCalculation::part($productItem->order)
                 ->whole($totalProductItemsCount)
                 ->calculate() > $enrollment->access_percent;
