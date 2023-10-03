@@ -29,4 +29,5 @@ Route::prefix('lms/enrollment')->name('lms.enrollment.')->group(function () {
     Route::put('{enrollment:id}/emergency-refund', [EnrollmentController::class, 'emergencyRefund'])->name('emergency-refund');
     Route::get('import', [EnrollmentController::class, 'importFrom'])->name('import');
     Route::post('import', [EnrollmentController::class, 'import']);
+    Route::put('{enrollment:id}/toggle-active', [EnrollmentController::class, 'toggleActive'])->name('toggle-active');
 });

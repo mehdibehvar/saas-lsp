@@ -54,20 +54,10 @@ class UserProductResource extends JsonResource
             'color' => $this->color,
             'icon_single_color' => $this->icon_single_color,
             'icon_multi_color' => $this->icon_multi_color,
-            'progress_in_items' => $this->calculateProgressInItems($request->user()->id, $this->id),
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at
-        ];
-    }
-
-    private function calculateProgressInItems(int $userId, int $productId): array
-    {
-        $enrollment = Enrollment::findByUserAndProduct($userId, $productId);
-
-        return [
-            'items_count' => ProductItem::where('product_id', $productId)->where('type', '!=', ProductItemType::Heading)->count(),
-            'logs_count' => EnrollmentLog::where('enrollment_id', $enrollment->id)->where('user_id', $userId)->count(),
+            'updated_at' => $this->updated_at,
+            'items_count' => count($this->publishedItems->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])),
         ];
     }
 }

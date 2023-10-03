@@ -8,9 +8,13 @@ use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentStatus;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
@@ -45,21 +49,23 @@ class EnrollmentController extends Controller
     {
         $apiDto = APIDTO::fromRequest($request);
         $enrollmentFilter = new EnrollmentFilter();
-        $enrollments = $enrollmentFilter->
-        with($apiDto->getWith())
+        $enrollment = $enrollmentFilter
+            ->with($apiDto->getWith())
             ->cloneQuery()
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->find($id);
 
-        return JsonResponse::success('', ($enrollments?->toArray() ?? []));
+        return JsonResponse::success('', ($enrollment?->toArray() ?? []));
     }
 
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment
-            ::with(['entity', 'entity.items'])
+            ::with(['entity', 'entity.publishedItems'])
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 

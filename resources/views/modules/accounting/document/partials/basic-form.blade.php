@@ -24,8 +24,8 @@
                     <div class="input-group">
                         <select name="is_temporary" id="is_temporary" class="sm">
                             <option value="">وضعیت</option>
-                            <option value="0" {{ ! isset($accountingDocument) || ! $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
-                            <option value="1" {{ isset($accountingDocument) && $accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
+                            <option value="0" {{ !isset($accountingDocument) || $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
+                            <option value="1" {{ isset($accountingDocument) && !$accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
                         </select>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                             <tr class="footer">
                                 <th colspan="4">
                                     <span>مجموع: </span>
-                                    <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }}</span>
+                                    <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }} رکورد</span>
                                     <span id="balance" class="me-4">
                                         (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
                                     </span>

@@ -5534,7 +5534,7 @@ disabled:not(.btn-submit),
   --input-card-checked-bg-hover: var(--secondary-2);
   --input-card-checked-bg-checked: var(--success);
   --card-info-color-active: var(--primary);
-  --card-info-bg-hover: var(--secondary-3);
+  --card-info-bg-hover: var(--primary-15);
   --card-info-border-bottom: var(--secondary-5);
   --card-text-pattern-primary-bg: 104, 180, 246;
   --card-text-pattern-warning-bg: 236, 182, 105;
@@ -6730,6 +6730,10 @@ disabled:not(.btn-submit),
 
 .lh-1-75 {
   line-height: 1.75 !important;
+}
+
+.shadow-none {
+  box-shadow: none !important;
 }
 
 .hover-action .ha-show {
@@ -15646,6 +15650,23 @@ a.badge-message:hover {
 .card-info .item.shadow-action:hover, .card-info .item.shadow-action.active, .card-info .tab.shadow-action:hover, .card-info .tab.shadow-action.active {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 }
+.card-info .item .absolute-icon, .card-info .tab .absolute-icon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  opacity: 0 !important;
+  width: 12px;
+  height: 12px;
+}
+.card-info .item:hover .absolute-icon, .card-info .tab:hover .absolute-icon {
+  opacity: 0.35 !important;
+}
+.card-info .item:hover .absolute-icon:hover, .card-info .tab:hover .absolute-icon:hover {
+  opacity: 1 !important;
+}
+.card-info .item:hover .absolute-icon.active, .card-info .tab:hover .absolute-icon.active {
+  opacity: 1 !important;
+}
 .card-info a.item, .card-info .tab.item {
   cursor: pointer;
 }
@@ -17015,6 +17036,10 @@ input[type=checkbox]:checked ~ i, input[type=radio]:checked ~ i {
 }
 input[type=checkbox]:checked ~ .show-after-check, input[type=radio]:checked ~ .show-after-check {
   display: inherit;
+}
+input[type=checkbox].success:checked, input[type=radio].success:checked {
+  background-color: var(--success);
+  border-color: var(--success);
 }
 input[type=checkbox] {
   background-image: url("../img/form_checkbox.svg") !important;
@@ -18668,15 +18693,37 @@ tool-tip {
   bottom: 30px;
   width: 275px;
   max-width: calc(100vw - var(--base-gutter) * 6);
+  height: fit-content;
   box-shadow: 0 0 24px rgba(8, 25, 43, 0.1);
   transform-origin: left bottom;
   transition: 0.15s;
   z-index: 2;
   overflow: hidden;
 }
+.sticky-action .action-content.md {
+  width: 400px;
+}
 .sticky-action:not(.show) .action-content {
   transform: scale(0);
   opacity: 0;
+}
+.sticky-action.bottom-start .action-content {
+  left: inherit;
+  bottom: inherit;
+  right: 20px;
+  top: 30px;
+  transform-origin: right top;
+}
+.sticky-action.bottom-end .action-content {
+  left: 30px;
+  bottom: inherit;
+  right: inherit;
+  top: 30px;
+  transform-origin: left top;
+}
+.sticky-action.position-relative {
+  left: inherit;
+  bottom: inherit;
 }
 
 .t-title, .t-subtitle, .t-text {
@@ -20258,7 +20305,7 @@ video {
     top: 0;
     height: 100vh;
     box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
-    z-index: 1024;
+    z-index: 10000000;
     padding-top: 72px;
   }
   .dash-stickybar {

@@ -4,12 +4,32 @@ namespace App\Core\General\Utilities;
 
 class PercentageCalculation
 {
-    public static function twoNumber($firstNum, $secondNum): int
+    private int $part;
+    private int $whole;
+
+    public static function part($num): self
     {
-        if (($firstNum == 0 and $secondNum == 0) or ($secondNum == 0)) {
+        $percentageCalculation = new self();
+        $percentageCalculation->part = $num;
+
+        return $percentageCalculation;
+    }
+
+    public function whole($num): self
+    {
+        $this->whole = $num;
+
+        return $this;
+    }
+
+    public function calculate(): int
+    {
+        if (($this->part == 0 and $this->whole == 0) or ($this->whole == 0)) {
             return 0;
         }
 
-        return round(($firstNum / $secondNum) * 100);
+        $percentage = ($this->part / $this->whole) * 100;
+
+        return (round($percentage) > 100) ? 100 : $percentage;
     }
 }

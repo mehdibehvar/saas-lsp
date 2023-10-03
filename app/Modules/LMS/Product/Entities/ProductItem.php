@@ -9,6 +9,7 @@ use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -222,15 +223,14 @@ class ProductItem extends Model
         return $this->userNotes(UserService::userId());
     }
 
-    public function userItems(): HasMany
-    {
-        return $this->hasMany(UserItem::class, 'item_id');
-    }
-
     public function togglePublish(): void
     {
         if (!$this->isPublished() && empty($this->mainVideo()) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
+        }
+
+        if (($this->type == ProductItemType::Chapter) and ($this->publishedChildren()->count() <= 0)) {
+            throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
         if ($this->isPublished()) {
@@ -431,6 +431,13 @@ class ProductItem extends Model
             ->orWhere('type', ProductItemType::Contest);
     }
 
+    public function scopePublishedItems($query, int $productId)
+    {
+        return $query->where('product_id', $productId)
+            ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
+            ->whereNotNull('published_at');
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
@@ -497,5 +504,12 @@ class ProductItem extends Model
     public function children(): HasMany
     {
         return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+    }
+
+    public function publishedChildren(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id', 'id')
+            ->whereNotNull('published_at')
+            ->orderBy('order');
     }
 }

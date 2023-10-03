@@ -4,6 +4,7 @@ namespace App\Core\General\Services\Shortcode;
 
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\Shortcode\Items\Audio;
+use App\Core\General\Services\Shortcode\Items\Note;
 use App\Core\General\Services\Shortcode\Items\Subtitle;
 use App\Core\General\Services\Shortcode\Items\Title;
 use App\Core\General\Services\Shortcode\Items\Video;
@@ -15,6 +16,7 @@ class DoShortcode
         'video' => Video::class,
         'title' => Title::class,
         'subtitle' => Subtitle::class,
+        'note' => Note::class,
     ];
 
     public static function parse(string $content): string

@@ -2,8 +2,6 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -29,8 +27,6 @@ class TopicController
 {
     public function list(Request $request)
     {
-        event(new UserRegistered(User::query()->find(32470)));
-
         $user = UserService::user();
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
@@ -52,7 +48,7 @@ class TopicController
         $user = UserService::user();
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topic->addViews();
+        $topic->addViews()->save();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }

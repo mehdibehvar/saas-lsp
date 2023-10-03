@@ -22,10 +22,9 @@ class ChapterEnrollmentController extends Controller
 
         $userChapterEnrollments = [];
         foreach ($chapterEnrollments as $chapterEnrollment) {
-            $product = $chapterEnrollment->item->product;
             $chapter = $chapterEnrollment->item->toArray();
             $chapter['first_item'] = $chapterEnrollment->item->firstItemOfChapter()?->toArray();
-            $userChapterEnrollments[$product->title][] = $chapter;
+            $userChapterEnrollments[] = $chapter;
         }
 
         return JsonResponse::success('', $userChapterEnrollments);

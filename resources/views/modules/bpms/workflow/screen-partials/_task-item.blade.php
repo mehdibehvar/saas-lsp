@@ -2,7 +2,7 @@
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>
     <div class="title">
         <img class="avatar"
-             src="{{ $task->user ? $task->user->avatar : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
+             src="{{ $task->user ? $task->user->avatar_url : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
              alt="{{ $task->username }}">
         <span>{{ $task->username }}</span>
         @if($task->user_id)
@@ -24,7 +24,7 @@
         </small>
     </div>
     <small class="subtitle">
-        <img class="avatar xs" src="{{ $task->owner->avatar }}" alt="{{ $task->owner->display_name }}">
+        <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
         <span>{{ $task->owner->display_name }}</span>
         <div class="subtitle sm me-auto">
             <span class="{{ $task->next_followup_date && $task->next_followup_date < now() ? 'text-danger' : '' }}">

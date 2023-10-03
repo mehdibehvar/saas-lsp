@@ -10,14 +10,14 @@ enum TopicStatus: int
     case CLOSED = 4;
     case RESOLVED = 5;
 
-    public function is($value)
+    public function isResolved()
     {
-        return $this == $value;
+        return $this == self::RESOLVED;
     }
 
-    public function isNot($value)
+    public function isClosed()
     {
-        return ! $this->is($value);
+        return $this == self::CLOSED;
     }
 
     public function toPersian(): string
