@@ -34,11 +34,19 @@
                     @endisset
 
                     @isset($menu['min_access'])
-                        @if(! has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle))
+                        @if(! has_min_access($menu['min_access'], ($menu['sub_module'] ?? $menuTitle)))
                             @continue;
                         @endif
                     @endif
 
+{{--                        <?php--}}
+{{--                        print_r($menu['min_access']);--}}
+{{--                        print_r(($menu['sub_module'] ?? $menuTitle));--}}
+{{--                        print_r(($menu['sub_module'] ?? ''));--}}
+{{--                        print_r($menuTitle);--}}
+{{--                        print_r(has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle));--}}
+{{--                        die;--}}
+{{--                        ?>--}}
                     <a href="<?=$menu['url'] ?>"
                        @if(
                             request()->fullUrl() == $menu['url'] ||

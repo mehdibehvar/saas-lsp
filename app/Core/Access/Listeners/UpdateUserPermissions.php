@@ -39,7 +39,7 @@ class UpdateUserPermissions
         }
 
         User::find($user->id)->update([
-            'permissions' => $permissions,
+            'permissions' => array_unique($permissions),
         ]);
     }
 }
