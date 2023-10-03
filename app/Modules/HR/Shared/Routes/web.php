@@ -5,36 +5,6 @@ use App\Modules\HR\Shared\Http\Controllers\EmployeeController;
 use App\Modules\HR\Shared\Http\Controllers\CareerPositionController;
 use App\Modules\HR\Shared\Http\Controllers\TeamController;
 
-Route::get('a', function () {
-    foreach (routes() as $menuTitle => $subMenus) {
-        $currentModule = modules($menuTitle);
-        if (!menu()->canUserSeeThePlatformMenu($currentModule) and $currentModule->slug == 'platform') {
-            continue;
-        }
-
-        echo '<div class="accordion ' . menu()->expandMenu($currentModule) . '">';
-
-        if (!menu()->canSeeTheModule($currentModule)) {
-            continue;
-        }
-
-        echo '<div class="label">
-                <i class="icon ' . FAKER('icon') . '-r' . '"></i>
-                <span class="text">' . $currentModule->name_fa . '</span>
-            </div>';
-
-        foreach ($subMenus as $subMenu) {
-            if (!menu()->isSubModuleReady($subMenu, $currentModule)) {
-                continue;
-            }
-            echo ' <a href="' . $subMenu['url'] . '" class="' . menu()->activeSubModule($subMenu, $currentModule) . ' mergin-left:20px">
-                    <i class="icon ' . $subMenu['icon'] . '"></i>
-                    <span class="text">' . $subMenu['title'] . '</span>
-                </a> <br>';
-        }
-    }
-})->withoutMiddleware('dash.auth');
-
 Route::prefix('hr')->group(function () {
 //    Route::get('/', [HRController::class, 'index']);
 });
