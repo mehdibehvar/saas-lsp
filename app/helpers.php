@@ -89,7 +89,6 @@ if (!function_exists('has_min_access')) {
             }
         })->values()->toArray();
 
-
         $modulePermissions = [];
         foreach ($filteredModulePermission as $permission) {
             [$moduleName, $permissionName] = explode(':', $permission);
@@ -101,15 +100,6 @@ if (!function_exists('has_min_access')) {
 
         if (is_null($roleLevelByPermission)) {
             return false;
-        }
-
-        //TODO: min access to sub menu
-        if ($moduleName == 'lms') {
-//            var_dump($moduleName);
-            var_dump($roleLevelByPermission);
-            var_dump($roleLevel);
-//            var_dump($modulePermissions);
-            die;
         }
 
         return $roleLevelByPermission->value >= $roleLevel->value;
