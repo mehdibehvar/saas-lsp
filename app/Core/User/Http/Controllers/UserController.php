@@ -298,4 +298,19 @@ class UserController extends Controller
 
         return JsonResponse::success('ذخیره شد');
     }
+
+    public function updateNameDirectly(Request $request)
+    {
+        $user = User::find($request->get('user_id'));
+
+        if ($request->has('real_name'))
+            $user->real_name = $request->get('real_name');
+
+        if ($request->has('display_name'))
+            $user->display_name = $request->get('display_name');
+
+        $user->save();
+
+        return JsonResponse::success('ذخیره شد');
+    }
 }

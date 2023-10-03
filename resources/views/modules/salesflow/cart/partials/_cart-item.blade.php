@@ -33,9 +33,13 @@
                   data-tooltip="{{ nice_remaining_time($cart->created_at) }}">{{ nice_date($cart->created_at) }}</span>
         </span>
         {{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
+        <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+           class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
+           target="_blank"></a>
         <span {{ $cart->payments->count() > 0 ? 'data-jsc=footer.payments' : '' }}
-              class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"></span>
-        <span data-jsc="footer.items" class="row-icon btn-circle sm si-info"></span>
+              class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"
+              data-tooltip="جزئیات درگاه"></span>
+        <span data-jsc="footer.items" class="row-icon btn-circle sm si-info" data-tooltip="جزئیات سفارش"></span>
     </div>
     <div class="footer items" style="display: none;">
         <div class="mt-3">

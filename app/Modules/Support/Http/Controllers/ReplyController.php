@@ -21,18 +21,18 @@ class ReplyController
     public function reply(Request $request, Topic $topic)
     {
         // TODO: authorize
-        if(!$request->is('api/*')){
+        if (!$request->is('api/*')) {
             $replyValidator = ReplyValidator::validateOrFail($request->all());
-        }else{
+        } else {
             $replyValidator = ReplyValidator::fromRequest($request->all());
-            if($replyValidator->hasErrors() or $replyValidator->hasCustomError()){
+            if ($replyValidator->hasErrors() or $replyValidator->hasCustomError()) {
                 return JsonResponse::unprocessableEntity($replyValidator->errorsForApi()[0]);
             }
         }
         $replier = UserService::user();
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
+        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
         $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
@@ -43,7 +43,7 @@ class ReplyController
         $replyValidator = ReplyValidator::validateOrFail($request->all());
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ'.$topic->title);
+        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ' . $topic->title);
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }
@@ -65,6 +65,11 @@ class ReplyController
     public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
+
+        if ($user->id === $reply->replier->id) {
+            return JsonResponse::unprocessableEntity('شما نمی توانید پاسخ خود را لایک کنید');
+        }
+
         $isLiked = StoreLike::store($user, $reply);
         $html = WebResponse::view(
             'Component::like',
@@ -80,7 +85,7 @@ class ReplyController
     {
         try {
             $reply->verify();
-        }catch (ReplyVerificationException $e) {
+        } catch (ReplyVerificationException $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
