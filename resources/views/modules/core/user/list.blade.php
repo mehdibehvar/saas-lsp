@@ -232,6 +232,32 @@
                                 </div>
                             </form>
                             <form class="card-inline row ajax-form" method="post"
+                                  action="{{ route('core.user.update-name-directly') }}" data-jsc="ajax-form">
+                                @csrf
+                                @method('PUT')
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
+                                <div class="col-xl-2 col-md-3">
+                                <span class="card-title">
+                                <i class="si-info"></i>
+                                تغییر نام :</span>
+                                </div>
+                                <div class="col-xl-3 col-md-4 col-sm-7 col-7">
+                                    <div class="input">
+                                        <input type="text" name="real_name" value="{{ $user?->real_name }}">
+                                        <label>نام اصلی</label>
+                                    </div>
+                                </div>
+                                <div class="col-xl-3 col-md-4 col-sm-7 col-7">
+                                    <div class="input">
+                                        <input type="text" name="display_name" value="{{ $user?->display_name }}">
+                                        <label>نام نمایشی</label>
+                                    </div>
+                                </div>
+                                <div class="col-xl-1 col-md-2 col-sm-2">
+                                    <button class="btn-primary w-100">ذخیره</button>
+                                </div>
+                            </form>
+                            <form class="card-inline row ajax-form" method="post"
                                   action="{{ route('core.user.update-verification-info') }}" data-jsc="ajax-form">
                                 @csrf
                                 @method('PUT')

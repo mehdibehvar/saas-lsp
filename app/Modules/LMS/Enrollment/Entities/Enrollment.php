@@ -87,6 +87,16 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
+    protected static function boot()
+    {
+        parent::boot();
+        static::saving(function ($model) {
+            if ($model->isDirty()) {
+                $model->last_log_date = Carbon::now();
+            }
+        });
+    }
+
     public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
@@ -160,6 +170,7 @@ class Enrollment extends Model
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
+            ->where('is_active', true)
             ->whereNull('refunded_at')
             ->first();
     }
@@ -174,6 +185,11 @@ class Enrollment extends Model
     }
 
     /*Functions*/
+
+    public function toggleActive()
+    {
+        return $this->isActive() ? $this->deactivate() : $this->activate();
+    }
 
     public function recalculateAmounts(): self
     {
@@ -193,11 +209,11 @@ class Enrollment extends Model
         return $this->is_active;
     }
 
-    public function deactivate($description): self
+    public function deactivate($description = ''): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $payload['inactivation_description'] = $description;
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         $this->is_active = false;
         return $this;
     }
@@ -209,10 +225,10 @@ class Enrollment extends Model
 
     public function activate(): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $this->is_active = true;
         $payload['inactivation_description'] = '';
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         return $this;
     }
 
@@ -289,11 +305,15 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function updateLastLogDate(): self
+    public function getPayloadAsArray(): array
     {
-        $this->last_log_date = Carbon::now();
+        if(is_array($this->payload) and empty($this->payload)){
+            $payload = '';
+        }else{
+            $payload = $this->payload;
+        }
 
-        return $this;
+        return json_decode($payload, true) ?? [];
     }
 
     /*Accessors*/
@@ -444,5 +464,10 @@ class Enrollment extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function enrollmentLogs(): HasMany
+    {
+        return $this->hasMany(EnrollmentLog::class);
     }
 }

@@ -1,3 +1,7 @@
+.srhide {
+  display: none;
+}
+
 :root {
   --spinner-m-t: -12px;
   --spinner-p: 48px;

@@ -19,6 +19,7 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::put('update-mobile-directly', [UserController::class, 'updateMobileDirectly'])->name('update-mobile-directly');
     Route::put('update-password-directly', [UserController::class, 'updatePasswordDirectly'])->name('update-password-directly');
     Route::put('update-email-directly', [UserController::class, 'updateEmailDirectly'])->name('update-email-directly');
+    Route::put('update-name-directly', [UserController::class, 'updateNameDirectly'])->name('update-name-directly');
     Route::put('update-verification-info', [UserController::class, 'updateVerificationInfo'])->name('update-verification-info');
     Route::get('import', [UserController::class, 'importFrom'])->name('import');
     Route::post('import', [UserController::class, 'import']);

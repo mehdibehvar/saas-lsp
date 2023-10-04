@@ -19,7 +19,7 @@ class EnrollmentLogService
     public function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
         $enrollment = $this->getUserEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
-        if (!$enrollment) {
+        if (! $enrollment) {
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
@@ -29,39 +29,42 @@ class EnrollmentLogService
             EnrollmentLogType::Completed => $this->completed($enrollment, $enrollmentLogDTO),
         };
 
-        $this->updateEnrollmentLastLogDate($enrollment);
-        $this->updateEnrollmentProgress($enrollment);
-        $this->logChapterProgress($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser(), $enrollment);
+        $this->logChapterProgress($enrollment, $enrollmentLogDTO->getProductItem());
 
         return $log;
     }
 
-    public function logChapterProgress(Product $product, ProductItem $productItem, User $user, Enrollment $enrollment): ?EnrollmentLog
+    public function logChapterProgress(Enrollment $enrollment, ProductItem $productItem = null): void
     {
-        if (in_array($productItem->type, [
-            ProductItemType::Chapter,
-            ProductItemType::Heading
-        ])) {
-            return null;
+        if ($productItem && in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
+            return;
         }
 
-        $chapter = ProductItem::find($productItem->parent_id);
+        $query = $enrollment->entity->publishedItems()
+            ->where('type', ProductItemType::Chapter)
+            ->with(['publishedItems:id,parent_id']);
 
-        $itemsCount = $this->getChapterItemsCount($product, $chapter);
+        if ($productItem) {
+            $query->where('id', $productItem->parent_id);
+        }
 
-        $enrollmentLogsCount = $this->getUserCompletedEnrollmentLogsCount($enrollment, $user, $chapter);
+        foreach ($query->select(['id'])->cursor() as $chapter) {
+            $publishedProductItemIds = $chapter->publishedItems->pluck('id');
+            $enrollmentLogCount = $enrollment->enrollmentLogs()
+                ->whereIn('product_item_id', $publishedProductItemIds)
+                ->where('user_id', $enrollment->user_id)
+                ->whereNotNull('completed_at')
+                ->count();
 
-        return EnrollmentLog::query()
-            ->where('enrollment_id', $enrollment->id)
-            ->where('product_item_id', $chapter->id)
-            ->where('user_id', $user->id)
-            ->updateOrCreate([
+            EnrollmentLog::query()->updateOrCreate([
                 'enrollment_id' => $enrollment->id,
                 'product_item_id' => $chapter->id,
-                'user_id' => $user->id,
+                'user_id' => $enrollment->user_id,
             ], [
-                'progress_percent' => PercentageCalculation::part($enrollmentLogsCount)->whole($itemsCount)->calculate(),
+                'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
             ]);
+        }
+        $this->updateEnrollmentProgressPercent($enrollment);
     }
 
     private function visited(Enrollment $enrollment, EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
@@ -145,66 +148,25 @@ class EnrollmentLogService
         return Enrollment::findByUserAndProduct($user->id, $product->id);
     }
 
-    private function updateEnrollmentLastLogDate(Enrollment $enrollment): bool
+    private function updateEnrollmentProgressPercent(Enrollment $enrollment): void
     {
-        return $enrollment->updateLastLogDate()->save();
-    }
+        $chapters = $enrollment->entity
+            ->publishedItems()
+            ->select(['id'])
+            ->where('type', ProductItemType::Chapter)
+            ->with(['publishedItems:id,parent_id'])
+            ->get();
 
-    private function updateEnrollmentProgress($enrollment): bool
-    {
-        $enrollmentLogCount = ProductItem::query()
-            ->join('lms_enrollment_logs', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
-            ->selectRaw('count(lms_product_items.id) as lms_product_items_ids')
-            ->whereNotIn('lms_product_items.type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->where('lms_enrollment_logs.enrollment_id', $enrollment->id)
-            ->whereNotNull('lms_product_items.published_at')
-            ->whereNotNull('lms_enrollment_logs.completed_at')
+        $chapterPublishedItemIds = $chapters->pluck('publishedItems')->flatten()->pluck('id');
+
+        $enrollmentLogCount = $enrollment->enrollmentLogs()
+            ->whereIn('product_item_id', $chapterPublishedItemIds)
+            ->where('user_id', $enrollment->user_id)
+            ->whereNotNull('completed_at')
             ->count();
 
-        $productItemCount = $enrollment
-            ->entity
-            ->items()
-            ->whereNotIn('type', [
-                ProductItemType::Heading,
-                ProductItemType::Chapter,
-            ])
-            ->whereNotNull('published_at')
-            ->count();
-
-        $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($productItemCount)->calculate();
-        $enrollment->progress_percent = $progressPercent;
-        return $enrollment->save();
-    }
-
-    private function getChapterItemsCount(Product $product, ProductItem $chapter): int
-    {
-        if ($chapter->type != ProductItemType::Chapter) {
-            throw new \InvalidArgumentException('Product item is not a chapter');
-        }
-
-        return ProductItem::query()
-            ->where('product_id', $product->id)
-            ->where('parent_id', $chapter->id)
-            ->whereNotNull('published_at')
-            ->count();
-    }
-
-    private function getUserCompletedEnrollmentLogsCount(Enrollment $enrollment, User $user, ProductItem $chapter): int
-    {
-        if ($chapter->type != ProductItemType::Chapter) {
-            throw new \InvalidArgumentException('Product item is not a chapter');
-        }
-
-        return ProductItem::query()
-            ->join('lms_enrollment_logs', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
-            ->selectRaw('count(lms_product_items.id) as lms_product_items_ids')
-            ->where('lms_product_items.product_id', $enrollment->entity->id)
-            ->where('lms_product_items.parent_id', $chapter->id)
-            ->where('lms_enrollment_logs.enrollment_id', $enrollment->id)
-            ->where('lms_enrollment_logs.user_id', $user->id)
-            ->whereNotNull('lms_product_items.published_at')
-            ->whereNotNull('lms_enrollment_logs.completed_at')
-            ->count();
+        $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($chapterPublishedItemIds->count())->calculate();
+        $enrollment->update(['progress_percent' => $progressPercent]);
     }
 
     private function getLogOfProductItemForUser(Enrollment $enrollment, ProductItem $productItem, User $user): ?EnrollmentLog

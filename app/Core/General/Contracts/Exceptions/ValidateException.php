@@ -15,4 +15,9 @@ class ValidateException extends BusinessException
     {
         return $this->errors;
     }
+
+    public function firstError(): string
+    {
+        return collect(reset($this->errors))->first();
+    }
 }
