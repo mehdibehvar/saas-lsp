@@ -254,10 +254,10 @@ abstract class Dispatcher
         return $this->task->save();
     }
 
-    public function findLastFollower(DateRange $dateRange): ?Followup
+    public function findLastFollower(DateRange $dateRange): ?User
     {
-        return Followup::query()
-            ->whereNotNull('created_by')
+        /* @var Followup $followup */
+        $followup = Followup::query()
             ->where('type', '=', [FollowupType::Followup->value])
             ->whereIn('created_by', $this->distributionPlan['owner_candidates'])
             ->whereHas('task', function (Builder $query) {
@@ -281,6 +281,8 @@ abstract class Dispatcher
             })
             ->whereBetween('created_at', $dateRange->toArray())
             ->orderByDesc('created_at')->first();
+
+        return $followup?->task?->owner;
     }
 
     public function propagationDelay(): int

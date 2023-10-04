@@ -10,17 +10,17 @@ class LastFollowerInTheLastMonth extends Dispatcher
     public function dispatch(): bool
     {
         $lastFollower = $this->findLastFollower(
-            new DateRange(now()->startOfDay(), now()->subMonth()->endOfDay())
+            new DateRange(now()->subMonth()->startOfDay(), now()->endOfDay())
         );
-        if (is_null($lastFollower) || is_null($lastFollower->task?->owner)) {
+        if (is_null($lastFollower)) {
             return false;
         }
 
         return $this->referToFollower(
-            $lastFollower->task->owner,
+            $lastFollower,
             $this->diagnosisOfTheNextFollowUpDate(
                 $this->availableDateRange(),
-                $lastFollower->task->owner->id
+                $lastFollower->id
             )
         );
     }
