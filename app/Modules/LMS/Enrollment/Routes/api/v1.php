@@ -6,6 +6,8 @@ use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentLogController;
 
 Route::prefix('v1/lms/enrollment')->group(function () {
     Route::get('rich', [EnrollmentController::class, 'rich']);
+    Route::get('{id}/start', [EnrollmentController::class, 'start'])->middleware('auth:sanctum');
+    Route::get('{id}/resume', [EnrollmentController::class, 'resume'])->middleware('auth:sanctum');
     Route::get('', [EnrollmentController::class, 'list']);
     Route::get('{id}', [EnrollmentController::class, 'find']);
     Route::get('{productItem:id}/product-item', [EnrollmentController::class, 'accessToItem'])->middleware('auth:sanctum');

@@ -478,6 +478,11 @@ class ProductItem extends Model
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')->where('user_id', UserService::userId());
     }
 
+    public function enrollmentLog(): HasOne
+    {
+        return $this->hasOne(EnrollmentLog::class);
+    }
+
     public function rootItem(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'root_item');
