@@ -41,4 +41,17 @@ class WorkflowFormValidator extends EntityValidator
             $workflow->errorMessagesVariablesValidation('variable_values.', true)
         );
     }
+
+    public function hasCustomError(): bool
+    {
+        /* @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+
+        if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
+            $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
+            return true;
+        }
+
+        return false;
+    }
 }

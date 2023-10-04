@@ -131,6 +131,24 @@ class Workflow extends Model
             })->collapse()->toArray();
     }
 
+    public function isTimeToCallOutOfRange(string $timeToCall): bool
+    {
+        if (!isset($this->distribution_plan['hours'])) {
+            return false;
+        }
+        [$start, $end] = explode('-', $timeToCall);
+        foreach ($this->distribution_plan['hours'] as $day) {
+            if (!isset($day['status']) || $day['status'] != 1) {
+                continue;
+            }
+            if ($start <= $day['end'] && $end >= $day['start']) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
