@@ -19,9 +19,12 @@ class Random extends Dispatcher
             return false;
         }
 
-        return $this->referToEmployee(
+        return $this->referToFollower(
             $employee,
-            $this->nextFollowUpDateRecognition($employee->id)
+            $this->diagnosisOfTheNextFollowUpDate(
+                $this->availableDateRange(),
+                $employee->id
+            )
         );
     }
 }

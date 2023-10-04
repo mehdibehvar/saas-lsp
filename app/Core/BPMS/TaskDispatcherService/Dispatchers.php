@@ -2,48 +2,40 @@
 
 namespace App\Core\BPMS\TaskDispatcherService;
 
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\LastFollowupOwner;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeCurrentMonth;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeCurrentWeek;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeToday;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeTomorrow;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\LastFollowerInTheLastMonth;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\LastFollowerInTheLastWeek;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployee;
 use App\Core\BPMS\TaskDispatcherService\Dispatchers\Random;
 
 enum Dispatchers: string
 {
-    case LastFollowupOwner = 'last_followup_owner';
-    case MostIdleEmployeeToday = 'most_idle_employee_today';
-    case MostIdleEmployeeTomorrow = 'most_idle_employee_tomorrow';
-    case MostIdleEmployeeCurrentWeek = 'most_idle_employee_week';
-    case MostIdleEmployeeCurrentMonth = 'most_idle_employee_month';
+    case LastFollowerInTheLastMonth = 'last_follower_in_the_last_month';
+    case LastFollowerInTheLastWeek = 'last_follower_in_the_last_week';
+    case MostIdleEmployee = 'most_idle_employee';
     case Random = 'random';
 
     public function isDefault()
     {
-        return $this == self::MostIdleEmployeeTomorrow;
+        return $this == self::MostIdleEmployee;
     }
 
     public function toPersian()
     {
         return match ($this) {
-            self::Random => 'رندوم',
-            self::LastFollowupOwner => 'انتساب به آخرین مسئول پیگیری کننده',
-            self::MostIdleEmployeeToday => 'خلوت ترین فرد در امروز',
-            self::MostIdleEmployeeTomorrow => 'خلوت ترین فرد تا فردا',
-            self::MostIdleEmployeeCurrentWeek => 'خلوت ترین فرد در هفته',
-            self::MostIdleEmployeeCurrentMonth => 'خلوت ترین فرد در ماه',
+            self::LastFollowerInTheLastMonth => 'آخرین فرد پیگیری کننده در یک ماه اخیر',
+            self::LastFollowerInTheLastWeek => 'آخرین فرد پیگیری کننده در یک هفته اخیر',
+            self::MostIdleEmployee => 'خلوت ترین فرد',
+            self::Random => 'توزیع رندم',
         };
     }
 
-    public function toClass()
+    public function getClass()
     {
         return match ($this) {
+            self::LastFollowerInTheLastMonth => LastFollowerInTheLastMonth::class,
+            self::LastFollowerInTheLastWeek => LastFollowerInTheLastWeek::class,
+            self::MostIdleEmployee => MostIdleEmployee::class,
             self::Random => Random::class,
-            self::LastFollowupOwner => LastFollowupOwner::class,
-            self::MostIdleEmployeeToday => MostIdleEmployeeToday::class,
-            self::MostIdleEmployeeTomorrow => MostIdleEmployeeTomorrow::class,
-            self::MostIdleEmployeeCurrentWeek => MostIdleEmployeeCurrentWeek::class,
-            self::MostIdleEmployeeCurrentMonth => MostIdleEmployeeCurrentMonth::class,
         };
     }
 }

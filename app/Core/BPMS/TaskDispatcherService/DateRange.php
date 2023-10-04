@@ -12,4 +12,9 @@ class DateRange
     )
     {
     }
+
+    public function toArray()
+    {
+        return [$this->start, $this->end];
+    }
 }

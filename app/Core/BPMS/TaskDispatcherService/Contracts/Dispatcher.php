@@ -5,14 +5,19 @@ namespace App\Core\BPMS\TaskDispatcherService\Contracts;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\TaskDispatcherService\DateRange;
 use App\Core\User\Entities\User;
+use http\Exception\RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 
 abstract class Dispatcher
 {
+    private const maxTaskInOneHour = 7;
+
     public function __construct(protected Task $task, protected array $distributionPlan)
     {
     }
@@ -20,40 +25,152 @@ abstract class Dispatcher
     abstract public function dispatch(): bool;
 
     /**
-     * @param int $employeeId
+     * @param DateRange $dateRange
+     * @param int $followerId
      * @return Carbon
      */
-    protected function nextFollowUpDateRecognition(int $employeeId): Carbon
+    protected function diagnosisOfTheNextFollowUpDate(DateRange $dateRange, int $followerId): Carbon
     {
-        $dateRange = $this->availableDateRange();
-        $availableHours = $this->availableHours($dateRange);
-        $mostIdleEmployeeHourMap = $this->employeeHourMap($employeeId, $dateRange);
-        $hour = $this->getEmployeeMostIdleHour($mostIdleEmployeeHourMap, $availableHours);
+        $hour = $this->getFollowerMostIdleHour($followerId, $dateRange);
+        $minute = $this->getFollowerMostIdleMinute(
+            $followerId,
+            new DateRange(
+                $dateRange->start->setHour($hour)->startOfHour(),
+                $dateRange->end->setHour($hour)->endOfHour()
+            )
+        );
 
-        return $dateRange->start->setHour($hour)->startOfHour();
+        return $dateRange->start->setHour($hour)->setMinute($minute)->startOfMinute();
+    }
+
+    protected function getFollowerMostIdleHour(int $followerId, DateRange $dateRange): int
+    {
+        $availableHours = $this->availableHours($dateRange);
+        $followerHourMap = $this->followerTasksMap($followerId, $dateRange, 'H');
+        foreach ($availableHours as $hour) {
+            if (!in_array($hour, array_keys($followerHourMap))) {
+                return (int)$hour;
+            }
+        }
+
+        return (int)array_key_first($followerHourMap);
+    }
+
+    /**
+     * @param DateRange $dateRange
+     * @return array
+     */
+    protected function availableHours(DateRange $dateRange): array
+    {
+        $hours = [];
+        $startRange = clone $dateRange->start;
+        $endRange = clone $dateRange->end;
+        if ($startRange->isToday()) {
+            $startRange = now()->addHour();
+        }
+        while ($startRange <= $endRange) {
+            $hours[] = $startRange->format('H');
+            $startRange->addHour();
+        }
+
+        return $hours;
+    }
+
+    protected function getFollowerMostIdleMinute(int $followerId, DateRange $dateRange): int
+    {
+        $followerMinuteMap = $this->followerTasksMap($followerId, $dateRange, 'i');
+        $availableMinute = $this->availableMinutes();
+        if (empty($followerMinuteMap)) {
+            // When the user has no tasks at this hour.
+            return Arr::random($availableMinute);
+        }
+
+        foreach ($availableMinute as $minute) {
+            if (!in_array($minute, array_keys($followerMinuteMap))) {
+                return $minute;
+            }
+        }
+
+        return array_key_first($followerMinuteMap);
+    }
+
+    protected function getMiddleMinute(): int
+    {
+        return self::maxTaskInOneHour * (self::maxTaskInOneHour / 2);
+    }
+
+    protected function availableMinutes(): array
+    {
+        $minutes = [];
+        $step = 60 / self::maxTaskInOneHour;
+        $i = $step;
+        while ($i <= 60) {
+            $minutes[] = (int)$i;
+            $i += $step;
+        }
+
+        return collect($minutes)->shuffle()->toArray();
+    }
+
+    /**
+     * @param int $followerId
+     * @param DateRange $dateRange
+     * @param string $groupBy
+     * @return array
+     */
+    protected function followerTasksMap(int $followerId, DateRange $dateRange, string $groupBy): array
+    {
+        /* @var Collection<Task> $followerTasks */
+        $followerTasks = Task::query()
+            ->where('owner_id', '=', $followerId)
+            ->whereHas('workflow', function (Builder $query) {
+                $query->whereIn('type', [WorkflowType::Crm, WorkflowType::Sale]);
+            })
+            ->where(function (Builder $query) use ($dateRange) {
+                $query->whereBetween('next_followup_date', $dateRange->toArray());
+            })
+            ->select(['next_followup_date'])
+            ->get();
+
+        if ($followerTasks->isEmpty()) {
+            return [];
+        }
+
+        $map = $followerTasks
+            ->groupBy(function ($item) use ($groupBy) {
+                return date($groupBy, strtotime($item->next_followup_date));
+            })
+            ->map(function ($item) {
+                return $item->count();
+            })
+            ->toArray();
+        asort($map);
+
+        return $map;
     }
 
     /**
      * @param DateRange $dateRange
      * @return ?User
      */
-    protected function findMostIdleEmployee(DateRange $dateRange): ?User
+    protected function findMostIdleFollower(DateRange $dateRange): ?User
     {
         return User::query()
             ->select(['id', 'display_name'])
             ->withCount(['tasksToFollow' => function ($query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', [$dateRange->start->startOfHour(), $dateRange->end->endOfHour()]);
+                $query->whereBetween('next_followup_date', $dateRange->toArray());
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
             ->get()->sortBy('tasks_to_follow_count')->first();
     }
 
     /**
+     * @param Carbon|null $startAt
      * @return DateRange
      */
-    protected function availableDateRange(): DateRange
+    protected function availableDateRange(Carbon $startAt = null): DateRange
     {
-        $now = now();
+        $now = $startAt ?? now();
         $i = 0;
         $preferredTimeToCall = $this->getPreferredTimeToCall();
         while ($i < 7) {
@@ -79,7 +196,7 @@ abstract class Dispatcher
                 }
             }
 
-            $endRange = (clone $now)->setHour($availableRangeTime['end'])->startOfHour();
+            $endRange = (clone $now)->setHour($availableRangeTime['end'])->endOfHour();
             if ($endRange->isPast()) {
                 ++$i;
                 continue;
@@ -93,70 +210,7 @@ abstract class Dispatcher
             return new DateRange($startRange, $endRange);
         }
 
-        return new DateRange(now(), now()->endOfDay());
-    }
-
-    /**
-     * @param DateRange $dateRange
-     * @return array
-     */
-    protected function availableHours(DateRange $dateRange): array
-    {
-        $hours = [];
-        $startRange = clone $dateRange->start;
-        $endRange = clone $dateRange->end;
-        if ($startRange->isToday()) {
-            $startRange = now()->addHour()->startOfHour();
-        }
-        while ($startRange <= $endRange) {
-            $hours[] = $startRange->format('H');
-            $startRange->addHour();
-        }
-
-        return $hours;
-    }
-
-    /**
-     * @param int $employeeId
-     * @param DateRange $dateRange
-     * @return array
-     */
-    protected function employeeHourMap(int $employeeId, DateRange $dateRange): array
-    {
-        /* @var Collection<Task> $mostIdleEmployeeTasks */
-        $mostIdleEmployeeTasks = Task::query()
-            ->where('owner_id', '=', $employeeId)
-            ->where(function (Builder $query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', [
-                    $dateRange->start->startOfHour(),
-                    $dateRange->end->endOfHour()
-                ]);
-            })
-            ->select(['next_followup_date'])
-            ->get();
-
-        $employeeHourMap = $mostIdleEmployeeTasks
-            ->groupBy(function ($item) {
-                return date('H', strtotime($item->next_followup_date));
-            })
-            ->map(function ($item) {
-                return $item->count();
-            })
-            ->toArray();
-        asort($employeeHourMap);
-
-        return $employeeHourMap;
-    }
-
-    protected function getEmployeeMostIdleHour(array $employeeHourMap, array $availableHours)
-    {
-        foreach ($availableHours as $hour) {
-            if (!in_array($hour, $employeeHourMap)) {
-                return $hour;
-            }
-        }
-
-        return array_key_first($employeeHourMap);
+        throw new RuntimeException('Available date range not found!');
     }
 
     /**
@@ -164,7 +218,15 @@ abstract class Dispatcher
      */
     protected function getPreferredTimeToCall(): ?string
     {
-        return $this->task->payload['timeToCall'] ?? '';
+        if (!isset($this->task->payload['timeToCall']) || empty($this->task->payload['timeToCall'])) {
+            return null;
+        }
+
+        if ($this->task->workflow->isTimeToCallOutOfRange($this->task->payload['timeToCall'])) {
+            return null;
+        }
+
+        return $this->task->payload['timeToCall'];
     }
 
     /**
@@ -172,7 +234,7 @@ abstract class Dispatcher
      * @param Carbon $nextFollowupDate
      * @return bool
      */
-    protected function referToEmployee(User $referTo, Carbon $nextFollowupDate): bool
+    protected function referToFollower(User $referTo, Carbon $nextFollowupDate): bool
     {
         $preferredTimeToCall = $this->getPreferredTimeToCall();
         if (!empty($preferredTimeToCall)) {
@@ -190,5 +252,34 @@ abstract class Dispatcher
         $this->task->owner_id = $referTo->id;
 
         return $this->task->save();
+    }
+
+    public function findLastFollower(DateRange $dateRange): ?Followup
+    {
+        return Followup::query()
+            ->whereNotNull('created_by')
+            ->where('type', '=', [FollowupType::Followup->value])
+            ->whereIn('created_by', $this->distributionPlan['owner_candidates'])
+            ->whereHas('task', function (Builder $query) {
+                $query
+                    ->where('owner_id', '!=', $this->task->owner_id)
+                    ->where(function (Builder $query) {
+                        $query
+                            ->orWhere(function (Builder $query) {
+                                $query->whereNotNull('user_id')
+                                    ->where('user_id', '=', $this->task->user_id);
+                            })
+                            ->orWhere(function (Builder $query) {
+                                $query->whereNotNull('mobile')
+                                    ->where('mobile', '=', $this->task->mobile);
+                            })
+                            ->orWhere(function (Builder $query) {
+                                $query->whereNotNull('email')
+                                    ->where('email', '=', $this->task->email);
+                            });
+                    });
+            })
+            ->whereBetween('created_at', $dateRange->toArray())
+            ->orderByDesc('created_at')->first();
     }
 }

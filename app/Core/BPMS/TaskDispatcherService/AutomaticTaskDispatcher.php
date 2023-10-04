@@ -44,7 +44,7 @@ class AutomaticTaskDispatcher
         }
 
         $dispatcher = Dispatchers::from($dispatcherKey);
-        $dispatcherClass = $dispatcher->toClass();
+        $dispatcherClass = $dispatcher->getClass();
 
         return new $dispatcherClass($this->task, $distributionPlan);
     }
