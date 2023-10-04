@@ -1,26 +1,26 @@
 <?php
 
-namespace App\Core\BPMS\Services\Dispatchers;
+namespace App\Core\BPMS\TaskDispatcherService\Dispatchers;
 
-use App\Core\BPMS\Contracts\Dispatcher;
+use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
+use App\Core\BPMS\TaskDispatcherService\DateRange;
 
 class MostIdleEmployeeCurrentMonth extends Dispatcher
 {
     public function dispatch(): bool
     {
-        $mostIdleEmployee = $this->findMostIdleEmployee(
+        $dateRange = new DateRange(
             verta()->startMonth()->toCarbon(),
             verta()->endMonth()->toCarbon()
         );
+        $mostIdleEmployee = $this->findMostIdleEmployee($dateRange);
         if (!$mostIdleEmployee) {
             return false;
         }
 
-        $this->referToEmployee(
+        return $this->referToEmployee(
             $mostIdleEmployee,
             $this->nextFollowUpDateRecognition($mostIdleEmployee->id)
         );
-
-        return true;
     }
 }

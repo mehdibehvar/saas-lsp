@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Core\BPMS\Contracts;
+namespace App\Core\BPMS\TaskDispatcherService\Contracts;
 
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\TaskDispatcherService\DateRange;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -24,34 +25,33 @@ abstract class Dispatcher
      */
     protected function nextFollowUpDateRecognition(int $employeeId): Carbon
     {
-        [$startRange, $endRange] = $this->availableDateRange();
-        $availableHours = $this->availableHours($startRange, $endRange);
-        $mostIdleEmployeeHourMap = $this->employeeHourMap($employeeId, $startRange, $endRange);
+        $dateRange = $this->availableDateRange();
+        $availableHours = $this->availableHours($dateRange);
+        $mostIdleEmployeeHourMap = $this->employeeHourMap($employeeId, $dateRange);
         $hour = $this->getEmployeeMostIdleHour($mostIdleEmployeeHourMap, $availableHours);
 
-        return $startRange->setHour($hour)->startOfHour();
+        return $dateRange->start->setHour($hour)->startOfHour();
     }
 
     /**
-     * @param Carbon $startRange
-     * @param Carbon $endRange
+     * @param DateRange $dateRange
      * @return ?User
      */
-    protected function findMostIdleEmployee(Carbon $startRange, Carbon $endRange): ?User
+    protected function findMostIdleEmployee(DateRange $dateRange): ?User
     {
         return User::query()
             ->select(['id', 'display_name'])
-            ->withCount(['tasksToFollow' => function ($query) use ($startRange, $endRange) {
-                $query->whereBetween('next_followup_date', [$startRange->startOfHour(), $endRange->endOfHour()]);
+            ->withCount(['tasksToFollow' => function ($query) use ($dateRange) {
+                $query->whereBetween('next_followup_date', [$dateRange->start->startOfHour(), $dateRange->end->endOfHour()]);
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
             ->get()->sortBy('tasks_to_follow_count')->first();
     }
 
     /**
-     * @return array<Carbon>
+     * @return DateRange
      */
-    protected function availableDateRange(): array
+    protected function availableDateRange(): DateRange
     {
         $now = now();
         $i = 0;
@@ -90,22 +90,21 @@ abstract class Dispatcher
                 $startRange = now()->addHour()->startOfHour();
             }
 
-            return [$startRange, $endRange];
+            return new DateRange($startRange, $endRange);
         }
 
-        return [now(), now()->endOfDay()];
+        return new DateRange(now(), now()->endOfDay());
     }
 
     /**
-     * @param Carbon $startRange
-     * @param Carbon $endRange
+     * @param DateRange $dateRange
      * @return array
      */
-    protected function availableHours(Carbon $startRange, Carbon $endRange): array
+    protected function availableHours(DateRange $dateRange): array
     {
         $hours = [];
-        $startRange = clone $startRange;
-        $endRange = clone $endRange;
+        $startRange = clone $dateRange->start;
+        $endRange = clone $dateRange->end;
         if ($startRange->isToday()) {
             $startRange = now()->addHour()->startOfHour();
         }
@@ -119,17 +118,19 @@ abstract class Dispatcher
 
     /**
      * @param int $employeeId
-     * @param Carbon $startRange
-     * @param Carbon $endRange
+     * @param DateRange $dateRange
      * @return array
      */
-    protected function employeeHourMap(int $employeeId, Carbon $startRange, Carbon $endRange): array
+    protected function employeeHourMap(int $employeeId, DateRange $dateRange): array
     {
         /* @var Collection<Task> $mostIdleEmployeeTasks */
         $mostIdleEmployeeTasks = Task::query()
             ->where('owner_id', '=', $employeeId)
-            ->where(function (Builder $query) use ($startRange, $endRange) {
-                $query->whereBetween('next_followup_date', [$startRange->startOfHour(), $endRange->endOfHour()]);
+            ->where(function (Builder $query) use ($dateRange) {
+                $query->whereBetween('next_followup_date', [
+                    $dateRange->start->startOfHour(),
+                    $dateRange->end->endOfHour()
+                ]);
             })
             ->select(['next_followup_date'])
             ->get();
@@ -169,9 +170,9 @@ abstract class Dispatcher
     /**
      * @param User $referTo
      * @param Carbon $nextFollowupDate
-     * @return void
+     * @return bool
      */
-    protected function referToEmployee(User $referTo, Carbon $nextFollowupDate): void
+    protected function referToEmployee(User $referTo, Carbon $nextFollowupDate): bool
     {
         $preferredTimeToCall = $this->getPreferredTimeToCall();
         if (!empty($preferredTimeToCall)) {
@@ -187,6 +188,7 @@ abstract class Dispatcher
                 ),
         ]);
         $this->task->owner_id = $referTo->id;
-        $this->task->save();
+
+        return $this->task->save();
     }
 }

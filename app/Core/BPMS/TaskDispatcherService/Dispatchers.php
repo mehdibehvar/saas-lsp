@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\BPMS\Services;
+namespace App\Core\BPMS\TaskDispatcherService;
 
-use App\Core\BPMS\Services\Dispatchers\LastFollowupOwner;
-use App\Core\BPMS\Services\Dispatchers\MostIdleEmployeeCurrentMonth;
-use App\Core\BPMS\Services\Dispatchers\MostIdleEmployeeCurrentWeek;
-use App\Core\BPMS\Services\Dispatchers\MostIdleEmployeeToday;
-use App\Core\BPMS\Services\Dispatchers\MostIdleEmployeeTomorrow;
-use App\Core\BPMS\Services\Dispatchers\Random;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\LastFollowupOwner;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeCurrentMonth;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeCurrentWeek;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeToday;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\MostIdleEmployeeTomorrow;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers\Random;
 
 enum Dispatchers: string
 {

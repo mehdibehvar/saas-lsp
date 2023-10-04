@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\BPMS\Services\Dispatchers;
+namespace App\Core\BPMS\TaskDispatcherService\Dispatchers;
 
-use App\Core\BPMS\Contracts\Dispatcher;
+use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Arr;
 
@@ -19,11 +19,9 @@ class Random extends Dispatcher
             return false;
         }
 
-        $this->referToEmployee(
+        return $this->referToEmployee(
             $employee,
             $this->nextFollowUpDateRecognition($employee->id)
         );
-
-        return true;
     }
 }
