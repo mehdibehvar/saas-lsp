@@ -80,18 +80,16 @@ class EnrollmentController extends Controller
 
     public function findEnrollmentByProductItem(Request $request, ProductItem $productItem)
     {
-        $product = $productItem->product;
-
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if ($enrollment) {
+        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
+        if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'has_access' => true
             ]);
         }
 
-        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
-
-        if ($chapterEnrollment) {
+        $product = $productItem->product;
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if ($enrollment) {
             return JsonResponse::success('', [
                 'has_access' => true
             ]);
