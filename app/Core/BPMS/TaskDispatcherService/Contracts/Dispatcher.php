@@ -66,7 +66,7 @@ abstract class Dispatcher
         $startRange = clone $dateRange->start;
         $endRange = clone $dateRange->end;
         if ($startRange->isToday()) {
-            $startRange = now()->addHour();
+            $startRange = now()->addHours($this->propagationDelay());
         }
         while ($startRange <= $endRange) {
             $hours[] = $startRange->format('H');
@@ -92,11 +92,6 @@ abstract class Dispatcher
         }
 
         return array_key_first($followerMinuteMap);
-    }
-
-    protected function getMiddleMinute(): int
-    {
-        return self::maxTaskInOneHour * (self::maxTaskInOneHour / 2);
     }
 
     protected function availableMinutes(): array
@@ -204,7 +199,12 @@ abstract class Dispatcher
 
             $startRange = $now->setHour($availableRangeTime['start'])->startOfHour();
             if ($startRange->isPast()) {
-                $startRange = now()->addHour()->startOfHour();
+                $startRange = now()->addHours($this->propagationDelay())->startOfHour();
+            }
+
+            if ($startRange > $endRange) {
+                ++$i;
+                continue;
             }
 
             return new DateRange($startRange, $endRange);
@@ -281,5 +281,10 @@ abstract class Dispatcher
             })
             ->whereBetween('created_at', $dateRange->toArray())
             ->orderByDesc('created_at')->first();
+    }
+
+    public function propagationDelay(): int
+    {
+        return $this->distributionPlan['propagation_delay'] ?? 0;
     }
 }
