@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Validators;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Contracts\EntityValidator;
 
-class ConsultationFormValidator extends EntityValidator
+class WorkflowFormValidator extends EntityValidator
 {
     public function rules(): array
     {
@@ -23,6 +23,9 @@ class ConsultationFormValidator extends EntityValidator
                 'email' => "$emailRule|email|max:255",
                 'variable_values' => 'nullable|array',
                 'time2call' => 'required|string',
+                'sourceType' => 'nullable|string',
+                'sourceId' => 'nullable|numeric',
+                'description' => 'nullable|max:512',
             ],
             $workflow->variablesValidation('variable_values.', true)
         );

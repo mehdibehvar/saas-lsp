@@ -57,12 +57,12 @@ class TaskController
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
-            null,
+            $validator->get('description'),
+            [],
             $validator->get('state'),
             $validator->get('owner'),
             Carbon::parse($validator->get('next_followup_date')),
             TaskPriority::from($validator->get('priority')),
-            $validator->get('description'),
         );
         $user = User::findByMobile($validator->get('mobile'));
         if (!$user && $validator->get('email')) {

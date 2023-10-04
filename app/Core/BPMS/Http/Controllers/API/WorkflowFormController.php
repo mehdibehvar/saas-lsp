@@ -7,16 +7,16 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Resources\WorkflowResource;
 use App\Core\BPMS\Services\AutomaticTaskDispatcher;
-use App\Core\BPMS\Validators\ConsultationFormValidator;
+use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 
-class TaskFormBuilderController
+class WorkflowFormController
 {
     public function prepareForm(Workflow $workflow)
     {
-        $workflow->load(['variables' => function($query){
+        $workflow->load(['variables' => function ($query) {
             $query->where('display_in_client_form', '=', true);
         }]);
 
@@ -25,7 +25,7 @@ class TaskFormBuilderController
 
     public function store(Workflow $workflow, Request $request, Task $task)
     {
-        $validator = ConsultationFormValidator::fromRequest($request->all());
+        $validator = WorkflowFormValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
@@ -36,7 +36,11 @@ class TaskFormBuilderController
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
-            $validator->get('time2call'),
+            $validator->get('description'),
+            [
+                'timeToCall' => $validator->get('time2call'),
+                'source' => $validator->get('source')
+            ]
         );
         $user = User::findByMobile($validator->get('mobile'));
         if (!$user && $validator->get('email')) {
