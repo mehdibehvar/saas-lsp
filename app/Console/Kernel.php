@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
@@ -49,6 +50,7 @@ class Kernel extends ConsoleKernel
         GatherAllProductItemTimeDuration::class,
         UpdateEnrollmentProgressPercent::class,
         ChaptersProgressCommand::class,
+        UpdateEmployeesPermissions::class,
     ];
 
     /**
