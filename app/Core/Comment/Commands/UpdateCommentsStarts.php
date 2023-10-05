@@ -19,7 +19,10 @@ class UpdateCommentsStarts extends Command
         $this->info("Started migrating comments data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $commentsCount = DB::connection('migration_source_db')->table('lo7l_comments')->where('comment_type', '!=', 'item-comment')->count();
+        $commentsCount = DB::connection('migration_source_db')
+            ->table('lo7l_comments')
+            ->where('comment_type', '!=', 'item-comment')
+            ->count();
         $progressBar->start($commentsCount);
         $this->info("\n");
         $this->updateStars($progressBar);
