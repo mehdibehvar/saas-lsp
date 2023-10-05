@@ -16,7 +16,6 @@ use Illuminate\Support\Carbon;
  * @property string $name_en
  * @property string $name_fa
  * @property string $icon_image
- * @property string $icon_code
  * @property boolean $is_active
  *
  * @property string $badge_group

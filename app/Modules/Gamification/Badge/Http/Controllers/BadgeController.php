@@ -50,19 +50,18 @@ class BadgeController
         $data = $validator->only([
             'name_fa', 'name_en', 'badge_group',
             'order_in_group', 'is_active', 'icon_image',
-            'icon_code', 'payload', 'assignment_conditions',
+            'payload', 'assignment_conditions',
         ]);
 
         $badge->name_en = $data['name_en'];
         $badge->name_fa = $data['name_fa'];
-        $badge->icon_code = $data['icon_code'] ?? '';
         $badge->badge_group = $data['badge_group'];
         $badge->order_in_group = $data['order_in_group'];
         $badge->is_active = isset($data['is_active']);
         $badge->payload = $data['payload'] ?? null;
-
         $badge->assignment_conditions = $data['assignment_conditions'] ?? null;
 
+        $badge->icon_image = '';
         if (isset($data['icon_image'])) {
             $fileData = json_decode($data['icon_image'], true);
             $attachment = Attachment::createOrUpdate($fileData, $data['name_en']);
@@ -85,6 +84,6 @@ class BadgeController
     private function getUnites(): array
     {
         return Unit::query()
-            ->select(['id', 'name_fa', 'icon_code', 'name_fa'])->get()->toArray();
+            ->select(['id', 'name_fa', 'icon_image', 'name_fa'])->get()->toArray();
     }
 }

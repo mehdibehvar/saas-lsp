@@ -15,7 +15,6 @@ class BadgeValidator extends EntityValidator
             'order_in_group' => 'required|numeric',
             'is_active' => 'nullable|in:on',
             'icon_image' => 'nullable',
-            'icon_code' => 'nullable|string',
             // payload properties
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',

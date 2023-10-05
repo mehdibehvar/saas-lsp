@@ -2,7 +2,7 @@
     <div class="content">
         <div class="scrollable">
             <div class="info">
-                <span class="title">{!! $badge->icon_code !!}</span>
+                <span class="title"><img src="{{ storage_url($badge->icon_image) }}" alt="{{ $badge->name_fa }}"></span>
             </div>
             <div class="list-col full">
                 <span class="title md">{{ $badge->name_fa }}</span>

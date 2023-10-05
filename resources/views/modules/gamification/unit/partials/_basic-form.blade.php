@@ -70,7 +70,13 @@
                 </div>
                 <div class="col-lg-6 col-12">
                     <label class="btn w-100 full position-relative" for="icon_image">
-                        <i class="si-paperclip-r"></i> تصویر ایکون
+                        @if(isset($unit) && $unit->icon_image)
+                            <img src="{{ storage_url($unit->icon_image) }}" alt="{{ $unit->name_fa }}">
+                            <span>تصویر ایکون</span>
+                        @else
+                            <i class="si-paperclip-r"></i>
+                            <span>تصویر ایکون</span>
+                        @endif
                         <input type="file" name="icon_image" id="icon_image" class="d-none">
                     </label>
                 </div>

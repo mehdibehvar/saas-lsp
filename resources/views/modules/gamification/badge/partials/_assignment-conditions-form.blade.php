@@ -21,7 +21,7 @@
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked px-3">
                                     <p class="text">
-                                        {!! $unit['icon_code'] !!}
+                                        <img src="{{ storage_url($unit['icon_image']) }}" alt="{{ $unit['name_fa'] }}">
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
                                     <input class="hide valid_units"
