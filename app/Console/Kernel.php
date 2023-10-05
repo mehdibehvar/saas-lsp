@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Core\Comment\Commands\UpdateCommentsStarts;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
@@ -51,6 +52,7 @@ class Kernel extends ConsoleKernel
         UpdateEnrollmentProgressPercent::class,
         ChaptersProgressCommand::class,
         UpdateEmployeesPermissions::class,
+        UpdateCommentsStarts::class,
     ];
 
     /**
