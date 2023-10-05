@@ -22,7 +22,7 @@
             @if(!$workflow->is_default)
                 <span class="row-icon btn-circle sm si-check-circle"
                       data-jsc="modal#action-modal" data-tooltip="تنظیم به عنوان ورکفلو پیشفرض"
-                      data-modal='{"action":"{{ route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->value }} انتخاب کنید؟","btn":"ذخیره"}'></span>
+                      data-modal='{"action":"{{ route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'></span>
             @else
                 <i class="row-icon btn-circle sm si-check-circle text-success"></i>
             @endif

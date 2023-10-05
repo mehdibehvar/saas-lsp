@@ -98,7 +98,7 @@ class WorkflowController
             return JsonResponse::unprocessableEntity(
                 sprintf(
                     'این ورکفلو هم اکنون ورکفلو پیشفرض در تایپ %s می باشد.',
-                    $workflow->type->value
+                    $workflow->type->toPersian()
                 )
             );
         }
@@ -114,7 +114,7 @@ class WorkflowController
         return JsonResponse::success(
             sprintf(
                 'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ %s انتخاب شد.',
-                $workflow->type->value
+                $workflow->type->toPersian()
             )
         );
     }
