@@ -41,7 +41,7 @@ class UnitController extends Controller
         $data = $validator->only([
                                      'name_en', 'name_fa', 'type',
                                      'is_cashable', 'is_active', 'is_buyable',
-                                     'price', 'icon_image',
+                                     'price', 'icon_url',
                                      'convert_conditions', 'transfer_conditions', 'payload',
                                  ]);
 
@@ -54,10 +54,10 @@ class UnitController extends Controller
         $unit->is_active = isset($data['is_active']);
         $unit->payload = $data['payload'] ?? null;
 
-        if (isset($data['icon_image'])) {
-            $fileData = json_decode($data['icon_image'], true);
+        if (isset($data['icon_url'])) {
+            $fileData = json_decode($data['icon_url'], true);
             $attachment = Attachment::createOrUpdate($fileData, $data['name_en']);
-            $unit->icon_image = $attachment->url;
+            $unit->icon_url = storage_url($attachment->url);
         }
 
         $unit->convert_conditions = $data['convert_conditions'] ?? null;

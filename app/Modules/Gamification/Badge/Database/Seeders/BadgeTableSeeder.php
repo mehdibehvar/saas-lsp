@@ -12,7 +12,7 @@ class BadgeTableSeeder extends Seeder
         Badge::query()
             ->firstOrCreate(['name_en' => 'one thousand strong'], [
                 'name_fa' => 'هزار قدرت',
-                'icon_image' => 'test',
+                'icon_url' => '',
                 'is_active' => 1,
                 'badge_group' => 'قدرت',
                 'order_in_group' => 1,
@@ -26,7 +26,7 @@ class BadgeTableSeeder extends Seeder
         Badge::query()
             ->firstOrCreate(['name_en' => 'ten thousand strong'], [
                 'name_fa' => 'ده هزار قدرت',
-                'icon_image' => 'test',
+                'icon_url' => '',
                 'is_active' => 1,
                 'badge_group' => 'قدرت',
                 'order_in_group' => 10,

@@ -18,7 +18,7 @@ class UnitFactory extends Factory
             'type' => $this->faker->randomElement(UnitType::cases())->value,
             'name_en' => $this->faker->unique()->name,
             'name_fa' => $fakerFa->name,
-            'icon_image' => 'test',
+            'icon_url' => '',
             'is_buyable' => $isBuyable = rand(0,1),
             'is_cashable' => $isBuyable,
             'is_active' => rand(0,1),

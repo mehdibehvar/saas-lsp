@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property UnitType $type
  * @property string $name_en
  * @property string $name_fa
- * @property string $icon_image
+ * @property string $icon_url
  * @property boolean $is_buyable
  * @property boolean $is_active
  * @property boolean $is_cashable

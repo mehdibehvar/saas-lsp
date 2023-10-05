@@ -35,15 +35,15 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <label class="btn w-100 full position-relative" for="icon_image">
-                        @if(isset($badge) && $badge->icon_image)
-                            <img src="{{ storage_url($badge->icon_image) }}" alt="{{ $badge->name_fa }}">
+                    <label class="btn w-100 full position-relative" for="icon_url">
+                        @if(isset($badge) && $badge->icon_url)
+                            <img src="{{ $badge->icon_url }}" alt="{{ $badge->name_fa }}">
                             <span>تصویر ایکون</span>
                         @else
                             <i class="si-paperclip-r"></i>
                             <span>تصویر ایکون</span>
                         @endif
-                        <input type="file" name="icon_image" id="icon_image" class="d-none">
+                        <input type="file" name="icon_url" id="icon_url" class="d-none">
                     </label>
                 </div>
                 <div class="col-12">

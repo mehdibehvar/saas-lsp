@@ -17,7 +17,7 @@ class UnitValidator extends EntityValidator
             'is_cashable' => 'required|in:0,1',
             'is_active' => 'nullable|in:on',
             'price' => 'required|numeric',
-            'icon_image' => 'nullable',
+            'icon_url' => 'nullable',
             // payload properties
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',
