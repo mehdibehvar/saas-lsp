@@ -78,7 +78,7 @@ class EnrollmentController extends Controller
         return JsonResponse::success('', Enrollment::findByUserAndProduct($request->user()->id, $product->id)?->toArray() ?? []);
     }
 
-    public function findEnrollmentByProductItem(Request $request, ProductItem $productItem)
+    public function accessToItem(Request $request, ProductItem $productItem)
     {
         $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
         if ($chapterEnrollment) {
