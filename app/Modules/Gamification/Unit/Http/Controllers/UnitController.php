@@ -41,16 +41,14 @@ class UnitController extends Controller
         $data = $validator->only([
                                      'name_en', 'name_fa', 'type',
                                      'is_cashable', 'is_active', 'is_buyable',
-                                     'price', 'icon_image', 'icon_code',
-                                     'convert_conditions', 'transfer_conditions', 'access_for',
-                                     'payload',
+                                     'price', 'icon_image',
+                                     'convert_conditions', 'transfer_conditions', 'payload',
                                  ]);
 
         $unit->name_en = $data['name_en'];
         $unit->name_fa = $data['name_fa'];
         $unit->type = $data['type'];
         $unit->price = $data['price'];
-        $unit->icon_code = $data['icon_code'];
         $unit->is_buyable = $data['is_buyable'];
         $unit->is_cashable = $data['is_cashable'] ?? null;
         $unit->is_active = isset($data['is_active']);
@@ -64,7 +62,6 @@ class UnitController extends Controller
 
         $unit->convert_conditions = $data['convert_conditions'] ?? null;
         $unit->transfer_conditions = $data['transfer_conditions'] ?? null;
-        $unit->access_for = $data['access_for'] ?? null;
 
         $unit->save();
 

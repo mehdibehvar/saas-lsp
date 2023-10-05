@@ -5,7 +5,7 @@
                 <span class="{{ $unit->type->toClass() }} position-absolute" style="right: -5px; bottom: -10px">
                     <i class="{{ $unit->type->toIcon() }} py-2 py-md-0"></i>
                  </span>
-                <span class="title">{!! $unit->icon_code !!}</span>
+                <span class="title"><img src="{{ storage_url($unit->icon_image) }}" alt="{{ $unit->name_fa }}"></span>
             </div>
             <div class="list-col full">
                 <span class="title md">{{ $unit->name_fa }}</span>

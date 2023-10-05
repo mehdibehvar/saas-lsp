@@ -76,25 +76,8 @@
                 </div>
 
                 <div class="col-12">
-                    <div class="input-group">
-                        <label>در دسترس چه کاربرانی باشد؟</label>
-                        <select name="access_for[positions][]" multiple multiple class="access_for">
-                            @isset($unit)
-                                @foreach($unit->getAccessForPositions() as $position)
-                                    <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
-                                @endforeach
-                            @endisset
-                        </select>
-                    </div>
-                </div>
-
-                <div class="col-12">
                     <label for="description">توضیحات</label>
                     <textarea name="payload[description]" id="description" rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
-                </div>
-                <div class="col-12">
-                    <label for="icon_code">کد svg ایکون</label>
-                    <textarea name="icon_code" id="icon_code" rows="3" class="ltr">{{ $unit->icon_code ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>

@@ -23,9 +23,6 @@ class UnitValidator extends EntityValidator
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',
             'payload.description' => 'nullable|string|max:4096',
-            // roles
-            'access_for' => 'required|array',
-            'access_for.positions.*' => 'string|exists:hr_positions,name_en',
             // convert conditions
             'convert_conditions' => 'required|array',
             'convert_conditions.can_convert' => 'required|in:0,1',
