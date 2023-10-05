@@ -13,11 +13,12 @@ class WorkflowFormValidator extends EntityValidator
         $emailRule = setting('crm_has_email_field', false) ? 'required' : 'nullable';
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
+        $exists = $entity_type ? "exists:$entity_type,id" : '';
 
         return array_merge(
             [
                 'entity_type' => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
-                'entity_id' => "nullable|numeric|exists:$entity_type,id",
+                'entity_id' => "nullable|numeric|$exists",
                 'full_name' => 'required|string|max:128',
                 'mobile' => 'required|mobile',
                 'email' => "$emailRule|email|max:255",

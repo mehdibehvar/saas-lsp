@@ -105,7 +105,7 @@ class Task extends Model
         $this->workflow_id = $workflow->id;
         $this->created_by = $creator?->id;
         $this->entity_type = $taskData->entityType ?? null;
-        $this->entity_id = $taskData->entityId ?? null;
+        $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
         $this->owner_id = $taskData->owner ?? $creator?->id;
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
