@@ -8,10 +8,32 @@
             <div class="list-col full flex-row">
                 <div class="workflow-states without-icon">
                      @foreach ($workflow->states as $state)
-                        <span style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
-                        {{ $state->name_fa }}
-                    </span>
+                         @if(!$state->position->isFinal())
+                            <span class="pb-md" style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
+                            {{ $state->name_fa }}
+                            <small class="footer">
+                                {{ to_persian($state->tasks_count) }}
+                            </small>
+                        </span>
+                        @endif
                     @endforeach
+                     <div class="dropdown right" style="--theme: var(--primary-20)">
+                         <i class="first si-flag-2 end-0 md"></i>
+                         مراحل پایانی
+                         <i class="si-chevron-down-r ms-2"></i>
+                         <div class="menu">
+                             @foreach ($workflow->states as $state)
+                                 @if($state->position->isFinal())
+                                     <span style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
+                            {{ $state->name_fa }}
+                            <small class="sm rounded badge text-secondary me-auto" style="background: {{ $state->payload['color'] ?? '#eaeaea' }}">
+                                {{ to_persian($state->tasks_count) }}
+                            </small>
+                        </span>
+                                 @endif
+                             @endforeach
+                         </div>
+                     </div>
                 </div>
             </div>
         </div>

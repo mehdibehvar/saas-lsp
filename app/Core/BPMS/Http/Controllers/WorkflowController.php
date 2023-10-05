@@ -25,7 +25,9 @@ class WorkflowController
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
-            ->with(['states', 'variables', 'manager'])
+            ->with(['states' => function ($query) {
+                $query->withCount('tasks');
+            }, 'variables', 'manager'])
             ->search($request->get('s'))
             ->orderBy('created_at')
             ->paginate(config('pagination.default_per_page'));
