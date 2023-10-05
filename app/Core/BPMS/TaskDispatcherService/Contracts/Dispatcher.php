@@ -65,7 +65,7 @@ abstract class Dispatcher
         $hours = [];
         $startRange = clone $dateRange->start;
         $endRange = clone $dateRange->end;
-        if ($startRange->isToday()) {
+        if ($startRange->isToday() && $startRange < now()->addHours($this->propagationDelay())) {
             $startRange = now()->addHours($this->propagationDelay());
         }
         while ($startRange <= $endRange) {
