@@ -9,11 +9,11 @@ use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentStatus;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
@@ -98,5 +98,31 @@ class EnrollmentController extends Controller
         return JsonResponse::success('', [
             'has_access' => false,
         ]);
+    }
+
+    public function start(int $id): \Illuminate\Http\JsonResponse
+    {
+        $enrollment = Enrollment::query()
+            ->where('id', $id)
+            ->where('user_id', UserService::userId())
+            ->firstOrFail();
+
+        $chapterService = (new ProductItemNavigationService());
+        $chapter = $chapterService->firstChapterOfProduct($enrollment->entity);
+        $course = $chapterService->firstCourseOfChapter($chapter);
+        return JsonResponse::success('', ($course?->toArray() ?? []));
+    }
+
+    public function resume(int $id): \Illuminate\Http\JsonResponse
+    {
+        $enrollment = Enrollment::query()
+            ->where('id', $id)
+            ->where('user_id', UserService::userId())
+            ->firstOrFail();
+
+        $chapterService = (new ProductItemNavigationService());
+        $course = $chapterService->latestCourseVisited($enrollment, UserService::user());
+
+        return JsonResponse::success('', ($course?->toArray() ?? []));
     }
 }

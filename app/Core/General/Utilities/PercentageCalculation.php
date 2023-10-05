@@ -24,12 +24,16 @@ class PercentageCalculation
 
     public function calculate(): int
     {
-        if (($this->part == 0 and $this->whole == 0) or ($this->whole == 0)) {
+        if ($this->part == 0 || $this->whole == 0) {
             return 0;
         }
 
         $percentage = ($this->part / $this->whole) * 100;
 
-        return (round($percentage) > 100) ? 100 : $percentage;
+        if ($percentage < 1) {
+            return 1;
+        }
+
+        return (floor($percentage) > 100) ? 100 : $percentage;
     }
 }
