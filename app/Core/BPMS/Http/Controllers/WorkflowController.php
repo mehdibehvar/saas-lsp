@@ -91,4 +91,31 @@ class WorkflowController
 
         return JsonResponse::success('فرایند با موفقیت حذف شد.');
     }
+
+    public function toggleDefault(Workflow $workflow)
+    {
+        if ($workflow->is_default) {
+            return JsonResponse::unprocessableEntity(
+                sprintf(
+                    'این ورکفلو هم اکنون ورکفلو پیشفرض در تایپ %s می باشد.',
+                    $workflow->type->value
+                )
+            );
+        }
+
+        Workflow::query()
+            ->where('id', '!=', $workflow->id)
+            ->where('type', '=', $workflow->type)
+            ->update(['is_default' => false]);
+
+        $workflow->is_default = true;
+        $workflow->save();
+
+        return JsonResponse::success(
+            sprintf(
+                'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ %s انتخاب شد.',
+                $workflow->type->value
+            )
+        );
+    }
 }
