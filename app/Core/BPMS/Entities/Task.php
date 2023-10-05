@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
@@ -121,6 +122,24 @@ class Task extends Model
         $this->payload = $taskData->payload;
 
         return $this;
+    }
+
+    public function newFollowup(FollowupDTO $followupData): Followup
+    {
+        $followup = new Followup;
+        $followup->created_by = $followupData->creatorId;
+        $followup->task_id = $this->id;
+        $followup->current_state_id = $this->state_id;
+        $followup->next_state_id = $followupData->stateId ?? $this->state_id;
+        $followup->refer_to_id = $followupData->referToId;
+        $followup->type = $followupData->type;
+        $followup->next_followup_date = $followupData->nextFollowupDate;
+        $followup->success_probability = $followupData->successProbability;
+        $followup->result = $followupData->result;
+        $followup->channel = $followupData->channel;
+        $followup->payload = $followupData->payload;
+
+        return $followup;
     }
 
     public function getUsernameAttribute()
