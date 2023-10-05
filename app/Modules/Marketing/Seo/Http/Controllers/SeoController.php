@@ -83,4 +83,45 @@ class SeoController extends Controller
             compact('settings', 'module', 'staticCacheSetting')
         );
     }
+
+    public function robotsTxt(Request $request)
+    {
+        $robotsTxtSettingKeys = ['client_robots_txt'];
+        $module = 'marketing.seo';
+        $settings = Setting::query()
+            ->where('module', $module)
+            ->whereIn('key', array_merge($robotsTxtSettingKeys))
+            ->orderBy('type')
+            ->get();
+
+        $robotsTxtSetting = $settings->whereIn('key', $robotsTxtSettingKeys);
+
+        return WebResponse::view(
+            'modules.marketing.Seo.robots-txt-setting',
+            compact('settings', 'module', 'robotsTxtSetting')
+        );
+    }
+
+    public function monitor404(Request $request)
+    {
+        return WebResponse::view('modules.marketing.Seo.404-monitor');
+    }
+
+    public function general(Request $request)
+    {
+        $generalSettingKeys = ['seo_title_postfix'];
+        $module = 'marketing.seo';
+        $settings = Setting::query()
+            ->where('module', $module)
+            ->whereIn('key', array_merge($generalSettingKeys))
+            ->orderBy('type')
+            ->get();
+
+        $generalSetting = $settings->whereIn('key', $generalSettingKeys);
+
+        return WebResponse::view(
+            'modules.marketing.Seo.general',
+            compact('settings', 'module', 'generalSetting')
+        );
+    }
 }

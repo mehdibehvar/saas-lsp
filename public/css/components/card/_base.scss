@@ -270,6 +270,26 @@
                     box-shadow: 0 0 8px rgba(0, 0, 0, .15);
                 }
             }
+            .absolute-icon{
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                opacity: 0 !important;
+                width: 12px;
+                height: 12px;
+            }
+            &:hover{
+                .absolute-icon{
+                    opacity: .35 !important;
+                    &:hover{
+                        opacity: 1 !important;
+                    }
+                    &.active{
+                        opacity: 1 !important;
+                    }
+                }
+            }
+
         }
 
         a.item, .tab.item {

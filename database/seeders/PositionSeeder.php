@@ -7,6 +7,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 class PositionSeeder extends Seeder
 {
@@ -98,7 +99,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['cms_author']),
+            'roles' => null,
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'senior_lms_support'], [
@@ -143,7 +144,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author', 'product_manager']),
+            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author', 'product_manager', 'enrollment_manager', 'assessment_manager']),
         ]);
 
         Position::query()->updateOrCreate(['name_en' => 'qc_expert'], [
@@ -424,8 +425,10 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',
-            'roles' => ['core_reader', 'user_supervisor'],
+            'roles' => $this->getRoleIds(['core_reader', 'user_supervisor']),
         ]);
+
+        Artisan::call('employees:update-permission');
     }
 
     public function getRoleIds(array $roleName): array

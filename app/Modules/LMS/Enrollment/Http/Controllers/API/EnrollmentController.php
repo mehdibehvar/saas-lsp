@@ -7,10 +7,13 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
@@ -45,21 +48,23 @@ class EnrollmentController extends Controller
     {
         $apiDto = APIDTO::fromRequest($request);
         $enrollmentFilter = new EnrollmentFilter();
-        $enrollments = $enrollmentFilter->
-        with($apiDto->getWith())
+        $enrollment = $enrollmentFilter
+            ->with($apiDto->getWith())
             ->cloneQuery()
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->find($id);
 
-        return JsonResponse::success('', ($enrollments?->toArray() ?? []));
+        return JsonResponse::success('', ($enrollment?->toArray() ?? []));
     }
 
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment
-            ::with(['entity', 'entity.items'])
+            ::with(['entity', 'entity.publishedItems'])
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
@@ -71,5 +76,53 @@ class EnrollmentController extends Controller
     public function getEnrollmentByUserAndProduct(Request $request, Product $product)
     {
         return JsonResponse::success('', Enrollment::findByUserAndProduct($request->user()->id, $product->id)?->toArray() ?? []);
+    }
+
+    public function accessToItem(Request $request, ProductItem $productItem)
+    {
+        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
+        if ($chapterEnrollment) {
+            return JsonResponse::success('', [
+                'has_access' => true
+            ]);
+        }
+
+        $product = $productItem->product;
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if ($enrollment) {
+            return JsonResponse::success('', [
+                'has_access' => true
+            ]);
+        }
+
+        return JsonResponse::success('', [
+            'has_access' => false,
+        ]);
+    }
+
+    public function start(int $id): \Illuminate\Http\JsonResponse
+    {
+        $enrollment = Enrollment::query()
+            ->where('id', $id)
+            ->where('user_id', UserService::userId())
+            ->firstOrFail();
+
+        $chapterService = (new ProductItemNavigationService());
+        $chapter = $chapterService->firstChapterOfProduct($enrollment->entity);
+        $course = $chapterService->firstCourseOfChapter($chapter);
+        return JsonResponse::success('', ($course?->toArray() ?? []));
+    }
+
+    public function resume(int $id): \Illuminate\Http\JsonResponse
+    {
+        $enrollment = Enrollment::query()
+            ->where('id', $id)
+            ->where('user_id', UserService::userId())
+            ->firstOrFail();
+
+        $chapterService = (new ProductItemNavigationService());
+        $course = $chapterService->latestCourseVisited($enrollment, UserService::user());
+
+        return JsonResponse::success('', ($course?->toArray() ?? []));
     }
 }

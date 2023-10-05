@@ -12,4 +12,18 @@ $(document).ready(function ($) {
     videoRatingCloseBtn.click(function (){
         videoRating.removeClass('show')
     });
+
+
+    $('.sticky-action .action-btn').click(function (){
+        $(this.parentNode).toggleClass('show');
+    });
+    $('body').on('click',function(event) {
+        if (!$(event.target).is('.sticky-action,.sticky-action *,.pdp-default,.pdp-default *,.yearSelect,.yearSelect *,.monthSelect,.monthSelect *,.pdp-header, .pdp-header *, .pdp-footer, .pdp-footer *')) {
+            $(".sticky-action").removeClass("show");
+        }
+    });
+    $(".js-redirect").click(function(e) {
+        e.preventDefault();
+        window.location = $(this).data("link");
+    });
 })

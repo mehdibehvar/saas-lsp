@@ -376,21 +376,25 @@ class Product extends Model
     public function nextChapter(ProductItem $productItem)
     {
         return $this->items()
+            ->withCount(['publishedChildren'])
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
+            ->having('published_children_count', '>', 0)
             ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
     {
         return ProductItem::query()
+            ->withCount(['publishedChildren'])
             ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
             ->whereNotNull('published_at')
             ->orderByDesc('order')
+            ->having('published_children_count', '>', 0)
             ->first();
     }
 
@@ -456,7 +460,7 @@ class Product extends Model
     /*Accessors*/
     public function getPublishedItemsCountAttribute()
     {
-        return $this->items()->whereNotNull('published_at')->count();
+        return $this->publishedItems()->count();
     }
 
     public function getPersonasDetailAttribute()

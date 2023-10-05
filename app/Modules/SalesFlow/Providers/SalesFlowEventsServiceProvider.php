@@ -21,7 +21,7 @@ class SalesFlowEventsServiceProvider extends EventServiceProvider
         CartItemDeleted::class => [UpdateCart::class],
         CouponApplied::class => [UpdateCart::class],
         CouponUnapplied::class => [UpdateCart::class],
-        PaymentPaid::class => [UpdateCouponAvailableCount::class, PaidCartAfterPaymentPaid::class],
-        CartPaid::class => [EnrolledCartItemsAfterCartPaid::class],
+        PaymentPaid::class => [PaidCartAfterPaymentPaid::class],
+        CartPaid::class => [UpdateCouponAvailableCount::class, EnrolledCartItemsAfterCartPaid::class],
     ];
 }

@@ -38,19 +38,20 @@ class OrganizationController extends Controller
     public function add()
     {
         $organizations = $this->getOrganizations();
-        $users = User::getForSelect();
 
-        return WebResponse::view('modules.organization.form', compact('organizations', 'users'));
+        return WebResponse::view(
+            'modules.organization.form',
+            compact('organizations')
+        );
     }
 
     public function edit(Organization $organization)
     {
         $organizations = $this->getOrganizations();
-        $users = User::getForSelect();
 
         return WebResponse::view(
             'modules.organization.form',
-            compact('organization', 'organizations', 'users')
+            compact('organization', 'organizations')
         );
     }
 

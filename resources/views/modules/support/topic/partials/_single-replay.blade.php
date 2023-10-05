@@ -27,7 +27,7 @@
             <div class="col-lg-4 col-5 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}">
+                        <img class="avatar" src="{{ $topic->creator->avatar_url }}">
                         <i class="si-quotes bg-danger"></i>
                     </div>
                     <div class="text">

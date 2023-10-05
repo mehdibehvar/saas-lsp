@@ -9,6 +9,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
+use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -70,6 +71,7 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property Carbon $birth_date
  * @property int $city
  * @property string $activation_key
+ * @property string $avatar_url
  * @property array $meta
  * @property int $payment_count
  * @property int $payment_sum
@@ -86,9 +88,8 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read array $permissions
  * @property-read int $total_spent
  * @property-read string $aff_id
- * @property-read string $avatar
- * @property string $avatar_url
  * @property-read Collection|Enrollment[] $enrollments
+ * @property-read Collection|UserSetting[] $userSettings
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -103,6 +104,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     protected $guarded = [];
 
     protected $primaryKey = 'id';
+
+    protected $hidden = ['password'];
 
     protected $dates = [
         'user_registered',
@@ -336,6 +339,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Address::class);
     }
 
+    public function occasions(): HasMany
+    {
+        return $this->hasMany(Occasion::class);
+    }
+
     public function resume(): HasOne
     {
         return $this->hasOne(Resume::class)->orderByDesc('id');
@@ -504,7 +512,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->employee?->position;
     }
 
-    public function getAvatarAttribute()
+    /*public function getAvatarAttribute()
     {
         if (isset($this->meta['avatar'])) {
             return $this->meta['avatar'];
@@ -525,7 +533,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->save();
 
         return $avatar;
-    }
+    }*/
 
     public function setOtpAttribute(int $otp): void
     {
@@ -615,7 +623,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return sprintf("%s %s %s", $day, $month, $year);
     }
 
-    public function getAvatarUrlAttribute($value)
+    /*public function getAvatarUrlAttribute($value)
     {
         if (is_null($value)) {
             if ((!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))) {
@@ -635,7 +643,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
 
         return $value;
-    }
+    }*/
 
     public function addMeta($key, $value)
     {
@@ -652,5 +660,37 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
         unset($meta[$key]);
         $this->meta = $meta;
+    }
+
+    public function userSettings(): HasMany
+    {
+        return $this->hasMany(UserSetting::class, 'user_id');
+    }
+
+    public function storeSetting(string $key, string $value)
+    {
+        return UserSetting::query()
+            ->updateOrCreate(
+                ['meta_key' => $key, 'user_id' => $this->id],
+                ['meta_value' => $value]
+            );
+    }
+
+    public function dropSetting(string $key)
+    {
+        return UserSetting::query()
+            ->where('user_id', '=', $this->id)
+            ->where('meta_key', '=', $key)
+            ->delete();
+    }
+
+    public function getSetting(string $key): ?string
+    {
+        /* @var ?UserSetting $setting */
+        $setting = $this->userSettings()
+            ->where('meta_key', '=', $key)
+            ->first();
+
+        return $setting?->meta_value;
     }
 }

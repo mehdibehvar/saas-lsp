@@ -172,6 +172,12 @@ input{
         display: inherit;
       }
     }
+      &.success{
+          &:checked{
+              background-color: var(--success);
+              border-color: var(--success);
+          }
+      }
   }
   &[type='checkbox']{
     background-image: url("../img/form_checkbox.svg") !important;

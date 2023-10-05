@@ -14,7 +14,7 @@ class HookDeleted extends BaseBusinessEvent
 
     public User $creator;
 
-    public function __construct(public Hook $post, User $creator = null)
+    public function __construct(public Hook $hook, User $creator = null)
     {
         $this->creator = $creator ?? UserService::user();
     }

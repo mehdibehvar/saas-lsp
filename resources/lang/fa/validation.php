@@ -193,5 +193,6 @@ return [
         'state'                 => 'وضعیت',
         'next_followup_date'    => 'تاریخ پیگیری بعدی',
         'success_probability'   => 'احتمال موفقیت پیگیری',
+        'order'                 => 'ترتیب',
     ],
 ];

@@ -3,6 +3,8 @@
       action="{{ isset($quickbarLink) ? route('platform.quickbar.update', $quickbarLink->id) : route('platform.quickbar.store') }}">
     @csrf
     <input type="hidden" name="backurl" value="{{ route('platform.quickbar.list') }}">
+    <input type="hidden" name="type" value="custom">
+
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label style="min-width: auto">ایکون</label>

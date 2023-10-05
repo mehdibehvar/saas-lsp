@@ -10,9 +10,6 @@ use Kavenegar\KavenegarApi;
 
 class KavenegarChannel
 {
-    /**
-     * @throws SmsChannelExceptions
-     */
     public function send(object $notifiable, Notification $notification): void
     {
         $data = $notification->toSms($notifiable);
@@ -37,8 +34,6 @@ class KavenegarChannel
             }
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-
-            SmsChannelExceptions::serviceNotWork();
         }
     }
 }

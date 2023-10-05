@@ -34,7 +34,7 @@
                     @endisset
 
                     @isset($menu['min_access'])
-                        @if(! has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle))
+                        @if(! has_min_access($menu['min_access'], ($menu['sub_module'] ?? $menuTitle) ))
                             @continue;
                         @endif
                     @endif

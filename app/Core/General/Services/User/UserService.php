@@ -13,7 +13,7 @@ class UserService
     public function user($guard = null): Authenticatable|null
     {
         if (!(auth()->check() or auth('sanctum')->check()) && !App::isProduction()) {
-            return User::first();
+            return null;
         }
         return Auth::guard($guard)->user() ?? Auth::guard('sanctum')->user();
     }
@@ -21,7 +21,7 @@ class UserService
     public function userId($guard = null): ?int
     {
         if (!(auth()->check() or auth('sanctum')->check()) and !App::isProduction()) {
-            return User::first()->id;
+            return null;
         }
         return Auth::guard($guard)->user()->id ?? (Auth::guard('sanctum')->user()->id ?? null);
     }
