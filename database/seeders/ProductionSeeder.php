@@ -42,9 +42,9 @@ class ProductionSeeder extends Seeder
         Artisan::call('module:persist-to-table');
         Artisan::call('module:init-roles');
 
-        $this->call([
-            PositionSeeder::class,
-        ]);
+//        $this->call([
+//            PositionSeeder::class,
+//        ]);
 
         $god = User::firstOrCreate(['mobile' => '09129619077'], [
             'real_name' => 'خدای پلتفرم',
