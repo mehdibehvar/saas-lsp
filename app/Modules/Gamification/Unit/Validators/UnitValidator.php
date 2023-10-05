@@ -17,15 +17,11 @@ class UnitValidator extends EntityValidator
             'is_cashable' => 'required|in:0,1',
             'is_active' => 'nullable|in:on',
             'price' => 'required|numeric',
-            'icon_image' => 'nullable',
-            'icon_code' => 'nullable|string',
+            'icon_url' => 'nullable',
             // payload properties
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',
             'payload.description' => 'nullable|string|max:4096',
-            // roles
-            'access_for' => 'required|array',
-            'access_for.positions.*' => 'string|exists:hr_positions,name_en',
             // convert conditions
             'convert_conditions' => 'required|array',
             'convert_conditions.can_convert' => 'required|in:0,1',
