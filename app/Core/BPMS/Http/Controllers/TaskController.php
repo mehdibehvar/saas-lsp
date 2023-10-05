@@ -2,9 +2,9 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -13,6 +13,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class TaskController
 {
@@ -49,40 +50,25 @@ class TaskController
     public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
-        $data = $validator->only([
-            'priority', 'variable_values', 'next_followup_date',
-            'description', 'entity_type', 'entity_id', 'state',
-            'owner', 'full_name', 'mobile', 'email',
-        ]);
-
-        /* @var User $user */
-        $user = User::query()
-            ->where('mobile', '=', $data['mobile'])
-            ->when($data['email'] ?? false, function (Builder $query) use ($data) {
-                $query->orWhere('mobile', '=', $data['email']);
-            })
-            ->first();
-
-        /* @var WorkflowState $state */
-        $state = WorkflowState::query()->find($data['state']);
-
-        $task->workflow_id = $workflow->id;
-        $task->created_by = UserService::userId();
-        $task->entity_type = $data['entity_type'];
-        $task->entity_id = $data['entity_id'];
-        $task->owner_id = $data['owner'] ?? UserService::userId();
-        $task->state_id = $state->id;
-        $task->current_state_position = $state->position;
-        $task->user_id = $user?->id;
-        $task->full_name = $data['full_name'];
-        $task->mobile = $data['mobile'];
-        $task->email = $data['email'] ?? null;
-        $task->description = $data['description'] ?? '';
-        $task->priority = $data['priority'] ?? TaskPriority::Medium;
-        $task->variable_values = $data['variable_values'] ?? null;
-        $task->next_followup_date = $data['next_followup_date'];
-        $task->must_done_at = now()->addSeconds($workflow->max_duration);
-        $task->save();
+        $taskData = new TaskDTO(
+            $validator->get('full_name'),
+            $validator->get('mobile'),
+            $validator->get('email'),
+            $validator->get('entity_type'),
+            $validator->get('entity_id'),
+            $validator->get('variable_values'),
+            $validator->get('description'),
+            [],
+            $validator->get('state'),
+            $validator->get('owner'),
+            Carbon::parse($validator->get('next_followup_date')),
+            TaskPriority::from($validator->get('priority')),
+        );
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
+        $task->prepareTask($workflow, $taskData, $user, UserService::user())->save();
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }

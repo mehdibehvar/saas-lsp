@@ -22,6 +22,7 @@ class WorkflowScreenController
     public function toScreen(Request $request)
     {
         $type = $request->get('type');
+        /* @var ?Workflow $workflow */
         $workflow = Workflow::query()
             ->where('type', '=', $type)
             ->latest()->first();
@@ -31,7 +32,7 @@ class WorkflowScreenController
 
         return WebResponse::redirectWithParameter(
             'bpms.workflow.screen',
-            ['workflow' => $workflow->id]
+            ['workflow' => $workflow->id, 'menu' => 'crm']
         );
     }
 

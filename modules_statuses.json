@@ -21,6 +21,5 @@
     "HLMS": true,
     "Messenger": true,
     "Calendar": true,
-    "CRM": true,
     "TaskManager": true
 }

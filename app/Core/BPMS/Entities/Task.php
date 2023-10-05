@@ -2,12 +2,11 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -82,6 +81,47 @@ class Task extends Model
         'paid_at', 'last_followup_date', 'next_followup_date',
         'must_done_at', 'finalized_at',
     ];
+
+    /**
+     * @param Workflow $workflow
+     * @param TaskDTO $taskData
+     * @param User|null $user
+     * @param User|null $creator
+     * @return Task
+     */
+    public function prepareTask(
+        Workflow $workflow,
+        TaskDTO  $taskData,
+        ?User    $user = null,
+        ?User    $creator = null,
+    ): Task
+    {
+        $state = null;
+        if (!is_null($taskData->state)) {
+            /* @var ?WorkflowState $state */
+            $state = WorkflowState::query()->find($taskData->state);
+        }
+
+        $this->workflow_id = $workflow->id;
+        $this->created_by = $creator?->id;
+        $this->entity_type = $taskData->entityType ?? null;
+        $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
+        $this->owner_id = $taskData->owner ?? $creator?->id;
+        $this->state_id = $state->id ?? $workflow->defaultState()?->id;
+        $this->current_state_position = $state->position ?? StatePosition::Start;
+        $this->user_id = $user?->id;
+        $this->full_name = $taskData->fullName;
+        $this->mobile = $taskData->mobile;
+        $this->email = $taskData->email ?? null;
+        $this->description = $taskData->description ?? '';
+        $this->priority = $taskData->priority ?? TaskPriority::Medium;
+        $this->variable_values = $taskData->variableValues ?? null;
+        $this->next_followup_date = $taskData->nextFollowupDate;
+        $this->must_done_at = now()->addSeconds($workflow->max_duration);
+        $this->payload = $taskData->payload;
+
+        return $this;
+    }
 
     public function getUsernameAttribute()
     {
