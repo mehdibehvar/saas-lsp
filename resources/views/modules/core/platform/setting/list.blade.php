@@ -60,7 +60,6 @@
                                                 rows="3">{!! $setting->value !!}</textarea>
                                             </div>
                                         @elseif($setting->type->isSelect())
-                                            @dd($setting)
                                             <select
                                                 class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
                                                 {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
