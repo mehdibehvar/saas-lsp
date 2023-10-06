@@ -2,12 +2,15 @@
 
 namespace App\Core\BPMS\TaskDispatcherService\Contracts;
 
+use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\TaskDispatcherService\DateRange;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use http\Exception\RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -241,14 +244,21 @@ abstract class Dispatcher
             $preferredTimeToCall = str_replace('-', ' الی ', $preferredTimeToCall);
             $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall) . '<br />';
         }
-        Followup::new($this->task, FollowupType::Refer, [
-            'next_followup_date' => $nextFollowupDate,
-            'refer_to_id' => $referTo->id,
-            'result' => $preferredTimeToCall . sprintf(
-                    'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
-                    $referTo->display_name
-                ),
-        ]);
+
+        $followupDTO = new FollowupDTO(
+            null,
+            FollowupType::Refer,
+            $preferredTimeToCall . sprintf(
+                'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
+                $referTo->display_name
+            ),
+            null,
+            null,
+            $nextFollowupDate,
+            null,
+            $referTo->id,
+        );
+        $this->task->prepareFollowup($followupDTO)->save();
         $this->task->owner_id = $referTo->id;
 
         return $this->task->save();

@@ -17,6 +17,12 @@
                 class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
             <div class="list-col xl">
                 <p class="subtitle">{!! $followup->description() !!}</p>
+                @if($followup->type->isTaskChanges())
+                    <span class="cursor-pointer d-flex align-items-center text-primary-70" data-jsc="footer.change-log">
+                        <i class="si-info ms-2"></i>
+                        <span>مشاهده جزییات</span>
+                    </span>
+                @endif
             </div>
         </div>
         <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($followup->created_at) }}">
@@ -29,4 +35,9 @@
             <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
         @endif
     </div>
+    @if($followup->type->isTaskChanges())
+        <div class="footer change-log pb-3" style="display: none;">
+            <p class="fs-15" style="line-height:27px;">{!! $followup->taskChangesLog() !!}</p>
+        </div>
+    @endif
 </div>
