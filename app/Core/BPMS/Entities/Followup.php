@@ -73,6 +73,7 @@ class Followup extends Model
         if (!isset($this->payload['changes'])) {
             return '';
         }
+        $persianMap = Task::toPersianAttributes();
         $beforeUpdate = $this->payload['changes']['from'];
         $changesLog = '';
         foreach ($this->payload['changes']['to'] as $key => $changed) {
@@ -100,8 +101,9 @@ class Followup extends Model
 
             $from = $beforeUpdate[$key] ?? 'null';
             $to = $changed;
+            $name = $persianMap[$key] ?? $key;
 
-            $changesLog .= "$key: \"$from\" >>> \"$to\" <br />" . PHP_EOL;
+            $changesLog .= sprintf("%s <span class='text-primary-70'>$name</span> %s <span class='text-danger-70'>$from</span> %s <span class='text-success-70'>$to</span> %s <br />", 'مقدار', 'از', 'به', 'تغییر کرد.') . PHP_EOL;
         }
 
 

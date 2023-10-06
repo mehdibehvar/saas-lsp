@@ -36,9 +36,8 @@
         @endif
     </div>
     @if($followup->type->isTaskChanges())
-        <div class="footer change-log pb-0" style="display: none;">
-            <pre style="unicode-bidi: unset;line-height:14px"><code
-                    style="unicode-bidi: unset;">{!! $followup->taskChangesLog() !!}</code></pre>
+        <div class="footer change-log pb-3" style="display: none;">
+            <p class="fs-15" style="line-height:27px;">{!! $followup->taskChangesLog() !!}</p>
         </div>
     @endif
 </div>
