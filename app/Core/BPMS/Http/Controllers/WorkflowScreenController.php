@@ -22,11 +22,22 @@ class WorkflowScreenController
     public function toScreen(Request $request)
     {
         $type = $request->get('type');
+        $workflowId = $request->get('workflow_id');
         /* @var ?Workflow $workflow */
         $workflow = Workflow::query()
-            ->where('type', '=', $type)
-            ->latest()->first();
-        if (! $workflow) {
+            ->when(
+                $workflowId,
+                function (Builder $query) use ($workflowId) {
+                    $query->where('id', '=', $workflowId);
+                },
+                function (Builder $query) use ($type) {
+                    $query->where('type', '=', $type)
+                        ->orderByDesc('is_default');
+                }
+            )
+            ->first();
+
+        if (!$workflow) {
             return WebResponse::redirectFailed('bpms.workflow.list', "فرایندی از نوع $type یافت نشد!");
         }
 
