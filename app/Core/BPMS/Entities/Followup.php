@@ -101,13 +101,14 @@ class Followup extends Model
                         continue;
                     }
                     $name = $persianVariablesMap[str_replace('_', ' ', $g)] ?? $g;
+                    $value = $value ?? 'null';
                     $changesLog .= $this->logToString($name, 'null', $value);
                 }
                 continue;
             }
 
             $from = $beforeUpdate[$key] ?? 'null';
-            $to = $changed;
+            $to = $changed ?? 'null';
             $name = $persianTaskMap[$key] ?? $key;
             $changesLog .= $this->logToString($name, $from, $to);
         }
