@@ -12,15 +12,15 @@ class BPMSSettingsSeeder extends Seeder
     {
         // Add crm_has_email_field to crm settings
         Setting::query()
-            ->firstOrCreate([
+            ->updateOrCreate([
                 'module' => 'crm',
                 'sub_module' => null,
                 'key' => 'crm_has_email_field',
             ], [
-                'type' => SettingType::Boolean->value,
-                'title' => 'ایمیل در فورم ایجاد تسک باشد یا نه',
-                'value' => 1,
-                'options' => null,
+                'title' => 'ایمیل در فورم ایجاد تسک باشد؟',
+                'type' => SettingType::Select,
+                'options' => ['0' => 'خیر', '1' => 'بله'],
+                'value' => '0',
                 'description' => null,
             ]);
     }
