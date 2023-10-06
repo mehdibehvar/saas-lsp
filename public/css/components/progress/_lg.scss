@@ -5,3 +5,14 @@
     }
   }
 }
+.workflow-states{
+    > * {
+        gap: var(--base-gutter);
+        &.dropdown {
+            i.first {
+                font-size: 27px;
+                top: -8px;
+            }
+        }
+    }
+}
