@@ -68,6 +68,8 @@ class WorkflowScreenController
 
         $filterMap = [
             'custom_date' => [Carbon::parse($request->from_date)->startOfDay(), Carbon::parse($request->to_date)->endOfDay()],
+            'nextSevenDays' => [now()->addDay()->startOfDay(), now()->addDays(7)->endOfDay()],
+            'nextThirtyDays' => [now()->addDay()->startOfDay(), now()->addDays(30)->endOfDay()],
             'today' => [now()->subDays(30)->startOfDay(), now()->endOfDay()],
             'tomorrow' => [now()->subDays(30)->startOfDay(), now()->addDay()->endOfDay()],
             'current_week' => [verta()->subDays(30)->startDay()->toCarbon(), verta()->endWeek()->toCarbon()],

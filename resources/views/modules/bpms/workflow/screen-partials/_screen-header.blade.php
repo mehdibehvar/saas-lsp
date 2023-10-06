@@ -66,8 +66,9 @@
                     <option></option>
                     <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
                     <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
-                    <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی
-                    </option>
+                    <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی</option>
+                    <option {{ $filter == 'nextSevenDays' ? 'selected' : '' }} value="nextSevenDays">تسک‌های هفت روز آینده</option>
+                    <option {{ $filter == 'nextThirtyDays' ? 'selected' : '' }} value="nextThirtyDays">تسک‌های سی روز آینده</option>
                     <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }} value="delayed_to_a_week">
                         تسک‌های بیش از 7 روز عقب افتاده
                     </option>
