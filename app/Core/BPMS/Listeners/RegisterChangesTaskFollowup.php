@@ -6,7 +6,7 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\TaskUpdated;
 
-class TasksChangesFollowup
+class RegisterChangesTaskFollowup
 {
     public function handle(TaskUpdated $event)
     {
@@ -23,7 +23,8 @@ class TasksChangesFollowup
                 'changes' => [
                     'from' => $event->beforeUpdate->customToArray(),
                     'to' => $event->afterUpdate->customToArray()
-                ]
+                ],
+                'variables' => $event->beforeUpdate->workflow->variables()->pluck('name_fa', 'name_en')->toArray()
             ],
         );
         $event->beforeUpdate->prepareFollowup($followupDTO)->save();

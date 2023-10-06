@@ -6,7 +6,7 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Access\Listeners\UpdateUserPermissions;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Events\TaskUpdated;
-use App\Core\BPMS\Listeners\TasksChangesFollowup;
+use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
@@ -26,7 +26,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         UserPositionUpdated::class => [UpdateUserPermissions::class],
         AnswerCorrected::class => [UpdateAnswersheet::class],
         RateIsGiven::class => [ApplyRateToEntityType::class],
-        TaskUpdated::class => [TasksChangesFollowup::class],
+        TaskUpdated::class => [RegisterChangesTaskFollowup::class],
     ];
 
     protected $observers = [

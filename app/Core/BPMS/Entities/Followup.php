@@ -73,7 +73,8 @@ class Followup extends Model
         if (!isset($this->payload['changes'])) {
             return '';
         }
-        $persianMap = Task::toPersianAttributes();
+        $persianTaskMap = Task::toPersianAttributes();
+        $persianVariablesMap = $this->payload['variables'] ?? [];
         $beforeUpdate = $this->payload['changes']['from'];
         $changesLog = '';
         foreach ($this->payload['changes']['to'] as $key => $changed) {
@@ -83,31 +84,47 @@ class Followup extends Model
 
             if (isset($beforeUpdate[$key]) && is_array($beforeUpdate[$key])) {
                 foreach ($beforeUpdate[$key] as $k => $value) {
+                    $name = $persianVariablesMap[str_replace('_', ' ', $k)] ?? $k;
                     $to = $changed[$k] ?? 'null';
+                    $value = $value ?? 'null';
                     if ($value == $to) {
                         continue;
                     }
-                    $changesLog .= "$k: \"$value\" >>> \"$to\" <br />" . PHP_EOL;
+                    $changesLog .= $this->logToString($name, $value, $to);
                 }
                 continue;
             }
 
-            if (is_array($changed) && !isset($beforeUpdate[$key])) {
+            if (is_array($changed)) {
                 foreach ($changed as $g => $value) {
-                    $changesLog .= "$g: null >>> \"$value\" <br />" . PHP_EOL;
+                    if (isset($beforeUpdate[$key][$g])) {
+                        continue;
+                    }
+                    $name = $persianVariablesMap[str_replace('_', ' ', $g)] ?? $g;
+                    $changesLog .= $this->logToString($name, 'null', $value);
                 }
                 continue;
             }
 
             $from = $beforeUpdate[$key] ?? 'null';
             $to = $changed;
-            $name = $persianMap[$key] ?? $key;
-
-            $changesLog .= sprintf("%s <span class='text-primary-70'>$name</span> %s <span class='text-danger-70'>$from</span> %s <span class='text-success-70'>$to</span> %s <br />", 'مقدار', 'از', 'به', 'تغییر کرد.') . PHP_EOL;
+            $name = $persianTaskMap[$key] ?? $key;
+            $changesLog .= $this->logToString($name, $from, $to);
         }
 
 
         return $changesLog;
+    }
+
+    private function logToString(string $key, string $old, string $new): string
+    {
+        return sprintf(
+            "%s <span class='text-primary-70'>$key</span> %s <span class='text-danger-70'>$old</span> %s <span class='text-success-70'>$new</span> %s <br />",
+            'مقدار',
+            'از',
+            'به',
+            'تغییر کرد.'
+        ) . PHP_EOL;
     }
 
     public function creator(): BelongsTo
