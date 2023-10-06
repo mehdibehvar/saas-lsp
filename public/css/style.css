@@ -16762,7 +16762,7 @@ a.badge-message:hover {
   display: none;
   flex-direction: column;
   position: absolute;
-  top: 34px;
+  top: 100%;
   background: var(--dropdown-bg);
   -moz-box-shadow: var(--dropdown-shadow);
   box-shadow: var(--dropdown-shadow);
@@ -18131,7 +18131,7 @@ table.fix-x, .table-responsive-all.fix-x {
 .workflow-states {
   display: -webkit-inline-flex;
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   --icon: "";
 }
 .workflow-states > * {
@@ -18145,13 +18145,32 @@ table.fix-x, .table-responsive-all.fix-x {
   display: -webkit-inline-flex;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: calc(var(--base-gutter) / 2);
+  text-align: center;
+  justify-content: center;
+  --icon-size: var(--base-gutter);
+}
+.workflow-states > *.pb-md {
+  padding: calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 2);
+}
+.workflow-states > * .footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.15);
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 .workflow-states > * i {
   position: relative;
-  font-size: var(--base-gutter);
-  width: calc(var(--base-gutter) * 1.25);
-  height: calc(var(--base-gutter) * 1.25);
+  font-size: var(--icon-size);
+  width: calc(var(--icon-size) * 1.25);
+  height: calc(var(--icon-size) * 1.25);
   color: var(--secondary-60);
   background: white;
   border-radius: 50%;
@@ -18159,31 +18178,30 @@ table.fix-x, .table-responsive-all.fix-x {
   display: flex;
   align-items: center;
   justify-content: center;
-  left: calc(var(--base-gutter) * 1.875 / 2 * -1);
-  z-index: 1050;
+  left: calc(var(--icon-size) * 1.875 / 2 * -1);
 }
-.workflow-states > *.without-icon > * {
-  margin-right: 0;
+.workflow-states > * i.md {
+  --icon-size: calc(var(--base-gutter) * 1.5) ;
 }
 .workflow-states > *.dropdown {
   cursor: pointer;
 }
 .workflow-states > *.dropdown i {
-  display: -webkit-flex !important;
-  display: flex !important;
   background: transparent;
-  left: calc(var(--base-gutter) / 2 * -1);
   top: 2px;
   color: var(--secondary-70);
 }
 .workflow-states > *.dropdown i.first {
-  font-size: 33px;
+  font-size: 35px;
   left: 0;
-  top: -12px;
-  right: -8px;
+  top: -10px;
+  right: -80px;
 }
 .workflow-states > *.dropdown:hover i.first {
   color: var(--secondary-60);
+}
+.workflow-states.without-icon > * {
+  margin-right: 0;
 }
 .workflow-states:not(.vertical) > *:not(:first-child) {
   border-right: solid 2px rgba(255, 255, 255, 0.5);
@@ -18192,12 +18210,15 @@ table.fix-x, .table-responsive-all.fix-x {
   border-bottom-right-radius: 8px;
   border-top-right-radius: 8px;
 }
+.workflow-states:not(.vertical) > *:first-child .footer {
+  border-bottom-right-radius: 8px;
+}
 .workflow-states:not(.vertical) > *:last-child {
   border-top-left-radius: 40px;
   border-bottom-left-radius: 40px;
 }
-.workflow-states:not(.vertical) > *:last-child i {
-  display: none;
+.workflow-states:not(.vertical) > *:last-child .footer {
+  border-bottom-left-radius: 8px;
 }
 .workflow-states.vertical {
   flex-direction: column;
@@ -20510,6 +20531,13 @@ video {
   }
   .progress-circle.responsive {
     width: 48px;
+  }
+  .workflow-states > * {
+    gap: var(--base-gutter);
+  }
+  .workflow-states > *.dropdown i.first {
+    font-size: 27px;
+    top: -8px;
   }
   .replay > .content {
     font-size: 16px;

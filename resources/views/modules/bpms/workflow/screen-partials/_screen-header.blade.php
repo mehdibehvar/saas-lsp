@@ -48,12 +48,9 @@
             </div>
         </div>
         <div class="col-xxl-4 col-5">
-            <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="filter" value="{{ request('filter') }}">
-                @if(request()->has('showAny'))
-                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                @endif
-                <select name="type" class="select2-sm-solid">
+            <form data-jsc="submit-onChange" action="{{ route('bpms.workflow.toScreen') }}">
+                <input type="hidden" name="type" value="{{ $workflow->type->value }}">
+                <select name="workflow_id" class="select2-sm-solid">
                     @foreach($relatedWorkflow as $id => $name)
                         <option {{ $workflow->id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name }}</option>
                     @endforeach
@@ -69,8 +66,9 @@
                     <option></option>
                     <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
                     <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
-                    <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی
-                    </option>
+                    <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی</option>
+                    <option {{ $filter == 'nextSevenDays' ? 'selected' : '' }} value="nextSevenDays">تسک‌های هفت روز آینده</option>
+                    <option {{ $filter == 'nextThirtyDays' ? 'selected' : '' }} value="nextThirtyDays">تسک‌های سی روز آینده</option>
                     <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }} value="delayed_to_a_week">
                         تسک‌های بیش از 7 روز عقب افتاده
                     </option>

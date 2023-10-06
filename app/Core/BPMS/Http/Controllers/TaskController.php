@@ -6,6 +6,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -47,13 +48,21 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
+    public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
     {
+        $updating = $task->exists;
+        $beforeUpdate = clone $task;
         $validator = TaskValidator::validateOrFail($request->all());
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
+        $currentUser = UserService::user();
         $taskData = new TaskDTO(
             $validator->get('full_name'),
             $validator->get('mobile'),
             $validator->get('email'),
+            $user?->id,
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
@@ -64,11 +73,12 @@ class TaskController
             Carbon::parse($validator->get('next_followup_date')),
             TaskPriority::from($validator->get('priority')),
         );
-        $user = User::findByMobile($validator->get('mobile'));
-        if (!$user && $validator->get('email')) {
-            $user = User::findByEmail($validator->get('email'));
+
+        $task->prepareTask($workflow, $taskData, $currentUser)->save();
+
+        if ($updating) {
+            event(new TaskUpdated($beforeUpdate, $task, $currentUser));
         }
-        $task->prepareTask($workflow, $taskData, $user, UserService::user())->save();
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }

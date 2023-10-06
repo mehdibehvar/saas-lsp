@@ -11,6 +11,7 @@ class TaskDTO
         public readonly string        $fullName,
         public readonly string        $mobile,
         public readonly ?string       $email = null,
+        public readonly ?int          $userId = null,
         public readonly ?string       $entityType = null,
         public readonly ?int          $entityId = null,
         public readonly ?array        $variableValues = null,

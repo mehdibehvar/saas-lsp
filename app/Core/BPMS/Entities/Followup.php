@@ -55,24 +55,6 @@ class Followup extends Model
 
     protected $dates = ['next_followup_date'];
 
-    public static function new(Task $task, FollowupType $type, array $data, ?int $userId = null): self
-    {
-        $followup = new self;
-        $followup->created_by = $userId;
-        $followup->task_id = $task->id;
-        $followup->current_state_id = $task->state_id;
-        $followup->next_state_id = $data['state'] ?? $task->state_id;
-        $followup->refer_to_id = $data['refer_to_id'] ?? null;
-        $followup->type = $type;
-        $followup->next_followup_date = $data['next_followup_date'] ?? null;
-        $followup->success_probability = $data['success_probability'] ?? null;
-        $followup->result = $data['result'] ?? null;
-        $followup->channel = $data['channel'] ?? null;
-        $followup->save();
-
-        return $followup;
-    }
-
     public function description(): string
     {
         if ($this->result) {
@@ -84,6 +66,65 @@ class Followup extends Model
         }
 
         return '';
+    }
+
+    public function taskChangesLog(): string
+    {
+        if (!isset($this->payload['changes'])) {
+            return '';
+        }
+        $persianTaskMap = Task::toPersianAttributes();
+        $persianVariablesMap = $this->payload['variables'] ?? [];
+        $beforeUpdate = $this->payload['changes']['from'];
+        $changesLog = '';
+        foreach ($this->payload['changes']['to'] as $key => $changed) {
+            if (isset($beforeUpdate[$key]) && $changed == $beforeUpdate[$key]) {
+                continue;
+            }
+
+            if (isset($beforeUpdate[$key]) && is_array($beforeUpdate[$key])) {
+                foreach ($beforeUpdate[$key] as $k => $value) {
+                    $name = $persianVariablesMap[str_replace('_', ' ', $k)] ?? $k;
+                    $to = $changed[$k] ?? 'null';
+                    $value = $value ?? 'null';
+                    if ($value == $to) {
+                        continue;
+                    }
+                    $changesLog .= $this->logToString($name, $value, $to);
+                }
+                continue;
+            }
+
+            if (is_array($changed)) {
+                foreach ($changed as $g => $value) {
+                    if (isset($beforeUpdate[$key][$g])) {
+                        continue;
+                    }
+                    $name = $persianVariablesMap[str_replace('_', ' ', $g)] ?? $g;
+                    $changesLog .= $this->logToString($name, 'null', $value);
+                }
+                continue;
+            }
+
+            $from = $beforeUpdate[$key] ?? 'null';
+            $to = $changed;
+            $name = $persianTaskMap[$key] ?? $key;
+            $changesLog .= $this->logToString($name, $from, $to);
+        }
+
+
+        return $changesLog;
+    }
+
+    private function logToString(string $key, string $old, string $new): string
+    {
+        return sprintf(
+            "%s <span class='text-primary-70'>$key</span> %s <span class='text-danger-70'>$old</span> %s <span class='text-success-70'>$new</span> %s <br />",
+            'مقدار',
+            'از',
+            'به',
+            'تغییر کرد.'
+        ) . PHP_EOL;
     }
 
     public function creator(): BelongsTo

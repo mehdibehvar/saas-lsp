@@ -29,10 +29,15 @@ class WorkflowFormController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
         $taskData = new TaskDTO(
             $validator->get('full_name'),
             $validator->get('mobile'),
             $validator->get('email'),
+            $user?->id,
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
@@ -42,11 +47,8 @@ class WorkflowFormController
                 'source' => $validator->get('source')
             ]
         );
-        $user = User::findByMobile($validator->get('mobile'));
-        if (!$user && $validator->get('email')) {
-            $user = User::findByEmail($validator->get('email'));
-        }
-        $task->prepareTask($workflow, $taskData, $user)->save();
+
+        $task->prepareTask($workflow, $taskData)->save();
         AutomaticTaskDispatcher::dispatch($task);
 
         return JsonResponse::success('درخواست مشاوره شما با موفقیت ثبت شد.');
