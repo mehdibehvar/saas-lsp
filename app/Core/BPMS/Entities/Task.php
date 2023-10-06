@@ -118,7 +118,7 @@ class Task extends Model
         $this->variable_values = $taskData->variableValues ?? null;
         $this->next_followup_date = $taskData->nextFollowupDate;
         $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
-        $this->payload = empty($taskData->payload) ?? $this->payload;
+        $this->payload = empty($taskData->payload) ? $taskData->payload : $this->payload;
 
         return $this;
     }
