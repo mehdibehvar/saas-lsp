@@ -41,7 +41,7 @@ Route::prefix('core/bpms/workflow/{workflow:id}/task')
             ->can('create', Task::class . ',workflow')
             ->name('task.updateForm');
 
-        Route::post('add', [TaskController::class, 'createOrUpdateTask'])
+        Route::post('add', [TaskController::class, 'createOrUpdate'])
             ->can('create', Task::class . ',workflow')
             ->name('task.store');
 
