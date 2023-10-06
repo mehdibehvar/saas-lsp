@@ -68,6 +68,46 @@ class Followup extends Model
         return '';
     }
 
+    public function taskChangesLog(): string
+    {
+        if (!isset($this->payload['changes'])) {
+            return '';
+        }
+        $beforeUpdate = $this->payload['changes']['from'];
+        $changesLog = '';
+        foreach ($this->payload['changes']['to'] as $key => $changed) {
+            if (isset($beforeUpdate[$key]) && $changed == $beforeUpdate[$key]) {
+                continue;
+            }
+
+            if (isset($beforeUpdate[$key]) && is_array($beforeUpdate[$key])) {
+                foreach ($beforeUpdate[$key] as $k => $value) {
+                    $to = $changed[$k] ?? 'null';
+                    if ($value == $to) {
+                        continue;
+                    }
+                    $changesLog .= "$k: \"$value\" >>> \"$to\" <br />" . PHP_EOL;
+                }
+                continue;
+            }
+
+            if (is_array($changed) && !isset($beforeUpdate[$key])) {
+                foreach ($changed as $g => $value) {
+                    $changesLog .= "$g: null >>> \"$value\" <br />" . PHP_EOL;
+                }
+                continue;
+            }
+
+            $from = $beforeUpdate[$key] ?? 'null';
+            $to = $changed;
+
+            $changesLog .= "$key: \"$from\" >>> \"$to\" <br />" . PHP_EOL;
+        }
+
+
+        return $changesLog;
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

@@ -258,7 +258,7 @@ abstract class Dispatcher
             null,
             $referTo->id,
         );
-        $this->task->newFollowup($followupDTO)->save();
+        $this->task->prepareFollowup($followupDTO)->save();
         $this->task->owner_id = $referTo->id;
 
         return $this->task->save();

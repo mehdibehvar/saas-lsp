@@ -19,7 +19,7 @@ enum FollowupType: string
             self::Coupon => 'کدتخفیف',
             self::AutoAction => 'ثبت سیستمی',
             self::Notice => 'ارسال پیام',
-            self::TaskChanges => 'تغییرات تسک',
+            self::TaskChanges => 'بروزرسانی',
         };
     }
 
@@ -38,6 +38,11 @@ enum FollowupType: string
     public function isNotice()
     {
         return $this == self::Notice;
+    }
+
+    public function isTaskChanges()
+    {
+        return $this == self::TaskChanges;
     }
 
     public function isRefer()

@@ -34,7 +34,7 @@ class FollowupController
             Carbon::parse($validator->get('next_followup_date')),
             $validator->get('state'),
         );
-        $task->newFollowup($followupDTO)->save();
+        $task->prepareFollowup($followupDTO)->save();
         $task->priority = $validator->get('priority', $task->priority);
         $task->save();
 
@@ -54,7 +54,7 @@ class FollowupController
             $validator->get('state'),
             $validator->get('refer_to_id'),
         );
-        $task->newFollowup($followupDTO)->save();
+        $task->prepareFollowup($followupDTO)->save();
         $task->priority = $validator->get('priority', $task->priority);
         $task->owner_id = $validator->get('refer_to_id');
         $task->save();
@@ -80,7 +80,7 @@ class FollowupController
             FollowupType::Coupon,
             sprintf('کد تخفیف %s برای کاربر ثبت شد.', $coupon->label),
         );
-        $task->newFollowup($followupDTO)->save();
+        $task->prepareFollowup($followupDTO)->save();
 
         return JsonResponse::success('کد تخفیف با موفقیت ثبت شد.');
     }
@@ -99,7 +99,7 @@ class FollowupController
             null,
             $validator->only(['content', 'email_title']),
         );
-        $followup = $task->newFollowup($followupDTO);
+        $followup = $task->prepareFollowup($followupDTO);
         $followup->save();
 
         if (in_array($followup->channel, [FollowupChannel::Sms, FollowupChannel::Email])) {

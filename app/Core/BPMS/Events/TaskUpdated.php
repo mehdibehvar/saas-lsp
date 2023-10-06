@@ -8,7 +8,11 @@ use App\Core\User\Entities\User;
 
 class TaskUpdated
 {
-    public function __construct(public Task $updatedTask, public TaskDTO $data, public User $updatedBy)
+    public function __construct(
+        public Task $beforeUpdate,
+        public Task $afterUpdate,
+        public User $updatedBy
+    )
     {
     }
 }

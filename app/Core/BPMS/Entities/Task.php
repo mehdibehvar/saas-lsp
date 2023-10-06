@@ -30,6 +30,7 @@ use Illuminate\Support\Carbon;
  * @property string $full_name
  * @property string $description
  *
+ * @property-read string $entity_title
  * @property string $entity_type
  * @property integer $entity_id
  *
@@ -86,14 +87,12 @@ class Task extends Model
     /**
      * @param Workflow $workflow
      * @param TaskDTO $taskData
-     * @param User|null $user
      * @param User|null $creator
      * @return Task
      */
     public function prepareTask(
         Workflow $workflow,
         TaskDTO  $taskData,
-        ?User    $user = null,
         ?User    $creator = null,
     ): Task
     {
@@ -104,13 +103,13 @@ class Task extends Model
         }
 
         $this->workflow_id = $workflow->id;
-        $this->created_by = $creator?->id;
+        $this->created_by = $this->created_by ?? $creator?->id;
         $this->entity_type = $taskData->entityType ?? null;
         $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
         $this->owner_id = $taskData->owner ?? $creator?->id;
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
-        $this->user_id = $user?->id;
+        $this->user_id = $taskData->userId;
         $this->full_name = $taskData->fullName;
         $this->mobile = $taskData->mobile;
         $this->email = $taskData->email ?? null;
@@ -118,13 +117,13 @@ class Task extends Model
         $this->priority = $taskData->priority ?? TaskPriority::Medium;
         $this->variable_values = $taskData->variableValues ?? null;
         $this->next_followup_date = $taskData->nextFollowupDate;
-        $this->must_done_at = now()->addSeconds($workflow->max_duration);
-        $this->payload = $taskData->payload;
+        $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
+        $this->payload = empty($taskData->payload) ?? $this->payload;
 
         return $this;
     }
 
-    public function newFollowup(FollowupDTO $followupData): Followup
+    public function prepareFollowup(FollowupDTO $followupData): Followup
     {
         $followup = new Followup;
         $followup->created_by = $followupData->creatorId;
@@ -154,6 +153,22 @@ class Task extends Model
         }
 
         return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+    }
+
+    public function customToArray(): array
+    {
+        return [
+            'full_name' => $this->full_name,
+            'mobile' => $this->mobile,
+            'email' => $this->email,
+            'entity_title' => $this->getEntityTitle(),
+            'variable_values' => $this->variable_values,
+            'payload' => $this->payload,
+            'state' => $this->state->name_fa,
+            'owner' => $this->owner->display_name,
+            'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
+            'priority' => $this->priority->toPersian(),
+        ];
     }
 
     public function entity(): MorphTo

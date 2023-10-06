@@ -51,11 +51,18 @@ class TaskController
     public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
     {
         $updating = $task->exists;
+        $beforeUpdate = clone $task;
         $validator = TaskValidator::validateOrFail($request->all());
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
+        $currentUser = UserService::user();
         $taskData = new TaskDTO(
             $validator->get('full_name'),
             $validator->get('mobile'),
             $validator->get('email'),
+            $user?->id,
             $validator->get('entity_type'),
             $validator->get('entity_id'),
             $validator->get('variable_values'),
@@ -66,15 +73,11 @@ class TaskController
             Carbon::parse($validator->get('next_followup_date')),
             TaskPriority::from($validator->get('priority')),
         );
-        $currentUser = UserService::user();
-        $user = User::findByMobile($validator->get('mobile'));
-        if (!$user && $validator->get('email')) {
-            $user = User::findByEmail($validator->get('email'));
-        }
-        $task->prepareTask($workflow, $taskData, $user, $currentUser)->save();
+
+        $task->prepareTask($workflow, $taskData, $currentUser)->save();
 
         if ($updating) {
-            event(new TaskUpdated($task, $taskData, $currentUser));
+            event(new TaskUpdated($beforeUpdate, $task, $currentUser));
         }
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
