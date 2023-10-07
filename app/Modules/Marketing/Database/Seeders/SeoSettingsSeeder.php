@@ -22,6 +22,7 @@ class SeoSettingsSeeder extends Seeder
         $this->seedCache();
         $this->seedStaticCache();
         $this->seedRobotsTxt();
+        $this->seedSeo();
     }
 
     /**
@@ -200,6 +201,17 @@ class SeoSettingsSeeder extends Seeder
             'payload' => ['is_ltr' => 1],
             'type' => SettingType::TextArea,
             'title' => 'محتوای Robots.Txt',
+            'value' => null,
+        ]);
+    }
+
+    public function seedSeo(): void
+    {
+        Setting::query()->firstOrCreate(['key' => 'seo_title_postfix'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'پسوند عنوان سئو',
             'value' => null,
         ]);
     }

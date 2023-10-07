@@ -4,9 +4,9 @@ namespace App\Core\Platform\Quickbar\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Quickbar\Http\Filters\QuickbarLinkFilter;
+use App\Core\Platform\Quickbar\Validators\QuickLinkValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 
@@ -53,7 +53,8 @@ class QuickbarLinkControllers
 
     public function createOrUpdate(Request $request, QuickbarLink $quickbarLink)
     {
-        $data = $request->only([
+        $validator = QuickLinkValidator::validateOrFail($request->all());
+        $data = $validator->only([
             'menu_item', 'icon_class',
             'title', 'url', 'is_external',
         ]);
@@ -64,7 +65,7 @@ class QuickbarLinkControllers
             $class = $data['icon_class'];
             $title = $data['title'];
             $url = $data['url'];
-            $quickbarLink->is_custom_link = 1;
+            $quickbarLink->is_custom_link = true;
         }
 
         $quickbarLink->user_id = UserService::userId();
@@ -75,16 +76,18 @@ class QuickbarLinkControllers
         $quickbarLink->is_global = $data['is_global'] ?? false;
         $quickbarLink->save();
 
-        return JsonResponse::success('کلمات کلیدی با موفقیت ذخیره شدند.');
+        return JsonResponse::success('لینک مورد نظر با موفقیت ذخیره شد.');
     }
 
     public function toggleStatus(QuickbarLink $quickbarLink)
     {
         $quickbarLink->is_active = !$quickbarLink->is_active;
         $quickbarLink->save();
+
+        return JsonResponse::success('');
     }
 
-    public function delete(Request $request, QuickbarLink $quickbarLink)
+    public function delete(QuickbarLink $quickbarLink)
     {
         $quickbarLink->delete();
 

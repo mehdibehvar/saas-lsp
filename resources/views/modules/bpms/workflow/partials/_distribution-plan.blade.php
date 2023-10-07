@@ -6,7 +6,7 @@
                   action="{{ route('bpms.distributionPlan.store', $workflow->id) }}">
                 @csrf
 
-                <div class="col-12">
+                <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label>اولویت اول الگوریتم توزیع</label>
                         <select name="distribution_plan[algorithm_1]" class="">
@@ -19,7 +19,7 @@
                     </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label>اولویت دوم الگوریتم توزیع</label>
                         <select name="distribution_plan[algorithm_2]" class="">
@@ -44,11 +44,24 @@
                 </div>
 
                 <div class="col-12">
-                    <div class="input-group row">
+                    <div class="input-group">
                         <label class="col-3">اگر یک تسک از این فرایند</label>
                         <input type="number" name="distribution_plan[redistribution_per_hour]" class="col-1"
                                style="max-width:100px" value="{{ $distributionPlan['redistribution_per_hour'] ?? 0 }}">
                         <label class="col-8">ساعت عقب افتاد، طبق الگوریتم توزیع به دیگری ارجاع داده شود (صفر به معنی غیرفعال بودن)</label>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>مقدار تاخیر در توزیع تسک</label>
+                        @php($propagationDelay = $distributionPlan['propagation_delay'] ?? 0)
+                        <select id="propagation_delay" name="distribution_plan[propagation_delay]" class="">
+                            <option {{ $propagationDelay == 0 ? 'selected' : '' }} value="0">بدون تاخیر</option>
+                            <option {{ $propagationDelay == 1 ? 'selected' : '' }} value="1">یک ساعت</option>
+                            <option {{ $propagationDelay == 3 ? 'selected' : '' }} value="3">سه ساعت</option>
+                            <option {{ $propagationDelay == 12 ? 'selected' : '' }} value="12">۱۲ ساعت</option>
+                        </select>
                     </div>
                 </div>
 

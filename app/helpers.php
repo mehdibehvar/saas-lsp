@@ -11,6 +11,13 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
+if (!function_exists('menu')) {
+    function menu(): \App\Core\Access\Services\MenuService
+    {
+        return new \App\Core\Access\Services\MenuService();
+    }
+}
+
 if (!function_exists('convert_seconds_to_hour')) {
     function convert_seconds_to_hour($seconds)
     {
@@ -95,11 +102,7 @@ if (!function_exists('has_min_access')) {
             return false;
         }
 
-        if ($roleLevelByPermission->value >= $roleLevel->value) {
-            return true;
-        }
-
-        return false;
+        return $roleLevelByPermission->value >= $roleLevel->value;
     }
 }
 
@@ -126,7 +129,7 @@ if (!function_exists('has_access')) {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
         } else {
-            $user = \Illuminate\Support\Facades\Auth::user();
+            $user = UserService::user();
             $userPermissions = $user->permissions ?? [];
         }
 

@@ -41,11 +41,11 @@ Route::prefix('core/bpms/workflow/{workflow:id}/task')
             ->can('create', Task::class . ',workflow')
             ->name('task.updateForm');
 
-        Route::post('add', [TaskController::class, 'createOrUpdateTask'])
+        Route::post('add', [TaskController::class, 'createOrUpdate'])
             ->can('create', Task::class . ',workflow')
             ->name('task.store');
 
-        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdateTask'])
+        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdate'])
             ->can('update', Task::class . ',workflow,task')
             ->name('task.update');
     });
@@ -98,6 +98,10 @@ Route::prefix('core/bpms/workflow')
         Route::post('{workflow:id}/delete', [WorkflowController::class, 'delete'])
             ->can('delete', 'workflow')
             ->name('delete');
+
+        Route::post('{workflow:id}/toggleDefault', [WorkflowController::class, 'toggleDefault'])
+            ->can('update', 'workflow')
+            ->name('toggleDefault');
     });
 
 // Workflow variables routes:

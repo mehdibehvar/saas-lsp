@@ -36,5 +36,6 @@
     @include('Component::action-modal')
 @endsection
 @section('footer')
+    @include('Script::ckeditor-mini')
     <script src="{{ asset('js/jss.js') }}"></script>
 @endsection

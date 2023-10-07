@@ -68,6 +68,15 @@ class Comment extends Model
         return $this->{Comment::class} ?? null;
     }
 
+    public function setRateAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['rate'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
     // relation for comment children
     public function children()
     {

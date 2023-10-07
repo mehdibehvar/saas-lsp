@@ -94,12 +94,12 @@
                         let results = data.data.map(item => {
                             if(item.item_type == 'product'){
                                 return {
-                                    id: item.id,
+                                    id: item.id  + '-' + item.item_type,
                                     text: 'دوره: ' + item.title,
                                 };
                             }else{
                                 return {
-                                    id: item.id,
+                                    id: item.id  + '-' + item.item_type,
                                     text: 'سرفصل: ' + item.title,
                                 };
                             }
@@ -127,12 +127,12 @@
                         let results = data.data.map(item => {
                             if(item.item_type == 'product'){
                                 return {
-                                    id: item.id,
+                                    id: item.id  + '-' + item.item_type,
                                     text: 'دوره: ' + item.title,
                                 };
                             }else{
                                 return {
-                                    id: item.id,
+                                    id: item.id  + '-' + item.item_type,
                                     text: 'سرفصل: ' + item.title,
                                 };
                             }
@@ -159,12 +159,12 @@
                         let results = data.data.map(item => {
                             if(item.item_type == 'product'){
                                 return {
-                                    id: item.id,
+                                    id: item.id + '-' + item.item_type,
                                     text: 'دوره: ' + item.title,
                                 };
                             }else{
                                 return {
-                                    id: item.id,
+                                    id: item.id +  '-' + item.item_type,
                                     text: 'سرفصل: ' + item.title,
                                 };
                             }

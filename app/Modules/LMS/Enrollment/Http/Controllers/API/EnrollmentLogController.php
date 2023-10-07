@@ -151,7 +151,11 @@ class EnrollmentLogController extends Controller
 
         $logsCount = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
-            ->whereNull('progress_percent')
+            ->whereHas('productItem',
+                fn ($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                    ->whereNotNull('published_at')
+            )
+            ->whereNotNull('completed_at')
             ->count();
 
         if (!$latestLog) {
