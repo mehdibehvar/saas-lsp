@@ -428,7 +428,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['user_supervisor']),
         ]);
 
-        Artisan::call('employees:update-permission');
+//        Artisan::call('employees:update-permission');
     }
 
     public function getRoleIds(array $roleName): array
