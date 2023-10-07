@@ -803,7 +803,12 @@ class Product extends Model
         return route('course.chapters', $this->slug);
     }
 
-    /*Relations*/
+    public function getCategoryAttribute()
+    {
+        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
+    }
+
+    /*Scopes*/
     public function scopeCourses($query)
     {
         return $query->whereIn('type', [
@@ -833,10 +838,7 @@ class Product extends Model
         $query->where('tsf', 's');
     }
 
-    public function paymentPlans(): HasMany
-    {
-        return $this->hasMany(\App\Modules\LMS\Entities\Product\PaymentPlan::class, 'product_id');
-    }
+    /*Relations*/
 
     public function publishedItems(): HasMany
     {
@@ -868,8 +870,11 @@ class Product extends Model
         return $this->morphMany(Comment::class, 'entity');
     }
 
-    public function getCategoryAttribute()
+    public function publishedDemoItems(): HasMany
     {
-        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
+        return $this->items()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->where('is_demo', true)
+            ->whereNotNull('published_at');
     }
 }

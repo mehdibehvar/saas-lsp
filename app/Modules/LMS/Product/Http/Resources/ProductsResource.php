@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductsResource extends JsonResource

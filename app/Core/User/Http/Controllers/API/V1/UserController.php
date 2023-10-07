@@ -97,6 +97,7 @@ class UserController extends Controller
             ->with($with)
             ->cloneQuery()
             ->orWhere('slug', $id)
+            ->orWhere('username', $id)
             ->orWhere('id', $id)
             ->first();
 

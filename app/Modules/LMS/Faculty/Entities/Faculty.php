@@ -84,16 +84,18 @@ class Faculty extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function products()
+    public function products(array $with = [])
     {
         $productIds = Product::query()
             ->where(function ($query) {
-                $query->whereRaw('JSON_UNQUOTE(JSON_EXTRACT(mentors, "$[0]")) = ?', [$this->user_id]);
+                $query
+                    ->where('teachers->id', $this->user_id)
+                    ->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(mentors, "$[0]")) = ?', [$this->user_id]);
             })
             ->pluck('id')
             ->toArray();
 
-        return Product::query()->findMany($productIds);
+        return Product::query()->with($with)->findMany($productIds);
     }
 
     /*Functions*/
