@@ -155,11 +155,11 @@
         .item, .tab {
             width: fit-content;
             min-width: fit-content;
-            padding: 20px 24px;
+            padding: 16px;
             display: -webkit-inline-flex;
             display: inline-flex;
             align-items: center;
-            gap: 16px;
+            gap: 10px;
             position: relative;
             height: 100%;
             overflow: hidden;
@@ -199,6 +199,9 @@
 
             .icon {
                 font-size: 24px;
+                &.md{
+                    font-size: 34px;
+                }
             }
 
             .text {
@@ -206,14 +209,8 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
-                gap: 12px;
+                gap: 8px;
                 flex-grow: 1;
-                @include truncate();
-
-                > * {
-
-                    @include truncate();
-                }
             }
 
             .title {
@@ -223,7 +220,7 @@
             }
 
             .subtitle {
-                font-size: 14px;
+                font-size: 12px;
                 line-height: 18px;
                 @include typography('fw', '');
                 opacity: .7;
@@ -243,8 +240,8 @@
                 background: var(--color-active);
                 color: white;
                 padding: 12px 16px;
-                font-size: 14px;
-                line-height: 24px;
+                font-size: 12px;
+                line-height: 20px;
                 transition: all .15s;
                 transform: scaleX(.75);
                 transform-origin: bottom;
@@ -303,7 +300,6 @@
             }
         }
         &.grid {
-            gap: 16px;
             border-bottom: none;
 
             &.padding {
@@ -316,27 +312,6 @@
 
                 &:before {
                     display: none;
-                }
-
-                &.lg {
-                    padding: 24px 32px 24px 44px;
-
-                    .text {
-                        gap: 12px;
-                    }
-
-                    .icon {
-                        font-size: 40px;
-                    }
-                }
-
-                .title {
-                    font-size: 18px;
-                    font-weight: 700;
-                }
-
-                .subtitle {
-                    font-size: 15px;
                 }
             }
         }

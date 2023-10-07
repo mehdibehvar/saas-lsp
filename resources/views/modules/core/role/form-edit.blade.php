@@ -21,8 +21,8 @@
                         @csrf
                         <input type="hidden" name="role_slug" value="education_manager">
                         <div class="card-info grid text-end">
-                            <div class="item lg active w-100">
-                                <i class="icon si-shield-check"></i>
+                            <div class="item active w-100">
+                                <i class="icon md si-shield-check"></i>
                                 <div class="text">
                                     <span class="title">{{ $role->name_fa }}</span>
                                     <span class="subtitle">{{ $role->name_en }}</span>

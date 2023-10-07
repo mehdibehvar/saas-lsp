@@ -15550,11 +15550,11 @@ a.badge-message:hover {
 .card-info .item, .card-info .tab {
   width: fit-content;
   min-width: fit-content;
-  padding: 20px 24px;
+  padding: 16px;
   display: -webkit-inline-flex;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   position: relative;
   height: 100%;
   overflow: hidden;
@@ -15588,21 +15588,16 @@ a.badge-message:hover {
 .card-info .item .icon, .card-info .tab .icon {
   font-size: 24px;
 }
+.card-info .item .icon.md, .card-info .tab .icon.md {
+  font-size: 34px;
+}
 .card-info .item .text, .card-info .tab .text {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   flex-grow: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.card-info .item .text > *, .card-info .tab .text > * {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .card-info .item .title, .card-info .tab .title {
   font-size: 16px;
@@ -15610,7 +15605,7 @@ a.badge-message:hover {
   font-weight: 600;
 }
 .card-info .item .subtitle, .card-info .tab .subtitle {
-  font-size: 14px;
+  font-size: 12px;
   line-height: 18px;
   font-weight: 420;
   opacity: 0.7;
@@ -15629,8 +15624,8 @@ a.badge-message:hover {
   background: var(--color-active);
   color: white;
   padding: 12px 16px;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 12px;
+  line-height: 20px;
   transition: all 0.15s;
   transform: scaleX(0.75);
   transform-origin: bottom;
@@ -15675,7 +15670,6 @@ a.badge-message:hover {
   color: var(--color-active);
 }
 .card-info.grid {
-  gap: 16px;
   border-bottom: none;
 }
 .card-info.grid.padding {
@@ -15687,22 +15681,6 @@ a.badge-message:hover {
 }
 .card-info.grid .item:before {
   display: none;
-}
-.card-info.grid .item.lg {
-  padding: 24px 32px 24px 44px;
-}
-.card-info.grid .item.lg .text {
-  gap: 12px;
-}
-.card-info.grid .item.lg .icon {
-  font-size: 40px;
-}
-.card-info.grid .item .title {
-  font-size: 18px;
-  font-weight: 700;
-}
-.card-info.grid .item .subtitle {
-  font-size: 15px;
 }
 .card-info.header {
   overflow-x: auto;
@@ -20385,23 +20363,13 @@ video {
     font-size: 20px;
   }
   .card-info .item, .card-info .tab {
-    padding: 14px 20px;
-    gap: 8px;
+    padding: 14px;
   }
   .card-info .item .icon, .card-info .tab .icon {
     font-size: 20px;
   }
-  .card-info.grid .item.lg {
-    padding: 20px 24px 20px 32px;
-  }
-  .card-info.grid .item.lg .icon {
+  .card-info .item .icon.md, .card-info .tab .icon.md {
     font-size: 32px;
-  }
-  .card-info.grid .item.lg .text {
-    gap: 4px;
-  }
-  .card-info.grid .item .title {
-    font-size: 16px;
   }
   .card-info.responsive-lg .item .text {
     display: none;
@@ -20658,9 +20626,6 @@ video {
     font-size: 14px;
     line-height: 28px;
   }
-  .card-info .item, .card-info .tab {
-    padding: 14px 16px;
-  }
   .card-enrollment {
     padding: var(--base-gutter);
     gap: var(--base-gutter);
@@ -20845,26 +20810,19 @@ video {
     --base-gutter: var(--base-gutter-sm);
   }
   .card-info .item .text, .card-info .tab .text {
-    gap: 8px;
+    gap: 6px;
+  }
+  .card-info .item .icon.md, .card-info .tab .icon.md {
+    font-size: 24px;
+  }
+  .card-info .item .title, .card-info .tab .title {
+    font-size: 14px;
   }
   .card-info.responsive-sm .item .text {
     display: none;
   }
   .card-info.responsive-sm .item.active .text {
     display: flex;
-  }
-  .card-info.grid .item.lg {
-    padding: 12px 16px 12px 24px;
-  }
-  .card-info.grid .item.lg .icon {
-    font-size: 24px;
-  }
-  .card-info.grid .item.lg .title {
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .card-info.grid .item.lg .subtitle {
-    font-size: 13px;
   }
   .list-row > .content .list-col {
     gap: 0;
