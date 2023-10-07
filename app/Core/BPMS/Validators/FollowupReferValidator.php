@@ -2,7 +2,6 @@
 
 namespace App\Core\BPMS\Validators;
 
-use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\General\Contracts\EntityValidator;

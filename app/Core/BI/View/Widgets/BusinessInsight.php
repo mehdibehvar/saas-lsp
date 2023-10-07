@@ -27,33 +27,33 @@ class BusinessInsight extends Component
         $paymentStats = [
             'paymentsCountToday' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfDay())->count(),
+                ->whereDate('verified_at', '>=', now()->startOfDay())->count(),
             'paymentsAmountToday' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfDay())->sum('amount'),
+                ->whereDate('verified_at', '>=', now()->startOfDay())->sum('amount'),
 
             'paymentsCountYesterday' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
+                ->whereBetween('verified_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
                 ->count(),
             'paymentsAmountYesterday' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
+                ->whereBetween('verified_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
                 ->sum('amount'),
 
             'paymentsCountCurrentMonth' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfMonth())->count(),
+                ->whereDate('verified_at', '>=', now()->startOfMonth())->count(),
             'paymentsAmountCurrentMonth' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfMonth())->sum('amount'),
+                ->whereDate('verified_at', '>=', now()->startOfMonth())->sum('amount'),
 
             'paymentsCountCurrentYear' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfYear())->count(),
+                ->whereDate('verified_at', '>=', now()->startOfYear())->count(),
             'paymentsAmountCurrentYear' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('created_at', '>=', now()->startOfYear())->sum('amount'),
+                ->whereDate('verified_at', '>=', now()->startOfYear())->sum('amount'),
         ];
 
         return WebResponse::view(

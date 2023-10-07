@@ -88,6 +88,7 @@
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
                             productItemType: 1,
+                            per_page: 20,
                         };
                     },
                     processResults: function (data) {
@@ -121,6 +122,7 @@
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
                             productItemType: 1,
+                            per_page: 20,
                         };
                     },
                     processResults: function (data) {
@@ -153,6 +155,7 @@
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
                             productItemType: 1,
+                            per_page: 20,
                         };
                     },
                     processResults: function (data) {

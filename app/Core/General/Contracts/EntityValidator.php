@@ -95,9 +95,9 @@ abstract class EntityValidator
         return $this->requestData;
     }
 
-    public function get(string $key): mixed
+    public function get(string $key, mixed $default = null): mixed
     {
-        return $this->requestData[$key] ?? null;
+        return $this->requestData[$key] ?? $default;
     }
 
     public function only(array $keys): array

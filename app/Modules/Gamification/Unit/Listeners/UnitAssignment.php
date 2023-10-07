@@ -45,11 +45,6 @@ class UnitAssignment implements ShouldQueue
                 continue;
             }
 
-            $positions = $assignmentCondition->unit->access_for['positions'] ?? [];
-            if (!BusinessEventUtil::userPositionIsValid($targetUser, $positions)) {
-                continue;
-            }
-
             if ($this->unitAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $assignmentCondition, $targetUser)) {
                 continue;
             }

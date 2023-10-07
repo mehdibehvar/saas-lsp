@@ -100,10 +100,7 @@ class Topic extends Model implements HasAttachmentContract
 
     public function getUriAttribute()
     {
-        $uri = '';
-        $firstCommunity = $this->community;
-        $uri .= sprintf("/%s/", $firstCommunity?->slug);
-        return $uri . $this->attributes['slug'] . '-' . $this->id;
+        return sprintf("/%s/%s", $this->id, $this->attributes['slug']);
     }
 
     public function creator(): BelongsTo

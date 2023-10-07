@@ -15,6 +15,11 @@ enum StatePosition: string
         return $this == self::Start;
     }
 
+    public function isFinal()
+    {
+        return str_contains($this->value, 'final');
+    }
+
     public function toPersian()
     {
         return match ($this) {

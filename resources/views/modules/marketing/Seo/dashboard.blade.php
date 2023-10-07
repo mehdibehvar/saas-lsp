@@ -16,6 +16,13 @@
                         <span class="title">داشبورد</span>
                     </div>
                 </a>
+                <a href="{{ route('marketing.seo.general') }}"
+                   class="item @if(request()->url() == route('marketing.seo.general')) active @endif">
+                    <i class="icon si-gear"></i>
+                    <div class="text">
+                        <span class="title">عمومی</span>
+                    </div>
+                </a>
                 <a href="{{ route('marketing.seo.cache.setting') }}"
                    class="item @if(request()->url() == route('marketing.seo.cache.setting')) active @endif">
                     <i class="icon si-rocket"></i>
