@@ -4,27 +4,24 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                <div class="col-xl-2 col-lg-3 col-4">
-                    <a href="#" data-jsc="modal#modal-create-user" class="btn-success sm w-100">
-                        <i class="si-pl us-r icon"></i>
-                        افزودن
-                        <span class="d-none d-sm-inline">کاربر جدید</span>
-                    </a>
-                </div>
-                <div class="col-xl-2 col-sm-4 col-6">
-                    <select name="role" id="" class="select2 sm" data-placeholder="نقش کاربری...">
-                        <option></option>
-                        @foreach($roles as $role)
-                            <option value="">{{ $role->name_fa }}</option>
-                        @endforeach
-                    </select>
-                </div>
+                {{--                <div class="col-xl-2 col-sm-4 col-6">--}}
+                {{--                    <select name="role" id="" class="select2 sm" data-placeholder="نقش کاربری...">--}}
+                {{--                        <option></option>--}}
+                {{--                        @foreach($roles as $role)--}}
+                {{--                            <option value="">{{ $role->name_fa }}</option>--}}
+                {{--                        @endforeach--}}
+                {{--                    </select>--}}
+                {{--                </div>--}}
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
                 <div class="col-xl-3 col-sm-4 col-6 me-auto text-start">
+                    <a href="#" data-jsc="modal#modal-create-user" class="btn-circle si-plus-square sm"
+                       data-tooltip="ایجاد کاربر جدید">
+                    </a>
                     <a href="{{ route('core.user.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی کاربران"></a>
                     @if(auth()->user()->hasPosition('platform_owner'))
-                        <a href="{{ route('core.role.list') }}" class="btn-primary sm">نقش‌های کاربری</a>
+                        <a href="{{ route('core.role.list') }}" class="btn-circle si-shield-check sm"
+                           data-tooltip="نقش‌های کاربری"></a>
                     @endif
                 </div>
             </div>
@@ -34,23 +31,19 @@
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
-                                <img class="avatar lg"
-                                     src="{{ !is_null($user->email) ?  \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) : 'https://www.gravatar.com/avatar/03cb9a9e92b27c603bf2f87b5f4a4c66.jpg?s=80&d=mp&r=g' }}"
-                                     alt="{{ $user->real_name }}" data-tooltip="یوز آیدی: {{ $user->id }}">
-                                <div class="list-col">
-                                    <span class="title"
-                                          data-tooltip="یوز آیدی: {{ $user->id }}">{{ $user->real_name }}</span>
-                                    <span class="subtitle"
-                                          data-tooltip="یوز آیدی: {{ $user->id }}">{{ $user->display_name }}</span>
+                                <img class="avatar lg" src="{{ $user?->avatar_url  }}"
+                                     data-tooltip=" آیدی کاربر: {{ $user->id }}">
+                                <div class="list-col md">
+                                    <span class="title">{{ $user?->real_name ?? $user?->display_ame }}
+                                        <small
+                                            class="subtitle me-1">{{ !is_null($user?->mobile) ? to_persian($user->mobile) : ''}}</small>
+                                    </span>
+                                    <small class="subtitle">{{ $user?->email }}</small>
                                 </div>
                                 <div class="separator"></div>
                                 <div class="list-col">
                                     <span class="title">{{ $user->position?->name_fa }}</span>
                                     <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
-                                </div>
-                                <div class="list-col">
-                                    <span class="title">{{ $user->mobile }}</span>
-                                    <small class="subtitle">{{ $user->email }}</small>
                                 </div>
                                 {{--                                <div class="list-col">--}}
                                 {{--                                    <small class="title">seo</small>--}}
@@ -182,7 +175,8 @@
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-sm-7 col-7">
                                     <div class="input">
-                                        <input type="text" name="password" class="ltr" value="{{ $user->password }}">
+                                        <input type="text" name="password" class="ltr"
+                                               value="{{ \Illuminate\Support\Str::random(12) }}">
                                         <label>رمز عبور</label>
                                     </div>
                                 </div>

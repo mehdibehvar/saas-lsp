@@ -5,7 +5,8 @@
                  alt="{{ $enrollment->user?->real_name }}">
             <div class="list-col md">
                 <span class="title">{{ $enrollment->user?->real_name }}
-                    <small class="subtitle">({{ !is_null($enrollment->user?->mobile) ? to_persian($enrollment->user->mobile) : ''}})</small>
+                    <small
+                        class="subtitle me-1">{{ !is_null($enrollment->user?->mobile) ? to_persian($enrollment->user->mobile) : ''}}</small>
                 </span>
                 <small class="subtitle">{{ $enrollment->user?->email }}</small>
             </div>
@@ -20,10 +21,12 @@
             </div>
         </div>
         <label class="ms-4" data-tooltip="فعال/غیرفعال">
-            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange" method="post">
+            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
+                  method="post">
                 @method('put')
                 @csrf
-                <input type="checkbox" class="switch success" name="is_active" @if($enrollment->is_active == 1) checked @endif>
+                <input type="checkbox" class="switch success" name="is_active"
+                       @if($enrollment->is_active == 1) checked @endif>
             </form>
         </label>
         @include('Component::progress-circle', ['percent' => $enrollment->progress_percent])
