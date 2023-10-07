@@ -89,7 +89,7 @@ class Faculty extends Model
         $productIds = Product::query()
             ->where(function ($query) {
                 $query
-                    ->where('teachers->id', $this->user_id)
+                    ->whereJsonContains('teachers', ['id' => $this->user_id])
                     ->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(mentors, "$[0]")) = ?', [$this->user_id]);
             })
             ->pluck('id')
