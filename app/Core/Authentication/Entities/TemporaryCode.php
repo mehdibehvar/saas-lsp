@@ -2,9 +2,9 @@
 
 namespace App\Core\Authentication\Entities;
 
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Database\Factories\TemporaryCodeFactory;
 use App\Core\Authentication\Enums\TemporaryCodeTypes;
-use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

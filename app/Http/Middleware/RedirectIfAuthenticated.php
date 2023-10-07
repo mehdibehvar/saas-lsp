@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\AuthService\AuthStore;
 use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\RedirectResponse;

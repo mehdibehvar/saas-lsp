@@ -2,9 +2,9 @@
 
 namespace App\Core\Authentication\Http\Controllers;
 
-use App\Core\Authentication\Exceptions\AuthExceptions;
-use App\Core\Authentication\Service\AuthManager;
-use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\AuthService\AuthManager;
+use App\Core\Authentication\AuthService\AuthStore;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Utilities\AuthUtility;
 use App\Core\Authentication\Validators\InputValidator;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
@@ -48,16 +48,16 @@ class AuthController
         $data = $validator->only(['input', 'password', 'otp', 'auth_method']);
 
         try {
-            $user = AuthManager::providerSelector($provider)->login($data);
+            $response = AuthManager::providerSelector($provider)->login($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
-        $avatar->setAfterResponse($user);
+        $avatar->setAfterResponse($response->user());
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'token' => $user->getRelation('plainTextToken'),
+                'token' => $response->userToken(),
                 'backUrl' => AuthUtility::getBackUrl($request)
             ]
         );
@@ -79,7 +79,7 @@ class AuthController
         $data = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
 
         try {
-            $user = AuthManager::providerSelector($provider)->register($data);
+            $response = AuthManager::providerSelector($provider)->register($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
@@ -87,7 +87,7 @@ class AuthController
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
             [
-                'token' => $user->getRelation('plainTextToken'),
+                'token' => $response->userToken(),
                 'backUrl' => AuthUtility::getBackUrl($request)
             ]
         );
@@ -105,7 +105,7 @@ class AuthController
         $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
 
         try {
-            $user = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
+            $response = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
@@ -114,8 +114,8 @@ class AuthController
             'با موفقیت وارد شدید.',
             [
                 'backUrl' => AuthUtility::getBackUrl($request),
-                'token' => $user->getRelation('plainTextToken'),
-                'is_user_registered' => $user->getRelation('isUserRegistered'),
+                'token' => $response->userToken(),
+                'is_user_registered' => $response->isRegistered(),
             ]
         );
     }
