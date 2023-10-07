@@ -30,15 +30,20 @@ class UpdateEmployeesPermissions extends Command
 
     public function updatePermissions(&$progressBar)
     {
-        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar){
-            foreach ($employees as $employee)
-            {
+        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar) {
+            foreach ($employees as $employee) {
+                $progressBar->advance();
+
                 $mainPositionRoles = Position::find($employee->position_id)->roles ?? [];
                 $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray() ?? [];
 
-                UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
-
-                $progressBar->advance();
+                if (!empty($mainPositionRoles) and empty($otherPositionsRoles)) {
+                    UserPositionUpdated::dispatch($employee->user_id, $mainPositionRoles);
+                } elseif (empty($mainPositionRoles) and empty($otherPositionsRoles)) {
+                    continue;
+                } elseif (!empty($mainPositionRoles) and !empty($otherPositionsRoles)) {
+                    UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
+                }
             }
         });
     }
