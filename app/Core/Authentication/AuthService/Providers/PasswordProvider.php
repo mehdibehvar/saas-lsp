@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Core\Authentication\Service\Providers;
+namespace App\Core\Authentication\AuthService\Providers;
 
-use App\Core\Authentication\Contracts\AuthProvider;
-use App\Core\Authentication\Exceptions\AuthExceptions;
+use App\Core\Authentication\AuthService\AuthResponse;
+use App\Core\Authentication\AuthService\Contracts\AuthProvider;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Support\Facades\Hash;
@@ -13,7 +14,7 @@ class PasswordProvider extends AuthProvider
     /**
      * @throws AuthExceptions
      */
-    public function login(array $data): User
+    public function login(array $data): AuthResponse
     {
         $user = $this->findUser($data['input']);
         if (!$user) {
@@ -26,32 +27,30 @@ class PasswordProvider extends AuthProvider
         UserService::loginUsingId($user->id, true);
         $this->store->forget();
         $this->store->store($token);
-        $user->setRelation('plainTextToken', $token->plainTextToken);
 
-        return $user;
+        return new AuthResponse($user, $token->plainTextToken);
     }
 
     /**
      * @throws AuthExceptions
      */
-    public function loginOrRegister(array $data): User
+    public function loginOrRegister(array $data): AuthResponse
     {
         $user = $this->findUser($data['mobile'] ?? $data['email']);
+
         if ($user && !Hash::check($data['password'], $user->password)) {
             throw AuthExceptions::mobileOrPasswordIsIncorrect();
         }
-        if (!$user) {
+
+        $isRegistered = !$user;
+        if ($isRegistered) {
             $user = User::new($data);
-            $user->setRelation('isUserRegistered', true);
-        }else {
-            $user->setRelation('isUserRegistered', false);
         }
         $token = $user->createToken(config('sanctum.token_name'));
         UserService::loginUsingId($user->id, true);
         $this->store->forget();
         $this->store->store($token);
-        $user->setRelation('plainTextToken', $token->plainTextToken);
 
-        return $user;
+        return new AuthResponse($user, $token->plainTextToken, $isRegistered);
     }
 }

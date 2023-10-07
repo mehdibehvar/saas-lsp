@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Core\Authentication\Contracts;
+namespace App\Core\Authentication\AuthService\Contracts;
 
-use App\Core\Authentication\Exceptions\AuthExceptions;
-use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\AuthService\AuthResponse;
+use App\Core\Authentication\AuthService\AuthStore;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Exception;
@@ -18,7 +19,7 @@ abstract class AuthProvider
     /**
      * @throws AuthExceptions
      */
-    public function register(array $data): User
+    public function register(array $data): AuthResponse
     {
         try {
             $user = User::new($data);
@@ -26,13 +27,12 @@ abstract class AuthProvider
             $token = $user->createToken(config('sanctum.token_name'));
             UserService::loginUsingId($user->id, true);
             $this->store->store($token);
-            $user->setRelation('plainTextToken', $token->plainTextToken);
         }catch (Exception $e) {
             Log::error($e->getMessage());
             throw AuthExceptions::registeredFailed();
         }
 
-        return $user;
+        return new AuthResponse($user, $token->plainTextToken, true);
     }
 
     public function logout()
@@ -55,11 +55,11 @@ abstract class AuthProvider
     /**
      * @throws AuthExceptions
      */
-    abstract public function login(array $data): User;
+    abstract public function login(array $data): AuthResponse;
 
 
     /**
      * @throws AuthExceptions
      */
-    abstract public function loginOrRegister(array $data): User;
+    abstract public function loginOrRegister(array $data): AuthResponse;
 }

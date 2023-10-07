@@ -2,8 +2,8 @@
 
 namespace App\Core\Authentication\Http\Controllers;
 
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Notifications\VerificationCodeNotification;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\Authentication\Validators\SendVerificationCodeValidator;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Authentication\Exceptions;
+namespace App\Core\Authentication\AuthService\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\TechnicalException;
 
