@@ -30,15 +30,28 @@ class UpdateEmployeesPermissions extends Command
 
     public function updatePermissions(&$progressBar)
     {
-        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar){
-            foreach ($employees as $employee)
-            {
-                $mainPositionRoles = Position::find($employee->position_id)->roles ?? [];
-                $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray() ?? [];
-
-                UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
-
+        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar) {
+            foreach ($employees as $employee) {
                 $progressBar->advance();
+
+                $mainPosition = Position::find($employee->position_id);
+                $mainPositionRoles = $mainPosition ? $mainPosition->roles : [];
+
+                $otherPositions = Position::findMany($employee->other_positions);
+                $otherPositionsRoles = $otherPositions ? $otherPositions->pluck('roles')->toArray() : [];
+
+                // Filter out null values from $otherPositionsRoles
+                $otherPositionsRoles = array_filter($otherPositionsRoles, function ($value) {
+                    return $value !== null;
+                });
+
+                if (!empty($mainPositionRoles) && empty($otherPositionsRoles)) {
+                    UserPositionUpdated::dispatch($employee->user_id, $mainPositionRoles);
+                } elseif (empty($mainPositionRoles) && empty($otherPositionsRoles)) {
+                    continue;
+                } elseif (!empty($mainPositionRoles) && !empty($otherPositionsRoles)) {
+                    UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
+                }
             }
         });
     }
