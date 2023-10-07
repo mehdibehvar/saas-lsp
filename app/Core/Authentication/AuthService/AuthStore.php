@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Authentication\Service;
+namespace App\Core\Authentication\AuthService;
 
 use Illuminate\Support\Facades\App;
 use Laravel\Sanctum\NewAccessToken;

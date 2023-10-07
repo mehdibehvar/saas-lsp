@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Core\Authentication\Service;
+namespace App\Core\Authentication\AuthService;
 
-use App\Core\Authentication\Contracts\AuthProvider;
+use App\Core\Authentication\AuthService\Contracts\AuthProvider;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
+use App\Core\Authentication\AuthService\Providers\OtpProvider;
+use App\Core\Authentication\AuthService\Providers\PasswordProvider;
 use App\Core\Authentication\Enums\AuthProviders;
-use App\Core\Authentication\Exceptions\AuthExceptions;
-use App\Core\Authentication\Service\Providers\OtpProvider;
-use App\Core\Authentication\Service\Providers\PasswordProvider;
 
 class AuthManager
 {
@@ -32,7 +32,7 @@ class AuthManager
     /**
      * @throws AuthExceptions
      */
-    public function loginOrRegister(array $data)
+    public function loginOrRegister(array $data): AuthResponse
     {
         return $this->provider->loginOrRegister($data);
     }
@@ -40,7 +40,7 @@ class AuthManager
     /**
      * @throws AuthExceptions
      */
-    public function register(array $data)
+    public function register(array $data): AuthResponse
     {
         return $this->provider->register($data);
     }
@@ -48,7 +48,7 @@ class AuthManager
     /**
      * @throws AuthExceptions
      */
-    public function login(array $data)
+    public function login(array $data): AuthResponse
     {
         return $this->provider->login($data);
     }

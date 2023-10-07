@@ -6,6 +6,8 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Console\Command;
+use Symfony\Component\Console\Helper\ProgressBar;
+use Symfony\Component\Console\Output\ConsoleOutput;
 
 class UpdateEmployeesPermissions extends Command
 {
@@ -15,21 +17,28 @@ class UpdateEmployeesPermissions extends Command
 
     public function handle()
     {
-        $this->updatePermissions();
+        $this->info("Started updating employees' positions\n");
+        $output = new ConsoleOutput();
+        $progressBar = new ProgressBar($output);
+        $EmployeesCount = Employee::count();
+        $progressBar->start($EmployeesCount);
+        $this->updatePermissions($progressBar);
 
         $this->info("\n");
         $this->info("All employee's permission updated");
     }
 
-    public function updatePermissions()
+    public function updatePermissions(&$progressBar)
     {
-        Employee::query()->orderBy('id')->chunk(100, function ($employees){
+        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar){
             foreach ($employees as $employee)
             {
                 $mainPositionRoles = Position::find($employee->position_id)->roles ?? [];
-                $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray();
+                $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray() ?? [];
 
                 UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
+
+                $progressBar->advance();
             }
         });
     }

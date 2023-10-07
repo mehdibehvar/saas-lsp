@@ -2,9 +2,10 @@
 
 namespace App\Core\Authentication\Http\Controllers;
 
-use App\Core\Authentication\Exceptions\AuthExceptions;
-use App\Core\Authentication\Service\AuthManager;
-use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\AuthService\AuthManager;
+use App\Core\Authentication\AuthService\AuthStore;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
+use App\Core\Authentication\Utilities\AuthUtility;
 use App\Core\Authentication\Validators\InputValidator;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
@@ -14,15 +15,15 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 
 class AuthController
 {
+    public const panelAuthReferer = 'panel_auth_referer';
+    public const panelLogoutReferer = 'logout_referer';
+
     public function screen(Request $request)
     {
-        if (!$request->hasCookie('auth_referer')) {
-            setcookie('auth_referer', $request->header('referer'), time() + 3600, '/', get_cookie_domain(), App::isProduction());
-        }
+        AuthUtility::setReferer($request);
 
         return WebResponse::view('pages.auth.index');
     }
@@ -37,7 +38,7 @@ class AuthController
         return JsonResponse::success('');
     }
 
-    public function login(Request $request)
+    public function login(Request $request, Avatar $avatar)
     {
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
@@ -47,17 +48,18 @@ class AuthController
         $data = $validator->only(['input', 'password', 'otp', 'auth_method']);
 
         try {
-            $user = AuthManager::providerSelector($provider)->login($data);
+            $response = AuthManager::providerSelector($provider)->login($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
-        app(Avatar::class)->get($user);
-        $backUrl = $request->cookie('auth_referer');
-        remove_shared_cookie('auth_referer');
+        $avatar->setAfterResponse($response->user());
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
-            ['token' => $user->getRelation('plainTextToken'), 'backUrl' => $backUrl]
+            [
+                'token' => $response->userToken(),
+                'backUrl' => AuthUtility::getBackUrl($request)
+            ]
         );
     }
 
@@ -77,16 +79,17 @@ class AuthController
         $data = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
 
         try {
-            $user = AuthManager::providerSelector($provider)->register($data);
+            $response = AuthManager::providerSelector($provider)->register($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        remove_shared_cookie('auth_referer');
-
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
-            ['token' => $user->getRelation('plainTextToken')]
+            [
+                'token' => $response->userToken(),
+                'backUrl' => AuthUtility::getBackUrl($request)
+            ]
         );
     }
 
@@ -102,38 +105,35 @@ class AuthController
         $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
 
         try {
-            $user = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
+            $response = AuthManager::providerSelector($data['auth_method'])->loginOrRegister($data);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        $backUrl = $request->cookie('auth_referer');
-        remove_shared_cookie('auth_referer');
-
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'backUrl' => $backUrl,
-                'token' => $user->getRelation('plainTextToken'),
-                'is_user_registered' => $user->getRelation('isUserRegistered'),
+                'backUrl' => AuthUtility::getBackUrl($request),
+                'token' => $response->userToken(),
+                'is_user_registered' => $response->isRegistered(),
             ]
         );
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request, AuthStore $authStore)
     {
-        $backUrl = $request->cookie('logout_referer')
-            ?? (setting('client_url') ?? $request->header('referer'));
-        remove_shared_cookie('logout_referer');
+        $referer = $request->header('referer');
+        $backUrl = $request->cookie(self::panelLogoutReferer)
+            ?? (setting('client_url') ?? $referer);
+        remove_shared_cookie(self::panelLogoutReferer);
 
         if (UserService::userId()) {
             AuthManager::passwordProvider()->logout();
-        }else {
-            \app(AuthStore::class)->forget();
+        } else {
+            $authStore->forget();
         }
 
-        $hostReferer = parse_url($request->header('referer'))['host'] ?? false;
-        if ($hostReferer && $hostReferer == parse_url(site_url(''))['host']) {
+        if (!AuthUtility::isExternal($referer)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 
