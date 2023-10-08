@@ -104,13 +104,11 @@ class ProductController extends Controller
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
-        $teachers = Employee::query()->whereIn('position_id', [
-            1,
-            2,
-            9,
-            11,
-            17
-        ])->get();
+        $teachers = Employee::query()->where(function ($query){
+            $userIds = User::findByPosition([9])?->pluck('id')->toArray();
+            $query->whereIn('user_id', $userIds);
+        })->get();
+
         $communites = Community::all();
 
         return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
