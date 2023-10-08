@@ -6,8 +6,12 @@ use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
+use App\Modules\Support\Http\Resources\TopicResourceCollection;
+use App\Modules\Support\Validators\TopicWithWhiteListValidator;
 use Illuminate\Http\Request;
 
 class TopicRichCollector extends RichCollector
@@ -39,19 +43,34 @@ class TopicRichCollector extends RichCollector
 
     public function find(Request $request, array $data)
     {
-        $topicsFilter = new TopicsFilter();
+        $validator = TopicWithWhiteListValidator::fromRequest(array_merge($request->all(), $data));
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            throw new \InvalidArgumentException($validator->errorsForApi()[0]);
+        }
+
+        $topicsFilter = new TopicsFilter($validator->get('with'));
         $topic = $topicsFilter
-            ->with(($data['with'] ?? []))
             ->cloneQuery()
             ->find($data['id']);
 
         if (!$topic) {
-            return JsonResponse::notFound('');
+            throw new \InvalidArgumentException('تاپیک پیدا نشد');
         }
 
-        $topic->uri = $topic->uri;
+        if (isset($topic->toArray()['replies'])) {
+            $teacher = Position::find(9);
 
-        $this->data['find'] = $topic->toArray();
+            $topic->replies->each(function ($reply) use ($teacher) {
+                $replier = Employee::findByUserAndPosition($reply->replier_id, [$teacher->id]);
+                if (!$replier) {
+                    $reply->from_support = false;
+                } else {
+                    $reply->from_support = true;
+                }
+            });
+        }
+
+        $this->data['find'] = (new TopicResourceCollection($topic))->toArray($request);
     }
 
     public function relatedTopics(Request $request, array $data)

@@ -84,6 +84,13 @@ class Topic extends Model implements HasAttachmentContract
         return TopicFactory::new();
     }
 
+    /*Attributes*/
+    public function getUriAttribute()
+    {
+        return sprintf("/%s/%s", $this->id, $this->attributes['slug']);
+    }
+
+    /*Functions*/
     public function sluggable(): array
     {
         return [
@@ -93,39 +100,30 @@ class Topic extends Model implements HasAttachmentContract
         ];
     }
 
-    public function replies(): HasMany
+    public function resolve($reply): self
     {
-        return $this->hasMany(Reply::class, 'topic_id');
+        if ($this->status->isResolved()) {
+            return $this;
+        }
+
+        $this->status = TopicStatus::RESOLVED;
+        $this->resolved_at = Carbon::now();
+        $this->resolved_by = $reply->replier_id;
+
+        return $this;
     }
 
-    public function getUriAttribute()
+    public function close($user): self
     {
-        return sprintf("/%s/%s", $this->id, $this->attributes['slug']);
-    }
+        if ($this->status->isClosed()) {
+            return $this;
+        }
 
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'creator_id');
-    }
+        $this->status = TopicStatus::CLOSED;
+        $this->closed_by = $user->id;
+        $this->closed_at = Carbon::now();
 
-    public function community(): BelongsTo
-    {
-        return $this->belongsTo(Community::class, 'community_id');
-    }
-
-    public function entity(): MorphTo
-    {
-        return $this->morphTo('entity');
-    }
-
-    public function last_replier(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'last_replied_by');
-    }
-
-    public function resolver(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'resolved_by');
+        return $this;
     }
 
     public function markAsReplied(Reply $reply): self
@@ -162,29 +160,36 @@ class Topic extends Model implements HasAttachmentContract
         return Reply::new($this, $replier, $content, $attachment);
     }
 
-    public function resolve($reply): self
+    /*Scopes*/
+
+    /*Relations*/
+    public function replies(): HasMany
     {
-        if ($this->status->isResolved()) {
-            return $this;
-        }
-
-        $this->status = TopicStatus::RESOLVED;
-        $this->resolved_at = Carbon::now();
-        $this->resolved_by = $reply->replier_id;
-
-        return $this;
+        return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function close($user): self
+    public function creator(): BelongsTo
     {
-        if ($this->status->isClosed()) {
-            return $this;
-        }
+        return $this->belongsTo(User::class, 'creator_id');
+    }
 
-        $this->status = TopicStatus::CLOSED;
-        $this->closed_by = $user->id;
-        $this->closed_at = Carbon::now();
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class, 'community_id');
+    }
 
-        return $this;
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function last_replier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'last_replied_by');
+    }
+
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by');
     }
 }

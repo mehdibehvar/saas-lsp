@@ -15,20 +15,22 @@ class TopicsFilter extends EntityFilter
 
     private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
 
-    public function __construct()
+    private array $defaultWith = ['creator', 'attachments', 'community', 'last_replier', 'resolver'];
+
+    public function __construct(array $with = [])
     {
         $this->query = Topic::query()
             ->withCount('replies')
-            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver']);
+            ->with(($with ?? $this->defaultWith));
     }
 
     public function status($status): self
     {
         $this->query
             ->when($status, function (Builder $query) use ($status) {
-                $query->where('status', (int) $status);
+                $query->where('status', (int)$status);
             })
-            ->when(! $status, function (Builder $query) {
+            ->when(!$status, function (Builder $query) {
                 $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED, TopicStatus::RESOLVED, TopicStatus::CLOSED]);
             });
 

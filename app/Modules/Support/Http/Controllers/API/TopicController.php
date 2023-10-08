@@ -53,18 +53,11 @@ class TopicController extends Controller
 
     public function find(Request $request, $id)
     {
-        $topicsFilter = new TopicsFilter();
-        $topic = $topicsFilter
-            ->cloneQuery()
-            ->find($id);
+        $this->topicRichCollector->find($request, [
+            'id' => $id,
+        ]);
 
-        if (!$topic) {
-            return JsonResponse::notFound('');
-        }
-
-        $topic->uri = $topic->uri;
-
-        return JsonResponse::success('', $topic->toArray());
+        return JsonResponse::success('', $this->topicRichCollector->result('find'));
     }
 
     public function relatedTopics(Request $request, Topic $topic)
