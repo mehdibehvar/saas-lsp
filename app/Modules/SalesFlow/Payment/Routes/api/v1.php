@@ -17,4 +17,7 @@ Route::prefix('payment')
         Route::post('response/{payment}', [PaymentController::class, 'payResponse'])
             ->can('responsePay', Gateway::class.',payment')
             ->name('response');
+
+        Route::get('{payment}', [PaymentController::class, 'check'])
+            ->name('check');
     });
