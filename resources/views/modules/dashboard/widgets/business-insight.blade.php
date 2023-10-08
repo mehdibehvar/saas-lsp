@@ -7,7 +7,7 @@
                 <div class="text">
                     <span class="title fa-number">امروز، {{ nice_date(now(), 'l %d %B') }}</span>
                     <div class="subtitle">
-                        <span class="fa-number">{{ $userStats['usersCountRegisteredYesterday'] }} کاربر</span>،
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>،
                         <span class="fa-number"> {{ $paymentStats['paymentsCountToday'] }} خرید</span>،
                         <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountToday']) }}</span>
                     </div>
@@ -21,9 +21,9 @@
                 <div class="text">
                     <span class="title fa-number">دیروز، {{ nice_date(now()->subDay(), 'l %d %B') }}</span>
                     <div class="subtitle">
-                        <span class="fa-number">{{ $userStats['usersCountRegisteredToday'] }} کاربر</span>،
-                        <span class="fa-number"> {{ $paymentStats['paymentsCountToday'] }} خرید</span>،
-                        <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountToday']) }}</span>
+                        <span class="fa-number">{{ $userStats['usersCountRegisteredYesterday'] }} کاربر</span>،
+                        <span class="fa-number"> {{ $paymentStats['paymentsCountYesterday'] }} خرید</span>،
+                        <span class="fa-number">{{ nice_price($paymentStats['paymentsAmountYesterday']) }}</span>
                     </div>
                 </div>
             </div>
