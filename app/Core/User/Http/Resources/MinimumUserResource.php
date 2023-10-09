@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Core\User\Http\Resources;
+
+use App\Core\User\Entities\User;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @property User $resource
+ */
+class MinimumUserResource extends JsonResource
+{
+    public function toArray($request)
+    {
+        return [
+            'avatar_url' => $this->resource->avatar_url,
+            'display_name' => $this->resource->display_name,
+            'real_name' => $this->resource->real_name,
+        ];
+    }
+}

@@ -16,5 +16,6 @@ class GloballySearchController
             return JsonResponse::unprocessableEntity('نتیجه ای یافت نشد!');
         }
 
+
     }
 }
