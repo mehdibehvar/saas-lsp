@@ -86,7 +86,8 @@ class Post extends Model
     /*Relations*/
     public function terms(): MorphToMany
     {
-        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+        return $this->morphToMany(Term::class, 'entity', 'termmables')
+            ->withPivot(['is_main', 'term_type']);
     }
 
     public function categories(): MorphToMany
