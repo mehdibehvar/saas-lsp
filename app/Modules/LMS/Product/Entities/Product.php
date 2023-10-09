@@ -7,7 +7,9 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
@@ -876,5 +878,10 @@ class Product extends Model
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('is_demo', true)
             ->whereNotNull('published_at');
+    }
+
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class);
     }
 }

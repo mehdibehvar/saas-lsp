@@ -13,12 +13,12 @@ class FacultyController
     {
         $userAsFacultyMember = $user->faculty;
 
-        if(!$userAsFacultyMember){
+        if (!$userAsFacultyMember) {
             return JsonResponse::notFound('کاربر پیدا نشد');
         }
 
-        $products = $userAsFacultyMember->products(['publishedDemoItems']);
+        $products = $userAsFacultyMember->products(['publishedDemoItems', 'community']);
         $resume = $user->resume;
-        return new FacultyMemberResourceCollection($userAsFacultyMember, $products, $resume);
+        return JsonResponse::success('', (new FacultyMemberResourceCollection($userAsFacultyMember, $products, $resume))->toArray($request));
     }
 }

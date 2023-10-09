@@ -8,7 +8,8 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
 {
     public function toArray($request)
     {
-        return [
+        $product = $this->resource->toArray();
+        $data = [
             'id' => $this->id,
             'type' => $this->type,
             'type_in_persian' => $this->type?->toPersian(),
@@ -55,8 +56,17 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
             'terms' => $this->terms,
             'screen_url' => $this->screen_url,
             'chapters_url' => $this->chapters_url,
+            'color' => $this->color ,
+            'icon_multi_color' => $this->icon_multi_color,
+            'icon_single_color' => $this->icon_single_color,
             'published_demo_items' => ProductItemResourceCollection::collection($this->publishedDemoItems),
         ];
+
+        if(isset($product['community'])){
+            $data['community'] = $product['community'];
+        }
+
+        return $data;
     }
 
 }

@@ -33,9 +33,24 @@ class FacultyMemberResourceCollection extends JsonResource
 
         if ($this->products) {
             $data['products'] = ProductsWithDemoItemResourceCollection::collection($this->products);
+            $data['products_total_duration'] = $this->getTotalOfAllProductAttachmentDuration();
         }
 
-
         return $data;
+    }
+
+
+    private function getTotalOfAllProductAttachmentDuration(): int
+    {
+        $totalAttachmentDurations = 0;
+        if (!$this->products) {
+            return $totalAttachmentDurations;
+        }
+
+        foreach ($this->products as $product) {
+            $totalAttachmentDurations += $product->total_attachments_durations;
+        }
+
+        return $totalAttachmentDurations;
     }
 }
