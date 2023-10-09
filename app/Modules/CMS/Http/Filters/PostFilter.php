@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 
+/**
+ * @property Post|Builder $query
+ */
 class PostFilter extends EntityFilter
 {
     public function __construct()
@@ -17,13 +20,7 @@ class PostFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('note', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%")
-                ->orWhere('meta', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }

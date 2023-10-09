@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -53,11 +54,13 @@ use Cviebrock\EloquentSluggable\Sluggable;
  * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property Reply[]|HasMany $replies
- * @property User $creator
- * @property Community $community
- * @property User|null $latestReplier
- * @property Model $entity
+ * @property-read Reply[]|HasMany $replies
+ * @property-read User $creator
+ * @property-read Community $community
+ * @property-read User|null $latestReplier
+ * @property-read Model $entity
+ *
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Topic extends Model implements HasAttachmentContract
 {
@@ -186,5 +189,17 @@ class Topic extends Model implements HasAttachmentContract
         $this->closed_at = Carbon::now();
 
         return $this;
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
+            $query
+                ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                    $query->where('id', '=', $searchKey);
+                })
+                ->orWhere('title', 'LIKE', "%$searchKey%")
+                ->orWhere('content', 'LIKE', "%$searchKey%");
+        });
     }
 }

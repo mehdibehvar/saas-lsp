@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Builder;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
 
+/**
+ * @property Topic|Builder $query
+*/
 class TopicsFilter extends EntityFilter
 {
     # status asc ||| (case when status = 1 then ~0 else 2 end) desc , updated_at desc
@@ -37,12 +40,7 @@ class TopicsFilter extends EntityFilter
 
     public function search($searchKey): self
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', '=', $searchKey)
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }
