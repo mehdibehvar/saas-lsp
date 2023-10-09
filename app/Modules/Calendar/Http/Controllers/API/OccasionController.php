@@ -4,21 +4,11 @@ namespace App\Modules\Calendar\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Calendar\Http\Filters\OccasionFilter;
 use App\Modules\Calendar\Http\Resources\Api\V1\OccasionResource;
 use App\Modules\Calendar\Validators\API\V1\CreateOrUpdateOccasionValidator;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostResource;
-use App\Modules\CMS\Validators\SignalValidator;
-use App\Modules\Shop\Enums\ProductStatus;
-use App\Modules\Shop\Http\Filters\ProductFilter;
-use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class OccasionController extends Controller
 {

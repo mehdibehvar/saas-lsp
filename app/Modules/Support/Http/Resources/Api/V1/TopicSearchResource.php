@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Modules\Support\Http\Resources;
+namespace App\Modules\Support\Http\Resources\Api\V1;
 
-use App\Core\User\Http\Resources\MinimumUserResource;
+use App\Core\User\Http\Resources\Api\V1\MinimumUserResource;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Http\Resources\Json\JsonResource;
 

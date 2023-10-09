@@ -3,9 +3,9 @@
 namespace App\Core\General\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\CMS\Http\Resources\PostSearchResource;
+use App\Modules\CMS\Http\Resources\API\V1\PostSearchResource;
 use App\Modules\CMS\Services\PostSearchService;
-use App\Modules\Support\Http\Resources\TopicSearchResource;
+use App\Modules\Support\Http\Resources\Api\V1\TopicSearchResource;
 use App\Modules\Support\Services\TopicSearchService;
 use Illuminate\Http\Request;
 

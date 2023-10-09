@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\User\Http\Resources;
+namespace App\Core\User\Http\Resources\Api\V1;
 
 use App\Core\User\Entities\User;
 use Illuminate\Http\Resources\Json\JsonResource;

@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Modules\Support\Http\Resources;
+namespace App\Modules\Support\Http\Resources\Api\V1;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Http\Request;
 
 class TopicListCollection extends JsonResource
 {
