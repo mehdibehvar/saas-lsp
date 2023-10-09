@@ -178,7 +178,7 @@ class ProductController extends Controller
 
 
         $chapters = ProductItem::query()
-            ->with(['publishedChildren'])
+            ->with(['publishedChildren.enrollmentLog'])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
