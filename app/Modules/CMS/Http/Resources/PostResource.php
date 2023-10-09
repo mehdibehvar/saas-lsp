@@ -5,7 +5,7 @@ namespace App\Modules\CMS\Http\Resources;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\User\Facades\UserService;
-use App\Modules\CMS\Entities\Post;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PostResource extends JsonResource
@@ -13,7 +13,7 @@ class PostResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request
+     * @param Request $request
      * @return array
      */
     public function toArray($request)
@@ -22,7 +22,7 @@ class PostResource extends JsonResource
             $this->resource->toArray(),
             [
                 'content' => is_null($this->content) ? '' : do_shortcode($this->content),
-                'mainCategory' => $this->mainCategory,
+                'mainCategory' => $this->mainCategories()->first(),
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->where('status', CommentStatus::Approved->value)->count(),
                 'comments' => $this->commentsWithChildren,

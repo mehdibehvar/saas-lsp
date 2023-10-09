@@ -7,6 +7,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
@@ -86,6 +87,16 @@ class Post extends Model
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+    }
+
+    public function categories(): MorphToMany
+    {
+        return $this->terms()->where('type', '=', TermType::Category);
+    }
+
+    public function mainCategories(): MorphToMany
+    {
+        return $this->categories()->wherePivot('is_main', '=', true);
     }
 
     public function comments(): MorphMany
