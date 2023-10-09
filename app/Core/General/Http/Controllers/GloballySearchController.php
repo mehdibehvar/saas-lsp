@@ -5,6 +5,8 @@ namespace App\Core\General\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\CMS\Http\Resources\API\V1\PostSearchResource;
 use App\Modules\CMS\Services\PostSearchService;
+use App\Modules\LMS\Product\Http\Resources\API\V1\ProductSearchResource;
+use App\Modules\LMS\Product\Services\ProductGlobalSearchService;
 use App\Modules\Support\Http\Resources\Api\V1\TopicSearchResource;
 use App\Modules\Support\Services\TopicSearchService;
 use Illuminate\Http\Request;
@@ -29,9 +31,14 @@ class GloballySearchController
             ->search($searchKey, self::itemsPerPage, $page);
         $posts = PostSearchResource::collection($posts)->response()->getData();
 
+        $courses = (new ProductGlobalSearchService)
+            ->search($searchKey, self::itemsPerPage, $page);
+        $courses = ProductSearchResource::collection($courses)->response()->getData();
+
         return JsonResponse::success('', [
             'topics' => $topics,
             'posts' => $posts,
+            'courses' => $courses,
         ]);
     }
 }
