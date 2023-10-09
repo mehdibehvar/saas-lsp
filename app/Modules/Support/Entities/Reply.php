@@ -3,8 +3,6 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
-use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
