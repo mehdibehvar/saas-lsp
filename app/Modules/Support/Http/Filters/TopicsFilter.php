@@ -12,8 +12,6 @@ use App\Modules\Support\Enums\TopicStatus;
 */
 class TopicsFilter extends EntityFilter
 {
-    private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
-
     public function __construct()
     {
         $this->query = Topic::query();
@@ -58,13 +56,6 @@ class TopicsFilter extends EntityFilter
         $this->query->where(function (Builder $query) use ($user) {
             $query->where('creator_id', '=', $user->id);
         });
-
-        return $this;
-    }
-
-    public function orderByTeam(): self
-    {
-        $this->query->orderByRaw(self::RAW_ORDERBY_TEAM);
 
         return $this;
     }

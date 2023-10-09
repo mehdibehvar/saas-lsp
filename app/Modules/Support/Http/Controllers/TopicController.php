@@ -32,8 +32,7 @@ class TopicController
             ->withCount('replies')
             ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->status($request->get('status'))
-            ->search($request->get('s'))
-            ->orderByTeam();
+            ->search($request->get('s'));
 
         if ($request->get('me') == 1) {
             $topics = $topics->creator($user);
