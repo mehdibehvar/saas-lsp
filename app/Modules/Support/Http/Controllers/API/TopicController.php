@@ -3,11 +3,8 @@
 namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Services\TopicRichCollector;
 use Illuminate\Http\Request;
 
@@ -27,67 +24,48 @@ class TopicController extends Controller
 
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $this->topicRichCollector->list($request, [
+            's' => $request->get('s'),
+            'entity_type' => $request->get('entity_type'),
+            'entity_id' => $request->get('entity_id'),
+            'user_id' => $request->get('user_id'),
+            'status' => $request->get('status'),
+            'mine' => $request->get('mine'),
+            'filter' => $request->get('filter'),
+            'per_page' => $request->get('per_page'),
+        ]);
 
-        $topicsFilter = new TopicsFilter();
-        $topics = $topicsFilter
-            ->search($request->get('s'))
-            ->entityItem($request->get('entity_type'), $request->get('entity_id'))
-            ->creator(User::find($request->get('user_id')))
-            ->orderBy('created_at', 'DESC')
-            ->status($request->get('status'));
-
-        if ($request->get('mine')) {
-            $topics = $topics->creator($user);
-        }
-
-        $filters = json_decode($request->get('filter') ?? '', true) ?? [];
-        $topics = $topics->paginate(((int)$request->get('per_page')) ?? config('pagination.default_per_page'), ['*'], 'page', ($filters['page'] ?? null));
-
-        $topics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
-
-        return JsonResponse::success('', $topics->toArray());
+        return JsonResponse::success('', $this->topicRichCollector->result('list'));
     }
 
     public function find(Request $request, $id)
     {
-        $this->topicRichCollector->find($request, [
-            'id' => $id,
-        ]);
+        try {
+            $this->topicRichCollector->find($request, [
+                'id' => $id,
+            ]);
+        } catch (\InvalidArgumentException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
 
         return JsonResponse::success('', $this->topicRichCollector->result('find'));
     }
 
     public function relatedTopics(Request $request, Topic $topic)
     {
-        $relatedTopics = Topic::query()
-            ->where('community_id', $topic->community_id)
-            ->where('id', '!=', $topic->id)
-            ->take(5)->get();
+        $this->topicRichCollector->relatedTopics($request, [
+            'topic_id' => $topic->id,
+        ]);
 
-        $relatedTopics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
-
-        return JsonResponse::success('', $relatedTopics->toArray());
+        return JsonResponse::success('', $this->topicRichCollector->result('related_topics'));
     }
 
     public function participants(Request $request, Topic $topic)
     {
-        $participants = $topic
-            ->replies()
-            ->pluck('replier_id')
-            ->unique()
-            ->toArray();
+        $this->topicRichCollector->participants($request, [
+            'topic_id' => $topic->id
+        ]);
 
-        if (!in_array($topic->creator_id, $participants)) {
-            $participants[] = $topic->creator_id;
-        }
-
-        $participants = User::findMany($participants)->toArray();
-
-        return JsonResponse::success('', $participants);
+        return JsonResponse::success('', $this->topicRichCollector->result('participants'));
     }
 }

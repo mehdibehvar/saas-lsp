@@ -17,7 +17,7 @@ class TopicsFilter extends EntityFilter
 
     private array $defaultWith = ['creator', 'attachments', 'community', 'last_replier', 'resolver'];
 
-    public function __construct(array $with = [])
+    public function __construct(array $with = null)
     {
         $this->query = Topic::query()
             ->withCount('replies')

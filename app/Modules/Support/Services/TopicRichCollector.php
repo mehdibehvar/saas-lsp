@@ -3,11 +3,9 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Http\Resources\TopicResourceCollection;
@@ -25,18 +23,17 @@ class TopicRichCollector extends RichCollector
             ->search(($data['s'] ?? null))
             ->entityItem(($data['entity_type'] ?? null), ($data['entity_id'] ?? null))
             ->creator((isset($data['user_id']) ? User::find($data['user_id']) : null))
+            ->orderBy('created_at', 'DESC')
             ->status(($data['status'] ?? null));
 
         if (isset($data['mine'])) {
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->paginate(((int)$data['per_page']) ?? config('pagination.default_per_page'));
+        $filters = json_decode($data['filter'] ?? '', true) ?? [];
+        $topics = $topics->paginate(((int)$data['per_page']) ?? config('pagination.default_per_page'), ['*'], 'page', ($filters['page'] ?? null));
 
-
-        $topics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
+        TopicResourceCollection::collection($topics);
 
         $this->data['list'] = $topics->toArray();
     }
@@ -58,10 +55,10 @@ class TopicRichCollector extends RichCollector
         }
 
         if (isset($topic->toArray()['replies'])) {
-            $teacher = Position::find(9);
+            $positionsIds = config('hr.allowed_positions_for_from_support');
 
-            $topic->replies->each(function ($reply) use ($teacher) {
-                $replier = Employee::findByUserAndPosition($reply->replier_id, [$teacher->id]);
+            $topic->replies->each(function ($reply) use ($positionsIds) {
+                $replier = Employee::findByUserAndPosition($reply->replier_id, $positionsIds);
                 if (!$replier) {
                     $reply->from_support = false;
                 } else {
@@ -83,25 +80,22 @@ class TopicRichCollector extends RichCollector
             ->take(5)
             ->get();
 
-        $relatedTopics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
-
-        $this->data['related_topics'] = $relatedTopics->toArray();
+        $this->data['related_topics'] = TopicResourceCollection::collection($relatedTopics)->toArray($request);
     }
 
     public function participants(Request $request, array $data)
     {
-        $data['topic'] = $this->findTopic($data);
+        /*** @var Topic $topic ***/
+        $topic = $this->findTopic($data);
 
-        $participants = $data['topic']
+        $participants = $topic
             ->replies()
             ->pluck('replier_id')
             ->unique()
             ->toArray();
 
-        if (!in_array($data['topic']->creator_id, $participants)) {
-            $participants[] = $data['topic']->creator_id;
+        if (!in_array($topic->creator_id, $participants)) {
+            $participants[] = $topic->creator_id;
         }
 
         $participants = User::findMany($participants)->toArray();
