@@ -24,7 +24,7 @@ class TopicSearchResource extends JsonResource
             'last_replied_at' => $this->resource->last_replied_at,
             'creator' => MinimumUserResource::make($this->resource->creator),
             'resolver' => MinimumUserResource::make($this->resource->resolver),
-            'last_replier' => MinimumUserResource::make($this->resource->latestReplier),
+            'last_replier' => MinimumUserResource::make($this->resource->last_replier),
             'community' => CommunityResource::make($this->resource->community),
         ];
     }
@@ -32,7 +32,7 @@ class TopicSearchResource extends JsonResource
     public function with($request)
     {
         return [
-            'success' => 200
+            'success' => true
         ];
     }
 }

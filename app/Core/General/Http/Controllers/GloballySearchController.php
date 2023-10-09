@@ -3,6 +3,8 @@
 namespace App\Core\General\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\Support\Http\Resources\TopicSearchResource;
+use App\Modules\Support\Services\TopicSearchService;
 use Illuminate\Http\Request;
 
 class GloballySearchController
@@ -12,10 +14,17 @@ class GloballySearchController
     public function search(Request $request)
     {
         $searchKey = $request->get('s');
+        $page = $request->get('page', 1);
         if (empty($searchKey)) {
             return JsonResponse::unprocessableEntity('نتیجه ای یافت نشد!');
         }
 
+        $topics = (new TopicSearchService)
+            ->search($searchKey, self::itemsPerPage, $page);
+        $topics = TopicSearchResource::collection($topics)->response()->getData();
 
+        return JsonResponse::success('', [
+            'topics' => $topics,
+        ]);
     }
 }
