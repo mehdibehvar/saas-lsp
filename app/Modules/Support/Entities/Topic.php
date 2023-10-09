@@ -193,7 +193,7 @@ class Topic extends Model implements HasAttachmentContract
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
-        if ($searchKey) {
+        if (!$searchKey) {
             return $query;
         }
 
