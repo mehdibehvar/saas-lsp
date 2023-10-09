@@ -195,13 +195,15 @@ class Topic extends Model implements HasAttachmentContract
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
-        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
-            $query
-                ->when(!$inClient, function (Builder $query) use ($searchKey) {
-                    $query->where('id', '=', $searchKey);
-                })
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%");
-        });
+        if (!$searchKey) {
+            return $query;
+        }
+
+        return $query
+            ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey);
+            })
+            ->orWhere('title', 'LIKE', "%$searchKey%")
+            ->orWhere('content', 'LIKE', "%$searchKey%");
     }
 }
