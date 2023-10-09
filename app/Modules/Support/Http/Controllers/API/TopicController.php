@@ -31,6 +31,8 @@ class TopicController extends Controller
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->search($request->get('s'))
             ->entityItem($request->get('entity_type'), $request->get('entity_id'))
             ->creator(User::find($request->get('user_id')))
@@ -55,6 +57,8 @@ class TopicController extends Controller
     {
         $topicsFilter = new TopicsFilter();
         $topic = $topicsFilter
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->cloneQuery()
             ->find($id);
 

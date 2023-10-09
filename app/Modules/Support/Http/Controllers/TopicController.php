@@ -29,6 +29,8 @@ class TopicController
     {
         $user = UserService::user();
         $topics = (new TopicsFilter)
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->status($request->get('status'))
             ->search($request->get('s'))
             ->orderByTeam();

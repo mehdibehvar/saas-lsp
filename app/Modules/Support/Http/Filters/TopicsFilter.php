@@ -12,17 +12,11 @@ use App\Modules\Support\Enums\TopicStatus;
 */
 class TopicsFilter extends EntityFilter
 {
-    # status asc ||| (case when status = 1 then ~0 else 2 end) desc , updated_at desc
-    # 'status asc, LEAST(opened_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC'
-    private const RAW_ORDERBY_STUDENTS = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
-
     private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
 
     public function __construct()
     {
-        $this->query = Topic::query()
-            ->withCount('replies')
-            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver']);
+        $this->query = Topic::query();
     }
 
     public function status($status): self
@@ -55,36 +49,13 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-    // TODO: filter for subscriber user.
     public function creator($user): self
     {
-        //TODO: Replace it with when
         if (is_null($user) or empty($user)) {
             return $this;
         }
-        /*if ($createdByMe || $user->just_a_subscriber()) {
-            $this->query->where('creator_id', $user->id);
-
-            return $this;
-        }*/
-
-        /*$mentorProductId = Mentor::query()
-            ->select('entity_id')
-            // TODO: ->where('model_type', '=', Item::class)
-            ->where('user_id', $user->ID);*/
 
         $this->query->where(function (Builder $query) use ($user) {
-            /*if (is_null($productId)) {
-                $productIds = [];
-                $productIds = Product::query()
-                    ->select('id')
-                    ->where('teacher_id', $user->ID)
-                    ->orWhere('teacher2_id', $user->ID)
-                    ->orWhere('teacher3_id', $user->ID);
-                return $query;
-            } else {
-                $query->where('product_id', $productId);
-            }*/
             $query->where('creator_id', '=', $user->id);
         });
 
@@ -94,13 +65,6 @@ class TopicsFilter extends EntityFilter
     public function orderByTeam(): self
     {
         $this->query->orderByRaw(self::RAW_ORDERBY_TEAM);
-
-        return $this;
-    }
-
-    public function orderByStudents(): self
-    {
-        $this->query->orderByRaw(self::RAW_ORDERBY_STUDENTS);
 
         return $this;
     }
