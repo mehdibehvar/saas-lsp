@@ -202,6 +202,6 @@ class Topic extends Model implements HasAttachmentContract
                 $query->where('id', '=', $searchKey);
             })
             ->orWhere('title', 'LIKE', "%$searchKey%")
-            ->orWhere('content', 'LIKE', "%$searchKey%");;
+            ->orWhere('content', 'LIKE', "%$searchKey%");
     }
 }
