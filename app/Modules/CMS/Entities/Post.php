@@ -7,12 +7,14 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
 use App\Modules\HR\Shared\Entities\Employee;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -23,6 +25,9 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Post extends Model
 {
     use HasFactory, SoftDeletes, HasAttachment;
@@ -82,6 +87,16 @@ class Post extends Model
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+    }
+
+    public function categories(): MorphToMany
+    {
+        return $this->terms()->where('type', '=', TermType::Category);
+    }
+
+    public function mainCategories(): MorphToMany
+    {
+        return $this->categories()->wherePivot('is_main', '=', true);
     }
 
     public function comments(): MorphMany
@@ -229,5 +244,20 @@ class Post extends Model
     public function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
+            $query
+                ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                    $query->where('id', '=', $searchKey);
+                })
+                ->orWhere('title', 'LIKE', "%$searchKey%")
+                ->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhere('note', 'LIKE', "%$searchKey%")
+                ->orWhere('content', 'LIKE', "%$searchKey%")
+                ->orWhere('meta', 'LIKE', "%$searchKey%");
+        });
     }
 }

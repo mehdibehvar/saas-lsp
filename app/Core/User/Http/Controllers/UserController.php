@@ -43,7 +43,7 @@ class UserController extends Controller
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
 
         $users = $usersFilter
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->role($request->get('role'))
             ->search($request->get('s'))
             ->paginate($paginatePerPage);

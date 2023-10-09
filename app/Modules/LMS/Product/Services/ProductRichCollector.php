@@ -264,6 +264,8 @@ class ProductRichCollector
     {
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->search(($data['s'] ?? null))
             ->entityItem($data['entity_type'], $data['entity_id'])
             ->paginate($data['per_page'] ?? config('pagination.default_per_page'));

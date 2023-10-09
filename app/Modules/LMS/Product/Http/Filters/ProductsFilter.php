@@ -5,9 +5,13 @@ namespace App\Modules\LMS\Product\Http\Filters;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\Term\Entities\Term;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use function PHPUnit\Framework\exactly;
 
+/**
+ * @property Product|Builder $query
+ */
 class ProductsFilter extends EntityFilter
 {
     public function __construct()
@@ -17,18 +21,7 @@ class ProductsFilter extends EntityFilter
 
     public function search(?string $keyword): self
     {
-        if (!$keyword) {
-            return $this;
-        }
-
-        $this->query
-            ->orWhere('id', 'like', "%$keyword%")
-            ->orWhere('slug', 'like', "%$keyword%")
-            ->orWhere('title', 'like', "%$keyword%")
-            ->orWhere('supertype', $keyword)
-            ->orWhere('stream_service', 'like', "%$keyword%")
-            ->orWhere('price', 'like', "%$keyword%")
-            ->orWhere('age_range', 'like', "%$keyword%");
+        $this->query->search($keyword);
 
         return $this;
     }

@@ -29,7 +29,7 @@ class WorkflowController
                 $query->withCount('tasks');
             }, 'variables', 'manager'])
             ->search($request->get('s'))
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->paginate(config('pagination.default_per_page'));
 
         return WebResponse::view(

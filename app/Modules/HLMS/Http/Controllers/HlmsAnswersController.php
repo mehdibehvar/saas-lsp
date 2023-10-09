@@ -18,7 +18,7 @@ class HlmsAnswersController
             ->question($request->get('question'))
             ->subscriber($request->get('subscriber'))
             ->questionType($types)
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         $courses = Course::getForSelect();

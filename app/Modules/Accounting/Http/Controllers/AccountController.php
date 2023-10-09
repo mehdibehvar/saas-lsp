@@ -27,7 +27,7 @@ class AccountController
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->bedOrBes($request->get('bedOrBes'))
-            ->orderBy('code', 'asc')
+            ->orderBy('code')
             ->get();
         $accountCodes = AccountingAccount::query()
             ->select('parent_id', 'code')->get();
