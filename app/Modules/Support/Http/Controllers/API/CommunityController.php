@@ -51,7 +51,7 @@ class CommunityController extends Controller
 
         $community = Community::query()
             ->withCount('topics')
-            ->with(['children'])
+            ->with(['children', 'parent', 'parent.parent'])
             ->where('id', $id)
             ->orWhere('slug', $id)
             ->first();

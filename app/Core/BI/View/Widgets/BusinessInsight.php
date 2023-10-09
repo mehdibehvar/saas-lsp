@@ -19,9 +19,9 @@ class BusinessInsight extends Component
                 ->whereBetween('created_at', [now()->subDay()->startOfDay(), now()->subDay()->endOfDay()])
                 ->count(),
             'usersCountRegisteredCurrentMonth' => User::query()
-                ->whereDate('created_at', '>=', now()->startOfMonth())->count(),
+                ->whereDate('created_at', '>=', verta()->startMonth()->toCarbon())->count(),
             'usersCountRegisteredCurrentYear' => User::query()
-                ->whereDate('created_at', '>=', now()->startOfYear())->count(),
+                ->whereDate('created_at', '>=', verta()->startYear()->toCarbon())->count(),
         ];
 
         $paymentStats = [
@@ -43,17 +43,17 @@ class BusinessInsight extends Component
 
             'paymentsCountCurrentMonth' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('verified_at', '>=', now()->startOfMonth())->count(),
+                ->whereDate('verified_at', '>=', verta()->startMonth()->toCarbon())->count(),
             'paymentsAmountCurrentMonth' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('verified_at', '>=', now()->startOfMonth())->sum('amount'),
+                ->whereDate('verified_at', '>=', verta()->startMonth()->toCarbon())->sum('amount'),
 
             'paymentsCountCurrentYear' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('verified_at', '>=', now()->startOfYear())->count(),
+                ->whereDate('verified_at', '>=', verta()->startYear()->toCarbon())->count(),
             'paymentsAmountCurrentYear' => Payment::query()
                 ->where('status', '=', PaymentStatus::PAID->value)
-                ->whereDate('verified_at', '>=', now()->startOfYear())->sum('amount'),
+                ->whereDate('verified_at', '>=', verta()->startYear()->toCarbon())->sum('amount'),
         ];
 
         return WebResponse::view(
