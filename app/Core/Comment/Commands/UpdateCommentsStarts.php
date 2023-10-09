@@ -40,7 +40,7 @@ class UpdateCommentsStarts extends Command
             ->where('comment_type', '!=', 'item-comment')
             ->orderBy('comment_ID')
             ->chunk(100, function ($comments) use ($progressBar) {
-                foreach ($comments as $comment){
+                foreach ($comments as $comment) {
                     $this->updateCommentStar($comment);
 
                     $progressBar->advance();
@@ -59,6 +59,10 @@ class UpdateCommentsStarts extends Command
 
         $comment = Comment::query()->find($comment->comment_ID);
         if (!$comment) {
+            return;
+        }
+
+        if ($commentStar == 0) {
             return;
         }
 

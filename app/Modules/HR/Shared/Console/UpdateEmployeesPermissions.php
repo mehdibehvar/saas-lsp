@@ -34,14 +34,22 @@ class UpdateEmployeesPermissions extends Command
             foreach ($employees as $employee) {
                 $progressBar->advance();
 
-                $mainPositionRoles = Position::find($employee->position_id)->roles ?? [];
-                $otherPositionsRoles = Position::findMany($employee->other_positions)->pluck('roles')->toArray() ?? [];
+                $mainPosition = Position::find($employee->position_id);
+                $mainPositionRoles = $mainPosition ? $mainPosition->roles : [];
 
-                if (!empty($mainPositionRoles) and empty($otherPositionsRoles)) {
+                $otherPositions = Position::findMany($employee->other_positions);
+                $otherPositionsRoles = $otherPositions ? $otherPositions->pluck('roles')->toArray() : [];
+
+                // Filter out null values from $otherPositionsRoles
+                $otherPositionsRoles = array_filter($otherPositionsRoles, function ($value) {
+                    return $value !== null;
+                });
+
+                if (!empty($mainPositionRoles) && empty($otherPositionsRoles)) {
                     UserPositionUpdated::dispatch($employee->user_id, $mainPositionRoles);
-                } elseif (empty($mainPositionRoles) and empty($otherPositionsRoles)) {
+                } elseif (empty($mainPositionRoles) && empty($otherPositionsRoles)) {
                     continue;
-                } elseif (!empty($mainPositionRoles) and !empty($otherPositionsRoles)) {
+                } elseif (!empty($mainPositionRoles) && !empty($otherPositionsRoles)) {
                     UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
                 }
             }
