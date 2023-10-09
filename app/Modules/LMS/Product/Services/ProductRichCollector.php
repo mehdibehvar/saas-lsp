@@ -76,7 +76,6 @@ class ProductRichCollector
         $productsFilter = new ProductsFilter();
         $product = $productsFilter
             ->with($apiDTO->getWith())
-            ->onSale()
             ->cloneQuery()
             ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])
