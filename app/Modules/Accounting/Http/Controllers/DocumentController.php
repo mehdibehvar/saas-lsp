@@ -24,7 +24,7 @@ class DocumentController
         $documents = (new DocumentFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view(

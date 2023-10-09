@@ -18,7 +18,7 @@ class BadgeController
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $badges = (new BadgeFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view('modules.gamification.badge.list', compact('badges'));

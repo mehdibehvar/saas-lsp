@@ -35,7 +35,7 @@ class PaymentController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $payments = (new PaymentFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
         return WebResponse::view('modules.salesflow.payment.list', compact('payments'));

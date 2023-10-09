@@ -34,7 +34,7 @@ class TopicController extends Controller
             ->search($request->get('s'))
             ->entityItem($request->get('entity_type'), $request->get('entity_id'))
             ->creator(User::find($request->get('user_id')))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->status($request->get('status'));
 
         if ($request->get('mine')) {

@@ -16,7 +16,7 @@ class QuickbarLinkControllers
     {
         $quickbarLinks = (new QuickbarLinkFilter())
             ->search($request->get('s'))
-            ->orderBy('order')
+            ->orderByDesc('order')
             ->get();
 
         return WebResponse::view(

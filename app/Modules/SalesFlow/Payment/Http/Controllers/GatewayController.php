@@ -16,7 +16,7 @@ class GatewayController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $gateways = (new GatewayFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
         return WebResponse::view('modules.salesflow.gateway.list', compact('gateways'));
