@@ -105,10 +105,9 @@ class ProductController extends Controller
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
-        $teachers = Employee::query()->where(function ($query) {
-            $userIds = User::findByPosition([Positions::Teacher->value])?->pluck('id')->toArray();
-            $query->whereIn('user_id', $userIds);
-        })->get();
+
+        $userAsTeacherIds = User::findByPosition([Positions::Teacher->value])?->pluck('id')->toArray();
+        $teachers = Employee::query()->whereIn('user_id', $userAsTeacherIds)->get();
 
         $communites = Community::all();
 
