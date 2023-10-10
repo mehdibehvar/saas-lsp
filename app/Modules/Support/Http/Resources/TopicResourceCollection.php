@@ -64,8 +64,8 @@ class TopicResourceCollection extends JsonResource
             $data['entity'] = $topic['entity'];
         }
 
-        if (isset($topic['last_replier'])) {
-            $data['last_replier'] = $topic['last_replier'];
+        if (isset($topic['lastReplier'])) {
+            $data['last_replier'] = $topic['lastReplier'];
         }
 
         if (isset($topic['resolver'])) {

@@ -183,7 +183,7 @@ class Topic extends Model implements HasAttachmentContract
         return $this->morphTo('entity');
     }
 
-    public function last_replier(): BelongsTo
+    public function lastReplier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'last_replied_by');
     }

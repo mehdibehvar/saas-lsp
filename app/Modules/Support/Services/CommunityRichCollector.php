@@ -91,7 +91,7 @@ class CommunityRichCollector extends RichCollector
             $communitiesId = array_merge($communityChildren, [$community->id]);
         }
 
-        $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
+        $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
             ->whereIn('community_id', $communitiesId);
 
         if (CommunityTopicOrder::Newest->value == $data['filter_by']) {

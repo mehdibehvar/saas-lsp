@@ -13,7 +13,7 @@ class TopicWithWhiteListValidator extends EntityValidator
         'creator',
         'community',
         'entity',
-        'last_replier',
+        'lastReplier',
         'resolver',
         'attachments',
     ];

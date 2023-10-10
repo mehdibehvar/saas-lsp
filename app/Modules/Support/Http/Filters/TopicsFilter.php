@@ -15,7 +15,7 @@ class TopicsFilter extends EntityFilter
 
     private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
 
-    private array $defaultWith = ['creator', 'attachments', 'community', 'last_replier', 'resolver'];
+    private array $defaultWith = ['creator', 'attachments', 'community', 'lastReplier', 'resolver'];
 
     public function __construct(array $with = null)
     {
