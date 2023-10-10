@@ -39,7 +39,11 @@
 @endsection
 
 @section('modals')
-    @include('Component::action-modal')
+    <div class="modal">
+        <div class="card">
+
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
