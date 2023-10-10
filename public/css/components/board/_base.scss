@@ -68,8 +68,13 @@ $prefix: '.board';
             flex-direction: column;
             gap: 8px;
         }
+        .simplebar-content{
+            &:after, &:before{
+                display: none;
+            }
+        }
         &-cards {
-            margin: 0 4px 8px;
+            margin: 0 4px 4px;
             min-height: 0;
             overflow-x: hidden;
             overflow-y: auto;
@@ -82,9 +87,6 @@ $prefix: '.board';
             &::-webkit-scrollbar {
                 display: none;
             }
-        }
-        .simplebar-mask, .simplebar-offset{
-            top: -4px;
         }
         &-card{
             border-radius: 8px;

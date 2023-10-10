@@ -13862,8 +13862,11 @@ a.badge-message:hover {
   flex-direction: column;
   gap: 8px;
 }
+.board-list .simplebar-content:after, .board-list .simplebar-content:before {
+  display: none;
+}
 .board-list-cards {
-  margin: 0 4px 8px;
+  margin: 0 4px 4px;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -13876,9 +13879,6 @@ a.badge-message:hover {
 }
 .board-list-cards::-webkit-scrollbar {
   display: none;
-}
-.board-list .simplebar-mask, .board-list .simplebar-offset {
-  top: -4px;
 }
 .board-list-card {
   border-radius: 8px;
