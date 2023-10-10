@@ -1308,15 +1308,16 @@ $(<span style="background-color: #fff0f0">&quot;.select2_template_icon&quot;</sp
             var data_template_user_info = [
                 @for($i=0;$i<=20;$i++)
                     <?php
-                        $full_name = FAKER('full_name');
-                        $email = FAKER('email');
                         $avatar = $i+1;
+                        $full_name = FAKER('full_name');
+                        $mobile = FAKER('mobile');
+                        $email = FAKER('email');
                         ?>
                 {
                     id: {{ $i+1 }},
                     selection: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span>',
-                    result: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="t-subtitle ltr w-100">{{ $email }}</span>',
-                    text: '{{ $full_name.' '.$email }}'
+                    result: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr w-100"><i class="si-email-r"></i>{{ $email }}</span><span class="t-subtitle ltr w-100"><i class="si-smartphone-r"></i>{{ $mobile }}</span>',
+                    text: '{{ $full_name.' - '.$mobile.' - '.$email }}'
                 },
                 @endfor
             ];
