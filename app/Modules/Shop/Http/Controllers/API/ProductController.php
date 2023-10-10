@@ -32,9 +32,7 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        //ProductResource::collection($products);
-
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+        return JsonResponse::success('', ProductResource::collection($products));
     }
 
     public function find(Request $request, $id)
@@ -53,8 +51,6 @@ class ProductController extends Controller
             return JsonResponse::notFound('');
         }
 
-       // ProductResource::make($product);
-
-        return JsonResponse::success('', ($product?->toArray() ?? []));
+        return JsonResponse::success('', ProductResource::make($product));
     }
 }
