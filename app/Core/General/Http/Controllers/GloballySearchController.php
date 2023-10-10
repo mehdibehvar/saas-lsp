@@ -13,8 +13,6 @@ use Illuminate\Http\Request;
 
 class GloballySearchController
 {
-    private const itemsPerPage = 20;
-
     public function search(Request $request)
     {
         $searchKey = $request->get('s');
@@ -23,15 +21,21 @@ class GloballySearchController
         }
 
         $topics = (new TopicSearchService)
-            ->search($searchKey, self::itemsPerPage, 'topics-page', $request->get('topics-page', 1));
+            ->setPage($request->get('topics-page', 1))
+            ->setPageName('topics-page')
+            ->search($searchKey);
         $topics = TopicSearchResource::collection($topics)->response()->getData();
 
         $posts = (new PostSearchService)
-            ->search($searchKey, self::itemsPerPage, 'posts-page', $request->get('posts-page', 1));
+            ->setPage($request->get('posts-page', 1))
+            ->setPageName('posts-page')
+            ->search($searchKey);
         $posts = PostSearchResource::collection($posts)->response()->getData();
 
         $courses = (new ProductGlobalSearchService)
-            ->search($searchKey, self::itemsPerPage, 'courses-page', $request->get('courses-page', 1));
+            ->setPage($request->get('courses-page', 1))
+            ->setPageName('courses-page')
+            ->search($searchKey);
         $courses = ProductSearchResource::collection($courses)->response()->getData();
 
         return JsonResponse::success('', [

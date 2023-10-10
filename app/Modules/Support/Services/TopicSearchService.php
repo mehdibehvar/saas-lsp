@@ -2,11 +2,12 @@
 
 namespace App\Modules\Support\Services;
 
+use App\Core\General\Contracts\GloballySearch;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 
-class TopicSearchService
+class TopicSearchService extends GloballySearch
 {
-    public function search(string $searchKey, int $topicPerPage, string $pageName, int $page)
+    public function search(string $searchKey)
     {
         $columns = [
             'title', 'slug', 'reply_count',
@@ -18,7 +19,7 @@ class TopicSearchService
             ->with(['creator', 'community', 'last_replier', 'resolver'])
             ->search($searchKey)
             ->orderByDesc('created_at')
-            ->paginate($topicPerPage, $columns, $pageName, $page)
+            ->paginate($this->perPage(), $columns, $this->pageName(), $this->page())
             ->onEachSide(1);
     }
 }
