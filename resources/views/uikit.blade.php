@@ -1316,7 +1316,7 @@ $(<span style="background-color: #fff0f0">&quot;.select2_template_icon&quot;</sp
                 {
                     id: {{ $i+1 }},
                     selection: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span>',
-                    result: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr w-100"><i class="si-email-r"></i>{{ $email }}</span><span class="t-subtitle ltr w-100"><i class="si-smartphone-r"></i>{{ $mobile }}</span>',
+                    result: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr select2-custom-option"><i class="si-email-r icon-fix"></i>{{ $email }}</span><span class="t-subtitle ltr select2-custom-option"><i class="si-smartphone-r icon-fix"></i>{{ $mobile }}</span>',
                     text: '{{ $full_name.' - '.$mobile.' - '.$email }}'
                 },
                 @endfor
