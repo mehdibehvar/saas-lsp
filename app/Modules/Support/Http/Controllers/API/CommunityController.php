@@ -8,7 +8,7 @@ use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
-use App\Modules\Support\Http\Resources\BestUsersResource;
+use App\Modules\Support\Http\Resources\Api\V1\BestUsersResource;
 use App\Modules\Support\Services\CommunityRichCollector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;

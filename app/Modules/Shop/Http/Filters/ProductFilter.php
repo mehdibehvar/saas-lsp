@@ -2,7 +2,6 @@
 
 namespace App\Modules\Shop\Http\Filters;
 
-use App\Core\Attribute\Entities\Attribute;
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\Shop\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;

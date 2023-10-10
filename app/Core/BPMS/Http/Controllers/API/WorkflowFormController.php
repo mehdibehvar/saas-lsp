@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Http\Resources\WorkflowResource;
+use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\TaskDispatcherService\AutomaticTaskDispatcher;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;

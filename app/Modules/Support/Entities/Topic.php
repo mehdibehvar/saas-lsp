@@ -53,11 +53,13 @@ use Cviebrock\EloquentSluggable\Sluggable;
  * @property Carbon|null $last_replied_by
  * @property Carbon|null $creator_last_seen_at
  *
+ * @property string $uri
  * relations
  * @property-read Reply[]|HasMany $replies
+ * @property-read User $resolver
  * @property-read User $creator
  * @property-read Community $community
- * @property-read User|null $latestReplier
+ * @property-read User|null $last_replier
  * @property-read Model $entity
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)

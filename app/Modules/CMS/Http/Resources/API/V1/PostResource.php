@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\CMS\Http\Resources;
+namespace App\Modules\CMS\Http\Resources\API\V1;
 
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\RelatedEntity\Entities\RelatedEntity;

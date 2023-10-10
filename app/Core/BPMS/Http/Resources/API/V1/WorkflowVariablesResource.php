@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\Http\Resources;
+namespace App\Core\BPMS\Http\Resources\API\V1;
 
 use App\Core\BPMS\Entities\WorkflowVariable;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -26,7 +26,7 @@ class WorkflowVariablesResource extends JsonResource
     public function with($request)
     {
         return [
-            'success' => 200
+            'success' => true
         ];
     }
 }
