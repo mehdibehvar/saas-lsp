@@ -25,7 +25,7 @@ class TopicListDto implements RichCollectorDTOs
         $self->userId = $data['user_id'] ?? null;
         $self->status = $data['status'] ?? null;
         $self->mine = $data['mine'] ?? null;
-        $self->filter = $data['filter'] ?? null;
+        $self->filter = json_decode($data['filter'] ?? '', true) ?? [];
         $self->per_page = $data['per_page'] ?? null;
 
         return $self;

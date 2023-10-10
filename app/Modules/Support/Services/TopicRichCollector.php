@@ -30,18 +30,17 @@ class TopicRichCollector extends RichCollector
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
-            ->search(($data['s'] ?? null))
-            ->entityItem(($data['entity_type'] ?? null), ($data['entity_id'] ?? null))
-            ->creator((isset($data['user_id']) ? User::find($data['user_id']) : null))
+            ->search($data->getS())
+            ->entityItem($data->getEntityType(), $data->getEntityId())
+            ->creator(($data->getUserId() ? User::find($data->getUserId()) : null))
             ->orderBy('created_at', 'DESC')
-            ->status(($data['status'] ?? null));
+            ->status($data->getStatus());
 
-        if (isset($data['mine'])) {
+        if (!is_null($data->getMine())) {
             $topics = $topics->creator($user);
         }
 
-        $filters = json_decode($data['filter'] ?? '', true) ?? [];
-        $topics = $topics->paginate(((int)$data['per_page']) ?? config('pagination.default_per_page'), ['*'], 'page', ($filters['page'] ?? null));
+        $topics = $topics->paginate(($data->getPerPage()) ?? config('pagination.default_per_page'), ['*'], 'page', ($data->getFilter()['page'] ?? null));
 
         TopicResourceCollection::collection($topics);
 
