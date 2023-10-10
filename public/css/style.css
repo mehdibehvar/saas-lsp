@@ -20169,16 +20169,7 @@ video {
   .hover-action .ha-show {
     opacity: 1 !important;
   }
-  .dash-base:not(.sidebar-expanded) .dash-sidebar {
-    width: 0 !important;
-    padding-right: 0;
-    padding-left: 1px;
-    opacity: 0;
-  }
-  .dash-base:not(.sidebar-expanded) .dash-sidebar .accordion {
-    width: 0;
-  }
-  .dash-base.sidebar-expanded .dash-sidebar:before {
+  .dash-base:not(.sidebar-expanded) .dash-sidebar:before {
     position: fixed;
     content: "";
     background: rgb(2, 0, 36);
@@ -20188,12 +20179,21 @@ video {
     height: 85px;
     margin-right: calc(var(--base-gutter) * -1);
   }
-  .dash-base.sidebar-expanded .dash-sidebar > .header {
+  .dash-base:not(.sidebar-expanded) .dash-sidebar > .header {
     display: inline-flex;
   }
-  .dash-base.sidebar-expanded .dash-sidebar > .header .navbar-brand {
+  .dash-base:not(.sidebar-expanded) .dash-sidebar > .header .navbar-brand {
     top: 4px;
     position: relative;
+  }
+  .dash-base.sidebar-expanded .dash-sidebar {
+    width: 0 !important;
+    padding-right: 0;
+    padding-left: 1px;
+    opacity: 0;
+  }
+  .dash-base.sidebar-expanded .dash-sidebar .accordion {
+    width: 0;
   }
   .dash-navbar .navbar-brand {
     display: none;
