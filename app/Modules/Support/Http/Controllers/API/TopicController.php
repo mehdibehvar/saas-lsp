@@ -4,6 +4,7 @@ namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\Support\DTOs\TopicListDto;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Services\TopicRichCollector;
 use Illuminate\Http\Request;
@@ -24,16 +25,7 @@ class TopicController extends Controller
 
     public function list(Request $request)
     {
-        $this->topicRichCollector->list($request, [
-            's' => $request->get('s'),
-            'entity_type' => $request->get('entity_type'),
-            'entity_id' => $request->get('entity_id'),
-            'user_id' => $request->get('user_id'),
-            'status' => $request->get('status'),
-            'mine' => $request->get('mine'),
-            'filter' => $request->get('filter'),
-            'per_page' => $request->get('per_page'),
-        ]);
+        $this->topicRichCollector->list($request, TopicListDto::fromRequest($request->all()));
 
         return JsonResponse::success('', $this->topicRichCollector->result('list'));
     }

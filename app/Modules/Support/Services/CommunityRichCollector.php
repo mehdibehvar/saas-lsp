@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
@@ -205,5 +206,10 @@ class CommunityRichCollector extends RichCollector
             ->count();
 
         $this->data['participants_count'] = $repliesCount + $creatorCount;
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

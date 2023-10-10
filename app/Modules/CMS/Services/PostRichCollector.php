@@ -3,6 +3,7 @@
 namespace App\Modules\CMS\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
@@ -78,5 +79,10 @@ class PostRichCollector extends RichCollector
         });
 
         $this->data[($data['as'] ?? 'categories')] = $terms->toArray();
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

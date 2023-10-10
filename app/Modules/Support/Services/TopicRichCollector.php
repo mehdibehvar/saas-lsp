@@ -3,9 +3,11 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\Support\DTOs\TopicListDto;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Http\Resources\TopicResourceCollection;
@@ -14,7 +16,15 @@ use Illuminate\Http\Request;
 
 class TopicRichCollector extends RichCollector
 {
-    public function list(Request $request, array $data)
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return match ($methodName) {
+            'list' => TopicListDto::fromRequest($requestData),
+            default => null,
+        };
+    }
+
+    public function list(Request $request, TopicListDto $data)
     {
         $user = UserService::user();
 
@@ -85,7 +95,7 @@ class TopicRichCollector extends RichCollector
 
     public function participants(Request $request, array $data)
     {
-        /*** @var Topic $topic ***/
+        /*** @var Topic $topic ** */
         $topic = $this->findTopic($data);
 
         $participants = $topic
