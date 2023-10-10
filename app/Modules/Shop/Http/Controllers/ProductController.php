@@ -3,6 +3,7 @@
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -43,8 +44,8 @@ class ProductController extends Controller
     {
         $categoryId = $request->get('category_id');
         $category = Term::findOrFail($categoryId);
-        $allInEffectiveAttributes = $this->getAllAttributesForCategory($category, $categoryId,false);
-        $allEffectiveAttributes = $this->getAllAttributesForCategory($category, $categoryId);
+        $allInEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
+        $allEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'category' => $category,
@@ -92,8 +93,8 @@ class ProductController extends Controller
             }
             $product->attributes = $values;
 
-            $allInEffectiveAttributes = $this->getAllAttributesForCategory($product->category, $product->category_id,false);
-            $allEffectiveAttributes = $this->getAllAttributesForCategory($product->category, $product->category_id);
+            $allInEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id, false);
+            $allEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id);
             return JsonResponse::json('', 200, [
                 'product' => $product,
                 'attributes' => $allInEffectiveAttributes,
@@ -176,22 +177,5 @@ class ProductController extends Controller
                 $v->update($data);
             }
         }
-    }
-
-    private function getAllAttributesForCategory($category, $categoryId,$isEffectiveInPrice = true)
-    {
-        $attributes = $category->attributes()
-            ->with('values')
-            ->where('is_effective_in_price', $isEffectiveInPrice)
-            ->get();
-
-        // Recursively get attributes from parent categories
-        if ($category->parent_id) {
-            $parentCategory = Term::find($category->parent_id);
-            $parentAttributes = $this->getAllAttributesForCategory($parentCategory, $categoryId);
-            $attributes = $attributes->concat($parentAttributes);
-        }
-
-        return $attributes;
     }
 }

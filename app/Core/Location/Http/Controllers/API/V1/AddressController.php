@@ -46,14 +46,10 @@ class AddressController extends Controller
         if ($storeAddressValidator->hasErrors() or $storeAddressValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($storeAddressValidator->errorsForApi()[0]);
         }
-        try {
-            $addressItem = $storeAddressValidator->validated();
-            $addressItem = $this->getArr($request, $addressItem);
-            auth()->user()->addresses()->create($addressItem);
+        $addressItem = $storeAddressValidator->validated();
+        $addressItem = $this->getArr($request, $addressItem);
+        auth()->user()->addresses()->create($addressItem);
 
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
         return JsonResponse::success('آدرس با موفقیت ذخیره شد.');
     }
 
@@ -75,14 +71,9 @@ class AddressController extends Controller
             return JsonResponse::unprocessableEntity($updateAddressValidators->errorsForApi()[0]);
         }
 
-        try {
-            $addressItem = $updateAddressValidators->validated();
-            $addressItem = $this->getArr($request, $addressItem);
-            $address->update($addressItem);
-
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
+        $addressItem = $updateAddressValidators->validated();
+        $addressItem = $this->getArr($request, $addressItem);
+        $address->update($addressItem);
 
         return JsonResponse::success('آدرس با موفقیت ویرایش شد.');
 
