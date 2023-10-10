@@ -10,7 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class FacultyMemberResourceCollection extends JsonResource
 {
-    public function __construct($resource, private $products = null, private ?Resume $resume)
+    public function __construct($resource, private $products = null, private ?Resume $resume = null)
     {
         parent::__construct($resource);
     }
@@ -28,6 +28,8 @@ class FacultyMemberResourceCollection extends JsonResource
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
             'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,
             'products_total_duration' => $this->products ? $this->getTotalOfAllProductAttachmentDuration() : null,
+            'random_demo_items' => $this->products ? $this->getRandomDemoItems($request, $this->products) : null,
+            'communities' => $this->products ? $this->getCommunities($this->products) : null,
         ];
     }
 
@@ -41,5 +43,26 @@ class FacultyMemberResourceCollection extends JsonResource
         }
 
         return $totalAttachmentDurations;
+    }
+
+    private function getRandomDemoItems($request, $products): array
+    {
+        $demoVideos = $products->pluck('publishedDemoItems')->toArray();
+        $flattenDemoVideos = [];
+        foreach ($demoVideos as $demoVideo) {
+            $flattenDemoVideos = $demoVideo;
+        }
+
+        shuffle($flattenDemoVideos);
+        $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
+
+        return array_slice($flattenDemoVideos, 0, $randomCount);
+    }
+
+    private function getCommunities($products): array
+    {
+        return $products->pluck('community')->filter(function ($community) {
+            return $community != null;
+        })->toArray();
     }
 }
