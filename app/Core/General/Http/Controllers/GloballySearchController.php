@@ -18,21 +18,20 @@ class GloballySearchController
     public function search(Request $request)
     {
         $searchKey = $request->get('s');
-        $page = $request->get('page', 1);
         if (empty($searchKey)) {
             return JsonResponse::unprocessableEntity('نتیجه ای یافت نشد!');
         }
 
         $topics = (new TopicSearchService)
-            ->search($searchKey, self::itemsPerPage, $page);
+            ->search($searchKey, self::itemsPerPage, $request->get('topics-page', 1));
         $topics = TopicSearchResource::collection($topics)->response()->getData();
 
         $posts = (new PostSearchService)
-            ->search($searchKey, self::itemsPerPage, $page);
+            ->search($searchKey, self::itemsPerPage, $request->get('posts-page', 1));
         $posts = PostSearchResource::collection($posts)->response()->getData();
 
         $courses = (new ProductGlobalSearchService)
-            ->search($searchKey, self::itemsPerPage, $page);
+            ->search($searchKey, self::itemsPerPage, $request->get('courses-page', 1));
         $courses = ProductSearchResource::collection($courses)->response()->getData();
 
         return JsonResponse::success('', [
