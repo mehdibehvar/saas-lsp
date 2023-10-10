@@ -6,7 +6,7 @@ use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 
 class ProductGlobalSearchService
 {
-    public function search(string $searchKey, int $topicPerPage, int $page)
+    public function search(string $searchKey, int $topicPerPage, string $pageName, int $page)
     {
         return (new ProductsFilter)
             ->withCount(['items' => fn($query) => $query->whereNotNull('published_at')])
@@ -16,7 +16,7 @@ class ProductGlobalSearchService
             ->paginate(
                 $topicPerPage,
                 ['slug', 'title', 'price', 'meta'],
-                'page',
+                $pageName,
                 $page
             );
     }

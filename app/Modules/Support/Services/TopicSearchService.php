@@ -6,7 +6,7 @@ use App\Modules\Support\Http\Filters\TopicsFilter;
 
 class TopicSearchService
 {
-    public function search(string $searchKey, int $topicPerPage, int $page)
+    public function search(string $searchKey, int $topicPerPage, string $pageName, int $page)
     {
         return (new TopicsFilter)
             ->with(['creator', 'community', 'last_replier', 'resolver'])
@@ -19,7 +19,7 @@ class TopicSearchService
                     'created_at', 'resolved_at', 'last_replied_at',
                     'resolved_by', 'last_replied_by', 'community_id', 'creator_id',
                 ],
-                'page',
+                $pageName,
                 $page
             );
     }

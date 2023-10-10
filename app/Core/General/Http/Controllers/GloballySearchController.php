@@ -23,15 +23,15 @@ class GloballySearchController
         }
 
         $topics = (new TopicSearchService)
-            ->search($searchKey, self::itemsPerPage, $request->get('topics-page', 1));
+            ->search($searchKey, self::itemsPerPage, 'topics-page', $request->get('topics-page', 1));
         $topics = TopicSearchResource::collection($topics)->response()->getData();
 
         $posts = (new PostSearchService)
-            ->search($searchKey, self::itemsPerPage, $request->get('posts-page', 1));
+            ->search($searchKey, self::itemsPerPage, 'posts-page', $request->get('posts-page', 1));
         $posts = PostSearchResource::collection($posts)->response()->getData();
 
         $courses = (new ProductGlobalSearchService)
-            ->search($searchKey, self::itemsPerPage, $request->get('courses-page', 1));
+            ->search($searchKey, self::itemsPerPage, 'courses-page', $request->get('courses-page', 1));
         $courses = ProductSearchResource::collection($courses)->response()->getData();
 
         return JsonResponse::success('', [

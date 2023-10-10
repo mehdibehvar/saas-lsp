@@ -7,7 +7,7 @@ use App\Modules\CMS\Http\Filters\PostFilter;
 
 class PostSearchService
 {
-    public function search(string $searchKey, int $topicPerPage, int $page)
+    public function search(string $searchKey, int $topicPerPage, string $pageName, int $page)
     {
         return (new PostFilter)
             ->with('mainCategories')
@@ -17,7 +17,7 @@ class PostSearchService
             ->paginate(
                 $topicPerPage,
                 ['id', 'title', 'slug', 'thumbnail', 'published_at', 'meta'],
-                'page',
+                $pageName,
                 $page
             );
     }
