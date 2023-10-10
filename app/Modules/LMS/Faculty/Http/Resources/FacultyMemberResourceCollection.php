@@ -17,7 +17,7 @@ class FacultyMemberResourceCollection extends JsonResource
 
     public function toArray($request)
     {
-        $data = [
+        return [
             'id' => $this->id,
             'user_id' => $this->user_id,
             'type' => $this->type,
@@ -25,18 +25,10 @@ class FacultyMemberResourceCollection extends JsonResource
             'quality_score' => $this->quality_score,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
+            'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,
+            'products_total_duration' => $this->products ? $this->getTotalOfAllProductAttachmentDuration() : null,
         ];
-
-        if ($this->resume) {
-            $data['resume'] = new UserResumeCollection($this->resume);
-        }
-
-        if ($this->products) {
-            $data['products'] = ProductsWithDemoItemResourceCollection::collection($this->products);
-            $data['products_total_duration'] = $this->getTotalOfAllProductAttachmentDuration();
-        }
-
-        return $data;
     }
 
 
