@@ -45,9 +45,16 @@ abstract class EntityFilter
         return clone $this->query;
     }
 
-    public function orderBy($column, $direction = 'desc')
+    public function orderBy($column, $direction = 'asc')
     {
         $this->query->orderBy($column, $direction);
+
+        return $this;
+    }
+
+    public function orderByDesc($column)
+    {
+        $this->query->orderByDesc($column);
 
         return $this;
     }
@@ -68,7 +75,6 @@ abstract class EntityFilter
 
         return $this;
     }
-
 
     public function queryParams(array $params = []): self
     {
@@ -92,9 +98,39 @@ abstract class EntityFilter
         return $this;
     }
 
-    public function select(array $columns = ['*']): self
+    public function select(string|array $columns = ['*']): self
     {
         $this->query->select($columns);
+        return $this;
+    }
+
+    public function latest(): static
+    {
+        $this->query->latest();
+        return $this;
+    }
+
+    public function where(string $column, string $condition, string $target): static
+    {
+        $this->query->where($column, $condition, $target);
+        return $this;
+    }
+
+    public function between(string $column, string $start = null, string $end = null): static
+    {
+        if (!empty($start))
+            $this->query->where($column, '>=', $start);
+        if (!empty($end))
+            $this->query->where($column, '<=', $end);
+        return $this;
+    }
+
+    public function whereNotIn(string $column, array $target = null): static
+    {
+        if (empty($target) && !is_array($target)) {
+            return $this;
+        }
+        $this->query->whereNotIn($column, $target);
         return $this;
     }
 }

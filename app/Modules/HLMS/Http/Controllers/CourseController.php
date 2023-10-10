@@ -17,7 +17,7 @@ class CourseController
         $courses = (new CourseFilter)
             ->search($request->get('s'))
             ->status($request->get('status'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         if ($request->ajax()) {

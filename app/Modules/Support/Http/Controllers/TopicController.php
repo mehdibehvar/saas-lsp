@@ -29,15 +29,16 @@ class TopicController
     {
         $user = UserService::user();
         $topics = (new TopicsFilter)
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->status($request->get('status'))
-            ->search($request->get('s'))
-            ->orderByTeam();
+            ->search($request->get('s'));
 
         if ($request->get('me') == 1) {
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('created_at', 'DESC')
+        $topics = $topics->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.support.topic.list', compact('topics'));

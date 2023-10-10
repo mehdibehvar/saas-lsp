@@ -14,13 +14,6 @@ class AttachmentFilter extends EntityFilter
             ->with(['entities', 'entities.entity', 'creator']);
     }
 
-    public function latest(): static
-    {
-        $this->query->latest();
-
-        return $this;
-    }
-
     public function type($type): static
     {
         $this->query->when($type, function (Builder $query) use ($type) {

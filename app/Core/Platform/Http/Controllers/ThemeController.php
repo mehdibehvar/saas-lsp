@@ -20,7 +20,7 @@ class ThemeController
         $themes = (new ThemeFilter)
             ->search($request->get('s'))
             ->mode($request->get('type'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view(

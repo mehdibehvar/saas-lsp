@@ -20,7 +20,7 @@ class GiftUnlockConditionsController
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $unlockConditions = (new GiftUnlockConditionFilter($gift))
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 

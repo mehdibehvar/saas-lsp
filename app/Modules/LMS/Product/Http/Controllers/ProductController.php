@@ -58,7 +58,7 @@ class ProductController extends Controller
         $products = $productsFilter
             ->applyRequestFilters($request)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
         if ($request->ajax()) {

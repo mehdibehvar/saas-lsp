@@ -24,7 +24,7 @@ class CartController extends Controller
             ->with('coupon')
             ->where('user_id', '=', UserService::userId())
             ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->first();
 
         if (! $cart) {

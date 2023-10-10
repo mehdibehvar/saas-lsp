@@ -18,6 +18,8 @@ class TopicRichCollector extends RichCollector
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->search(($data['s'] ?? null))
             ->entityItem(($data['entity_type'] ?? null), ($data['entity_id'] ?? null))
             ->creator((isset($data['user_id']) ? User::find($data['user_id']) : null))
@@ -39,10 +41,8 @@ class TopicRichCollector extends RichCollector
 
     public function find(Request $request, array $data)
     {
-        $topicsFilter = new TopicsFilter();
-        $topic = $topicsFilter
+        $topic = Topic::query()
             ->with(($data['with'] ?? []))
-            ->cloneQuery()
             ->find($data['id']);
 
         if (!$topic) {

@@ -62,6 +62,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  * @property string url
  * @property array faculty
  * @property string interviewers
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Product extends Model
 {
@@ -831,6 +832,22 @@ class Product extends Model
     public function scopeSoftSkill(Builder $query): void
     {
         $query->where('tsf', 's');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
+            $query
+                ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                    $query->where('id', '=', $searchKey);
+                })
+                ->orWhere('slug', 'like', "%$searchKey%")
+                ->orWhere('title', 'like', "%$searchKey%")
+                ->orWhere('supertype', $searchKey)
+                ->orWhere('stream_service', 'like', "%$searchKey%")
+                ->orWhere('price', 'like', "%$searchKey%")
+                ->orWhere('age_range', 'like', "%$searchKey%");
+        });
     }
 
     public function paymentPlans(): HasMany
