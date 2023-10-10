@@ -552,6 +552,10 @@ height: 100%}
     .icon{
         font-size: 20px
     }
+    .icon-fix{
+        position: relative;
+        top: -2px;
+    }
 }
 .input-group .select2-container--default .select2-selection--single {
     border: none;
