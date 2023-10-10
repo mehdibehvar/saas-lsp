@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 
+/**
+ * @property Post|Builder $query
+ */
 class PostFilter extends EntityFilter
 {
     public function __construct()
@@ -17,13 +20,7 @@ class PostFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('note', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%")
-                ->orWhere('meta', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }
@@ -57,24 +54,6 @@ class PostFilter extends EntityFilter
         return $this;
     }
 
-    public function latest(): static
-    {
-        $this->query->latest();
-        return $this;
-    }
-
-    public function select(string|array $columns = '*'): static
-    {
-        $this->query->select($columns);
-        return $this;
-    }
-
-    public function where(string $column, string $condition, string $target): static
-    {
-        $this->query->where($column, $condition, $target);
-        return $this;
-    }
-
     public function byCategory(int $category = null): static
     {
         if (!empty($category) and !is_null($category)) {
@@ -82,15 +61,6 @@ class PostFilter extends EntityFilter
                 $query->where('term_id', $category);
             });
         }
-        return $this;
-    }
-
-    public function between(string $column, string $start = null, string $end = null): static
-    {
-        if (!empty($start))
-            $this->query->where($column, '>=', $start);
-        if (!empty($end))
-            $this->query->where($column, '<=', $end);
         return $this;
     }
 

@@ -35,7 +35,7 @@ class CommunityController extends Controller
             ->withCount($request->get('withCount'))
             ->with($with)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->get()
             ->toArray();
 

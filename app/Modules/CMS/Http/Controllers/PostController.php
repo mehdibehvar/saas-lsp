@@ -98,7 +98,7 @@ class PostController extends Controller
                 'terms:id,name_fa',
                 'user:id,display_name,email'
             ])
-            ->orderBy('deadline')
+            ->orderByDesc('deadline')
             ->latest()
             ->paginate();
         return WebResponse::view('modules.cms.content-calendar.list', compact('posts'));
