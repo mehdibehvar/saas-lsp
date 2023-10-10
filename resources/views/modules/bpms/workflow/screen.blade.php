@@ -9,15 +9,15 @@
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable flex-column">
-        <div class="row pt-4" style="margin-right: -.25rem;margin-left: -.25rem;">
+    <div class="dash-content p-stable" style="height: calc(100vh - var(--navbar-height));">
+        <section class="parent h-100">
             @relativeInclude('screen-partials._screen-header')
-        </div>
-        <div class="board">
-            @foreach($workflow->states as $state)
-                @relativeInclude('screen-partials._board-item')
-            @endforeach
-        </div>
+            <div class="board">
+                @foreach($workflow->states as $state)
+                    @relativeInclude('screen-partials._board-item')
+                @endforeach
+            </div>
+        </section>
     </div>
 @endsection
 
@@ -35,7 +35,6 @@
             </div>
         </div>
     </div>
-
     <div class="modal xl flex-column justify-content-start" id="task-details"></div>
 @endsection
 

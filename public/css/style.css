@@ -393,6 +393,11 @@ disabled:not(.btn-submit),
   width: 16.66666667%;
 }
 
+.col-2-5 {
+  flex: 0 0 auto;
+  width: 20.83333333%;
+}
+
 .col-3 {
   flex: 0 0 auto;
   width: 25%;
@@ -591,6 +596,10 @@ disabled:not(.btn-submit),
     flex: 0 0 auto;
     width: 16.66666667%;
   }
+  .col-sm-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
+  }
   .col-sm-3 {
     flex: 0 0 auto;
     width: 25%;
@@ -759,6 +768,10 @@ disabled:not(.btn-submit),
   .col-md-2 {
     flex: 0 0 auto;
     width: 16.66666667%;
+  }
+  .col-md-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
   }
   .col-md-3 {
     flex: 0 0 auto;
@@ -929,6 +942,10 @@ disabled:not(.btn-submit),
     flex: 0 0 auto;
     width: 16.66666667%;
   }
+  .col-lg-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
+  }
   .col-lg-3 {
     flex: 0 0 auto;
     width: 25%;
@@ -1097,6 +1114,10 @@ disabled:not(.btn-submit),
   .col-xl-2 {
     flex: 0 0 auto;
     width: 16.66666667%;
+  }
+  .col-xl-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
   }
   .col-xl-3 {
     flex: 0 0 auto;
@@ -1411,6 +1432,10 @@ disabled:not(.btn-submit),
   .col-xxxl-2 {
     flex: 0 0 auto;
     width: 16.66666667%;
+  }
+  .col-xxxl-2-5 {
+    flex: 0 0 auto;
+    width: 20.83333333%;
   }
   .col-xxxl-3 {
     flex: 0 0 auto;
@@ -13218,11 +13243,11 @@ body {
 .dash-content section > .content {
   background: var(--section-bg);
   flex-grow: 1;
-  margin: calc(var(--base-gutter) * 1.5 * -1) 0 0 0;
+  margin-top: calc(var(--base-gutter) * 1.5 * -1);
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--base-gutter) * 1.5) 0;
+  padding: calc(var(--base-gutter) * 2) 0 calc(var(--base-gutter) * 1.5) 0;
   border-radius: 0 0 var(--base-radius) var(--base-radius);
   --overlay: white;
 }
@@ -13793,42 +13818,24 @@ a.badge-message:hover {
 
 .board {
   overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: auto;
   -webkit-user-select: none;
   user-select: none;
-  white-space: nowrap;
-  padding: var(--base-gutter) 0;
-  height: calc(100vh - var(--navbar-height) - var(--base-gutter) - 90px);
   width: 100%;
-}
-.board-list-wrapper {
-  margin: 0 calc(var(--base-gutter) / 2);
-  box-sizing: border-box;
-  display: inline-block;
-  height: 100%;
-  scroll-margin: calc(var(--base-gutter) / 2);
-  vertical-align: top;
-  white-space: nowrap;
-  width: 272px;
-}
-.board-list-wrapper:first-of-type {
-  margin-right: 1px;
-}
-.board-list-wrapper:last-of-type {
-  margin-left: 1px;
+  display: -webkit-flex;
+  display: flex;
+  gap: var(--base-gutter);
 }
 .board-list {
+  display: flex;
+  flex-direction: column;
   background-color: var(--primary-15);
   border-radius: calc(var(--base-radius) * 1.5);
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  max-height: 100%;
+  height: fit-content;
+  max-height: calc(100% - 2px);
   position: relative;
-  white-space: normal;
-  width: 100% !important;
   box-shadow: 0 1px 1px rgba(18, 115, 235, 0.3), 0 0 1px rgba(18, 115, 235, 0.15);
+  width: 272px;
 }
 .board-list-header {
   flex: 0 0 auto;
@@ -13867,15 +13874,11 @@ a.badge-message:hover {
 }
 .board-list-cards {
   margin: 0 4px 4px;
-  min-height: 0;
-  overflow-x: hidden;
+  padding: 0 4px 4px;
   overflow-y: auto;
-  padding: 1px 4px 4px;
   z-index: 1;
   -ms-overflow-style: none;
-  /* IE and Edge */
   scrollbar-width: none;
-  /* Firefox */
 }
 .board-list-cards::-webkit-scrollbar {
   display: none;

@@ -69,7 +69,7 @@ class WorkflowScreenController
                 $filter = 'today';
             }
         }
-        
+
 
         $relatedWorkflow = Workflow::query()
             ->where('type', '=', $workflow->type)

@@ -10,6 +10,10 @@
             placeholder: 'انتخاب کنید',
             selectionCssClass: "sm"
         });
+        $('.select2-solid').select2({
+            placeholder: 'انتخاب کنید',
+            selectionCssClass: "border-0"
+        });
         $('.select2-sm-solid').select2({
             placeholder: 'انتخاب کنید',
             selectionCssClass: "sm border-0"
