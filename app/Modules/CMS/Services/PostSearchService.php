@@ -9,16 +9,14 @@ class PostSearchService
 {
     public function search(string $searchKey, int $topicPerPage, string $pageName, int $page)
     {
+        $columns = ['id', 'title', 'slug', 'thumbnail', 'published_at', 'meta'];
+
         return (new PostFilter)
             ->with('mainCategories')
             ->search($searchKey)
             ->byStatus(PostStatus::Published->value)
             ->orderByDesc('published_at')
-            ->paginate(
-                $topicPerPage,
-                ['id', 'title', 'slug', 'thumbnail', 'published_at', 'meta'],
-                $pageName,
-                $page
-            );
+            ->paginate($topicPerPage, $columns, $pageName, $page)
+            ->onEachSide(1);
     }
 }
