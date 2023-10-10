@@ -21,7 +21,7 @@ class OccasionResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'type'=> $this->type,
-            'date'=> $this->date->timestamp,
+            'date'=> $this->date->format('Y/m/d'),
             'days_before_notification'=> $this->days_before_notification,
         ];
     }
