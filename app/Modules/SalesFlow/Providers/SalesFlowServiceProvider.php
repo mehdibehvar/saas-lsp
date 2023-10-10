@@ -14,6 +14,8 @@ class SalesFlowServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Cart/Database/Migrations'));
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Payment/Database/Migrations'));
+
+        $this->mergeConfigFrom(module_path($this->moduleName, 'Payment/Config/config.php'), 'payment');
     }
 
     public function register()

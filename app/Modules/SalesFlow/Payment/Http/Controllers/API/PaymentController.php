@@ -10,14 +10,13 @@ use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
+use App\Modules\SalesFlow\Payment\Http\Resources\PaymentResourse;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
-use Shetabit\Multipay\Exceptions\InvoiceNotFoundException;
 use Shetabit\Multipay\Exceptions\PurchaseFailedException;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment;
@@ -110,5 +109,20 @@ class PaymentController
         event(new SalesFlowCompleted($payment->cart, $user));
 
         return JsonResponse::success('پرداخت با موفقیت انجام شد.');
+    }
+
+    public function check(PaymentModel $payment, Request $request): \Illuminate\Http\JsonResponse
+    {
+        $status = $request->page === 'success' ? 1 : 0;
+
+        if (
+            $payment->cart->user_id !== UserService::userId() ||
+            $payment->status->value !== $status ||
+            Carbon::parse($payment->updated_at)->addMinutes(config('payment.check_payment_accessible_in_minute'))->isPast()
+        ) {
+            return JsonResponse::forbidden('زمان مجاز برای دسترسی به این صفحه تمام شده است.');
+        }
+
+        return JsonResponse::success('اطلاعات با موفقیت ارسال شد.', (new PaymentResourse($payment))->toArray($request));
     }
 }
