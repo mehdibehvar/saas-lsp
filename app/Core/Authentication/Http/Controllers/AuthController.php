@@ -133,7 +133,7 @@ class AuthController
             $authStore->forget();
         }
 
-        if (!AuthUtility::isExternal($referer)) {
+        if (AuthUtility::isExternal($referer)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 
