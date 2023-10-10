@@ -20,7 +20,7 @@ class CouponController
         $coupons = (new CouponFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view('modules.salesflow.coupon.list', compact('coupons', 'users'));

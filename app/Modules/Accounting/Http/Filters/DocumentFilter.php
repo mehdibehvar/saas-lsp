@@ -10,7 +10,7 @@ class DocumentFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = AccountingDocument::query()->with(['records', 'creator']);
+        $this->query = AccountingDocument::query()->with(['records', 'records.account', 'creator', 'payment', 'user']);
     }
 
     public function search($searchKey): self
@@ -18,7 +18,10 @@ class DocumentFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
             $query->where('id', '=', $searchKey)
-                ->orWhere('doc_id', '=', $searchKey);
+                ->orWhere('doc_id', '=', $searchKey)
+                ->orWhereHas('user', function (Builder $query) use ($searchKey) {
+                    $query->search($searchKey);
+                });
         });
 
         return $this;

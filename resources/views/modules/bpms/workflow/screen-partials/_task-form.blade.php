@@ -40,7 +40,7 @@
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>مربوط به</label>
+            <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required>
                 @if(isset($task) && $task->entity)
                     <option value="{{ $task->entity->getMorphClass().','.$task->entity->id }}"
@@ -100,7 +100,7 @@
         <div class="input-group">
             <label>زمان پیگیری</label>
             <input type="text" name="next_followup_date" class="datepicker-middle ltr"
-                   value="{{ isset($task) ? $task->next_followup_date->format('Y-m-d H:i:s') : now()->addHour()->format('Y-m-d H:i:s') }}">
+                   value="{{ isset($task->next_followup_date) ? $task->next_followup_date->format('Y-m-d H:i:s') : now()->addHour()->format('Y-m-d H:i:s') }}">
         </div>
     </div>
 

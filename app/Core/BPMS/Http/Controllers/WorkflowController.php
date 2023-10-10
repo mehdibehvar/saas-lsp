@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
-use App\Core\BPMS\Services\Dispatchers;
+use App\Core\BPMS\TaskDispatcherService\Dispatchers;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -15,7 +15,6 @@ use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
-use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
@@ -26,9 +25,11 @@ class WorkflowController
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
-            ->with(['states', 'variables', 'manager'])
+            ->with(['states' => function ($query) {
+                $query->withCount('tasks');
+            }, 'variables', 'manager'])
             ->search($request->get('s'))
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->paginate(config('pagination.default_per_page'));
 
         return WebResponse::view(
@@ -91,5 +92,32 @@ class WorkflowController
         $workflow->delete();
 
         return JsonResponse::success('فرایند با موفقیت حذف شد.');
+    }
+
+    public function toggleDefault(Workflow $workflow)
+    {
+        if ($workflow->is_default) {
+            return JsonResponse::unprocessableEntity(
+                sprintf(
+                    'این ورکفلو هم اکنون ورکفلو پیشفرض در تایپ %s می باشد.',
+                    $workflow->type->toPersian()
+                )
+            );
+        }
+
+        Workflow::query()
+            ->where('id', '!=', $workflow->id)
+            ->where('type', '=', $workflow->type)
+            ->update(['is_default' => false]);
+
+        $workflow->is_default = true;
+        $workflow->save();
+
+        return JsonResponse::success(
+            sprintf(
+                'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ %s انتخاب شد.',
+                $workflow->type->toPersian()
+            )
+        );
     }
 }

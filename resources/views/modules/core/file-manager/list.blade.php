@@ -65,7 +65,7 @@
                                 </div>
                                 <img class="lg">
                                 <div class="list-col md">
-                                    <span class="title">مربوط به</span>
+                                    <span class="title">انتخاب محصول</span>
                                 </div>
                                 <div class="list-col align-items-center sm">
                                     <span class="title">حجم</span>

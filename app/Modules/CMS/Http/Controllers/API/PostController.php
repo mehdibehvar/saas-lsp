@@ -9,11 +9,10 @@ use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostResource;
+use App\Modules\CMS\Http\Resources\API\V1\PostResource;
 use App\Modules\CMS\Services\PostRichCollector;
 use App\Modules\CMS\Validators\SignalValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class PostController extends Controller
 {

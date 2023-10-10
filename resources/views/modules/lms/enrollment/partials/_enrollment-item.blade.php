@@ -1,15 +1,14 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $enrollment->user?->avatar  }}"
+            <img class="avatar lg" src="{{ $enrollment->user?->avatar_url  }}"
                  alt="{{ $enrollment->user?->real_name }}">
-            <div class="list-col">
-                <span class="title">{{ $enrollment->user?->real_name }}</span>
+            <div class="list-col md">
+                <span class="title">{{ $enrollment->user?->real_name }}
+                    <small
+                        class="subtitle me-1">{{ !is_null($enrollment->user?->mobile) ? to_persian($enrollment->user->mobile) : ''}}</small>
+                </span>
                 <small class="subtitle">{{ $enrollment->user?->email }}</small>
-            </div>
-            <div class="list-col">
-                <span class="title">موبایل</span>
-                <small class="subtitle">{{ $enrollment->user?->mobile }}</small>
             </div>
             <div class="separator"></div>
             <div class="list-col">
@@ -21,8 +20,16 @@
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
         </div>
-        <span
-            class="title {{ $enrollment->is_active ? 'text-success' : 'text-danger' }} d-none d-md-flex">{{ $enrollment->is_active_in_persian }}</span>
+        <label class="ms-4" data-tooltip="فعال/غیرفعال">
+            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
+                  method="post">
+                @method('put')
+                @csrf
+                <input type="checkbox" class="switch success" name="is_active"
+                       @if($enrollment->is_active == 1) checked @endif>
+            </form>
+        </label>
+        @include('Component::progress-circle', ['percent' => $enrollment->progress_percent])
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
            class="row-icon btn-circle sm si-user-arrow-right"
            title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>

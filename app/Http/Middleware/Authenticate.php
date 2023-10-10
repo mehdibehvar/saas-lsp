@@ -2,10 +2,11 @@
 
 namespace App\Http\Middleware;
 
-use App\Core\Authentication\Service\AuthStore;
+use App\Core\Authentication\Http\Controllers\AuthController;
 use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class Authenticate extends Middleware
 {
@@ -27,6 +28,8 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
+            Cookie::queue(AuthController::panelAuthReferer, $request->url(), time() + 3600);
+
             return route('auth.login.form');
         }
     }

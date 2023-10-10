@@ -425,6 +425,34 @@ $(document).ready(function ($) {
 
 });
 
+// inpage search script
+$(document).on('keyup', '#inpagesearch', function (e) {
+    // inpage search script
+    keyword = $(this).val().toLowerCase();
+    $(".srbox, .srtext").removeClass("srmatch srhide");
+    $(".srcontext .srmsg").remove();
+    if(keyword.length == 0 )
+        return false;
+    var matches = 0;
+    $(".srtext").each(function(i, tag) {
+        box = $(this).closest(".srbox");
+        if ($(this).html().toLowerCase().includes(keyword)) {
+            $(this).removeClass("srhide");
+            box.addClass("srmatch").removeClass("srhide");
+            matches++;
+        } else {
+            $(this).addClass("srhide");
+            if(!box.is('.srmatch'))
+                box.addClass("srhide");
+        }
+    });
+    if(matches == 0){
+        $("<p class='srmsg t-title text-secondary-60 text-end'>نتیجه ای برای این جستجو یافت نشد</p>").prependTo(".srcontext");
+    }else{
+        $("<p class='srmsg t-title text-secondary-60 text-end'>"+matches+" نتیجه یافت شد.</p>").prependTo(".srcontext");
+    }
+});
+
 class AjaxForm {
     constructor(form) {
         this.form = form;
@@ -784,12 +812,8 @@ class Tooltipper {
         } else if (tooltipLeft < 4) {
             tooltipLeft = 4;
         }
-        let tooltipTop = elBounds.top + elBounds.height - window.scrollY;
-        if (tooltipTop + tipBounds.height > window.innerHeight - 4) {
-            tooltipTop = elBounds.top - tipBounds.height;
-        } else if (tooltipTop + tipBounds.height > window.scrollY) {
-            tooltipTop = elBounds.top + elBounds.height + window.scrollY;
-        }
+        let tooltipTop = elBounds.top + window.scrollY - (tipBounds.height + 3);
+
         tooltip.style.top = `${tooltipTop}px`;
         tooltip.style.left = `${tooltipLeft}px`;
     }

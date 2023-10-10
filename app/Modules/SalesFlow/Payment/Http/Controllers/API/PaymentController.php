@@ -5,7 +5,7 @@ namespace App\Modules\SalesFlow\Payment\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Events\CartFailed;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
@@ -14,7 +14,11 @@ use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
+use Shetabit\Multipay\Exceptions\InvoiceNotFoundException;
+use Shetabit\Multipay\Exceptions\PurchaseFailedException;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment;
 
@@ -22,21 +26,34 @@ class PaymentController
 {
     public function payRequest(Cart $cart, Request $request)
     {
-        try {
-            $cart->pending()->save();
-        } catch (CartException $e) {
-            return JsonResponse::unprocessableEntity($e->getMessage());
-        }
-
+        $user = UserService::user();
+        $cart->pending()->save();
         $gateway = Gateway::getCurrent($request->get('gateway'));
+        /* @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
+        $callbackUrl = $request->get('callbackUrl');
+
+        if (0 === $payment->amount) {
+            $payment->verified_at = now();
+            $payment->paid()->save();
+
+            event(new PaymentPaid($payment, $user));
+            event(new SalesFlowCompleted($payment->cart, $user));
+
+            return JsonResponse::success(
+                'در حال ثبت نام شما ...',
+                [
+                    'method' => 'get',
+                    'action' => str_replace('response/###payment_id###', 'succeed', $callbackUrl),
+                    'inputs' => ['message' => 'ثبت نام شما انجام شد.']
+                ]
+            );
+        }
 
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
             $payment->save();
         };
-
-        $callbackUrl = $request->get('callbackUrl');
         $callbackUrl = str_replace('###payment_id###', $payment->id, $callbackUrl);
 
         try {
@@ -46,9 +63,13 @@ class PaymentController
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->jsonSerialize();
 
-            return JsonResponse::success('', $response);
+            return JsonResponse::success('در حال انتقال به درگاه پرداخت ...', $response);
         } catch (Exception $e) {
-            return JsonResponse::unprocessableEntity('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+            $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage()
+                : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
+
+            return JsonResponse::unprocessableEntity($errorMessage);
         }
     }
 
@@ -56,34 +77,37 @@ class PaymentController
     {
         $user = UserService::user();
         $gateway = $payment->gateway;
+
+        DB::beginTransaction();
         try {
             $receipt = Payment::via($gateway->driver)
                 ->config($gateway->auth_info->data)
                 ->amount($payment->amount)
                 ->transactionId($payment->transaction_id)
                 ->verify();
-        } catch (InvalidPaymentException $exception) {
-            $payment->error_message = $exception->getMessage();
-            event(new PaymentFailed($payment, $user));
 
-            try {
-                $payment->cart->failed()->save();
-                event(new CartFailed($payment->cart, $user));
-            } catch (CartException $e) {
-            }
-
-            return JsonResponse::unprocessableEntity($exception->getMessage(), ['cart' => $payment->cart_id]);
-        }
-
-        $payment->ref_id = $receipt->getReferenceId();
-        $payment->authority = $request->get('Authority');
-        $payment->verified_at = now();
-        try {
+            $payment->ref_id = $receipt->getReferenceId();
+            $payment->authority = $request->get('Authority');
+            $payment->verified_at = now();
             $payment->paid()->save();
-        } catch (PaymentException $e) {
-            return JsonResponse::unprocessableEntity($e->getMessage());
+
+            event(new PaymentPaid($payment, $user));
+
+        } catch (Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            $payment->error_message = $e->getMessage();
+            event(new PaymentFailed($payment, $user));
+            $payment->cart->failed()->save();
+            $errorMessage = $e instanceof InvalidPaymentException ? $e->getMessage()
+                : 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
+
+            return JsonResponse::unprocessableEntity($errorMessage, ['cart' => $payment->cart_id]);
         }
-        event(new PaymentPaid($payment, $user));
+        DB::commit();
+
+        event(new SalesFlowCompleted($payment->cart, $user));
 
         return JsonResponse::success('پرداخت با موفقیت انجام شد.');
     }

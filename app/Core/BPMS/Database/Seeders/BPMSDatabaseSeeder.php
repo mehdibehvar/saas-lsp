@@ -21,19 +21,7 @@ class BPMSDatabaseSeeder extends Seeder
 {
     public function run()
     {
-        // Add crm_has_email_field to crm settings
-        Setting::query()
-            ->firstOrCreate([
-                'module' => 'crm',
-                'sub_module' => null,
-                'key' => 'crm_has_email_field',
-            ], [
-                'type' => SettingType::Boolean->value,
-                'title' => 'ایمیل در فورم ایجاد تسک باشد یا نه',
-                'value' => 1,
-                'options' => null,
-                'description' => null,
-            ]);
+        $this->call([BPMSSettingsSeeder::class]);
 
         $owner_id = SevenGuysSeeder::getOwner()->id;
         $positions = Position::query()->limit(10)->pluck('name_en')->toArray();
@@ -46,6 +34,7 @@ class BPMSDatabaseSeeder extends Seeder
                 'name_fa' => 'درخواست مرخصی',
                 'max_duration' => 14400,
                 'type' => WorkflowType::Request->value,
+                'is_default' => true,
                 'workflow_manager' => SevenGuysSeeder::getRandomUserId(),
                 'allowed_initiators' => $allowedPositions = (array)Arr::random($positions, rand(1, 3)),
             ]
@@ -118,6 +107,7 @@ class BPMSDatabaseSeeder extends Seeder
             [
                 'created_by' => $owner_id,
                 'name_fa' => 'فروش',
+                'is_default' => true,
                 'max_duration' => 9000,
                 'type' => WorkflowType::Sale->value,
                 'workflow_manager' => SevenGuysSeeder::getRandomUserId(),

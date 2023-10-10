@@ -7,6 +7,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -207,6 +208,13 @@ class Coupon extends Model
         }
 
         return true;
+    }
+
+    public function hasUserUsedTheCoupon(User $user): bool
+    {
+        return $this->carts()
+            ->where('status', '=', CartStatus::PAID)
+            ->where('user_id', '=', $user->id)->exists();
     }
 
     public function user(): BelongsTo

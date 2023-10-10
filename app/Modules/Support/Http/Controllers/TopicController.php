@@ -2,8 +2,6 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -29,19 +27,18 @@ class TopicController
 {
     public function list(Request $request)
     {
-        event(new UserRegistered(User::query()->find(32470)));
-
         $user = UserService::user();
         $topics = (new TopicsFilter)
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'last_replier', 'resolver'])
             ->status($request->get('status'))
-            ->search($request->get('s'))
-            ->orderByTeam();
+            ->search($request->get('s'));
 
         if ($request->get('me') == 1) {
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('created_at', 'DESC')
+        $topics = $topics->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.support.topic.list', compact('topics'));
@@ -52,7 +49,7 @@ class TopicController
         $user = UserService::user();
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topic->addViews();
+        $topic->addViews()->save();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
@@ -82,13 +79,9 @@ class TopicController
 
     public function createOrUpdate(Request $request, Topic $topic)
     {
-        if (!$request->is('api/*')) {
-            $topicValidator = TopicValidator::validateOrFail($request->all());
-        } else {
-            $topicValidator = TopicValidator::fromRequest($request->all());
-            if ($topicValidator->hasErrors() or $topicValidator->hasCustomError()) {
-                return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
-            }
+        $topicValidator = TopicValidator::fromRequest($request->all());
+        if ($topicValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
         }
 
         $user = UserService::user();
@@ -100,22 +93,19 @@ class TopicController
 
         if (!$topic->exists && isset($data['entity_type'])) {
             $entity = DB::table($data['entity_type'])->find($data['entity_id']);
-//            $topic->entity()->associate($entity);
-            if($entity){
+            if ($entity) {
                 $topic->entity_type = $data['entity_type'];
                 $topic->entity_id = $data['entity_id'];
             }
         }
 
-        if (!$topic->exists) {
-            $topic->creator()->associate($user);
-        }
+        $topic->creator_id = $topic->creator_id ?? $user->id;
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
-        $topic->community_id = (isset($data['community']) and is_numeric($data['community'])) ? $data['community'] : null;
+        $topic->community_id = $data['community'] ?? null;
         $topic->save();
 
         if (isset($data['department'])) {

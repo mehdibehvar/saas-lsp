@@ -9,7 +9,7 @@ use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\Accounting\Http\Filters\DocumentFilter;
-use App\Modules\Accounting\Listeners\RegisterAccountingDocumentAfterSalesFlowCompleted;
+use App\Modules\Accounting\Listeners\RegisterAccountingDocument;
 use App\Modules\Accounting\Validators\DocumentValidator;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Exception;
@@ -24,7 +24,7 @@ class DocumentController
         $documents = (new DocumentFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view(
@@ -134,7 +134,7 @@ class DocumentController
         $event->user = $payment->cart->user;
 
         try {
-            (new RegisterAccountingDocumentAfterSalesFlowCompleted())->handle($event);
+            (new RegisterAccountingDocument())->handle($event);
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 

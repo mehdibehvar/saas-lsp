@@ -2,17 +2,19 @@
 
 namespace App\Console;
 
+use App\Core\Comment\Commands\UpdateCommentsStarts;
+use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
+use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
-use App\Modules\Migration\DataMigrator\ChaptersProgressDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
 use App\Modules\Migration\DataMigrator\CouponDataMigrator;
 use App\Modules\Migration\DataMigrator\CRMDataMigrator;
-use App\Modules\Migration\DataMigrator\FAQDataMigrator;
-use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
 use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
+use App\Modules\Migration\DataMigrator\FAQDataMigrator;
 use App\Modules\Migration\DataMigrator\PostsDataMigrator;
+use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
 use App\Modules\Migration\DataMigrator\SumProductItemAttachmentsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
@@ -21,8 +23,8 @@ use App\Modules\Migration\DataMigrator\UpdateEnrollmentProgressPercent;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
-use App\Modules\Support\Listeners\CloseOldTopics;
 use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBabakPostDataMigrator;
+use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -47,8 +49,10 @@ class Kernel extends ConsoleKernel
         UserItemsDataMigrator::class,
         CouponDataMigrator::class,
         GatherAllProductItemTimeDuration::class,
-        ChaptersProgressDataMigrator::class,
         UpdateEnrollmentProgressPercent::class,
+        ChaptersProgressCommand::class,
+        UpdateEmployeesPermissions::class,
+        UpdateCommentsStarts::class,
     ];
 
     /**

@@ -1,29 +1,13 @@
 .card {
   &-info {
     .item, .tab {
-      padding: 14px 20px;
-      gap: 8px;
-
+      padding: 14px;
       .icon {
         font-size: 20px;
-      }
-    }
 
-    &.grid .item {
-      &.lg {
-        padding: 20px 24px 20px 32px;
-
-        .icon {
-          font-size: 32px;
-        }
-
-        .text {
-          gap: 4px;
-        }
-      }
-
-      .title {
-        font-size: 16px;
+          &.md {
+              font-size: 32px;
+          }
       }
     }
 

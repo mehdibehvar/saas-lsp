@@ -108,9 +108,8 @@
 .workflow-states {
     display: -webkit-inline-flex;
     display: inline-flex;
-    align-items: center;
+    align-items: stretch;
     --icon: "\ebad";
-
     > * {
         font-size: 15px;
         line-height: 24px;
@@ -122,13 +121,31 @@
         display: -webkit-inline-flex;
         display: inline-flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: calc(var(--base-gutter) / 2);
-
+        text-align: center;
+        justify-content: center;
+        --icon-size: var(--base-gutter);
+        &.pb-md{
+            padding: calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 2);
+        }
+        .footer{
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            font-size: 12px;
+            background: rgba(0,0,0,.15);
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
         i {
             position: relative;
-            font-size: var(--base-gutter);
-            width: calc(var(--base-gutter) * 1.25);
-            height: calc(var(--base-gutter) * 1.25);
+            font-size: var(--icon-size);
+            width: calc(var(--icon-size) * 1.25);
+            height: calc(var(--icon-size) * 1.25);
             color: var(--secondary-60);
             background: white;
             border-radius: 50%;
@@ -136,28 +153,22 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            left: calc((var(--base-gutter) * 1.875) / 2 * -1);
-            z-index: 1050;
-        }
-        &.without-icon{
-            > * {
-                margin-right: 0;
+            left: calc((var(--icon-size) * 1.875) / 2 * -1);
+            &.md{
+                --icon-size: calc(var(--base-gutter) * 1.5)
             }
         }
         &.dropdown{
             cursor: pointer;
             i{
-                display: -webkit-flex !important;
-                display: flex !important;
                 background: transparent;
-                left: calc(var(--base-gutter) / 2 * -1);
                 top: 2px;
                 color: var(--secondary-70);
                 &.first{
-                    font-size: 33px;
+                    font-size: 35px;
                     left: 0;
-                    top: -12px;
-                    right: -8px;
+                    top: -10px;
+                    right: -80px;
                 }
             }
             &:hover{
@@ -165,6 +176,12 @@
                     color: var(--secondary-60);
                 }
             }
+        }
+    }
+
+    &.without-icon{
+        > * {
+            margin-right: 0;
         }
     }
 
@@ -176,14 +193,16 @@
         > *:first-child {
             border-bottom-right-radius: 8px;
             border-top-right-radius: 8px;
+            .footer{
+                border-bottom-right-radius: 8px;
+            }
         }
 
         > *:last-child {
             border-top-left-radius: 40px;
             border-bottom-left-radius: 40px;
-
-            i {
-                display: none;
+            .footer{
+                border-bottom-left-radius: 8px;
             }
         }
     }

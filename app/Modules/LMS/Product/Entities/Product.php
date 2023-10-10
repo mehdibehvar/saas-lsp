@@ -62,6 +62,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  * @property string url
  * @property array faculty
  * @property string interviewers
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Product extends Model
 {
@@ -376,21 +377,25 @@ class Product extends Model
     public function nextChapter(ProductItem $productItem)
     {
         return $this->items()
+            ->withCount(['publishedChildren'])
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $productItem->order)
             ->orderBy('order')
             ->whereNotNull('published_at')
+            ->having('published_children_count', '>', 0)
             ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
     {
         return ProductItem::query()
+            ->withCount(['publishedChildren'])
             ->where('product_id', $productItem->product_id)
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $productItem->order)
             ->whereNotNull('published_at')
             ->orderByDesc('order')
+            ->having('published_children_count', '>', 0)
             ->first();
     }
 
@@ -456,7 +461,7 @@ class Product extends Model
     /*Accessors*/
     public function getPublishedItemsCountAttribute()
     {
-        return $this->items()->whereNotNull('published_at')->count();
+        return $this->publishedItems()->count();
     }
 
     public function getPersonasDetailAttribute()
@@ -827,6 +832,22 @@ class Product extends Model
     public function scopeSoftSkill(Builder $query): void
     {
         $query->where('tsf', 's');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
+            $query
+                ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                    $query->where('id', '=', $searchKey);
+                })
+                ->orWhere('slug', 'like', "%$searchKey%")
+                ->orWhere('title', 'like', "%$searchKey%")
+                ->orWhere('supertype', $searchKey)
+                ->orWhere('stream_service', 'like', "%$searchKey%")
+                ->orWhere('price', 'like', "%$searchKey%")
+                ->orWhere('age_range', 'like', "%$searchKey%");
+        });
     }
 
     public function paymentPlans(): HasMany

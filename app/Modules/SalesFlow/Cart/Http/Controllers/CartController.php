@@ -33,7 +33,7 @@ class CartController
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('updated_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
@@ -84,34 +84,6 @@ class CartController
             $item = CartItem::newItem($cart, $product, $coupon);
             event(new CartCreated($cart, $user));
             event(new AddedItemToCart($cart, $item, $user));
-        } catch (Exception $e) {
-            DB::rollBack();
-        }
-        DB::commit();
-
-        return JsonResponse::success('اضافه شد.');
-    }
-
-    public function addItem(Cart $cart)
-    {
-        $product = Product::query()
-            ->inRandomOrder()
-            ->first();
-
-        if (! $product) {
-            return JsonResponse::error('محصولی یافت نشد.');
-        }
-
-        DB::beginTransaction();
-        try {
-            $item = $cart->findItem($product);
-            if ($item) {
-                ++$item->quantity;
-                $item->save();
-            } else {
-                $item = CartItem::newItem($cart, $product, $cart->coupon);
-            }
-            event(new AddedItemToCart($cart, $item, UserService::user()));
         } catch (Exception $e) {
             DB::rollBack();
         }

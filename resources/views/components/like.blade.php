@@ -10,6 +10,7 @@
         <span class="bubble"></span>
     </div>
     <div class="avatar-stack me-1">
+        {{--TODO: replaced user avatar. --}}
         @foreach($entity->likes_log->getUsers() as $displayName)
             <img class="mt-0" src="{{ asset('img/demo/avatar').'like.blade.php/'.FAKER('avatar') }}"
                  alt="{{ $displayName }}">

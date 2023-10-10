@@ -87,7 +87,17 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null): Enrollment
+    protected static function boot()
+    {
+        parent::boot();
+        static::saving(function ($model) {
+            if ($model->isDirty()) {
+                $model->last_log_date = Carbon::now();
+            }
+        });
+    }
+
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -104,6 +114,7 @@ class Enrollment extends Model
         $enrollment->entity_type = $entity->getMorphClass();
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
+        $enrollment->cart_id = $cartId;
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
@@ -159,6 +170,7 @@ class Enrollment extends Model
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
+            ->where('is_active', true)
             ->whereNull('refunded_at')
             ->first();
     }
@@ -173,6 +185,11 @@ class Enrollment extends Model
     }
 
     /*Functions*/
+
+    public function toggleActive()
+    {
+        return $this->isActive() ? $this->deactivate() : $this->activate();
+    }
 
     public function recalculateAmounts(): self
     {
@@ -192,11 +209,11 @@ class Enrollment extends Model
         return $this->is_active;
     }
 
-    public function deactivate($description): self
+    public function deactivate($description = ''): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $payload['inactivation_description'] = $description;
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         $this->is_active = false;
         return $this;
     }
@@ -208,10 +225,10 @@ class Enrollment extends Model
 
     public function activate(): self
     {
-        $payload = $this->payload ?? [];
+        $payload = $this->getPayloadAsArray();
         $this->is_active = true;
         $payload['inactivation_description'] = '';
-        $this->payload = $payload;
+        $this->payload = json_encode($payload);
         return $this;
     }
 
@@ -288,24 +305,15 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function updateProgressPercent(): self
+    public function getPayloadAsArray(): array
     {
-        $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
-        $productItemCount = $this->entity->items()->whereNotIn('type', [
-            ProductItemType::Heading,
-            ProductItemType::Chapter,
-        ])->count();
+        if(is_array($this->payload) and empty($this->payload)){
+            $payload = '';
+        }else{
+            $payload = $this->payload;
+        }
 
-        $progressPercent = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
-        $this->progress_percent = $progressPercent;
-        return $this;
-    }
-
-    public function updateLastLogDate(): self
-    {
-        $this->last_log_date = Carbon::now();
-
-        return $this;
+        return json_decode($payload, true) ?? [];
     }
 
     /*Accessors*/
@@ -456,5 +464,10 @@ class Enrollment extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    public function enrollmentLogs(): HasMany
+    {
+        return $this->hasMany(EnrollmentLog::class);
     }
 }

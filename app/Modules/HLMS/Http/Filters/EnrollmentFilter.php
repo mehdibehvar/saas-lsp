@@ -39,11 +39,4 @@ class EnrollmentFilter extends EntityFilter
 
         return $this;
     }
-
-    public function latest(): static
-    {
-        $this->query->latest();
-
-        return $this;
-    }
 }

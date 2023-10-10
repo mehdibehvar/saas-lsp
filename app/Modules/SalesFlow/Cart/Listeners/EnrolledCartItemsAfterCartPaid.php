@@ -34,7 +34,7 @@ class EnrolledCartItemsAfterCartPaid
         }
 
         /* @var CartItem $item */
-        foreach ($cart->items as $item) {
+        foreach ($cart->items()->with('cart', 'cart.coupon')->get() as $item) {
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {
                 $this->handleLMSProduct($item, $entity, $user);
@@ -50,12 +50,6 @@ class EnrolledCartItemsAfterCartPaid
                 $this->handleShopProduct($item, $entity, $user);
             }
         }
-
-        try {
-            event(new SalesFlowCompleted($cart, $user));
-        }catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-        }
     }
 
     /**
@@ -63,7 +57,7 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->amountPaidForThisItem())->save();
     }
 
     /**
@@ -71,7 +65,7 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->amountPaidForThisItem())->save();
     }
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)

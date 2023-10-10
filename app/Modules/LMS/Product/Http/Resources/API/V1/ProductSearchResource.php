@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Modules\LMS\Product\Http\Resources\API\V1;
+
+use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @property-read Product $resource
+ */
+class ProductSearchResource extends JsonResource
+{
+    public function toArray($request)
+    {
+        return [
+            'slug' => $this->resource->slug,
+            'title' => $this->resource->title,
+            'price' => $this->resource->price,
+            'total_duration' => $this->resource->total_attachments_durations,
+            // json column TODO: cast to array
+            'meta' => $this->resource->meta,
+            // with count relation
+            'items_count' => $this->resource->items_count,
+        ];
+    }
+
+    public function with($request)
+    {
+        return [
+            'success' => true
+        ];
+    }
+}

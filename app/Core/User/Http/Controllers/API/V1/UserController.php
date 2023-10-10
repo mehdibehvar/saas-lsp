@@ -3,10 +3,9 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Utilities\Verification;
-use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
@@ -14,8 +13,8 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
-use App\Core\User\Validators\API\MobileVerificationCodeValidator;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Core\User\Validators\API\UploadProfileImageValidator;
@@ -27,7 +26,6 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
-use Creativeorange\Gravatar\Facades\Gravatar;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -102,19 +100,15 @@ class UserController extends Controller
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 
-    public function me(Request $request)
+    public function me(Request $request, Avatar $avatar)
     {
         $user = $request->user();
-        if (is_null($user->avatar_url) && $user->email && is_valid_email($user->email)) {
-            $user->avatar_url = Gravatar::get($user->email);
-        }
+        $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
                     ->where('user_id', '=', $user->id);
             })->count();
-
-        unset($user['password']);
 
         return JsonResponse::success('', $user->toArray());
     }

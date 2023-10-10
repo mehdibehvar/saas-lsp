@@ -20,7 +20,7 @@ class UnitAssignmentConditionsController
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $assignmentConditions = (new UnitAssignmentConditionFilter($unit))
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 

@@ -2,7 +2,6 @@
 
 namespace App\Core\User\Http\Resources\Api\V1;
 
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserEnrollmentsResource extends JsonResource

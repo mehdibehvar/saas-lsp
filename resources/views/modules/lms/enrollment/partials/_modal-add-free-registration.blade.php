@@ -11,28 +11,11 @@
             <div class="input-group">
                 <label>کاربر</label>
                 <select name="user_id" class="select2" id="users_list">
-{{--                    @foreach($users as $user)--}}
-{{--                        <option value="{{ $user->id }}">{{ $user->real_name }}</option>--}}
-{{--                    @endforeach--}}
                 </select>
             </div>
             <div class="input-group">
                 <label>دوره</label>
-                <select name="product_id" class="select2">
-                    <option></option>
-                    @foreach($onSaleProductsAndChapter as $product)
-                        @if($product instanceof \App\Modules\LMS\Product\Entities\Product)
-                            <option value="{{ $product->id }}-product">{{'محصول: ' .  $product->title }}</option>
-                        @else
-                            @foreach($product as $item)
-                                @if($item->type == \App\Modules\LMS\Product\Enums\ProductItemType::Chapter)
-                                    <option value="{{ $item->id }}-product_item">{{ 'سرفصل: ' . $item->title }}</option>
-                                @elseif($item->type != \App\Modules\LMS\Product\Enums\ProductItemType::Chapter)
-                                    <option value="{{ $item->id }}-product_item">{{ 'جلسه: ' . $item->title }}</option>
-                                @endif
-                            @endforeach
-                        @endif
-                    @endforeach
+                <select name="product_id" class="select2" id="product_chapter_lists">
                 </select>
             </div>
             <div class="input-group">

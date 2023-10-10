@@ -15,7 +15,7 @@ class IconControllers
     {
         $icons = (new IconFilter())
             ->search($request->get('s'))
-            ->orderBy('id')
+            ->orderByDesc('id')
             ->get();
 
         return WebResponse::view(

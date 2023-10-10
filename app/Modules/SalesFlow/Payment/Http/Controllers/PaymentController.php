@@ -10,6 +10,7 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartFailed;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
@@ -18,9 +19,11 @@ use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
 use App\Modules\SalesFlow\Payment\Validators\DirectPaymentValidator;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment;
@@ -32,7 +35,7 @@ class PaymentController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $payments = (new PaymentFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
         return WebResponse::view('modules.salesflow.payment.list', compact('payments'));
@@ -59,15 +62,21 @@ class PaymentController
         $cart = Cart::init($user, $ip);
         $cartItem = CartItem::newItem($cart, $entity);
         event(new AddedItemToCart($cart, $cartItem, $user));
-
-        try {
-            $cart->pending()->save();
-        } catch (CartException $e) {
-            return redirect()->back()->withErrors($e->getMessage());
-        }
+        $cart->pending()->save();
 
         $gateway = Gateway::getCurrent($request->get('gateway'));
+        /* @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
+
+        if (0 === $payment->amount) {
+            $payment->verified_at = now();
+            $payment->paid()->save();
+
+            event(new PaymentPaid($payment, $user));
+            event(new SalesFlowCompleted($payment->cart, $user));
+
+            return JsonResponse::success('پرداخت با موفقیت انجام شد.');
+        }
 
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
@@ -76,7 +85,6 @@ class PaymentController
 
         $callbackUrl = route('salesflow.payment.directResponse', $payment->getKey());
 
-
         try {
             return Payment::via($gateway->driver)
                 ->config($gateway->auth_info->data)
@@ -84,7 +92,9 @@ class PaymentController
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->render();
         } catch (Exception $e) {
-            return redirect()->back()->withErrors('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            return WebResponse::redirectBack(501)->withErrors('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
         }
     }
 
@@ -102,20 +112,29 @@ class PaymentController
                 ->amount($payment->amount)
                 ->transactionId($payment->transaction_id)
                 ->verify();
-        } catch (InvalidPaymentException $exception) {
-            $payment->error_message = $exception->getMessage();
+
+            $payment->ref_id = $receipt->getReferenceId();
+            $payment->authority = $request->get('Authority');
+            $payment->verified_at = now();
+            $payment->paid()->save();
+
+            event(new PaymentPaid($payment, $user));
+
+        } catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+
+            $payment->error_message = $e->getMessage();
             event(new PaymentFailed($payment, $user));
 
-            try {
-                $payment->cart->failed()->save();
-                event(new CartFailed($payment->cart, $user));
-            } catch (CartException $e) {
-            }
+            $payment->cart->failed()->save();
+            event(new CartFailed($payment->cart, $user));
+            $errorMessage = $e instanceof InvalidPaymentException ? $e->getMessage()
+                : 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
 
             return WebResponse::view(
                 'modules.salesflow.payment.failed',
                 [
-                    'message' => $exception->getMessage(),
+                    'message' => $errorMessage,
                     'entityType' => $entity->getMorphClass(),
                     'entityId' => $entity->id,
                     'backUrl' => $backUrl
@@ -123,23 +142,7 @@ class PaymentController
             );
         }
 
-        $payment->ref_id = $receipt->getReferenceId();
-        $payment->authority = $request->get('Authority');
-        $payment->verified_at = now();
-        try {
-            $payment->paid()->save();
-        } catch (PaymentException $e) {
-            return WebResponse::view(
-                'modules.salesflow.payment.failed',
-                [
-                    'message' => $e->getMessage(),
-                    'entityType' => $entity->getMorphClass(),
-                    'entityId' => $entity->id,
-                    'backUrl' => $backUrl
-                ]
-            );
-        }
-        event(new PaymentPaid($payment, $user));
+        event(new SalesFlowCompleted($payment->cart, $user));
 
         return WebResponse::view(
             'modules.salesflow.payment.success',

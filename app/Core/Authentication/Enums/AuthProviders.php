@@ -2,9 +2,9 @@
 
 namespace App\Core\Authentication\Enums;
 
-use App\Core\Authentication\Service\Providers\OtpProvider;
-use App\Core\Authentication\Service\Providers\PasswordProvider;
-use App\Core\Authentication\Service\Providers\SocialProvider;
+use App\Core\Authentication\AuthService\Providers\OtpProvider;
+use App\Core\Authentication\AuthService\Providers\PasswordProvider;
+use App\Core\Authentication\AuthService\Providers\SocialProvider;
 
 enum AuthProviders: string
 {

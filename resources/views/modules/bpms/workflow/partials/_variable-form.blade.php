@@ -67,8 +67,19 @@
             </div>
         </div>
 
-        <div class="col-12 d-flex">
-            <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
+        <div class="col-12 ">
+            <div class="row align-items-center">
+                <div class="col-lg-4">
+                    <label>
+                        <input class="switch" type="checkbox"
+                               name="display_in_client_form" {{ isset($variable) && $variable->display_in_client_form ? 'checked' : ''  }}>
+                        <span>نمایش در فرم کلاینت</span>
+                    </label>
+                </div>
+                <div class="col-lg-8 d-flex">
+                    <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
+                </div>
+            </div>
         </div>
     </div>
 </form>

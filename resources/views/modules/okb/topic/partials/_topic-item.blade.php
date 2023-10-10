@@ -11,7 +11,7 @@
                 <span class="title md">{{ $topic->title }}</span>
                 <small class="subtitle">
                     <img class="avatar sm d-none d-sm-inline" title="{{ $topic->creator->display_name }}"
-                         src="{{ $topic->creator->avatar }}">
+                         src="{{ $topic->creator->avatar_url }}">
                     {{ $topic->creator->display_name }}
                 </small>
             </div>

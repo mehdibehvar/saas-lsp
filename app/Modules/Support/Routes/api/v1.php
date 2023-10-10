@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Support\Entities\Reply;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Support\Http\Controllers\API\TopicController as APITopicController;
 use App\Modules\Support\Http\Controllers\TopicController;
@@ -12,10 +13,11 @@ Route::prefix('support/topic')->group(function () {
     Route::get('{id}', [APITopicController::class, 'find']);
     Route::get('{topic:id}/related-topics', [APITopicController::class, 'relatedTopics']);
     Route::get('{topic:id}/participants', [APITopicController::class, 'participants']);
-    Route::post('', [TopicController::class, 'createOrUpdate']);
+    Route::post('', [TopicController::class, 'createOrUpdate'])
+        ->middleware('auth:sanctum');
 });
 
-Route::prefix('support/topic/{topic:id}/reply')->group(function () {
+Route::prefix('support/topic/{topic:id}/reply')->middleware('auth:sanctum')->group(function () {
     Route::post('', [ReplyController::class, 'reply']);
 
     Route::put('{reply:id}', [ReplyController::class, 'update'])

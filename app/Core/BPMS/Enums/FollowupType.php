@@ -9,6 +9,7 @@ enum FollowupType: string
     case Coupon = 'coupon';
     case AutoAction = 'auto_action';
     case Notice = 'notice';
+    case TaskChanges = 'task_changes';
 
     public function toPersian()
     {
@@ -18,6 +19,7 @@ enum FollowupType: string
             self::Coupon => 'کدتخفیف',
             self::AutoAction => 'ثبت سیستمی',
             self::Notice => 'ارسال پیام',
+            self::TaskChanges => 'بروزرسانی',
         };
     }
 
@@ -29,12 +31,18 @@ enum FollowupType: string
           self::Coupon => 'si-procent-circle-r',
           self::AutoAction => 'si-processor-r',
           self::Notice => 'si-comment-text-r',
+          self::TaskChanges => 'si-server-r',
         };
     }
 
     public function isNotice()
     {
         return $this == self::Notice;
+    }
+
+    public function isTaskChanges()
+    {
+        return $this == self::TaskChanges;
     }
 
     public function isRefer()

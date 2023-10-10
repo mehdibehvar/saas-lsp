@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Core\BPMS\Http\Controllers\API;
+
+use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
+use App\Core\BPMS\TaskDispatcherService\AutomaticTaskDispatcher;
+use App\Core\BPMS\Validators\WorkflowFormValidator;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
+use Illuminate\Http\Request;
+
+class WorkflowFormController
+{
+    public function prepareForm(Workflow $workflow)
+    {
+        $workflow->load(['variables' => function ($query) {
+            $query->where('display_in_client_form', '=', true);
+        }]);
+
+        return WorkflowResource::make($workflow);
+    }
+
+    public function store(Workflow $workflow, Request $request, Task $task)
+    {
+        $validator = WorkflowFormValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+        $user = User::findByMobile($validator->get('mobile'));
+        if (!$user && $validator->get('email')) {
+            $user = User::findByEmail($validator->get('email'));
+        }
+        $taskData = new TaskDTO(
+            $validator->get('full_name'),
+            $validator->get('mobile'),
+            $validator->get('email'),
+            $user?->id,
+            $validator->get('entity_type'),
+            $validator->get('entity_id'),
+            $validator->get('variable_values'),
+            $validator->get('description'),
+            [
+                'timeToCall' => $validator->get('time2call'),
+                'source' => $validator->get('source')
+            ]
+        );
+
+        $task->prepareTask($workflow, $taskData)->save();
+        AutomaticTaskDispatcher::dispatch($task);
+
+        return JsonResponse::success('درخواست مشاوره شما با موفقیت ثبت شد.');
+    }
+}

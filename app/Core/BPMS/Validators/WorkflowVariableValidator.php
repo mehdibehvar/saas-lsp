@@ -12,11 +12,12 @@ class WorkflowVariableValidator extends EntityValidator
         return [
             'name_fa' => 'required|string|max:512',
             'name_en' => 'required|string|max:256',
-            'type' => 'required|in:'.implode(',', array_column(WorkflowVariablesType::cases(), 'value')),
+            'type' => 'required|in:' . implode(',', array_column(WorkflowVariablesType::cases(), 'value')),
             'validation' => 'required|string|max:256',
             'description' => 'nullable|string',
             'payload' => 'nullable|array',
             'direction' => 'nullable|in:ltr,rtl',
+            'display_in_client_form' => 'nullable|in:on'
         ];
     }
 }

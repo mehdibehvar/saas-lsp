@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use Illuminate\Database\Eloquent\Builder;
 
 // TODO: develop CouponPolicy.
@@ -44,6 +45,10 @@ class CouponPolicy
 
         if (! $coupon->isActive()) {
             return AccessResponse::deny('کدتخفیف شما منقضی شده است.');
+        }
+
+        if ($coupon->hasUserUsedTheCoupon($user)) {
+            return AccessResponse::deny('شما قبلا از این کدتخفیف استفاده کرده اید.');
         }
 
         if ($coupon->min_cart_price && $cart->total_price < $coupon->min_cart_price) {

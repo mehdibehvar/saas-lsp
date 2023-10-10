@@ -8,7 +8,7 @@ use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
-use App\Modules\Support\Http\Resources\BestUsersResource;
+use App\Modules\Support\Http\Resources\Api\V1\BestUsersResource;
 use App\Modules\Support\Services\CommunityRichCollector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +35,7 @@ class CommunityController extends Controller
             ->withCount($request->get('withCount'))
             ->with($with)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->get()
             ->toArray();
 
@@ -51,7 +51,7 @@ class CommunityController extends Controller
 
         $community = Community::query()
             ->withCount('topics')
-            ->with(['children'])
+            ->with(['children', 'parent', 'parent.parent'])
             ->where('id', $id)
             ->orWhere('slug', $id)
             ->first();
