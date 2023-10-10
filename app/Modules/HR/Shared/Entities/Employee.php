@@ -57,7 +57,8 @@ class Employee extends Model
                 $query->whereIn('position_id', $positionIds)
                     ->orWhere(function ($query) use ($positionIds) {
                         foreach ($positionIds as $id) {
-                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+//                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+                            $query->orWhereJsonContains('other_positions', $id);
                         }
                     });
             })->first();
