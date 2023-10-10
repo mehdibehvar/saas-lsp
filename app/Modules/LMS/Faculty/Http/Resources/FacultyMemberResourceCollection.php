@@ -35,9 +35,6 @@ class FacultyMemberResourceCollection extends JsonResource
     private function getTotalOfAllProductAttachmentDuration(): int
     {
         $totalAttachmentDurations = 0;
-        if (!$this->products) {
-            return $totalAttachmentDurations;
-        }
 
         foreach ($this->products as $product) {
             $totalAttachmentDurations += $product->total_attachments_durations;
