@@ -90,7 +90,7 @@ class Faculty extends Model
             ->where(function ($query) {
                 $query
                     ->whereJsonContains('teachers', ['id' => $this->user_id])
-                    ->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(mentors, "$[0]")) = ?', [$this->user_id]);
+                    ->orWhereJsonContains('mentors', [$this->user_id]);
             })
             ->pluck('id')
             ->toArray();
