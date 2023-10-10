@@ -14,7 +14,7 @@ class TopicResourceCollection extends JsonResource
     public function toArray($request): array
     {
         $topic = $this->resource->toArray();
-        $data = [
+        return [
             'id' => $this->id,
             'creator_id' => $this->creator_id,
             'community_id' => $this->community_id,
@@ -46,36 +46,13 @@ class TopicResourceCollection extends JsonResource
             'deleted_at' => $this->deleted_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'replies' => isset($topic['replies']) ? ReplyResourceCollection::collection($this->replies) : null,
+            'creator' => $topic['creator'] ?? null,
+            'community' => $topic['community'] ?? null,
+            'entity' => $topic['entity'] ?? null,
+            'last_replier' => $topic['lastReplier'] ?? null,
+            'resolver' => $topic['resolver'] ?? null,
+            'attachments' => $topic['attachments'] ?? null,
         ];
-
-        if (isset($topic['replies'])) {
-            $data['replies'] = ReplyResourceCollection::collection($this->replies);
-        }
-
-        if (isset($topic['creator'])) {
-            $data['creator'] = $topic['creator'];
-        }
-
-        if (isset($topic['community'])) {
-            $data['community'] = $topic['community'];
-        }
-
-        if (isset($topic['entity'])) {
-            $data['entity'] = $topic['entity'];
-        }
-
-        if (isset($topic['lastReplier'])) {
-            $data['last_replier'] = $topic['lastReplier'];
-        }
-
-        if (isset($topic['resolver'])) {
-            $data['resolver'] = $topic['resolver'];
-        }
-
-        if (isset($topic['attachments'])) {
-            $data['attachments'] = $topic['attachments'];
-        }
-
-        return $data;
     }
 }

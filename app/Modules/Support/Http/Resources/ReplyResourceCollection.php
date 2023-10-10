@@ -14,7 +14,7 @@ class ReplyResourceCollection extends JsonResource
     public function toArray($request): array
     {
         $reply = $this->resource->toArray();
-        $data = [
+        return [
             'id' => $this->id,
             'replier_id' => $this->replier_id,
             'topic_id' => $this->topic_id,
@@ -27,12 +27,7 @@ class ReplyResourceCollection extends JsonResource
             'deleted_at' => $this->deleted_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'replier' => $reply['replier'] ?? null,
         ];
-
-        if (isset($reply['replier'])) {
-            $data['replier'] = $this->replier;
-        }
-
-        return $data;
     }
 }
