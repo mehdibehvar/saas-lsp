@@ -55,15 +55,17 @@ class UpdateFacultyMembersUsername extends Command
             return;
         }
 
-        $user = User::query()->where('username', $facultyAsOldUser->user_login)->exists();
+        $user = User::query()->where('username', $facultyAsOldUser->user_login)->first();
         if ($user) {
             return;
         }
 
-        User::query()
-            ->where('id', $faculty->user_id)
-            ->update([
-                'username' => $facultyAsOldUser->user_login,
-            ]);
+        if (!$user->username) {
+            User::query()
+                ->where('id', $faculty->user_id)
+                ->update([
+                    'username' => $facultyAsOldUser->user_login,
+                ]);
+        }
     }
 }
