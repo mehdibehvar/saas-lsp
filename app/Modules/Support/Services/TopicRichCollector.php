@@ -65,10 +65,11 @@ class TopicRichCollector extends RichCollector
 
         if (isset($topic->toArray()['replies'])) {
             $positionsIds = config('hr.allowed_positions_for_from_support');
+            $replierIds = $topic->replies->pluck('replier_id')->toArray();
+            $employeeIds = $this->getEmployeeIds($replierIds, $positionsIds);
 
-            $topic->replies->each(function ($reply) use ($positionsIds) {
-                $replier = Employee::findByUserAndPosition($reply->replier_id, $positionsIds);
-                if (!$replier) {
+            $topic->replies->each(function ($reply) use ($employeeIds) {
+                if (!in_array($reply->replier_id, $employeeIds)) {
                     $reply->from_support = false;
                 } else {
                     $reply->from_support = true;
@@ -119,5 +120,21 @@ class TopicRichCollector extends RichCollector
         }
 
         return $data['topic_id'];
+    }
+
+    private function getEmployeeIds(array $replierIds, array $positionsIds): array
+    {
+        return Employee::query()
+            ->whereIn('user_id', $replierIds)
+            ->where(function ($query) use ($positionsIds) {
+                $query->whereIn('position_id', $positionsIds)
+                    ->orWhere(function ($query) use ($positionsIds) {
+                        foreach ($positionsIds as $id) {
+                            $query->orWhereJsonContains('other_positions', $id);
+                        }
+                    });
+            })
+            ->pluck('user_id')
+            ->toArray();
     }
 }
