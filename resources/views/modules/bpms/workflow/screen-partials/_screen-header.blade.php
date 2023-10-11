@@ -11,7 +11,7 @@
                 </a>
             @endforeach
         </div>
-        <button class="btn-white icon me-auto">
+        <button class="btn-white icon me-auto" onclick="toggleClass(this, '.board-list.toggle', 'active')">
             <i class="si-search-r"></i>
         </button>
     </div>
@@ -66,7 +66,7 @@
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                     @endif
-                    <select name="filter" class="select2-sm-solid">
+                    <select name="filter" class="sm select2-sm-solid">
                         <option></option>
                         <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
                         <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>

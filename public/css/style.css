@@ -13824,6 +13824,8 @@ a.badge-message:hover {
   display: -webkit-flex;
   display: flex;
   gap: var(--base-gutter);
+  position: relative;
+  --list-width: 272px;
 }
 .board-list {
   display: flex;
@@ -13835,7 +13837,7 @@ a.badge-message:hover {
   max-height: calc(100% - 2px);
   position: relative;
   box-shadow: 0 1px 1px rgba(18, 115, 235, 0.3), 0 0 1px rgba(18, 115, 235, 0.15);
-  width: 272px;
+  width: var(--list-width);
 }
 .board-list-header {
   flex: 0 0 auto;
@@ -13875,8 +13877,8 @@ a.badge-message:hover {
 .board-list-cards {
   margin: 0 4px 4px;
   padding: 0 4px 4px;
-  overflow-y: auto;
   z-index: 1;
+  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -13885,18 +13887,13 @@ a.badge-message:hover {
 }
 .board-list-card {
   border-radius: 8px;
-  flex-shrink: 0;
-  text-decoration: none;
   background-color: #fff;
   box-shadow: 0 1px 1px rgba(18, 115, 235, 0.2), 0 0 1px rgba(18, 115, 235, 0.075);
   color: var(--secondary);
   cursor: pointer;
   display: block;
   width: 100%;
-  max-width: 300px;
-  min-height: 20px;
   position: relative;
-  scroll-margin: 8px;
   z-index: 0;
   padding: 8px 12px 4px;
 }
@@ -13967,6 +13964,23 @@ a.badge-message:hover {
 }
 .board-list-card:hover {
   background-color: rgba(255, 255, 255, 0.65);
+}
+.board-list.toggle {
+  position: absolute;
+  z-index: 10;
+  max-width: 100%;
+  height: 100%;
+  left: 0;
+  transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1), padding-left 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+.board-list.toggle.active {
+  width: calc(var(--list-width) * 1.5 + var(--base-gutter));
+  box-shadow: calc(var(--base-gutter) / 2) 1px var(--base-gutter) rgba(18, 115, 235, 0.15);
+  opacity: 1;
 }
 .board-list-footer {
   align-items: center;
