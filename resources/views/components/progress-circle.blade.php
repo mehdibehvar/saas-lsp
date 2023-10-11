@@ -1,15 +1,9 @@
 <?php
     $stroke_theme = '';
-    if($percent < 25){
-        $stroke_theme = 'var(--danger)';
-    }
-    else if($percent < 50){
-        $stroke_theme = 'var(--warning)';
-    }
-    else if($percent < 75){
+    if($percent <= 99){
         $stroke_theme = 'var(--primary)';
     }
-    else if($percent <= 100){
+    else if($percent = 100){
         $stroke_theme = 'var(--success)';
     }
     if(isset($theme)){
