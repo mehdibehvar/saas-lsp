@@ -16,6 +16,7 @@
                 <div class="board-list toggle padding-x">
                     <div class="board-list-header padding-y px-0">
                         <input class="sm border-0 bg-primary-30" type="text" placeholder="برای جستجو تایپ کن ...">
+                        <button class="sm btn-light-primary" onclick="toggleClass(this, '.board-list.toggle', 'active')">بستن</button>
                     </div>
                     <img class="w-50 m-auto" src="{{  asset('img/icons/board-card.svg') }}" alt="">
 

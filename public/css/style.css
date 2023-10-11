@@ -13828,8 +13828,10 @@ a.badge-message:hover {
   --list-width: 272px;
 }
 .board-list {
+  display: -webkit-flex;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   background-color: var(--primary-15);
   border-radius: calc(var(--base-radius) * 1.5);
   box-sizing: border-box;
@@ -13967,7 +13969,7 @@ a.badge-message:hover {
 }
 .board-list.toggle {
   position: absolute;
-  z-index: 10;
+  z-index: 2;
   max-width: 100%;
   height: 100%;
   left: 0;
@@ -13979,7 +13981,7 @@ a.badge-message:hover {
 }
 .board-list.toggle.active {
   width: calc(var(--list-width) * 1.5 + var(--base-gutter));
-  box-shadow: calc(var(--base-gutter) / 2) 1px var(--base-gutter) rgba(18, 115, 235, 0.15);
+  box-shadow: calc(var(--base-gutter) / 2) 1px var(--base-gutter) rgba(18, 115, 235, 0.15), 0 1px 1px rgba(18, 115, 235, 0.2), 0 0 1px rgba(18, 115, 235, 0.075);
   opacity: 1;
 }
 .board-list-footer {
@@ -16787,8 +16789,6 @@ a.badge-message:hover {
 }
 .dropdown .menu > *:not(.separator).header {
   font-weight: 600;
-  justify-content: center;
-  padding-bottom: calc(var(--base-gutter) * 1.5);
   color: var(--secondary-50);
   align-items: center;
 }
@@ -17089,9 +17089,8 @@ select.sm, .dropdown.select.sm, input:not(input[type=radio], input[type=checkbox
   line-height: 40px;
 }
 
-select, .dropdown.select {
-  padding-left: 40px;
-  background-color: var(--input-bg);
+select, .dropdown.select, .dropdown-arrow {
+  padding-left: 40px !important;
   -moz-appearance: none;
   -webkit-appearance: none;
   background-repeat: no-repeat;
@@ -17101,9 +17100,13 @@ select, .dropdown.select {
   appearance: none;
   background-image: url("../img/form_triangle.svg");
 }
-select.sm, .dropdown.select.sm {
+select.sm, .dropdown.select.sm, .dropdown-arrow.sm {
   background-size: 12px 6px;
   background-position-y: 19px;
+}
+
+select, .dropdown.select {
+  background-color: var(--input-bg);
 }
 
 textarea:not(.select2-search__field, .editable), #editorjs {
@@ -18679,7 +18682,7 @@ tool-tip {
 }
 
 .sticky-action {
-  z-index: 1000000;
+  z-index: 3;
   position: fixed;
   left: calc(var(--base-gutter) * 2);
   bottom: calc(var(--base-gutter) * 2);
@@ -20713,10 +20716,6 @@ video {
   }
   .dropdown .menu {
     padding: 4px 0;
-    min-width: 75vw;
-  }
-  .dropdown .menu.lg {
-    min-width: 75vw;
   }
   .dropdown.user .menu .header {
     padding: 0 16px;
@@ -20733,6 +20732,9 @@ video {
   }
   .avatar.lg, .avatar-info.lg {
     --size: 24px;
+  }
+  .avatar.xxl, .avatar-info.xxl {
+    --size: 34px;
   }
   .progress-circle.responsive {
     width: 40px;
@@ -20861,6 +20863,12 @@ video {
   .card-grid-activable .title {
     font-size: 15px;
     line-height: 26px;
+  }
+  .dropdown .menu {
+    min-width: 65vw;
+  }
+  .dropdown .menu.lg {
+    min-width: 65vw;
   }
   .card-checked {
     gap: 4px;

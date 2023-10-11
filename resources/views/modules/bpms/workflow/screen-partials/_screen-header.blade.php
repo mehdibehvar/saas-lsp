@@ -1,7 +1,23 @@
 @php($filter = request('filter'))
 <section class="px-0">
     <div class="header bg-primary-10 py-0 pe-0">
-        <div class="card-info">
+        <div class="dropdown card-info d-md-none">
+            <div href="" class="item active select dropdown-arrow">
+                    <span class="title fw-900 ps-2">
+                        {{ $workflow->name_fa }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
+                    </span>
+            </div>
+            <div class="menu">
+                @foreach($relatedWorkflow as $id => $name)
+                    <a href="" class="{{ $workflow->id == $id ? 'active' : '' }}">
+                        {{ $name }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian(rand(1,100)) }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+        <div class="card-info d-none d-md-flex">
             @foreach($relatedWorkflow as $id => $name)
                 <a href="" class="item {{ $workflow->id == $id ? 'active' : '' }}">
                     <span class="title fw-900">
@@ -17,7 +33,7 @@
     </div>
     <div class="content padding-x bg-primary-13 ">
         <div class="row">
-            <div class="col-2-5 d-flex gap-2">
+            <div class="col-lg-2-5 col-8 d-flex gap-2">
                 <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
@@ -65,10 +81,10 @@
                     </select>
                 </form>
             </div>
-            <div class="col-3 d-flex gap-2 me-auto justify-content-end">
+            <div class="col-lg-3 col-4 d-flex gap-2 me-auto justify-content-end">
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
-                    جدید
+                    <span class="d-none d-sm-flex">جدید</span>
                 </button>
                 <button class="sm btn-white icon">
                     <i class="si-link-2-r"></i>

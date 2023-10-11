@@ -448,7 +448,7 @@ tool-tip {
     }
 }
 .sticky-action{
-    z-index: 1000000;
+    z-index: 3;
     position: fixed;
     left: calc(var(--base-gutter) * 2);
     bottom: calc(var(--base-gutter) * 2);
