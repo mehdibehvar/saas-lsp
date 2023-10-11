@@ -2,12 +2,7 @@
 
 namespace App\Core\User\Http\Resources\Api\V1;
 
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductItemType;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserProductResource extends JsonResource
@@ -15,8 +10,8 @@ class UserProductResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {
@@ -57,7 +52,7 @@ class UserProductResource extends JsonResource
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'items_count' => count($this->publishedItems->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])),
+            'items_count' => $this->available_items_count,
         ];
     }
 }

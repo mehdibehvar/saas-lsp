@@ -16,11 +16,18 @@ class UserRichCollector extends RichCollector
 {
     public function courses(Request $request, array $data): void
     {
-        $enrollments = Enrollment
-            ::with(['entity', 'entity.items'])
+        $enrollments = Enrollment::query()
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->paginate($data['per_page'] ?? config('pagination.default_per_page'));
+
+        $enrollments->where('entity_type', '=', 'lms_products')
+            ->load([
+                'entity' => function ($query) {
+                    $query->withCount(['availableItems']);
+                },
+                'entity.publishedItems'
+            ]);
 
         UserEnrollmentsResource::collection($enrollments);
 

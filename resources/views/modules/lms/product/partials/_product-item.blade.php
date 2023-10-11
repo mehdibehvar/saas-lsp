@@ -11,7 +11,7 @@
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
-                <span class="title">{{ $product->enrollments_count_in_persian }} دانشجو</span>
+                <span class="title">{{ to_persian($product->enrollments_count) }} دانشجو</span>
                 <span class="subtitle">
                     @if($product->price == 0)
                         رایگان
@@ -23,10 +23,10 @@
             <div class="separator"></div>
             <div class="list-col">
                 <span class="title">{{ to_persian($product->all_chapters_count) }} سرفصل
-                    | {{ to_persian($product->chapters_count) }} منتشر شده
+                    | {{ to_persian($product->available_chapters_count) }} منتشر شده
                 </span>
                 <span class="subtitle">{{ to_persian($product->all_items_count) }} جلسه
-                    | {{ to_persian($product->items_count) }} منتشر شده
+                    | {{ to_persian($product->available_items_count) }} منتشر شده
                 </span>
             </div>
         </div>

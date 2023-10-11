@@ -4,14 +4,12 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\General\Utilities\Ip;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -46,7 +44,6 @@ use App\Modules\Support\Entities\Community;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -56,6 +53,7 @@ class ProductController extends Controller
     {
         $productsFilter = new ProductsFilter();
         $products = $productsFilter
+            ->withCount(['allItems', 'availableItems', 'allChapters', 'availableChapters', 'enrollments'])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')

@@ -38,7 +38,8 @@ class ProductParamService
     public function result(): array
     {
         $products = (new ProductsFilter())
-            ->with($this->with())
+            ->withCount(['publishedItems', 'enrollments'])
+            ->with(array_merge(['terms'], $this->with()))
             ->search($this->searchKey())
             ->onSale()
             ->queryParams($this->queryParams())

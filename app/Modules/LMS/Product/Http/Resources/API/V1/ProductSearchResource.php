@@ -20,7 +20,7 @@ class ProductSearchResource extends JsonResource
             // json column TODO: cast to array
             'meta' => $this->resource->meta,
             // with count relation
-            'items_count' => $this->resource->items_count,
+            'items_count' => $this->resource->available_items_count,
         ];
     }
 

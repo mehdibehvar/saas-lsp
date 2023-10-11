@@ -438,11 +438,6 @@ class Product extends Model
     }
 
     /*Accessors*/
-    public function getPublishedItemsCountAttribute()
-    {
-        return $this->publishedItems()->count();
-    }
-
     public function getPersonasDetailAttribute()
     {
         $personaIds = $this->persona_ids ?? [];
@@ -644,16 +639,6 @@ class Product extends Model
         return strtok($this->title, '(');
     }
 
-    public function getEnrollmentsCountAttribute(): int
-    {
-        return Enrollment::where('entity_type', 'lms_products')->where('entity_id', $this->id)->count();
-    }
-
-    public function getEnrollmentsCountInPersianAttribute(): string
-    {
-        return Lang::toPersian(number_format($this->getEnrollmentsCountAttribute()));
-    }
-
     public function getIsProtectedAttribute(): bool
     {
         return !empty($this->attributes['product_spot_id']);
@@ -687,40 +672,6 @@ class Product extends Model
     public function getTeachersShareAttribute(): array
     {
         return collect($this->teachers)->pluck('share')->toArray();
-    }
-
-    public function getChaptersCountAttribute()
-    {
-        return ProductItem::query()
-            ->where('product_id', $this->id)
-            ->where('type', ProductItemType::Chapter)
-            ->whereNotNull('published_at')
-            ->count();
-    }
-
-    public function getAllChaptersCountAttribute()
-    {
-        return ProductItem::query()
-            ->where('product_id', $this->id)
-            ->where('type', ProductItemType::Chapter)
-            ->count();
-    }
-
-    public function getItemsCountAttribute()
-    {
-        return ProductItem::query()
-            ->where('product_id', $this->id)
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->whereNotNull('published_at')
-            ->count();
-    }
-
-    public function getAllItemsCountAttribute()
-    {
-        return ProductItem::query()
-            ->where('product_id', $this->id)
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->count();
     }
 
     public function getAttachmentDurationSumAttribute()
@@ -812,6 +763,32 @@ class Product extends Model
         return $this->hasMany(ProductItem::class);
     }
 
+    public function availableItems(): HasMany
+    {
+        return $this->hasMany(ProductItem::class)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at');
+    }
+
+    public function allItems(): HasMany
+    {
+        return $this->items()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+    }
+
+    public function availableChapters(): HasMany
+    {
+        return $this->items()
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at');
+    }
+
+    public function allChapters(): HasMany
+    {
+        return $this->items()
+            ->where('type', ProductItemType::Chapter);
+    }
+
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
@@ -824,6 +801,10 @@ class Product extends Model
 
     public function getCategoryAttribute()
     {
-        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
+        if (is_null($this->category_id)) {
+            return null;
+        }
+
+        return $this->terms->where('id', '=', $this->category_id)->first();
     }
 }

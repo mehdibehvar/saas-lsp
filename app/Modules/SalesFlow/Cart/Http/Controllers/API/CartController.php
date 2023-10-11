@@ -38,7 +38,7 @@ class CartController extends Controller
 
         $items->where('entity_type', '=', 'lms_products')
             ->load(['entity' => function ($query) {
-                $query->select('id','slug','title','price','meta')->withCount('items');
+                $query->select('id','slug','title','price','meta')->withCount('availableItems as items_count');
             }]);
 
         $items->where('entity_type', '=', 'hlms_courses')

@@ -61,6 +61,7 @@ class UserEnrollmentController
 
     public function chapters(Request $request, Product $product)
     {
+        $product->loadCount(['availableChapters', 'availableItems']);
         $chapters = ProductItem::query()
             ->withCount(['items'])
             ->where('product_id', $product->id)
@@ -81,7 +82,10 @@ class UserEnrollmentController
             ->get()
             ->keyBy('product_item_id');
 
-        return WebResponse::view('modules.lms.product.chapters.index', compact('product', 'chapters', 'chaptersLog'));
+        return WebResponse::view(
+            'modules.lms.product.chapters.index',
+            compact('product', 'chapters', 'chaptersLog')
+        );
     }
 
     public function startChapter(Request $request, Product $product, $chapterId)

@@ -12,7 +12,7 @@ class ProductGlobalSearchService extends GloballySearch
         $columns = ['slug', 'title', 'price', 'meta'];
 
         return (new ProductsFilter)
-            ->withCount(['items' => fn($query) => $query->whereNotNull('published_at')])
+            ->withCount(['availableItems'])
             ->search($searchKey)
             ->onSale()
             ->orderByDesc('created_at')
