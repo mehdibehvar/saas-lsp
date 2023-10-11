@@ -3,7 +3,7 @@
         <i class="page-editor-icon-paperclip"></i> ویدئو
         <input type="file" name="video" class="page-editor-d-none">
     </label>
-    @if(($src = isset($metadata->meta_value->video) ? \Illuminate\Support\Facades\Storage::url($metadata->meta_value->video) : ($video_src ?? null)))
+    @if(($src = isset($metadata->meta_value->video) ? storage_url($metadata->meta_value->video) : ($video_src ?? null)))
         <span class="page-editor-btn transparent page-editor-mt-2 page-editor-w-100">{{ $src }}</span>
     @endif
 </div>

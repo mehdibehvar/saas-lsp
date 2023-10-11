@@ -13,6 +13,7 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
 
@@ -60,13 +61,25 @@ class EnrollmentController extends Controller
 
     public function getEnrollments(Request $request)
     {
-        $enrollments = Enrollment
-            ::with(['entity', 'entity.publishedItems'])
+        $enrollments = Enrollment::query()
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+
+        $enrollments->where('entity_type', '=', 'lms_products')
+            ->load([
+                'entity' => function ($query) {
+                    $query->withCount([
+                        'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                            $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                                ->whereNotNull('published_at');
+                        }
+                    ]);
+                },
+                'entity.publishedItems'
+            ]);
 
         UserEnrollmentsResource::collection($enrollments);
 
