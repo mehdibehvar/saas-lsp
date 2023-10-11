@@ -31,6 +31,46 @@ class TopicListDto implements RichCollectorDTOs
         return $self;
     }
 
+    public function setS(string $s): void
+    {
+        $this->s = $s;
+    }
+
+    public function setEntityType(string $entityType): void
+    {
+        $this->entityType = $entityType;
+    }
+
+    public function setEntityId(int $entityId): void
+    {
+        $this->entityId = $entityId;
+    }
+
+    public function setUserId(int $userId): void
+    {
+        $this->userId = $userId;
+    }
+
+    public function setStatus(string $status): void
+    {
+        $this->status = $status;
+    }
+
+    public function setMine(bool $mine): void
+    {
+        $this->mine = $mine;
+    }
+
+    public function setFilter(array $filter): void
+    {
+        $this->filter = $filter;
+    }
+
+    public function setPerPage(int $per_page): void
+    {
+        $this->per_page = $per_page;
+    }
+
     public function getS(): ?string
     {
         return $this->s;
