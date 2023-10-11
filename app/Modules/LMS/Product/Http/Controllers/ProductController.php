@@ -106,8 +106,14 @@ class ProductController extends Controller
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
 
-        $userAsTeacherIds = User::findByPosition([Positions::Teacher->value])?->pluck('id')->toArray();
-        $teachers = Employee::query()->whereIn('user_id', $userAsTeacherIds)->get();
+        $teacherPosition = Positions::Teacher->value;
+        $teachers = Employee::query()
+            ->where(function ($query) use ($teacherPosition) {
+                $query
+                    ->where('position_id', $teacherPosition)
+                    ->orWhereJsonContains('other_positions', $teacherPosition);
+            })
+            ->get();
 
         $communites = Community::all();
 
