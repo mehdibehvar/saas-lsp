@@ -30,6 +30,10 @@ class Comment extends Model
         'ip'
     ];
 
+    protected $casts = [
+        'meta' => 'array'
+    ];
+
     protected static function newFactory()
     {
         return CommentFactory::new();
@@ -47,9 +51,7 @@ class Comment extends Model
 
     public function getRateAttribute()
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
-
-        return $meta['rate'] ?? null;
+        return $this->meta['rate'] ?? null;
     }
 
     public function getProfileImageAttribute()
@@ -70,11 +72,9 @@ class Comment extends Model
 
     public function setRateAttribute($value)
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
-
+        $meta = $this->meta;
         $meta['rate'] = $value;
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->meta = $meta;
     }
 
     // relation for comment children
