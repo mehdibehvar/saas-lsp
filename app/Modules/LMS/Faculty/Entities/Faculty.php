@@ -86,16 +86,17 @@ class Faculty extends Model
 
     public function products(array $with = [])
     {
-        $productIds = Product::query()
-            ->where(function ($query) {
-                $query
-                    ->whereJsonContains('teachers', ['id' => $this->user_id])
-                    ->orWhereJsonContains('mentors', [$this->user_id]);
+//        return Product::query()
+//            ->join('lms_faculty', function ($join){
+//                $join->on('lms_products.teachers');
+//            });
+        /*return Faculty::query()
+            ->join('lms_products', function ($join) {
+                $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
+                    ->whereJsonContains('lms_products.teachers', ['id' => $this->user_id]);
             })
-            ->pluck('id')
-            ->toArray();
-
-        return Product::query()->with($with)->findMany($productIds);
+            ->where('lms_faculty.user_id', $this->user_id)
+            ->get();*/
     }
 
     /*Functions*/
