@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Services;
 
 use App\Core\General\Contracts\GloballySearch;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 
 class ProductGlobalSearchService extends GloballySearch
@@ -12,7 +13,12 @@ class ProductGlobalSearchService extends GloballySearch
         $columns = ['slug', 'title', 'price', 'meta'];
 
         return (new ProductsFilter)
-            ->withCount(['availableItems'])
+            ->withCount([
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                }
+            ])
             ->search($searchKey)
             ->onSale()
             ->orderByDesc('created_at')

@@ -38,7 +38,12 @@ class ProductParamService
     public function result(): array
     {
         $products = (new ProductsFilter())
-            ->withCount(['publishedItems', 'enrollments'])
+            ->withCount([
+                'items as published_items_count' => function ($query) {
+                    $query->whereNotNull('published_at');
+                },
+                'enrollments'
+            ])
             ->with(array_merge(['terms'], $this->with()))
             ->search($this->searchKey())
             ->onSale()

@@ -13,6 +13,7 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
 
@@ -70,7 +71,12 @@ class EnrollmentController extends Controller
         $enrollments->where('entity_type', '=', 'lms_products')
             ->load([
                 'entity' => function ($query) {
-                    $query->withCount(['availableItems']);
+                    $query->withCount([
+                        'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                            $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                                ->whereNotNull('published_at');
+                        }
+                    ]);
                 },
                 'entity.publishedItems'
             ]);

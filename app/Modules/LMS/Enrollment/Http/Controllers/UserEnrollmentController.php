@@ -61,7 +61,16 @@ class UserEnrollmentController
 
     public function chapters(Request $request, Product $product)
     {
-        $product->loadCount(['availableChapters', 'availableItems']);
+        $product->loadCount([
+            'items as chapters_count' => function ($query) {
+                $query->where('type', ProductItemType::Chapter)
+                    ->whereNotNull('published_at');
+            },
+            'items' => function ($query) {
+                $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    ->whereNotNull('published_at');
+            }
+        ]);
         $chapters = ProductItem::query()
             ->withCount(['items'])
             ->where('product_id', $product->id)

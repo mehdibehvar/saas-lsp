@@ -763,32 +763,6 @@ class Product extends Model
         return $this->hasMany(ProductItem::class);
     }
 
-    public function availableItems(): HasMany
-    {
-        return $this->hasMany(ProductItem::class)
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->whereNotNull('published_at');
-    }
-
-    public function allItems(): HasMany
-    {
-        return $this->items()
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
-    }
-
-    public function availableChapters(): HasMany
-    {
-        return $this->items()
-            ->where('type', ProductItemType::Chapter)
-            ->whereNotNull('published_at');
-    }
-
-    public function allChapters(): HasMany
-    {
-        return $this->items()
-            ->where('type', ProductItemType::Chapter);
-    }
-
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');

@@ -13,11 +13,11 @@
                 </div>
                 <div class="divider">
                     <div class="text">
-                        <span class="title">{{ to_persian($product->available_chapters_count) }}</span>
+                        <span class="title">{{ to_persian($product->chapters_count) }}</span>
                         <small class="subtitle">سرفصل</small>
                     </div>
                     <div class="text">
-                        <span class="title">{{ to_persian($product->available_items_count) }}</span>
+                        <span class="title">{{ to_persian($product->items_count) }}</span>
                         <small class="subtitle">جلسه</small>
                     </div>
                     <div class="text">

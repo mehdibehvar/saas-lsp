@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -24,7 +25,12 @@ class UserRichCollector extends RichCollector
         $enrollments->where('entity_type', '=', 'lms_products')
             ->load([
                 'entity' => function ($query) {
-                    $query->withCount(['availableItems']);
+                    $query->withCount([
+                        'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                            $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                                ->whereNotNull('published_at');
+                        }
+                    ]);
                 },
                 'entity.publishedItems'
             ]);

@@ -52,7 +52,7 @@ class UserProductResource extends JsonResource
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'items_count' => $this->available_items_count,
+            'items_count' => $this->published_items_count_without_chapters_and_headings,
         ];
     }
 }

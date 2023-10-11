@@ -22,11 +22,11 @@
             </div>
             <div class="separator"></div>
             <div class="list-col">
-                <span class="title">{{ to_persian($product->all_chapters_count) }} سرفصل
-                    | {{ to_persian($product->available_chapters_count) }} منتشر شده
+                <span class="title">{{ to_persian($product->chapters_count) }} سرفصل
+                    | {{ to_persian($product->published_chapters_count) }} منتشر شده
                 </span>
-                <span class="subtitle">{{ to_persian($product->all_items_count) }} جلسه
-                    | {{ to_persian($product->available_items_count) }} منتشر شده
+                <span class="subtitle">{{ to_persian($product->items_count_without_chapters_and_headings) }} جلسه
+                    | {{ to_persian($product->published_items_count_without_chapters_and_headings) }} منتشر شده
                 </span>
             </div>
         </div>

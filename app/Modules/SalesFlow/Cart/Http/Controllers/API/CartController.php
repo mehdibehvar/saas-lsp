@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -38,7 +39,13 @@ class CartController extends Controller
 
         $items->where('entity_type', '=', 'lms_products')
             ->load(['entity' => function ($query) {
-                $query->select('id','slug','title','price','meta')->withCount('availableItems as items_count');
+                $query->select('id', 'slug', 'title', 'price', 'meta')
+                    ->withCount([
+                        'items' => function ($query) {
+                            $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                                ->whereNotNull('published_at');
+                        }
+                    ]);
             }]);
 
         $items->where('entity_type', '=', 'hlms_courses')

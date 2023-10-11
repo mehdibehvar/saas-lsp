@@ -19,6 +19,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Http\Controllers\Product\Question;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -41,6 +42,7 @@ use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
 use App\Modules\Support\Entities\Community;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
@@ -53,7 +55,23 @@ class ProductController extends Controller
     {
         $productsFilter = new ProductsFilter();
         $products = $productsFilter
-            ->withCount(['allItems', 'availableItems', 'allChapters', 'availableChapters', 'enrollments'])
+            ->withCount([
+                'items as items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+                },
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                },
+                'items as chapters_count' => function ($query) {
+                    $query->where('type', ProductItemType::Chapter);
+                },
+                'items as published_chapters_count' => function($query) {
+                    $query->where('type', ProductItemType::Chapter)
+                        ->whereNotNull('published_at');
+                },
+                'enrollments'
+            ])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
@@ -167,7 +185,7 @@ class ProductController extends Controller
     {
         try {
             $product->remove();
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }
 
@@ -214,7 +232,7 @@ class ProductController extends Controller
                 $product->save();
             }
 
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -235,7 +253,7 @@ class ProductController extends Controller
                 $product->save();
             }
 
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -256,7 +274,7 @@ class ProductController extends Controller
                 $product->save();
             }
 
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -290,7 +308,7 @@ class ProductController extends Controller
                 $product->color = $setColorValidator->get('color');
                 $product->save();
             }
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
 
@@ -332,15 +350,15 @@ class ProductController extends Controller
             ]);
 
             return WebResponse::view('modules.lms.product.screen.course.index', compact('productScreenDTO'));
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return WebResponse::view('modules.lms.errors.access', ['errorMessage' => $exception->getMessage()]);
         }
     }
 
     private function showKataItem(Request $request, ProductItem $productItem)
     {
-        /** @var \App\Modules\LMS\Http\Controllers\Product\Question $kata */
-        $kata = \App\Modules\LMS\Http\Controllers\Product\Question::query()->where('product_item_id', $productItem->id)->first();
+        /** @var Question $kata */
+        $kata = Question::query()->where('product_item_id', $productItem->id)->first();
         if ($request->get('start') && is_null($kata->answerForUser(UserService::user()))) {
             $kata->answer(UserService::user())->save();
         }
@@ -353,9 +371,13 @@ class ProductController extends Controller
         $user = UserService::user();
 
         /** @var Product $product */
-        $product = Product::query()->with(['items' => function ($query) {
-            $query->whereNotNull('published_at');
-        }])->where('slug', $slug)->first();
+        $product = Product::query()
+            ->with([
+                'items' => function ($query) {
+                    $query->whereNotNull('published_at');
+                }
+            ])
+            ->where('slug', $slug)->first();
 
         if (! $product) {
             throw ProductApplicationException::couldNotFindProductItem();
