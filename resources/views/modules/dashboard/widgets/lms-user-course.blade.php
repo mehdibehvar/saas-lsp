@@ -7,7 +7,6 @@
     <div class="padding">
         <div class="row align-items-stretch">
             @foreach($enrollments as $enrollment)
-                @php($meta = json_decode($enrollment->entity->meta, true))
                 <div class="col-xxl-4 col-sm-6">
                     <div class="card-enrollment" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
                         <div class="header">
