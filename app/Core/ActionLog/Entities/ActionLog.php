@@ -18,14 +18,13 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property int $entity_id
  * @property ActionLogType $action
  * @property int $value
- * @property json $info
+ * @property array $info
  *
  * @property Illuminate\Support\Carbon created_at
  * @property Illuminate\Support\Carbon deleted_at
  *
  * Relations:
  * @property User $user
- * @property \Illuminate\Database\Eloquent\Collection $actionLogable
  */
 class ActionLog extends Model
 {
@@ -37,6 +36,7 @@ class ActionLog extends Model
 
     protected $casts = [
         'action' => ActionLogType::class,
+        'info' => 'array',
     ];
 
     public function metadata(): EntityMetadata
@@ -54,16 +54,6 @@ class ActionLog extends Model
         $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getUserAgentInfo());
 
         return $log;
-    }
-
-    public function setInfoAttribute($value)
-    {
-        $this->attributes['info'] = json_encode($value);
-    }
-
-    public function getInfoAttribute()
-    {
-        return json_decode($this->getAttribute('info'), true);
     }
 
     public function user(): BelongsTo
