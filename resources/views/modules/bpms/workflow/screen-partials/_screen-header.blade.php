@@ -18,50 +18,33 @@
     <div class="content padding-x bg-primary-13 ">
         <div class="row">
             <div class="col-2-5 d-flex gap-2">
-                <div class="sticky-action bottom-start position-relative start-0 bottom-0">
-                    <button class="sm action-btn btn-white si-filter-2"></button>
-                    <div class="action-content card md">
-                        <div class="card-info">
-                            <div class="tab active">
-                                <span class="title">فیلتر کردن پیگیری‌ها</span>
+                <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
+                    @if(request()->has('showAny'))
+                        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
+                    @endif
+                    <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
+                    <div class="action-content card md p-4 gap-1">
+                        <div class="p-0 gap-1">
+                            <input type="hidden" name="filter" value="custom_date">
+                            <select name="related_to" class="select2-sm related_to">
+                                <option value="">انتخاب محصول</option>
+                                @if(request()->has('course') && isset($relatedTo))
+                                    <option value="{{ request('course') }}"
+                                    >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>
+                                @endif
+                            </select>
+                            <div class="d-flex gap-1 flex-column flex-sm-row">
+                                <input type="text" name="from_date" value="{{request('from_date')}}" class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="از تاریخ">
+                                <input type="text" name="to_date" value="{{request('to_date')}}" class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="تا تاریخ">
                             </div>
-                        </div>
-                        <div>
-                            <div class="d-flex flex-column gap-1">
-                                <form action="{{ url()->current() }}">
-                                    @if(request()->has('showAny'))
-                                        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                                    @endif
-
-                                    <select name="related_to" class="select2-sm related_to">
-                                        <option value="">انتخاب محصول</option>
-                                        @if(request()->has('course') && isset($relatedTo))
-                                            <option value="{{ request('course') }}"
-                                            >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>
-                                        @endif
-                                    </select>
-
-                                    <div class="input-group sm">
-                                        <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="{{ old('s') ?? request('s') }}">
-                                        <button class="sm si-search-r"></button>
-                                    </div>
-
-                                    <input type="hidden" name="filter" value="custom_date">
-
-                                    <div class="d-flex gap-1 flex-column flex-sm-row">
-                                        <div class="col-lg-6">
-                                            <input type="text" name="from_date" value="{{request('from_date')}}" class="datepicker sm ltr text-center" placeholder="از تاریخ">
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <input type="text" name="to_date" value="{{request('to_date')}}" class="datepicker sm ltr text-center" placeholder="تا تاریخ">
-                                        </div>
-                                    </div>
-                                    <button class="btn-primary sm w-100 mt-3">اعمال فیلتر</button>
-                                </form>
+                            <input class="sm mb-3" type="text" placeholder="جستجو کنید ...">
+                            <div class="d-flex gap-1">
+                                <button class="btn-primary sm w-50">اعمال فیلتر</button>
+                                <button class="btn-danger sm w-50">حذف فیلتر</button>
                             </div>
                         </div>
                     </div>
-                </div>
+                </form>
                 <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
@@ -94,3 +77,5 @@
         </div>
     </div>
 </section>
+
+
