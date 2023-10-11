@@ -20,7 +20,7 @@ class SupportSummary extends Component
         $user = UserService::user();
         $userLastTopics = Topic::query()
             ->withCount('replies')
-            ->with(['creator', 'community', 'last_replier'])
+            ->with(['creator', 'community', 'lastReplier'])
             ->where('creator_id', '=', $user->id)
             ->orderByDesc('created_at')
             ->limit(5)
@@ -56,7 +56,7 @@ class SupportSummary extends Component
         });
         $userProducts = $userCourses['lms_products'] ?? [];
         $userCoursesTopics = Topic::query()
-            ->with(['creator', 'community', 'last_replier'])
+            ->with(['creator', 'community', 'lastReplier'])
             ->whereHas('entity', function (Builder $query) use ($userProducts) {
                 $query->whereHas('product', function (Builder $query) use ($userProducts) {
                     $query->whereIn('id', $userProducts);
