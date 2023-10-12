@@ -21,7 +21,7 @@ class FacultyMemberResourceCollection extends JsonResource
             'id' => $this->id,
             'user_id' => $this->user_id,
             'type' => $this->type,
-            'status' => $this->status,
+            'status' => $this->faculrt_status,
             'quality_score' => $this->quality_score,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
