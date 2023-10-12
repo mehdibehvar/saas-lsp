@@ -78,13 +78,14 @@ class CareerPositionController extends Controller
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
+        $column = $request->get('column', 'name_en');
 
         $data = Position::query()
             ->when($searchKey, function (Builder $query) use ($searchKey) {
                 $query->where('name_en', 'LIKE', "%$searchKey%")
                     ->orWhere('name_fa', 'LIKE', "%$searchKey%");
             })
-            ->get(['name_en', 'name_fa']);
+            ->get([$column, 'name_fa']);
 
         return JsonResponse::success('', compact('data'));
     }
