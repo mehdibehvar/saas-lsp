@@ -63,7 +63,7 @@ class AuthController
         );
     }
 
-    public function register(Request $request)
+    public function register(Request $request, Avatar $avatar)
     {
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
         if ($request->has('mobile')) {
@@ -83,6 +83,7 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
+        $avatar->setAfterResponse($response->user());
 
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',

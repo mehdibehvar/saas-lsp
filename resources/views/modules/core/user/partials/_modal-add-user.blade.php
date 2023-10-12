@@ -26,12 +26,11 @@
             </div>
             <div class="input-group">
                 <label>نقش کاربر</label>
-                <select name="position" class="select2">
-                    @foreach($positions as $position)
-                        <option value="{{ $position->id }}"
-                                @if($position->name_en == 'user') selected="selected" @endif>{{ $position->name_fa }}</option>
-                    @endforeach
-                </select>
+                <select name="position" class="select2"></select>
+            </div>
+            <div class="input-group">
+                <label>نقش های جایگزین</label>
+                <select name="other_positions[]" multiple class="select2"></select>
             </div>
             <label class="mt-3">
                 <input type="checkbox" name="got_acceptance_to_create_user">
