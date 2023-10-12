@@ -73,6 +73,7 @@ class PostController extends Controller
         $customParams = $request->get('custom_params');
         $columns = $customParams[0]['columns'] ?? ['*'];
         $posts = (new PostFilter())
+            ->search($request->get('s'))
             ->with(($request->get('with') ?? []))
             ->byCategory($request->get('by_category'))
             ->isFeatured($request->get('is_featured'))
