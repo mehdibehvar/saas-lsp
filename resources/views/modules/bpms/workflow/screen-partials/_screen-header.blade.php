@@ -20,7 +20,7 @@
         <div class="card-info d-none d-md-flex">
             @foreach($relatedWorkflow as $id => $name)
                 <a href="" class="item {{ $workflow->id == $id ? 'active' : '' }}">
-                    <span class="title fw-900">
+                    <span class="title fw-700">
                         {{ $name }}
                         <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
                     </span>

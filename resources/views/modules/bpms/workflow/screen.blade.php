@@ -18,9 +18,9 @@
                         <input class="sm border-0 bg-primary-30" type="text" placeholder="برای جستجو تایپ کن ...">
                         <button class="sm btn-light-primary" onclick="toggleClass(this, '.board-list.toggle', 'active')">بستن</button>
                     </div>
-                    <img class="w-50 m-auto" src="{{  asset('img/icons/board-card.svg') }}" alt="">
+                    <img class="w-50 m-auto d-none" src="{{  asset('img/icons/board-card.svg') }}" alt="">
 
-                    <div class="board-list-cards mx-0 px-0 d-none" data-simplebar data-simplebar-direction="rtl">
+                    <div class="board-list-cards mx-0 px-0" data-simplebar data-simplebar-direction="rtl">
                         <div class="board-list-card task-item" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="{&quot;route&quot;: &quot;http://lsp.mg/core/bpms/workflow/2/28642/task-modal&quot;}">
                             <div class="title">
                                 <img class="avatar" src="https://www.gravatar.com/avatar/1668d10b78a63b24fd587a2e07875196.jpg?s=80&amp;d=mp&amp;r=g" alt="reza">
