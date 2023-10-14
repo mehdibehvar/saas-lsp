@@ -100,7 +100,7 @@
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
                 </button>
-                <button class="sm btn-white icon">
+                <button class="sm btn-white icon" data-jsc="modal#modal-generate-social-link">
                     <i class="si-link-2-r"></i>
                 </button>
             </div>

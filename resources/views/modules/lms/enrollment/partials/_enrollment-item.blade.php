@@ -49,7 +49,7 @@
                     <th>تاریخ انقضا</th>
                 </tr>
                 </thead>
-                <tbody class="border-0">
+                <tbody class="b-0">
                 <tr>
                     <td class="text-end">{{ $enrollment->pay_amount_in_persian }} تومان</td>
                     <td>{{ $enrollment->support_expiration_date_in_persian }}</td>
@@ -70,7 +70,7 @@
             {{--                    <th class="text-start">تغیر وضعیت</th>--}}
             {{--                </tr>--}}
             {{--                </thead>--}}
-            {{--                <tbody class="border-0">--}}
+            {{--                <tbody class="b-0">--}}
             {{--                <tr>--}}
             {{--                    <td class="text-end">پرداخت کامل</td>--}}
             {{--                    <td><?= FAKER('date') ?></td>--}}

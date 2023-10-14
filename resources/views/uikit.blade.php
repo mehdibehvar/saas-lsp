@@ -429,7 +429,7 @@
                         </a>
                     </div>
                     <div class="tab-content active padding-x">
-                        <div class="list lg inline border-0">
+                        <div class="list lg inline b-0">
                             <a href="#">
                                 <i class="icon si-play-circle-r"></i>
                                 <span>آشنایی با اصول و مبانی طراحی</span>
@@ -443,7 +443,7 @@
                         </div>
                     </div>
                     <div class="tab-content padding-x">
-                        <div class="list lg inline border-0">
+                        <div class="list lg inline b-0">
                             <a href="#">
                                 <i class="icon si-play-circle-r"></i>
                                 <span>انواع رنگ ها ، پالت رنگی و تضاد رنگ هاانواع رنگ ها ، پالت رنگی و تضاد رنگ ها</span>
@@ -496,7 +496,7 @@
                                             <th>تعهد پرداخت</th>
                                         </tr>
                                         </thead>
-                                        <tbody class="border-0">
+                                        <tbody class="b-0">
                                         <tr>
                                             <td class="text-end">۱۲۰۰,۰۰۰</td>
                                             <td>۲,۳۴۵,۰۰۰</td>
@@ -543,7 +543,7 @@
                                             <th>تعهد پرداخت</th>
                                         </tr>
                                         </thead>
-                                        <tbody class="border-0">
+                                        <tbody class="b-0">
                                         <tr>
                                             <td class="text-end">۱۲۰۰,۰۰۰</td>
                                             <td>۲,۳۴۵,۰۰۰</td>

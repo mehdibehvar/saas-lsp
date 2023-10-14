@@ -6507,8 +6507,18 @@ disabled:not(.btn-submit),
   float: right !important;
 }
 
-.border-0 {
+.b-0 {
   border: none !important;
+}
+
+.by-0 {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.bx-0 {
+  border-right: none !important;
+  border-left: none !important;
 }
 
 .bs-0 {
@@ -6517,6 +6527,14 @@ disabled:not(.btn-submit),
 
 .be-0 {
   border-right: none !important;
+}
+
+.bt-0 {
+  border-top: none !important;
+}
+
+.bb-0 {
+  border-bottom: none !important;
 }
 
 .border-top {
@@ -16843,12 +16861,24 @@ a.badge-message:hover {
   display: flex;
 }
 
-input, textarea:not(.editable), select, .dropdown.select, #editorjs {
+input,
+textarea:not(.editable),
+select,
+.dropdown.select,
+#editorjs {
   outline: none;
   border: none;
 }
 
-.input, select, .dropdown.select, .input-group, textarea:not(.editable), #editorjs, input:not(input[type=radio], input[type=checkbox], .ms-ctn .ms-sel-ctn input) {
+.input,
+select,
+.dropdown.select,
+.input-group,
+textarea:not(.editable),
+#editorjs,
+input:not(input[type=radio],
+input[type=checkbox],
+.ms-ctn .ms-sel-ctn input) {
   width: 100%;
   border: solid 1px var(--input-border);
   border-radius: var(--input-radius);
@@ -16856,11 +16886,20 @@ input, textarea:not(.editable), select, .dropdown.select, #editorjs {
   background-color: var(--input-bg);
   color: var(--base-color);
 }
-.input.sm, select.sm, .dropdown.select.sm, .input-group.sm, textarea:not(.editable).sm, #editorjs.sm, input:not(input[type=radio], input[type=checkbox], .ms-ctn .ms-sel-ctn input).sm {
+.input.sm,
+select.sm,
+.dropdown.select.sm,
+.input-group.sm,
+textarea:not(.editable).sm,
+#editorjs.sm,
+input:not(input[type=radio],
+input[type=checkbox],
+.ms-ctn .ms-sel-ctn input).sm {
   height: 40px;
 }
 
-.input, .input-group {
+.input,
+.input-group {
   padding: 0;
   position: relative;
   display: -webkit-inline-flex;
@@ -16881,14 +16920,21 @@ input, textarea:not(.editable), select, .dropdown.select, #editorjs {
   border: none !important;
   outline: none !important;
 }
-.input > *:not([class^=btn-], button, .btn, input[type=checkbox], input[type=radio]) {
+.input > *:not([class^=btn-],
+button,
+.btn,
+input[type=checkbox],
+input[type=radio]) {
   max-width: 100%;
   text-align: right;
   flex-grow: 1;
   background: transparent;
   border: none !important;
 }
-.input > [class^=btn-], .input [class*=" btn-"], .input button, .input .btn {
+.input > [class^=btn-],
+.input [class*=" btn-"],
+.input button,
+.input .btn {
   margin: 4px;
   height: calc(100% - 8px);
 }
@@ -16905,7 +16951,8 @@ input, textarea:not(.editable), select, .dropdown.select, #editorjs {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.input label i, .input label .icon {
+.input label i,
+.input label .icon {
   font-size: 18px;
 }
 .input label:before {
@@ -16976,11 +17023,22 @@ input, textarea:not(.editable), select, .dropdown.select, #editorjs {
 .input ::-moz-color-swatch {
   border-color: transparent;
 }
-.input input, .input select, .input textarea {
+.input input,
+.input select,
+.input textarea {
   background: transparent !important;
 }
 
-.input > *:not(label), .input-group > *:not([class^=btn-], [class*=" btn-"], .btn, button, .select2, [class^=select2-], [class*=" select2-"]), textarea:not(.select2-search__field), #editorjs {
+.input > *:not(label),
+.input-group > *:not([class^=btn-],
+[class*=" btn-"],
+.btn,
+button,
+.select2,
+[class^=select2-],
+[class*=" select2-"]),
+textarea:not(.select2-search__field),
+#editorjs {
   font-size: 16px;
   line-height: 46px;
   font-weight: 420;
@@ -17078,19 +17136,25 @@ label[for]:hover {
   color: var(--secondary-70);
 }
 
-select, .dropdown.select, input:not(input[type=radio], input[type=checkbox]) {
+select,
+.dropdown.select,
+input:not(input[type=radio], input[type=checkbox]) {
   font-size: 16px;
   line-height: 46px;
   font-weight: 420;
   padding: var(--input-padding);
 }
-select.sm, .dropdown.select.sm, input:not(input[type=radio], input[type=checkbox]).sm {
+select.sm,
+.dropdown.select.sm,
+input:not(input[type=radio], input[type=checkbox]).sm {
   font-size: 14px;
   line-height: 40px;
 }
 
-select, .dropdown.select, .dropdown-arrow {
-  padding-left: 40px !important;
+select,
+.dropdown.select {
+  padding-left: 40px;
+  background-color: var(--input-bg);
   -moz-appearance: none;
   -webkit-appearance: none;
   background-repeat: no-repeat;
@@ -17100,16 +17164,14 @@ select, .dropdown.select, .dropdown-arrow {
   appearance: none;
   background-image: url("../img/form_triangle.svg");
 }
-select.sm, .dropdown.select.sm, .dropdown-arrow.sm {
+select.sm,
+.dropdown.select.sm {
   background-size: 12px 6px;
   background-position-y: 19px;
 }
 
-select, .dropdown.select {
-  background-color: var(--input-bg);
-}
-
-textarea:not(.select2-search__field, .editable), #editorjs {
+textarea:not(.select2-search__field, .editable),
+#editorjs {
   line-height: 35px !important;
   padding-top: calc(var(--input-padding-single) * 0.75) !important;
   padding-bottom: calc(var(--input-padding-single) * 0.75) !important;
@@ -17126,6 +17188,12 @@ textarea:not(.select2-search__field, .editable), #editorjs {
 .input-group input[type=color] {
   padding: 0;
 }
+.input-group .card-checked input.hide {
+  border-radius: 0;
+}
+.input-group .card-checked input.hide:not(:checked) {
+  border-color: transparent;
+}
 .input-group > *:not(.badge, [class^=badge-], [class*=" badge-"]) {
   border: none !important;
   border-left: solid 1px var(--input-group-child-border) !important;
@@ -17140,11 +17208,14 @@ textarea:not(.select2-search__field, .editable), #editorjs {
 .input-group > *:not(.badge, [class^=badge-], [class*=" badge-"]).full {
   max-width: inherit !important;
 }
-.input-group .badge, .input-group [class^=badge-], .input-group [class*=" badge-"] {
+.input-group .badge,
+.input-group [class^=badge-],
+.input-group [class*=" badge-"] {
   height: calc(100% - 12px);
   margin: 6px;
 }
-.input-group select, .input-group .dropdown.select {
+.input-group select,
+.input-group .dropdown.select {
   padding-left: 40px !important;
 }
 .input-group > label:not([class^=btn-], [class*=" btn-"], button, .btn) {
@@ -17152,20 +17223,31 @@ textarea:not(.select2-search__field, .editable), #editorjs {
   min-width: 130px;
   background: var(--input-group-label-bg);
 }
-.input-group [class^=btn-], .input-group [class*=" btn-"], .input-group button, .input-group .btn {
+.input-group [class^=btn-],
+.input-group [class*=" btn-"],
+.input-group button,
+.input-group .btn {
   max-width: fit-content;
 }
 .input-group > :first-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
-  border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
+  --radius: 0 var(--input-radius) var(--input-radius) 0;
+  border-radius: var(--radius) !important;
+}
+.input-group > :first-child:not(.badge, [class^=badge-], [class*=" badge-"]).card-checked input.hide {
+  border-radius: var(--radius) !important;
 }
 .input-group > :last-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
-  border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
+  --radius: var(--input-radius) 0 0 var(--input-radius);
+  border-radius: var(--radius) !important;
+}
+.input-group > :last-child:not(.badge, [class^=badge-], [class*=" badge-"]).card-checked input.hide {
+  border-radius: var(--radius) !important;
 }
 .input-group.ltr > :first-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
-  border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
+  --radius: var(--input-radius) 0 0 var(--input-radius) !important;
 }
 .input-group.ltr > :last-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
-  border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
+  --radius: 0 var(--input-radius) var(--input-radius) 0 !important;
 }
 .input-group > :last-child {
   border-left: none !important;
@@ -17182,13 +17264,15 @@ textarea:not(.select2-search__field, .editable), #editorjs {
 }
 
 .card-checked {
-  padding: 16px 24px 12px 24px;
+  padding: 16px 24px;
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 1;
   overflow: hidden;
+  align-items: center;
+  justify-content: center;
 }
 .card-checked > .header {
   display: -webkit-flex;
@@ -17221,8 +17305,8 @@ textarea:not(.select2-search__field, .editable), #editorjs {
 .card-checked input.hide:after {
   content: "";
   position: absolute;
-  left: 40px;
-  top: calc(50% - 9px);
+  left: 24px;
+  top: calc(50% - 8px);
   border-radius: 4px;
   width: 20px;
   height: 20px;
@@ -17248,6 +17332,13 @@ textarea:not(.select2-search__field, .editable), #editorjs {
   border-color: var(--input-card-checked-bg-checked);
   background-color: var(--input-card-checked-bg-checked);
   background-size: 100%;
+}
+.card-checked.no-after input.hide:after {
+  display: none;
+}
+.card-checked .icon {
+  font-size: 24px;
+  text-align: center;
 }
 .card-checked .title {
   font-weight: 600;
@@ -17437,7 +17528,11 @@ input[type=radio].color-check:checked {
   --arrow-bg-hover: var(--primary-60);
 }
 .input-range.high:before {
-  --gradient: linear-gradient(190deg, rgba(18,115,235,.3) 0%, rgba(18,115,235,0) 100%);
+  --gradient: linear-gradient(
+          190deg,
+          rgba(18, 115, 235, 0.3) 0%,
+          rgba(18, 115, 235, 0) 100%
+  );
 }
 .input-range:hover .arrow {
   opacity: 1;
@@ -17445,7 +17540,8 @@ input[type=radio].color-check:checked {
   display: flex;
 }
 
-.input-group.ltr select, select.ltr {
+.input-group.ltr select,
+select.ltr {
   padding-left: var(--input-padding-single) !important;
   padding-right: 40px !important;
   background-position-x: calc(100% - 18px);
@@ -20872,20 +20968,22 @@ video {
   }
   .card-checked {
     gap: 4px;
-    padding: 8px 16px 10px;
+    padding: 8px 16px;
   }
   .card-checked .text {
     width: 100%;
     line-height: 24px;
     font-size: 13px;
   }
+  .card-checked .icon {
+    font-size: 18px;
+  }
   .card-checked .title {
     font-size: 15px;
     line-height: 32px;
   }
   .card-checked input.hide::after {
-    left: 16px;
-    top: 16px;
+    left: 12px;
     width: 16px;
     height: 16px;
   }

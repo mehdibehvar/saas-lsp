@@ -12,11 +12,11 @@
         });
         $('.select2-solid').select2({
             placeholder: 'انتخاب کنید',
-            selectionCssClass: "border-0"
+            selectionCssClass: "b-0"
         });
         $('.select2-sm-solid').select2({
             placeholder: 'انتخاب کنید',
-            selectionCssClass: "sm border-0"
+            selectionCssClass: "sm b-0"
         });
         $(".select2-tags").select2({
             placeholder: 'تایپ کنید',

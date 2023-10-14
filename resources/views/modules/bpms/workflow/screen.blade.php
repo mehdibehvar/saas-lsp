@@ -15,7 +15,7 @@
             <div class="board">
                 <div class="board-list toggle padding-x">
                     <div class="board-list-header padding-y px-0">
-                        <input class="sm border-0 bg-primary-30" type="text" placeholder="برای جستجو تایپ کن ...">
+                        <input class="sm b-0 bg-primary-30" type="text" placeholder="برای جستجو تایپ کن ...">
                         <button class="sm btn-light-primary" onclick="toggleClass(this, '.board-list.toggle', 'active')">بستن</button>
                     </div>
                     <img class="w-50 m-auto d-none" src="{{  asset('img/icons/board-card.svg') }}" alt="">
@@ -443,19 +443,9 @@
 
 @section('modals')
     @include('Component::action-modal')
-    <div class="modal lg" id="create_task">
-        <div class="card">
-            <div class="header">
-                <i class="icon si-plus-square"></i>
-                <span>ایجاد تسک {{ $workflow->name_fa }}</span>
-                <i class="close si-cross-r"></i>
-            </div>
-            <div class="content task-form-wrapper">
-                @relativeInclude('screen-partials._task-form', ['task' => null])
-            </div>
-        </div>
-    </div>
-    <div class="modal xl flex-column justify-content-start" id="task-details"></div>
+    @include('modules.bpms.workflow.screen-partials._modal-create-task')
+    @include('modules.bpms.workflow.screen-partials._modal-task-details')
+    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')

@@ -89,7 +89,7 @@
                                         <th class="text-start">پرداختی</th>
                                     </tr>
                                     </thead>
-                                    <tbody class="border-0">
+                                    <tbody class="b-0">
                                         <?php $rand_number = rand(1, 4) ?>
                                     {{--                                $user->enrollments--}}
                                     @foreach( [] as $enrollment)

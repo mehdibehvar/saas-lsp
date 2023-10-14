@@ -1,4 +1,4 @@
-<div class="list lg inline border-0 hoverable-list padding-top">
+<div class="list lg inline b-0 hoverable-list padding-top">
     @foreach($hooks as $hook)
         <span>
             <i class="icon si-anchor"></i>

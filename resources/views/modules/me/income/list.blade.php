@@ -35,7 +35,7 @@
                                     <th class="text-start">پرداخت</th>
                                 </tr>
                                 </thead>
-                                <tbody class="border-0">
+                                <tbody class="b-0">
                                 <tr>
                                     <td class="text-end">پرداخت کامل</td>
                                     <td><?= FAKER('date') ?></td>
