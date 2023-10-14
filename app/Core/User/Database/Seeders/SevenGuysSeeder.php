@@ -25,7 +25,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->updateOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
+            ->firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
                 'real_name' => 'امیر صالحی',
                 'display_name' => 'امیر صالحی',
                 'password' => Hash::make('password'),
@@ -33,7 +33,7 @@ class SevenGuysSeeder extends Seeder
             ]);
         self::$users->push($user);
 
-        $user = User::query()->updateOrCreate(['email' => 'mgazorii@gmail.com'], [
+        $user = User::query()->firstOrCreate(['email' => 'mgazorii@gmail.com'], [
             'real_name' => 'محمد گازری',
             'display_name' => 'محمد گازری',
             'mobile' => '09125029564',
@@ -43,7 +43,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->updateOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
+            ->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
                 'real_name' => 'میلاد بسحاق',
                 'display_name' => 'میلاد مسحاق',
                 'password' => Hash::make('password'),
@@ -52,7 +52,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->updateOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
+            ->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
                 'real_name' => 'رضا',
                 'display_name' => 'رضا',
                 'password' => Hash::make('password'),
@@ -61,7 +61,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->updateOrCreate(['email' => 'alikhosravi175@gmail.com'], [
+            ->firstOrCreate(['email' => 'alikhosravi175@gmail.com'], [
                 'real_name' => 'علی خسروی',
                 'display_name' => 'علی خسروی',
                 'mobile' => '09398561672',
