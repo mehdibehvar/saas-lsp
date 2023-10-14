@@ -66,7 +66,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',
-            'roles' => $this->getRoleIds([]),
+            'roles' => $this->getRoleIds(['no_access']),
         ]);
 
         Position::query()->updateOrCreate(['id' => 41, 'name_en' => 'user'], [
@@ -75,7 +75,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 0, "max_salary": 0}',
-            'roles' => $this->getRoleIds([]),
+            'roles' => $this->getRoleIds(['no_access']),
         ]);
 
         Position::query()
