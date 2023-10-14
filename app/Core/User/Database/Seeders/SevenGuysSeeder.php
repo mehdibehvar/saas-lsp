@@ -15,7 +15,7 @@ class SevenGuysSeeder extends Seeder
     {
         self::$users = collect();
         $user = User::query()
-            ->updateOrCreate(['email' => 'god@loghman.solutions'], [
+            ->firstOrCreate(['email' => 'god@loghman.solutions'], [
                 'real_name' => 'خدای پلتفرم',
                 'display_name' => 'خدای پلتفرم',
 //                'mobile' => '09129619077',
