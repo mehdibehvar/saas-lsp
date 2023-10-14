@@ -27,8 +27,7 @@
                 </a>
             @endforeach
         </div>
-        <button class="btn-white icon me-auto" onclick="toggleClass(this, '.board-list.toggle', 'active')">
-            <i class="si-search-r"></i>
+        <button class="btn-circle transparent si-search-r me-auto" onclick="toggleClass(this, '.board-list.toggle', 'active')">
         </button>
     </div>
     <div class="content padding-x bg-primary-13 ">

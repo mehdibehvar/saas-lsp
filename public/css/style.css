@@ -13842,6 +13842,7 @@ a.badge-message:hover {
   display: -webkit-flex;
   display: flex;
   gap: var(--base-gutter);
+  flex-grow: 1;
   position: relative;
   --list-width: 272px;
 }
