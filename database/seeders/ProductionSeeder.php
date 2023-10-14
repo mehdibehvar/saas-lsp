@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Core\Access\Entities\Role;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class ProductionSeeder extends Seeder
 {
