@@ -72,21 +72,28 @@
 
         </div>
         <div class="footer">
-            <button id="linkcopyButton" class="btn btn-success sm w-100">
-                <i class="icon si-copy-r"></i>
-                <div class="separator"></div>
-                کپی کردن لینک
+            <button class="btn-success w-100" data-jsc="copy" data-value="" onclick="showToast()">
+                <i class="si-copy-r"></i>کپی کردن لینک
             </button>
-            <span class="toast-top success toast-success" id="socila-link-toast">
+            <span class="toast-top-left success toast-success" id="toast-link">
                 <i class="si-check-r"></i>
                 با موفقیت کپی شد
             </span>
+
         </div>
     </div>
 </form>
 
 @push('footer')
     <script>
+
+        function showToast() {
+            $('#toast-link').addClass('active')
+            setTimeout(function(){
+                $('#toast-link').removeClass('active')
+            }, 1500);
+        }
+
         $(document).ready(function () {
             var data_select2_user_with_avatar = [
                     @for($i=0;$i<=20;$i++)
@@ -115,7 +122,6 @@
                 }
             })
 
-
             var data_select2_product_with_icon = [
                     @for($i=0;$i<=4;$i++)
                         <?php
@@ -142,6 +148,7 @@
                     return data.selection;
                 }
             })
+
         })
     </script>
 @endpush
