@@ -32,7 +32,7 @@
     </div>
     <div class="content padding-x bg-primary-13 ">
         <div class="row">
-            <div class="col-lg-3-5 col-8 d-flex gap-2">
+            <div class="col-lg-6 col-8 d-flex gap-2">
                 <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
@@ -72,6 +72,20 @@
                         @endforeach
                     </select>
                 </form>
+                @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
+                    @if(request('showAny') == 1)
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', ['workflow' => $workflow->id, 'showAny' => 0]) }}">
+                            <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
+                        </a>
+                    @else
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', ['workflow' => $workflow->id, 'showAny' => 1]) }}">
+                            همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
+                        </a>
+                    @endif
+                @endif
+
                 @if(($filterCount = count(request()->all())) > 0)
                     <a class="d-inline-block sm btn btn-outline-danger" href="{{ route('bpms.workflow.screen', $workflow->id) }}">
                         <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
@@ -79,7 +93,7 @@
                     </a>
                 @endif
             </div>
-            <div class="col-lg-3 col-4 d-flex gap-2 me-auto justify-content-end">
+            <div class="col-lg-3 col-3 d-flex gap-2 me-auto justify-content-end">
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
