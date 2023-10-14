@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductsResource extends JsonResource
@@ -57,6 +55,9 @@ class ProductsResource extends JsonResource
             'terms' => $this->terms,
             'screen_url' => $this->screen_url,
             'chapters_url' => $this->chapters_url,
+            'color' => $this->color ,
+            'icon_multi_color' => $this->icon_multi_color,
+            'icon_single_color' => $this->icon_single_color,
         ];
     }
 
