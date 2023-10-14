@@ -15,18 +15,17 @@ class SevenGuysSeeder extends Seeder
     {
         self::$users = collect();
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09129619077'], [
+            ->updateOrCreate(['email' => 'god@loghman.solutions'], [
                 'real_name' => 'خدای پلتفرم',
                 'display_name' => 'خدای پلتفرم',
-                'email' => 'god@loghman.solutions',
-                'mobile' => '09129619077',
+//                'mobile' => '09129619077',
                 'password' => Hash::make('password'),
                 'meta' => ['mobile_verified' => true, 'email_verified' => true]
             ]);
         self::$users->push($user);
 
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
+            ->updateOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
                 'real_name' => 'امیر صالحی',
                 'display_name' => 'امیر صالحی',
                 'password' => Hash::make('password'),
@@ -34,16 +33,17 @@ class SevenGuysSeeder extends Seeder
             ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09125029564', 'email' => 'mgazorii@gmail.com'], [
+        $user = User::query()->updateOrCreate(['email' => 'mgazorii@gmail.com'], [
             'real_name' => 'محمد گازری',
             'display_name' => 'محمد گازری',
+            'mobile' => '09125029564',
             'password' => Hash::make('password'),
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
         self::$users->push($user);
 
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
+            ->updateOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
                 'real_name' => 'میلاد بسحاق',
                 'display_name' => 'میلاد مسحاق',
                 'password' => Hash::make('password'),
@@ -52,7 +52,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
+            ->updateOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
                 'real_name' => 'رضا',
                 'display_name' => 'رضا',
                 'password' => Hash::make('password'),
@@ -61,9 +61,10 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09398561672', 'email' => 'alikhosravi175@gmail.com'], [
+            ->updateOrCreate(['email' => 'alikhosravi175@gmail.com'], [
                 'real_name' => 'علی خسروی',
                 'display_name' => 'علی خسروی',
+                'mobile' => '09398561672',
                 'password' => Hash::make('password'),
                 'meta' => ['mobile_verified' => true, 'email_verified' => true],
             ]);
