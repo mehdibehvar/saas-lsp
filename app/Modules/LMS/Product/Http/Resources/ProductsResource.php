@@ -51,7 +51,7 @@ class ProductsResource extends JsonResource
             'enrollments_count' => $this->enrollments_count,
             'persona' => $this->personas_detail,
             'items_count' => $this->published_items_count,
-            'category' => $this?->category,
+            'category' => $this->category,
             'terms' => $this->terms,
             'screen_url' => $this->screen_url,
             'chapters_url' => $this->chapters_url,

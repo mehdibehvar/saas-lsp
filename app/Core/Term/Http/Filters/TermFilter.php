@@ -50,16 +50,4 @@ class TermFilter extends EntityFilter
             $this->query->where('module', $module);
         return $this;
     }
-
-    public function latest(): static
-    {
-        $this->query->latest();
-        return $this;
-    }
-
-    public function select(string|array $columns = '*'): static
-    {
-        $this->query->select($columns);
-        return $this;
-    }
 }

@@ -110,7 +110,7 @@ class UserController extends Controller
         $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
-                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
+                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::FAILED])
                     ->where('user_id', '=', $user->id);
             })->count();
 

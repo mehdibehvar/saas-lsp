@@ -19,7 +19,7 @@ class CommunityController
             ->withCount('topics')
             ->with('children')
             ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
+            ->orderByDesc('created_at')
             ->get();
 
         return WebResponse::view(

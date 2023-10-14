@@ -18,6 +18,9 @@ class VariantResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'product_id'=> $this->product_id,
+            'attribute_id'=> $this->attribute_id,
+            'attribute_value_id'=> $this->attribute_value_id,
             'attribute' => AttributeResource::make($this->whenLoaded('attribute')),
             'value' => AttributeValueResource::make($this->whenLoaded('value')),
             'price' => $this->price,
