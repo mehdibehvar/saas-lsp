@@ -2,8 +2,8 @@
 
 namespace App\Core\BPMS\TaskDispatcherService\Dispatchers;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
-use App\Core\BPMS\TaskDispatcherService\DateRange;
 
 class LastFollowerInTheLastWeek extends Dispatcher
 {

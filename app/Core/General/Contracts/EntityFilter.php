@@ -133,4 +133,11 @@ abstract class EntityFilter
         $this->query->whereNotIn($column, $target);
         return $this;
     }
+
+    public function limit($value): static
+    {
+        $this->query->limit($value);
+
+        return $this;
+    }
 }
