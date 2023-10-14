@@ -1,5 +1,7 @@
 <?php
 
+use App\Core\Access\Entities\Role;
+use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -12,16 +14,17 @@ return new class extends Migration {
      */
     public function up()
     {
-        $noAccess = \App\Core\Access\Entities\Role::query()
-            ->where('name_en', 'no_access')
-            ->pluck('id')
-            ->toArray();
+        $noAccess = Role::query()->firstOrCreate(['name_en' => 'no_access'], [
+            'permissions' => [],
+            'level' => RoleLevel::Reader,
+        ]);
 
         \App\Modules\HR\Shared\Entities\Position::query()
             ->whereNull('roles')
+            ->orwhereJsonLength('roles', '=', 0)
             ->orderBy('id')
             ->update([
-                'roles' => $noAccess,
+                'roles' => [$noAccess->id],
             ]);
     }
 
