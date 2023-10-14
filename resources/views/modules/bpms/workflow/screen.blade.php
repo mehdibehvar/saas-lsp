@@ -102,7 +102,7 @@
                     processResults: function (data) {
                         let results = data.data.data.map(item => {
                             return {
-                                id: item.table + ',' + item.id,
+                                id: item.table + '-' + item.id,
                                 text: item.table_fa + ' > ' + item.title,
                             };
                         });
@@ -116,7 +116,7 @@
             $(document).on('change', '.related_to', function () {
                 let _this = $(this),
                     value = _this.val(),
-                    values = value.split(',');
+                    values = value.split('-');
 
                 _this.parent().find('input[name=entity_type]').val(values[0]);
                 _this.parent().find('input[name=entity_id]').val(values[1]);

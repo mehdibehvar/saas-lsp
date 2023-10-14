@@ -39,13 +39,15 @@
                     <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                     <div class="action-content card md p-4 gap-1">
                         <div class="p-0 gap-1">
-                            <select name="related_to" class="select2-sm related_to">
+                            <select class="select2-sm related_to">
                                 <option value="">انتخاب محصول</option>
-                                @if(request()->has('related_to') && !empty($relatedEntity))
-                                    <option value="{{ request('related_to') }}" selected
+                                @if(!empty($relatedEntity))
+                                    <option value="{{ $relatedEntity->id }}" selected
                                     >{{ $relatedEntity->title ?? $relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null) }}</option>
                                 @endif
                             </select>
+                            <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
+                            <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
                             <div class="d-flex gap-1 flex-column flex-sm-row">
                                 <input type="text" name="from_date" value="{{ request('from_date') }}"
                                        class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="از تاریخ">
@@ -66,7 +68,7 @@
                     @endif
                     <select name="date_range" class="sm select2-sm-solid">
                         @foreach($allDateRanges as $value => $label)
-                            <option {{ $dateRange == $value ? 'selected' : '' }}
+                            <option {{ $dateRange->toString('YmdHis') == $value ? 'selected' : '' }}
                                     value="{{ $value }}">{{ $label }}</option>
                         @endforeach
                     </select>
@@ -85,7 +87,7 @@
                     @endif
                 @endif
 
-                @if(($filterCount = count(request()->all())) > 0)
+                @if(($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                     <a class="d-inline-block sm btn btn-outline-danger" href="{{ route('bpms.workflow.screen', $workflow->id) }}">
                         <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
                         <span class="me-1">X</span>

@@ -6,12 +6,9 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
-use phpDocumentor\Reflection\Types\This;
 
 class TaskFilter extends EntityFilter
 {
@@ -35,14 +32,13 @@ class TaskFilter extends EntityFilter
         return $showAny && has_min_access(RoleLevel::Supervisor, 'bpms', $user);
     }
 
-    public function relatedTo(?string $entityData): self
+    public function relatedTo(?string $entityType, ?int $entityId): self
     {
-        if (!$entityData) {
+        if (empty($entityType) || empty($entityId)) {
             return $this;
         }
-        $data = explode(',', $entityData);
-        $this->query->where('entity_type', '=', $data[0])
-            ->where('entity_id', '=', $data[1]);
+        $this->query->where('entity_type', '=', $entityType)
+            ->where('entity_id', '=', $entityId);
 
         return $this;
     }
