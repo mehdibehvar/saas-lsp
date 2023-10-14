@@ -5,14 +5,8 @@ namespace App\Modules\Shop\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostResource;
-use App\Modules\CMS\Validators\SignalValidator;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
-use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -32,9 +26,7 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        //ProductResource::collection($products);
-
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+        return JsonResponse::success('', ProductResource::collection($products));
     }
 
     public function find(Request $request, $id)
@@ -53,8 +45,6 @@ class ProductController extends Controller
             return JsonResponse::notFound('');
         }
 
-       // ProductResource::make($product);
-
-        return JsonResponse::success('', ($product?->toArray() ?? []));
+        return JsonResponse::success('', ProductResource::make($product));
     }
 }

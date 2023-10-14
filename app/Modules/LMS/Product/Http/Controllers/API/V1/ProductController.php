@@ -98,7 +98,7 @@ class ProductController extends Controller
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
             ->onSale()
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->get();
 
         $products->each(function ($product) {
@@ -110,7 +110,7 @@ class ProductController extends Controller
             ->superType($request->get('supertype'))
             ->type($request->get('type'))
             ->chapters($request->get('with_chapter') ?? false)
-            ->orderBy('lms_product_items.created_at', 'desc')
+            ->orderByDesc('lms_product_items.created_at')
             ->get();
 
         $productItems->each(function ($productItem) {
@@ -178,7 +178,10 @@ class ProductController extends Controller
 
 
         $chapters = ProductItem::query()
-            ->with(['publishedChildren'])
+            ->with([
+                'publishedChildren.enrollmentLog' => fn ($query) => $query->where('user_id', UserService::userId())
+                    ->where('enrollment_id', $enrollment->id)
+            ])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)

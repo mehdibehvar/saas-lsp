@@ -25,33 +25,4 @@ class BankAccountFilter extends EntityFilter
         $this->query->where('user_id', $id);
         return $this;
     }
-
-
-    public function latest(): static
-    {
-        $this->query->latest();
-        return $this;
-    }
-
-    public function select(string|array $columns = '*'): static
-    {
-        $this->query->select($columns);
-        return $this;
-    }
-
-
-    public function where(string $column, string $condition, string $target): static
-    {
-        $this->query->where($column, $condition, $target);
-        return $this;
-    }
-
-    public function between(string $column, string $start = null, string $end = null): static
-    {
-        if (!empty($start))
-            $this->query->where($column, '>=', $start);
-        if (!empty($end))
-            $this->query->where($column, '<=', $end);
-        return $this;
-    }
 }

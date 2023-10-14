@@ -17,6 +17,7 @@ use App\Modules\OKB\Database\factories\OKBTopicFactory;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -30,10 +31,10 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property int $views
  * @property int $likes
  * @property json $likes_log
- * @property json $meta
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property array $meta
+ * @property ?Carbon $created_at
+ * @property ?Carbon $updated_at
+ * @property ?Carbon $deleted_at
  *
  * relations
  * @property OKBReply[]|HasMany $replies
@@ -53,6 +54,7 @@ class OKBTopic extends Model implements HasAttachmentContract
     protected $casts = [
         'is_public' => 'boolean',
         'likes_log' => LikesLogCast::class,
+        'meta' => 'array',
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata

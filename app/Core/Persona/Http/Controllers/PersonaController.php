@@ -22,7 +22,7 @@ class PersonaController
         $personas = (new PersonaFilter)
             ->search($request->get('s'))
             ->status($request->get('status'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
         return WebResponse::view(

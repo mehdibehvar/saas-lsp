@@ -49,3 +49,6 @@ Route::prefix('salesflow/payment')
             ->can('responsePay', Gateway::class.',payment')
             ->name('directResponse');
     });
+
+Route::get('payment/{payment}/redirect', [PaymentController::class, 'redirect'])->name('payment.redirect');
+Route::any('payment/{payment}/callback', [PaymentController::class, 'callback'])->name('payment.callback');

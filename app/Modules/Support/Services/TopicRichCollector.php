@@ -54,8 +54,9 @@ class TopicRichCollector extends RichCollector
             throw new \InvalidArgumentException($validator->errorsForApi()[0]);
         }
 
-        $topicsFilter = new TopicsFilter($validator->get('with'));
+        $topicsFilter = new TopicsFilter();
         $topic = $topicsFilter
+            ->with($validator->get('with'))
             ->cloneQuery()
             ->find($data['id']);
 

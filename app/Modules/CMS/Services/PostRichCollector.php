@@ -4,12 +4,10 @@ namespace App\Modules\CMS\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
-use App\Core\General\DTOs\APIDTO;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostResource;
+use App\Modules\CMS\Http\Resources\API\V1\PostResource;
 use Illuminate\Http\Request;
 
 class PostRichCollector extends RichCollector

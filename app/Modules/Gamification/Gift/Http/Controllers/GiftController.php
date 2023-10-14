@@ -25,7 +25,7 @@ class GiftController extends Controller
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->accessMode($request->get('access_mode'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view(

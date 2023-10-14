@@ -22,23 +22,4 @@ class BrandFilter extends EntityFilter
 
         return $this;
     }
-
-    public function latest(): static
-    {
-        $this->query->latest();
-        return $this;
-    }
-
-    public function select(string|array $columns = '*'): static
-    {
-        $this->query->select($columns);
-        return $this;
-    }
-
-
-    public function where(string $column, string $condition, string $target): static
-    {
-        $this->query->where($column, $condition, $target);
-        return $this;
-    }
 }

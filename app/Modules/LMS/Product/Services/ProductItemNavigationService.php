@@ -15,7 +15,6 @@ class ProductItemNavigationService
         return $product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
-            ->with('enrollmentLog')
             ->orderBy('order')
             ->first();
     }
@@ -25,7 +24,6 @@ class ProductItemNavigationService
         return $product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
-            ->with('enrollmentLog')
             ->orderByDesc('order')
             ->first();
     }
@@ -129,8 +127,10 @@ class ProductItemNavigationService
         $chapter = $enrollment->entity->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
-            ->whereHas('enrollmentLog', fn ($query) => $query->when($user, fn ($query) => $query->where('user_id', $user->id)))
-            ->with(['enrollmentLog' => fn ($query) => $query->when($user, fn ($query) => $query->where('user_id', $user->id))])
+            ->whereHas('enrollmentLog',
+                fn ($query) => $query->where('user_id', $user->id)
+                    ->where('enrollment_id', $enrollment->id)
+            )
             ->orderByDesc('order')
             ->first();
         if (! $chapter) {
