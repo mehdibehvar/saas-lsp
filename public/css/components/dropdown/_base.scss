@@ -52,8 +52,6 @@
             }
             &.header{
                 font-weight: 600;
-                justify-content: center;
-                padding-bottom: calc(var(--base-gutter) * 1.5);
                 color: var(--secondary-50);
                 align-items: center;
                 .close{

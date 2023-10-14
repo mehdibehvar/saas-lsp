@@ -242,21 +242,23 @@ select,.dropdown.select, input:not(input[type="radio"],input[type="checkbox"]){
     line-height: 40px;
   }
 }
+select,.dropdown.select, .dropdown-arrow{
+    padding-left: 40px !important;
+    -moz-appearance:none;
+    -webkit-appearance:none;
+    background-repeat: no-repeat;
+    background-size: 13px 7px;
+    background-position-x: 18px;
+    background-position-y: 21px;
+    appearance:none;
+    background-image: url("../img/form_triangle.svg");
+    &.sm{
+        background-size: 12px 6px;
+        background-position-y: 19px;
+    }
+}
 select,.dropdown.select{
-  padding-left: 40px;
-  background-color: var(--input-bg);
-  -moz-appearance:none;
-  -webkit-appearance:none;
-  background-repeat: no-repeat;
-  background-size: 13px 7px;
-  background-position-x: 18px;
-  background-position-y: 21px;
-  appearance:none;
-  background-image: url("../img/form_triangle.svg");
-  &.sm{
-    background-size: 12px 6px;
-    background-position-y: 19px;
-  }
+    background-color: var(--input-bg);
 }
 textarea:not(.select2-search__field,.editable),#editorjs{
   @include typography('lh','35px !important');
