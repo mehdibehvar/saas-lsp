@@ -9,7 +9,7 @@
             </div>
             <div class="menu">
                 @foreach($relatedWorkflows->where('id', '!=', $workflow->id) as $relatedWorkflow)
-                    <a href="{{ route('bpms.workflow.screen', $relatedWorkflow->id) }}">
+                    <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}">
                         {{ $relatedWorkflow->name_fa }}
                         <span class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
                     </a>
@@ -18,7 +18,8 @@
         </div>
         <div class="card-info d-none d-md-flex">
             @foreach($relatedWorkflows as $relatedWorkflow)
-                <a href="{{ route('bpms.workflow.screen', $relatedWorkflow->id) }}" class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
+                <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}"
+                   class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
                     <span class="title fw-700">
                         {{ $relatedWorkflow->name_fa }}
                         <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
