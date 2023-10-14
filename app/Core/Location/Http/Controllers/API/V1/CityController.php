@@ -19,15 +19,10 @@ class CityController extends Controller
         $citiesFilter->select(['*'])
             ->search($request->get('s'))
             ->with(['province.country']);
-
         $cities = $apiDTO->filterInstance($citiesFilter);
 
-        if ($request->has('order_by')) {
-            $cities = $cities->orderBy('id', $request->get('order_by'));
-        } else {
-            $cities = $cities->orderByDesc('id');
-        }
+        $cities = $cities->orderBy('id', $request->get('order_by', 'desc'))->paginate();
 
-        return JsonResponse::success('', CityResource::collection($cities->paginate()));
+        return JsonResponse::success('', CityResource::collection($cities));
     }
 }
