@@ -23,12 +23,7 @@ abstract class RichCollector
                 $methodName = explode('-', $methodName)[0];
             }
             if (method_exists($this, Str::camel($methodName))) {
-                if (str_ends_with($methodArgs, '%')) {
-                    $methodArgs = json_decode(rtrim($methodArgs, '%'), true);
-                } else {
-                    $methodArgs = json_decode($methodArgs, true);
-                }
-
+                $methodArgs = $this->getMethodArgs($methodName, $methodArgs);
                 $this->{Str::camel($methodName)}($request, $methodArgs);
             }
         }
@@ -39,5 +34,18 @@ abstract class RichCollector
     public function result(string $key = null)
     {
         return is_null($key) ? $this->data : $this->data[$key];
+    }
+
+    abstract public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs;
+
+    private function getMethodArgs(string $methodName, string $methodArgs)
+    {
+        if (str_ends_with($methodArgs, '%')) {
+            $methodArgs = json_decode(rtrim($methodArgs, '%'), true);
+        } else {
+            $methodArgs = json_decode($methodArgs, true);
+        }
+
+        return $this->getDtoOfMethod($methodName, $methodArgs) ?? $methodArgs;
     }
 }

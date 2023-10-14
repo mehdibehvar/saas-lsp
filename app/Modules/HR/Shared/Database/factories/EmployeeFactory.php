@@ -3,9 +3,9 @@
 namespace App\Modules\HR\Shared\Database\factories;
 
 use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
 
 class EmployeeFactory extends Factory
 {
