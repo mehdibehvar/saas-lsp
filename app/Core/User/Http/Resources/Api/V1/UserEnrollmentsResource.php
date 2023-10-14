@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Resources\Api\V1;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserEnrollmentsResource extends JsonResource
@@ -9,8 +10,8 @@ class UserEnrollmentsResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {
@@ -34,7 +35,7 @@ class UserEnrollmentsResource extends JsonResource
             'refunded_at' => $this->refunded_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'product' => (new UserProductResource($this->entity)),
+            'product' => UserProductResource::make($this->entity),
         ];
     }
 }

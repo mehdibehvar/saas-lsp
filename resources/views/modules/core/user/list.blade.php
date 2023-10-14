@@ -4,14 +4,6 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                {{--                <div class="col-xl-2 col-sm-4 col-6">--}}
-                {{--                    <select name="role" id="" class="select2 sm" data-placeholder="نقش کاربری...">--}}
-                {{--                        <option></option>--}}
-                {{--                        @foreach($roles as $role)--}}
-                {{--                            <option value="">{{ $role->name_fa }}</option>--}}
-                {{--                        @endforeach--}}
-                {{--                    </select>--}}
-                {{--                </div>--}}
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
                 <div class="col-xl-3 col-sm-4 col-6 me-auto text-start">
                     <a href="#" data-jsc="modal#modal-create-user" class="btn-circle si-plus-square sm"
@@ -27,6 +19,7 @@
             </div>
             <div class="content">
                 @foreach($users as $user)
+<<<<<<< HEAD
                     {{--                active--}}
                     <div class="list-row">
                         <div class="content">
@@ -290,6 +283,9 @@
                         </div>
                     </div>
                     {{--                    @relativeInclude('partials._user-item')--}}
+=======
+                    @relativeInclude('partials._user-item')
+>>>>>>> develop
                 @endforeach
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
@@ -303,5 +299,32 @@
 @section('modals')
     @relativeInclude('partials._modal-add-user')
 @endsection
-@section('footer')
-@endsection
+
+@push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('select[name=position_id], select[name=position], select[name^=other_positions]').select2({
+                ajax: {
+                    url: '{{ route('hr.position.getForSelect', ['column' => 'id']) }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.name_fa,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
+@endpush

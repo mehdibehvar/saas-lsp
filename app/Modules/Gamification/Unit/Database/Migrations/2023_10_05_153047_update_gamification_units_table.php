@@ -18,7 +18,7 @@ return new class extends Migration
     {
         Schema::table('gamification_units', function (Blueprint $table) {
             $table->renameColumn('icon_url', 'icon_image');
-            $table->string('icon_code', 4096)->nullable()->after('icon_image');
+            $table->string('icon_code', 4096)->nullable()->after('name_fa');
             $table->json('access_for')->nullable()
                 ->comment('roles array')->after('transfer_conditions');
         });

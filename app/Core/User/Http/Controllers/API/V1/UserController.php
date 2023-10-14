@@ -93,8 +93,12 @@ class UserController extends Controller
         $user = $usersFilter
             ->with($with)
             ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
+            ->where(function ($query) use ($id) {
+                $query
+                    ->orWhere('slug', $id)
+                    ->orWhere('username', $id)
+                    ->orWhere('id', $id);
+            })
             ->first();
 
         return JsonResponse::success('', ($user?->toArray() ?? []));
@@ -106,7 +110,7 @@ class UserController extends Controller
         $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
-                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
+                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::FAILED])
                     ->where('user_id', '=', $user->id);
             })->count();
 

@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Faculty\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -25,5 +26,10 @@ class FacultyRichCollector extends RichCollector
         $mentorsCount = Employee::where('position_id', $mentorPosition?->id)?->count() ?? 0;
 
         $this->data['mentors_count'] = $mentorsCount;
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

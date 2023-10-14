@@ -25,9 +25,7 @@ class OccasionController extends Controller
             $occasions = $occasions->orderByDesc('id');
         }
 
-        $occasionArray = OccasionResource::collection($occasions->get())->toArray($request);
-
-        return JsonResponse::success('', $occasionArray);
+        return JsonResponse::success('', OccasionResource::collection($occasions->get()));
     }
 
     public function create(Request $request)
@@ -50,8 +48,7 @@ class OccasionController extends Controller
     public function edit($id,Request $request)
     {
         $occasion = auth()->user()->occasions()->findOrFail($id);
-        $occasion = OccasionResource::make($occasion)->toArray($request);
-        return JsonResponse::success('',$occasion );
+        return JsonResponse::success('', OccasionResource::make($occasion));
     }
 
     public function update(Request $request, $id)

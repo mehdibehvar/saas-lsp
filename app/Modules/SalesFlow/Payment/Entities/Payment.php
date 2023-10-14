@@ -3,6 +3,8 @@
 namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
+use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -18,15 +20,17 @@ use Illuminate\Support\Collection;
  * @property int $gateway_id
  * @property int $transaction_id
  * @property int $amount
- * @property string $authority
+ * @property string $params
  * @property string $card_number
  * @property string $ref_id
  * @property string $error_message
+ * @property string $error_code
  * @property PaymentStatus $status
+ * @property PaymentSourceDevice $source_device
  * @property string $description
  * @property int $verified_by
  * @property string $ip
- *
+ * @property string $redirect_url
  * @property Carbon $verified_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -41,7 +45,12 @@ class Payment extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['status' => PaymentStatus::class];
+    protected $casts = [
+        'status' => PaymentStatus::class,
+        'source_device' => PaymentSourceDevice::class,
+        'error_code' => PaymentErrorCode::class,
+        'params' => 'array'
+    ];
 
     protected $dates = ['verified_at'];
 
