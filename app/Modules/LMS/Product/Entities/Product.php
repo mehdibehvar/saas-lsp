@@ -5,10 +5,11 @@ namespace App\Modules\LMS\Product\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
-use App\Modules\LMS\Entities\Product\PaymentPlan;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
@@ -689,7 +690,12 @@ class Product extends Model
         return route('course.chapters', $this->slug);
     }
 
-    /*Relations*/
+    public function getCategoryAttribute()
+    {
+        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
+    }
+
+    /*Scopes*/
     public function scopeCourses($query)
     {
         return $query->whereIn('type', [
@@ -719,6 +725,8 @@ class Product extends Model
         $query->where('tsf', 's');
     }
 
+    /*Relations*/
+
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
         if (!$searchKey) {
@@ -735,11 +743,6 @@ class Product extends Model
             ->orWhere('stream_service', 'like', "%$searchKey%")
             ->orWhere('price', 'like', "%$searchKey%")
             ->orWhere('age_range', 'like', "%$searchKey%");
-    }
-
-    public function paymentPlans(): HasMany
-    {
-        return $this->hasMany(PaymentPlan::class, 'product_id');
     }
 
     public function publishedItems(): HasMany
@@ -773,12 +776,16 @@ class Product extends Model
         return $this->morphMany(Comment::class, 'entity');
     }
 
-    public function getCategoryAttribute()
+    public function publishedDemoItems(): HasMany
     {
-        if (is_null($this->category_id)) {
-            return null;
-        }
+        return $this->items()
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->where('is_demo', true)
+            ->whereNotNull('published_at');
+    }
 
-        return $this->terms->where('id', '=', $this->category_id)->first();
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class);
     }
 }

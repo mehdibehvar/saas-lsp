@@ -53,6 +53,21 @@ class Employee extends Model
         return self::whereIn('position_id', $managerPositions)->get();
     }
 
+    public static function findByUserAndPosition(int $userId, array $positionIds): ?Employee
+    {
+        return Employee::query()
+            ->where('user_id', $userId)
+            ->where(function ($query) use ($positionIds) {
+                $query->whereIn('position_id', $positionIds)
+                    ->orWhere(function ($query) use ($positionIds) {
+                        foreach ($positionIds as $id) {
+//                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+                            $query->orWhereJsonContains('other_positions', $id);
+                        }
+                    });
+            })->first();
+    }
+
     public function userEmployed(User $user, Position $position, array $otherPositions = []): self
     {
         $userEmployee = self::query()

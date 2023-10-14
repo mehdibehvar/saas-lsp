@@ -17,7 +17,9 @@ class GalleryImageResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'attachment_id'=> $this->attachment_id,
             'attachment'=> $this->attachment,
+            'sort_order'=> $this->sort_order,
             'is_main'=> $this->is_main,
         ];
     }
