@@ -6,6 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,9 +15,9 @@ use phpDocumentor\Reflection\Types\This;
 
 class TaskFilter extends EntityFilter
 {
-    public function __construct()
+    public function __construct($query = null)
     {
-        $this->query = Task::query();
+        $this->query = $query ?? Task::query();
     }
 
     public function userTasks(User $user, bool $showAny): self
@@ -62,21 +63,14 @@ class TaskFilter extends EntityFilter
         return $this;
     }
 
-    public function onDateRange(string $dateRange, ?string $searchKey): self
+    public function onDateRange(DateRange $dateRange, bool $isDelayed, ?string $searchKey): self
     {
         if (!empty($searchKey)) {
             return $this;
         }
 
-        $isDelayed = str_contains($dateRange, 'delayed');
-        [$start, $end] = explode('-', $dateRange);
-        $range = new DateRange(
-            Carbon::parse($start)->startOfDay(),
-            Carbon::parse($end)->startOfDay()
-        );
-
         if (!$isDelayed) {
-            $this->query->whereBetween('next_followup_date', $range->toArray());
+            $this->query->whereBetween('next_followup_date', $dateRange->toArray());
 
             return $this;
         }
@@ -87,13 +81,13 @@ class TaskFilter extends EntityFilter
                     StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed,
                 ]);
             })
-            ->where(function (Builder $query) use ($range) {
+            ->where(function (Builder $query) use ($dateRange) {
                 $query
-                    ->where(function (Builder $query) use ($range) {
+                    ->where(function (Builder $query) use ($dateRange) {
                         $query->whereNull('next_followup_date')
-                            ->orWhereBetween('next_followup_date', $range->toArray());
+                            ->orWhereBetween('next_followup_date', $dateRange->toArray());
                     })
-                    ->whereBetween('last_followup_date', $range->toArray());
+                    ->whereBetween('last_followup_date', $dateRange->toArray());
             });
 
         return $this;

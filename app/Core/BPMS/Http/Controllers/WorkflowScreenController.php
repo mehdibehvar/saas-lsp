@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -14,6 +15,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WorkflowScreenController
 {
@@ -49,29 +51,41 @@ class WorkflowScreenController
     {
         /* @var User $currentUser */
         $currentUser = UserService::user();
-        $searchKey = $request->get('s');
         $relatedTo = $request->get('related_to');
         $showAny = $request->get('showAny');
-        $allDateRanges = $this->getDateRanges();
-        $dateRange = $request->get(
-            'date_range',
-            collect(array_keys($allDateRanges))->first()
-        );
-        if ($request->filled(['s'])) {
+        $searchKey = $request->get('s');
+        if (!empty($searchKey)) {
             $showAny = 1;
         }
 
-        $relatedWorkflow = Workflow::query()
-            ->where('type', '=', $workflow->type)
+        $allDateRanges = DateRange::all();
+        $dateRangeParam = $request->get('date_range', collect(array_keys($allDateRanges))->first());
+        $isDelayed = str_contains($dateRangeParam, 'delayed');
+        $dateRange = DateRange::fromString($dateRangeParam);
+        if ($request->filled(['from_date', 'to_date'])) {
+            $dateRange = DateRange::custom(
+                $request->get('from_date'),
+                $request->get('to_date'),
+            );
+        }
+
+        $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
-            ->pluck('name_fa', 'id')
-            ->toArray();
+            ->withCount([
+                'tasks' => fn($query) => (new TaskFilter($query))
+                    ->onDateRange($dateRange, $isDelayed, $searchKey)
+                    ->userTasks($currentUser, (bool)$showAny)
+                    ->relatedTo($relatedTo)
+                    ->search($searchKey)
+            ])
+            ->where('type', '=', $workflow->type)
+            ->get();
 
         $workflow->load(['variables', 'states']);
         $tasks = (new TaskFilter())
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity'])
-            ->onDateRange($dateRange, $searchKey)
+            ->onDateRange($dateRange, $isDelayed, $searchKey)
             ->userTasks($currentUser, (bool)$showAny)
             ->relatedTo($relatedTo)
             ->search($searchKey)
@@ -79,12 +93,18 @@ class WorkflowScreenController
             ->limit(1500)
             ->get();
 
+        $relatedEntity = null;
+        if (!empty($relatedTo)) {
+            [$tableName, $id] = explode(',', $relatedTo);
+            $relatedEntity = DB::table($tableName)->find($id);
+        }
+
         return WebResponse::view(
             'modules.bpms.workflow.screen',
             compact(
                 'currentUser', 'workflow',
-                'relatedWorkflow', 'tasks', 'allDateRanges',
-                'dateRange'
+                'relatedWorkflows', 'tasks', 'allDateRanges',
+                'dateRange', 'relatedEntity'
             )
         );
     }
@@ -162,52 +182,5 @@ class WorkflowScreenController
         );
 
         return JsonResponse::success('', compact('html'));
-    }
-
-    /**
-     * Provide dateRanges data
-     * These values are used in the url
-     * Like this: /core/bpms/workflow/1/screen?date_range=20230914000000-20231015235959
-    */
-    private function getDateRanges(): array
-    {
-        return [
-            implode('-', [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                now()->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های امروز',
-
-            implode('-', [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                now()->addDay()->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های فردا',
-
-            implode('-', [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                verta()->endWeek()->toCarbon()->format('YmdHis')
-            ]) => 'تسک‌های هفته کنونی',
-
-            implode('-', [
-                now()->addDay()->startOfDay()->format('YmdHis'),
-                now()->addDays(7)->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های هفت روز آینده',
-
-            implode('-', [
-                now()->addDay()->startOfDay()->format('YmdHis'),
-                now()->addDays(30)->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های سی روز آینده',
-
-            implode('-', [
-                now()->subYears(77)->startOfYear()->format('YmdHis'),
-                now()->subDays(7)->startOfDay()->format('YmdHis'),
-                'delayed'
-            ]) => 'تسک‌های بیش از 7 روز عقب افتاده',
-
-            implode('-', [
-                now()->subYears(77)->startOfYear()->format('YmdHis'),
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                'delayed'
-            ]) => 'تسک‌های بیش از 30 روز عقب افتاده',
-        ];
     }
 }

@@ -1,27 +1,27 @@
 <section class="px-0">
     <div class="header bg-primary-10 py-0 pe-0">
         <div class="dropdown card-info d-md-none">
-            <div href="" class="item active select dropdown-arrow">
+            <div class="item active select dropdown-arrow">
                 <span class="title fw-900 ps-2">
                     {{ $workflow->name_fa }}
-                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
+                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($tasks->count()) }}</span>
                 </span>
             </div>
             <div class="menu">
-                @foreach($relatedWorkflow as $id => $name)
-                    <a href="" class="{{ $workflow->id == $id ? 'active' : '' }}">
-                        {{ $name }}
-                        <span class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian(rand(1,100)) }}</span>
+                @foreach($relatedWorkflows->where('id', '!=', $workflow->id) as $relatedWorkflow)
+                    <a href="{{ route('bpms.workflow.screen', $relatedWorkflow->id) }}">
+                        {{ $relatedWorkflow->name_fa }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
                     </a>
                 @endforeach
             </div>
         </div>
         <div class="card-info d-none d-md-flex">
-            @foreach($relatedWorkflow as $id => $name)
-                <a href="" class="item {{ $workflow->id == $id ? 'active' : '' }}">
+            @foreach($relatedWorkflows as $relatedWorkflow)
+                <a href="{{ route('bpms.workflow.screen', $relatedWorkflow->id) }}" class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
                     <span class="title fw-700">
-                        {{ $name }}
-                        <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
+                        {{ $relatedWorkflow->name_fa }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
                     </span>
                 </a>
             @endforeach
@@ -32,7 +32,7 @@
     </div>
     <div class="content padding-x bg-primary-13 ">
         <div class="row">
-            <div class="col-lg-2-5 col-8 d-flex gap-2">
+            <div class="col-lg-3-5 col-8 d-flex gap-2">
                 <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
@@ -40,22 +40,23 @@
                     <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                     <div class="action-content card md p-4 gap-1">
                         <div class="p-0 gap-1">
-                            <input type="hidden" name="filter" value="custom_date">
                             <select name="related_to" class="select2-sm related_to">
                                 <option value="">انتخاب محصول</option>
-                                @if(request()->has('course') && isset($relatedTo))
-                                    <option value="{{ request('course') }}"
-                                    >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>
+                                @if(request()->has('related_to') && !empty($relatedEntity))
+                                    <option value="{{ request('related_to') }}" selected
+                                    >{{ $relatedEntity->title ?? $relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null) }}</option>
                                 @endif
                             </select>
                             <div class="d-flex gap-1 flex-column flex-sm-row">
-                                <input type="text" name="from_date" value="{{request('from_date')}}" class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="از تاریخ">
-                                <input type="text" name="to_date" value="{{request('to_date')}}" class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="تا تاریخ">
+                                <input type="text" name="from_date" value="{{ request('from_date') }}"
+                                       class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="از تاریخ">
+                                <input type="text" name="to_date" value="{{ request('to_date') }}"
+                                       class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="تا تاریخ">
                             </div>
-                            <input class="sm mb-3" type="text" placeholder="جستجو کنید ...">
+                            <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
                             <div class="d-flex gap-1">
-                                <button class="btn-primary sm w-50">اعمال فیلتر</button>
-                                <button class="btn-danger sm w-50">حذف فیلتر</button>
+                                <button type="submit" for="" class="btn-primary sm w-50">اعمال فیلتر</button>
+                                <a href="{{ route('bpms.workflow.screen', $workflow->id) }}" class="btn-danger sm w-50">حذف فیلتر</a>
                             </div>
                         </div>
                     </div>
@@ -71,6 +72,12 @@
                         @endforeach
                     </select>
                 </form>
+                @if(($filterCount = count(request()->all())) > 0)
+                    <a class="d-inline-block sm btn btn-outline-danger" href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                        <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                        <span class="me-1">X</span>
+                    </a>
+                @endif
             </div>
             <div class="col-lg-3 col-4 d-flex gap-2 me-auto justify-content-end">
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
