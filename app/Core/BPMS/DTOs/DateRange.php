@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\TaskDispatcherService;
+namespace App\Core\BPMS\DTOs;
 
 use Illuminate\Support\Carbon;
 

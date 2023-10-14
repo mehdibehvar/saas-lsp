@@ -1,12 +1,11 @@
-@php($filter = request('filter'))
 <section class="px-0">
     <div class="header bg-primary-10 py-0 pe-0">
         <div class="dropdown card-info d-md-none">
             <div href="" class="item active select dropdown-arrow">
-                    <span class="title fw-900 ps-2">
-                        {{ $workflow->name_fa }}
-                        <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
-                    </span>
+                <span class="title fw-900 ps-2">
+                    {{ $workflow->name_fa }}
+                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian(rand(1,100)) }}</span>
+                </span>
             </div>
             <div class="menu">
                 @foreach($relatedWorkflow as $id => $name)
@@ -65,19 +64,11 @@
                     @if(request()->has('showAny'))
                         <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                     @endif
-                    <select name="filter" class="sm select2-sm-solid">
-                        <option></option>
-                        <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
-                        <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
-                        <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی</option>
-                        <option {{ $filter == 'nextSevenDays' ? 'selected' : '' }} value="nextSevenDays">تسک‌های هفت روز آینده</option>
-                        <option {{ $filter == 'nextThirtyDays' ? 'selected' : '' }} value="nextThirtyDays">تسک‌های سی روز آینده</option>
-                        <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }} value="delayed_to_a_week">
-                            تسک‌های بیش از 7 روز عقب افتاده
-                        </option>
-                        <option {{ $filter == 'delayed_to_a_month' ? 'selected' : '' }} value="delayed_to_a_month">
-                            تسک‌های بیش از 30 روز عقب افتاده
-                        </option>
+                    <select name="date_range" class="sm select2-sm-solid">
+                        @foreach($allDateRanges as $value => $label)
+                            <option {{ $dateRange == $value ? 'selected' : '' }}
+                                    value="{{ $value }}">{{ $label }}</option>
+                        @endforeach
                     </select>
                 </form>
             </div>
