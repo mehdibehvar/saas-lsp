@@ -4,7 +4,7 @@ namespace App\Core\Authentication\AuthService;
 
 use Illuminate\Support\Facades\App;
 use Laravel\Sanctum\NewAccessToken;
-
+//TODO refactor this
 class AuthStore
 {
     const AuthTokenName = 'token';
