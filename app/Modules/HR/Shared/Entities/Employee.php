@@ -9,6 +9,7 @@ use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -138,6 +139,16 @@ class Employee extends Model
     public function getAddressAttribute(): string
     {
         return $this->getInfos()['address'] ?? '';
+    }
+
+    public function getStartsAtAttribute()
+    {
+        return !is_null($this->attributes['starts_at']) ? Carbon::parse($this->attributes['starts_at'])->format('Y-m-d'): null;
+    }
+
+    public function getEndsAtAttribute()
+    {
+        return !is_null($this->attributes['ends_at']) ? Carbon::parse($this->attributes['ends_at'])->format('Y-m-d'): null;
     }
 
     private function getInfos(): array
