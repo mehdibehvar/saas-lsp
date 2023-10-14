@@ -12,6 +12,12 @@ use App\Modules\Support\Enums\TopicStatus;
 */
 class TopicsFilter extends EntityFilter
 {
+    # status asc ||| (case when status = 1 then ~0 else 2 end) desc , updated_at desc
+    # 'status asc, LEAST(opened_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC'
+    private const RAW_ORDERBY_STUDENTS = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
+
+    private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
+
     public function __construct()
     {
         $this->query = Topic::query();
@@ -21,9 +27,9 @@ class TopicsFilter extends EntityFilter
     {
         $this->query
             ->when($status, function (Builder $query) use ($status) {
-                $query->where('status', (int) $status);
+                $query->where('status', (int)$status);
             })
-            ->when(! $status, function (Builder $query) {
+            ->when(!$status, function (Builder $query) {
                 $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED, TopicStatus::RESOLVED, TopicStatus::CLOSED]);
             });
 

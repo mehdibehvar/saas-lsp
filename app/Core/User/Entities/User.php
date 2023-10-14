@@ -16,6 +16,7 @@ use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
@@ -166,7 +167,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                 $query->whereIn('position_id', $ids)
                     ->orWhere(function ($query) use ($ids) {
                         foreach ($ids as $id) {
-                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+                            $query->orWhereJsonContains('other_positions', $id);
                         }
                     });
             })
@@ -284,6 +285,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Relations*/
+    public function faculty(): HasOne
+    {
+        return $this->hasOne(Faculty::class, 'user_id');
+    }
+
     public function employee(): HasOne
     {
         return $this->hasOne(Employee::class);
@@ -299,11 +305,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Assessment::class);
     }
 
-    public function utmLog()
-    {
-        return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
-    }
-
     public function enrollments()
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
@@ -312,21 +313,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function notes()
     {
         return $this->hasMany(Note::class, 'user_id');
-    }
-
-    public function coins()
-    {
-        return $this->hasMany(Coin::class, 'owner_id');
-    }
-
-    public function coinWithdraws()
-    {
-        return $this->hasMany(CoinWithdraw::class, 'user_id');
-    }
-
-    public function mentors()
-    {
-        return $this->hasMany(Mentor::class, 'user_id');
     }
 
     public function posts(): HasMany

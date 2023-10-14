@@ -1,4 +1,4 @@
-<ul class="board-tabs-vertical mb-2 border-0 bg-{{ $task->priority->toClass() }}-30"
+<ul class="board-tabs-vertical mb-2 b-0 bg-{{ $task->priority->toClass() }}-30"
     data-tooltip="
     تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \

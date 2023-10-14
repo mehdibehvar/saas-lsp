@@ -3,6 +3,7 @@
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -15,6 +16,7 @@ use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Validators\CreateOrUpdateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -40,12 +42,15 @@ class ProductController extends Controller
 
     public function add(Request $request)
     {
-        $category = Term::findOrFail($request->get('category_id'));
+        $categoryId = $request->get('category_id');
+        $category = Term::findOrFail($categoryId);
+        $allInEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
+        $allEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'category' => $category,
-                'attributes' => $category->attributes()->with('values')->where('is_effective_in_price', false)->get(),
-                'effective_attribute' => $category->attributes()->with('values')->where('is_effective_in_price', true)->first(),
+                'attributes' => $allInEffectiveAttributes,
+                'effective_attribute' => $allEffectiveAttributes->first(),
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -87,10 +92,13 @@ class ProductController extends Controller
                 $values[$attribute['attribute_id']] = $attribute['value_id'];
             }
             $product->attributes = $values;
+
+            $allInEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id, false);
+            $allEffectiveAttributes = AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id);
             return JsonResponse::json('', 200, [
                 'product' => $product,
-                'attributes' => $product->category->attributes()->with('values')->where('is_effective_in_price', false)->get(),
-                'effective_attribute' => $product->category->attributes()->with('values')->where('is_effective_in_price', true)->first(),
+                'attributes' => $allInEffectiveAttributes,
+                'effective_attribute' => $allEffectiveAttributes->first(),
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();

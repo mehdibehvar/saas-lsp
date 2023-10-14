@@ -16,6 +16,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -120,13 +121,16 @@ class ProductController extends Controller
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
         orWhereJsonContains('permissions', 'lms:read')->get();
-        $teachers = Employee::query()->whereIn('position_id', [
-            1,
-            2,
-            9,
-            11,
-            17
-        ])->get();
+
+        $teacherPosition = Positions::Teacher->value;
+        $teachers = Employee::query()
+            ->where(function ($query) use ($teacherPosition) {
+                $query
+                    ->where('position_id', $teacherPosition)
+                    ->orWhereJsonContains('other_positions', $teacherPosition);
+            })
+            ->get();
+
         $communites = Community::all();
 
         return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
@@ -174,7 +178,7 @@ class ProductController extends Controller
     public function productItemsEditor(Request $request, $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
-        if (! $product) {
+        if (!$product) {
             throw ProductApplicationException::couldNotFindProduct();
         }
 
@@ -205,7 +209,7 @@ class ProductController extends Controller
     {
         $deleteCode = Str::random(10);
         $channels = [];
-        if (empty($product->stream_id) and ! empty(config('services.video_streaming.api_key'))) {
+        if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
             $videoStreamService = new VideoStream();
             $channels = $videoStreamService->getChannels(perPage: 500)['data'];
         }
@@ -379,10 +383,10 @@ class ProductController extends Controller
             ])
             ->where('slug', $slug)->first();
 
-        if (! $product) {
+        if (!$product) {
             throw ProductApplicationException::couldNotFindProductItem();
         }
-        if (! $product->hasNonChapterPublishedItems()) {
+        if (!$product->hasNonChapterPublishedItems()) {
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
@@ -392,14 +396,14 @@ class ProductController extends Controller
             $productItem = $product->firstItem()->id;
         }
 
-        if (! $enrollment && ! AccessService::isAdmin()) {
+        if (!$enrollment && !AccessService::isAdmin()) {
             if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
                 WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
             }
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
-        if ($enrollment && ! $product->isAvailableForEnrollment($enrollment)) {
+        if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
@@ -421,7 +425,7 @@ class ProductController extends Controller
             $request->add(['course_id' => $product->id]);
             foreach ($certificationItems as $order => $item) {
                 if ($item['type'] == 'quiz') {
-                    if (in_array($item['type'].$order, $request->get('certificationItems'))) {
+                    if (in_array($item['type'] . $order, $request->get('certificationItems'))) {
                         $request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
                         $this->addItem($request);
                     }

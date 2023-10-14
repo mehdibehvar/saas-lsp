@@ -24,19 +24,9 @@
 
 @section('modals')
     @include('Component::action-modal')
-    <div class="modal lg" id="create_task">
-        <div class="card">
-            <div class="header">
-                <i class="icon si-plus-square"></i>
-                <span>ایجاد تسک {{ $workflow->name_fa }}</span>
-                <i class="close si-cross-r"></i>
-            </div>
-            <div class="content task-form-wrapper">
-                @relativeInclude('screen-partials._task-form', ['task' => null])
-            </div>
-        </div>
-    </div>
-    <div class="modal xl flex-column justify-content-start" id="task-details"></div>
+    @include('modules.bpms.workflow.screen-partials._modal-create-task')
+    @include('modules.bpms.workflow.screen-partials._modal-task-details')
+    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')

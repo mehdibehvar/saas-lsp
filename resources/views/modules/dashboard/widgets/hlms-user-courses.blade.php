@@ -3,7 +3,7 @@
         @foreach($courses as $course)
             <div class="col-xxl-4 col-sm-6">
                 <section class="h-100 gap-0">
-                    <div class="header p-0 card-info border-0 position-relative">
+                    <div class="header p-0 card-info b-0 position-relative">
                         <div class="item">
                             <div class="text">
                                 <span class="title">{{ $course->name_fa }}</span>

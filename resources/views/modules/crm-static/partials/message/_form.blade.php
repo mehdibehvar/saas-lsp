@@ -3,22 +3,22 @@
     @csrf
     <div class="row justify-content-between" style="--bs-gutter-x: 2.5rem !important;">
         <div class="col-12 pb-4">
-            <label class="btn border-0 ms-2 mb-2">
+            <label class="btn b-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="sms" class="input-alternative">
                 <i class="si-comment-text"></i>
                 <span>پیامک</span>
             </label>
-            <label class="btn border-0 ms-2 mb-2">
+            <label class="btn b-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="email" class="input-alternative">
                 <i class="si-email"></i>
                 <span>ایمیل</span>
             </label>
-            <label class="btn border-0 ms-2 mb-2">
+            <label class="btn b-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="whatsapp" class="input-alternative">
                 <i class="si-whatsapp"></i>
                 <span>واتس‌آپ</span>
             </label>
-            <label class="btn border-0 ms-2 mb-2">
+            <label class="btn b-0 ms-2 mb-2">
                 <input type="radio" name="channel" value="telegram" class="input-alternative">
                 <i class="si-telegram"></i>
                 <span>تلگرام</span>
@@ -55,7 +55,7 @@
         </div>
         <div class="col-md-7 col-lg-6 col-xxl-8 col-xxxl-9">
             <label class="fw-500 mb-4">متن پیام</label>
-            <textarea class="h-fit border-0" name="" rows="6" placeholder="متن پیام ...">سلام میلاد عزیز
+            <textarea class="h-fit b-0" name="" rows="6" placeholder="متن پیام ...">سلام میلاد عزیز
 وقت بخیر
 دوره متخصص php با موفقیت برای شما فعال شد            </textarea>
         </div>

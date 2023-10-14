@@ -15,7 +15,7 @@
             </div>
         </div>
 
-        <label class="btn btn-rounded {{ $theme->mode->isDark() ? 'bg-secondary text-white border-0' : '' }} sm ms-2">
+        <label class="btn btn-rounded {{ $theme->mode->isDark() ? 'bg-secondary text-white b-0' : '' }} sm ms-2">
             <input type="checkbox" name="{{ $theme->mode->isDark() ? 'current_dark' : 'current_light' }}"
                    data-ajax='{"route":"{{ route('platform.theme.currentChange', $theme->id) }}"}'
                    data-jsc="ajax-request-onChange"
