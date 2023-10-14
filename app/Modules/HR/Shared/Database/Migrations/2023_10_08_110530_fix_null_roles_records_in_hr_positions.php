@@ -13,7 +13,7 @@ return new class extends Migration {
     public function up()
     {
         $noAccess = \App\Core\Access\Entities\Role::query()
-            ->whereIn('name_en', 'no_access')
+            ->where('name_en', 'no_access')
             ->pluck('id')
             ->toArray();
 
