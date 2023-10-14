@@ -16,7 +16,7 @@ class GenerateMetaDataCommand extends Command
         '.', '..',
         'composer.json', 'module.json', 'package.json', 'Utilities',
         'webpack.mix.js', 'Tests', 'Shared', 'Providers', 'Config', 'Traits',
-        'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
+        'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'Enums',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
         'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak'

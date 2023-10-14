@@ -76,8 +76,7 @@
                                     <select name="status" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($statuses as $name => $persianName)
-                                            <option
-                                                value="{{ $name }}" {{ $employee?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
+                                            <option value="{{ $name }}" {{ $employee?->status->value == $name ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -106,7 +105,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($teams as $team)
                                             <option
-                                                value="{{ $team->id }}">{{ $team->name_fa }}</option>
+                                                value="{{ $team->id }}" {{ in_array($employee?->team_id, $teams?->pluck('id')->toArray()) }}>{{ $team->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -141,7 +140,7 @@
                                     <input type="text" name="salary" value="{{ $employee?->salary }}" class="ltr">
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6"   >
                                 <div class="input-group">
                                     <label>نوع قرارداد</label>
                                     <select name="contract_type" id="" class="select2">

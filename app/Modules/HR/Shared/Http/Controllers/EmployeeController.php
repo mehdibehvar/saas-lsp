@@ -6,8 +6,8 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
@@ -60,6 +60,7 @@ class EmployeeController extends Controller
                 'salary' => $addEmployeeValidator->get('salary'),
                 'starts_at' => $addEmployeeValidator->get('starts_at'),
                 'ends_at' => $addEmployeeValidator->get('ends_at'),
+                'status' => $addEmployeeValidator->get('status')
             ];
 
             if ($addEmployeeValidator->get('employee_id')) {

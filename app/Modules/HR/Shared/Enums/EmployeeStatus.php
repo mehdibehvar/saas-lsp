@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\HR\Shared\DTOs;
+namespace App\Modules\HR\Shared\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 

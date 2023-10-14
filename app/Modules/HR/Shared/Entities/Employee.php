@@ -7,8 +7,8 @@ use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,6 +26,7 @@ class Employee extends Model
         'infos' => 'array',
         'contract_type' => EmployeeContractType::class,
         'other_positions' => 'array',
+        'status' => EmployeeStatus::class,
     ];
 
     protected $guarded = [];
