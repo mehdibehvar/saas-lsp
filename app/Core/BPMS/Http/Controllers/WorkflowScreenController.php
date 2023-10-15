@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Http\Filters\TaskFilter;
 use App\Core\BPMS\Validators\TaskGloballySearchValidator;
@@ -68,7 +69,7 @@ class WorkflowScreenController
             $showAny = 1;
         }
 
-        $allDateRanges = $this->allDateRange();
+        $allDateRanges = TaskDateRange::all();
         $dateRangeParam = $validator->get('date_range', collect(array_keys($allDateRanges))->first());
         $isDelayed = str_contains($dateRangeParam, 'delayed');
         $dateRange = DateRange::fromString($dateRangeParam);
@@ -119,53 +120,6 @@ class WorkflowScreenController
                 'dateRangeParam', 'relatedEntity'
             )
         );
-    }
-
-    /**
-     * Provide dateRanges data for workflow screen page.
-     * These values are used in the url
-     * Like this: /core/bpms/workflow/1/screen?date_range=20230914000000-20231015235959
-     */
-    private function allDateRange(): array
-    {
-        return [
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                now()->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های امروز',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                now()->addDay()->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های فردا',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->subDays(30)->startOfDay()->format('YmdHis'),
-                verta()->endWeek()->toCarbon()->format('YmdHis')
-            ]) => 'تسک‌های هفته کنونی',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->addDay()->startOfDay()->format('YmdHis'),
-                now()->addDays(7)->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های هفت روز آینده',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->addDay()->startOfDay()->format('YmdHis'),
-                now()->addDays(30)->endOfDay()->format('YmdHis')
-            ]) => 'تسک‌های سی روز آینده',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->subYears(77)->startOfYear()->format('YmdHis'),
-                now()->subDays(7)->endOfDay()->format('YmdHis'),
-                'delayed'
-            ]) => 'تسک‌های بیش از 7 روز عقب افتاده',
-
-            implode(DateRange::DATE_SEPARATOR, [
-                now()->subYears(77)->startOfYear()->format('YmdHis'),
-                now()->subDays(30)->endOfDay()->format('YmdHis'),
-                'delayed'
-            ]) => 'تسک‌های بیش از 30 روز عقب افتاده',
-        ];
     }
 
     public function getModal(Task $task, Request $request)
