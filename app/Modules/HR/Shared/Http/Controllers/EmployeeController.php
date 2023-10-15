@@ -12,6 +12,7 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
+use App\Modules\HR\Shared\Http\Resources\EmployeeEditFormResourceCollection;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -34,7 +35,7 @@ class EmployeeController extends Controller
         $contractTypes = EmployeeContractType::persianList();
         $statuses = EmployeeStatus::persianList();
 
-
+        $employee = (new EmployeeEditFormResourceCollection($employee, $positions, $teams, $contractTypes, $statuses));
 
         return WebResponse::view('modules.hr.employees.form-add', compact('teams','contractTypes', 'statuses', 'employee', 'positions'));
     }
