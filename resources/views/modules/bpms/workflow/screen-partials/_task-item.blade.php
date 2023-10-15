@@ -1,5 +1,5 @@
 <div class="board-list-card task-item" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
-     data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>
+     data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="title">
         <img class="avatar"
              src="{{ $task->user ? $task->user->avatar_url : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"

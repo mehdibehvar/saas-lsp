@@ -21,11 +21,11 @@ Route::prefix('core/bpms/workflow')
             ->name('toScreen');
 
         Route::get('{workflow:id}/screen', [WorkflowScreenController::class, 'screen'])
-            ->can('screen', 'workflow')
+            ->can('view', 'workflow')
             ->name('screen');
 
-        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
-            ->can('screen', 'workflow')
+        Route::post('{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+            ->can('view', Task::class . ',task')
             ->name('followup.modal');
     });
 
@@ -34,19 +34,19 @@ Route::prefix('core/bpms/workflow/{workflow:id}/task')
     ->name('bpms.workflow.')
     ->group(function () {
         Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
-            ->can('create', Task::class . ',workflow')
+            ->can('create', Task::class)
             ->name('task.available.owners');
 
         Route::post('update-form', [TaskController::class, 'updateTaskForm'])
-            ->can('create', Task::class . ',workflow')
+            ->can('create', Task::class)
             ->name('task.updateForm');
 
         Route::post('add', [TaskController::class, 'createOrUpdate'])
-            ->can('create', Task::class . ',workflow')
+            ->can('create', Task::class)
             ->name('task.store');
 
         Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdate'])
-            ->can('update', Task::class . ',workflow,task')
+            ->can('update', Task::class . ',task')
             ->name('task.update');
     });
 
@@ -55,19 +55,19 @@ Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
     ->group(function () {
         Route::post('add', [FollowupController::class, 'store'])
-            ->can('create', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('store');
 
         Route::post('refer', [FollowupController::class, 'refer'])
-            ->can('refer', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('refer');
 
         Route::post('coupon', [FollowupController::class, 'coupon'])
-            ->can('coupon', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('coupon');
 
         Route::post('send-message', [FollowupController::class, 'sendMessage'])
-            ->can('sendMessage', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('sendMessage');
     });
 

@@ -4,33 +4,10 @@ namespace App\Core\BPMS\Policies;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 
-// TODO: develop WorkflowPolicy.
-class WorkflowPolicy
+class WorkflowPolicy extends Policy
 {
-    public function viewAny(User $user): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function screen(User $user, Workflow $workflow): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function create(User $user): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, Workflow $workflow): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function delete(User $user, Workflow $workflow): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
+    protected string $module = 'crm';
 }

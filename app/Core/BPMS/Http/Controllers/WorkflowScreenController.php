@@ -166,9 +166,10 @@ class WorkflowScreenController
         ];
     }
 
-    public function getModal(Workflow $workflow, Task $task, Request $request)
+    public function getModal(Task $task, Request $request)
     {
         $currentTab = $request->get('tab');
+        $workflow = $task->workflow;
         $workflow->load('states');
         $task->load([
             'state', 'user',
