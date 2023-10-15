@@ -20,30 +20,17 @@ class SevenGuysEmployeeSeeder extends Seeder
         (new InitRolesCommand())->runInline();
         $users = SevenGuysSeeder::getAllUsers();
 
-        $position = Position::query()->updateOrCreate(['name_en' => 'manager'], [
-            'name_fa' => 'مدیر عامل',
-            'is_hiring' => 0,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
+        $god = $users->where('email', '=', 'god@loghman.solutions')->first();
+        $platformOwnerPosition = Position::query()->where('name_en', 'platform_owner')->first();
+        $managerPosition = Position::query()->where('name_en', 'manager')->first();
 
-        $god = $users->where('mobile', '=', '09129619077')->first();
-        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
-            'name_fa' => 'مالک پلتفرم',
-            'name_en' => 'platform_owner',
-            'is_hiring' => 0,
-            'hidden' => true,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Employee::firstOrCreate(['user_id' => $god->id], [
+        Employee::query()->firstOrCreate(['user_id' => $god->id], [
             'full_name' => $god->real_name,
             'user_id' => $god->id,
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'position_id' => $platformOwnerPosition->id,
         ]);
 
         $amirSalehi = $users->where('mobile', '=', '09392126508')->first();
@@ -53,8 +40,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
-//            'infos' => '{"mobile":"09392126508"}',
+            'position_id' => $managerPosition->id,
         ]);
 
         $mohammadGazori = $users->where('mobile', '=', '09125029564')->first();
@@ -64,8 +50,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
-//            'infos' => '{"mobile":"09125029564"}',
+            'position_id' => $managerPosition->id,
         ]);
 
         $miladBoshagh = $users->where('mobile', '=', '09168167426')->first();
@@ -75,7 +60,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'position_id' => $managerPosition->id,
         ]);
 
         $reza = $users->where('mobile', '=', '09391216509')->first();
@@ -85,7 +70,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'position_id' => $managerPosition->id,
         ]);
 
         $aliKhosravi = $users->where('mobile', '=', '09398561672')->first();
@@ -95,9 +80,9 @@ class SevenGuysEmployeeSeeder extends Seeder
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'position_id' => $managerPosition->id,
         ]);
 
-        User::updateUserRolesWhoHasThePosition($position, $position->roles);
+        User::updateUserRolesWhoHasThePosition($managerPosition, $managerPosition->roles);
     }
 }

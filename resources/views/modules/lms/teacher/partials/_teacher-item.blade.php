@@ -1,21 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $teacher->user->avatar_url }}"
-                 alt="{{ $teacher->user->real_name }}">
-            <div class="list-col">
-                <small class="subtitle">مدرس</small>
-                <span class="title">{{ $teacher->user->real_name }}</span>
-            </div>
-            <div class="separator"></div>
-            <div class="list-col">
-                <small class="subtitle">موبایل</small>
-                <span class="title">{{ $teacher->user->mobile }}</span>
-            </div>
-            <div class="list-col">
-                <small class="subtitle">ایمیل</small>
-                <span class="title">{{ $teacher->user->email }}</span>
-            </div>
+            <x-user-info :user="$teacher->user"></x-user-info>
         </div>
         <span href="" class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footedit"
               data-tooltip="ویرایش استاد"></span>

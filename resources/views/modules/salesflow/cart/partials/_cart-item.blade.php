@@ -1,12 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $cart->user?->avatar_url }}"
-                 alt="{{ $cart->user->display_name }}">
-            <div class="list-col">
-                <span class="title">{{ $cart->user->display_name }}</span>
-                <small class="subtitle">{{ $cart->user->mobile ?? $cart->user->email }}</small>
-            </div>
+            <x-user-info :user="$cart->user"></x-user-info>
             <div class="separator si-receipt d-none d-lg-flex"></div>
             <div class="list-col lg">
                 <span class="title">
