@@ -165,9 +165,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $userIds = Employee::query()
             ->where(function ($query) use ($ids) {
                 $query->whereIn('position_id', $ids)
-                    ->orWhere(function ($query) use ($ids) {
+                    ->orWhere(function (Builder $query) use ($ids) {
                         foreach ($ids as $id) {
-                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
+                            $query->orWhereJsonContains('other_positions', "$id");
                         }
                     });
             })

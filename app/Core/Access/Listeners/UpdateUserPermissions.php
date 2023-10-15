@@ -34,6 +34,9 @@ class UpdateUserPermissions
         $roles = Role::findMany($rolesIds);
         $permissions = [];
         foreach ($roles as $role) {
+            if (!$role->module_id) {
+                continue;
+            }
             $subModules = Platform::query()
                 ->where('parent_id', Platform::find($role->module_id)->id)
                 ->where('type', PlatformType::SubModule)
