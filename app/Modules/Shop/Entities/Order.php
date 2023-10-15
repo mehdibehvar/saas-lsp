@@ -61,13 +61,13 @@ class Order extends Model
         return $this->belongsTo(CartStatus::class, 'current_status_id');
     }
 
-    public static function direct(CartItem $item, User $user)
+    public static function direct(CartItem $item, User $user, Payment $payment)
     {
 
         $order = new self();
         $order->user_id = $user->id;
         $order->cart_id = $item->cart_id;
-        $order->payment_id = $item->cart->payment_id;
+        $order->payment_id = $payment->id;
         $order->pay_amount = $item->amountPaidForThisItem();
         //$order->shipment_method = OrderShipmentMethod::Direct->value;
         //$order->address = $item->cart->address;
