@@ -34,6 +34,8 @@ class EmployeeController extends Controller
         $contractTypes = EmployeeContractType::persianList();
         $statuses = EmployeeStatus::persianList();
 
+
+
         return WebResponse::view('modules.hr.employees.form-add', compact('teams','contractTypes', 'statuses', 'employee', 'positions'));
     }
 

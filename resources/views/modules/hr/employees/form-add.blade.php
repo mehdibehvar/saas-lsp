@@ -156,6 +156,7 @@
                                 <div class="input-group">
                                     <label>سرپرست</label>
                                     <select name="supervisor" id="employees_list" class="select2">
+                                        <option value="{{ $employee ? $employee->supervisor_employee_id : '' }}">{{ $employee ? $employee->supervisor?->full_name : '' }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -523,8 +524,6 @@
                     }
                 }
             });
-
-            $('#employees_list').select2('data', {id: <?= $employee?->supervisor_employee_id ?>, text: <?= $employee?->supervisor?->full_name ?>});
         });
     </script>
     @include('Script::date-picker')
