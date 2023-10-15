@@ -1,6 +1,18 @@
 <?php
 
 
+use App\Modules\HR\Shared\Enums\Positions;
+
 return [
-    'authors' => [1, 2, 3, 4, 5, 7, 8, 42]
+    'authors' => [
+        Positions::Manager,
+        Positions::SystemAdmin,
+        Positions::ContentManager,
+        Positions::ContentWriter,
+        Positions::ContentEditor,
+        Positions::SeoManager,
+        Positions::SeoExpert,
+        Positions::MarketingManager,
+        Positions::Copywriter,
+    ]
 ];
