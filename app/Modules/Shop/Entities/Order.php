@@ -71,7 +71,12 @@ class Order extends Model
         $order->pay_amount = $item->amountPaidForThisItem();
         //$order->shipment_method = OrderShipmentMethod::Direct->value;
         //$order->address = $item->cart->address;
-        $order->current_status_id = CustomStatus::where('entity_type', CustomStatusEntity::ShopOrders->value)->where('position', CustomStatusPosition::Start->value)->first()->id;
+        $customStatus = CustomStatus::query()
+            ->where('entity_type', CustomStatusEntity::ShopOrders->value)
+            ->where('position', CustomStatusPosition::Start->value)
+            ->first();
+        $order->current_status_id = $customStatus?->id;
+
         return $order;
     }
 
