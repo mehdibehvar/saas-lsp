@@ -176,21 +176,23 @@ class ProductController extends Controller
 
         $productItemLockService = new ProductItemLockService();
 
-
         $chapters = ProductItem::query()
             ->with([
-                'publishedChildren.enrollmentLog' => fn ($query) => $query->where('user_id', UserService::userId())
+                'publishedChildren.enrollmentLog' => fn($query) => $query->where('user_id', UserService::userId())
                     ->where('enrollment_id', $enrollment->id)
             ])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
-            ->where('type', ProductItemType::Chapter)
+            ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
             ->orderBy('order')
-            ->having('published_children_count', '>', 0)
             ->get();
 
-        $chapters->each(function ($chapter) use ($enrollment, $productItemLockService) {
+        foreach ($chapters as $key => $chapter) {
+            if ($chapter->type == ProductItemType::Chapter and $chapter->published_children_count == 0) {
+                $chapters->forget($key);
+            }
+
             $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
             $chapter->locked = $productItemLockService->isLock($enrollment, $chapter);
@@ -198,7 +200,7 @@ class ProductController extends Controller
             $chapter->publishedChildren->each(function ($item) use ($enrollment, $productItemLockService) {
                 $item->locked = $productItemLockService->isLock($enrollment, $item);
             });
-        });
+        }
 
         $chapters = ChapterWithUserDataResource::collection($chapters);
 
