@@ -26,7 +26,7 @@ class DashAuthMiddleware
             return $next($request);
         }
 
-        if ($this->isInIgnoredRouteList($request->fullUrl())) {
+        if ($this->isInIgnoredRouteList($request)) {
             return $next($request);
         }
 
@@ -68,29 +68,30 @@ class DashAuthMiddleware
         return $next($request);
     }
 
-    private function isInIgnoredRouteList(string $url): bool
+    private function isInIgnoredRouteList(Request $request): bool
     {
-        return in_array($url, [
-            url('api/documentation'),
-            route('auth.login.form'),
-            route('auth.pre.login'),
-            route('auth.login'),
-            route('auth.logout'),
-            route('auth.register'),
-            route('auth.loginOrRegister'),
-            route('verification.fields.form'),
-            route('verification.fields.verify'),
-            route('verification.send.code'),
-            route('auth.mobile.update'),
-            route('auth.email.update'),
-            route('auth.reset-password.request'),
-            route('auth.reset-password.verify'),
-            route('auth.reset-password.form'),
-            route('auth.reset-password'),
-//            route('auth.redirect'),
-//            route('auth.github-redirect'),
-//            route('auth.google-redirect'),
-//            route('auth.linkedin-redirect'),
+        if (in_array($request->fullUrl(), [url('api/documentation')])) {
+            return true;
+        }
+
+        return $request->routeIs([
+            'payment.redirect',
+            'payment.callback',
+            'auth.login.form',
+            'auth.pre.login',
+            'auth.login',
+            'auth.logout',
+            'auth.register',
+            'auth.loginOrRegister',
+            'verification.fields.form',
+            'verification.fields.verify',
+            'verification.send.code',
+            'auth.mobile.update',
+            'auth.email.update',
+            'auth.reset-password.request',
+            'auth.reset-password.verify',
+            'auth.reset-password.form',
+            'auth.reset-password',
         ]);
     }
 }
