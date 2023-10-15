@@ -16,7 +16,9 @@ use Illuminate\Support\Carbon;
  * @property int $cart_id
  * @property int $coupon_id
  * @property string $entity_type
- * @property id $entity_id
+ * @property int $entity_id
+ * @property string $variant_type
+ * @property int $variant_id
  * @property int $price
  * @property int $final_price
  * @property int $quantity
@@ -41,12 +43,15 @@ class CartItem extends Model
         return CartItemFactory::new();
     }
 
-    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, $quantity = 1): self
+    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, ?Model $variant = null, $quantity = 1): self
     {
         $item = self::query()
             ->where('cart_id', '=', $cart->id)
             ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->id)
+            ->when($variant,
+                fn ($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
+            )
             ->first();
         if ($item) {
             return $item;
@@ -57,9 +62,16 @@ class CartItem extends Model
         if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
             $item->coupon_id = $coupon->id;
         }
+        if ($entity->getMorphClass() === 'shop_products' && $variant) {
+            $item->variant_type = $variant->getMorphClass();
+            $item->variant_id = $variant->id;
+            $price = $variant->price_percent ?? $variant->price;
+        } else {
+            $price = $entity->price ?? $entity->payload['price'];
+        }
         $item->entity_type = $entity->getMorphClass();
         $item->entity_id = $entity->id;
-        $item->price = $entity->price ?? $entity->payload['price'];
+        $item->price = $price;
         $item->final_price = $item->calculateFinalPrice();
         $item->quantity = $quantity;
         $item->save();
@@ -70,6 +82,11 @@ class CartItem extends Model
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
+    }
+
+    public function variant(): MorphTo
+    {
+        return $this->morphTo();
     }
 
     public function cart(): BelongsTo
@@ -84,7 +101,7 @@ class CartItem extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        if (!$this->coupon) {
+        if (! $this->coupon) {
             return $this->price;
         }
 
@@ -104,7 +121,7 @@ class CartItem extends Model
 
         $cart = $this->cart;
         $cartCoupon = $cart->coupon;
-        if (!$cartCoupon) {
+        if (! $cartCoupon) {
             return $this->final_price;
         }
 

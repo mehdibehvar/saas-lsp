@@ -4,6 +4,7 @@ namespace App\Modules\HR\Shared\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class AddEmployeeValidator extends EntityValidator
 {
@@ -24,6 +25,7 @@ class AddEmployeeValidator extends EntityValidator
             'supervisor' => 'nullable|exists:hr_employees,id',
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date',
+            'status' => 'nullable|string'
         ];
     }
 
@@ -34,6 +36,13 @@ class AddEmployeeValidator extends EntityValidator
 
             return true;
         }
+
+        if (!EmployeeStatus::tryFrom($this->requestData['status'])) {
+            $this->setError('وضعیت نادرست است');
+
+            return true;
+        }
+
 
         if (!in_array($this->requestData['gender'], ['male', 'female'])) {
             $this->setError('جنسیب انتخاب شده نادرست است');
