@@ -24,12 +24,14 @@
                         <span class="title">تقویم محتوا</span>
                     </div>
                 </a>
-                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                <a href="{{route('cms.post.add')}}" class="btn-circle si-plus-square sm me-auto"
+                   data-tooltip="ایجاد پست جدید"></a>
+                @include('Component::search-box', ['parent_class' => 'item py-0','input_class' => 'start'])
             </div>
             <!--مقالات-->
             <div class="content tab-content active">
                 <div class="row row-fix-m align-items-center pb-4">
-                    <div class="col-xxl-8">
+                    <div class="col-8">
                         <div class="list-separator sm responsive">
                             <a class="fa-number @if(empty(request()->get('status')) or request()->get('status') == 'all') current
                                @endif" href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}">
@@ -68,25 +70,13 @@
                             </a>
                         </div>
                     </div>
-                    <div class="col-xxl-4 d-none d-xxl-flex">
-                        {{ $posts->appends(request()->all())->links('Component::pagination') }}
-                    </div>
-                    <div class="col-xl-2 col-lg-3 col-sm-4 col-6">
-                        <a href="{{route('cms.post.add')}}" class="btn-success sm w-100">
-                            <i class="si-plus-r"></i>
-                            افزودن
-                        </a>
-                    </div>
-                    <div class="col-6 d-flex d-md-none me-auto ltr">
-                        <button class="btn-circle sm si-filter-2 filter-btn"></button>
-                    </div>
                     <form action="{{ request()->fullUrl() }}" method="get"
-                          class="col-xl-4 col-md-4 col-6 d-none d-md-flex filter-content">
+                          class="col-4 d-flex flex-row me-auto justify-content-end">
                         <input type="hidden" name="status" value="{{ request()->get('status') }}">
                         <input type="hidden" name="s" value="{{ request()->get('s') }}">
                         <input type="hidden" name="type" value="{{ request()->get('type') }}">
-                        <div class="d-none d-md-flex filter-content">
-                            <select name="category" class="sm">
+                        <div class="col-8">
+                            <select name="category" class="sm select2">
                                 <option value="">همه دسته‌ها</option>
                                 @relativeInclude('partials._categories-filter', [
                                 'categories' => $categories->where('parent_id', null),
@@ -94,8 +84,8 @@
                                 ])
                             </select>
                         </div>
-                        <div class="d-none d-md-flex filter-content me-3">
-                            <button class="w-100 sm btn-outline-danger">صافی</button>
+                        <div class="col-2">
+                            <button class="w-100 btn-outline-danger me-2">صافی</button>
                         </div>
                     </form>
                 </div>
