@@ -3,8 +3,6 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
-use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -139,21 +137,5 @@ class Reply extends Model
         }
 
         return true;
-    }
-
-    public function getReplierIdAttribute()
-    {
-        $teacher = Position::find(9);
-        $replierAsEmployee = Employee::query()
-            ->where('user_id', $this->attributes['replier_id'])
-            ->where('position_id', $teacher->id)
-            ->first();
-        if ($replierAsEmployee) {
-            $this->attributes['from_support'] = true;
-        } else {
-            $this->attributes['from_support'] = false;
-        }
-
-        return $this->attributes['replier_id'];
     }
 }

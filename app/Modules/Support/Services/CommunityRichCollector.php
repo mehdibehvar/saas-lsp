@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -90,7 +91,7 @@ class CommunityRichCollector extends RichCollector
             $communitiesId = array_merge($communityChildren, [$community->id]);
         }
 
-        $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
+        $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
             ->whereIn('community_id', $communitiesId);
 
         if (CommunityTopicOrder::Newest->value == $data['filter_by']) {
@@ -204,5 +205,10 @@ class CommunityRichCollector extends RichCollector
             ->count();
 
         $this->data['participants_count'] = $repliesCount + $creatorCount;
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

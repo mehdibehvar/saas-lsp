@@ -3,7 +3,7 @@
 namespace App\Modules\HR\Shared\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
 
 class AddEmployeeValidator extends EntityValidator
 {

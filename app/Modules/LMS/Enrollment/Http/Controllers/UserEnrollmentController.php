@@ -141,7 +141,7 @@ class UserEnrollmentController
 
 
         $topics = Topic::query()
-            ->with(['last_replier', 'resolver', 'creator'])
+            ->with(['lastReplier', 'resolver', 'creator'])
             ->where('entity_type', 'lms_product_items')
             ->where('entity_id', $item->id)
             ->orderByDesc('id')

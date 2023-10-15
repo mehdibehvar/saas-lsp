@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Core\Access\Entities\Role;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class ProductionSeeder extends Seeder
 {
@@ -55,7 +55,7 @@ class ProductionSeeder extends Seeder
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
-        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['id' => 42, 'name_en' => 'platform_owner'], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,
