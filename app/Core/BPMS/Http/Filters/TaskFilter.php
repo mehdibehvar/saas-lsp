@@ -59,9 +59,9 @@ class TaskFilter extends EntityFilter
         return $this;
     }
 
-    public function onDateRange(DateRange $dateRange, bool $isDelayed, ?string $searchKey): self
+    public function onDateRange(DateRange $dateRange, bool $isDelayed, bool $hasBeenSearched = false): self
     {
-        if (!empty($searchKey)) {
+        if ($hasBeenSearched) {
             return $this;
         }
 

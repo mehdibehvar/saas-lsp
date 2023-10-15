@@ -69,7 +69,7 @@
                     @endif
                     <select name="date_range" class="sm select2-sm-solid">
                         @foreach($allDateRanges as $value => $label)
-                            <option {{ $dateRange->toString('YmdHis') == $value ? 'selected' : '' }}
+                            <option {{ $dateRangeParam == $value ? 'selected' : '' }}
                                     value="{{ $value }}">{{ $label }}</option>
                         @endforeach
                     </select>

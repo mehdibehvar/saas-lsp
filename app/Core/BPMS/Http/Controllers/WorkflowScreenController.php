@@ -81,7 +81,7 @@ class WorkflowScreenController
             ->select('name_fa', 'id')
             ->withCount([
                 'tasks' => fn($query) => (new TaskFilter($query))
-                    ->onDateRange($dateRange, $isDelayed, $searchKey)
+                    ->onDateRange($dateRange, $isDelayed, !empty($searchKey))
                     ->userTasks($currentUser, (bool)$showAny)
                     ->relatedTo($entityType, $entityId)
                     ->search($searchKey)
@@ -93,7 +93,7 @@ class WorkflowScreenController
         $tasks = (new TaskFilter())
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity'])
-            ->onDateRange($dateRange, $isDelayed, $searchKey)
+            ->onDateRange($dateRange, $isDelayed, !empty($searchKey))
             ->userTasks($currentUser, (bool)$showAny)
             ->relatedTo($entityType, $entityId)
             ->search($searchKey)
@@ -114,7 +114,7 @@ class WorkflowScreenController
             compact(
                 'currentUser', 'workflow',
                 'relatedWorkflows', 'tasks', 'allDateRanges',
-                'dateRange', 'relatedEntity'
+                'dateRangeParam', 'relatedEntity'
             )
         );
     }
