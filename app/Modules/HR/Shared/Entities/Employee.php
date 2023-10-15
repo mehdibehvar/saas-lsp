@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\HR\Shared\Database\factories\EmployeeFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
 class Employee extends Model
@@ -114,6 +115,12 @@ class Employee extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function supervisor(): HasOne
+    {
+        return $this->HasOne(Employee::class, 'id', 'supervisor_employee_id');
+    }
+
 
     public function otherPositions(?Collection $positions = null): Collection
     {

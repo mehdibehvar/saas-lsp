@@ -32,10 +32,9 @@ class EmployeeController extends Controller
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
-        $employees = Employee::all();
         $statuses = EmployeeStatus::persianList();
 
-        return WebResponse::view('modules.hr.employees.form-add', compact('teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
+        return WebResponse::view('modules.hr.employees.form-add', compact('teams','contractTypes', 'statuses', 'employee', 'positions'));
     }
 
     public function createOrUpdate(Request $request)
@@ -93,7 +92,7 @@ class EmployeeController extends Controller
             })
             ->active()
             ->notUser()
-            ->select(['user_id', 'full_name'])
+            ->select(['id','user_id', 'full_name'])
             ->paginate(config('pagination.default_per_page'));
 
         return JsonResponse::success('', compact('data'));

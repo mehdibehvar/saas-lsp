@@ -113,7 +113,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پوزیشن شغلی</label>
-                                    <select name="position_id" id="" class="select2">
+                                    <select name="position_id" id="position" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($positions as $position)
                                             <option
@@ -125,7 +125,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پوزیشن های دیگر</label>
-                                    <select name="other_positions[]" id="" class="select2" multiple>
+                                    <select name="other_positions[]" id="other_positions" class="select2" multiple>
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($positions as $position)
                                             <option
@@ -155,12 +155,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>سرپرست</label>
-                                    <select name="supervisor" id="" class="select2">
-                                        <option value="">انتخاب کن ...</option>
-                                        @foreach($employees as $employeeItem)
-                                            <option
-                                                value="{{ $employeeItem->id }}" {{ $employee?->id == $employeeItem->id ? 'selected' :''  }}>{{ $employeeItem->full_name }}</option>
-                                        @endforeach
+                                    <select name="supervisor" id="employees_list" class="select2">
                                     </select>
                                 </div>
                             </div>
@@ -505,6 +500,31 @@
                     }
                 }
             });
+
+            $('#employees_list').select2({
+                ajax: {
+                    url: '<?= route('hr.employees.getForSelect') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.full_name,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#employees_list').select2('data', {id: <?= $employee?->supervisor_employee_id ?>, text: <?= $employee?->supervisor?->full_name ?>});
         });
     </script>
     @include('Script::date-picker')
