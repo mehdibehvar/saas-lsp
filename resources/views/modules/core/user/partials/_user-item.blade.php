@@ -1,14 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $user?->avatar_url  }}"
-                 data-tooltip=" آیدی کاربر: {{ $user->id }}">
-            <div class="list-col md">
-                <span class="title">{{ $user?->real_name ?? $user?->display_ame }}
-                    <small class="subtitle me-1">{{ !is_null($user?->mobile) ? to_persian($user->mobile) : ''}}</small>
-                </span>
-                <small class="subtitle">{{ $user?->email }}</small>
-            </div>
+            <x-user-info :user="$user"></x-user-info>
             <div class="separator"></div>
             <div class="list-col">
                 <span class="title">{{ $user->position?->name_fa }}</span>
