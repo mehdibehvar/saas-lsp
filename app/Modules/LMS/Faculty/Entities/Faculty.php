@@ -94,6 +94,21 @@ class Faculty extends Model
                     ->whereJsonContains('lms_products.teachers', ['id' => $this->user_id])
                     ->orWhereJsonContains('lms_products.mentors', [$this->user_id]);
             })
+            ->where('lms_products.is_on_sale', '=',1)
+            ->where('lms_faculty.user_id', $this->user_id)
+            ->get();
+    }
+
+    public function mainTeacherOfProducts(array $with = [])
+    {
+        return Product::query()
+            ->select('lms_products.*', 'lms_faculty.status as faculty_status')
+            ->with($with)
+            ->join('lms_faculty', function ($join) {
+                $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
+                    ->whereRaw('JSON_EXTRACT(lms_products.teachers, "$[0].id") = ?', [$this->user_id]);
+            })
+            ->where('lms_products.is_on_sale', '=',1)
             ->where('lms_faculty.user_id', $this->user_id)
             ->get();
     }
