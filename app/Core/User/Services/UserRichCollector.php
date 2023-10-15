@@ -5,7 +5,6 @@ namespace App\Core\User\Services;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -55,6 +54,6 @@ class UserRichCollector extends RichCollector
 
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
-        // TODO: Implement getDtoOfMethod() method.
+        return null;
     }
 }

@@ -31,6 +31,8 @@ class EnrollmentLogService
 
         $this->logChapterProgress($enrollment, $enrollmentLogDTO->getProductItem());
 
+        $this->updateLastLogDateOfEnrollment($enrollment);
+
         return $log;
     }
 
@@ -180,6 +182,13 @@ class EnrollmentLogService
 
         $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($chapterPublishedItemIds->count())->calculate();
         $enrollment->update(['progress_percent' => $progressPercent]);
+    }
+
+    private function updateLastLogDateOfEnrollment(Enrollment $enrollment): bool
+    {
+        return $enrollment->update([
+            'last_log_date' => Carbon::now(),
+        ]);
     }
 
     private function getLogOfProductItemForUser(Enrollment $enrollment, ProductItem $productItem, User $user): ?EnrollmentLog

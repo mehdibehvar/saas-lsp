@@ -9,7 +9,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Exception;
 use Illuminate\Support\Facades\Log;
-
+//TODO refactor this
 abstract class AuthProvider
 {
     public function __construct(protected AuthStore $store)
@@ -27,7 +27,7 @@ abstract class AuthProvider
             $token = $user->createToken(config('sanctum.token_name'));
             UserService::loginUsingId($user->id, true);
             $this->store->store($token);
-        }catch (Exception $e) {
+        } catch (Exception $e) {
             Log::error($e->getMessage());
             throw AuthExceptions::registeredFailed();
         }
@@ -38,7 +38,9 @@ abstract class AuthProvider
     public function logout()
     {
         UserService::user()->tokens()?->delete();
-        UserService::logout();
+        if (request()->hasCookie(AuthStore::AuthTokenName)) {
+            UserService::logout();
+        }
         $this->store->forget();
     }
 

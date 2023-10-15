@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChapterWithUserDataResource extends JsonResource
@@ -14,6 +15,7 @@ class ChapterWithUserDataResource extends JsonResource
             'parent_id' => $this->parent_id,
             'product_id' => $this->product_id,
             'type' => $this->type,
+            'type_en' => strtolower($this->type->name),
             'title' => $this->title,
             'description' => $this->description,
             'is_demo' => $this->is_demo,
