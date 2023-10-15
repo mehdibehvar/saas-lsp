@@ -99,7 +99,7 @@ class Faculty extends Model
             ->get();
     }
 
-    public function mainTeacherOfProduct(array $with = [])
+    public function mainTeacherOfProducts(array $with = [])
     {
         return Product::query()
             ->select('lms_products.*', 'lms_faculty.status as faculty_status')

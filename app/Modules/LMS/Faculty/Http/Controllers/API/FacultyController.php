@@ -20,7 +20,7 @@ class FacultyController
         }
 
         if($userAsFacultyMember->type == Type::Teacher){
-            $products = $userAsFacultyMember->mainTeacherOfProduct(['publishedDemoItems', 'community']);
+            $products = $userAsFacultyMember->mainTeacherOfProducts(['publishedDemoItems', 'community']);
         }else{
             $products = $userAsFacultyMember->products(['publishedDemoItems', 'community']);
         }
