@@ -18,7 +18,7 @@ class FacultyController
             return JsonResponse::notFound('کاربر پیدا نشد');
         }
 
-        $products = $userAsFacultyMember->products(['publishedDemoItems', 'community']);
+        $products = $userAsFacultyMember->mainTeacherOfProduct(['publishedDemoItems', 'community']);
         $resume = $user->resume;
         return JsonResponse::success('', (new FacultyMemberResourceCollection($userAsFacultyMember, $products, $resume))->toArray($request));
     }

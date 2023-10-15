@@ -6,7 +6,9 @@ use App\Core\User\Entities\Resume;
 use App\Core\User\Http\Resources\UserResumeCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
+use App\Modules\Support\Http\Resources\Api\V1\CommunityResource;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class FacultyMemberResourceCollection extends JsonResource
 {
@@ -37,7 +39,6 @@ class FacultyMemberResourceCollection extends JsonResource
     private function getTotalOfAllProductAttachmentDuration(): int
     {
         $totalAttachmentDurations = 0;
-
         foreach ($this->products as $product) {
             $totalAttachmentDurations += $product->total_attachments_durations;
         }
@@ -59,10 +60,13 @@ class FacultyMemberResourceCollection extends JsonResource
         return array_slice($flattenDemoVideos, 0, $randomCount);
     }
 
-    private function getCommunities($products): array
+    private function getCommunities($products)
     {
         return $products->pluck('community')->filter(function ($community) {
-            return $community != null;
+            if ($community != null) {
+                $community->icon_image = Storage::url($community->icon_image);
+                return $community;
+            }
         })->toArray();
     }
 }
