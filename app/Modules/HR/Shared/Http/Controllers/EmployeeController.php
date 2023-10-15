@@ -35,9 +35,9 @@ class EmployeeController extends Controller
         $contractTypes = EmployeeContractType::persianList();
         $statuses = EmployeeStatus::persianList();
 
-        $employee = (new EmployeeEditFormResourceCollection($employee, $positions, $teams, $contractTypes, $statuses));
+        $employee = (new EmployeeEditFormResourceCollection($employee, $positions, $teams, $contractTypes, $statuses))->toArray($request);
 
-        return WebResponse::view('modules.hr.employees.form-add', compact('teams','contractTypes', 'statuses', 'employee', 'positions'));
+        return WebResponse::view('modules.hr.employees.form-add', compact('employee'));
     }
 
     public function createOrUpdate(Request $request)
@@ -95,7 +95,7 @@ class EmployeeController extends Controller
             })
             ->active()
             ->notUser()
-            ->select(['id','user_id', 'full_name'])
+            ->select(['id', 'user_id', 'full_name'])
             ->paginate(config('pagination.default_per_page'));
 
         return JsonResponse::success('', compact('data'));

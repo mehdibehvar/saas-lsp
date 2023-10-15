@@ -163,16 +163,6 @@ class Employee extends Model
         return $this->getInfos()['address'] ?? '';
     }
 
-    public function getStartsAtAttribute()
-    {
-        return !is_null($this->attributes['starts_at']) ? Carbon::parse($this->attributes['starts_at'])->format('Y-m-d'): null;
-    }
-
-    public function getEndsAtAttribute()
-    {
-        return !is_null($this->attributes['ends_at']) ? Carbon::parse($this->attributes['ends_at'])->format('Y-m-d'): null;
-    }
-
     private function getInfos(): array
     {
         return json_decode($this->attributes['infos'] ?? '', true) ?? [];
