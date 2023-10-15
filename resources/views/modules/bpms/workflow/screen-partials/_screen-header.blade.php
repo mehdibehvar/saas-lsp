@@ -77,12 +77,12 @@
                 @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
                     @if(request('showAny') == 1)
                         <a class="btn-white sm"
-                           href="{{ route('bpms.workflow.screen', ['workflow' => $workflow->id, 'showAny' => 0]) }}">
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
                             <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
                         </a>
                     @else
                         <a class="btn-white sm"
-                           href="{{ route('bpms.workflow.screen', ['workflow' => $workflow->id, 'showAny' => 1]) }}">
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
                             همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
                         </a>
                     @endif
