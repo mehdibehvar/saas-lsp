@@ -24,8 +24,10 @@
         </small>
     </div>
     <small class="subtitle">
-        <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
-        <span>{{ $task->owner->display_name }}</span>
+        @if($task->owner)
+            <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+            <span>{{ $task->owner->display_name }}</span>
+        @endif
         <div class="subtitle sm me-auto">
             <span class="{{ $task->next_followup_date && $task->next_followup_date < now() ? 'text-danger' : '' }}">
                 {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}

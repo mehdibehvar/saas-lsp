@@ -6,6 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -84,6 +85,16 @@ class TaskFilter extends EntityFilter
                             ->orWhereBetween('next_followup_date', $dateRange->toArray());
                     })
                     ->whereBetween('last_followup_date', $dateRange->toArray());
+            });
+
+        return $this;
+    }
+
+    public function workflowType(WorkflowType $type): self
+    {
+        $this->query
+            ->whereHas('workflow', function (Builder $query) use ($type) {
+                $query->where('type', '=', $type);
             });
 
         return $this;

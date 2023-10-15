@@ -27,6 +27,10 @@ Route::prefix('core/bpms/workflow')
         Route::post('{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
             ->can('view', Task::class . ',task')
             ->name('followup.modal');
+
+        Route::post('globally/search', [WorkflowScreenController::class, 'globallySearch'])
+            ->can('viewAny', Workflow::class)
+            ->name('globallySearch');
     });
 
 // Task routes:

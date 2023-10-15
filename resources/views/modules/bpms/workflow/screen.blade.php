@@ -13,7 +13,9 @@
         <section class="parent h-100">
             @relativeInclude('screen-partials._screen-header')
             <div class="board">
-                @relativeInclude('screen-partials.search-result')
+                <div id="globally-search">
+                    @relativeInclude('screen-partials.search-result', ['type' => $workflow->type])
+                </div>
                 @foreach($workflow->states as $state)
                     @relativeInclude('screen-partials._board-item')
                 @endforeach
@@ -26,7 +28,7 @@
     @include('Component::action-modal')
     @include('modules.bpms.workflow.screen-partials._modal-create-task')
     @include('modules.bpms.workflow.screen-partials._modal-task-details')
-    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
+{{--    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')--}}
 @endsection
 
 @push('scripts')
@@ -39,7 +41,7 @@
                 parent.find('.board-tabs-vertical .item').removeClass('active');
                 $(this).addClass('active');
                 parent.find("> * > .tab-contents > .tab-content").removeClass('active');
-                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
+                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
             });
 
             $('select.user').select2({

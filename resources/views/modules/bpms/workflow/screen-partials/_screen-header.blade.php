@@ -27,7 +27,7 @@
                 </a>
             @endforeach
         </div>
-        <button class="btn-circle transparent si-search-r me-auto"
+        <button class="btn-circle transparent si-search-r me-auto" type="button"
                 onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
     </div>
     <div class="content padding-x bg-primary-13 ">
@@ -100,9 +100,9 @@
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
                 </button>
-                <button class="sm btn-white icon" data-jsc="modal#modal-generate-social-link">
-                    <i class="si-link-2-r"></i>
-                </button>
+{{--                <button class="sm btn-white icon" data-jsc="modal#modal-generate-social-link">--}}
+{{--                    <i class="si-link-2-r"></i>--}}
+{{--                </button>--}}
             </div>
         </div>
     </div>

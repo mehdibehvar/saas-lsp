@@ -7,7 +7,9 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Http\Filters\TaskFilter;
+use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -237,6 +239,31 @@ class WorkflowScreenController
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.followup-modal._index',
             compact('task', 'workflow', 'nextTask', 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
+        );
+
+        return JsonResponse::success('', compact('html'));
+    }
+
+    public function globallySearch(Request $request)
+    {
+        $validator = TaskGloballySearchValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
+        $type = $validator->get('type');
+        $searchKey = $validator->get('s');
+        $tasksSearchResult = (new TaskFilter())
+            ->withCount(['followups'])
+            ->with(['user', 'owner', 'entity'])
+            ->workflowType(WorkflowType::from($type))
+            ->search($searchKey)
+            ->orderByDesc('next_followup_date')
+            ->get();
+
+        $html = WebResponse::viewRender(
+            'modules.bpms.workflow.screen-partials.search-result',
+            compact('tasksSearchResult', 'searchKey', 'type')
         );
 
         return JsonResponse::success('', compact('html'));
