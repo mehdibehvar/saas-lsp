@@ -14448,6 +14448,9 @@ a.badge-message:hover {
 .list-row:hover, .list-row.active {
   background: var(--list-row-bg-hover-active);
 }
+.list-row:hover > .content .scrollable:after, .list-row.active > .content .scrollable:after {
+  background: linear-gradient(90deg, rgb(248, 251, 254) 0%, rgba(248, 251, 254, 0) 100%);
+}
 .list-row > .content, .list-row > .footer {
   width: 100%;
   position: relative;
@@ -14464,7 +14467,7 @@ a.badge-message:hover {
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  overflow-x: clip;
+  overflow-x: auto;
   overflow-y: visible;
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -14484,6 +14487,15 @@ a.badge-message:hover {
 .list-row > .content .scrollable .info {
   margin-right: 0;
   margin-left: var(--base-gutter);
+}
+.list-row > .content .scrollable:after {
+  position: sticky;
+  content: "";
+  background: linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 100%);
+  left: -15px;
+  width: 100px;
+  align-self: stretch;
+  flex-shrink: 0;
 }
 .list-row > .content .scrollable + * {
   margin-right: calc(var(--base-gutter) * 2) !important;
@@ -19274,6 +19286,9 @@ video {
   }
   .list-row > .content > .list-col.md-fit {
     width: fit-content;
+  }
+  .list-row > .content .scrollable:after {
+    width: 50px;
   }
   .list-row.timeline:after {
     width: 22px;
