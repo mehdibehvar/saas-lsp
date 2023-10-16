@@ -4923,24 +4923,7 @@ disabled:not(.btn-submit),
   --danger-85: #fc6c6c;
   --danger-90: #fb6363;
   --white: #FFFFFF;
-  --white-1: white;
-  --white-2: white;
-  --white-3: white;
-  --white-5: white;
-  --white-7: white;
-  --white-10: white;
-  --white-13: white;
-  --white-15: white;
-  --white-20: white;
-  --white-30: white;
-  --white-40: white;
-  --white-50: white;
-  --white-60: white;
-  --white-70: white;
-  --white-85: white;
-  --white-90: white;
   --primary-dark: #0073aa;
-  --white: #FFFFFF ;
 }
 
 .bg-primary {
