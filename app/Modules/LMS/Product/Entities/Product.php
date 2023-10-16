@@ -30,6 +30,7 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use function PHPUnit\Framework\isEmpty;
 
 /**
  * @property int id
@@ -197,6 +198,10 @@ class Product extends Model
     public function mainTeacher(): ?User
     {
         $teachers = $this->teachers;
+
+        if (empty($teachers)) {
+            return null;
+        }
 
         return User::with(['employee.position', 'resume'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
     }
