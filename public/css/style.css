@@ -14479,8 +14479,8 @@ a.badge-message:hover {
   width: 1%;
   min-width: 0;
   position: relative;
-  margin: -15px;
-  padding: 15px;
+  margin: calc(var(--base-gutter) * -1) calc(var(--base-gutter) * 1.5 * -1);
+  padding: var(--base-gutter) calc(var(--base-gutter) * 1.5);
 }
 .list-row > .content .scrollable > * {
   flex-shrink: 0;
