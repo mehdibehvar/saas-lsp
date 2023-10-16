@@ -101,7 +101,8 @@ class EnrollmentController extends Controller
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
-                'enrollment' => $chapterEnrollment,
+                'enrollment' => null,
+                'chapter_enrollment' => $chapterEnrollment,
             ]);
         }
 
@@ -111,12 +112,14 @@ class EnrollmentController extends Controller
             return JsonResponse::success('', [
                 'has_access' => true,
                 'enrollment' => $enrollment,
+                'chapter_enrollment' => null,
             ]);
         }
 
         return JsonResponse::success('', [
             'has_access' => false,
             'enrollment' => null,
+            'chapter_enrollment' => null,
         ]);
     }
 
