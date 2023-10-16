@@ -8,6 +8,7 @@ use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
 use App\Modules\Support\Http\Resources\Api\V1\CommunityResource;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
@@ -52,20 +53,18 @@ class FacultyMemberResourceCollection extends JsonResource
         if (!$products) {
             return [];
         }
-
-        $demoVideos = $products->pluck('publishedDemoItems');
-        if (!$demoVideos->isNotEmpty()) {
-            return [];
-        }
-
         $flattenDemoVideos = [];
-        foreach ($demoVideos as $demoVideo) {
-            $flattenDemoVideos = $demoVideo;
+        $products->pluck('publishedDemoItems')->each(function (Collection $demoVideos) use (&$flattenDemoVideos){
+            $flattenDemoVideos = array_merge($flattenDemoVideos, $demoVideos->all());
+        });
+
+        if(empty($flattenDemoVideos)){
+            return [];
         }
 
         $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
 
-        return ProductItemResourceCollection::collection($flattenDemoVideos->random($randomCount))->toArray($request);
+        return ProductItemResourceCollection::collection(collect($flattenDemoVideos)->random($randomCount))->toArray($request);
     }
 
     private function getCommunities($products)
