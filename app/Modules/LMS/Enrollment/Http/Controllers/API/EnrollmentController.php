@@ -96,7 +96,9 @@ class EnrollmentController extends Controller
         $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
-                'has_access' => true
+                'has_access' => true,
+                'enrollment' => null,
+                'chapter_enrollment' => $chapterEnrollment,
             ]);
         }
 
@@ -104,12 +106,16 @@ class EnrollmentController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
-                'has_access' => true
+                'has_access' => true,
+                'enrollment' => $enrollment,
+                'chapter_enrollment' => null,
             ]);
         }
 
         return JsonResponse::success('', [
             'has_access' => false,
+            'enrollment' => null,
+            'chapter_enrollment' => null,
         ]);
     }
 
