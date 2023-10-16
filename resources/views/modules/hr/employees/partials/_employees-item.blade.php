@@ -1,12 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $employee->user?->avatar_url }}"
-                 alt="{{ $employee->full_name }}">
-            <div class="list-col">
-                <span class="title">{{ $employee->full_name }}</span>
-                <small class="subtitle">{{ 'تاریخ ورورد: '.$employee->created_at_in_persian }}</small>
-            </div>
+            <x-user-info :user="$employee->user"></x-user-info>
             <div class="separator"></div>
             <div class="list-col md">
                 <span class="title">{{ $employee->position->name_fa }}</span>
