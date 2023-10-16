@@ -16,7 +16,7 @@ class TopicSearchService extends GloballySearch
         ];
 
         return (new TopicsFilter)
-            ->with(['creator', 'community', 'last_replier', 'resolver'])
+            ->with(['creator', 'community', 'lastReplier', 'resolver'])
             ->search($searchKey)
             ->orderByDesc('created_at')
             ->paginate($this->perPage(), $columns, $this->pageName(), $this->page())
