@@ -9,9 +9,12 @@ use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Variant extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'shop_product_variants';
     protected $guarded = ['id'];
     protected $perPage = 20;

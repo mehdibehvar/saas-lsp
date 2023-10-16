@@ -10,7 +10,7 @@ class TopicSearchService extends GloballySearch
     public function search(string $searchKey)
     {
         $columns = [
-            'title', 'slug', 'reply_count',
+            'id', 'title', 'slug', 'reply_count',
             'created_at', 'resolved_at', 'last_replied_at',
             'resolved_by', 'last_replied_by', 'community_id', 'creator_id',
         ];

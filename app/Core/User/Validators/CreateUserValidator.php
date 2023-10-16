@@ -11,11 +11,22 @@ class CreateUserValidator extends EntityValidator
         return [
             'real_name' => 'required',
             'mobile' => 'required|mobile|unique:users,mobile',
-            'email' => 'required|email|unique:users,email',
+            'email' => 'nullable|email|unique:users,email',
             'got_acceptance_to_create_user' => 'nullable|in:on',
             'mobile_verified' => 'nullable|in:on',
             'send_login_info' => 'nullable|in:on',
-            'password' => 'nullable|min:8'
+            'password' => 'nullable|min:8',
+            'position' => 'required|exists:hr_positions,id',
+            'other_positions' => 'nullable|array',
+            'other_positions.*' => 'exists:hr_positions,id',
+            'got_acceptance_to_create_user' => 'required|in:on',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'got_acceptance_to_create_user.required' => 'لطفا تیک "با ایشان برای ساخت اکانت کاربری هماهنگ کردم" بزنید'
         ];
     }
 }
