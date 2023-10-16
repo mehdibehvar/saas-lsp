@@ -19347,12 +19347,6 @@ video {
   .course-tableau.help .text {
     font-size: 14px;
   }
-  .avatar.lg, .avatar-info.lg {
-    --size: 24px;
-  }
-  .avatar.xxl, .avatar-info.xxl {
-    --size: 34px;
-  }
   .progress-circle.responsive {
     width: 40px;
   }
