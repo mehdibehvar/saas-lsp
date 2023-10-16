@@ -27,10 +27,6 @@
     background-color: transparent !important;
 }
 
-.shadow{
-    box-shadow: 0 0 calc(var(--base-gutter) / 2) rgba(0,0,0,.075);
-}
-
 .rtl{
   direction: rtl !important;
 }
@@ -88,7 +84,7 @@
   border-right: solid 1px var(--secondary-10) !important;
 }
 .border-light{
-    border-color: var(--secondary-3) !important;
+    border-color: var(--secondary-5) !important;
 }
 .border-white{
     border-color: white !important;
@@ -98,9 +94,6 @@
 }
 .border-radius-base{
     border-radius: var(--base-radius) !important;
-}
-.border-radius-50{
-    border-radius: 50% !important;
 }
 .text-start {
   text-align: left !important; }
@@ -226,9 +219,6 @@ $i:100;
 
 .overflow-hidden{
   overflow: hidden !important;
-}
-.overflow-scroll{
-  overflow: scroll !important;
 }
 .overflow-inherit{
   overflow: inherit !important;

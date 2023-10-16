@@ -31,11 +31,11 @@ $color_levels: 1, 2, 3, 5, 7, 10, 13, 15, 20, 30, 40, 50, 60, 70, 85, 90;
 @mixin colors {
     @each $name, $code in $primary-colors {
         --#{$name}: #{$code};
-        @if $name != 'white' {
-            @each $level in $color_levels {
-                --#{$name}-#{$level}: #{mix($code, white, $level)};
-            }
+
+        @each $level in $color_levels {
+            --#{$name}-#{$level}: #{mix($code, white, $level)};
         }
     }
     --primary-dark: #0073aa;
+    --white: #FFFFFF
 }
