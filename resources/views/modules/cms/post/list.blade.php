@@ -24,9 +24,11 @@
                         <span class="title">تقویم محتوا</span>
                     </div>
                 </a>
-                <a href="{{route('cms.post.add')}}" class="btn-circle si-plus-square sm me-auto"
-                   data-tooltip="ایجاد پست جدید"></a>
-                @include('Component::search-box', ['parent_class' => 'item py-0','input_class' => 'start'])
+                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                <a href="{{route('cms.post.add')}}" class="btn-success sm me-2 mt-0 mb-0 m-3">
+                    <i class="si-plus-r"></i>
+                    افزودن
+                </a>
             </div>
             <!--مقالات-->
             <div class="content tab-content active">
