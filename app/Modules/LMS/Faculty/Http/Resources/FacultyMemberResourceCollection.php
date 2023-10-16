@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Faculty\Http\Resources;
 
 use App\Core\User\Entities\Resume;
 use App\Core\User\Http\Resources\UserResumeCollection;
+use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
 use App\Modules\Support\Http\Resources\Api\V1\CommunityResource;
@@ -30,7 +31,7 @@ class FacultyMemberResourceCollection extends JsonResource
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
             'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,
             'products_total_duration' => $this->products ? $this->getTotalOfAllProductAttachmentDuration() : null,
-            'random_demo_items' => $this->products ? $this->getRandomDemoItems($request, $this->products) : null,
+            'random_demo_items' => $this->getRandomDemoItems($request, $this->products),
             'communities' => $this->products ? $this->getCommunities($this->products) : null,
         ];
     }
@@ -46,18 +47,26 @@ class FacultyMemberResourceCollection extends JsonResource
         return $totalAttachmentDurations;
     }
 
-    private function getRandomDemoItems($request, $products): array
+    private function getRandomDemoItems($request, $products)
     {
-        $demoVideos = $products->pluck('publishedDemoItems')->toArray();
+        if (!$products) {
+            return [];
+        }
+
+        $demoVideos = $products->pluck('publishedDemoItems');
+
         $flattenDemoVideos = [];
         foreach ($demoVideos as $demoVideo) {
             $flattenDemoVideos = $demoVideo;
         }
 
-        shuffle($flattenDemoVideos);
+        if (empty($flattenDemoVideos)) {
+            return [];
+        }
+
         $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
 
-        return array_slice($flattenDemoVideos, 0, $randomCount);
+        return ProductItemResourceCollection::collection($flattenDemoVideos->random($randomCount))->toArray($request);
     }
 
     private function getCommunities($products)
