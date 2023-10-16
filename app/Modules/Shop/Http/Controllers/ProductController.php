@@ -168,7 +168,8 @@ class ProductController extends Controller
                 'price' => $variant['price'],
                 'price_percent' => $variant['price_percent'],
                 'min_buy' => $variant['min_buy'],
-                'max_buy' => $variant['max_buy']
+                'max_buy' => $variant['max_buy'],
+                'inventory'=> $variant['inventory'],
             ];
             if (!isset($variant['id'])) {
                 $product->variants()->create($data);
