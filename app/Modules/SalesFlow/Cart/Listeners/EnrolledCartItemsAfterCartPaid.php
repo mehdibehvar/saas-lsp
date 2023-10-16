@@ -13,6 +13,7 @@ use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
@@ -29,6 +30,7 @@ class EnrolledCartItemsAfterCartPaid
     {
         $user = $event->user;
         $cart = $event->cart;
+        $payment = $event->payment;
         if (!$cart->status->isPaid()) {
             CartException::cartCannotBePaid();
         }
@@ -47,7 +49,7 @@ class EnrolledCartItemsAfterCartPaid
             }
 
             if (get_class($entity) == ShopProduct::class) {
-                $this->handleShopProduct($item, $entity, $user);
+                $this->handleShopProduct($item, $entity, $user, $payment);
             }
         }
     }
@@ -68,8 +70,8 @@ class EnrolledCartItemsAfterCartPaid
         Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->amountPaidForThisItem())->save();
     }
 
-    private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)
+    private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user, Payment $payment)
     {
-        ShopOrder::direct($item, $user)->save();
+        ShopOrder::direct($item, $user, $payment)->save();
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -52,12 +53,16 @@ use Cviebrock\EloquentSluggable\Sluggable;
  * @property Carbon|null $last_replied_by
  * @property Carbon|null $creator_last_seen_at
  *
+ * @property string $uri
  * relations
- * @property Reply[]|HasMany $replies
- * @property User $creator
- * @property Community $community
- * @property User|null $latestReplier
- * @property Model $entity
+ * @property-read Reply[]|HasMany $replies
+ * @property-read User $resolver
+ * @property-read User $creator
+ * @property-read Community $community
+ * @property-read User|null $lastReplier
+ * @property-read Model $entity
+ *
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Topic extends Model implements HasAttachmentContract
 {
@@ -84,6 +89,13 @@ class Topic extends Model implements HasAttachmentContract
         return TopicFactory::new();
     }
 
+    /*Attributes*/
+    public function getUriAttribute()
+    {
+        return sprintf("/%s/%s", $this->id, $this->attributes['slug']);
+    }
+
+    /*Functions*/
     public function sluggable(): array
     {
         return [
@@ -93,39 +105,30 @@ class Topic extends Model implements HasAttachmentContract
         ];
     }
 
-    public function replies(): HasMany
+    public function resolve($reply): self
     {
-        return $this->hasMany(Reply::class, 'topic_id');
+        if ($this->status->isResolved()) {
+            return $this;
+        }
+
+        $this->status = TopicStatus::RESOLVED;
+        $this->resolved_at = Carbon::now();
+        $this->resolved_by = $reply->replier_id;
+
+        return $this;
     }
 
-    public function getUriAttribute()
+    public function close($user): self
     {
-        return sprintf("/%s/%s", $this->id, $this->attributes['slug']);
-    }
+        if ($this->status->isClosed()) {
+            return $this;
+        }
 
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'creator_id');
-    }
+        $this->status = TopicStatus::CLOSED;
+        $this->closed_by = $user->id;
+        $this->closed_at = Carbon::now();
 
-    public function community(): BelongsTo
-    {
-        return $this->belongsTo(Community::class, 'community_id');
-    }
-
-    public function entity(): MorphTo
-    {
-        return $this->morphTo('entity');
-    }
-
-    public function last_replier(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'last_replied_by');
-    }
-
-    public function resolver(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'resolved_by');
+        return $this;
     }
 
     public function markAsReplied(Reply $reply): self
@@ -162,29 +165,50 @@ class Topic extends Model implements HasAttachmentContract
         return Reply::new($this, $replier, $content, $attachment);
     }
 
-    public function resolve($reply): self
+    /*Scopes*/
+
+    /*Relations*/
+    public function replies(): HasMany
     {
-        if ($this->status->isResolved()) {
-            return $this;
-        }
-
-        $this->status = TopicStatus::RESOLVED;
-        $this->resolved_at = Carbon::now();
-        $this->resolved_by = $reply->replier_id;
-
-        return $this;
+        return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function close($user): self
+    public function creator(): BelongsTo
     {
-        if ($this->status->isClosed()) {
-            return $this;
+        return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class, 'community_id');
+    }
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function lastReplier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'last_replied_by');
+    }
+
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
+    {
+        if (!$searchKey) {
+            return $query;
         }
 
-        $this->status = TopicStatus::CLOSED;
-        $this->closed_by = $user->id;
-        $this->closed_at = Carbon::now();
-
-        return $this;
+        return $query
+            ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey);
+            })
+            ->orWhere('title', 'LIKE', "%$searchKey%")
+            ->orWhere('content', 'LIKE', "%$searchKey%");
     }
 }

@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
+use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Jenssegers\Agent\Agent;
 
 /**
  * @property-read int $id
@@ -26,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $items_count
  * @property string $ip
  * @property CartStatus $status
+ * @property CartSourceDevice $source_device
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -45,6 +48,7 @@ class Cart extends Model
 
     protected $casts = [
         'status' => CartStatus::class,
+        'source_device' => CartSourceDevice::class,
     ];
 
     protected static function newFactory(): CartFactory
@@ -64,6 +68,7 @@ class Cart extends Model
             $cart->user_id = $user->id;
             $cart->ip = $ip;
             $cart->status = CartStatus::DRAFT;
+            $cart->source_device = (new Agent())->isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
             $cart->save();
         }
 

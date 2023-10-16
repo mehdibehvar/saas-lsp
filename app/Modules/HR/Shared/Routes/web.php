@@ -15,29 +15,29 @@ Route::prefix('hr/organizational-chart')->group(function () {
     })->name('hr.organizational.chart.list');
 });
 
-Route::prefix('hr/employees')->group(function () {
-    Route::get('list', [EmployeeController::class, 'index'])->name('hr.employees.list');
-    Route::get('add', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.add');
-    Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])->name('hr.employees.create-or-update');
-    Route::get('{employee:id?}/edit', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.edit');
-    Route::get('select', [EmployeeController::class, 'getForSelect'])->name('hr.employees.getForSelect');
+Route::prefix('hr/employees')->name('hr.employees.')->group(function () {
+    Route::get('list', [EmployeeController::class, 'index'])->name('list');
+    Route::get('add', [EmployeeController::class, 'addOrEditForm'])->name('add');
+    Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])->name('create-or-update');
+    Route::get('{employee:id?}/edit', [EmployeeController::class, 'addOrEditForm'])->name('edit');
+    Route::get('select', [EmployeeController::class, 'getForSelect'])->name('getForSelect');
 });
 
-Route::prefix('hr/position')->group(function () {
+Route::prefix('hr/position')->name('hr.position.')->group(function () {
     Route::get('list', [CareerPositionController::class, 'index'])
-        ->name('hr.position.list');
+        ->name('list');
 
     Route::get('add', [CareerPositionController::class, 'addOrEdit'])
-        ->name('hr.position.add');
+        ->name('add');
 
     Route::post('create-or-update', [CareerPositionController::class, 'createOrUpdate'])
-        ->name('hr.position.create-or-update');
+        ->name('create-or-update');
 
     Route::get('{position:id}/edit', [CareerPositionController::class, 'addOrEdit'])
-        ->name('hr.position.edit');
+        ->name('edit');
 
     Route::get('getForSelect', [CareerPositionController::class, 'getForSelect'])
-        ->name('hr.position.getForSelect');
+        ->name('getForSelect');
 });
 
 Route::prefix('hr/competency')->group(function () {

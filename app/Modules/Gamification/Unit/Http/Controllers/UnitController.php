@@ -19,7 +19,7 @@ class UnitController extends Controller
         $unites = (new UnitsFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view('modules.gamification.unit.list', compact('unites'));

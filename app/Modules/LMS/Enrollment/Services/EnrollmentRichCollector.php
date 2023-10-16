@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
@@ -125,5 +126,10 @@ class EnrollmentRichCollector extends RichCollector
 
         next($logs);
         return key($logs);
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

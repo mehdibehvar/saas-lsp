@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Core\Comment\Commands\UpdateCommentsStarts;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
+use App\Modules\LMS\Faculty\Console\UpdateFacultyMembersUsername;
 use App\Modules\LMS\Product\Commands\GatherAllProductItemTimeDuration;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
@@ -53,6 +54,7 @@ class Kernel extends ConsoleKernel
         ChaptersProgressCommand::class,
         UpdateEmployeesPermissions::class,
         UpdateCommentsStarts::class,
+        UpdateFacultyMembersUsername::class,
     ];
 
     /**

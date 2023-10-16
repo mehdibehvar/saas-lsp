@@ -23,6 +23,7 @@ class AttributeResource extends JsonResource
             'is_important' => $this->is_important,
             'icon' => $this->icon,
             'sort_order' => $this->sort_order,
+            'values'=> AttributeValueResource::collection($this->whenLoaded('values'))
         ];
     }
 }

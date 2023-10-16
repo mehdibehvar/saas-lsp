@@ -27,9 +27,9 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('lms_product_items', function (Blueprint $table) {
-            $table->dropIndex('type');
-            $table->dropIndex('order');
-            $table->dropIndex('deleted_at');
+            $table->dropIndex('lms_product_items_type_index');
+            $table->dropIndex('lms_product_items_order_index');
+            $table->dropIndex('lms_product_items_deleted_at_index');
         });
     }
 };

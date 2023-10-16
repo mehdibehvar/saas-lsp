@@ -6,6 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
+use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
 use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
@@ -22,8 +23,8 @@ use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Core\Access\Entities\Role;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class ProductionSeeder extends Seeder
 {
@@ -55,7 +56,7 @@ class ProductionSeeder extends Seeder
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
-        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['id' => 42, 'name_en' => 'platform_owner'], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,
@@ -87,6 +88,7 @@ class ProductionSeeder extends Seeder
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
+            CustomStatusTableSeeder::class,
         ]);
 
     }

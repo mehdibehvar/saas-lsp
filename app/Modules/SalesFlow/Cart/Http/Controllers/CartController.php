@@ -33,7 +33,7 @@ class CartController
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
-            ->orderBy('updated_at', 'DESC')
+            ->orderByDesc('updated_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));

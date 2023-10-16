@@ -1,15 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $enrollment->user?->avatar_url  }}"
-                 alt="{{ $enrollment->user?->real_name }}">
-            <div class="list-col md">
-                <span class="title">{{ $enrollment->user?->real_name }}
-                    <small
-                        class="subtitle me-1">{{ !is_null($enrollment->user?->mobile) ? to_persian($enrollment->user->mobile) : ''}}</small>
-                </span>
-                <small class="subtitle">{{ $enrollment->user?->email }}</small>
-            </div>
+            <x-user-info :user="$enrollment->user"></x-user-info>
             <div class="separator"></div>
             <div class="list-col">
                 <span class="subtitle">{{ $enrollment->pay_amount_in_persian }} تومان</span>

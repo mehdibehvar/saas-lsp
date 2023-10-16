@@ -19,7 +19,7 @@ class DashboardManagerController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $dashboards = (new DashboardFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
         Dashboard::loadAllowedRoles($dashboards->items());
         Dashboard::loadAllowedUsers($dashboards->items());

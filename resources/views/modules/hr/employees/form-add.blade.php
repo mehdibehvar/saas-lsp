@@ -14,7 +14,7 @@
             <form class="content ajax-form" enctype="multipart/form-data" method="post"
                   action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
                 @csrf
-                <input type="hidden" name="employee_id" value="{{ $employee->id ?? '' }}">
+                <input type="hidden" name="employee_id" value="{{ $employee['id'] ?? '' }}">
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
                     <div class="col-lg-9">
                         <div class="row mb-3 align-items-center">
@@ -23,7 +23,7 @@
                                 <div class="input-group">
                                     @if(request()->is('*/edit'))
                                         <select name="user_id">
-                                            <option value="{{ $employee->user->id }}" selected>{{ $employee->user->real_name }} - {{ $employee->user->email }}</option>
+                                            <option value="{{ $employee['user']->id }}" selected>{{ $employee['user']->real_name }} - {{ $employee['user']->email }}</option>
                                         </select>
                                     @else
                                         <label>انتخاب کاربر</label>
@@ -35,22 +35,22 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نام نمایشی</label>
-                                    <input type="text" name="full_name" value="{{ $employee?->full_name }}">
+                                    <input type="text" name="full_name" value="{{ $employee['full_name'] }}">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>موبایل</label>
-                                    <input type="text" name="mobile" value="{{ $employee?->mobile }}" class="ltr">
+                                    <input type="text" name="mobile" value="{{ $employee['mobile'] }}" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>جنسیت</label>
                                     <select name="gender" id="" class="select2">
-                                        <option value="male" {{ $employee?->gender == 'male' ? 'selected' : '' }}>مرد
+                                        <option value="male" {{ $employee['gender'] == 'male' ? 'selected' : '' }}>مرد
                                         </option>
-                                        <option value="female" {{ $employee?->gender == 'female' ? 'selected' : '' }} >
+                                        <option value="female" {{ $employee['gender'] == 'female' ? 'selected' : '' }} >
                                             زن
                                         </option>
                                     </select>
@@ -59,14 +59,14 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>شروع همکاری</label>
-                                    <input type="text" name="starts_at" value="{{ $employee?->starts_at }}"
+                                    <input type="text" name="starts_at" value="{{ $employee['starts_at'] }}"
                                            class="datepicker ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پایان همکاری</label>
-                                    <input type="text" name="ends_at" value="{{ $employee?->ends_at }}"
+                                    <input type="text" name="ends_at" value="{{ $employee['ends_at'] }}"
                                            class="datepicker ltr">
                                 </div>
                             </div>
@@ -75,9 +75,8 @@
                                     <label>وضعیت</label>
                                     <select name="status" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($statuses as $name => $persianName)
-                                            <option
-                                                value="{{ $name }}" {{ $employee?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
+                                        @foreach($employee['statuses'] as $name => $persianName)
+                                            <option value="{{ $name }}" {{ $employee['status']?->value == $name ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -86,7 +85,7 @@
                                 <div class="input textarea">
                                     <label>آدرس</label>
                                     <textarea type="text" name="address"
-                                              rows="1">{{ $employee?->address }}</textarea>
+                                              rows="1">{{ $employee['address'] }}</textarea>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -104,9 +103,9 @@
                                     <label>تیم</label>
                                     <select name="team_id" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($teams as $team)
+                                        @foreach($employee['teams'] as $team)
                                             <option
-                                                value="{{ $team->id }}">{{ $team->name_fa }}</option>
+                                                value="{{ $team->id }}" {{ in_array($employee['team_id'], $teams?->pluck('id')->toArray()) }}>{{ $team->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -114,11 +113,11 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پوزیشن شغلی</label>
-                                    <select name="position_id" id="" class="select2">
+                                    <select name="position_id" id="position" class="select2">
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($positions as $position)
+                                        @foreach($employee['positions'] as $position)
                                             <option
-                                                value="{{ $position->id }}" {{ $employee->position_id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                                value="{{ $position->id }}" {{ $employee['position_id'] == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -126,11 +125,11 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پوزیشن های دیگر</label>
-                                    <select name="other_positions[]" id="" class="select2" multiple>
+                                    <select name="other_positions[]" id="other_positions" class="select2" multiple>
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($positions as $position)
+                                        @foreach($employee['positions'] as $position)
                                             <option
-                                                value="{{ $position->id }}" {{ in_array($position->id, ($employee->other_positions ?? [])) ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                                value="{{ $position->id }}" {{ in_array($position->id, ($employee['other_positions'] ?? [])) ? 'selected' : '' }}>{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -138,17 +137,17 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>حقوق</label>
-                                    <input type="text" name="salary" value="{{ $employee?->salary }}" class="ltr">
+                                    <input type="text" name="salary" value="{{ $employee['salary'] }}" class="ltr">
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6"   >
                                 <div class="input-group">
                                     <label>نوع قرارداد</label>
                                     <select name="contract_type" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($contractTypes as $name => $persianName)
+                                        @foreach($employee['contract_types'] as $name => $persianName)
                                             <option
-                                                value="{{ $name }}" {{ $employee?->contract_type?->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
+                                                value="{{ $name }}" {{ $employee['contract_type']?->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -156,18 +155,14 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>سرپرست</label>
-                                    <select name="supervisor" id="" class="select2">
-                                        <option value="">انتخاب کن ...</option>
-                                        @foreach($employees as $employeeItem)
-                                            <option
-                                                value="{{ $employeeItem->id }}" {{ $employee?->id == $employeeItem->id ? 'selected' :''  }}>{{ $employeeItem->full_name }}</option>
-                                        @endforeach
+                                    <select name="supervisor" id="employees_list" class="select2">
+                                        <option value="{{ $employee['supervisor_employee_id'] }}">{{ $employee['supervisor']?->full_name ?? '' }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input textarea">
-                                    <textarea name="description">{{ $employee?->description }}</textarea>
+                                    <textarea name="description">{{ $employee['description'] }}</textarea>
                                     <label>توضیحات ...</label>
                                 </div>
                             </div>
@@ -498,6 +493,29 @@
                             return {
                                 id: item.id,
                                 text: item.real_name + " - " + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#employees_list').select2({
+                ajax: {
+                    url: '<?= route('hr.employees.getForSelect') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.full_name,
                             };
                         });
                         return {

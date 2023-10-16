@@ -15,7 +15,6 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
-use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
@@ -38,8 +37,10 @@ class ProductRichCollector
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);
-        $productsFilter = new ProductsFilter();
-        $productsFilter->onSale();
+        $productsFilter = (new ProductsFilter())
+            ->withCount(['publishedItems', 'enrollments'])
+            ->with(['terms'])
+            ->onSale();
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
@@ -73,10 +74,9 @@ class ProductRichCollector
     public function find(Request $request, array $data)
     {
         $apiDTO = APIDTO::fromRequest($request);
-        $productsFilter = new ProductsFilter();
-        $product = $productsFilter
-            ->with($apiDTO->getWith())
-            ->onSale()
+        $product = (new ProductsFilter())
+            ->withCount(['publishedItems', 'enrollments'])
+            ->with(array_merge(['terms'], $apiDTO->getWith()))
             ->cloneQuery()
             ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])
@@ -264,6 +264,8 @@ class ProductRichCollector
     {
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'lastReplier', 'resolver'])
             ->search(($data['s'] ?? null))
             ->entityItem($data['entity_type'], $data['entity_id'])
             ->paginate($data['per_page'] ?? config('pagination.default_per_page'));

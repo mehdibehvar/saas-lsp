@@ -98,7 +98,7 @@ class PostController extends Controller
                 'terms:id,name_fa',
                 'user:id,display_name,email'
             ])
-            ->orderBy('deadline')
+            ->orderByDesc('deadline')
             ->latest()
             ->paginate();
         return WebResponse::view('modules.cms.content-calendar.list', compact('posts'));
@@ -111,7 +111,7 @@ class PostController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
-        $authors = User::findByPosition([4]);
+        $authors = User::findByPosition(config('allowed_position_ids.authors'));
 
         $currentUser = UserService::user();
 

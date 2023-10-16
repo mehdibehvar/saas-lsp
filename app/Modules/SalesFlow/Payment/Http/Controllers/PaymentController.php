@@ -15,15 +15,15 @@ use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
+use App\Modules\SalesFlow\Payment\Services\PaymentService;
 use App\Modules\SalesFlow\Payment\Validators\DirectPaymentValidator;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment;
@@ -35,7 +35,7 @@ class PaymentController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $payments = (new PaymentFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at')
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
         return WebResponse::view('modules.salesflow.payment.list', compact('payments'));
@@ -153,5 +153,19 @@ class PaymentController
                 'backUrl' => $backUrl
             ]
         );
+    }
+
+    public function redirect(PaymentModel $payment, Request $request, PaymentService $paymentService): View
+    {
+        $data = $paymentService->pay($payment, $request->hash);
+
+        return WebResponse::view('redirect', $data->toArray());
+    }
+
+    public function callback(PaymentModel $payment, Request $request, PaymentService $paymentService): View
+    {
+        $data = $paymentService->verify($payment, $request->hash, $request->except('hash'));
+
+        return WebResponse::view('redirect', $data->toArray());
     }
 }

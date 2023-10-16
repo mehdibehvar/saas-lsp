@@ -13,8 +13,15 @@ Route::prefix('payment')
             ->can('pay', Gateway::class.',cart')
             ->name('request');
 
+        Route::post('request-link/{cart}', [PaymentController::class, 'requestLink'])
+            ->can('pay', Gateway::class.',cart')
+            ->name('requestLink');
+
         // Response Gateway
         Route::post('response/{payment}', [PaymentController::class, 'payResponse'])
             ->can('responsePay', Gateway::class.',payment')
             ->name('response');
+
+        Route::get('{payment}', [PaymentController::class, 'check'])
+            ->name('check');
     });

@@ -43,7 +43,7 @@ class EnrollmentController extends Controller
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->type($request->get('type'))
-            ->orderBy('id', 'desc')
+            ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = Product::query()->select(['id', 'title'])->get()->map(function ($item) {
