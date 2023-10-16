@@ -12,6 +12,7 @@
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-1','input_class' => ''])
                 <div class="col-9 d-flex align-items-center d-md-none me-auto ltr">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                    <div class="separator"></div>
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
                     <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified" data-tooltip="صدور گواهی پایان دوره "></a>
