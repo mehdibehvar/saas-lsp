@@ -76,7 +76,7 @@ class CartController extends Controller
         $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
         $cart = Cart::init($user, $ip);
-        $cartItem = CartItem::newItem($cart, $entity, null, $variant);
+        $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(
