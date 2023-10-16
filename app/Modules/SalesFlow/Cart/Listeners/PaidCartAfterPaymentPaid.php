@@ -21,6 +21,6 @@ class PaidCartAfterPaymentPaid
         }
 
         $cart->paid()->save();
-        event(new CartPaid($cart, $event->user));
+        event(new CartPaid($cart, $event->user, $event->payment));
     }
 }

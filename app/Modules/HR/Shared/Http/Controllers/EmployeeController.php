@@ -12,6 +12,7 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
+use App\Modules\HR\Shared\Http\Resources\EmployeeEditFormResourceCollection;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -32,10 +33,11 @@ class EmployeeController extends Controller
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
-        $employees = Employee::all();
         $statuses = EmployeeStatus::persianList();
 
-        return WebResponse::view('modules.hr.employees.form-add', compact('teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
+        $employee = (new EmployeeEditFormResourceCollection($employee, $positions, $teams, $contractTypes, $statuses))->toArray($request);
+
+        return WebResponse::view('modules.hr.employees.form-add', compact('employee'));
     }
 
     public function createOrUpdate(Request $request)
@@ -60,6 +62,7 @@ class EmployeeController extends Controller
                 'salary' => $addEmployeeValidator->get('salary'),
                 'starts_at' => $addEmployeeValidator->get('starts_at'),
                 'ends_at' => $addEmployeeValidator->get('ends_at'),
+                'status' => $addEmployeeValidator->get('status')
             ];
 
             if ($addEmployeeValidator->get('employee_id')) {
@@ -92,7 +95,7 @@ class EmployeeController extends Controller
             })
             ->active()
             ->notUser()
-            ->select(['user_id', 'full_name'])
+            ->select(['id', 'user_id', 'full_name'])
             ->paginate(config('pagination.default_per_page'));
 
         return JsonResponse::success('', compact('data'));

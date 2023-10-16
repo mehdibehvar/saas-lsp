@@ -73,9 +73,10 @@ class CartController extends Controller
         if ($response->denied()) {
             return JsonResponse::unprocessableEntity($response->message());
         }
+        $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
         $cart = Cart::init($user, $ip);
-        $cartItem = CartItem::newItem($cart, $entity);
+        $cartItem = CartItem::newItem($cart, $entity, null, $variant);
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(
