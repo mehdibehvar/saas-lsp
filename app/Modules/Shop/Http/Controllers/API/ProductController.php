@@ -12,6 +12,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\Shop\Entities\Variant;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
+use App\Modules\Shop\Http\Resources\Api\V1\FilterResource;
 use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -46,10 +47,10 @@ class ProductController extends Controller
         if ($request->filled('category_id')) {
             $categoryId = $request->get('category_id');
             $category = Term::findOrFail($categoryId);
-            $filterableAttributes = AttributeResource::collection(AttributeUtility::getAllAttributesForCategory($category, $categoryId, false));
+            $filterableAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
             $categories = Term::whereParentId($categoryId)->get();
 
-            $variants = Variant::whereHas('product', function ($query) use ($categoryId){
+            $variants = Variant::whereHas('product', function ($query) use ($categoryId) {
                 $query->where('category_id', $categoryId);
             })->where('inventory', '>=', 1);
 
@@ -60,12 +61,12 @@ class ProductController extends Controller
 
         $minPrice = $variants->min('price_percent');
         $maxPrice = $variants->max('price_percent');
-        return JsonResponse::success('', [
+        return JsonResponse::success('', FilterResource::make([
             'attributes' => $filterableAttributes,
-            'categories' => TermResource::collection($categories),
-            'min_price'=> $minPrice === null ? 0 : $minPrice,
-            'max_price'=> $maxPrice === null ? 0 :$maxPrice,
-        ]);
+            'categories' => $categories,
+            'min_price' => $minPrice,
+            'max_price' => $maxPrice,
+        ]));
     }
 
     public function find(Request $request, $id)
