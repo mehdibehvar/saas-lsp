@@ -1022,3 +1022,13 @@ if (!function_exists('remove_shared_cookie')) {
         setcookie($cookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
     }
 }
+
+if (!function_exists('client_url')) {
+    function client_url($path = '')
+    {
+        $base = rtrim(setting('client_url'), '/');
+        $path = ltrim($path, '/');
+
+        return "$base/$path";
+    }
+}
