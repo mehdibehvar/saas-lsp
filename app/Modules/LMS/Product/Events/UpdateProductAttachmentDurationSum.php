@@ -21,7 +21,7 @@ class UpdateProductAttachmentDurationSum implements ShouldQueue
 
     public function handle()
     {
-        $meta = json_decode($this->product->meta ?? '', true) ?? [];
+        $meta = $this->product->meta ?? [];
 
         $attachmentsIds = HasAttachment::query()
             ->where('entity_type', 'lms_product_items')
@@ -32,7 +32,7 @@ class UpdateProductAttachmentDurationSum implements ShouldQueue
         $meta['attachment_duration_sum'] = Attachment::findMany($attachmentsIds)->sum('duration');
 
         $this->product->update([
-            'meta' => json_encode($meta),
+            'meta' => $meta,
         ]);
     }
 
