@@ -54,14 +54,13 @@ class FacultyMemberResourceCollection extends JsonResource
         }
 
         $demoVideos = $products->pluck('publishedDemoItems');
+        if (!$demoVideos->isNotEmpty()) {
+            return [];
+        }
 
         $flattenDemoVideos = [];
         foreach ($demoVideos as $demoVideo) {
             $flattenDemoVideos = $demoVideo;
-        }
-
-        if (empty($flattenDemoVideos)) {
-            return [];
         }
 
         $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
