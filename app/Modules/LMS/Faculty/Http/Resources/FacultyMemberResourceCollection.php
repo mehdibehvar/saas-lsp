@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 
 class FacultyMemberResourceCollection extends JsonResource
 {
-    public function __construct($resource, private $products = null, private ?Resume $resume = null)
+    public function __construct($resource, private $user, private $products = null, private ?Resume $resume = null)
     {
         parent::__construct($resource);
     }
@@ -29,6 +29,9 @@ class FacultyMemberResourceCollection extends JsonResource
             'quality_score' => $this->quality_score,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'user' => [
+                'avatar_url' => $this->user->avatar_url,
+            ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
             'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,
             'products_total_duration' => $this->products ? $this->getTotalOfAllProductAttachmentDuration() : null,

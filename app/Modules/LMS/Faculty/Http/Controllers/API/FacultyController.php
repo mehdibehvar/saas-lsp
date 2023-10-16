@@ -25,6 +25,6 @@ class FacultyController
             $products = $userAsFacultyMember->products(['publishedDemoItems', 'community']);
         }
         $resume = $user->resume;
-        return JsonResponse::success('', (new FacultyMemberResourceCollection($userAsFacultyMember, $products, $resume))->toArray($request));
+        return JsonResponse::success('', (new FacultyMemberResourceCollection($userAsFacultyMember,$user, $products, $resume))->toArray($request));
     }
 }
