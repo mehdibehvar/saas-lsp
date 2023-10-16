@@ -30,7 +30,7 @@
     @else
         <img class="w-50 m-auto" src="{{  asset('img/icons/board-card.svg') }}" alt="">
     @endisset
-    <div class="board-footer py-3">
+    <div class="board-footer py-3 mt-auto">
         @if(isset($tasksSearchResult) && !$tasksSearchResult->isEmpty())
             <div class="t-subtitle text-primary-50 w-100 text-center justify-content-center">
                 {{ $tasksSearchResult->count() }} تسک یافت شده

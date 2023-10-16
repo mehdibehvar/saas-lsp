@@ -2,24 +2,22 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\Http\Filters\TaskFilter;
+use App\Core\BPMS\TaskSearchService\QueryParams;
+use App\Core\BPMS\TaskSearchService\SearchService;
 use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class WorkflowScreenController
 {
@@ -51,7 +49,7 @@ class WorkflowScreenController
         );
     }
 
-    public function screen(Workflow $workflow, Request $request)
+    public function screen(Workflow $workflow, Request $request, SearchService $searchService)
     {
         $validator = WorkflowScreenValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
@@ -59,65 +57,44 @@ class WorkflowScreenController
                 ->withErrors($validator->errors());
         }
 
-        /* @var User $currentUser */
-        $currentUser = UserService::user();
-        $entityType = $validator->get('entity_type');
-        $entityId = $validator->get('entity_id');
-        $showAny = $validator->get('showAny');
-        $searchKey = $validator->get('s');
-        if (!empty($searchKey)) {
-            $showAny = 1;
-        }
-
         $allDateRanges = TaskDateRange::all();
-        $dateRangeParam = $validator->get('date_range', collect(array_keys($allDateRanges))->first());
-        $isDelayed = str_contains($dateRangeParam, 'delayed');
-        $dateRange = DateRange::fromString($dateRangeParam);
-        if ($request->filled(['from_date', 'to_date'])) {
-            $dateRange = DateRange::custom(
-                $validator->get('from_date'),
-                $validator->get('to_date'),
-            );
-        }
+        $params = new QueryParams(
+            UserService::user(),
+            $validator->get('s'),
+            null,
+            $validator->get('showAny'),
+            $validator->get('entity_type'),
+            $validator->get('entity_id'),
+            $validator->get('date_range', collect(array_keys($allDateRanges))->first()),
+            $validator->get('from_date'),
+            $validator->get('to_date')
+        );
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
             ->withCount([
-                'tasks' => fn($query) => (new TaskFilter($query))
-                    ->onDateRange($dateRange, $isDelayed, !empty($searchKey))
-                    ->userTasks($currentUser, (bool)$showAny)
-                    ->relatedTo($entityType, $entityId)
-                    ->search($searchKey)
+                'tasks' => fn($query) => $searchService->execute($query, $params)
             ])
             ->where('type', '=', $workflow->type)
             ->get();
 
         $workflow->load(['variables', 'states']);
-        $tasks = (new TaskFilter())
+        $tasks = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity'])
-            ->onDateRange($dateRange, $isDelayed, !empty($searchKey))
-            ->userTasks($currentUser, (bool)$showAny)
-            ->relatedTo($entityType, $entityId)
-            ->search($searchKey)
             ->orderByDesc('priority')
             ->limit(1500)
             ->get();
 
-        $relatedEntity = null;
-        if (!empty($entityType) && !empty($entityId)) {
-            $relatedEntity = DB::table($entityType)->find($entityId);
-            if (!is_null($relatedEntity)) {
-                $relatedEntity->tableName = $entityType;
-            }
-        }
-
         return WebResponse::view(
             'modules.bpms.workflow.screen',
-            compact(
-                'currentUser', 'workflow',
-                'relatedWorkflows', 'tasks', 'allDateRanges',
-                'dateRangeParam', 'relatedEntity'
+            array_merge(
+                compact('workflow', 'relatedWorkflows', 'tasks', 'allDateRanges'),
+                [
+                    'currentUser' => $params->currentUser(),
+                    'dateRangeParam' => $params->dateRangeParam(),
+                    'relatedEntity' => $params->relatedEntity()
+                ]
             )
         );
     }
@@ -198,22 +175,24 @@ class WorkflowScreenController
         return JsonResponse::success('', compact('html'));
     }
 
-    public function globallySearch(Request $request)
+    public function globallySearch(Request $request, SearchService $searchService)
     {
         $validator = TaskGloballySearchValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $type = $validator->get('type');
         $searchKey = $validator->get('s');
-        $tasksSearchResult = (new TaskFilter())
+        $type = $validator->get('type');
+        $params = new QueryParams(
+            UserService::user(),
+            $searchKey,
+            WorkflowType::from($type)
+        );
+        $tasksSearchResult = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity'])
-            ->workflowType(WorkflowType::from($type))
-            ->search($searchKey)
-            ->orderByDesc('next_followup_date')
-            ->get();
+            ->orderByDesc('next_followup_date')->get();
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.screen-partials.search-result',

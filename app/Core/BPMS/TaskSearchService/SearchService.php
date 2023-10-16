@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Core\BPMS\TaskSearchService;
+
+use Illuminate\Database\Eloquent\Builder;
+
+class SearchService
+{
+    public function __construct(private readonly SearchFactory $factory)
+    {
+    }
+
+    public function execute(Builder $query, QueryParams $params): Builder
+    {
+        if ($params->hasBeenSearched()) {
+            return $this->factory->createHandler(HandlerMap::Search)
+                ->query($query, $params->searchKey());
+        }
+
+        if ($params->existsDataRange()) {
+            $type = $params->isDelayed() ? HandlerMap::OnDateRangeForDelayed : HandlerMap::OnDateRange;
+            $query = $this->factory->createHandler($type)
+                ->query($query, $params->dateRange());
+        }
+
+        if (!$params->showAny()) {
+            $query = $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
+                ->query($query, $params->currentUser());
+        }
+
+        $relatedEntity = $params->relatedEntity();
+        if (!is_null($relatedEntity)) {
+            $query = $this->factory->createHandler(HandlerMap::OnlyRelatedEntityTasks)
+                ->query($query, $relatedEntity);
+        }
+
+        if (!empty($params->type())) {
+            $query = $this->factory->createHandler(HandlerMap::OnlyWorkflowTypeTasks)
+                ->query($query, $params->currentUser());
+        }
+
+        return $query;
+    }
+}
