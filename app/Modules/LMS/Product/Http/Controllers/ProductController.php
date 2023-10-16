@@ -127,7 +127,7 @@ class ProductController extends Controller
             ->where(function ($query) use ($teacherPosition) {
                 $query
                     ->where('position_id', $teacherPosition)
-                    ->orWhereJsonContains('other_positions', $teacherPosition);
+                    ->orWhereJsonContains('other_positions', "$teacherPosition");
             })
             ->get();
 
