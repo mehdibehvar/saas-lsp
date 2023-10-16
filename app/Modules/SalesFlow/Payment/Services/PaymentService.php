@@ -14,6 +14,7 @@ use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Jenssegers\Agent\Agent;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
@@ -127,9 +128,23 @@ class PaymentService
             ));
         }
 
+        if ($this->checkConflictPrice($payment)) {
+            $this->updatePayment($payment, PaymentStatus::UNPAID, null, $params, PaymentErrorCode::PRICE_FAILED);
+            return (new PaymentTransferObject(
+                'callback',
+                PaymentTransferObject::FAILED,
+                'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
+                $redirectUrl,
+                'GET',
+                ['status' => PaymentTransferObject::FAILED],
+                $payment->source_device
+            ));
+        }
+
         $gateway = $payment->gateway;
         $user = $payment->cart->user;
 
+        DB::beginTransaction();
         try {
             $receipt = PaymentFacade::via($gateway->driver)
                 ->config($gateway->auth_info->data)
@@ -144,7 +159,9 @@ class PaymentService
             $status = PaymentTransferObject::SUCCESS;
             $message = 'پرداخت با موفقیت انجام شد.';
 
+            DB::commit();
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
             $status = PaymentTransferObject::FAILED;
@@ -228,5 +245,10 @@ class PaymentService
     private function getRedirectUrl(Payment $payment): string
     {
         return str_replace('###payment_id###', $payment->id, $payment->redirect_url);
+    }
+
+    private function checkConflictPrice(Payment $payment): bool
+    {
+        return $payment->amount !== $payment->cart->final_price;
     }
 }
