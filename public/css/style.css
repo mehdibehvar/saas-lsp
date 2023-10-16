@@ -5842,6 +5842,10 @@ disabled:not(.btn-submit),
   border-radius: var(--base-radius) !important;
 }
 
+.border-radius-50 {
+  border-radius: 50% !important;
+}
+
 .text-start {
   text-align: left !important;
 }
@@ -19321,6 +19325,14 @@ video {
   }
   .dropdown .menu {
     padding: 4px 0;
+  }
+  .dropdown .menu.lg {
+    min-width: 75vw;
+  }
+  .dropdown .menu > :not(.separator).sm {
+    padding: 7px 16px;
+    font-size: 13px;
+    gap: 12px;
   }
   .dropdown.user .menu .header {
     padding: 0 16px;

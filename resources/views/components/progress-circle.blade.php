@@ -10,7 +10,7 @@
     }
 @endphp
 
-<svg viewBox="0 0 20 20" class="progress-circle {{ $margin ?? 'ms-3' }} {{ $size ?? 'sm' }}">
+<svg viewBox="0 0 20 20" class="progress-circle {{ $class ?? '' }} {{ $margin ?? 'ms-3' }} {{ $size ?? 'sm' }}">
     <circle cx="10" cy="10" r="8" class="bg" {!! isset($stroke) ? 'style="stroke: '.$stroke.';"' : '' !!}></circle>
     @if($percent > 0)
         <circle cx="10" cy="10" r="8" class="percent" stroke="{{ $theme ?? $stroke_theme }}" fill="none"
