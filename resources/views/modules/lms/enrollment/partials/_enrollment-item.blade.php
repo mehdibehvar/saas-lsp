@@ -26,10 +26,10 @@
            class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex" data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
         <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
            class="row-icon btn-circle sm si-activity d-none d-md-flex" data-tooltip="گزارش عملکرد"></a>
-        <span class="row-icon btn-circle sm si-info d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها"></span>
+        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها"></span>
         <span class="row-icon btn-circle sm si-edit-3 d-none d-md-flex" data-jsc="footer.collapse-content" data-tooltip="ویرایش"></span>
         <div class="dropdown left border-radius-50">
-            <button class="row-icon btn-circle sm si-edit-3"></button>
+            <button class="row-icon btn-circle sm si-info"></button>
             <div class="menu">
                 <div class="sm d-sm-none pb-0">
                     @include('Component::progress-circle', ['size'=>'xs','margin'=>'','percent' => $enrollment->progress_percent])
@@ -54,7 +54,7 @@
                     گزارش عملکرد
                 </a>
                 <a href="#" class="sm" data-jsc="footer.info">
-                    <i class="si-info sm"></i>
+                    <i class="si-shopping-bag sm"></i>
                     خریدها
                 </a>
                 <a href="#" class="sm" data-jsc="footer.collapse-content">
