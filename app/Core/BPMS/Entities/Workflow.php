@@ -45,6 +45,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<WorkflowState> $states
  * @property-read Collection<WorkflowVariable> $variables
  * @property-read Collection<Task> $tasks
+ * @property-read Collection<FailureReason> $failureReasons
  */
 class Workflow extends Model
 {
@@ -203,5 +204,10 @@ class Workflow extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'workflow_id');
+    }
+
+    public function failureReasons(): HasMany
+    {
+        return $this->hasMany(FailureReason::class, 'workflow_id');
     }
 }

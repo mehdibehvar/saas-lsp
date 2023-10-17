@@ -7,6 +7,7 @@ use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
+use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
@@ -54,7 +55,7 @@ Route::prefix('core/bpms/workflow/{workflow:id}/task')
             ->name('task.update');
     });
 
-
+// Followup route
 Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
     ->group(function () {
@@ -162,4 +163,21 @@ Route::prefix('core/bpms/state/{state:id}')
         Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
 //            ->can('update', Workflow::class . ',workflow')
             ->name('updateForm');
+    });
+
+// Failure reason routes:
+Route::prefix('core/bpms/failure-reason/{workflow:id}')
+    ->name('bpms.failureReason.')
+    ->group(function () {
+        Route::post('add', [WorkflowFailureReasonController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+
+        Route::post('{failureReason:id}/edit', [WorkflowFailureReasonController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update');
+
+        Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete');
     });

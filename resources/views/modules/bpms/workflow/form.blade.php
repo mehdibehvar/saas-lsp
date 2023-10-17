@@ -27,23 +27,24 @@
                     <i class="icon si-list-ordered-2-r"></i>
                     <span class="title">برنامه توزیع</span>
                 </div>
+                <div class="item {{ $tab == 'failureReason' ? 'active' : '' }}">
+                    <i class="icon si-list-ordered-2-r"></i>
+                    <span class="title">دلایل شکست</span>
+                </div>
             </div>
 
             @relativeInclude('partials._workflow-info')
             @relativeInclude('partials._workflow-variables')
             @relativeInclude('partials._workflow-states')
             @relativeInclude('partials._distribution-plan')
+            @relativeInclude('partials._failure-reasons')
 
         </section>
     </div>
 @endsection
 
 @section('modals')
-    <div class="modal">
-        <div class="card">
-
-        </div>
-    </div>
+    @include('Component::action-modal')
 @endsection
 
 @push('scripts')
