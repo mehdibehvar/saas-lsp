@@ -65,7 +65,6 @@ class CartController extends Controller
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $ip = $request->get('ip');
         $user = UserService::user();
         $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
 
@@ -75,8 +74,8 @@ class CartController extends Controller
         }
         $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
-        $cart = Cart::init($user, $ip);
-        $cartItem = CartItem::newItem($cart, $entity, null, $variant);
+        $cart = Cart::init($user, $request->ip());
+        $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(

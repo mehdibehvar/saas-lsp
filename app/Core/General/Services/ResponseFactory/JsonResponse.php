@@ -13,10 +13,11 @@ class JsonResponse
     public static function json(string $msg, int $status, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
     {
         if ($data instanceof ResourceCollection) {
-            return $data->additional([
+            $additional = array_merge($data->additional,[
                 'success' => ($status >= 200 and $status <= 299),
                 'message' => $msg,
             ]);
+            return $data->additional($additional);
         }
         return response()->json(
             [

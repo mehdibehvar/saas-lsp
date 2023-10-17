@@ -131,7 +131,7 @@ class TopicRichCollector extends RichCollector
                 $query->whereIn('position_id', $positionsIds)
                     ->orWhere(function ($query) use ($positionsIds) {
                         foreach ($positionsIds as $id) {
-                            $query->orWhereJsonContains('other_positions', $id);
+                            $query->orWhereJsonContains('other_positions', "$id");
                         }
                     });
             })

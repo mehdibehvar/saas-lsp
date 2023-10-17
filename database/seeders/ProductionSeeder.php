@@ -56,7 +56,7 @@ class ProductionSeeder extends Seeder
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
-        $position = Position::query()->updateOrCreate(['id' => 42, 'name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['id' => 42], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,

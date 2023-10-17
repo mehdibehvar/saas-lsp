@@ -6,11 +6,12 @@ use App\Core\Term\Entities\Term;
 
 class AttributeUtility
 {
-    public static function getAllAttributesForCategory(Term $category, int $categoryId, bool $isEffectiveInPrice = true)
+    public static function getAllAttributesForCategory(Term $category, int $categoryId, bool $isEffectiveInPrice = true,bool $isActive = true)
     {
         $attributes = $category->attributes()
             ->with('values')
             ->where('is_effective_in_price', $isEffectiveInPrice)
+            ->where('is_active',$isActive)
             ->get();
 
         // Recursively get attributes from parent categories
