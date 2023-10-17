@@ -13,6 +13,7 @@ class TermResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'id'=> $this->resource->id,
             'type' => $this->resource->type,
             'slug' => $this->resource->slug,
             'name_en' => $this->resource->name_en,

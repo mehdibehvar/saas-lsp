@@ -16,7 +16,6 @@ class AddToCartValidator extends EntityValidator
             'entity_id' => "required|numeric|exists:$entity_type,id",
             'variant_type' => 'nullable|string|in:shop_product_variants',
             'variant_id' => "nullable|numeric|exists:shop_product_variants,id",
-            'ip' => 'nullable|ip',
         ];
     }
 }

@@ -17,6 +17,7 @@ class AttributeValueResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'attribute_id'=> $this->attribute_id,
             'value_fa' => $this->value_fa,
             'value_en' => $this->value_en,
             'icon' => $this->class_icon,
