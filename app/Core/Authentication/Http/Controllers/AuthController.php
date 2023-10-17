@@ -125,7 +125,7 @@ class AuthController
     {
         $referer = $request->header('referer');
         $backUrl = $request->cookie(self::panelLogoutReferer)
-            ?? (setting('client_url') ?? $referer);
+            ?? (client_url() ?? $referer);
         remove_shared_cookie(self::panelLogoutReferer);
 
         if (UserService::userId()) {

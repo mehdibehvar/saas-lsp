@@ -14,6 +14,7 @@
   - [Entity filter](#entity-filter)
   - [Ajax](#ajax)
   - [Vue js](#vue-js)
+  - [Utilities](#utilities)
 - [<a href="https://7learn2022.iran.liara.run/api/documentation#/default" target="_blank">API documentation</a>]()
     
 # Up and Running
@@ -239,3 +240,20 @@ The rest are very simple, and you can use them by looking at the examples.
 
 
 ## Vue js
+
+## Utilities
+You can use the utilities in your source code.
+### Url parser
+You can use this tool to generate the urls you need.
+```php
+use App\Modules\CMS\Entities\Post;
+use App\Core\General\Utilities\UrlParser;
+
+$post = Post::query()->find(1);
+$url = 'https://your-site.com/{{id}}-{{slug}}';
+
+echo UrlParser::parse($post, $url);
+
+// Output
+// https://your-site.com/1-post-slug
+```
