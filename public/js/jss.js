@@ -451,6 +451,7 @@ $(document).on('keyup', '#inpagesearch', function (e) {
                 box.addClass("srhide");
         }
     });
+    matches = toFaNumber(matches);
     if($(".srcontext").hasClass('msginputgroup')){
         $("<div class='srmsg max-w-fit d-flex align-items-center ps-xxs'>" +
             "<span class='badge bg-primary-20 text-secondary h-fit py-1 px-xxs t-small fs-13'>"+matches+" نتیجه</span>" +
