@@ -451,10 +451,16 @@ $(document).on('keyup', '#inpagesearch', function (e) {
                 box.addClass("srhide");
         }
     });
-    if (matches == 0) {
-        $("<p class='srmsg t-title text-secondary-60 text-end'>نتیجه ای برای این جستجو یافت نشد</p>").prependTo(".srcontext");
-    } else {
-        $("<p class='srmsg t-title text-secondary-60 text-end'>" + matches + " نتیجه یافت شد.</p>").prependTo(".srcontext");
+    if($(".srcontext").hasClass('msginputgroup')){
+        $("<div class='srmsg max-w-fit d-flex align-items-center ps-xxs'>" +
+            "<span class='badge bg-primary-20 text-secondary h-fit py-1 px-xxs t-small fs-13'>"+matches+" نتیجه</span>" +
+            "</div>").appendTo(".srmsgparent");
+    }else{
+        if(matches == 0){
+            $("<p class='srmsg t-title text-secondary-60 text-end'>نتیجه ای برای این جستجو یافت نشد</p>").prependTo(".srcontext");
+        }else{
+            $("<p class='srmsg t-title text-secondary-60 text-end'>"+matches+" نتیجه یافت شد.</p>").prependTo(".srcontext");
+        }
     }
 });
 
