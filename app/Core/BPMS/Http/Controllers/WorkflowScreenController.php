@@ -78,7 +78,7 @@ class WorkflowScreenController
         $workflow->load(['variables', 'states']);
         $tasks = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity'])
+            ->with(['user', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')
             ->limit(1500)
             ->get();

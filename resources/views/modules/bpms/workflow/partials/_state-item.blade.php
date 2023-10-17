@@ -8,7 +8,7 @@
                 </div>
                 <i class="separator"></i>
                 <div
-                    class="list-col sm fs-13 {{ $state->position->toClass() }}">{{ $state->position->toPersian() }}</div>
+                    class="list-col sm fs-13 {{ $state->position->textColor() }}">{{ $state->position->toPersian() }}</div>
             </div>
 
             <label class="btn btn-rounded  sm ms-2">

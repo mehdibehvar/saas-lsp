@@ -31,14 +31,24 @@ enum StatePosition: string
         };
     }
 
-    public function toClass()
+    public function color()
     {
         return match ($this) {
-            self::Start => 'text-secondary',
-            self::Middle => 'text-primary',
-            self::FinalSuccess => 'text-success',
-            self::FinalFailed => 'text-danger',
-            self::FinalClosed => 'text-secondary-50',
+            self::Start => 'secondary',
+            self::Middle => 'primary',
+            self::FinalSuccess => 'success',
+            self::FinalFailed => 'danger',
+            self::FinalClosed => 'secondary-50',
         };
+    }
+
+    public function textColor()
+    {
+        return "text-{$this->color()}";
+    }
+
+    public function bgColor()
+    {
+        return "bg-{$this->color()}";
     }
 }

@@ -16,9 +16,16 @@
                 <div id="globally-search">
                     @relativeInclude('screen-partials.search-result', ['type' => $workflow->type])
                 </div>
-                @foreach($workflow->states as $state)
-                    @relativeInclude('screen-partials._board-item')
-                @endforeach
+                @if($workflow->merge_finals_in_one_column)
+                    @foreach($workflow->states->whereNotIn('id', $workflow->finalStatesId()) as $state)
+                        @relativeInclude('screen-partials._board-item')
+                    @endforeach
+                    @relativeInclude('screen-partials._merged-final-board')
+                @else
+                    @foreach($workflow->states as $state)
+                        @relativeInclude('screen-partials._board-item')
+                    @endforeach
+                @endif
             </div>
         </section>
     </div>

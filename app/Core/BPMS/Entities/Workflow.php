@@ -153,6 +153,35 @@ class Workflow extends Model
         return true;
     }
 
+    public function finalStates(): Collection
+    {
+        return $this->states
+            ->filter(function ($item) {
+                return $item->position->isFinal();
+            });
+    }
+
+    public function finalStatesId(): array
+    {
+        return $this->finalStates()
+            ->pluck('id')
+            ->toArray();
+    }
+
+    public function mergedFinalStatesId(): string
+    {
+        return implode('', $this->finalStatesId());
+    }
+
+    public function mergedFinalStatesTitle(): string
+    {
+        $titles = $this->finalStates()
+            ->pluck('name_fa')
+            ->toArray();
+
+        return implode(' / ', $titles);
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
