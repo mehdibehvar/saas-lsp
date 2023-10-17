@@ -51,6 +51,9 @@ class CartController extends Controller
         $items->where('entity_type', '=', 'hlms_courses')
             ->load('entity:id,slug,name_fa,name_en,description,price');
 
+        $items->where('entity_type', '=', 'shop_products')
+            ->load('entity.images.attachment', 'variant');
+
         // TODO: add Shop product to cart
 
         $data = array_merge($cart->toArray(), ['items' => $items->toArray()]);
