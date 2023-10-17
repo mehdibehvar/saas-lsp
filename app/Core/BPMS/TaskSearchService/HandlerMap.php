@@ -7,7 +7,7 @@ use App\Core\BPMS\TaskSearchService\Handlers\OnDateRangeForDelayed;
 use App\Core\BPMS\TaskSearchService\Handlers\OnlyCurrentOwnerTasks;
 use App\Core\BPMS\TaskSearchService\Handlers\OnlyRelatedEntityTasks;
 use App\Core\BPMS\TaskSearchService\Handlers\OnlyWorkflowTypeTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\Search;
+use App\Core\BPMS\TaskSearchService\Handlers\SearchText;
 
 enum HandlerMap: string
 {
@@ -21,7 +21,7 @@ enum HandlerMap: string
     public function getClass()
     {
         return match ($this) {
-          self::Search => Search::class,
+          self::Search => SearchText::class,
           self::OnDateRange => OnDateRange::class,
           self::OnDateRangeForDelayed => OnDateRangeForDelayed::class,
           self::OnlyCurrentOwnerTasks => OnlyCurrentOwnerTasks::class,

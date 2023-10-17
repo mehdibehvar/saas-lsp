@@ -10,7 +10,7 @@ class SearchService
     {
     }
 
-    public function execute(Builder $query, QueryParams $params): Builder
+    public function execute(Builder $query, CRMSearchParams $params): Builder
     {
         if ($params->hasBeenSearched()) {
             return $this->factory->createHandler(HandlerMap::Search)

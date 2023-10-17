@@ -8,7 +8,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\TaskSearchService\QueryParams;
+use App\Core\BPMS\TaskSearchService\CRMSearchParams;
 use App\Core\BPMS\TaskSearchService\SearchService;
 use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
@@ -58,17 +58,14 @@ class WorkflowScreenController
         }
 
         $allDateRanges = TaskDateRange::all();
-        $params = new QueryParams(
-            UserService::user(),
-            $validator->get('s'),
-            null,
-            $validator->get('showAny'),
-            $validator->get('entity_type'),
-            $validator->get('entity_id'),
-            $validator->get('date_range', collect(array_keys($allDateRanges))->first()),
-            $validator->get('from_date'),
-            $validator->get('to_date')
-        );
+        $params = (new CRMSearchParams(UserService::user()))
+            ->setSearchKey($validator->get('s'))
+            ->setShowAny($validator->get('showAny'))
+            ->setEntityType($validator->get('entity_type'))
+            ->setEntityId($validator->get('entity_id'))
+            ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
+            ->setFromDate($validator->get('from_date'))
+            ->setToDate($validator->get('to_date'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -184,11 +181,9 @@ class WorkflowScreenController
 
         $searchKey = $validator->get('s');
         $type = $validator->get('type');
-        $params = new QueryParams(
-            UserService::user(),
-            $searchKey,
-            WorkflowType::from($type)
-        );
+        $params = (new CRMSearchParams(UserService::user()))
+            ->setSearchKey($searchKey)
+            ->setType(WorkflowType::from($type));
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity'])

@@ -11,6 +11,6 @@ class SearchFactory implements SearchFactoryInterface
     {
         $handler = $name->getClass();
 
-        return new $handler;
+        return resolve($handler);
     }
 }
