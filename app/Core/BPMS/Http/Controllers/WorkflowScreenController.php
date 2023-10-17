@@ -8,6 +8,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\TaskSeparatorService\TaskSeparator;
 use App\Core\BPMS\TaskSearchService\CRMSearchParams;
 use App\Core\BPMS\TaskSearchService\SearchService;
 use App\Core\BPMS\Validators\TaskGloballySearchValidator;
@@ -82,12 +83,14 @@ class WorkflowScreenController
             ->orderByDesc('priority')
             ->limit(1500)
             ->get();
+        $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
 
         return WebResponse::view(
             'modules.bpms.workflow.screen',
             array_merge(
-                compact('workflow', 'relatedWorkflows', 'tasks', 'allDateRanges'),
+                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks'),
                 [
+                    'totalTasks' => $tasks->count(),
                     'currentUser' => $params->currentUser(),
                     'dateRangeParam' => $params->dateRangeParam(),
                     'relatedEntity' => $params->relatedEntity()

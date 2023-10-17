@@ -4,7 +4,7 @@
             <div class="item active select dropdown-arrow">
                 <span class="title fw-900 ps-2">
                     {{ $workflow->name_fa }}
-                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($tasks->count()) }}</span>
+                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($totalTasks) }}</span>
                 </span>
             </div>
             <div class="menu">
