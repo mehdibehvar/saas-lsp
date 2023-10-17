@@ -31,6 +31,7 @@ use Illuminate\Support\Carbon;
  * @property array $allowed_initiators
  * @property array $distribution_plan
  * @property boolean $is_default
+ * @property boolean $merge_finals_in_one_column
  *
  * @property-read Carbon $deleted_at
  * @property Carbon $created_at
@@ -55,6 +56,7 @@ class Workflow extends Model
         'allowed_initiators' => 'array',
         'distribution_plan' => 'array',
         'is_default' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
     ];
 
     protected static function newFactory()
