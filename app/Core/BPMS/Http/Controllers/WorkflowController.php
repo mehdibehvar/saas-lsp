@@ -70,7 +70,7 @@ class WorkflowController
         $validator = WorkflowValidator::validateOrFail($request->all());
         $data = $validator->only([
             'type', 'allowed_initiators', 'workflow_manager',
-            'name_fa', 'name_en', 'max_duration',
+            'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
         ]);
 
         $workflow->created_by = UserService::userId();
@@ -80,6 +80,7 @@ class WorkflowController
         $workflow->max_duration = $data['max_duration'] * 3600;
         $workflow->workflow_manager = $data['workflow_manager'];
         $workflow->allowed_initiators = $data['allowed_initiators'] ?? [];
+        $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
         $workflow->save();
 
         return JsonResponse::success('فرایند با موفقیت ذخیره شد.',

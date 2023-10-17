@@ -18,8 +18,14 @@
                     <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
                     <i class="si-call-calling-r text-secondary-70 fs-12"></i>
                 </div>
-                <small
-                    class="board-badge bg-{{ $task->priority->toClass() }}">{{ $task->priority->toPersian() }}</small>
+                <small class="board-badge bg-{{ $task->priority->toClass() }}">
+                    {{ $task->priority->toPersian() }}
+                </small>
+                @isset($withStateBadge)
+                    <small class="board-badge {{ $task->state->position->bgColor() }}">
+                        {{ $task->state->name_fa }}
+                    </small>
+                @endisset
             </div>
         </small>
     </div>
