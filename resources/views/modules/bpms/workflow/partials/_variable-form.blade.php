@@ -73,7 +73,7 @@
                     <label>
                         <input class="switch" type="checkbox"
                                name="display_in_client_form" {{ isset($variable) && $variable->display_in_client_form ? 'checked' : ''  }}>
-                        <span>نمایش در فرم کلاینت</span>
+                        <span>نمایش در فرم عمومی</span>
                     </label>
                 </div>
                 <div class="col-lg-8 d-flex">

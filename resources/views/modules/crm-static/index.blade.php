@@ -14,12 +14,12 @@
     <div class="dash-content p-stable flex-column">
         <div class="row pt-4">
             <div class="col-lg-2 col-md-4 col-sm-5">
-                <select name="" class="sm border-0">
+                <select name="" class="sm b-0">
                     <option value="">تسک‌های فروش</option>
                 </select>
             </div>
             <form class="col-lg-3 col-md-4 col-sm-5 sm" action="" method="get">
-                <div class="input-group sm border-0">
+                <div class="input-group sm b-0">
                     <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="">
                     <button class="sm si-search-r"></button>
                 </div>
@@ -353,13 +353,13 @@
                 @relativeInclude('partials.sidebar')
                 <div class="mt-4 mb-2 mb-xl-0 row">
                     <div class="col-6">
-                        <a href="#" class="btn sm border-0 w-100" data-tooltip="عنوان تسک">
+                        <a href="#" class="btn sm b-0 w-100" data-tooltip="عنوان تسک">
                             <i class="si-chevron-right-r"></i>
                             تسک قبلی
                         </a>
                     </div>
                     <div class="col-6">
-                        <a href="#" class="btn sm border-0 w-100" data-tooltip="عنوان تسک">
+                        <a href="#" class="btn sm b-0 w-100" data-tooltip="عنوان تسک">
                             تسک بعدی
                             <i class="si-chevron-left-r"></i>
                         </a>

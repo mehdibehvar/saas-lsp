@@ -4,4 +4,4 @@
 @include('Script::select2')
 @include('components.error-messages')
 @yield('footer')
-
+@stack('footer')

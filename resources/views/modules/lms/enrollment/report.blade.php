@@ -407,7 +407,7 @@
                     </a>
                 </div>
                 <div class="tab-content active">
-                    <div class="list lg inline border-0 padding-x pb-3">
+                    <div class="list lg inline b-0 padding-x pb-3">
                         <a href="#">
                             <i class="icon si-play-circle-r"></i>
                             <span>آشنایی با اصول و مبانی طراحی</span>

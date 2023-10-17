@@ -9,34 +9,26 @@
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable flex-column">
-        <div class="row pt-4" style="margin-right: -.25rem;margin-left: -.25rem;">
+    <div class="dash-content p-stable" style="height: calc(100vh - var(--navbar-height));">
+        <section class="parent h-100">
             @relativeInclude('screen-partials._screen-header')
-        </div>
-        <div class="board">
-            @foreach($workflow->states as $state)
-                @relativeInclude('screen-partials._board-item')
-            @endforeach
-        </div>
+            <div class="board">
+                <div id="globally-search">
+                    @relativeInclude('screen-partials.search-result', ['type' => $workflow->type])
+                </div>
+                @foreach($workflow->states as $state)
+                    @relativeInclude('screen-partials._board-item')
+                @endforeach
+            </div>
+        </section>
     </div>
 @endsection
 
 @section('modals')
     @include('Component::action-modal')
-    <div class="modal lg" id="create_task">
-        <div class="card">
-            <div class="header">
-                <i class="icon si-plus-square"></i>
-                <span>ایجاد تسک {{ $workflow->name_fa }}</span>
-                <i class="close si-cross-r"></i>
-            </div>
-            <div class="content task-form-wrapper">
-                @relativeInclude('screen-partials._task-form', ['task' => null])
-            </div>
-        </div>
-    </div>
-
-    <div class="modal xl flex-column justify-content-start" id="task-details"></div>
+    @include('modules.bpms.workflow.screen-partials._modal-create-task')
+    @include('modules.bpms.workflow.screen-partials._modal-task-details')
+{{--    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')--}}
 @endsection
 
 @push('scripts')
@@ -49,7 +41,7 @@
                 parent.find('.board-tabs-vertical .item').removeClass('active');
                 $(this).addClass('active');
                 parent.find("> * > .tab-contents > .tab-content").removeClass('active');
-                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index())-1) + ")").addClass('active');
+                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
             });
 
             $('select.user').select2({
@@ -112,7 +104,7 @@
                     processResults: function (data) {
                         let results = data.data.data.map(item => {
                             return {
-                                id: item.table + ',' + item.id,
+                                id: item.table + '-' + item.id,
                                 text: item.table_fa + ' > ' + item.title,
                             };
                         });
@@ -126,7 +118,7 @@
             $(document).on('change', '.related_to', function () {
                 let _this = $(this),
                     value = _this.val(),
-                    values = value.split(',');
+                    values = value.split('-');
 
                 _this.parent().find('input[name=entity_type]').val(values[0]);
                 _this.parent().find('input[name=entity_id]').val(values[1]);

@@ -24,7 +24,7 @@
                     @endif
                     @include('modules.core.quiz.components._question-item', ['question' => $question, 'answer' => $answer])
                     <div class="ltr mt-3 position-relative result-box d-none">
-                        <textarea class="border-0 result"></textarea>
+                        <textarea class="b-0 result"></textarea>
                         <i class="si-copy-r fw-500 fs-20 position-absolute" data-jsc="copy" data-value=""
                            style="right: 10px;top: 10px;z-index: 99"></i>
                     </div>
@@ -33,7 +33,7 @@
                 <div class="col-6 px-3">
                     @if($question->type->isDescriptive())
                         <p class="fw-600 mb-4">پاسخ صحیح شخصی سازی شده</p>
-                        <textarea class="border-0" name="corrected_answer" style="max-height: 94px"
+                        <textarea class="b-0" name="corrected_answer" style="max-height: 94px"
                                   rows="2">{!! $answer->corrected_answer ?? '' !!}</textarea>
                     @endif
                 </div>
