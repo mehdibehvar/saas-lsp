@@ -23,26 +23,34 @@ class ProductItemLockService
 
     private function handleNonChapterLock(Enrollment $enrollment, ProductItem $productItem, int $totalProductItemsCount): bool
     {
-        if($productItem->type == ProductItemType::Chapter){
+        if ($productItem->type == ProductItemType::Chapter) {
             $firstItemOfChapter = $productItem->firstItemOfChapter();
-            return PercentageCalculation::part($firstItemOfChapter->order)
+            return PercentageCalculation::part($this->getPositionOfProductItem($firstItemOfChapter))
                     ->whole($totalProductItemsCount)
                     ->calculate() > $enrollment->access_percent;
         }
 
-        return PercentageCalculation::part($productItem->order)
+        return PercentageCalculation::part($this->getPositionOfProductItem($productItem))
                 ->whole($totalProductItemsCount)
                 ->calculate() > $enrollment->access_percent;
     }
 
     private function getTotalProductItemsCount(ProductItem $productItem): int
     {
-        if (!$this->totalProductPublishedItemsCount) {
+        if (! $this->totalProductPublishedItemsCount) {
             $this->totalProductPublishedItemsCount = ProductItem::query()
                 ->publishedItems($productItem->product_id)
                 ->count();
         }
 
         return $this->totalProductPublishedItemsCount;
+    }
+
+    private function getPositionOfProductItem(ProductItem $productItem): int
+    {
+        return ProductItem::query()
+            ->publishedItems($productItem->product_id)
+            ->where('order', '<=', $productItem->order)
+            ->count();
     }
 }

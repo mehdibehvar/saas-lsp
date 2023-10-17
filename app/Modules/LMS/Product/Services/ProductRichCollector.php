@@ -91,15 +91,11 @@ class ProductRichCollector
 
     public function prevItem(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        if (in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
-            $this->data['prev_item'] = null;
-            return;
-        }
-        $prevItem = $product->prevItem($productItem);
-        if (!$prevItem) {
+        $prevItem = (new ProductItemNavigationService())->prevCourse($productItem, UserService::user());
+
+        if (! $prevItem) {
             $this->data['prev_item'] = null;
             return;
         }
@@ -109,15 +105,11 @@ class ProductRichCollector
 
     public function nextItem(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        if (in_array($productItem->type, [ProductItemType::Chapter, ProductItemType::Heading])) {
-            $this->data['next_item'] = null;
-            return;
-        }
-        $nextItem = $product->nextItem($productItem);
-        if (!$nextItem) {
+        $nextItem = (new ProductItemNavigationService())->nextCourse($productItem, UserService::user());
+
+        if (! $nextItem) {
             $this->data['next_item'] = null;
             return;
         }
@@ -127,65 +119,42 @@ class ProductRichCollector
 
     public function prevChapter(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
+        $service = new ProductItemNavigationService();
+
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $prevChapter = $product->prevChapter($productItem);
-        if ($prevChapter) {
-            $firstItem = $prevChapter->firstItemOfChapter();
-            if ($firstItem) {
-                $prevChapter->first_item = $firstItem;
-            }
-        }
+        $prevChapter = $service->prevChapter($productItem, UserService::user());
 
-        if (!$prevChapter) {
+        if (! $prevChapter) {
             $this->data['prev_chapter'] = null;
             return;
         }
 
-        if(!UserService::user()){
-            $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
-            return;
+        $firstItem = $service->firstCourseOfChapter($prevChapter, UserService::user());
+        if ($firstItem) {
+            $prevChapter->first_item = $firstItem;
         }
-
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (!$enrollment) {
-            return;
-        }
-        $prevChapter->locked = (new ProductItemLockService())->isLock($enrollment, $prevChapter);
 
         $this->data['prev_chapter'] = (new ChapterResourceCollection($prevChapter, false))->toArray($request);
-
     }
 
     public function nextChapter(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
+        $service = new ProductItemNavigationService();
+
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $nextChapter = $product->nextChapter($productItem);
-        if ($nextChapter) {
-            $firstItem = $nextChapter->firstItemOfChapter();
-            if ($firstItem) {
-                $nextChapter->first_item = $firstItem;
-            }
-        }
+        $nextChapter = $service->nextChapter($productItem, UserService::user());
 
-        if (!$nextChapter) {
+        if (! $nextChapter) {
             $this->data['next_chapter'] = null;
             return;
         }
 
-        if (!UserService::user()) {
-            $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
-            return;
+        $firstItem = $service->firstCourseOfChapter($nextChapter, UserService::user());
+        if ($firstItem) {
+            $nextChapter->first_item = $firstItem;
         }
-
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (!$enrollment) {
-            return;
-        }
-        $nextChapter->locked = (new ProductItemLockService())->isLock($enrollment, $nextChapter);
 
         $this->data['next_chapter'] = (new ChapterResourceCollection($nextChapter, false))->toArray($request);
     }

@@ -140,4 +140,9 @@ class EnrollmentLog extends Model
     {
         return $this->belongsTo(ProductItem::class, 'product_item_id');
     }
+
+    public function enrollment(): BelongsTo
+    {
+        return $this->belongsTo(Enrollment::class);
+    }
 }
