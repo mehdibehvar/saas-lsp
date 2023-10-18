@@ -175,6 +175,17 @@ class Enrollment extends Model
             ->first();
     }
 
+    public static function findChapterEnrollmentByUserAndProductItem(int $userId, int $productItemId): ?self
+    {
+        return Enrollment::query()
+            ->where('user_id', $userId)
+            ->where('entity_type', (new ProductItem())->getMorphClass())
+            ->where('entity_id', $productItemId)
+            ->where('is_active', true)
+            ->whereNull('refunded_at')
+            ->first();
+    }
+
     public static function updateMainItemsCount($product)
     {
         $count = $product->items->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
