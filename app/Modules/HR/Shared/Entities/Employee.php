@@ -83,9 +83,7 @@ class Employee extends Model
                     'other_positions' => $otherPositions
                 ]
             );
-        if (!$userEmployee->wasRecentlyCreated) {
-            UserPositionUpdated::dispatch($user->id, $position->roles);
-        }
+        UserPositionUpdated::dispatch($user->id, $position->roles);
 
         return $userEmployee;
     }
