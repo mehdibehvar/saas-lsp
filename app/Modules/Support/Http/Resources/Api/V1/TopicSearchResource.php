@@ -24,7 +24,7 @@ class TopicSearchResource extends JsonResource
             'last_replied_at' => $this->resource->last_replied_at,
             'creator' => MinimumUserResource::make($this->resource->creator),
             'resolver' => MinimumUserResource::make($this->resource->resolver),
-            'last_replier' => MinimumUserResource::make($this->resource->lastReplier),
+            'lastReplier' => MinimumUserResource::make($this->resource->lastReplier),
             'community' => CommunityResource::make($this->resource->community),
         ];
     }
