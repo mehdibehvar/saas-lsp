@@ -9,7 +9,7 @@
     </div>
     <div class="board-list-cards" id="state-{{ $separatedTask->uniqueKey }}" data-simplebar data-simplebar-direction='rtl'>
         @foreach($separatedTask->tasks as $task)
-            @relativeInclude('_task-item')
+            @relativeInclude('_task-item', ['withStateBadge' => $separatedTask->isMerged])
         @endforeach
     </div>
 </div>

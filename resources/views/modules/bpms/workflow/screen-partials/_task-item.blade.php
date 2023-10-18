@@ -21,11 +21,11 @@
                 <small class="board-badge bg-{{ $task->priority->toClass() }}">
                     {{ $task->priority->toPersian() }}
                 </small>
-                @isset($withStateBadge)
+                @if($withStateBadge)
                     <small class="board-badge {{ $task->state->position->bgColor() }}">
                         {{ $task->state->name_fa }}
                     </small>
-                @endisset
+                @endif
             </div>
         </small>
     </div>
