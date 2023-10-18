@@ -134,7 +134,7 @@ class EnrollmentController extends Controller
             ->firstOrFail();
 
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->latestCourseVisited($enrollment, UserService::user());
+        $course = $chapterService->resumeCourse($enrollment, UserService::user());
 
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }
