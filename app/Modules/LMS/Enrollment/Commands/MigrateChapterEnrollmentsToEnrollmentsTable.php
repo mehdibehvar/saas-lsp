@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Enrollment\Commands;
 
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -11,7 +10,6 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -78,7 +76,7 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
             'pay_amount' => null,
             'cart_id' => null,
             'access_percent' => 100,
-            'progress_percent' => $this->calculateProgressPercentOfChapter($chapterEnrollment, $itemsOfChapter),
+            'progress_percent' => null,
             'is_active' => 1,
             'last_log_date' => null,
             'expiration_date' => null,
@@ -122,23 +120,6 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
 
             $this->enrollmentLogService->logChapterProgress($enrollment, $item);
         }
-    }
-
-    private function calculateProgressPercentOfChapter(ChapterEnrollment $chapterEnrollment, Collection $itemsOfChapter): int
-    {
-        $productItemsOfChapterIds = $itemsOfChapter->pluck('id')->toArray();
-
-        $chapterEnrollmentLogsCount = EnrollmentLog::query()
-            ->where('user_id', $chapterEnrollment->user_id)
-            ->whereIn('product_item_id', $productItemsOfChapterIds)
-            ->where(function (Builder $query) {
-                $query
-                    ->where('enrollment_id', '=', 0)
-                    ->orWhereNull('enrollment_id');
-            })
-            ->count();
-
-        return PercentageCalculation::part($chapterEnrollmentLogsCount)->whole(count($productItemsOfChapterIds))->calculate();
     }
 
     private function getItemsOfChapter(ChapterEnrollment $chapterEnrollment): Collection
