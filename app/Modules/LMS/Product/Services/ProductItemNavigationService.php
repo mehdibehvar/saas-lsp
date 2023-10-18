@@ -10,116 +10,138 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class ProductItemNavigationService
 {
-    public function firstChapterOfProduct(Product $product): ?ProductItem
+    public function firstChapterOfProduct(Product $product, ?User $user = null): ?ProductItem
     {
-        return $product->items()
+        $item = $product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderBy('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function lastChapterOfProduct(Product $product): ?ProductItem
+    public function lastChapterOfProduct(Product $product, ?User $user = null): ?ProductItem
     {
-        return $product->items()
+        $item = $product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderByDesc('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function firstCourseOfChapter(ProductItem $chapter): ?ProductItem
+    public function firstCourseOfChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        return $chapter->items()
+        $item = $chapter->items()
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderBy('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function lastCourseOfChapter(ProductItem $chapter): ?ProductItem
+    public function lastCourseOfChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        return $chapter->items()
+        $item = $chapter->items()
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderByDesc('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function nextChapter(ProductItem $chapter): ?ProductItem
+    public function nextChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        return $chapter->product->items()
+        $item = $chapter->product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $chapter->order)
             ->orderBy('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function prevChapter(ProductItem $chapter): ?ProductItem
+    public function prevChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        return $chapter->product->items()
+        $item = $chapter->product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $chapter->order)
             ->orderByDesc('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function nextCourse(ProductItem $course): ?ProductItem
+    public function nextCourse(ProductItem $course, ?User $user = null, bool $repeat = false): ?ProductItem
     {
         if (! $course->parent) {
             return null;
         }
 
-        $nextCourse = $this->nextCourseOfChapter($course->parent, $course->order);
+        $nextCourse = $this->nextCourseOfChapter($course->parent, $course->order, $user);
 
         if (! $nextCourse) {
             if ($chapter = $this->nextChapter($course->parent)) {
-                return $this->nextCourseOfChapter($chapter, $course->order);
+                return $this->nextCourseOfChapter($chapter, $course->order, $user);
             }
-            $chapter = $this->firstChapterOfProduct($course->product);
-            $nextCourse = $this->firstCourseOfChapter($chapter);
+            if ($repeat) {
+                $chapter = $this->firstChapterOfProduct($course->product);
+                $nextCourse = $this->firstCourseOfChapter($chapter, $user);
+            }
         }
+
         return $nextCourse;
     }
 
-    public function prevCourse(ProductItem $course): ?ProductItem
+    public function prevCourse(ProductItem $course, ?User $user = null, bool $repeat = false): ?ProductItem
     {
         if (! $course->parent) {
             return null;
         }
 
-        $prevCourse = $this->prevCourseOfChapter($course->parent, $course->order);
+        $prevCourse = $this->prevCourseOfChapter($course->parent, $course->order, $user);
 
         if (! $prevCourse) {
             if ($chapter = $this->prevChapter($course->parent)) {
-                return $this->prevCourseOfChapter($chapter, $course->order);
+                return $this->prevCourseOfChapter($chapter, $course->order, $user);
             }
-            $chapter = $this->firstChapterOfProduct($course->product);
-            $prevCourse = $this->firstCourseOfChapter($chapter);
+            if ($repeat) {
+                $chapter = $this->firstChapterOfProduct($course->product);
+                $prevCourse = $this->firstCourseOfChapter($chapter, $user);
+            }
         }
+
         return $prevCourse;
     }
 
-    public function nextCourseOfChapter(ProductItem $chapter, int $orderId): ?ProductItem
+    public function nextCourseOfChapter(ProductItem $chapter, int $orderId, ?User $user = null): ?ProductItem
     {
-        return $chapter->items()
+        $item = $chapter->items()
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '>', $orderId)
             ->orderBy('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
-    public function prevCourseOfChapter(ProductItem $chapter, int $orderId): ?ProductItem
+    public function prevCourseOfChapter(ProductItem $chapter, int $orderId, ?User $user = null): ?ProductItem
     {
-        return $chapter->items()
+        $item = $chapter->items()
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $orderId)
             ->orderByDesc('order')
             ->first();
+
+        return $this->addIsLocked($item, $user);
     }
 
     public function latestChapterVisited(Enrollment $enrollment, User $user): ?ProductItem
@@ -159,5 +181,19 @@ class ProductItemNavigationService
         }
 
         return $this->nextCourse($course);
+    }
+
+    private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem
+    {
+        if (! $item) {
+            return null;
+        }
+
+        $item->locked = false;
+        if ($user && ($enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id))) {
+            $item->locked = (new ProductItemLockService())->isLock($enrollment, $item);
+        }
+
+        return $item;
     }
 }

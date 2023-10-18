@@ -2,15 +2,13 @@
 
 namespace App\Core\BPMS\TaskDispatcherService\Contracts;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\TaskDispatcherService\DateRange;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use http\Exception\RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;

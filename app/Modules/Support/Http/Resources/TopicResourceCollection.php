@@ -50,7 +50,7 @@ class TopicResourceCollection extends JsonResource
             'creator' => $topic['creator'] ?? null,
             'community' => $topic['community'] ?? null,
             'entity' => $topic['entity'] ?? null,
-            'last_replier' => $topic['lastReplier'] ?? null,
+            'lastReplier' => $topic['lastReplier'] ?? null,
             'resolver' => $topic['resolver'] ?? null,
             'attachments' => $topic['attachments'] ?? null,
         ];

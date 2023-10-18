@@ -63,7 +63,18 @@
                     </div>
 
                     <div class="col-12">
-                        <button type="submit" class="btn-success float-start px-5">ذخیره</button>
+                        <div class="row align-items-center">
+                            <div class="col-lg-4">
+                                <label>
+                                    <input class="switch" type="checkbox" name="merge_finals_in_one_column"
+                                        {{ isset($workflow) && $workflow->merge_finals_in_one_column ? 'checked' : ''  }}>
+                                    <span>ادغام ستون های وضعیت پایانی</span>
+                                </label>
+                            </div>
+                            <div class="col-lg-8 d-flex">
+                                <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

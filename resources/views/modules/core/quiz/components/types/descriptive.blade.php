@@ -1,4 +1,4 @@
-<textarea class="border-0" name="answers[{{ $question->id }}]" rows="2" {{ isset($isUserParticipated) && $isUserParticipated ? 'disabled' : '' }}
+<textarea class="b-0" name="answers[{{ $question->id }}]" rows="2" {{ isset($isUserParticipated) && $isUserParticipated ? 'disabled' : '' }}
           placeholder="پاسخ خود را اینجا بنویسید...">{!! isset($userAnswer) && $userAnswer->answer ? $userAnswer->answer : '' !!}</textarea>
 
 @if(isset($isUserParticipated) && $isUserParticipated && $question->do_shared)
@@ -7,7 +7,7 @@
             <div class="header bg-secondary-85 text-white">
                 <div class="row w-100">
                     <div class="col-xl-5 col-6 d-flex align-items-center">
-                        <div class="input-group border-0 sm">
+                        <div class="input-group b-0 sm">
                             <input type="text" placeholder="جستجو...">
                             <button class="si-search-r"></button>
                         </div>
@@ -15,11 +15,11 @@
                     <div class="col-xl-7 col-6 d-flex align-items-center me-auto ltr">
                         <label>
                             <i class="si-star"></i>
-                            <input type="checkbox" class="switch border-0">
+                            <input type="checkbox" class="switch b-0">
                         </label>
                         <label class="ms-xl-4 ms-3 ps-xl-2">
                             <i class="si-comment-2"></i>
-                            <input type="checkbox" class="switch border-0">
+                            <input type="checkbox" class="switch b-0">
                         </label>
                     </div>
                 </div>

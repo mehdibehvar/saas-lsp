@@ -57,7 +57,7 @@ class DashAuthMiddleware
         if (!$isUserAnEmployee && !setting('user_have_access_to_panel')) {
             Cache::delete("user_{$user->id}_is_employee");
 
-            $clientUrl = setting('client_url');
+            $clientUrl = client_url();
             if (!$clientUrl) {
                 abort(403);
             }

@@ -17,6 +17,7 @@ class WorkflowValidator extends EntityValidator
             'allowed_initiators' => 'nullable|array',
             'allowed_initiators.*' => 'string|exists:hr_positions,name_en',
             'workflow_manager' => 'required|numeric|exists:users,id',
+            'merge_finals_in_one_column' => 'nullable|in:on',
         ];
     }
 
