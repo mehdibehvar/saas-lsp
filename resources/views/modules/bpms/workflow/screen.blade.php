@@ -14,7 +14,7 @@
             @relativeInclude('screen-partials._screen-header')
             <div class="board">
                 <div id="globally-search">
-                    @relativeInclude('screen-partials.search-result', ['type' => $workflow->type])
+                    @relativeInclude('screen-partials._globally-search', ['type' => $workflow->type])
                 </div>
                 @foreach($separatedTasks as $separatedTask)
                     @relativeInclude('screen-partials._board-item')
