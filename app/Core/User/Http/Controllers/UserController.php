@@ -163,7 +163,7 @@ class UserController extends Controller
             return JsonResponse::badRequest('امکان تغییر نقش کاربری این کاربر وجود ندارد');
         }
 
-        $employee->userEmployed($user, $position, $validator->get('other_positions'));
+        $employee->userEmployed($user, $position, $validator->get('other_positions', []));
 
         return JsonResponse::success('نقش کاربری تغییر یافت');
     }
