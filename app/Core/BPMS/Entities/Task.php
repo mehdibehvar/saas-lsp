@@ -222,7 +222,7 @@ class Task extends Model
         return $this->belongsTo(WorkflowState::class, 'state_id');
     }
 
-    public function failuareReason(): BelongsTo
+    public function failureReason(): BelongsTo
     {
         return $this->belongsTo(FailureReason::class, 'failure_reason_id');
     }
