@@ -185,8 +185,12 @@ class ProductItemNavigationService
 
     private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem
     {
+        if (! $item) {
+            return null;
+        }
+
         $item->locked = false;
-        if ($item && $user && ($enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id))) {
+        if ($user && ($enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id))) {
             $item->locked = (new ProductItemLockService())->isLock($enrollment, $item);
         }
 
