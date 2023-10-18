@@ -17,6 +17,11 @@ enum CouponType : string
         return $this == self::PERCENT;
     }
 
+    public function isDefault()
+    {
+        return $this == self::PERCENT;
+    }
+
     public function toPersian(): string
     {
         return match ($this) {
