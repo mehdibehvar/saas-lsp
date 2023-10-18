@@ -165,6 +165,21 @@ class Cart extends Model
         return $this->hasMany(CartItem::class, 'cart_id');
     }
 
+    public function shopProductItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'shop_products');
+    }
+
+    public function lmsProductItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'lms_products');
+    }
+
+    public function hlmsCourseItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'hlms_courses');
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'cart_id');

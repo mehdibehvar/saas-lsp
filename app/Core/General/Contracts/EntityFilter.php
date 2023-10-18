@@ -3,6 +3,7 @@
 namespace App\Core\General\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 abstract class EntityFilter
@@ -139,5 +140,10 @@ abstract class EntityFilter
         $this->query->limit($value);
 
         return $this;
+    }
+
+    public function first(array $columns = ['*']): ?Model
+    {
+        return $this->query->first($columns);
     }
 }
