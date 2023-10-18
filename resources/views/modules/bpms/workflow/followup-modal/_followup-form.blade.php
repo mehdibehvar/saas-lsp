@@ -59,7 +59,7 @@
                     <select class="sm {{ !$task->state->position->isFinalFailed() ? 'd-none' : '' }}" name="failureReason">
                         <option value="" disabled selected>انتخاب دلیل شکست</option>
                         @foreach($workflow->failureReasons as $failureReason)
-                            <option {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
+                            <option {{ $task->failure_reason_id == $failureReason->id ? 'selected' : '' }}
                                     value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
                         @endforeach
                     </select>
