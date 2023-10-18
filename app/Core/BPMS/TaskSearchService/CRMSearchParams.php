@@ -19,6 +19,7 @@ class CRMSearchParams
     private ?string $dateRange = null;
     private ?string $fromDate = null;
     private ?string $toDate = null;
+    private ?int $failureReason = null;
 
     public function __construct(private readonly User $currentUser)
     {
@@ -95,6 +96,11 @@ class CRMSearchParams
         return $this->type;
     }
 
+    public function failureReason(): ?int
+    {
+        return $this->failureReason;
+    }
+
     // Setters
     public function setSearchKey(?string $searchKey): self
     {
@@ -148,6 +154,13 @@ class CRMSearchParams
     public function setToDate(?string $toDate): self
     {
         $this->toDate = $toDate;
+
+        return $this;
+    }
+
+    public function setFailureReason(?int $failureReason)
+    {
+        $this->failureReason = $failureReason;
 
         return $this;
     }

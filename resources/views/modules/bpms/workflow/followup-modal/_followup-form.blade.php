@@ -30,8 +30,8 @@
                 <label for="">وضعیت</label>
                 <select name="state">
                     @foreach($workflow->states as $state)
-                        <option
-                                {{ $task->state_id == $state->id ? 'selected' : '' }} value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                        <option class="{{ $state->position->isFinalFailed() ? 'final-failed' : '' }}" value="{{ $state->id }}"
+                            {{ $task->state_id == $state->id ? 'selected' : '' }}>{{ $state->name_fa }}</option>
                     @endforeach
                 </select>
             </div>
@@ -54,8 +54,15 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-8">
-                    <input type="text" class="sm datepicker-end ltr" name="next_followup_date"
-                           placeholder="تاریخ پیگیری بعدی"/>
+                    <input type="text" name="next_followup_date" placeholder="تاریخ پیگیری بعدی"
+                           class="sm datepicker-end ltr {{ $task->state->position->isFinalFailed() ? 'd-none' : '' }}"/>
+                    <select class="sm {{ !$task->state->position->isFinalFailed() ? 'd-none' : '' }}" name="failureReason">
+                        <option value="" disabled selected>انتخاب دلیل شکست</option>
+                        @foreach($workflow->failureReasons as $failureReason)
+                            <option {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
+                                    value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="col-lg-2 col-4">
                     <button class="btn-success sm w-100">ثبت</button>

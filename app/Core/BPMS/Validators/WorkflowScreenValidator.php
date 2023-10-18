@@ -3,11 +3,16 @@
 namespace App\Core\BPMS\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use http\Exception\InvalidArgumentException;
-use Illuminate\Support\Facades\Schema;
 
 class WorkflowScreenValidator extends EntityValidator
 {
+    public function rules(): array
+    {
+        return [
+            'failureReason' => 'nullable|exists:bpms_workflow_failure_reasons,id'
+        ];
+    }
+
     public function hasCustomError(): bool
     {
         $dateRange = $this->get('date_range');

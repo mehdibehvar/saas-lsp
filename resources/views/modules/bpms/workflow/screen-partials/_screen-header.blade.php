@@ -47,6 +47,13 @@
                                     >{{ $relatedEntity->title ?? $relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null) }}</option>
                                 @endif
                             </select>
+                            <select name="failureReason" class="select2-sm" data-placeholder="انتخاب دلیل شکست">
+                                <option value=""></option>
+                                @foreach($workflow->failureReasons as $failureReason)
+                                    <option {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
+                                            value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
+                                @endforeach
+                            </select>
                             <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
                             <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
                             <div class="d-flex gap-1 flex-column flex-sm-row">

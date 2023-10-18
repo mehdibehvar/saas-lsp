@@ -116,7 +116,7 @@
             $(elm).val(generateCouponCode());
         });
 
-        $('.coupon-form .reload-coupon-code').on('click', function (e) {
+        $(document).on('click', '.coupon-form .reload-coupon-code', function (e) {
             e.preventDefault();
             e.stopPropagation();
 
@@ -125,6 +125,20 @@
 
         $('.fa-number').each(function (index, elm) {
             $(elm).text(toFaNumber($(elm).text()))
+        });
+
+        $(document).on('change', 'select[name=state]', function () {
+            let _this = $(this),
+                value = _this.val()
+                form = _this.closest('form');
+
+            if(_this.find('option[value='+value+']').hasClass('final-failed')) {
+                form.find('input[name=next_followup_date]').addClass('d-none');
+                form.find('select[name=failureReason]').removeClass('d-none');
+            } else {
+                form.find('input[name=next_followup_date]').removeClass('d-none');
+                form.find('select[name=failureReason]').addClass('d-none');
+            }
         });
     });
 </script>

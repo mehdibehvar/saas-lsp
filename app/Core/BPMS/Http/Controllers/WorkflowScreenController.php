@@ -66,7 +66,8 @@ class WorkflowScreenController
             ->setEntityId($validator->get('entity_id'))
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
             ->setFromDate($validator->get('from_date'))
-            ->setToDate($validator->get('to_date'));
+            ->setToDate($validator->get('to_date'))
+            ->setFailureReason($validator->get('failureReason'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -77,7 +78,7 @@ class WorkflowScreenController
             ->where('type', '=', $workflow->type)
             ->get();
 
-        $workflow->load(['variables', 'states']);
+        $workflow->load(['variables', 'states', 'failureReasons']);
         $tasks = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state'])

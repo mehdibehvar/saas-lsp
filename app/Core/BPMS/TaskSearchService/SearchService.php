@@ -39,6 +39,11 @@ class SearchService
                 ->query($query, $params->currentUser());
         }
 
+        if (!empty($params->failureReason())) {
+            $query = $this->factory->createHandler(HandlerMap::OnlyFailureReasonTasks)
+                ->query($query, $params->failureReason());
+        }
+
         return $query;
     }
 }
