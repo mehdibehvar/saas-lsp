@@ -29,6 +29,11 @@ $(document).ready(function ($) {
         }, 1000)
     });
 
+    $('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
+        .each(function () {
+            $(this).attr('autocomplete', 'off')
+        });
+
     $(document).on('change', '.en-number', function (e) {
         $(this).text(toEnNumber($(this).text()));
     });

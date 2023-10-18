@@ -58,9 +58,9 @@
                             <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
                             <div class="d-flex gap-1 flex-column flex-sm-row">
                                 <input type="text" name="from_date" value="{{ request('from_date') }}"
-                                       class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="از تاریخ">
+                                       class="datepicker w-100 w-md-50 sm ltr text-center" placeholder="از تاریخ">
                                 <input type="text" name="to_date" value="{{ request('to_date') }}"
-                                       class="w-100 w-md-50 datepicker sm ltr text-center" placeholder="تا تاریخ">
+                                       class="datepicker w-100 w-md-50 sm ltr text-center" placeholder="تا تاریخ">
                             </div>
                             <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
                             <div class="d-flex gap-1">
