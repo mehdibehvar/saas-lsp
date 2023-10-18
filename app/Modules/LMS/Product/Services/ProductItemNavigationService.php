@@ -144,25 +144,7 @@ class ProductItemNavigationService
         return $this->addIsLocked($item, $user);
     }
 
-    public function latestChapterVisited(Enrollment $enrollment, User $user): ?ProductItem
-    {
-        $chapter = $enrollment->entity->items()
-            ->whereNotNull('published_at')
-            ->where('type', ProductItemType::Chapter)
-            ->whereHas('enrollmentLog',
-                fn ($query) => $query->where('user_id', $user->id)
-                    ->where('enrollment_id', $enrollment->id)
-            )
-            ->orderByDesc('order')
-            ->first();
-        if (! $chapter) {
-            $chapter = $this->firstChapterOfProduct($enrollment->entity);
-        }
-
-        return $chapter;
-    }
-
-    public function latestCourseVisited(Enrollment $enrollment, User $user): ?ProductItem
+    public function resumeCourse(Enrollment $enrollment, User $user): ?ProductItem
     {
         $course = $enrollment->entity->items()
             ->whereNotNull('published_at')
@@ -177,10 +159,10 @@ class ProductItemNavigationService
 
         if (! $course) {
             $chapter = $this->firstChapterOfProduct($enrollment->entity);
-            return $this->firstCourseOfChapter($chapter);
+            return $this->firstCourseOfChapter($chapter, $user);
         }
 
-        return $this->nextCourse($course);
+        return $this->nextCourse($course, $user, true);
     }
 
     private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem
