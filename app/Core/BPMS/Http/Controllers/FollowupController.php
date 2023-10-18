@@ -27,7 +27,8 @@ class FollowupController
         $validator = FollowupValidator::validateOrFail($request->all());
         $nextFollowupDate = $validator->get('next_followup_date');
         $nextFollowupDate = !is_null($nextFollowupDate) ? Carbon::parse($nextFollowupDate) : null;
-        $followupDTO = (new FollowupDTO(UserService::userId(), FollowupType::Followup))
+        $followupDTO = (new FollowupDTO(FollowupType::Followup))
+            ->setCreatorId(UserService::userId())
             ->setResult($validator->get('result'))
             ->setChannel(FollowupChannel::from($validator->get('channel')))
             ->setSuccessProbability(SuccessProbability::from($validator->get('success_probability')))
@@ -45,7 +46,8 @@ class FollowupController
     public function refer(Task $task, Request $request)
     {
         $validator = FollowupReferValidator::validateOrFail($request->all());
-        $followupDTO = (new FollowupDTO(UserService::userId(), FollowupType::Refer))
+        $followupDTO = (new FollowupDTO(FollowupType::Refer))
+            ->setCreatorId(UserService::userId())
             ->setResult($validator->get('result'))
             ->setSuccessProbability(SuccessProbability::from($validator->get('success_probability')))
             ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
@@ -73,7 +75,8 @@ class FollowupController
         ]);
 
         $coupon = Coupon::storeCoupon($data, $user, $coupon);
-        $followupDTO = (new FollowupDTO($user->id, FollowupType::Coupon))
+        $followupDTO = (new FollowupDTO(FollowupType::Coupon))
+            ->setCreatorId($user->id)
             ->setResult(sprintf('کد تخفیف %s برای کاربر ثبت شد.', $coupon->label));
         $task->prepareFollowup($followupDTO)->save();
 
@@ -83,7 +86,8 @@ class FollowupController
     public function sendMessage(Task $task, Request $request)
     {
         $validator = FollowupSendMessageValidator::validateOrFail($request->all());
-        $followupDTO = (new FollowupDTO(UserService::userId(), FollowupType::Notice))
+        $followupDTO = (new FollowupDTO(FollowupType::Notice))
+            ->setCreatorId(UserService::userId())
             ->setChannel(FollowupChannel::from($validator->get('channel')))
             ->setPayload($validator->only(['content', 'email_title']));
         $followup = $task->prepareFollowup($followupDTO);
