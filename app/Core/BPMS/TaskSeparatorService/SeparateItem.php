@@ -14,7 +14,8 @@ class SeparateItem
         public readonly string $uniqueKey,
         public readonly string $title,
         public readonly Collection $tasks,
-        public readonly bool $isFinal = false
+        public readonly bool $isFinal = false,
+        public readonly bool $isMerged = false
     )
     {
         $this->count = $this->tasks->count();
