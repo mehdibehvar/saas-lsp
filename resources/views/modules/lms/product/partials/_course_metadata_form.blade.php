@@ -73,7 +73,7 @@
 
     </form>
     <div class="line-separator mt-0"></div>
-    <h2 class="mb-2">آپلود بنر</h2>
+    <h2 class="mb-2">آپلود بنر (کاور ویدیو)لبح</h2>
     <form class="padding-x col-12 ajax-form" method="post"
           action="{{ route('lms.product.banner.upload', $product->id) }}"
           data-jsc="ajax-form"
