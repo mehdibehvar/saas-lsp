@@ -104,9 +104,13 @@ Route::prefix('core/bpms/workflow')
             ->can('delete', 'workflow')
             ->name('delete');
 
-        Route::post('{workflow:id}/toggleDefault', [WorkflowController::class, 'toggleDefault'])
+        Route::post('{workflow:id}/toggle-default', [WorkflowController::class, 'toggleDefault'])
             ->can('update', 'workflow')
             ->name('toggleDefault');
+
+        Route::post('{workflow:id}/upload-banner', [WorkflowController::class, 'uploadBanner'])
+            ->can('update', 'workflow')
+            ->name('uploadBanner');
     });
 
 // Workflow variables routes:

@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
@@ -27,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property integer $created_by
  * @property string $name_en
  * @property string $name_fa
+ * @property string $banner_url
  * @property integer $max_duration in seconds
  *
  * @property WorkflowType $type
@@ -49,7 +51,8 @@ use Illuminate\Support\Carbon;
  */
 class Workflow extends Model
 {
-    use EntityHasMetadataTrait, HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait, HasFactory,
+        SoftDeletes, HasAttachment;
 
     protected $table = 'bpms_workflows';
 

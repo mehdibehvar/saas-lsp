@@ -6,7 +6,7 @@
     <div class="row">
 
         <div class="col-12">
-            <p>افزودن دلیل شکست</p>
+            <p class="mb-2">افزودن دلیل شکست</p>
             <div class="textarea">
                 <textarea name="reason" rows="2">{!! $failureReason->reason ?? '' !!}</textarea>
             </div>
