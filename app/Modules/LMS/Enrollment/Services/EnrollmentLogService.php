@@ -18,8 +18,8 @@ class EnrollmentLogService
 {
     public function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
-        $enrollment = $this->getUserEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
-        if (! $enrollment) {
+        $enrollment = $this->getUserEnrollment($enrollmentLogDTO);
+        if (!$enrollment) {
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
@@ -70,7 +70,7 @@ class EnrollmentLogService
                 ]);
             }
 
-            if (! $enrollmentLogChapter && $enrollmentLogCount !== 0) {
+            if (!$enrollmentLogChapter && $enrollmentLogCount !== 0) {
                 EnrollmentLog::query()->create([
                     'enrollment_id' => $enrollment->id,
                     'product_item_id' => $chapter->id,
@@ -158,9 +158,19 @@ class EnrollmentLogService
         ]);
     }
 
-    private function getUserEnrollment(Product $product, User $user): ?Enrollment
+    private function getUserEnrollment(EnrollmentLogDTO $enrollmentLogDTO): ?Enrollment
     {
-        return Enrollment::findByUserAndProduct($user->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct($enrollmentLogDTO->getUser()->id, $enrollmentLogDTO->getProduct()->id);
+        if ($enrollment) {
+            return $enrollment;
+        }
+        $chapterId = $enrollmentLogDTO->getProductItem()->type == ProductItemType::Chapter
+            ? $enrollmentLogDTO->getProductItem()->id
+            : $enrollmentLogDTO->getProductItem()->parent_id;
+
+        $chapterEnrollment = Enrollment::findChapterEnrollmentByUserAndProductItem($enrollmentLogDTO->getUser()->id, $chapterId);
+
+        return $chapterEnrollment;
     }
 
     private function updateEnrollmentProgressPercent(Enrollment $enrollment): void

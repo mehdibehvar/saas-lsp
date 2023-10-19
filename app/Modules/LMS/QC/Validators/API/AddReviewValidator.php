@@ -6,6 +6,8 @@ use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
 
 class AddReviewValidator extends EntityValidator
@@ -23,7 +25,16 @@ class AddReviewValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!Enrollment::exists(UserService::userId(), $this->requestData['product_id'], (new Product())->getMorphClass())) {
+        $productItem = ProductItem::find($this->requestData['item_id']);
+
+        $enrollmentExists = Enrollment::exists(UserService::userId(), $this->requestData['product_id'], (new Product())->getMorphClass());
+        if($productItem->type != ProductItemType::Chapter){
+            $chapterEnrollmentExists = Enrollment::exists(UserService::userId(), $productItem->parent_id, (new ProductItem())->getMorphClass());
+        }else{
+            $chapterEnrollmentExists = Enrollment::exists(UserService::userId(), $this->requestData['item_id'], (new ProductItem())->getMorphClass());
+        }
+
+        if (!$enrollmentExists && !$chapterEnrollmentExists) {
             $this->setError('برای ثبت نظر باید دانشجوی این دوره باشید.');
 
             return true;

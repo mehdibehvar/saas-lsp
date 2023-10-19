@@ -85,7 +85,10 @@ class EnrollmentLogController extends Controller
             return JsonResponse::unprocessableEntity('سرفصل پیدا نشد');
         }
 
-        if (!Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)) {
+        if (
+            !Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)
+            && !Enrollment::findChapterEnrollmentByUserAndProductItem((int)$request->get('user_id'), $productItem->id)
+        ) {
             return JsonResponse::unprocessableEntity('کاربر این دوره را ندارد');
         }
 
@@ -112,18 +115,17 @@ class EnrollmentLogController extends Controller
         if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
             return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
         }
-
+        $productItem = ProductItem::find($productItemId);
+        $chapterId = $productItem->type == ProductItemType::Chapter ? $productItem->id : $productItem->parent_id;
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
+            if (!Enrollment::exists(UserService::userId(), $chapterId, (new ProductItem())->getMorphClass())) {
+                if (!Enrollment::exists(UserService::userId(), $enrollment->entity->id, 'lms_products')) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             $enrollmentLogService = new EnrollmentLogService();
 
-            $productItem = ProductItem::find($productItemId);
             $enrolmentLogDto = new EnrollmentLogDTO(
                 $productItem->product,
                 $productItem,
@@ -152,7 +154,7 @@ class EnrollmentLogController extends Controller
         $logsCount = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->whereHas('productItem',
-                fn ($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                fn($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
                     ->whereNotNull('published_at')
             )
             ->whereNotNull('completed_at')

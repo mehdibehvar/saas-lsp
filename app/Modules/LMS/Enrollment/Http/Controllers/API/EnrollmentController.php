@@ -62,6 +62,7 @@ class EnrollmentController extends Controller
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment::query()
+            ->where('entity_type', (new Product())->getMorphClass())
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->where('is_active', true)
@@ -93,12 +94,11 @@ class EnrollmentController extends Controller
 
     public function accessToItem(Request $request, ProductItem $productItem)
     {
-        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
+        $chapterEnrollment = Enrollment::findChapterEnrollmentByUserAndProductItem(UserService::userId(), $productItem->parent_id);
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
-                'enrollment' => null,
-                'chapter_enrollment' => $chapterEnrollment,
+                'enrollment' => $chapterEnrollment,
             ]);
         }
 
@@ -108,14 +108,12 @@ class EnrollmentController extends Controller
             return JsonResponse::success('', [
                 'has_access' => true,
                 'enrollment' => $enrollment,
-                'chapter_enrollment' => null,
             ]);
         }
 
         return JsonResponse::success('', [
             'has_access' => false,
             'enrollment' => null,
-            'chapter_enrollment' => null,
         ]);
     }
 
