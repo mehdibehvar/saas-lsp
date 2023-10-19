@@ -27,7 +27,7 @@ class WorkflowScreenValidator extends EntityValidator
 
         $entityType = $this->get('entity_type');
         if (!empty($entityType)) {
-            if (!in_array($this->entityType, ['lms_products', 'shop_products', 'hlms_courses', 'survey_items'])) {
+            if (!in_array($entityType, ['lms_products', 'shop_products', 'hlms_courses', 'survey_items'])) {
                 $this->setError('فیلتر اعمال شده معتبر نمی باشد.');
 
                 return true;
