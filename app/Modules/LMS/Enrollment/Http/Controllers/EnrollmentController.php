@@ -159,13 +159,14 @@ class EnrollmentController extends Controller
     public function enrollChapterFreely($userId, $chapterIds)
     {
         $enrolledChapterCount = 0;
+        $user = User::find($userId);
         foreach ($chapterIds as $chapterId) {
             $chapter = ProductItem::find($chapterId);
-            if (is_null($chapter) or ChapterEnrollment::exists($userId, $chapterId)) {
+            if (is_null($chapter) or Enrollment::findChapterEnrollmentByUserAndProductItem($userId, $chapterId)) {
                 continue;
             }
 
-            $chapterEnrollment = ChapterEnrollment::free($userId, $chapterId);
+            $chapterEnrollment = Enrollment::direct($chapter, $user, EnrollmentType::Chapter);
             $chapterEnrollment->save();
 
             $enrolledChapterCount++;
