@@ -71,11 +71,22 @@ class Workflow extends Model
         'is_default' => 'boolean',
         'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
+        'active' => 'boolean',
     ];
 
     protected static function newFactory()
     {
         return WorkflowFactory::new();
+    }
+
+    public function delete()
+    {
+        if (!$this->forceDeleting) {
+            $this->active = null;
+            $this->save();
+        }
+
+        return parent::delete();
     }
 
     public function metadata(): EntityMetadata
