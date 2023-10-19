@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Validators;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Validation\Rules\Unique;
 
 class WorkflowValidator extends EntityValidator
 {
@@ -15,7 +16,10 @@ class WorkflowValidator extends EntityValidator
 
         return [
             'name_fa' => 'required|string|max:512',
-            'name_en' => 'required|string|max:256|unique:bpms_workflows,name_en,' . $workflow?->id,
+            'name_en' => [
+                'required', 'string', 'max:256',
+                (new Unique('bpms_workflows', 'name_en'))->ignore($workflow?->id)->whereNull('deleted_at')
+            ],
             'max_duration' => 'required|numeric',
             'type' => 'required|in:' . implode(',', array_column(WorkflowType::cases(), 'value')),
             'allowed_initiators' => 'nullable|array',
