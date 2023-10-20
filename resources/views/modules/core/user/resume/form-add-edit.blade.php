@@ -184,10 +184,7 @@
 
                             <div class="row align-items-center">
                                 <div class="col-md-12">
-                                    <div class="input textarea">
-                                        <label for="description">توضیحات</label>
-                                        <textarea name="description">{{ $resume->description ?? '' }}</textarea>
-                                    </div>
+                                    <textarea name="description" class="editor">{{ $resume->description ?? '' }}</textarea>
                                 </div>
 
                             </div>
@@ -232,5 +229,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
+    @include('Script::ckeditor')
 @endsection
