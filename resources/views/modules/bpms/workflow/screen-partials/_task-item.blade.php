@@ -1,12 +1,17 @@
-<div class="board-list-card task-item" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+<div class="board-list-card task-item {{ $task->state->position->getClass() }}" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
-    <div class="title">
-        <img class="avatar"
-             src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="{{ $task->username }}">
-        <span>{{ $task->username }}</span>
-        @if($task->user_id)
-            <i class="si-user-check text-primary-85 me-auto"></i>
-        @endif
+    <div class="header">
+        <div class="avatar-info lg">
+            <img class="avatar"
+                 src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="{{ $task->username }}">
+            @if($task->user_id)
+                <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
+            @endif
+        </div>
+        <div class="text">
+            <span class="title">{{ $task->username }}</span>
+            <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
+        </div>
     </div>
     <div class="content">
         <p class="paragraph">{!! $task->description ?? '' !!}</p>
@@ -16,7 +21,7 @@
                     <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
                     <i class="si-call-calling-r text-secondary-70 fs-12"></i>
                 </div>
-                <small class="board-badge bg-{{ $task->priority->toClass() }}">
+                <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
                     {{ $task->priority->toPersian() }}
                 </small>
                 @if($withStateBadge)

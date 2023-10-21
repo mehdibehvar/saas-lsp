@@ -19,13 +19,22 @@ enum TaskPriority: string
         };
     }
 
-    public function toClass()
+    public function bgColor()
     {
         return match ($this) {
-          self::Low => 'secondary',
-          self::Medium => 'primary',
-          self::High => 'warning',
-          self::Emergency => 'danger',
+          self::Low => 'bg-secondary',
+          self::Medium => 'bg-primary-20',
+          self::High => 'bg-warning',
+          self::Emergency => 'bg-danger',
+        };
+    }
+    public function textColor()
+    {
+        return match ($this) {
+          self::Low => 'text-secondary',
+          self::Medium => 'text-primary',
+          self::High => 'text-warning',
+          self::Emergency => 'text-danger',
         };
     }
 }

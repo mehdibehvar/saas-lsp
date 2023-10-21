@@ -1,6 +1,6 @@
 <div class="board-list toggle padding-x {{ isset($tasksSearchResult) ? 'active' : '' }}">
     <form method="post" action="{{ route('bpms.workflow.globallySearch') }}"
-          class="board-list-header padding-y px-0" data-jsc="ajax-form"
+          class="board-list-header padding-y px-0 gap-2" data-jsc="ajax-form"
           data-after-success="replace" data-target="#globally-search-result">
         @csrf
         <input type="hidden" name="type" value="{{ $type }}">
@@ -9,8 +9,8 @@
                    placeholder="برای جستجو تایپ کن ..." value="{{ $searchKey ?? '' }}">
             <button class="si-search-r bg-primary-30" type="submit"></button>
         </div>
-        <button class="sm btn-light-primary" type="button"
-                onclick="toggleClass(this, '.board-list.toggle', 'active')">بستن
+        <button class="sm icon square btn-light-primary si-cross-r bg-primary-30 b-0" type="button"
+                onclick="toggleClass(this, '.board-list.toggle', 'active')">
         </button>
     </form>
 

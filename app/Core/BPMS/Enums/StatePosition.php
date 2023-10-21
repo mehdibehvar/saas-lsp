@@ -52,6 +52,17 @@ enum StatePosition: string
         };
     }
 
+    public function getClass()
+    {
+        return match ($this) {
+            self::Start => 'start',
+            self::Middle => 'middle',
+            self::FinalSuccess => 'final-success',
+            self::FinalFailed => 'final-failed',
+            self::FinalClosed => 'final-closed',
+        };
+    }
+
     public function textColor()
     {
         return "text-{$this->color()}";
