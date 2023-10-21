@@ -89,20 +89,16 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
 
     private function insertToEnrollmentTable(array $data): Enrollment
     {
-        try {
-            $userId = $data['user_id'];
-            $entityType = $data['entity_type'];
-            $entityId = $data['entity_id'];
-            unset($data['user_id'], $data['entity_type'], $data['entity_id']);
+        $userId = $data['user_id'];
+        $entityType = $data['entity_type'];
+        $entityId = $data['entity_id'];
+        unset($data['user_id'], $data['entity_type'], $data['entity_id']);
 
-            return Enrollment::query()->firstOrCreate([
-                'user_id' => $userId,
-                'entity_type' => $entityType,
-                'entity_id' => $entityId,
-            ], $data);
-        } catch (\Exception $exception) {
-            dd($exception->getMessage());
-        }
+        return Enrollment::query()->firstOrCreate([
+            'user_id' => $userId,
+            'entity_type' => $entityType,
+            'entity_id' => $entityId,
+        ], $data);
     }
 
     private function updateChapterEnrollmentLog(ChapterEnrollment $chapterEnrollment, Enrollment $enrollment, Collection $itemsOfChapter): void
