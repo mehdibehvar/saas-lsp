@@ -35,6 +35,7 @@ class WorkflowValidator extends EntityValidator
         return [
             'allowed_initiators' => 'ایجاد کنندگان مجاز',
             'workflow_manager' => 'مدیر فرایند',
+            'name_en' => 'نام',
         ];
     }
 }

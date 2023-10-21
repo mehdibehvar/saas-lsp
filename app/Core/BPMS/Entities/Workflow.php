@@ -74,16 +74,6 @@ class Workflow extends Model
         return WorkflowFactory::new();
     }
 
-    public function delete()
-    {
-        if (!$this->forceDeleting) {
-            $this->active = null;
-            $this->save();
-        }
-
-        return parent::delete();
-    }
-
     public function metadata(): EntityMetadata
     {
         return new EntityMetadata('Workflow', 'فرایند');

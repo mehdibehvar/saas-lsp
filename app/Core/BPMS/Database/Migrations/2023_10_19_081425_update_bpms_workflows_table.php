@@ -10,19 +10,20 @@ return new class extends Migration {
     {
         Schema::table('bpms_workflows', function (Blueprint $table) {
             $table->dropUnique('bpms_workflows_name_en_unique');
+            $table->index('name_en', 'bpms_workflows_name_en_index');
 
-            $table->boolean('active')->default(1)
-                ->nullable()->after('merge_finals_in_one_column');
-            $table->unique(['name_en', 'active'], 'bpms_workflows_name_en_active_unique');
+            DB::statement(
+                "ALTER TABLE `bpms_workflows` ADD `unique_name_en_md5` char(32)
+                    AS (MD5(CONCAT(`name_en`, ifnull(`deleted_at` , 0)))) UNIQUE  AFTER `name_en`;"
+            );
         });
     }
 
     public function down()
     {
         Schema::table('bpms_workflows', function (Blueprint $table) {
-            $table->dropUnique('bpms_workflows_name_en_active_unique');
-            $table->dropColumn('active');
-
+            $table->dropColumn('unique_name_en_md5');
+            $table->dropIndex('bpms_workflows_name_en_index');
             $table->unique('name_en', 'bpms_workflows_name_en_unique');
         });
     }
