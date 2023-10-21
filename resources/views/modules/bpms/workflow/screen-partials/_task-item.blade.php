@@ -9,7 +9,6 @@
         @endif
     </div>
     <div class="content">
-        <small class="subtitle">{{ $task->getEntityTitle() }}</small>
         <p class="paragraph">{!! $task->description ?? '' !!}</p>
         <small class="subtitle fw-600">
             <div class="me-auto">
@@ -28,7 +27,7 @@
             </div>
         </small>
     </div>
-    <small class="subtitle">
+    <small class="footer subtitle sm">
         @if($task->owner)
             <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
             <span>{{ $task->owner->display_name }}</span>

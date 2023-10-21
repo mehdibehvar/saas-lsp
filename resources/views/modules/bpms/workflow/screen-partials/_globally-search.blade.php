@@ -4,8 +4,11 @@
           data-after-success="replace" data-target="#globally-search-result">
         @csrf
         <input type="hidden" name="type" value="{{ $type }}">
-        <input class="sm b-0 bg-primary-30" type="text" name="s"
-               placeholder="برای جستجو تایپ کن ..." value="{{ $searchKey ?? '' }}">
+        <div class="input-group sm solid">
+            <input class="bg-primary-30 sm" type="text" name="s"
+                   placeholder="برای جستجو تایپ کن ..." value="{{ $searchKey ?? '' }}">
+            <button class="si-search-r bg-primary-30" type="submit"></button>
+        </div>
         <button class="sm btn-light-primary" type="button"
                 onclick="toggleClass(this, '.board-list.toggle', 'active')">بستن
         </button>

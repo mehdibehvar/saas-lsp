@@ -87,6 +87,15 @@ $prefix: '.board';
                 border: solid 1px var(--secondary-7);
                 box-shadow: none;
             }
+            .header, .title, .subtitle{
+                display: -webkit-flex;
+                display: flex;
+                align-items: center;
+            }
+            .header{
+                gap: var(--base-gutter);
+                padding-bottom: 4px;
+            }
             .content{
                 margin: 8px 0 4px;
                 padding: 12px 0;
@@ -97,23 +106,20 @@ $prefix: '.board';
                 flex-direction: column;
                 gap: 8px;
             }
+            .footer, .content{
+                transition: .15s;
+            }
             .paragraph{
                 font-size: 13px;
                 line-height: 22px;
                 color: var(--secondary-50);
                 width: 100%;
             }
-            .title,.subtitle{
-                display: -webkit-flex;
-                display: flex;
-                align-items: center;
+            .title, .subtitle{
                 gap: calc(var(--base-gutter) / 2);
             }
             .title{
-                word-wrap: break-word;
-                clear: both;
                 color: var(--secondary);
-                margin: 0 0 4px;
                 overflow: hidden;
                 text-decoration: none;
                 font-weight: 500;
@@ -149,6 +155,14 @@ $prefix: '.board';
             }
             &:hover{
                 background-color: rgba(255, 255, 255, 0.65);
+            }
+            &.collapsed{
+                .content, .footer{
+                    opacity: 0;
+                    height: 0;
+                    padding: 0;
+                    margin: 0;
+                }
             }
         }
         &.toggle{
