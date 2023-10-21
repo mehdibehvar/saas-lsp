@@ -229,7 +229,7 @@
                         </div>
 
                         <div class="col-md-1">
-                            @if(!is_null($product->catalogue_url))
+                            @if(!empty($product->catalogue_url))
                                 <a class="btn-success w-100 sm" target="_blank"
                                    href="{{ $product->catalogue_url }}">دانلود</a>
                             @else
