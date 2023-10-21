@@ -178,4 +178,25 @@ class ProductItemNavigationService
 
         return $item;
     }
+
+    public function firstItemOfChapter(ProductItem $chapter): ?ProductItem
+    {
+        $firstItemOfChapter = ProductItem::query()
+            ->where('product_id', $chapter->product_id)
+            ->where('parent_id', $chapter->id)
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
+
+        if ($chapter->type != ProductItemType::Chapter or is_null($firstItemOfChapter)) {
+            return ProductItem::query()
+                ->where('product_id', $chapter->product_id)
+                ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                ->orderBy('order')
+                ->whereNotNull('published_at')
+                ->first();
+        }
+
+        return $firstItemOfChapter;
+    }
 }

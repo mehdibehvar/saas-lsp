@@ -8,10 +8,18 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Resources\ChapterEnrollmentResourceCollection;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
 
 class ChapterEnrollmentController extends Controller
 {
+    private ProductItemNavigationService $productItemNavigationService;
+
+    public function __construct()
+    {
+        $this->productItemNavigationService = new ProductItemNavigationService();
+    }
+
     public function getUserChapterEnrollments(Request $request)
     {
         $chapterEnrollments = Enrollment::query()
@@ -22,7 +30,7 @@ class ChapterEnrollmentController extends Controller
             ->get();
 
         $chapterEnrollments->each(function ($chapterEnrollment){
-            $chapterEnrollment->first_item = $chapterEnrollment->entity->firstItemOfChapter();
+            $chapterEnrollment->first_item = $this->productItemNavigationService->firstItemOfChapter($chapterEnrollment->entity);
         });
 
         return JsonResponse::success('', ChapterEnrollmentResourceCollection::collection($chapterEnrollments));
