@@ -104,7 +104,7 @@
                     processResults: function (data) {
                         let results = data.data.data.map(item => {
                             return {
-                                id: item.table + '-' + item.id,
+                                id: item.table + ',' + item.id,
                                 text: item.table_fa + ' > ' + item.title,
                             };
                         });
