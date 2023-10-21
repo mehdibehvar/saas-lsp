@@ -11,6 +11,7 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -38,6 +39,8 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
         $this->info("\n");
 
         $this->startMigration($progressBar);
+
+        $this->removeAllExtraEnrollmentLogs();
 
         $progressBar->finish();
 
@@ -125,5 +128,14 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get();
+    }
+
+    public function removeAllExtraEnrollmentLogs(): void
+    {
+        EnrollmentLog::query()
+            ->where(function ($query) {
+                return $query->where('enrollment_id', 0)->orWhereNull('enrollment_id');
+            })
+            ->delete();
     }
 }
