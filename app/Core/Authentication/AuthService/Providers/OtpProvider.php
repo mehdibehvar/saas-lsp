@@ -3,6 +3,7 @@
 namespace App\Core\Authentication\AuthService\Providers;
 
 use App\Core\Authentication\AuthService\AuthResponse;
+use App\Core\Authentication\AuthService\AuthStore;
 use App\Core\Authentication\AuthService\Contracts\AuthProvider;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
@@ -41,6 +42,9 @@ class OtpProvider extends AuthProvider
         $isRegistered = !$user;
         if ($isRegistered) {
             $user = User::new($data);
+            $user->update([
+                'slug' => $this->userSlugService->makeSlug($user),
+            ]);
         }
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));

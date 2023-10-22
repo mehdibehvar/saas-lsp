@@ -3,21 +3,31 @@
 namespace App\Core\User\Services;
 
 use App\Core\User\Entities\User;
+use Illuminate\Support\Str;
 
 class UserSlugService
 {
+    private int $defaultRandomNumberFrom = 100;
+    private int $defaultRandomNumberTo = 1000;
+
     public function makeSlug(User $user): string
     {
-        if ($user->slug) {
-            return;
-        }
-
-        if (!is_null($user->email)) {
+        if (!empty(trim($user->email))) {
             $slug = $this->extractFromEmail($user->email);
             return $this->ensureSlugIsUnique($slug);
         }
 
-        $slug = $this->extractFromName($user->real_name);
+        if (!empty(trim($user->display_name))) {
+            $slug = $this->extractFromName($user->display_name);
+            return $this->ensureSlugIsUnique($slug);
+        }
+
+        if (!empty(trim($user->real_name))) {
+            $slug = $this->extractFromName($user->real_name);
+            return $this->ensureSlugIsUnique($slug);
+        }
+
+        $slug = $this->makeRandomSlug($user);
         return $this->ensureSlugIsUnique($slug);
     }
 
@@ -28,8 +38,8 @@ class UserSlugService
                 ->where('slug', $slug)
                 ->exists();
 
-            if (!$isSlugUnique) {
-                $slug = $slug . rand(100, 1000);
+            if ($isSlugUnique) {
+                $slug = sprintf("%s-%s", $slug, $this->generateRandomNumber());
                 $isSlugUnique = User::query()
                     ->where('slug', $slug)
                     ->exists();
@@ -52,6 +62,16 @@ class UserSlugService
 
     private function extractFromName(string $name): string
     {
-        return $name;
+        return sprintf("%s-%s", preg_replace('/\s+/', '', persian_to_english($name)), $this->generateRandomNumber());
+    }
+
+    private function makeRandomSlug(User $user): string
+    {
+        return sprintf("%s%s-%s", strtolower(random_string()), substr($user->mobile, -4), $this->generateRandomNumber());
+    }
+
+    private function generateRandomNumber(): int
+    {
+        return rand($this->defaultRandomNumberFrom, $this->defaultRandomNumberTo);
     }
 }

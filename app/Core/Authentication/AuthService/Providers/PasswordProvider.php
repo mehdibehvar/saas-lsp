@@ -45,6 +45,9 @@ class PasswordProvider extends AuthProvider
         $isRegistered = !$user;
         if ($isRegistered) {
             $user = User::new($data);
+            $user->update([
+                'slug' => $this->userSlugService->makeSlug($user),
+            ]);
         }
         $token = $user->createToken(config('sanctum.token_name'));
         UserService::loginUsingId($user->id, true);

@@ -19,10 +19,8 @@ return new class extends Migration {
             ->orderBy('id')
             ->chunk(100, function ($users) use ($userSlugService) {
                 foreach ($users as $user) {
-                    $slug = $userSlugService->makeSlug($user);
-
                     $user->update([
-                        'slug' => $slug,
+                        'slug' => $userSlugService->makeSlug($user),
                     ]);
                 }
             });

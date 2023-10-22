@@ -7,13 +7,17 @@ use App\Core\Authentication\AuthService\AuthStore;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Services\UserSlugService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 //TODO refactor this
 abstract class AuthProvider
 {
+    protected UserSlugService $userSlugService;
+
     public function __construct(protected AuthStore $store)
     {
+        $this->userSlugService = new UserSlugService();
     }
 
     /**
@@ -23,6 +27,9 @@ abstract class AuthProvider
     {
         try {
             $user = User::new($data);
+            $user->update([
+                'slug' => $this->userSlugService->makeSlug($user),
+            ]);
             $user->assignDefaultPosition();
             $token = $user->createToken(config('sanctum.token_name'));
             UserService::loginUsingId($user->id, true);
