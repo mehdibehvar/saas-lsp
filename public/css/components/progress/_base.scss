@@ -179,6 +179,34 @@
         }
     }
 
+    > label {
+        background: transparent !important;
+        > * {
+            cursor: pointer ;
+        }
+        input{
+            position: absolute;
+            inset: 0;
+            background: var(--secondary-20);
+            background-image: none;
+            content: "";
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            background-image: none !important;
+            z-index: 0;
+            border: none;
+            transition: none;
+        }
+        .label-text{
+            position: relative;
+            z-index: 1;
+        }
+        &:hover input, input:checked{
+            background: var(--theme);
+        }
+    }
+
     &.without-icon{
         > * {
             margin-right: 0;

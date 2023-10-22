@@ -13,24 +13,29 @@
             <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
         </div>
     </div>
+    @if(isset($search))
+        <div class="header mt-2 gap-2">
+            <div class="board-badge bg-primary">پیگیری فروش</div>
+            <div class="board-badge bg-secondary-70">سبد رها شده</div>
+        </div>
+        @endif
+
     <div class="content">
         <p class="paragraph">{!! $task->description ?? '' !!}</p>
-        <small class="subtitle fw-600">
-            <div class="me-auto">
-                <div class="board-badge ps-1 fs-13 m-0">
-                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
-                    <i class="si-call-calling-r text-secondary-70 fs-12"></i>
-                </div>
-                <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
-                    {{ $task->priority->toPersian() }}
-                </small>
-                @if($withStateBadge)
-                    <small class="board-badge {{ $task->state->position->bgColor() }}">
-                        {{ $task->state->name_fa }}
-                    </small>
-                @endif
+        <div class="d-flex align-items-center justify-content-end gap-2">
+            <div class="board-badge bg-secondary-7 text-secondary-85">
+                <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
+                <i class="si-call-calling-r"></i>
             </div>
-        </small>
+            <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                {{ $task->priority->toPersian() }}
+            </small>
+            @if($withStateBadge)
+                <small class="board-badge {{ $task->state->position->bgColor() }}">
+                    {{ $task->state->name_fa }}
+                </small>
+            @endif
+        </div>
     </div>
     <small class="footer subtitle sm">
         @if($task->owner)
@@ -57,7 +62,7 @@
             @endif
             @if($task->mobile)
                 <div class="sm ltr">
-                    <span class="truncate fa-number">{{ $task->mobile }}</span>
+                    <span class="truncate">{{ to_persian($task->mobile) }}</span>
                     <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="{{ $task->mobile }}"></i>
                 </div>
             @endif

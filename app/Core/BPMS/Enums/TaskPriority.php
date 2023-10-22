@@ -22,19 +22,19 @@ enum TaskPriority: string
     public function bgColor()
     {
         return match ($this) {
-          self::Low => 'bg-secondary',
-          self::Medium => 'bg-primary-20',
-          self::High => 'bg-warning',
-          self::Emergency => 'bg-danger',
+          self::Low => 'bg-secondary-7',
+          self::Medium => 'bg-primary-7',
+          self::High => 'bg-warning-7',
+          self::Emergency => 'bg-danger-7',
         };
     }
     public function textColor()
     {
         return match ($this) {
-          self::Low => 'text-secondary',
-          self::Medium => 'text-primary',
-          self::High => 'text-warning',
-          self::Emergency => 'text-danger',
+          self::Low => 'text-secondary-85',
+          self::Medium => 'text-primary-85',
+          self::High => 'text-warning-85',
+          self::Emergency => 'text-danger-85',
         };
     }
 }

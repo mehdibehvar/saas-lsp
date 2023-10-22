@@ -9,6 +9,29 @@
                   data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
                 @csrf
 
+                @if(count($workflow->states) < 7)
+                    <div class="workflow-states without-icon">
+                        @foreach($workflow->states as $state)
+                            <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
+                                <span class="label-text">{{ $state->name_fa }}</span>
+                                <input type="radio" name="state" value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }} {{ $state->position->isFinalFailed() ? 'final-failed' : '' }}>
+                            </label>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="col-lg-4 col-12">
+                        <div class="input-group">
+                            <label for="">وضعیت</label>
+                            <select name="state">
+                                @foreach($workflow->states as $state)
+                                    <option class="{{ $state->position->isFinalFailed() ? 'final-failed' : '' }}" value="{{ $state->id }}"
+                                        {{ $task->state_id == $state->id ? 'selected' : '' }}>{{ $state->name_fa }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                @endif
+
                 <div class="col-lg-4 col-md-6">
                     <div class="input-group">
                         <label>همکار</label>
@@ -23,18 +46,6 @@
                                 <option
                                     {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
                                     value="{{ $case->value }}">{{ $case->toPersian() }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="input-group">
-                        <label>مرحله</label>
-                        <select name="state">
-                            @foreach($workflow->states as $state)
-                                <option class="{{ $state->position->isFinalFailed() ? 'final-failed' : '' }}"
-                                        value="{{ $state->id }}"
-                                    {{ $task->state_id == $state->id ? 'selected' : '' }}>{{ $state->name_fa }}</option>
                             @endforeach
                         </select>
                     </div>

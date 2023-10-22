@@ -61,8 +61,8 @@ $prefix: '.board';
             }
         }
         &-cards {
-            margin: 0 4px 4px;
-            padding: 0 4px 4px;
+            margin-top: -1px;
+            padding: 1px 8px 8px;
             z-index: 1;
             overflow-y: auto;
             -ms-overflow-style: none;
@@ -98,8 +98,8 @@ $prefix: '.board';
             .content{
                 margin: 8px 0 4px;
                 padding: 12px 0;
-                border-top: solid 1px rgba(0,0,0,.07);
-                border-bottom: solid 1px rgba(0,0,0,.05);
+                border-top: solid 1px rgba(0,0,0,.03);
+                border-bottom: solid 1px rgba(0,0,0,.03);
                 display: -webkit-flex;
                 display: flex;
                 flex-direction: column;
@@ -148,23 +148,21 @@ $prefix: '.board';
                 top: 2px;
                 z-index: 40;
             }
-            &.final-success{
-                background: rgb(255,225,225);
-                background: linear-gradient(180deg, rgb(242, 255, 225) 8%, rgb(231, 252, 204) 29%, rgb(255, 255, 255) 75%);
-                border: 1px solid #d8e9c3;
+            &.success{
+                background: linear-gradient(180deg, rgb(163, 236, 208) 8%, rgb(206, 252, 234) 29%, rgb(255, 255, 255) 75%);
+                box-shadow: 0 0 1px rgba(43, 196, 138,.5),0 1px 2px rgba(43, 196, 138,.5);
             }
-            &.final-failed{
-                background: rgb(255,225,225);
+            &.failed{
                 background: linear-gradient(180deg, rgba(255,225,225,1) 8%, rgba(255,247,247,1) 29%, rgba(255,255,255,1) 75%);
-                border: 1px solid #e9c3c3;
+                box-shadow: 0 0 1px rgba(251, 82, 82,.5),0 1px 2px rgba(251, 82, 82,.5);
             }
-            &.final-closed{
-                background-color: rgba(255,255,255,0.3);
-                &:not(:hover){
-                    > * {
-                        opacity: .75;
-                    }
-                }
+            &.closed{
+                background: linear-gradient(180deg, rgb(215, 215, 215) 8%, rgb(239, 239, 239) 29%, rgba(255,255,255,1) 75%);
+                box-shadow: 0 0 1px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.25);
+            }
+            &.delayed{
+                background: linear-gradient(180deg, rgb(243, 227, 188) 8%, rgb(246, 236, 213) 29%, rgba(255,255,255,1) 75%);
+                box-shadow: 0 0 1px rgba(252, 161, 32,.5),0 1px 2px rgba(252, 161, 32,.5);
             }
             &:hover #{$prefix}-btn, #{$prefix}-btn.dropdown.show{
                 opacity: 1;
@@ -172,6 +170,10 @@ $prefix: '.board';
             }
             &:hover{
                 background-color: rgba(255, 255, 255, 0.65);
+                #{$prefix}-badge{
+                    background-color: white !important;
+                    box-shadow: 0 1px 1px rgba(0,0,0,.1), 0 0 1px rgba(0,0,0,.1)
+                }
             }
             &.collapsed{
                 .content, .footer{
@@ -211,11 +213,8 @@ $prefix: '.board';
         padding: 0 8px 8px;
     }
     &-btn {
-        background-clip: padding-box;
-        background-color: var(--primary-15);
         color: var(--secondary-85);
-        background-origin: initial;
-        border-radius: 8px;
+        border-radius: 6px;
         height: 32px;
         display: -webkit-flex;
         display: flex;
@@ -354,16 +353,16 @@ $prefix: '.board';
         border-radius: 20px;
         color: #fff;
         display: inline-flex;
+        align-items: center;
         padding: 1px 8px 2px;
         font-size: 10px;
         line-height: 22px;
         gap: 6px;
-        margin-right: auto;
         i{
-            font-size: 16px;
-            line-height: 20px;
-            height: 20px;
-            width: 20px;
+            font-size: 13px;
+            line-height: 13px;
+            height: 13px;
+            width: 13px;
         }
     }
 }

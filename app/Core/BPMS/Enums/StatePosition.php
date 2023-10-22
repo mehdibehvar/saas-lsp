@@ -57,9 +57,9 @@ enum StatePosition: string
         return match ($this) {
             self::Start => 'start',
             self::Middle => 'middle',
-            self::FinalSuccess => 'final-success',
-            self::FinalFailed => 'final-failed',
-            self::FinalClosed => 'final-closed',
+            self::FinalSuccess => 'success',
+            self::FinalFailed => 'failed',
+            self::FinalClosed => 'closed',
         };
     }
 
