@@ -30,7 +30,7 @@ class ChapterEnrollmentController extends Controller
             ->get();
 
         $chapterEnrollments->each(function ($chapterEnrollment){
-            $chapterEnrollment->first_item = $this->productItemNavigationService->firstItemOfChapter($chapterEnrollment->entity);
+            $chapterEnrollment->first_item = $this->productItemNavigationService->firstCourseOfChapter($chapterEnrollment->entity);
         });
 
         return JsonResponse::success('', ChapterEnrollmentResourceCollection::collection($chapterEnrollments));
