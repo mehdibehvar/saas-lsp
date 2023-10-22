@@ -770,6 +770,92 @@ if (!function_exists('FAKER')) {
                 "خیلی خلاصه توضیح داده شد",
                 "لطفا تایم جلسات رو کوتاه تر کنید",
             ],
+            "country" => [
+                [
+                    'name_fa' => 'ایران',
+                    'name_en' => 'iran',
+                    'flag' => 'ir.svg'
+                ],
+                [
+                    'name_fa' => 'جمهوری چک',
+                    'name_en' => 'czech republic',
+                    'flag' => 'cz.svg'
+                ],
+                [
+                    'name_fa' => 'برزیل',
+                    'name_en' => 'brazil',
+                    'flag' => 'br.svg'
+                ],
+                [
+                    'name_fa' => 'استرالیا',
+                    'name_en' => 'australia',
+                    'flag' => 'au.svg'
+                ],
+                [
+                    'name_fa' => 'آلبانی',
+                    'name_en' => 'albania',
+                    'flag' => 'al.svg'
+                ],
+                [
+                    'name_fa' => 'چین',
+                    'name_en' => 'china',
+                    'flag' => 'cn.svg'
+                ],
+                [
+                    'name_fa' => 'سوئیس',
+                    'name_en' => 'cwitzerland',
+                    'flag' => 'ch.svg'
+                ],
+                [
+                    'name_fa' => 'افغانستان',
+                    'name_en' => 'afghanistan',
+                    'flag' => 'af.svg'
+                ],
+            ],
+            "browser" => [
+                [
+                    'name_fa' => 'فایرفاکس',
+                    'name_en' => 'firefox',
+                    'flag' => 'firefox.svg'
+                ],
+                [
+                    'name_fa' => 'گوگل کروم',
+                    'name_en' => 'google chrome',
+                    'flag' => 'google-chrome.svg'
+                ],
+                [
+                    'name_fa' => 'سافاری',
+                    'name_en' => 'safari',
+                    'flag' => 'safari.svg'
+                ],
+                [
+                    'name_fa' => 'اپرا',
+                    'name_en' => 'opera',
+                    'flag' => 'opera.svg'
+                ],
+            ],
+            "device" => [
+                [
+                    'name_fa' => 'موبایل',
+                    'name_en' => 'mobile',
+                    'flag' => 'mobile.svg'
+                ],
+                [
+                    'name_fa' => 'تبلت',
+                    'name_en' => 'tablet',
+                    'flag' => 'tablet.svg'
+                ],
+                [
+                    'name_fa' => 'لپ‌تاپ',
+                    'name_en' => 'laptop',
+                    'flag' => 'laptop.svg'
+                ],
+                [
+                    'name_fa' => 'کامپیوتر',
+                    'name_en' => 'computer',
+                    'flag' => 'computer.svg'
+                ],
+            ],
         ];
 
         return $array[$random][array_rand($array[$random], 1)];

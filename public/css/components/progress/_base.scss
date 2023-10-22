@@ -65,6 +65,18 @@
         }
     }
 
+    &.xs {
+        height: 4px;
+        border-radius: 2px;
+
+        > * {
+            border-radius: 0 2px 2px 0;
+            font-size: 4px;
+            line-height: 4px;
+            font-weight: 500;
+        }
+    }
+
     &-circle {
         width: 64px;
         flex-shrink: 0;
