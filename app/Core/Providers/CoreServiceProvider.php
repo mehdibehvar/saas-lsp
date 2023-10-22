@@ -95,7 +95,7 @@ class CoreServiceProvider extends ServiceProvider
             'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',
             'Persona/Database/Migrations',
-            'Shortlink/Database/Migrations',
+            'ShortLink/Database/Migrations',
             'Term/Database/Migrations',
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',

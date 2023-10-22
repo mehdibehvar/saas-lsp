@@ -20,7 +20,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         $routes = [
             'General/Routes/web.php',
             'Persona/Routes/persona.php',
-            'Shortlink/Routes/shortlink.php',
+            'ShortLink/Routes/shortlink.php',
             'User/Routes/user.php',
             'Access/Routes/role.php',
             'Term/Routes/term.php',

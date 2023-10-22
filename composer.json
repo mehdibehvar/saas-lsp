@@ -33,6 +33,7 @@
         "predis/predis": "^2.0",
         "sentry/sentry-laravel": "^3.4",
         "shetabit/payment": "^5.2",
+        "tousanco/laravel-zaya": "^1.1",
         "whichbrowser/parser": "^2.1"
     },
     "require-dev": {
