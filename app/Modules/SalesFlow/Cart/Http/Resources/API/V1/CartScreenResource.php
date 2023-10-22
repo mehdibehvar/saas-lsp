@@ -71,6 +71,7 @@ class CartScreenResource extends JsonResource
                 'items_count' => $item->entity->items_count,
             ],
             'shop_products' => [
+                'id'=> $item->entity->id,
                 'category_id' => $item->entity->category_id,
                 'brand_id' => $item->entity->brand_id,
                 'title_fa' => $item->entity->title_fa,
@@ -99,6 +100,8 @@ class CartScreenResource extends JsonResource
             'price' => $item->variant->price,
             'price_percent' => $item->variant->price_percent,
             'inventory' => $item->variant->inventory,
+            'min_buy'=> $item->variant->min_buy,
+            'max_buy'=> $item->variant->max_buy,
             'attribute' => $item->variant->relationLoaded('attribute') && ! empty($item->variant->attribute) ?
                 new AttributeResource($item->variant->attribute) : null,
             'value' => $item->variant->relationLoaded('value') && ! empty($item->variant->value) ?

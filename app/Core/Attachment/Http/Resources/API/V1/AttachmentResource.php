@@ -17,6 +17,8 @@ class AttachmentResource extends JsonResource
         return [
             'id' => $this->id,
             'url'=> $this->url,
+            'size'=> $this->size,
+            'duration'=> $this->duration
         ];
     }
 }
