@@ -18,6 +18,7 @@ class PostRichCollector extends RichCollector
         $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category', 'is_featured', 'route', 'type', 'status']) ?? [];
         $columns = $data['custom_params'] ?? ['*'];
         $posts = (new PostFilter())
+            ->search(($data['s'] ?? null))
             ->with(($data['with'] ?? []))
             ->byCategory(($data['filters']['by_category'] ?? null))
             ->isFeatured(($data['is_featured'] ?? null))
@@ -56,11 +57,6 @@ class PostRichCollector extends RichCollector
         PostResource::collection($posts);
 
         $this->data[$postListDTO->getAs()] = $posts?->toArray() ?? [];
-    }
-
-    public function find(Request $request, PostListDTO $postListDTO)
-    {
-
     }
 
     public function categories(Request $request, array $data)
