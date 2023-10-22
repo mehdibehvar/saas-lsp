@@ -25,6 +25,8 @@ class OrderController extends Controller
         $ordersFilter = (new OrderFilter());
         $ordersFilter->byPaymentStatus($request);
         $orders = $apiDTO->filterInstance($ordersFilter);
+        $orders->orderBy('id', $request->get('order_by','desc'));
+        
         return JsonResponse::success('', OrderResource::collection($orders->get()));
     }
 
