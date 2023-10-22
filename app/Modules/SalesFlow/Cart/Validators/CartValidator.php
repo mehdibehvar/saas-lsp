@@ -14,6 +14,7 @@ class CartValidator extends EntityValidator
         'shopProductItems.coupon',
         'lmsProductItems.coupon',
         'hlmsCourseItems.coupon',
+        'shopProductItems.additive',
         'shopProductItems.variant',
         'shopProductItems.variant.attribute',
         'shopProductItems.variant.value',

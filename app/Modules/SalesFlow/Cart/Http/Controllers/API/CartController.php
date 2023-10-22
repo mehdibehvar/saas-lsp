@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\SalesFlow\Cart\Entities\Additive;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -56,6 +57,11 @@ class CartController extends Controller
 
         $cart = Cart::init($user, $request->ip());
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
+        Additive::query()->updateOrCreate([
+            'cart_item_id' => $cartItem->id,
+        ], [
+            'data' => $request->get('additive')
+        ]);
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(

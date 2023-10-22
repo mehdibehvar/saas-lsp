@@ -51,6 +51,7 @@ class CartScreenResource extends JsonResource
                     'label' => $item->coupon->label,
                 ] : null,
                 'variant' => $this->getVariantData($item),
+                'additive' => $item->relationLoaded('additive') ? $item->additive?->data : []
             ];
         });
     }

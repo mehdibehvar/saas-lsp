@@ -8,6 +8,7 @@ use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
@@ -97,6 +98,11 @@ class CartItem extends Model
     public function coupon(): BelongsTo
     {
         return $this->belongsTo(Coupon::class, 'coupon_id');
+    }
+
+    public function additive(): HasOne
+    {
+        return $this->hasOne(Additive::class);
     }
 
     public function calculateFinalPrice(): float|int
