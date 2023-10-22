@@ -28,6 +28,23 @@ class OrderController extends Controller
         return JsonResponse::success('', OrderResource::collection($orders->get()));
     }
 
+    public function find(Request $request, $id)
+    {
+        $apiDTO = APIDTO::fromRequest($request);
+
+        $orderFilter = new OrderFilter();
+        $order = $orderFilter
+            ->with($apiDTO->getWith())
+            ->cloneQuery()
+            ->orWhere('id', $id)
+            ->first();
+
+        if (is_null($order)) {
+            return JsonResponse::notFound('');
+        }
+
+        return JsonResponse::success('', OrderResource::make($order));
+    }
 
     public function create(Request $request)
     {
@@ -48,5 +65,7 @@ class OrderController extends Controller
 
         return JsonResponse::success('سفارش با موفقیت ذخیره شد.');
     }
+
+
 
 }

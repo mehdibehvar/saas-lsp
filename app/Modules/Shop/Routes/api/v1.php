@@ -22,4 +22,5 @@ Route::prefix('shop/order')
     ->group(callback: function () {
         Route::get('list', [OrderController::class, 'list']);
         Route::post('create', [OrderController::class, 'create']);
+        Route::get('{id}', [OrderController::class, 'find']);
     });

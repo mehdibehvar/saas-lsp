@@ -5,6 +5,8 @@ namespace App\Modules\Shop\Http\Resources\Api\V1;
 use App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute;
 use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Resources\Api\V1\UserResource;
+use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use Illuminate\Http\Request;
@@ -35,6 +37,8 @@ class OrderResource extends JsonResource
                 'value'=> $this->payment_status->toPersian(),
             ],
             'payload'=> $this->payload,
+            'cart'=> CartScreenResource::make($this->whenLoaded('cart')),
+            'user'=> UserResource::make($this->whenLoaded('user'))
         ];
     }
 
