@@ -6,6 +6,7 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
+use App\Modules\CMS\DTOs\PostListDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
@@ -30,18 +31,9 @@ class PostController extends Controller
 
     public function list(Request $request)
     {
-        $apiDTO = APIDTO::fromRequest($request);
+        $this->postRichCollector->list($request, PostListDTO::fromRequest($request->all()));
 
-        $postsFilter = (new PostFilter());
-        $postsFilter->customOrderBy($request->get('order_by'));
-        $posts = $apiDTO->filterInstance($postsFilter);
-
-        $posts = $posts->where('status', PostStatus::Published)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
-
-        PostResource::collection($posts);
-
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return JsonResponse::success('', $this->postRichCollector->result('list'));
     }
 
     public function find(Request $request, $id)

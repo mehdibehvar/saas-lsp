@@ -151,6 +151,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return self::where('mobile', $mobile)->first();
     }
 
+    public static function findBySlug(string $slug): ?User
+    {
+        return self::where('slug', $slug)->first();
+    }
     public static function findByCode(string $code): ?User
     {
         return self::where('code', $code)->first();

@@ -5,6 +5,7 @@ namespace App\Modules\CMS\Services;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\Term\Http\Filters\TermFilter;
+use App\Modules\CMS\DTOs\PostListDTO;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\API\V1\PostResource;
@@ -39,22 +40,27 @@ class PostRichCollector extends RichCollector
         $this->data[($data['as'] ?? 'param')] = $posts?->toArray($request) ?? [];
     }
 
-    public function list(Request $request, array $data)
+    public function list(Request $request, PostListDTO $postListDTO)
     {
         $postsFilter = (new PostFilter());
         $posts = $postsFilter
-            ->with(($data['with'] ?? []))
-            ->filter(($data['filter'] ?? []))
-            ->queryParams(($data['params'] ?? []))
-            ->customOrderBy(($data['order_by'] ?? null))
+            ->with($postListDTO->getWith())
+            ->filter($postListDTO->getFilter())
+            ->queryParams($postListDTO->getParams())
+            ->customOrderBy($postListDTO->getOrderBy())
             ->cloneQuery();
 
         $posts = $posts->where('status', PostStatus::Published)
-            ->paginate($data['per_page'] ?? config('pagination.default_per_page'), ($data['columns'] ?? ['*']));
+            ->paginate($postListDTO->getPerPage() ?? config('pagination.default_per_page'), $postListDTO->getColumns());
 
         PostResource::collection($posts);
 
-        $this->data[($data['as'] ?? 'list')] = $posts?->toArray() ?? [];
+        $this->data[$postListDTO->getAs()] = $posts?->toArray() ?? [];
+    }
+
+    public function find(Request $request, PostListDTO $postListDTO)
+    {
+
     }
 
     public function categories(Request $request, array $data)
@@ -81,6 +87,8 @@ class PostRichCollector extends RichCollector
 
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
-        return null;
+        return match ($methodName) {
+            'list' => PostListDTO::fromRequest($requestData),
+        };
     }
 }
