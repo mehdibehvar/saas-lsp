@@ -1,4 +1,4 @@
-<div class="modal lg show" id="shortlinks-modal">
+<div class="modal lg" id="shortlinks-modal">
     <div data-simplebar data-simplebar-direction='rtl' class="h-100 border-radius-base">
         <div class="card bg-secondary-5 pb-0">
             <div class="p-4">
@@ -10,7 +10,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="card shadow overflow-hidden">
-                            <div class="d-block px-0" style="max-height: 400px" data-simplebar data-simplebar-direction='rtl'>
+                            <div class="px-0 smooth-gradient" style="max-height: 400px" data-simplebar data-simplebar-direction='rtl'>
                                 <table class="header-sm hoverless">
                                     <thead>
                                     <tr>
@@ -54,7 +54,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="card shadow">
-                            <div class="px-0">
+                            <div class="px-0 smooth-gradient" style="max-height: 400px" data-simplebar data-simplebar-direction='rtl'>
                                 <table class="header-sm hoverless">
                                     <thead>
                                     <tr>
@@ -68,7 +68,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @for($i=0;$i<=2;$i++)
+                                    @for($i=0;$i<=12;$i++)
                                             <?php
                                             $country = FAKER('country');
                                             ?>
@@ -101,7 +101,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="card shadow">
-                            <div class="px-0">
+                            <div class="px-0 smooth-gradient" style="max-height: 400px" data-simplebar data-simplebar-direction='rtl'>
                                 <table class="header-sm hoverless">
                                     <thead>
                                     <tr>
@@ -115,7 +115,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @for($i=0;$i<=2;$i++)
+                                    @for($i=0;$i<=12;$i++)
                                             <?php
                                             $browser = FAKER('browser');
                                             ?>
@@ -148,7 +148,7 @@
                     </div>
                     <div class="col-lg-6">
                         <div class="card shadow">
-                            <div class="px-0">
+                            <div class="px-0 smooth-gradient" style="max-height: 400px" data-simplebar data-simplebar-direction='rtl'>
                                 <table class="header-sm hoverless">
                                     <thead>
                                     <tr>
@@ -162,7 +162,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @for($i=0;$i<=2;$i++)
+                                    @for($i=0;$i<=12;$i++)
                                             <?php
                                             $device = FAKER('device');
                                             ?>
