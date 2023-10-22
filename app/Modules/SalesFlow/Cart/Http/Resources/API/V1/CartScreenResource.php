@@ -71,7 +71,7 @@ class CartScreenResource extends JsonResource
                 'items_count' => $item->entity->items_count,
             ],
             'shop_products' => [
-                'id'=> $item->entity->id,
+                'id' => $item->entity->id,
                 'category_id' => $item->entity->category_id,
                 'brand_id' => $item->entity->brand_id,
                 'title_fa' => $item->entity->title_fa,

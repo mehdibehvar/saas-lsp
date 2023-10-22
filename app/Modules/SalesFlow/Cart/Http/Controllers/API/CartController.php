@@ -57,11 +57,13 @@ class CartController extends Controller
 
         $cart = Cart::init($user, $request->ip());
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
-        Additive::query()->updateOrCreate([
-            'cart_item_id' => $cartItem->id,
-        ], [
-            'data' => $request->get('additive')
-        ]);
+        if ($request->filled('additive')) {
+            Additive::query()->updateOrCreate([
+                'cart_item_id' => $cartItem->id,
+            ], [
+                'data' => $request->get('additive')
+            ]);
+        }
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(
