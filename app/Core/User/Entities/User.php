@@ -22,6 +22,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use App\Modules\SalesFlow\Cart\Traits\HasCart;
+use App\Modules\Shop\Entities\Order as ShopOrder;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
@@ -338,6 +339,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function bankAccounts()
     {
         return $this->hasMany(BankAccount::class);
+    }
+
+    public function shopOrders()
+    {
+        return $this->hasMany(ShopOrder::class, 'user_id');
     }
 
     public function conversations()
