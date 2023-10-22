@@ -1,10 +1,26 @@
 <div class="modal lg" id="shortlinks-modal">
     <div data-simplebar data-simplebar-direction='rtl' class="h-100 border-radius-base">
-        <div class="card bg-secondary-5 pb-0">
+        <div class="card bg-secondary-5 pb-0 gap-0 overflow-hidden">
+            <div class="list-row shadow">
+                <div class="content px-0">
+                    <i class="separator si-send-2-r"></i>
+                    <div class="list-col">
+                        <span class="title lg">{{ to_persian(rand(1,10000)) }} کلیک</span>
+                    </div>
+                    <div class="list-col flex-grow-1 align-items-end">
+                        <span class="subtitle">7li.nl/391</span>
+                        <small class="title">7learn.com/course/php-expert</small>
+                    </div>
+                </div>
+
+
+
+            </div>
             <div class="p-4">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card shadow p-4 pt-5 ps-2">
+                        <div class="card shadow p-0">
+                            <div class="header bg-transparent text-secondary fw-700 t-title py-2 border-bottom border-light">کلیک‌های ۳۰ روز اخیر</div>
                             <div id="chart-small"></div>
                         </div>
                     </div>
