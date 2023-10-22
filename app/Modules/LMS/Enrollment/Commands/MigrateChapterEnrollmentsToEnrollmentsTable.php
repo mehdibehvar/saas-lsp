@@ -17,6 +17,8 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
 {
+    private ProgressBar $progressBar;
+
     protected $signature = 'migrate:chapter-enrollments-to-enrollments';
 
     protected $description = 'Migrate all chapter enrollments data to enrollments table';
@@ -33,24 +35,24 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
     {
         $this->info("Started migrating chapter enrollments data\n");
         $output = new ConsoleOutput();
-        $progressBar = new ProgressBar($output);
+        $this->progressBar = new ProgressBar($output);
         $chapterEnrollmentsCount = ChapterEnrollment::count();
-        $progressBar->start($chapterEnrollmentsCount);
+        $this->progressBar->start($chapterEnrollmentsCount);
         $this->info("\n");
 
-        $this->startMigration($progressBar);
+        $this->startMigration();
 
         $this->removeAllExtraEnrollmentLogs();
 
-        $progressBar->finish();
+        $this->progressBar->finish();
 
         $this->info("\n");
         $this->info("Chapter enrollments data migrated successfully\n");
     }
 
-    public function startMigration(&$progressBar)
+    public function startMigration()
     {
-        ChapterEnrollment::query()->orderBy('id')->chunk(100, function ($chapterEnrollments) use ($progressBar) {
+        ChapterEnrollment::query()->orderBy('id')->chunk(100, function ($chapterEnrollments) {
             foreach ($chapterEnrollments as $chapterEnrollment) {
                 $itemsOfChapter = $this->getItemsOfChapter($chapterEnrollment);
 
@@ -60,7 +62,7 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
 
                 $this->updateChapterEnrollmentLog($chapterEnrollment, $enrollment, $itemsOfChapter);
 
-                $progressBar->advance();
+                $this->progressBar->advance();
             }
         });
     }
