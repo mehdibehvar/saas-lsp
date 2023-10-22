@@ -19,6 +19,16 @@ enum TaskPriority: string
         };
     }
 
+    public function color()
+    {
+        return match ($this) {
+          self::Low => 'secondary',
+          self::Medium => 'primary',
+          self::High => 'warning',
+          self::Emergency => 'danger',
+        };
+    }
+
     public function bgColor()
     {
         return match ($this) {

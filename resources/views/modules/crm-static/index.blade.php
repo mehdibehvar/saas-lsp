@@ -404,5 +404,4 @@
         });
     </script>
     @include('Script::date-picker')
-    @include('Script::simplebar')
 @endsection

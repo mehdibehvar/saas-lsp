@@ -38,8 +38,8 @@
                 let parent = $(this).closest("[data-jsc=tabs-modal]");
                 parent.find('.board-tabs-vertical .item').removeClass('active');
                 $(this).addClass('active');
-                parent.find("> * > .tab-contents > .tab-content").removeClass('active');
-                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
+                parent.find(".tab-contents > .tab-content").removeClass('active');
+                parent.find(".tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
             });
 
             $('select.user').select2({
@@ -134,6 +134,5 @@
             });
         });
     </script>
-    @include('Script::simplebar')
     <script src="{{ asset('js/pages/bpms-workflow-screen.js') }}"></script>
 @endpush
