@@ -10,8 +10,6 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -22,6 +20,8 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
     protected $signature = 'migrate:chapter-enrollments-to-enrollments';
 
     protected $description = 'Migrate all chapter enrollments data to enrollments table';
+
+    private $chapterItems;
 
     private EnrollmentLogService $enrollmentLogService;
 
@@ -40,6 +40,8 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
         $this->progressBar->start($chapterEnrollmentsCount);
         $this->info("\n");
 
+        $this->chapterItems = $this->getAllChapterItems();
+
         $this->startMigration();
 
         $this->removeAllExtraEnrollmentLogs();
@@ -54,20 +56,27 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
     {
         ChapterEnrollment::query()->orderBy('id')->chunk(100, function ($chapterEnrollments) {
             foreach ($chapterEnrollments as $chapterEnrollment) {
-                $itemsOfChapter = $this->getItemsOfChapter($chapterEnrollment);
-
-                $chapterEnrollmentConvertedData = $this->mapChapterEnrollmentDataToEnrollment($chapterEnrollment, $itemsOfChapter);
+                $chapterEnrollmentConvertedData = $this->mapChapterEnrollmentDataToEnrollment($chapterEnrollment);
 
                 $enrollment = $this->insertToEnrollmentTable($chapterEnrollmentConvertedData);
 
-                $this->updateChapterEnrollmentLog($chapterEnrollment, $enrollment, $itemsOfChapter);
+                $this->updateChapterEnrollmentLog($chapterEnrollment, $enrollment);
 
                 $this->progressBar->advance();
             }
         });
     }
 
-    private function mapChapterEnrollmentDataToEnrollment(ChapterEnrollment $chapterEnrollment, $itemsOfChapter): array
+    public function removeAllExtraEnrollmentLogs(): void
+    {
+        EnrollmentLog::query()
+            ->where(function ($query) {
+                return $query->where('enrollment_id', 0)->orWhereNull('enrollment_id');
+            })
+            ->delete();
+    }
+
+    private function mapChapterEnrollmentDataToEnrollment(ChapterEnrollment $chapterEnrollment): array
     {
         return [
             'hash' => EnrollmentHashGenerator::generate(),
@@ -106,8 +115,10 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
         ], $data);
     }
 
-    private function updateChapterEnrollmentLog(ChapterEnrollment $chapterEnrollment, Enrollment $enrollment, Collection $itemsOfChapter): void
+    private function updateChapterEnrollmentLog(ChapterEnrollment $chapterEnrollment, Enrollment $enrollment): void
     {
+        $itemsOfChapter = $this->chapterItems[$chapterEnrollment->chapter_id];
+
         foreach ($itemsOfChapter as $item) {
             EnrollmentLog::query()
                 ->where('user_id', $chapterEnrollment->user_id)
@@ -123,21 +134,22 @@ class MigrateChapterEnrollmentsToEnrollmentsTable extends Command
         }
     }
 
-    private function getItemsOfChapter(ChapterEnrollment $chapterEnrollment): Collection
+    private function getAllChapterItems(): array
     {
-        return ProductItem::query()
-            ->where('parent_id', $chapterEnrollment->chapter_id)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->get();
-    }
+        $chapterItems = [];
 
-    public function removeAllExtraEnrollmentLogs(): void
-    {
-        EnrollmentLog::query()
-            ->where(function ($query) {
-                return $query->where('enrollment_id', 0)->orWhereNull('enrollment_id');
-            })
-            ->delete();
+        ChapterEnrollment::query()
+            ->select(['chapter_id'])
+            ->groupBy('chapter_id')
+            ->pluck('chapter_id')
+            ->each(function ($chapterId) use (&$chapterItems) {
+                $chapterItems[$chapterId] = ProductItem::query()
+                    ->where('parent_id', $chapterId)
+                    ->whereNotNull('published_at')
+                    ->orderBy('order')
+                    ->get();
+            });
+
+        return $chapterItems;
     }
 }

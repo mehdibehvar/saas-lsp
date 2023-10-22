@@ -7,6 +7,7 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -321,8 +322,8 @@ class Product extends Model
 
     public function assignTo(User $user): int
     {
-        $existedEnrollment = Enrollment::exists($user->id, $this->id);
-        if ($existedEnrollment) {
+        $userProductService = new UserProductService();
+        if ($userProductService->getEnrollment($this, $user)) {
             return $this->id;
         }
         Enrollment::free($this, $user, true)->save();

@@ -18,10 +18,17 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function logs(Request $request, Enrollment $enrollment)
     {
         $productItemLockService = new ProductItemLockService();
@@ -84,10 +91,10 @@ class EnrollmentLogController extends Controller
         if (is_null($productItem)) {
             return JsonResponse::unprocessableEntity('سرفصل پیدا نشد');
         }
-
+        $user = User::find($request->get('user_id'));
         if (
-            !Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)
-            && !Enrollment::findChapterEnrollmentByUserAndProductItem((int)$request->get('user_id'), $productItem->id)
+            ! $this->userProductService->getEnrollment($productItem->product, $user)
+            && !$this->userProductService->getEnrollment($productItem, $user)
         ) {
             return JsonResponse::unprocessableEntity('کاربر این دوره را ندارد');
         }
@@ -116,10 +123,10 @@ class EnrollmentLogController extends Controller
             return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
         }
         $productItem = ProductItem::find($productItemId);
-        $chapterId = $productItem->type == ProductItemType::Chapter ? $productItem->id : $productItem->parent_id;
+
         try {
-            if (!Enrollment::exists(UserService::userId(), $chapterId, (new ProductItem())->getMorphClass())) {
-                if (!Enrollment::exists(UserService::userId(), $enrollment->entity->id, 'lms_products')) {
+            if (!$this->userProductService->getEnrollment($productItem, UserService::user())) {
+                if (!$this->userProductService->getEnrollment($enrollment->entity, UserService::user())) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
             }

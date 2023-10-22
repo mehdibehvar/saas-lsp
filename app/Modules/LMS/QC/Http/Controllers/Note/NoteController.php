@@ -8,6 +8,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\LMS\QC\Exceptions\Business\NoteApplicationException;
 use App\Modules\LMS\QC\Validators\Note\CreateNoteValidator;
@@ -16,6 +17,13 @@ use Illuminate\Routing\Controller;
 
 class NoteController extends Controller
 {
+    private UserProductService $userProductService;
+
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function add(Request $request)
     {
         $createNoteValidator = CreateNoteValidator::validateOrFail($request->all());
@@ -26,7 +34,7 @@ class NoteController extends Controller
                 throw ProductApplicationException::couldNotFindProduct();
             }
 
-            if (!Enrollment::exists(UserService::userId(), $product->id)) {
+            if (!$this->userProductService->getEnrollment($product, UserService::user())) {
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
@@ -51,8 +59,8 @@ class NoteController extends Controller
             if (!$note) {
                 throw NoteApplicationException::noteDoesNotBelongToUser();
             }
-
-            if (!Enrollment::exists(UserService::userId(), $note->product->id)) {
+            $userProductService = new UserProductService();
+            if (!$userProductService->getEnrollment($note->product, UserService::user())) {
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 

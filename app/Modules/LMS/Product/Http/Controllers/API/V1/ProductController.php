@@ -21,6 +21,7 @@ use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
+use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
@@ -34,11 +35,13 @@ class ProductController extends Controller
     private array $terms = [];
     private ProductRichCollector $productRichCollector;
     private ProductItemLockService $productItemLockService;
+    private UserProductService $userProductService;
 
     public function __construct()
     {
         $this->productRichCollector = new ProductRichCollector();
         $this->productItemLockService = new ProductItemLockService();
+        $this->userProductService = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -220,7 +223,7 @@ class ProductController extends Controller
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        if (Enrollment::findChapterEnrollmentByUserAndProductItem(UserService::userId(), $chapter->id)) {
+        if ($this->userProductService->getEnrollment($chapter, UserService::user())) {
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 

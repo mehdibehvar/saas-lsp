@@ -21,12 +21,15 @@ class ChapterEnrollmentResourceCollection extends JsonResource
             'payload' => $this->entity->payload,
             'order' => $this->entity->order,
             'creator_id' => $this->entity->creator_id,
-            'published_at' => $this->entity->published_at,
+            'publish'=> [
+                'status' => !is_null($this->entity->published_at),
+                'date' => $this->entity->published_at,
+                'date_fa' => verta($this->entity->published_at)->format('Y-m-d'),
+            ],
             'scheduled_for' => $this->entity->scheduled_for,
             'deleted_at' => $this->entity->deleted_at,
             'created_at' => $this->entity->created_at,
             'updated_at' => $this->entity->updated_at,
-            'is_published' => !is_null($this->entity->published_at),
             'product' => $this->entity->product,
             'first_item' => $this->first_item,
         ];

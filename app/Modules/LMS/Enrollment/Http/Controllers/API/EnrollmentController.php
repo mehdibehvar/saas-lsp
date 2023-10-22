@@ -15,15 +15,18 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
     private EnrollmentRichCollector $enrollmentRichCollector;
+    private UserProductService $userProductService;
 
     public function __construct()
     {
         $this->enrollmentRichCollector = new EnrollmentRichCollector();
+        $this->userProductService = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -94,7 +97,7 @@ class EnrollmentController extends Controller
 
     public function accessToItem(Request $request, ProductItem $productItem)
     {
-        $chapterEnrollment = Enrollment::findChapterEnrollmentByUserAndProductItem(UserService::userId(), $productItem->parent_id);
+        $chapterEnrollment = $this->userProductService->getEnrollment($productItem, UserService::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,

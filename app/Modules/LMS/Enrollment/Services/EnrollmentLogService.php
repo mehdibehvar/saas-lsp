@@ -12,10 +12,17 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Carbon\Carbon;
 
 class EnrollmentLogService
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
         $enrollment = $this->getUserEnrollment($enrollmentLogDTO);
@@ -160,17 +167,12 @@ class EnrollmentLogService
 
     private function getUserEnrollment(EnrollmentLogDTO $enrollmentLogDTO): ?Enrollment
     {
-        $enrollment = Enrollment::findByUserAndProduct($enrollmentLogDTO->getUser()->id, $enrollmentLogDTO->getProduct()->id);
+        $enrollment = $this->userProductService->getEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
         if ($enrollment) {
             return $enrollment;
         }
-        $chapterId = $enrollmentLogDTO->getProductItem()->type == ProductItemType::Chapter
-            ? $enrollmentLogDTO->getProductItem()->id
-            : $enrollmentLogDTO->getProductItem()->parent_id;
 
-        $chapterEnrollment = Enrollment::findChapterEnrollmentByUserAndProductItem($enrollmentLogDTO->getUser()->id, $chapterId);
-
-        return $chapterEnrollment;
+        return $this->userProductService->getEnrollment($enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
     }
 
     private function updateEnrollmentProgressPercent(Enrollment $enrollment): void
