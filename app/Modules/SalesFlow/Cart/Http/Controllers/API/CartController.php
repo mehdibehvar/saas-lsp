@@ -32,7 +32,7 @@ class CartController extends Controller
             ->where('user_id', '=', UserService::userId())
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING, CartStatus::FAILED])
             ->with($cartValidator->getWith())
-            ->first();
+            ->firstOrFail();
 
         $data = (new CartScreenResource($cart));
 
