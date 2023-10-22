@@ -14,7 +14,7 @@ return new class extends Migration {
     public function up()
     {
         Schema::table('shop_orders', function (Blueprint $table) {
-            $table->enum('payment_status', array_column(OrderPaymentStatus::cases(), 'value'))->default(OrderPaymentStatus::Failed->value)->after('address');
+            $table->tinyInteger('payment_status')->default(OrderPaymentStatus::Failed->value)->after('address');
         });
     }
 

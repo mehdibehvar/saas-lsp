@@ -5,13 +5,13 @@ namespace App\Modules\Shop\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
-enum OrderPaymentStatus: string
+enum OrderPaymentStatus: int
 {
     use EnumHasPersianListTrait;
 
-    case Failed = 'failed';
-    case Pending = 'pending';
-    case Succeeded = 'succeeded';
+    case Failed = 0;
+    case Pending = 1;
+    case Succeeded = 2;
 
     public function toPersian()
     {
@@ -19,6 +19,15 @@ enum OrderPaymentStatus: string
             self::Failed => 'ناموفق',
             self::Pending => 'انتظار',
             self::Succeeded => 'موفق',
+        };
+    }
+
+    public function toEnglish()
+    {
+        return match ($this) {
+            self::Failed => 'failed',
+            self::Pending => 'pending',
+            self::Succeeded => 'succeeded',
         };
     }
 
