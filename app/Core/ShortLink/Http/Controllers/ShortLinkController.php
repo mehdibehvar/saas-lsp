@@ -11,7 +11,6 @@ use App\Core\ShortLink\Utilities\ShortLinkUtilities;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Facades\Link;
 use App\Core\ShortLink\Http\Filters\ShortLinkFilter;
 use App\Core\ShortLink\Validator\ShortLinkValidator;
 use Illuminate\Http\Request;
@@ -50,7 +49,7 @@ class ShortLinkController
             }
 
         } catch (ShortenerExceptions $e) {
-            return JsonResponse::error('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+            return JsonResponse::error($e->getMessage());
         }
 
         return JsonResponse::success('لینک شما با موفقیت کوتاه شد.');
@@ -61,7 +60,7 @@ class ShortLinkController
         try {
             $shortener->delete($shortLink);
         } catch (ShortenerExceptions $e) {
-            return JsonResponse::error('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+            return JsonResponse::error($e->getMessage());
         }
 
         return JsonResponse::success('لینک شما با موفقیت حذف شد.');

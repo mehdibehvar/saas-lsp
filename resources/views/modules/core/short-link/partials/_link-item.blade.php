@@ -4,15 +4,17 @@
             <div class="list-col lg m-0">
                 <div class="title">
                     <div class="d-flex flex-column align-items-start">
-                        <div>{{ $shortLink->short_url }}</div>
+                        <div>
+                            <i class="si-copy-r ms-auto cursor-pointer fs-18" data-tooltip="کپی لینک کوتاه"
+                               data-jsc="copy" data-value="{{ $shortLink->short_url }}"></i>
+                            {{ $shortLink->short_url }}
+                        </div>
                         <div class="subtitle fs-12">
                             <i class="si-copy-r ms-auto cursor-pointer fs-15" data-tooltip="کپی لینک"
                                data-jsc="copy" data-value="{{ $shortLink->url }}"></i>
                             {{ $shortLink->url }}
                         </div>
                     </div>
-                    <i class="si-copy-r ms-auto cursor-pointer fs-18" data-tooltip="کپی لینک کوتاه"
-                       data-jsc="copy" data-value="{{ $shortLink->short_url }}"></i>
                 </div>
             </div>
         </div>

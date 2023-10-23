@@ -24,7 +24,9 @@ class LinkShortenerManager
     {
         $response = $this->shortener->create($linkData);
         if ($response['status'] != 200) {
-            throw ShortenerExceptions::connectionFailed();
+            throw ShortenerExceptions::customErrorMessage(
+                collect(reset($response['message']))->first()
+            );
         }
 
         return $response['data'];
@@ -37,7 +39,9 @@ class LinkShortenerManager
     {
         $response = $this->shortener->update($linkId, $linkData);
         if ($response['status'] != 200) {
-            throw ShortenerExceptions::connectionFailed();
+            throw ShortenerExceptions::customErrorMessage(
+                collect(reset($response['message']))->first()
+            );
         }
 
         return $response['data'];
@@ -54,7 +58,9 @@ class LinkShortenerManager
         }
 
         if ($response['status'] != 200) {
-            throw ShortenerExceptions::connectionFailed();
+            throw ShortenerExceptions::customErrorMessage(
+                collect(reset($response['message']))->first()
+            );
         }
 
         return true;
@@ -66,8 +72,10 @@ class LinkShortenerManager
     public function domains(array $params = []): array
     {
         $response = $this->shortener->domains($params);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
+        if (isset($response['status']) && $response['status'] != 200) {
+            throw ShortenerExceptions::customErrorMessage(
+                collect(reset($response['message']))->first()
+            );
         }
 
         return $response;

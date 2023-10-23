@@ -8,7 +8,7 @@
     <div class="col-12">
         <div class="row">
             <div class="col-4">
-                <select name="domain" class="ltr" data-placeholder="Domain">
+                <select name="domain" class="ltr" data-placeholder="Domain" {{ isset($shortLink) ? 'disabled' : '' }}>
                     @isset($shortLink)
                         <option selected value="{{ $shortLink->domain_id }}">{{ $shortLink->shortUrlHost() }}</option>
                     @else

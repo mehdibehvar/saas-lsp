@@ -9,6 +9,11 @@ class ShortenerExceptions extends TechnicalException
     public const CONNECTION_FAILED = 'ارتباط با سرویس کوتاه کننده برقرار نشد!';
     public const NOT_FOUND = 'لینک کوتاه یافت نشد!';
 
+    public static function customErrorMessage(string $message)
+    {
+        return new self($message);
+    }
+
     public static function connectionFailed()
     {
         return new self(self::CONNECTION_FAILED);
