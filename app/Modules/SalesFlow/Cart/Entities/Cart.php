@@ -10,6 +10,7 @@ use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Jenssegers\Agent\Agent;
 
 /**
  * @property-read int $id
@@ -68,7 +68,7 @@ class Cart extends Model
             $cart->user_id = $user->id;
             $cart->ip = $ip;
             $cart->status = CartStatus::DRAFT;
-            $cart->source_device = (new Agent())->isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
+            $cart->source_device = RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
             $cart->save();
         }
 

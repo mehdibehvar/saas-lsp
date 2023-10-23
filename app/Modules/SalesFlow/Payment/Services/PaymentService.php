@@ -14,9 +14,9 @@ use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Jenssegers\Agent\Agent;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
 use Shetabit\Multipay\Exceptions\PurchaseFailedException;
 use Shetabit\Multipay\Invoice;
@@ -216,7 +216,7 @@ class PaymentService
         ], [
             'ip' => $ip,
             'redirect_url' => $redirectUrl,
-            'source_device' => (new Agent())->isMobile() ? PaymentSourceDevice::APP : PaymentSourceDevice::WEB
+            'source_device' => RequestUserAgent::isMobile() ? PaymentSourceDevice::APP : PaymentSourceDevice::WEB
         ]);
     }
 
