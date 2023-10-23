@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Services;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Collection;
@@ -48,6 +49,7 @@ class UserProductService
     public function userChapters(User $user): ?Collection
     {
         return Enrollment::query()
+            ->where('type', EnrollmentType::Chapter)
             ->where('user_id', $user->id)
             ->where('entity_type', (new ProductItem())->getMorphClass())
             ->whereNull('refunded_at')
