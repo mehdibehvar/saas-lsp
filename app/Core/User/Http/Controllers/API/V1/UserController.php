@@ -15,6 +15,7 @@ use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
+use App\Core\User\Services\UserSlugService;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Core\User\Validators\API\UploadProfileImageValidator;
@@ -34,10 +35,12 @@ use InvalidArgumentException;
 class UserController extends Controller
 {
     private UserRichCollector $userRichCollector;
+    private UserSlugService $userSlugService;
 
     public function __construct()
     {
         $this->userRichCollector = new UserRichCollector();
+        $this->userSlugService = new UserSlugService();
     }
 
     public function rich(Request $request)
@@ -125,8 +128,8 @@ class UserController extends Controller
         }
 
         try {
-            $user = $request->user();
-
+            $user = UserService::user();
+            $currentDisplayName = $user->display_name;
             $updatedUser = $user->update([
                 'real_name' => $updateUserValidator->get('real_name'),
                 'display_name' => $updateUserValidator->get('display_name'),
@@ -134,6 +137,12 @@ class UserController extends Controller
                 'gender' => $updateUserValidator->get('gender'),
                 'birth_date' => $updateUserValidator->get('birth_date'),
             ]);
+
+            if(!$user->email && ($user->display_name != $currentDisplayName)){
+                $user->update([
+                    'slug' => $this->userSlugService->makeSlug($user),
+                ]);
+            }
 
             $user->updateDescription($updateUserValidator->get('description'))->save();
 
