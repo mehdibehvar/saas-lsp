@@ -2,6 +2,8 @@
 
 namespace App\Core\User\Services;
 
+use App\Core\General\Utilities\StringConversion;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Str;
 
@@ -10,7 +12,7 @@ class UserSlugService
     private int $defaultRandomNumberFrom = 100;
     private int $defaultRandomNumberTo = 1000;
 
-    public function makeSlug(User $user): string
+    public function make(User $user): string
     {
         if (!empty(trim($user->email))) {
             $slug = $this->extractFromEmail($user->email);
@@ -57,17 +59,17 @@ class UserSlugService
             $email = substr($email, 0, strpos($email, '@'));
         }
 
-        return preg_replace('/[^a-zA-Z0-9]/', '', $email);
+        return preg_replace('/[^a-zA-Z0-9]/', '', strtolower($email));
     }
 
     private function extractFromName(string $name): string
     {
-        return sprintf("%s-%s", preg_replace('/\s+/', '', persian_to_english($name)), $this->generateRandomNumber());
+        return sprintf("%s-%s", preg_replace('/\s+/', '', StringConversion::persianToEnglish($name)), $this->generateRandomNumber());
     }
 
     private function makeRandomSlug(User $user): string
     {
-        return sprintf("%s%s-%s", strtolower(random_string()), substr($user->mobile, -4), $this->generateRandomNumber());
+        return sprintf("%s%s-%s", strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
     }
 
     private function generateRandomNumber(): int

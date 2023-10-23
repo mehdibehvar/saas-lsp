@@ -9,6 +9,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
+use App\Core\User\Services\UserSlugService;
 use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
@@ -123,6 +124,15 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     protected static function newFactory()
     {
         return UserFactory::new();
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+        $userSlugService = app(UserSlugService::class);
+        static::creating(function ($model) use ($userSlugService) {
+            $model->slug = $userSlugService->make($model);
+        });
     }
 
     public static function new(array $data): self

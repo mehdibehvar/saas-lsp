@@ -42,9 +42,6 @@ class OtpProvider extends AuthProvider
         $isRegistered = !$user;
         if ($isRegistered) {
             $user = User::new($data);
-            $user->update([
-                'slug' => $this->userSlugService->makeSlug($user),
-            ]);
         }
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));

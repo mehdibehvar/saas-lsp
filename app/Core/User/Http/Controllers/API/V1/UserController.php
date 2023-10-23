@@ -34,13 +34,8 @@ use InvalidArgumentException;
 
 class UserController extends Controller
 {
-    private UserRichCollector $userRichCollector;
-    private UserSlugService $userSlugService;
-
-    public function __construct()
+    public function __construct(private UserSlugService $userSlugService, private UserRichCollector $userRichCollector)
     {
-        $this->userRichCollector = new UserRichCollector();
-        $this->userSlugService = new UserSlugService();
     }
 
     public function rich(Request $request)
@@ -138,9 +133,9 @@ class UserController extends Controller
                 'birth_date' => $updateUserValidator->get('birth_date'),
             ]);
 
-            if(!$user->email && ($user->display_name != $currentDisplayName)){
+            if (!$user->email && ($user->display_name != $currentDisplayName)) {
                 $user->update([
-                    'slug' => $this->userSlugService->makeSlug($user),
+                    'slug' => $this->userSlugService->make($user),
                 ]);
             }
 

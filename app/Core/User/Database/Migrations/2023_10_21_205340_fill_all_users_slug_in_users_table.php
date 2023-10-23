@@ -23,7 +23,7 @@ return new class extends Migration {
             ->chunk(1000, function ($users) use ($userSlugService) {
                 foreach ($users as $user) {
                     $user->update([
-                        'slug' => $userSlugService->makeSlug($user),
+                        'slug' => $userSlugService->make($user),
                     ]);
                 }
             });
