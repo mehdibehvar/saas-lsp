@@ -19615,13 +19615,13 @@ video {
   }
 }
 @media (min-width: 992px) {
-  .dash-base.sidebar-expanded .dash-sidebar {
+  .dash-base.sidebar-expanded:not(.default-expanded) .dash-sidebar, .dash-base.default-expanded:not(.sidebar-expanded) .dash-sidebar {
     width: 0 !important;
     padding-right: 0;
     padding-left: 1px;
     opacity: 0;
   }
-  .dash-base.sidebar-expanded .dash-sidebar .accordion {
+  .dash-base.sidebar-expanded:not(.default-expanded) .dash-sidebar .accordion, .dash-base.default-expanded:not(.sidebar-expanded) .dash-sidebar .accordion {
     width: 0;
   }
 }
