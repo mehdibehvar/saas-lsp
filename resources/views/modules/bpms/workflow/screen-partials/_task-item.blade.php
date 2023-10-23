@@ -1,9 +1,11 @@
-<div class="board-list-card task-item {{ $task->state->position->getClass() }}" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+<div class="board-list-card task-item {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getClass() }}"
+     data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
-                 src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="{{ $task->username }}">
+                 src="{{ $task?->user?->avatar_url ? $task->user->avatar_url : asset('img/gravatar.jpeg') }}"
+                 alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
             @endif
@@ -13,12 +15,13 @@
             <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
         </div>
     </div>
-    @if(isset($search))
+    @if(isset($isSearchResult))
         <div class="header mt-2 gap-2">
-            <div class="board-badge bg-primary">پیگیری فروش</div>
-            <div class="board-badge bg-secondary-70">سبد رها شده</div>
+            <div class="board-badge {{ $task->workflow->is_default ? 'bg-primary' : 'bg-secondary-70' }} ">
+                {{ $task->workflow->name_fa }}
+            </div>
         </div>
-        @endif
+    @endif
 
     <div class="content">
         <p class="paragraph">{!! $task->description ?? '' !!}</p>
@@ -30,11 +33,6 @@
             <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
                 {{ $task->priority->toPersian() }}
             </small>
-            @if($withStateBadge)
-                <small class="board-badge {{ $task->state->position->bgColor() }}">
-                    {{ $task->state->name_fa }}
-                </small>
-            @endif
         </div>
     </div>
     <small class="footer subtitle sm">
@@ -43,7 +41,7 @@
             <span>{{ $task->owner->display_name }}</span>
         @endif
         <div class="subtitle sm me-auto">
-            <span class="{{ $task->next_followup_date && $task->next_followup_date < now() ? 'text-danger' : '' }}">
+            <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}">
                 {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
             </span>
         </div>

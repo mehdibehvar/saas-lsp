@@ -157,6 +157,11 @@ class Task extends Model
         return $followup;
     }
 
+    public function isDelayed(): bool
+    {
+        return $this->next_followup_date && $this->next_followup_date < now();
+    }
+
     public function getUsernameAttribute()
     {
         return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
