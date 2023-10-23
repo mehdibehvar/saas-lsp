@@ -10,6 +10,7 @@ use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -59,7 +60,7 @@ class CommentController extends Controller
                 'parent_id' => $createCommentValidator->get('parent_id'),
             ]);
 
-            event(new CommentCreated($comment));
+            event(new CommentCreated($comment, UserService::user()));
             event(new RateIsGiven($comment));
         } catch (\Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());

@@ -5,18 +5,13 @@ namespace App\Core\Term\Events;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
-use Illuminate\Queue\SerializesModels;
 
 class TermDeleted extends BaseBusinessEvent
 {
-    use SerializesModels, TermCustomVariables;
+    use TermCustomVariables;
 
-    public User $creator;
-
-    public function __construct(public Term $term, User $creator = null)
+    public function __construct(public Term $term, public User $user)
     {
-        $this->creator = $creator ?? UserService::user();
     }
 
     public static function toPersian(): string

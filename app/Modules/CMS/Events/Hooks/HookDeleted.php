@@ -4,19 +4,14 @@ namespace App\Modules\CMS\Events\Hooks;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook;
-use Illuminate\Queue\SerializesModels;
 
 class HookDeleted extends BaseBusinessEvent
 {
-    use SerializesModels, HookCustomVariables;
+    use HookCustomVariables;
 
-    public User $creator;
-
-    public function __construct(public Hook $hook, User $creator = null)
+    public function __construct(public Hook $hook, public User $user)
     {
-        $this->creator = $creator ?? UserService::user();
     }
 
     public static function toPersian(): string

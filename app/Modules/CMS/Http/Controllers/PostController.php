@@ -129,7 +129,7 @@ class PostController extends Controller
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
 
-        event(new PostCreated($post, UserService::find($post->author_id)));
+        event(new PostCreated($post, UserService::find($post->author_id), UserService::user()));
 
         return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.post.edit', $post->id)
@@ -189,7 +189,7 @@ class PostController extends Controller
         $published_at = $post->published_at;
         if ($post->status->value != PostStatus::Published->value and $request->get('status') == PostStatus::Published->value) {
             $published_at = now();
-            event(new PostPublished($post));
+            event(new PostPublished($post, UserService::user()));
         }
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
             $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
@@ -212,7 +212,7 @@ class PostController extends Controller
             $post->terms()->sync($this->terms);
         }
 
-        event(new PostUpdated($post));
+        event(new PostUpdated($post, UserService::user()));
 
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);
     }
@@ -220,7 +220,7 @@ class PostController extends Controller
     public function delete(Post $post)
     {
         $post->delete();
-        event(new PostDeleted($post));
+        event(new PostDeleted($post, UserService::user()));
         return JsonResponse::json('پست با موفقیت  حذف شد!', Response::HTTP_ACCEPTED);
     }
 
