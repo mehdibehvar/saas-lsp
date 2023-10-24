@@ -37,7 +37,6 @@ use Illuminate\Support\Carbon;
  * @property array $distribution_plan
  * @property boolean $is_default
  * @property boolean $active
- * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
  * @property-read Carbon $deleted_at
