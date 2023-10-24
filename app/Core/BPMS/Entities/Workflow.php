@@ -76,6 +76,9 @@ class Workflow extends Model
         'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
         'active' => 'boolean',
+        'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
     ];
 
     protected static function newFactory()
