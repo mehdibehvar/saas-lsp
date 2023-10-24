@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
@@ -10,6 +11,7 @@ use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +33,7 @@ use Illuminate\Support\Carbon;
  * @property array $allowed_initiators
  * @property array $distribution_plan
  * @property boolean $is_default
+ * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
  * @property-read Carbon $deleted_at
@@ -56,6 +59,7 @@ class Workflow extends Model
         'allowed_initiators' => 'array',
         'distribution_plan' => 'array',
         'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
     ];
 
@@ -151,6 +155,29 @@ class Workflow extends Model
         }
 
         return true;
+    }
+
+    public function isThereATask(TaskDTO $taskData): ?Task
+    {
+        return Task::query()
+            ->whereHas('workflow', function (Builder $query) {
+                $query->where('type', '=', $this->type);
+            })
+            ->where('entity_type', '=', $taskData->entityType)
+            ->where('entity_id', '=', $taskData->entityId)
+            ->where(function (Builder $query) use ($taskData) {
+                $query
+                    ->when(!empty($taskData->userId), function (Builder $query) use ($taskData) {
+                        $query->orWhere('user_id', '=', $taskData->userId);
+                    })
+                    ->when(!empty($taskData->mobile), function (Builder $query) use ($taskData) {
+                        $query->orWhere('mobile', '=', $taskData->mobile);
+                    })
+                    ->when(!empty($taskData->email), function (Builder $query) use ($taskData) {
+                        $query->orWhere('email', '=', $taskData->email);
+                    });
+            })
+            ->first();
     }
 
     public function creator(): BelongsTo

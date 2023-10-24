@@ -7,21 +7,99 @@ use Illuminate\Support\Carbon;
 
 class TaskDTO
 {
+    public ?string $email = null;
+    public ?int $userId = null;
+    public ?string $entityType = null;
+    public ?int $entityId = null;
+    public ?array $variableValues = null;
+    public ?string $description = null;
+    public ?array $payload = [];
+    public ?int $state = null;
+    public ?int $owner = null;
+    public ?Carbon $nextFollowupDate = null;
+    public ?TaskPriority $priority = null;
+
     public function __construct(
-        public readonly string        $fullName,
-        public readonly string        $mobile,
-        public readonly ?string       $email = null,
-        public readonly ?int          $userId = null,
-        public readonly ?string       $entityType = null,
-        public readonly ?int          $entityId = null,
-        public readonly ?array        $variableValues = null,
-        public readonly ?string       $description = null,
-        public readonly ?array        $payload = [],
-        public readonly ?int          $state = null,
-        public readonly ?int          $owner = null,
-        public readonly ?Carbon       $nextFollowupDate = null,
-        public readonly ?TaskPriority $priority = null,
+        public readonly string $fullName,
+        public readonly string $mobile
     )
     {
+    }
+
+    public function setEmail(?string $email): self
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    public function setUserId(?int $userId): self
+    {
+        $this->userId = $userId;
+
+        return $this;
+    }
+
+    public function setPriority(?TaskPriority $priority): self
+    {
+        $this->priority = $priority;
+
+        return $this;
+    }
+
+    public function setEntityId(?int $entityId): self
+    {
+        $this->entityId = $entityId;
+
+        return $this;
+    }
+
+    public function setEntityType(?string $entityType): self
+    {
+        $this->entityType = $entityType;
+
+        return $this;
+    }
+
+    public function setVariableValues(?array $variableValues): self
+    {
+        $this->variableValues = $variableValues;
+
+        return $this;
+    }
+
+    public function setDescription(?string $description): self
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function setPayload(?array $payload): self
+    {
+        $this->payload = $payload;
+
+        return $this;
+    }
+
+    public function setState(?int $state): self
+    {
+        $this->state = $state;
+
+        return $this;
+    }
+
+    public function setOwner(?int $owner): self
+    {
+        $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function setNextFollowupDate(?Carbon $nextFollowupDate): self
+    {
+        $this->nextFollowupDate = $nextFollowupDate;
+
+        return $this;
     }
 }

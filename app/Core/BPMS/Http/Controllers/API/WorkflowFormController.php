@@ -7,9 +7,9 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\TaskDispatcherService\AutomaticTaskDispatcher;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 
 class WorkflowFormController
@@ -29,24 +29,21 @@ class WorkflowFormController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
-        $user = User::findByMobile($validator->get('mobile'));
-        if (!$user && $validator->get('email')) {
-            $user = User::findByEmail($validator->get('email'));
-        }
-        $taskData = new TaskDTO(
-            $validator->get('full_name'),
+        $user = TaskUtility::findUser(
             $validator->get('mobile'),
             $validator->get('email'),
-            $user?->id,
-            $validator->get('entity_type'),
-            $validator->get('entity_id'),
-            $validator->get('variable_values'),
-            $validator->get('description'),
-            [
+        );
+        $taskData = (new TaskDTO($validator->get('full_name'), $validator->get('mobile')))
+            ->setEmail($validator->get('email'))
+            ->setUserId($user?->id)
+            ->setEntityType($validator->get('entity_type'))
+            ->setEntityId($validator->get('entity_id'))
+            ->setVariableValues($validator->get('variable_values'))
+            ->setDescription($validator->get('description'))
+            ->setPayload([
                 'timeToCall' => $validator->get('time2call'),
                 'source' => $validator->get('source')
-            ]
-        );
+            ]);
 
         $task->prepareTask($workflow, $taskData)->save();
         AutomaticTaskDispatcher::dispatch($task);

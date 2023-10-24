@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Validators;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\General\Contracts\EntityValidator;
@@ -22,6 +23,7 @@ class TaskValidator extends EntityValidator
                 'description' => 'nullable|max:512',
                 'entity_type' => 'required|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
                 'entity_id' => "required|numeric|exists:$entityType,id",
+                'user' => 'nullable|integer|exists:users,id',
                 'full_name' => 'required|string|max:128',
                 'mobile' => 'required|mobile',
                 'email' => "nullable|email|max:255",
@@ -38,5 +40,31 @@ class TaskValidator extends EntityValidator
         $workflow = request()->route('workflow');
 
         return $workflow->errorMessagesVariablesValidation('variable_values.');
+    }
+
+    public function hasCustomError(): bool
+    {
+        /* @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+
+        $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))
+            ->setUserId($this->get('user'))
+            ->setEntityType($this->get('entity_type'))
+            ->setEntityId($this->get('entity_id'))
+            ->setEmail($this->get('email'));
+        if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData))) {
+            $errorMessage = 'پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد: <br />';
+            $errorMessage .= "$duplicateTask->full_name / $duplicateTask->mobile / $duplicateTask->email <br />";
+            $errorMessage .= "{$duplicateTask->workflow->name_fa} : {$duplicateTask->current_state_position->toPersian()} : {$duplicateTask->getEntityTitle()} <br />";
+            $errorMessage .= sprintf('مسئول تسک: %s', $duplicateTask->owner->display_name);
+            $errorMessage .= sprintf('| %d پیگیری انجام شده <br />', $duplicateTask->followup_count);
+            $errorMessage .= sprintf('آخرین پیگیری %s بوده است.', nice_date($duplicateTask->next_followup_date));
+
+            $this->setError($errorMessage);
+
+            return true;
+        }
+
+        return false;
     }
 }
