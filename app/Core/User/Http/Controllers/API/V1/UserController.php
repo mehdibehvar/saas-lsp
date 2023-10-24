@@ -124,24 +124,19 @@ class UserController extends Controller
 
         try {
             $user = UserService::user();
-            $currentDisplayName = $user->display_name;
-            $updatedUser = $user->update([
-                'real_name' => $updateUserValidator->get('real_name'),
-                'display_name' => $updateUserValidator->get('display_name'),
-                'username' => $updateUserValidator->get('username'),
-                'gender' => $updateUserValidator->get('gender'),
-                'birth_date' => $updateUserValidator->get('birth_date'),
-            ]);
+            $user->real_name = $updateUserValidator->get('real_name');
+            $user->display_name = $updateUserValidator->get('display_name');
+            $user->username = $updateUserValidator->get('username');
+            $user->gender = $updateUserValidator->get('gender');
+            $user->birth_date = $updateUserValidator->get('birth_date');
 
-            if (!$user->email && ($user->display_name != $currentDisplayName)) {
-                $user->update([
-                    'slug' => $this->userSlugService->make($user),
-                ]);
+            if (!$user->isDirty('slug') && $user->isDirty('display_name')) {
+                $user->slug = $this->userSlugService->make($user);
             }
 
-            $user->updateDescription($updateUserValidator->get('description'))->save();
+            $user->updateDescription($updateUserValidator->get('description'));
 
-            if (!$updatedUser) {
+            if (!$user->save()) {
                 throw new InvalidArgumentException('لطفا دوباره تلاش کنید');
             }
         } catch (Exception $exception) {
