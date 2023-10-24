@@ -43,7 +43,7 @@
             <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required>
                 @if(isset($task) && $task->entity)
-                    <option value="{{ $task->entity->getMorphClass().','.$task->entity->id }}"
+                    <option value="{{ $task->entity->getMorphClass().'-'.$task->entity->id }}"
                     >{{ $task->entity->title ?? $task->entity->name_fa ?? $task->entity->title_fa }}</option>
                 @endif
             </select>
