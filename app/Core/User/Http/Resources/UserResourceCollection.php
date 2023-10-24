@@ -49,6 +49,12 @@ class UserResourceCollection extends JsonResource
             'remember_token' => $this->remember_token,
             'employee' => new EmployeeResourceCollection($this->employee),
             'resume' => new UserResumeCollection($this->resume),
+            'resume_uri' => $this->getResumeUri($this, $this->resume),
         ];
+    }
+
+    private function getResumeUri($user, $resume): string
+    {
+        return sprintf("%s/%s", $resume->type, $user->slug);
     }
 }
