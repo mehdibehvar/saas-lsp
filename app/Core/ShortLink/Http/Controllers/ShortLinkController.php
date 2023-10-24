@@ -7,7 +7,7 @@ use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\LinkShortenerService\LinkData;
 use App\Core\ShortLink\LinkShortenerService\LinkShortener;
 use App\Core\ShortLink\LinkShortenerService\LinkShortenerManager;
-use App\Core\ShortLink\Utilities\ShortLinkUtilities;
+use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Entities\ShortLink;
@@ -22,13 +22,14 @@ class ShortLinkController
         $pageSize = $request->get('p', config('pagination.default_per_page'));
         $shortLinks = (new ShortLinkFilter)
             ->search($request->get('s'))
+            ->orderByDesc('created_at')
             ->paginate($pageSize);
 
-        [$defaultDomainId, $defaultDomainName] = ShortLinkUtilities::getDefaultDomain();
+        $defaultDomain = DomainUtility::getDefault();
 
         return WebResponse::view(
             'modules.core.short-link.list',
-            compact('shortLinks', 'defaultDomainId', 'defaultDomainName')
+            compact('shortLinks', 'defaultDomain')
         );
     }
 
@@ -37,8 +38,8 @@ class ShortLinkController
         $validator = ShortLinkValidator::validateOrFail($request->all());
         $user = UserService::user();
         $data = (new LinkData($validator->get('url'), $user->id))
-            ->setDomainId($validator->get('domain'))
-            ->setAlias($validator->get('alias'));
+            ->setDomainId($validator->get('domain_id'))
+            ->setSlug($validator->get('slug'));
 
         try {
 

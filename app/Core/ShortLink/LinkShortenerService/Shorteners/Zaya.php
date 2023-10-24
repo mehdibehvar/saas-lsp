@@ -17,7 +17,7 @@ class Zaya implements Shortener
     public function create(LinkData $linkData): array
     {
         return Link::create($linkData->url, [
-            'alias' => $linkData->alias,
+            'alias' => $linkData->slug,
             'domain' => $linkData->domainId,
         ]);
     }
@@ -26,7 +26,7 @@ class Zaya implements Shortener
     {
         return Link::update($linkId, [
             'url' => $linkData->url,
-            'alias' => $linkData->alias,
+            'alias' => $linkData->slug,
         ]);
     }
 

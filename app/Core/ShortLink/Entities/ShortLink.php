@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property int $zaya_id
- * @property string $alias
+ * @property string $slug
  * @property string $url
  * @property string $short_url
  * @property int $domain_id
@@ -51,10 +51,5 @@ class ShortLink extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
-    }
-
-    public function shortUrlHost(): string
-    {
-        return parse_url($this->short_url)['host'] ?? '';
     }
 }

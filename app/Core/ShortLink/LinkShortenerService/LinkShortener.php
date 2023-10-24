@@ -56,7 +56,7 @@ class LinkShortener
         $shortLink->entity_type = $linkData->entityType;
         $shortLink->entity_id = $linkData->entityId;
         $shortLink->zaya_id = $responseData['id'];
-        $shortLink->alias = $responseData['alias'];
+        $shortLink->slug = $responseData['alias'];
         $shortLink->url = $responseData['url'];
         $shortLink->short_url = $responseData['short_url'];
         $shortLink->domain_id = $responseData['domain'];

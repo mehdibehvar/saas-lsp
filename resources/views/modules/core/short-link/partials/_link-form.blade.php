@@ -8,16 +8,16 @@
     <div class="col-12">
         <div class="row">
             <div class="col-4">
-                <select name="domain" class="ltr" data-placeholder="Domain" {{ isset($shortLink) ? 'disabled' : '' }}>
+                <select name="domain_id" class="ltr" data-placeholder="Domain" {{ isset($shortLink) ? 'disabled' : '' }}>
                     @isset($shortLink)
-                        <option selected value="{{ $shortLink->domain_id }}">{{ $shortLink->shortUrlHost() }}</option>
-                    @else
-                        <option selected value="{{ $defaultDomainId }}">{{ $defaultDomainName }}</option>
+                        <option selected value="{{ $shortLink->domain_id }}">{{ getUrlHost($shortLink->short_url) }}</option>
+                    @elseif(!is_null($defaultDomain))
+                        <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
                     @endisset
                 </select>
             </div>
             <div class="col-8">
-                <input type="text" placeholder="SLUG" name="alias" value="{{ $shortLink->alias ?? '' }}">
+                <input type="text" placeholder="SLUG" name="slug" value="{{ $shortLink->slug ?? '' }}">
             </div>
         </div>
     </div>

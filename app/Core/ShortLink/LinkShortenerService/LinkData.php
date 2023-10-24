@@ -4,7 +4,7 @@ namespace App\Core\ShortLink\LinkShortenerService;
 
 class LinkData
 {
-    public ?string $alias = null;
+    public ?string $slug = null;
     public ?int $domainId = null;
     public ?string $entityType = null;
     public ?int $entityId = null;
@@ -16,9 +16,9 @@ class LinkData
     {
     }
 
-    public function setAlias(string $alias): self
+    public function setSlug(?string $slug): self
     {
-        $this->alias = $alias;
+        $this->slug = $slug;
 
         return $this;
     }

@@ -1032,3 +1032,10 @@ if (!function_exists('client_url')) {
         return "$base/$path";
     }
 }
+
+if (!function_exists('getUrlHost')) {
+    function getUrlHost(string $url): string
+    {
+        return parse_url($url)['host'] ?? '';
+    }
+}
