@@ -2,7 +2,6 @@
 
 namespace App\Core\BPMS\Entities;
 
-use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
@@ -38,7 +37,6 @@ use Illuminate\Support\Carbon;
  * @property boolean $is_default
  * @property boolean $prevent_duplicates
  * @property boolean $active
- * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
  * @property-read Carbon $deleted_at
