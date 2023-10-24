@@ -6,6 +6,7 @@ use App\Core\ShortLink\LinkShortenerService\Contract\Shortener;
 use App\Core\ShortLink\LinkShortenerService\LinkData;
 use Tousanco\LaravelZaya\Domain;
 use Tousanco\LaravelZaya\Link;
+use Tousanco\LaravelZaya\Stats;
 
 class Zaya implements Shortener
 {
@@ -35,8 +36,13 @@ class Zaya implements Shortener
         return Link::delete($linkId);
     }
 
-    public function domains(array $params = []): array
+    public function getDomains(array $params = []): array
     {
         return Domain::all($params);
+    }
+
+    public function getStatistics(int $linkId, array $params = []): array
+    {
+        return Stats::total($linkId, $params);
     }
 }

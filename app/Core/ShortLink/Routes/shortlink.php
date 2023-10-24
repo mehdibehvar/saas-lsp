@@ -15,11 +15,11 @@ Route::prefix('core/shortlink')
             ->can('create', ShortLink::class)
             ->name('store');
 
-        Route::post('update/{shortLink}', [ShortLinkController::class, 'createOrUpdate'])
+        Route::put('update/{shortLink}', [ShortLinkController::class, 'createOrUpdate'])
             ->can('update', 'shortLink')
             ->name('update');
 
-        Route::post('delete/{shortLink}', [ShortLinkController::class, 'delete'])
+        Route::delete('delete/{shortLink}', [ShortLinkController::class, 'delete'])
             ->can('delete', 'shortLink')
             ->name('delete');
 

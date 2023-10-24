@@ -202,6 +202,9 @@ $(document).ready(function ($) {
         if (data && data.btn !== undefined) {
             modal.find('button').html(data.btn);
         }
+        if (data && data.method !== undefined) {
+            modal.find('input[name=_method]').val(data.method);
+        }
     });
 
     // Footer

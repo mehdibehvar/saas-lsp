@@ -70,7 +70,7 @@ class ShortLinkController
     public function getDomains(Request $request, LinkShortenerManager $manager)
     {
         try {
-            $domains = $manager->domains([
+            $domains = $manager->getDomains([
                 'page' => $request->get('page', 1),
                 'search' => $request->get('s'),
             ]);

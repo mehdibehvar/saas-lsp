@@ -69,9 +69,9 @@ class LinkShortenerManager
     /**
      * @throws ShortenerExceptions
      */
-    public function domains(array $params = []): array
+    public function getDomains(array $params = []): array
     {
-        $response = $this->shortener->domains($params);
+        $response = $this->shortener->getDomains($params);
         if (isset($response['status']) && $response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
                 collect(reset($response['message']))->first()
