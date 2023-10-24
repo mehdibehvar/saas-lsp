@@ -69,7 +69,7 @@ class WorkflowController
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'type', 'allowed_initiators', 'workflow_manager',
+            'type', 'allowed_initiators', 'workflow_manager', 'prevent_duplicates',
             'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
         ]);
 
@@ -81,9 +81,11 @@ class WorkflowController
         $workflow->workflow_manager = $data['workflow_manager'];
         $workflow->allowed_initiators = $data['allowed_initiators'] ?? [];
         $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
+        $workflow->prevent_duplicates = isset($data['prevent_duplicates']);
         $workflow->save();
 
-        return JsonResponse::success('فرایند با موفقیت ذخیره شد.',
+        return JsonResponse::success(
+            'فرایند با موفقیت ذخیره شد.',
             ['backUrl' => route('bpms.workflow.edit', $workflow->getKey())]
         );
     }

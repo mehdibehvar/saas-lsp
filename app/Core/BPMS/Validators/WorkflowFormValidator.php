@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Validators;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Contracts\EntityValidator;
 
@@ -50,6 +51,16 @@ class WorkflowFormValidator extends EntityValidator
 
         if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
             $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
+            return true;
+        }
+
+        $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))
+            ->setEntityType($this->get('entity_type'))
+            ->setEntityId($this->get('entity_id'))
+            ->setEmail($this->get('email'));
+        if ($workflow->prevent_duplicates && !is_null($workflow->isThereATask($taskData))) {
+            $this->setError('درخواست شما پیش از این ثبت شده است');
+
             return true;
         }
 

@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -53,26 +54,24 @@ class TaskController
         $updating = $task->exists;
         $beforeUpdate = clone $task;
         $validator = TaskValidator::validateOrFail($request->all());
-        $user = User::findByMobile($validator->get('mobile'));
-        if (!$user && $validator->get('email')) {
-            $user = User::findByEmail($validator->get('email'));
-        }
         $currentUser = UserService::user();
-        $taskData = new TaskDTO(
-            $validator->get('full_name'),
+
+        $user = TaskUtility::findUser(
             $validator->get('mobile'),
             $validator->get('email'),
-            $user?->id,
-            $validator->get('entity_type'),
-            $validator->get('entity_id'),
-            $validator->get('variable_values'),
-            $validator->get('description'),
-            [],
-            $validator->get('state'),
-            $validator->get('owner'),
-            Carbon::parse($validator->get('next_followup_date')),
-            TaskPriority::from($validator->get('priority')),
+            $validator->get('user')
         );
+        $taskData = (new TaskDTO($validator->get('full_name'), $validator->get('mobile')))
+            ->setEmail($validator->get('email'))
+            ->setUserId($user?->id)
+            ->setEntityType($validator->get('entity_type'))
+            ->setEntityId($validator->get('entity_id'))
+            ->setVariableValues($validator->get('variable_values'))
+            ->setDescription($validator->get('description'))
+            ->setState($validator->get('state'))
+            ->setOwner($validator->get('owner'))
+            ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
+            ->setPriority(TaskPriority::from($validator->get('priority')));
 
         $task->prepareTask($workflow, $taskData, $currentUser)->save();
 
