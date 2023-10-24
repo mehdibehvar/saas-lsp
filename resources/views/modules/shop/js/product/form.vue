@@ -102,10 +102,15 @@
                                     <span><b>قیمت ها</b></span>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button @click="createVariant"
+                                    <button @click="createVariant" v-if="effectiveAttribute.values && effectiveAttribute.values.length"
                                             class="w-100 btn-primary">
                                         افزودن قیمت بر اساس {{ effectiveAttribute?.name_fa }}
                                     </button>
+                                  <a class="w-100 btn-primary" v-else
+                                     target="_blank"
+                                     :href="'/core/attribute/list?entity=shop_product&category_id='+this.categoryId+'&menu=shop'">
+                                    افزودن ویژگی
+                                  </a>
                                 </div>
                             </div>
                             <div class="col-12 mt-3">
@@ -244,6 +249,7 @@ export default {
         return {
             editor: ClassicEditor,
             authToken: '',
+            categoryId: null,
             isLoading: false,
             categories: [],
             attributes: [],
@@ -278,14 +284,13 @@ export default {
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
                 self.effectiveAttribute = res.data.data.effective_attribute;
-            }, res => {
                 self.isLoading = false;
             });
         } else {
             self.isLoading = true;
             let searchParams = new URLSearchParams(window.location.search);
-            let categoryId = searchParams.get('category_id');
-            axios.get(`/shop/product/add?category_id=${categoryId}`).then(res => {
+            this.categoryId = searchParams.get('category_id');
+            axios.get(`/shop/product/add?category_id=${this.categoryId}`).then(res => {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
@@ -316,7 +321,6 @@ export default {
                 this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 if (res.response.status === 422) {
                     let messages = res.response.data.message;
-                    console.log(messages);
                     for (const index in messages) {
                         this.toast.error(messages[index][0]);
                     }
@@ -377,6 +381,9 @@ export default {
             });
         },
         addRecommendProduct() {
+            if (!this.selectedRecommendProduct) {
+              return;
+            }
             this.fields.recommended_products.push(this.selectedRecommendProduct);
             this.selectedRecommendProduct = null;
         },
