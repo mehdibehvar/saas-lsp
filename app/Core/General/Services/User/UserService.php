@@ -3,6 +3,7 @@
 namespace App\Core\General\Services\User;
 
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Filters\UsersFilter;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -42,8 +43,18 @@ class UserService
             ->where('email', $email)->first();
     }
 
-    public function find(int $id): ?User
+    public function find($keyword, array $with = []): ?User
     {
-        return User::find($id);
+        $usersFilter = new UsersFilter();
+        return $usersFilter
+            ->with($with)
+            ->cloneQuery()
+            ->where(function ($query) use ($keyword) {
+                $query
+                    ->orWhere('slug', $keyword)
+                    ->orWhere('username', $keyword)
+                    ->orWhere('id', $keyword);
+            })
+            ->first();
     }
 }

@@ -87,17 +87,7 @@ class UserController extends Controller
     public function find(Request $request, $id)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $usersFilter = new UsersFilter();
-        $user = $usersFilter
-            ->with($with)
-            ->cloneQuery()
-            ->where(function ($query) use ($id) {
-                $query
-                    ->orWhere('slug', $id)
-                    ->orWhere('username', $id)
-                    ->orWhere('id', $id);
-            })
-            ->first();
+        $user = UserService::find($id, $with);
 
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
