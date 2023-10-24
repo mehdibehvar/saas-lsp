@@ -31,6 +31,7 @@ class FacultyMemberResourceCollection extends JsonResource
             'updated_at' => $this->updated_at,
             'user' => [
                 'avatar_url' => $this->user->avatar_url,
+                'slug' => $this->user->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
             'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,

@@ -38,6 +38,11 @@ class Resume extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function getUriAttribute()
+    {
+        return sprintf("%s/%s", $this->type->value, $this->user->slug);
+    }
+
     public function getMobileAttribute()
     {
         return $this->contact_info['mobile'] ?? null;
