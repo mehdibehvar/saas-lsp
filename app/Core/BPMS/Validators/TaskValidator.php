@@ -11,7 +11,6 @@ class TaskValidator extends EntityValidator
     public function rules(): array
     {
         $entityType = $this->get('entity_type');
-        $emailRule = setting('crm_has_email_field', false) ? 'required' : 'nullable';
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
@@ -25,7 +24,7 @@ class TaskValidator extends EntityValidator
                 'entity_id' => "required|numeric|exists:$entityType,id",
                 'full_name' => 'required|string|max:128',
                 'mobile' => 'required|mobile',
-                'email' => "$emailRule|email|max:255",
+                'email' => "nullable|email|max:255",
                 'state' => 'required|numeric|exists:bpms_workflow_states,id',
                 'variable_values' => 'nullable|array',
             ],
