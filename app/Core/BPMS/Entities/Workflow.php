@@ -4,6 +4,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
@@ -37,6 +38,7 @@ use Illuminate\Support\Carbon;
  * @property boolean $is_default
  * @property boolean $prevent_duplicates
  * @property boolean $active
+ * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
  * @property-read Carbon $deleted_at
@@ -67,6 +69,9 @@ class Workflow extends Model
         'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
         'active' => 'boolean',
+        'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
     ];
 
     protected static function newFactory()
