@@ -14,7 +14,7 @@ class CartFailed extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return 'پرداخت موفق سبد';
+        return 'پرداخت ناموفق سبد';
     }
 
     public static function entityVarName(): string
