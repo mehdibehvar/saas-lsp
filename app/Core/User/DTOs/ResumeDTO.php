@@ -5,6 +5,7 @@ namespace App\Core\User\DTOs;
 use App\Core\User\Entities\User;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
+use App\Modules\HR\Shared\Enums\Positions;
 
 class ResumeDTO
 {
@@ -57,17 +58,6 @@ class ResumeDTO
 //        $this->portfolio = $this->requestData[''] ?? null;
 //        $this->contactInfo = $this->requestData[''] ?? null;
 //        $this->socialInfo = $this->requestData[''] ?? null;
-    }
-
-    public function getType(User $user)
-    {
-        $employee = $user->employee;
-
-        return match ($employee?->position?->name_en) {
-            'teacher' => ResumeType::Teacher,
-            'mentor' => ResumeType::Mentor,
-            default => ResumeType::User,
-        };
     }
 
     public function getStatus(): ?ResumeStatus
