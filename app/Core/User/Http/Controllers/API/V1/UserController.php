@@ -120,10 +120,6 @@ class UserController extends Controller
             $user->gender = $updateUserValidator->get('gender');
             $user->birth_date = $updateUserValidator->get('birth_date');
 
-            if (!$user->email && !$user->isDirty('slug') && $user->isDirty('display_name')) {
-                $user->slug = $this->userSlugService->make($user);
-            }
-
             $user->updateDescription($updateUserValidator->get('description'));
 
             if (!$user->save()) {
