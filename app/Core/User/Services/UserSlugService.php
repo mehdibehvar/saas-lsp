@@ -41,7 +41,7 @@ class UserSlugService
                 ->exists();
 
             if ($isSlugUnique) {
-                $slug = sprintf("%s-%s", $slug, $this->generateRandomNumber());
+                $slug = sprintf("%s%s", $slug, $this->generateRandomNumber());
                 $isSlugUnique = User::query()
                     ->where('slug', $slug)
                     ->exists();
@@ -64,12 +64,12 @@ class UserSlugService
 
     private function extractFromName(string $name): string
     {
-        return sprintf("%s-%s", preg_replace('/\s+/', '', StringConversion::persianToEnglish($name)), $this->generateRandomNumber());
+        return sprintf("%s%s", preg_replace('/\s+/', '', StringConversion::persianToEnglish($name)), $this->generateRandomNumber());
     }
 
     private function makeRandomSlug(User $user): string
     {
-        return sprintf("%s%s-%s", strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
+        return sprintf("%s%s%s", strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
     }
 
     private function generateRandomNumber(): int
