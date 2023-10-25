@@ -27,6 +27,7 @@ class ResumeDTO
     private ?string $landlineNumber;
     private ?string $email;
     private ?string $address;
+    private ?string $avatarUrl;
 
     public function __construct(private array $requestData)
     {
@@ -48,6 +49,7 @@ class ResumeDTO
         $this->landlineNumber = $this->requestData['landline_number'] ?? null;
         $this->email = $this->requestData['email'] ?? null;
         $this->address = $this->requestData['address'] ?? null;
+        $this->avatarUrl = $this->requestData['avatar_url'] ?? null;
 
 //        $this->experiences = $this->requestData[''] ?? null;
 //        $this->languages = $this->requestData[''] ?? null;
@@ -143,5 +145,10 @@ class ResumeDTO
             'instagram' => $this->instagram,
             'website' => $this->website,
         ];
+    }
+
+    public function getAvatarUrl(): ?string
+    {
+        return $this->avatarUrl;
     }
 }
