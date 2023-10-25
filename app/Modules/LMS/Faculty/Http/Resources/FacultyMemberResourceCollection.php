@@ -23,8 +23,10 @@ class FacultyMemberResourceCollection extends JsonResource
     {
         return [
             'user' => [
-                'avatar_url' => $this->user->avatar_url,
-                'avatar_lg_url' => str_replace('s=80', 's=200', $this->user->avatar_url),
+                'avatar_url' => [
+                    'small' => $this->user->avatar_url,
+                    'large' => str_replace('s=80', 's=200', $this->user->avatar_url),
+                ],
                 'slug' => $this->user->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
@@ -61,11 +63,11 @@ class FacultyMemberResourceCollection extends JsonResource
             return [];
         }
         $flattenDemoVideos = [];
-        $products->pluck('publishedDemoItems')->each(function (Collection $demoVideos) use (&$flattenDemoVideos){
+        $products->pluck('publishedDemoItems')->each(function (Collection $demoVideos) use (&$flattenDemoVideos) {
             $flattenDemoVideos = array_merge($flattenDemoVideos, $demoVideos->all());
         });
 
-        if(empty($flattenDemoVideos)){
+        if (empty($flattenDemoVideos)) {
             return [];
         }
 
