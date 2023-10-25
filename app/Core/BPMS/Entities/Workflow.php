@@ -4,7 +4,6 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
@@ -84,16 +83,6 @@ class Workflow extends Model
     protected static function newFactory()
     {
         return WorkflowFactory::new();
-    }
-
-    public function delete()
-    {
-        if (!$this->forceDeleting) {
-            $this->active = null;
-            $this->save();
-        }
-
-        return parent::delete();
     }
 
     public function metadata(): EntityMetadata
