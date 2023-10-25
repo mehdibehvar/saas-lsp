@@ -26,10 +26,10 @@ class TaskSeparator
                 $isFinal = true;
                 $tasks = $tasks->sortByDesc('last_followup_date');
             }
-            $this->separatedTasks
-                ->push(
-                    new SeparateItem($state->id, $state->name_fa, $tasks, $isFinal)
-                );
+            $this->separatedTasks->push(
+                (new SeparateItem($state->id, $state->name_fa, $tasks))
+                    ->setIsFinal($isFinal)
+            );
         }
 
         if ($this->workflow->merge_finals_in_one_column) {
@@ -38,7 +38,9 @@ class TaskSeparator
 
             $this->separatedTasks
                 ->push(
-                    new SeparateItem($this->mergedFinalStatesId(), $this->mergedFinalStatesTitle(), $tasks, true)
+                    (new SeparateItem($this->mergedFinalStatesId(), $this->mergedFinalStatesTitle(), $tasks))
+                        ->setIsMerged(true)
+                        ->setIsFinal(true)
                 );
         }
 

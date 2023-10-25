@@ -2,8 +2,7 @@
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="title">
         <img class="avatar"
-             src="{{ $task->user ? $task->user->avatar_url : (($task->email and is_valid_email($task->email)) ? \Creativeorange\Gravatar\Facades\Gravatar::get($task->email) : asset('img/gravatar.jpeg')) }}"
-             alt="{{ $task->username }}">
+             src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="{{ $task->username }}">
         <span>{{ $task->username }}</span>
         @if($task->user_id)
             <i class="si-user-check text-primary-85 me-auto"></i>
