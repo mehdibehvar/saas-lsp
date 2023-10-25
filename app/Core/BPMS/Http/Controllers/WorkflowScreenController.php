@@ -138,8 +138,16 @@ class WorkflowScreenController
             ->where(function (Builder $query) use ($task) {
                 $query->where('user_id', '=', $task->user_id)
                     ->orWhereHas('user', function (Builder $query) use ($task) {
-                        $query->where('email', '=', $task->email)
-                            ->orWhere('mobile', '=', $task->mobile);
+                        $query
+                            ->where(function (Builder $query) use ($task) {
+                                $query
+                                    ->when(!is_null($task->mobile), function (Builder $query) use ($task) {
+                                        $query->orWhere('mobile', '=', $task->mobile);
+                                    })
+                                    ->when(!is_null($task->email), function (Builder $query) use ($task) {
+                                        $query->orWhere('email', '=', $task->email);
+                                    });
+                            });
                     });
             })
             ->orderByDesc('created_at')
