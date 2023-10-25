@@ -13,9 +13,7 @@ class SeparateItem
     public function __construct(
         public readonly string $uniqueKey,
         public readonly string $title,
-        public readonly Collection $tasks,
-        public readonly bool $isFinal = false,
-        public readonly bool $isMerged = false
+        public readonly Collection $tasks
     )
     {
         $this->count = $this->tasks->count();

@@ -4,7 +4,6 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
@@ -36,7 +35,6 @@ use Illuminate\Support\Carbon;
  * @property array $allowed_initiators
  * @property array $distribution_plan
  * @property boolean $is_default
- * @property boolean $prevent_duplicates
  * @property boolean $active
  * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
@@ -81,16 +79,6 @@ class Workflow extends Model
     protected static function newFactory()
     {
         return WorkflowFactory::new();
-    }
-
-    public function delete()
-    {
-        if (!$this->forceDeleting) {
-            $this->active = null;
-            $this->save();
-        }
-
-        return parent::delete();
     }
 
     public function metadata(): EntityMetadata
