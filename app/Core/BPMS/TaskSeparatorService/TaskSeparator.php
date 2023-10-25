@@ -21,12 +21,14 @@ class TaskSeparator
                 continue;
             }
             $tasks = $this->tasks->where('state_id', '=', $state->id);
+            $isFinal = false;
             if ($state->position->isFinal()) {
+                $isFinal = true;
                 $tasks = $tasks->sortByDesc('last_followup_date');
             }
             $this->separatedTasks
                 ->push(
-                    new SeparateItem($state->id, $state->name_fa, $tasks)
+                    new SeparateItem($state->id, $state->name_fa, $tasks, $isFinal)
                 );
         }
 
@@ -36,14 +38,14 @@ class TaskSeparator
 
             $this->separatedTasks
                 ->push(
-                    new SeparateItem($this->mergedFinalStatesId(), $this->mergedFinalStatesTitle(), $tasks)
+                    new SeparateItem($this->mergedFinalStatesId(), $this->mergedFinalStatesTitle(), $tasks, true)
                 );
         }
 
         return $this->separatedTasks;
     }
 
-    public function finalStates(): Collection
+    private function finalStates(): Collection
     {
         return $this->workflow->states
             ->filter(function ($item) {

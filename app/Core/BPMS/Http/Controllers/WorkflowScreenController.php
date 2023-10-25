@@ -72,6 +72,7 @@ class WorkflowScreenController
             ->select('name_fa', 'id')
             ->withCount([
                 'tasks' => fn($query) => $searchService->execute($query, $params)
+                    ->whereNot('current_state_position', 'LIKE', '%final%')
             ])
             ->where('type', '=', $workflow->type)
             ->get();
