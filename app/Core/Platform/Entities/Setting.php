@@ -4,8 +4,7 @@ namespace App\Core\Platform\Entities;
 
 use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 
@@ -23,13 +22,11 @@ use Illuminate\Support\Facades\Cache;
  * @property array $meta
  * @property boolean $hidden
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $deleted_at
  */
 class Setting extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_settings';
 
     protected $perPage = 20;
@@ -42,11 +39,6 @@ class Setting extends Model
         'options' => 'array',
         'hidden' => 'boolean',
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Setting', 'تنظیمات');
-    }
 
     public static function allCached()
     {

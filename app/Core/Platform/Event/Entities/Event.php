@@ -4,9 +4,8 @@ namespace App\Core\Platform\Event\Entities;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -18,13 +17,11 @@ use Illuminate\Support\Facades\Cache;
  * @property string $name_fa
  * @property json $payload
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class Event extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_events';
 
     protected $guarded = ['id'];
@@ -34,11 +31,6 @@ class Event extends Model
     ];
 
     protected static $events;
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Event', 'رویداد');
-	}
 
     public static function getAllBusinessEvents()
     {

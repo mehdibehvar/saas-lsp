@@ -3,8 +3,6 @@
 namespace App\Core\WpImporter\Entities;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -15,8 +13,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class ImportSite extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'import_sites';
 
     protected $guarded = ['id'];
@@ -24,8 +20,4 @@ class ImportSite extends Model
     protected $casts = [
         'payload' => 'array',
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Import site', 'سایت ورودی');
-	}
 }

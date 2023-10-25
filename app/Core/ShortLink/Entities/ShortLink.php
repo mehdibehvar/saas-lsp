@@ -7,8 +7,6 @@ use App\Core\ShortLink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Support\Carbon;
 
 /**
@@ -32,16 +30,9 @@ use Illuminate\Support\Carbon;
  */
 class ShortLink extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_shortlinks';
 
     protected $guarded = ['id'];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Short link', 'لینک کوتاه');
-    }
 
     public function entity(): MorphTo
     {
