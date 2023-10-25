@@ -24,6 +24,7 @@ class FacultyMemberResourceCollection extends JsonResource
         return [
             'user' => [
                 'avatar_url' => $this->user->avatar_url,
+                'avatar_lg_url' => str_replace('s=80', 's=200', $this->user->avatar_url),
                 'slug' => $this->user->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
