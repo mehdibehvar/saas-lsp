@@ -56,7 +56,7 @@ class TaskValidator extends EntityValidator
             $errorMessage = 'پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد: <br />';
             $errorMessage .= "$duplicateTask->full_name / $duplicateTask->mobile / $duplicateTask->email <br />";
             $errorMessage .= "{$duplicateTask->workflow->name_fa} : {$duplicateTask->current_state_position->toPersian()} : {$duplicateTask->getEntityTitle()} <br />";
-            $errorMessage .= sprintf('مسئول تسک: %s', $duplicateTask->owner->display_name);
+            $errorMessage .= sprintf('مسئول تسک: %s', $duplicateTask->owner?->display_name);
             $errorMessage .= sprintf('| %d پیگیری انجام شده <br />', $duplicateTask->followup_count);
             $errorMessage .= sprintf('آخرین پیگیری %s بوده است.', nice_date($duplicateTask->next_followup_date));
 
