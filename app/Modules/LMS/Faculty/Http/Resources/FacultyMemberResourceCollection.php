@@ -63,7 +63,7 @@ class FacultyMemberResourceCollection extends JsonResource
             return [];
         }
         $flattenDemoVideos = [];
-        $products->pluck('publishedDemoItems')->each(function (Collection $demoVideos) use (&$flattenDemoVideos) {
+        $products->pluck('publishedDemoItems')->each(function (Collection $demoVideos) use (&$flattenDemoVideos){
             $flattenDemoVideos = array_merge($flattenDemoVideos, $demoVideos->all());
         });
 
