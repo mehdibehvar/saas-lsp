@@ -26,8 +26,8 @@ class AddReviewValidator extends EntityValidator
         $userProductService = new UserProductService();
         $user = UserService::user();
 
-        if ($userProductService->getEnrollment(Product::find($this->requestData['product_id']), $user)
-            || $userProductService->getEnrollment(ProductItem::find($this->requestData['item_id']), $user)
+        if (!$userProductService->getEnrollment(Product::find($this->requestData['product_id']), $user)
+            && !$userProductService->getEnrollment(ProductItem::find($this->requestData['item_id']), $user)
         ) {
             $this->setError('برای ثبت نظر باید دانشجوی این دوره باشید.');
 
