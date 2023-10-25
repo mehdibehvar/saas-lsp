@@ -7,8 +7,6 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -51,8 +49,7 @@ use Illuminate\Support\Carbon;
  */
 class Workflow extends Model
 {
-    use EntityHasMetadataTrait, HasFactory,
-        SoftDeletes, HasAttachment;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'bpms_workflows';
 
@@ -83,11 +80,6 @@ class Workflow extends Model
     protected static function newFactory()
     {
         return WorkflowFactory::new();
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Workflow', 'فرایند');
     }
 
     public function getAllowedInitiators()
