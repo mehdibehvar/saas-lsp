@@ -3,6 +3,7 @@
 namespace App\Core\ShortLink\LinkShortenerService;
 
 use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
 use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
 
 class LinkShortener

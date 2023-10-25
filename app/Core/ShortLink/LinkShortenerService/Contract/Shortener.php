@@ -2,7 +2,9 @@
 
 namespace App\Core\ShortLink\LinkShortenerService\Contract;
 
-use App\Core\ShortLink\LinkShortenerService\LinkData;
+use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
+use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
+use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
 
 interface Shortener
 {
@@ -12,7 +14,7 @@ interface Shortener
 
     public function delete(int $linkId): array;
 
-    public function getDomains(array $params = []): array;
+    public function getDomains(DomainParams $domainParams): array;
 
-    public function getStatistics(int $linkId, array $params = []): array;
+    public function getStatistics(int $linkId, StatisticsParams $statisticsParams): array;
 }

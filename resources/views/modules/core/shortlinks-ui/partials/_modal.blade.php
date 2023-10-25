@@ -12,9 +12,6 @@
                         <small class="title">7learn.com/course/php-expert</small>
                     </div>
                 </div>
-
-
-
             </div>
             <div class="p-4">
                 <div class="row">

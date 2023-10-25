@@ -1,7 +1,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            $('select[name=domain]').select2({
+            $('select[name=domain_id]').select2({
                 dir: 'ltr',
                 ajax: {
                     url: '{{ route('core.shortlink.domains') }}',

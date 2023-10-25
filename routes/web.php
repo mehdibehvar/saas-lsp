@@ -31,7 +31,6 @@ Route::get('/maintenance-mode', function () {
     return view('errors.maintenance-mode');
 });
 
-
 Route::get('/ui-shortlinks', function () {
     return view('modules.core.shortlinks-ui.modal');
 });

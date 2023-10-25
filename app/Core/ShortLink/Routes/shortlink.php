@@ -2,6 +2,7 @@
 
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Http\Controllers\ShortLinkController;
+use App\Core\ShortLink\Http\Controllers\ShortLinkStatsController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/shortlink')
@@ -26,4 +27,8 @@ Route::prefix('core/shortlink')
         Route::get('domains', [ShortLinkController::class, 'getDomains'])
             ->can('viewAny', ShortLink::class)
             ->name('domains');
+
+        Route::get('stats/{shortLink}', [ShortLinkStatsController::class, 'stats'])
+            ->can('view', 'shortLink')
+            ->name('stats');
     });

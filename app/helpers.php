@@ -1125,3 +1125,13 @@ if (!function_exists('getUrlHost')) {
         return parse_url($url)['host'] ?? '';
     }
 }
+
+if (!function_exists('getUrlWithoutProtocol')) {
+    function getUrlWithoutProtocol(string $url): string
+    {
+        $url = str_replace('http://', '', $url);
+        $url = str_replace('https://', '', $url);
+
+        return $url;
+    }
+}

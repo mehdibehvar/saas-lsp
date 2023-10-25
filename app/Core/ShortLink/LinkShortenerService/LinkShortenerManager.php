@@ -3,6 +3,9 @@
 namespace App\Core\ShortLink\LinkShortenerService;
 
 use App\Core\ShortLink\LinkShortenerService\Contract\Shortener;
+use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
+use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
+use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
 use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
 
 class LinkShortenerManager
@@ -23,9 +26,12 @@ class LinkShortenerManager
     public function create(LinkData $linkData): array
     {
         $response = $this->shortener->create($linkData);
+        if (empty($response)) {
+            throw ShortenerExceptions::connectionFailed();
+        }
         if ($response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
-                collect(reset($response['message']))->first()
+                $this->getErrorMessage($response)
             );
         }
 
@@ -38,9 +44,12 @@ class LinkShortenerManager
     public function update(int $linkId, LinkData $linkData): array
     {
         $response = $this->shortener->update($linkId, $linkData);
+        if (empty($response)) {
+            throw ShortenerExceptions::connectionFailed();
+        }
         if ($response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
-                collect(reset($response['message']))->first()
+                $this->getErrorMessage($response)
             );
         }
 
@@ -53,13 +62,16 @@ class LinkShortenerManager
     public function delete(int $linkId): bool
     {
         $response = $this->shortener->delete($linkId);
+        if (empty($response)) {
+            throw ShortenerExceptions::connectionFailed();
+        }
         if ($response['status'] == 404) {
             return true;
         }
 
         if ($response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
-                collect(reset($response['message']))->first()
+                $this->getErrorMessage($response)
             );
         }
 
@@ -69,15 +81,51 @@ class LinkShortenerManager
     /**
      * @throws ShortenerExceptions
      */
-    public function getDomains(array $params = []): array
+    public function getDomains(?DomainParams $domainParams = null): array
     {
-        $response = $this->shortener->getDomains($params);
+        $response = $this->shortener->getDomains(
+            $domainParams ?? DomainParams::empty()
+        );
+        if (empty($response)) {
+            throw ShortenerExceptions::connectionFailed();
+        }
         if (isset($response['status']) && $response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
-                collect(reset($response['message']))->first()
+                $this->getErrorMessage($response)
             );
         }
 
         return $response;
+    }
+
+    /**
+     * @throws ShortenerExceptions
+     */
+    public function getStatistics(int $linkId, StatisticsParams $statisticsParams): array
+    {
+        $response = $this->shortener->getStatistics($linkId, $statisticsParams);
+        if (empty($response)) {
+            throw ShortenerExceptions::connectionFailed();
+        }
+        if (isset($response['status']) && $response['status'] != 200) {
+            throw ShortenerExceptions::customErrorMessage(
+                $this->getErrorMessage($response)
+            );
+        }
+
+        return $response;
+    }
+
+    private function getErrorMessage(array $response): string
+    {
+        if (!isset($response['message'])) {
+            return 'در ارتباط با سرویس دهنده مشکلی رخ داده است.';
+        }
+
+        if (is_array($response['message'])) {
+            return collect(reset($response['message']))->first();
+        }
+
+        return $response['message'];
     }
 }

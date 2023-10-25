@@ -2,9 +2,10 @@
 
 namespace App\Core\BPMS\DTOs;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Carbon;
 
-class DateRange
+class DateRange implements Arrayable
 {
     public const DATE_SEPARATOR = '-';
 

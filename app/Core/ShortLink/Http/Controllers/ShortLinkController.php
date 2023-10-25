@@ -3,16 +3,17 @@
 namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
-use App\Core\ShortLink\LinkShortenerService\LinkData;
-use App\Core\ShortLink\LinkShortenerService\LinkShortener;
-use App\Core\ShortLink\LinkShortenerService\LinkShortenerManager;
-use App\Core\ShortLink\Utilities\DomainUtility;
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Http\Filters\ShortLinkFilter;
+use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
+use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
+use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
+use App\Core\ShortLink\LinkShortenerService\LinkShortener;
+use App\Core\ShortLink\LinkShortenerService\LinkShortenerManager;
+use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Validator\ShortLinkValidator;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 
 class ShortLinkController
@@ -70,10 +71,12 @@ class ShortLinkController
     public function getDomains(Request $request, LinkShortenerManager $manager)
     {
         try {
-            $domains = $manager->getDomains([
-                'page' => $request->get('page', 1),
-                'search' => $request->get('s'),
-            ]);
+            $domains = $manager->getDomains(
+                (new DomainParams())
+                    ->setPage($request->get('page', 1))
+                    ->setSearch($request->get('s'))
+                    ->setSort('desc')
+            );
 
             $domains = $domains['data'] ?? [];
         } catch (ShortenerExceptions $e) {
