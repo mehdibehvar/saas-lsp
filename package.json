@@ -2,7 +2,7 @@
     "private": true,
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build --minify && node_modules/.bin/sass public/css/style.scss:public/css/style.min.css --style compressed"
     },
     "devDependencies": {
         "axios": "^0.27",
@@ -20,6 +20,7 @@
         "click-outside-vue3": "^4.0.1",
         "primeicons": "^5.0.0",
         "primevue": "^3.15.0",
+        "sass": "^1.69.4",
         "vue": "^3.2.36",
         "vue-cookies": "^1.8.3",
         "vue-loader": "^17.0.0",
