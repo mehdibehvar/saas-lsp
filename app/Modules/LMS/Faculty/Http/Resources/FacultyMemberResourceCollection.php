@@ -67,7 +67,7 @@ class FacultyMemberResourceCollection extends JsonResource
             $flattenDemoVideos = array_merge($flattenDemoVideos, $demoVideos->all());
         });
 
-        if(empty($flattenDemoVideos)) {
+        if(empty($flattenDemoVideos)){
             return [];
         }
 
