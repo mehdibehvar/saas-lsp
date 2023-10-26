@@ -12,6 +12,8 @@
                     <div class="tab item ">
                         <span class="title">بسته و حل شده</span>
                     </div>
+
+
                 </div>
                 <div class="padding tab-content active">
                     <a href="http://panel.mg/support/topic/list?status=1" class="list-row">
@@ -44,7 +46,6 @@
                     <a href="http://panel.mg/support/topic/list?status=1" class="list-row">
                         <div class="content">
                             <div class="scrollable">
-
                                 <img class="avatar sm d-none d-sm-inline" title="MGazori"
                                      src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g">
 
@@ -126,7 +127,7 @@
                                     <span class="d-none d-md-inline">حل شده</span>
                                 </span>
                             </div>
-                            <span class="subtitle d-none d-lg-flex">
+                            <span class="subtitle d-none d-lg-flex">AD
                                 <span>{{to_persian(5)}}</span>
                                 <i class="si-cross-r"></i>
                                 <i class="si-dollar-circle fs-24 py-2 py-md-0 sm" style="color: var(--warning);"></i>
