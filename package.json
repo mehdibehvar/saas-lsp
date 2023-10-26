@@ -2,7 +2,7 @@
     "private": true,
     "scripts": {
         "dev": "vite",
-        "build": "vite build --minify && node_modules/.bin/sass public/css/style.scss:public/css/style.min.css --style compressed"
+        "build": "vite build --minify && node_modules/.bin/sass public/css/style.scss:public/css/style.min.css --style compressed && node_modules/.bin/sass public/css/client-common-components.scss:public/css/client-common-components.min.css --style compressed"
     },
     "devDependencies": {
         "axios": "^0.27",
