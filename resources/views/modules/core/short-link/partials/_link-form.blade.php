@@ -9,26 +9,38 @@
     <input type="hidden" name="backurl" value="{{ route('core.shortlink.list') }}">
 
     <div class="col-12">
-        <div class="row">
-            <div class="col-4">
-                <select name="domain_id" class="ltr" data-placeholder="Choose domain" {{ isset($shortLink) ? 'disabled' : '' }}>
-                    @isset($shortLink)
-                        <option selected value="{{ $shortLink->domain_id }}">{{ getUrlHost($shortLink->short_url) }}</option>
-                    @elseif(!is_null($defaultDomain))
-                        <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
-                    @endisset
-                </select>
-            </div>
-            <div class="col-8">
-                <input type="text" placeholder="SLUG: my-short-link" name="slug" value="{{ $shortLink->slug ?? '' }}">
-            </div>
+        <div class="input-group">
+            <label data-tooltip="لینک کوتاه ایجاد شده برای استفاده در کجاست؟">UTM Source</label>
+            @foreach($sources as $source)
+                <div class="card-checked no-after" data-tooltip="{{ ucfirst($source->value) }}">
+                    <i class="icon {{ $source->getIconClass() }}" style="{{ $source->getIconStyle() }}"></i>
+                    <input class="hide" type="radio" name="source" value="{{ $source->value }}"
+                        {{ isset($shortLink->source) && $shortLink->source == $source || $source->isDefault() ? 'checked' : '' }}>
+                </div>
+            @endforeach
         </div>
     </div>
 
     <div class="col-12">
         <div class="row">
-            <div class="col-10">
-                <input type="text" name="url" placeholder="https://google.com" value="{{ $shortLink->url ?? '' }}">
+            <div class="col-3">
+                <div class="input-group">
+                    <select name="domain_id" class="ltr"
+                            data-placeholder="Choose domain" {{ isset($shortLink) ? 'disabled' : '' }}>
+                        @isset($shortLink)
+                            <option value="{{ $shortLink->domain_id }}"
+                                    selected>{{ getUrlHost($shortLink->short_url) }}</option>
+                        @elseif(!is_null($defaultDomain))
+                            <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
+                        @endisset
+                    </select>
+                    <input type="text" placeholder="a7kh" style="min-width: 130px"
+                           name="slug" value="{{ $shortLink->slug ?? '' }}">
+                </div>
+            </div>
+            <div class="col-7">
+                <input type="text" name="url" placeholder="{{ site_url('your/long/url/here') }}"
+                       value="{{ $shortLink->url ?? '' }}">
             </div>
             <div class="col-2">
                 <button type="submit" class="btn btn-primary w-100">Create</button>

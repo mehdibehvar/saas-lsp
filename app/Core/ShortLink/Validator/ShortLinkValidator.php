@@ -4,6 +4,7 @@ namespace App\Core\ShortLink\Validator;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\Enums\ShortLinkSource;
 use Illuminate\Validation\Rule;
 
 class ShortLinkValidator extends EntityValidator
@@ -15,6 +16,7 @@ class ShortLinkValidator extends EntityValidator
 
         return [
             'url' => 'required|url|max:2048',
+            'source' => 'required|string|in:' . implode(',', array_column(ShortLinkSource::cases(), 'value')),
             'slug' => [
                 'nullable',
                 'max:32',

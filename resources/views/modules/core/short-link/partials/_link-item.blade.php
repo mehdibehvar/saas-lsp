@@ -18,6 +18,10 @@
                 </div>
             </div>
         </div>
+        <div class="list-col sm align-items-end">
+            <i class="icon fs-22 {{ $shortLink->source->getIconClass() }}"
+               style="{{ $shortLink->source->getIconStyle() }}"></i>
+        </div>
         <div class="list-col sm align-items-center">
             <div class="subtitle">Clicks</div>
             <div class="title">{{ $shortLink->clicks }}</div>

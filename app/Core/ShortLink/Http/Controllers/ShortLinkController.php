@@ -5,6 +5,7 @@ namespace App\Core\ShortLink\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\ShortLink\Http\Filters\ShortLinkFilter;
 use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
 use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
@@ -27,10 +28,12 @@ class ShortLinkController
             ->paginate($pageSize);
 
         $defaultDomain = DomainUtility::getDefault();
+        /* @var array<ShortLinkSource> $sources */
+        $sources = ShortLinkSource::cases();
 
         return WebResponse::view(
             'modules.core.short-link.list',
-            compact('shortLinks', 'defaultDomain')
+            compact('shortLinks', 'defaultDomain', 'sources')
         );
     }
 
@@ -39,6 +42,7 @@ class ShortLinkController
         $validator = ShortLinkValidator::validateOrFail($request->all());
         $user = UserService::user();
         $data = (new LinkData($validator->get('url'), $user->id))
+            ->setSource(ShortLinkSource::from($validator->get('source')))
             ->setDomainId($validator->get('domain_id'))
             ->setSlug($validator->get('slug'));
 

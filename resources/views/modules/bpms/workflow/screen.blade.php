@@ -26,7 +26,7 @@
     @include('Component::action-modal')
     @include('modules.bpms.workflow.screen-partials._modal-create-task')
     @include('modules.bpms.workflow.screen-partials._modal-task-details')
-{{--    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')--}}
+    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')

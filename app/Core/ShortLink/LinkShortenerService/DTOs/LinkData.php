@@ -2,12 +2,15 @@
 
 namespace App\Core\ShortLink\LinkShortenerService\DTOs;
 
+use App\Core\ShortLink\Enums\ShortLinkSource;
+
 class LinkData
 {
     public ?string $slug = null;
     public ?int $domainId = null;
     public ?string $entityType = null;
     public ?int $entityId = null;
+    public ?ShortLinkSource $source = null;
 
     public function __construct(
         public string $url,
@@ -40,6 +43,13 @@ class LinkData
     public function setDomainId(?int $domainId): self
     {
         $this->domainId = $domainId;
+
+        return $this;
+    }
+
+    public function setSource(?ShortLinkSource $source): self
+    {
+        $this->source = $source;
 
         return $this;
     }

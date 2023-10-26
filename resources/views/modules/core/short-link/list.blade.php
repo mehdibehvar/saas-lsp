@@ -6,13 +6,13 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content flex-column">
+    <div class="dash-content">
         <section>
             <div class="header row">
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
             <div class="content">
-                <div class="list-row-simple collapse collapsed pb-3 mb-4">
+                <div class="list-row-simple collapse collapsed pb-3 mb-5">
                     @relativeInclude('partials._link-form', ['shortLink' => null])
                 </div>
 
@@ -23,10 +23,11 @@
                         آیتمی یافت نشد!
                     @endforelse
                 </div>
-            </div>
-            <div class="row row-fix-m">
-                <div class="col-12 pt-4">
-                    {{ $shortLinks->appends(request()->all())->links('Component::pagination') }}
+                
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $shortLinks->appends(request()->all())->links('Component::pagination') }}
+                    </div>
                 </div>
             </div>
         </section>

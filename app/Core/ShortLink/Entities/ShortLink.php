@@ -2,6 +2,7 @@
 
 namespace App\Core\ShortLink\Entities;
 
+use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\User\Entities\User;
 use App\Core\ShortLink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
@@ -21,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property int $created_by
  * TODO: Update clicks
  * @property int $clicks
+ * @property ShortLinkSource $source
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -33,6 +35,10 @@ class ShortLink extends Model
     protected $table = 'core_shortlinks';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'source' => ShortLinkSource::class,
+    ];
 
     public function entity(): MorphTo
     {
