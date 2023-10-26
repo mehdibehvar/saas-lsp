@@ -1,13 +1,10 @@
 <?php
 
-namespace App\Modules\LMS\Faculty\Http\Resources;
+namespace App\Core\User\Http\Resources;
 
 use App\Core\User\Entities\Resume;
-use App\Core\User\Http\Resources\UserResumeCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
-use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
-use App\Modules\Support\Http\Resources\Api\V1\CommunityResource;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -78,7 +75,7 @@ class FacultyMemberResourceCollection extends JsonResource
 
     private function getCommunities($products)
     {
-        return $products->pluck('community')->filter(function ($community) {
+        return $products->pluck('community')->unique('id')->filter(function ($community) {
             if ($community != null) {
                 $community->icon_image = Storage::url($community->icon_image);
                 return $community;

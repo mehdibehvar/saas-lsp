@@ -51,7 +51,7 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
             'overall_review' => $this->overall_review,
             'enrollments_count' => $this->enrollments_count,
             'persona' => $this->personas_detail,
-            'items_count' => $this->published_items_count,
+            'items_count' => $this->published_items_count_without_chapters_and_headings,
             'category' => $this?->category,
             'terms' => $this->terms,
             'screen_url' => $this->screen_url,
