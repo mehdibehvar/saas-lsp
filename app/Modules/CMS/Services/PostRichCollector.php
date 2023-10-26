@@ -85,6 +85,7 @@ class PostRichCollector extends RichCollector
     {
         return match ($methodName) {
             'list' => PostListDTO::fromRequest($requestData),
+            default => null,
         };
     }
 }
