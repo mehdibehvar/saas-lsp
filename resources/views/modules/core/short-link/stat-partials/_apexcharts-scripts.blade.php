@@ -5,7 +5,7 @@
             series: [{
                 name: 'کلیک',
                 data: [
-                    @foreach($stats['data']['clicks'] as $stat)
+                    @foreach(array_reverse($stats['data']['clicks']) as $stat)
                         '{{ $stat['count'] }}',
                     @endforeach
                 ]
@@ -45,7 +45,7 @@
             xaxis: {
                 type: 'category',
                 categories: [
-                    @foreach($stats['data']['clicks'] as $stat)
+                    @foreach(array_reverse($stats['data']['clicks']) as $stat)
                         '{{ verta($stat['value'])->format('%d %B') }}',
                     @endforeach
                 ],
@@ -115,25 +115,10 @@
                     },
                 },
             },
+            direction: 'rtl',
         };
 
         var chartSmall = new ApexCharts(document.querySelector("#chart-small"), optionsSmall);
         chartSmall.render();
-
-        function generateDayWiseTimeSeries(baseval, count, yrange) {
-            var i = 0;
-            var series = [];
-            while (i < count) {
-                var x = baseval;
-                var y =
-                    Math.floor(Math.random() * (yrange.max - yrange.min + 1)) +
-                    yrange.min;
-
-                series.push([x, y]);
-                baseval += 86400000;
-                i++;
-            }
-            return series;
-        }
     </script>
 @endpush

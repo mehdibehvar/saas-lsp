@@ -1135,3 +1135,17 @@ if (!function_exists('getUrlWithoutProtocol')) {
         return $url;
     }
 }
+
+if (!function_exists('getFavIcon')) {
+    function getFavIcon(string $name, string $folder): string
+    {
+        $name = strtolower($name);
+        $extension = $folder == 'referrers' ? 'ico' : 'svg';
+        $file = public_path("img/icons/$folder/$name.$extension");
+        if (!file_exists($file)) {
+            return asset("img/icons/$folder/default.$extension");
+        }
+
+        return asset("img/icons/$folder/$name.$extension");
+    }
+}
