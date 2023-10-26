@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use Illuminate\Http\Request;
@@ -39,8 +40,9 @@ class ProductParamService
     {
         $products = (new ProductsFilter())
             ->withCount([
-                'items as published_items_count' => function ($query) {
-                    $query->whereNotNull('published_at');
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
                 },
                 'enrollments'
             ])

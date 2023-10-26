@@ -4,8 +4,8 @@ namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Resources\FacultyMemberResourceCollection;
 use App\Modules\LMS\Faculty\Enums\Type;
-use App\Modules\LMS\Faculty\Http\Resources\FacultyMemberResourceCollection;
 use Illuminate\Http\Request;
 
 class UserResumeController

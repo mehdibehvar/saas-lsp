@@ -6,6 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Support\Entities\Reply;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Faculty\Enums\Level;
@@ -89,6 +90,12 @@ class Faculty extends Model
         return Product::query()
             ->select('lms_products.*', 'lms_faculty.status as faculty_status')
             ->with($with)
+            ->withCount([
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                }
+            ])
             ->join('lms_faculty', function ($join) {
                 $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
                     ->whereJsonContains('lms_products.teachers', ['id' => "$this->user_id"])
@@ -104,6 +111,12 @@ class Faculty extends Model
         return Product::query()
             ->select('lms_products.*', 'lms_faculty.status as faculty_status')
             ->with($with)
+            ->withCount([
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                }
+            ])
             ->join('lms_faculty', function ($join) {
                 $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
                     ->whereRaw('JSON_EXTRACT(lms_products.teachers, "$[0].id") = ?', ["$this->user_id"]);

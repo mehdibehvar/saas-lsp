@@ -83,6 +83,7 @@ class PostRichCollector extends RichCollector
 
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
+        //TODO: All the method in this rich collector should accept dto instead of array data, then the default null must be deleted
         return match ($methodName) {
             'list' => PostListDTO::fromRequest($requestData),
             default => null,
