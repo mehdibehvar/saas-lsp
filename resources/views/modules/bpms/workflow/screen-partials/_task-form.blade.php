@@ -56,7 +56,7 @@
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="owner">
-                @if(isset($task))
+                @if(isset($task) && !empty($task->owner))
                     <option value="{{ $task->owner_id }}">{{ $task->owner->display_name }}</option>
                 @elseif(isset($currentUser))
                     <option value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>

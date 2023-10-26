@@ -11,7 +11,8 @@ class SearchText implements SearchHandler
     {
         return $query
             ->where(function ($query) use ($param) {
-                $query->where(fn($query) => $query->where('user_id', '=', $param)
+                $query->where(fn($query) => $query->where('id', '=', $param)
+                    ->orWhere('user_id', '=', $param)
                     ->orWhere('email', 'LIKE', "%$param%")
                     ->orWhere('mobile', 'LIKE', "%$param%")
                     ->orWhere('full_name', 'LIKE', "%$param%")
