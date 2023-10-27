@@ -19,6 +19,7 @@ use App\Modules\Support\Events\TopicCreated;
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class CreateShortLink implements ShouldQueue
 {
@@ -37,7 +38,7 @@ class CreateShortLink implements ShouldQueue
         }
 
         $defaultDomain = DomainUtility::getDefault();
-        $data = (new LinkData($this->getUrl($event), $event->user->id))
+        $data = (new LinkData($this->getUrl($event)))
             ->setSlug($this->getSlug($event))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
@@ -46,11 +47,20 @@ class CreateShortLink implements ShouldQueue
 
         try {
             $this->shortener->create($data);
+            return;
         } catch (ShortenerExceptions $e) {
-            // If the link is not created for any reason,
-            // we will try to shorten the link once again without specifying the slug
+        }
+
+        // If the link is not created for any reason,
+        // we will try to shorten the link once again without specifying the slug
+        try {
             $data->setSlug(null);
             $this->shortener->create($data);
+        } catch (ShortenerExceptions $e) {
+            Log::error($e->getMessage(), array_merge(
+                $data->toArray(),
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
+            ));
         }
     }
 

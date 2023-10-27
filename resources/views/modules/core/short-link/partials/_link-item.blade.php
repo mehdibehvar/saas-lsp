@@ -19,7 +19,7 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            <i class="icon fs-22 {{ $shortLink->source->getIconClass() }}"
+            <i class="icon fs-22 {{ $shortLink->source->getIconClass() }}" data-tooltip="{{ ucfirst($shortLink->source->value) }}"
                style="{{ $shortLink->source->getIconStyle() }}"></i>
         </div>
         <div class="list-col sm align-items-center">

@@ -18,6 +18,7 @@ class UrlParser
 
         foreach ($data as $key => $value) {
             if (str_contains($url, "{{{$key}}}")) {
+                $value = urlencode($value);
                 $url = str_replace("{{{$key}}}", $value, $url);
             }
         }
