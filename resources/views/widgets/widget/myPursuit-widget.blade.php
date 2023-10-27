@@ -12,8 +12,8 @@
 
                 </div>
                 <div class="padding tab-content active">
+                    @for($i=0;$i<4;$i++)
                     <div class="list-row sm grid">
-                       @for($i=0;$i<4;$i++)
                             <div class="content">
                                 <div class="scrollable">
                                     <i class="icon si-user-circle-r text-success sm ms-1"></i>
@@ -42,13 +42,13 @@
                             </span>
                                 </div>
                             </div>
-                       @endfor
                     </div>
+                    @endfor
                 </div>
 
                 <div class="tab-content padding-bottom">
+                    @for($i=0;$i<4;$i++)
                     <div class="list-row sm grid">
-                        @for($i=0;$i<4;$i++)
                             <div class="content">
                                 <div class="scrollable">
                                     <i class="icon si-user-circle-r text-success sm ms-1"></i>
@@ -77,8 +77,8 @@
                             </span>
                                 </div>
                             </div>
-                        @endfor
                     </div>
+                    @endfor
                 </div>
 
             </section>

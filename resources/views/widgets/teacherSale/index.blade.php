@@ -1,7 +1,5 @@
 @extends('layouts.base')
 @section('title', 'teacher-sale-details')
-@section('header')
-@endsection
 @section('content')
 <div class="dash-content p-stable">
     <section class="parent">
@@ -83,7 +81,7 @@
                 <div class="content">
                     <div class="scrollable">
 
-                        <img class="avatar lg d-none d-sm-inline" title="MGazori" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g">
+                        <img class="avatar lg d-none d-sm-inline" title="MGazori" src="{{ FAKER('avatar') }}">
 
                         <div class="list-col md">
                             <span class="title md">مهرداد اکبری</span>
@@ -96,23 +94,16 @@
                         <div class="list-col">
                             <span class="title md">{{to_persian(rand(400,800))}} هزار تومان</span>
                         </div>
-
                     </div>
-
-
                     <div class="list-col">
                         <span class="subtitle">{{Faker('date')}}</span>
-
                         <span class="subtitle"> {{to_persian('12:40')}}</span>
-
                     </div>
                     <span class="subtitle d-none d-lg-flex">
                         <i class="si-alert-circle fs-24 py-2 py-md-0 sm" style="color: var(--warning);"></i>
                     </span>
                 </div>
             </div>
-
-
             <div class="list-row sm grid">
                 <div class="content">
                     <div class="scrollable">
@@ -127,9 +118,7 @@
                     </div>
                     <div class="list-col">
                         <span class="subtitle">{{Faker('date')}}</span>
-
                         <span class="subtitle"> {{to_persian('12:40')}} </span>
-
                     </div>
                     <span class="subtitle d-none d-lg-flex">
                         <i class="si-alert-circle fs-24 py-2 py-md-0 sm" style="color: var(--warning);"></i>
@@ -148,8 +137,4 @@
     </section>
 </div>
 @endsection
-@section('footer')
-@include('Script::date-picker')
-@include('Script::apexcharts')
 
-@endsection

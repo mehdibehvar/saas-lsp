@@ -1,28 +1,15 @@
 /////crm crm_myPursuit_statistics chart
-const dateSample=[
-    "۰۵ خرداد ۱۴۰۱",
-    "۱۱ خرداد ۱۴۰۱",
-    "۱۹ خرداد ۱۴۰۱",
-    "۰۲ تیر ۱۴۰۱",
-    "۱۵ تیر ۱۴۰۱",
-    "۱۷ تیر ۱۴۰۱",
-    "۳۱ تیر ۱۴۰۱",
-    "۰۱ مرداد ۱۴۰۱",
-    "۰۲ مرداد ۱۴۰۱",
-    "۰۶ مرداد ۱۴۰۱",
-    "۱۵ مرداد ۱۴۰۱",
-    "۲۶ مرداد ۱۴۰۱",
-]
-const buyNum=[...Array(12).keys()].map(i=> Math.floor(Math.random() * (20)) + 1)
-let chart_widget__crm_myPursuit_statistics_options = {
+const dailyPursuitData = JSON.parse(document.getElementById('chart_widget__crm_daily_Pursuit')
+    .dataset.json);
+let chart_widget__crm_daily_Pursuit_options = {
     series: [{
         name: 'فروش',
         type: 'column',
-        data: [7.8, 5, 4.1, 6.7, 13, 4.1, 8.9, 10, 15, 12, 9.5, 4.7]
+        data: dailyPursuitData.sales,
     }, {
         name: 'تعداد خرید',
         type: 'line',
-        data: buyNum
+        data: dailyPursuitData.buyNumber,
     }],
     chart: {
         height: 350,
@@ -57,7 +44,7 @@ let chart_widget__crm_myPursuit_statistics_options = {
             ,
             {
                 formatter: function (val) {
-                    return ": "+ val + " میلیون"
+                    return ": "+ val + " عدد "
                 }
             }
         ]
@@ -110,7 +97,7 @@ let chart_widget__crm_myPursuit_statistics_options = {
             highlightDataSeries: true
         },
     },
-    labels: dateSample,
+    labels: dailyPursuitData.date,
 xaxis: {
     type: 'string'
 },
@@ -126,10 +113,11 @@ yaxis: [{
     }
 }]
 };
-let chart_widget__crm_myPursuit_statistics = new ApexCharts(document.querySelector("#chart_widget__crm_myPursuit_statistics"), chart_widget__crm_myPursuit_statistics_options);
-chart_widget__crm_myPursuit_statistics.render();
+let chart_widget__crm_daily_Pursuit = new ApexCharts(document.querySelector("#chart_widget__crm_daily_Pursuit"), chart_widget__crm_daily_Pursuit_options);
+chart_widget__crm_daily_Pursuit.render();
 
 //////crm time activity chart
+const crmActivityData = JSON.parse(document.getElementById('chart_widget__crm_time_activity').dataset.json);
 let chart_widget__crm_time_activity_options = {
     colors: ["#2679d5", "#d9b42d", "#05e293"],
     chart: {
@@ -148,12 +136,12 @@ let chart_widget__crm_time_activity_options = {
     },
     series: [{
         name: 'فعالیت',
-        data: [7, 8, 10, 20, 6, 7, 18, 10, 7, 6, 7, 6]
+        data: crmActivityData.timeActivity,
     },
     ],
     xaxis: {
         type: "string",
-        categories: dateSample,
+        categories: crmActivityData.date,
         tickAmount: 12,
         tickPlacement: 'between',
 },
@@ -239,6 +227,7 @@ var chart_widget__crm_time_activity = new ApexCharts(document.querySelector("#ch
 chart_widget__crm_time_activity.render();
 
 ////mentor scatter dateTime chart
+const mentorTimeActivityData=JSON.parse(document.getElementById("chart_widget__mentor_time_activity").dataset.json);
 let chart_widget__mentor_time_activity_options = {
     colors: ["#2679d5", "#d9b42d", "#05e293", "#a492e0"],
     chart: {
@@ -257,25 +246,25 @@ let chart_widget__mentor_time_activity_options = {
     },
     series: [{
         name: 'xp',
-        data: [7, 8, 10, 20, 6, 7, 18, 10, 7, 6, 7, 6]
+        data: mentorTimeActivityData.xpData,
     },
         {
             name: 'ip',
-            data: [12, 20, 16, 12, 15, 12, 13, 16, 12, 15, 12, 15, ]
+            data: mentorTimeActivityData.ipData,
         },
         {
             name: 'لایک',
-            data: [7, 19, 16, 16, 19, 17, 19, 16, 16, 19, 17, 19]
+            data: mentorTimeActivityData.likesData
         },
         {
             name: 'پاسخ',
-            data: [20, 22, 21, 18, 21, 20, 22, 21, 23, 21, 23, 21]
+            data: mentorTimeActivityData.answersData
         },
 
     ],
     xaxis: {
         type: "category",
-        categories: dateSample,
+        categories: crmActivityData.date,
 tickAmount: 8,
     tickPlacement: 'between',
 },
@@ -348,6 +337,7 @@ var chart_widget__mentor_time_activity = new ApexCharts(document.querySelector("
 chart_widget__mentor_time_activity.render();
 
 //////teacher monthly mixed_charts_line////
+const teacherMonthlySaleData=JSON.parse(document.getElementById('chart_widget__teacher_monthly_sale').dataset.json)
 let chart_widget__teacher_monthly_sale_options = {
     series: [{
         name: 'فروش ماه',
@@ -429,7 +419,7 @@ let chart_widget__teacher_monthly_sale_options = {
             highlightDataSeries: true
         },
     },
-    labels: dateSample,
+    labels: dailyPursuitData.date,
 xaxis: {
     type: 'string'
 },
@@ -447,3 +437,113 @@ yaxis: [{
 };
 let chart_widget__teacher_monthly_sale = new ApexCharts(document.querySelector("#chart_widget__teacher_monthly_sale"), chart_widget__teacher_monthly_sale_options);
 chart_widget__teacher_monthly_sale.render();
+
+///////teacher courses sale chart
+const teacherCoursesSaleData=JSON.parse(document.getElementById('chart_widget__teacher_courses_sale').dataset.json)
+const chartData = [{
+    name: 'java',
+    data: 3000000
+},
+    {
+        name: 'php',
+        data: 2000000
+    },
+    {
+        name: 'Go',
+        data: 1000000
+    },
+    {
+        name: 'python',
+        data: 13000000
+    },
+    {
+        name: 'C++',
+        data: 5000000
+    },
+    {
+        name: 'laravel',
+        data: 4000000
+    },
+    {
+        name: 'javascript',
+        data: 5000000
+    },
+];
+
+let chart_widget__teacher_courses_sale_options = {
+    labels: chartData.map(item => item.name),
+    series: chartData.map(item => item.data),
+
+    chart: {
+        type: 'pie',
+        locales: [fa_local],
+        defaultLocale: 'fa',
+        fontFamily: 'iransansx-fanum',
+        height: 350,
+        stacked: true,
+        toolbar: {
+            show: true
+        },
+        zoom: {
+            enabled: true
+        },
+    },
+    stroke: {
+        colors: ['#fff']
+    },
+    fill: {
+        opacity: 0.8
+    },
+
+    legend: {
+        show: true,
+        showForSingleSeries: false,
+        showForNullSeries: true,
+        showForZeroSeries: true,
+        position: 'right',
+        horizontalAlign: 'center',
+        floating: false,
+        fontSize: '14px',
+        fontFamily: 'Helvetica, Arial',
+        fontWeight: 400,
+        formatter: undefined,
+        inverseOrder: false,
+        width: undefined,
+        height: undefined,
+        display: 'flex',
+        flexDirection: 'row-reverse',
+        tooltipHoverFormatter: undefined,
+        customLegendItems: [],
+        offsetX: 0,
+        offsetY: 0,
+        labels: {
+            colors: undefined,
+            useSeriesColors: false,
+            fontFamily: 'iransansx-fanum'
+        },
+        markers: {
+            width: 12,
+            height: 12,
+            strokeWidth: 0,
+            strokeColor: '#fff',
+            fillColors: undefined,
+            radius: 12,
+            customHTML: '',
+            onClick: undefined,
+            offsetX: 5,
+            offsetY: 0
+        },
+        itemMargin: {
+            horizontal: 5,
+            vertical: 0
+        },
+        onItemClick: {
+            toggleDataSeries: true
+        },
+        onItemHover: {
+            highlightDataSeries: true
+        },
+    },
+};
+let chart_widget__teacher_courses_sale = new ApexCharts(document.querySelector("#chart_widget__teacher_courses_sale"), chart_widget__teacher_courses_sale_options);
+chart_widget__teacher_courses_sale.render();

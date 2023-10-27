@@ -16,11 +16,24 @@
                         @include('components.filter', ['inputName'=>'widget__crm-myPursuit-statistics'])
                     </div>
                 </div>
+                @php
+                    $persianDate = [];
+                    $buyNumber=[];
+                    $timeActivity=[];
+                    $sales=[7.8, 5, 4.1, 6.7, 13, 4.1, 8.9, 10, 15, 12, 9.5, 4.7];
+                    for ($i = 1; $i <= 12; $i++) {
+                        $persianDate[] = Faker('date');
+                        $buyNumber[]=rand(4,20);
+                        $timeActivity[]=rand(1,24);
+                    }
+                    $dailyPursuitData=['date'=>$persianDate,'buyNumber'=>$buyNumber,'sales'=>$sales];
+                     $crmActivityData=['date'=>$persianDate,'timeActivity'=>$timeActivity];
+                @endphp
                 <div class="padding tab-content active">
-                    <div id="chart_widget__crm_myPursuit_statistics" class="padding-top"></div>
+                    <div id="chart_widget__crm_daily_Pursuit" class="padding-top" data-json="{{ @json_encode($dailyPursuitData) }}"></div>
                 </div>
                 <div class="tab-content">
-                    <div id="chart_widget__crm_time_activity" class="padding-top"></div>
+                    <div id="chart_widget__crm_time_activity" class="padding-top" data-json="{{ @json_encode($crmActivityData) }}"></div>
                 </div>
                 <div class="tab-content">
                     <div class="table-responsive">

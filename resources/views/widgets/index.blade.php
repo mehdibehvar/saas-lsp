@@ -36,5 +36,7 @@
 @include('Script::date-picker')
 @include('Script::apexcharts')
 @include('Script::swiper')
-<script src="{{ Vite::asset('resources/js/pages/widgets.js') }}"></script>
+
+<script src="{{ Vite::asset('resources/js/pages/widgets.js') }}">
+</script>
 @endsection

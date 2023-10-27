@@ -1,7 +1,5 @@
 @extends('layouts.base')
 @section('title', 'teacher-sale-details')
-@section('header')
-@endsection
 @section('content')
 <div class="dash-content p-stable">
     <section class="parent">
@@ -143,8 +141,4 @@
     </section>
 </div>
 @endsection
-@section('footer')
-@include('Script::date-picker')
-@include('Script::apexcharts')
 
-@endsection

@@ -31,12 +31,8 @@ Route::get('/chapters', function () {
 Route::get('/maintenance-mode', function () {
     return view('errors.maintenance-mode');
 });
-Route::get('/ui-widgets', function () {
-    return view('widgets.index');
-});
-Route::get('/teacher-sale-details', function () {
-    return view('widgets.teacherSale.index');
-});
-Route::get('/mypoints/{id}',function () {
-    return view('widgets.mypoints.index');
-});
+
+Route::view('/ui-widgets','widgets.index')->name('ui-widgets');
+Route::view('/teacher-sale-details','widgets.teacherSale.index')->name('teacher-sale-details');
+Route::view('/my-points/{id}', 'widgets.mypoints.index')->name('my-points');
+

@@ -20,7 +20,7 @@
         "click-outside-vue3": "^4.0.1",
         "primeicons": "^5.0.0",
         "primevue": "^3.15.0",
-        "sass": "^1.69.4",
+        "sass": "^1.69.5",
         "vue": "^3.2.36",
         "vue-cookies": "^1.8.3",
         "vue-loader": "^17.0.0",
