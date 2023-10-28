@@ -20,7 +20,7 @@ class ProductResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'category_id'=> $this->category_id,
+            'category_id' => $this->category_id,
             'title_fa' => $this->title_fa,
             'title_en' => $this->title_en,
             'slug' => $this->slug,
@@ -42,17 +42,49 @@ class ProductResource extends JsonResource
         if (!is_null($appName)) {
             if ($appName === 'lux_cake') {
                 return [
-                    'filling' => [
-                        [
-                            'id' => 1,
-                            'title_fa' => 'کاکائویی',
-                            'title_en' => 'Cocoa'
-                        ], [
-                            'id' => 2,
-                            'title_fa' => 'گردویی',
-                            'title_en' => 'Walnut'
-                        ]
+                    [
+                        'id' => 1,
+                        'name_fa' => 'تاپر',
+                        'name_en' => 'topper',
+                        'values' => [
+                            [
+                                'id' => 1,
+                                'name_fa' => 'اسم',
+                                'name_en' => 'name'
+                            ], [
+                                'id' => 2,
+                                'name_fa' => 'حروف',
+                                'name_en' => 'letter'
+                            ],
+                            [
+                                'id' => 3,
+                                'name_fa' => 'اعداد',
+                                'name_en' => 'number'
+                            ],
+                            [
+                                'id' => 4,
+                                'name_fa' => 'عروسی',
+                                'name_en' => 'wedding'
+                            ],
+                            [
+                                'id' => 5,
+                                'name_fa' => 'شکل',
+                                'name_en' => 'object'
+                            ]
+                        ],
                     ],
+                    [
+                        'id' => 2,
+                        'name_fa' => 'شمع',
+                        'name_en' => 'candle',
+                        'values' => [
+                            [
+                                'id' => 1,
+                                'name_fa' => 'اعداد',
+                                'name_en' => 'number'
+                            ]
+                        ],
+                    ]
                 ];
             }
             return [];
