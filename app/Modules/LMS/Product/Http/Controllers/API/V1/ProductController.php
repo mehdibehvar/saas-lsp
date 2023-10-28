@@ -8,6 +8,7 @@ use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -46,30 +47,7 @@ class ProductController extends Controller
 
     public function rich(Request $request)
     {
-        $methods = $request->get('methods');
-
-        if (is_null($methods)) {
-            return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
-        }
-
-        try {
-            foreach ($methods as $methodName => $methodArgs) {
-                if (method_exists($this->productRichCollector, Str::camel($methodName))) {
-                    if (str_ends_with($methodArgs, '%')) {
-                        $methodArgs = json_decode(rtrim($methodArgs, '%'), true);
-                    } else {
-                        $methodArgs = json_decode($methodArgs, true);
-                    }
-
-                    $this->productRichCollector->{Str::camel($methodName)}($request, $methodArgs);
-                }
-            }
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-
-
-        return JsonResponse::success('', $this->productRichCollector->result());
+        return JsonResponse::success('', $this->productRichCollector->fromRequest($request)->result());
     }
 
     /**
@@ -488,17 +466,14 @@ class ProductController extends Controller
 
     public function getDemoVideos(Request $request, Product $product)
     {
-        $demoVideos = $product
-            ->items()
-            ->with('attachments')
-            ->where('type', ProductItemType::Video)
-            ->where('is_demo', 1)
-            ->inRandomOrder()
-            ->take(($request->get('count') ?? 7))
-            ->get()
-            ->toArray();
+        $demoVideoDTO = DemoVideosDTO::fromRequest($request->all());
+        if (!$demoVideoDTO->getProductId()) {
+            $demoVideoDTO->setProductId($product->id);
+        }
 
-        return JsonResponse::success('', $demoVideos);
+        $this->productRichCollector->demoVideos($request, $demoVideoDTO);
+
+        return JsonResponse::success('', $this->productRichCollector->result('demo_videos'));
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void

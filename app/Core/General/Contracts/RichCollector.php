@@ -22,9 +22,10 @@ abstract class RichCollector
             if (str_contains($methodName, '-')) {
                 $methodName = explode('-', $methodName)[0];
             }
-            if (method_exists($this, Str::camel($methodName))) {
+            $methodName = Str::camel($methodName);
+            if (method_exists($this, $methodName)) {
                 $methodArgs = $this->getMethodArgs($methodName, $methodArgs);
-                $this->{Str::camel($methodName)}($request, $methodArgs);
+                $this->{$methodName}($request, $methodArgs);
             }
         }
 
