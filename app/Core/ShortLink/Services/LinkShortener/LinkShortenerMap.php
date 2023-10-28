@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService;
+namespace App\Core\ShortLink\Services\LinkShortener;
 
-use App\Core\ShortLink\LinkShortenerService\Shorteners\Zaya;
+use App\Core\ShortLink\Services\LinkShortener\Shorteners\Zaya;
 
 enum LinkShortenerMap: string
 {

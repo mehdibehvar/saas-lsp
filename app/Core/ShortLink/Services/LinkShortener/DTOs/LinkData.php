@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService\DTOs;
+namespace App\Core\ShortLink\Services\LinkShortener\DTOs;
 
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use Illuminate\Contracts\Support\Arrayable;

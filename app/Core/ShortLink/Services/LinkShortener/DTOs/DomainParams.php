@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService\DTOs;
+namespace App\Core\ShortLink\Services\LinkShortener\DTOs;
 
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Support\Arrayable;

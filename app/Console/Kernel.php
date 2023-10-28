@@ -7,7 +7,7 @@ use App\Core\ShortLink\Jobs\CreateShortLinkForCmsPosts;
 use App\Core\ShortLink\Jobs\CreateShortLinkForHlmsCourses;
 use App\Core\ShortLink\Jobs\CreateShortLinkForLmsProducts;
 use App\Core\ShortLink\Jobs\CreateShortLinkForSupportTopics;
-use App\Core\ShortLink\LinkShortenerService\LinkShortener;
+use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Enrollment\Commands\MigrateChapterEnrollmentsToEnrollmentsTable;

@@ -3,9 +3,9 @@
 namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
-use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
-use App\Core\ShortLink\LinkShortenerService\LinkShortenerManager;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
+use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
+use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use Symfony\Component\HttpFoundation\Response;
 
 class ShortLinkStatsController

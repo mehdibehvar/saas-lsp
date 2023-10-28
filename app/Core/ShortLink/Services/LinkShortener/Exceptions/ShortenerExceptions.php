@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService\Exceptions;
+namespace App\Core\ShortLink\Services\LinkShortener\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\TechnicalException;
 

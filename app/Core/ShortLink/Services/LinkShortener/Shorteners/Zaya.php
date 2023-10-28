@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService\Shorteners;
+namespace App\Core\ShortLink\Services\LinkShortener\Shorteners;
 
-use App\Core\ShortLink\LinkShortenerService\Contract\Shortener;
-use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
-use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
-use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
+use App\Core\ShortLink\Services\LinkShortener\Contract\Shortener;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\DomainParams;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
 use Tousanco\LaravelZaya\Domain;
 use Tousanco\LaravelZaya\Link;
 use Tousanco\LaravelZaya\Stats;

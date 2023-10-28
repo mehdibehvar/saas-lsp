@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService;
+namespace App\Core\ShortLink\Services\LinkShortener;
 
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
-use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
+use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 
 class LinkShortener
 {

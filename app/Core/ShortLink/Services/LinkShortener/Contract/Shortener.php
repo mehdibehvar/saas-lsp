@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService\Contract;
+namespace App\Core\ShortLink\Services\LinkShortener\Contract;
 
-use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
-use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
-use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\DomainParams;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
 
 interface Shortener
 {

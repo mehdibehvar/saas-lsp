@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Core\ShortLink\LinkShortenerService;
+namespace App\Core\ShortLink\Services\LinkShortener;
 
-use App\Core\ShortLink\LinkShortenerService\Contract\Shortener;
-use App\Core\ShortLink\LinkShortenerService\DTOs\DomainParams;
-use App\Core\ShortLink\LinkShortenerService\DTOs\LinkData;
-use App\Core\ShortLink\LinkShortenerService\DTOs\StatisticsParams;
-use App\Core\ShortLink\LinkShortenerService\Exceptions\ShortenerExceptions;
+use App\Core\ShortLink\Services\LinkShortener\Contract\Shortener;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\DomainParams;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
+use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 
 class LinkShortenerManager
 {
