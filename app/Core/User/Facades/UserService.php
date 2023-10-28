@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static hasRole(string|array $role)
  * @method static loginUsingId(int $id, bool $remember = false, string $guard = null): Authenticatable|bool
  * @method static findByMobileAndEmail(string $mobile, string $email): ?User
- * @method static find(int $id): ?User
+ * @method static find(int $keyword, array $with = []): ?User
  *
  * @see \App\Core\General\Services\User\UserService
  */

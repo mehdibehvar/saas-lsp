@@ -4,9 +4,9 @@
         @if($nextTask)
             <div class="mt-4 mb-2 mb-xl-0 row">
                 <div class="col-6">
-                    <button type="button" class="btn sm border-0 w-100" data-jsc="ajax-request"
+                    <button type="button" class="btn sm b-0 w-100" data-jsc="ajax-request"
                             data-after-success="replace" data-target="#task-details"
-                            data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $nextTask->id, 'workflow' => $workflow->id]) }}"}'>
+                            data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $nextTask->id]) }}"}'>
                         <i class="si-chevron-right-r"></i>
                         <span>تسک بعدی</span>
                     </button>
@@ -15,7 +15,7 @@
         @endif
         <button class="reload-current-task d-none" data-jsc="ajax-request"
                 data-after-success="replace" data-target="#task-details"
-                data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id, 'workflow' => $workflow->id]) }}"}'>
+                data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
             بروزرسانی
         </button>
     </div>
@@ -116,7 +116,7 @@
             $(elm).val(generateCouponCode());
         });
 
-        $('.coupon-form .reload-coupon-code').on('click', function (e) {
+        $(document).on('click', '.coupon-form .reload-coupon-code', function (e) {
             e.preventDefault();
             e.stopPropagation();
 
@@ -125,6 +125,20 @@
 
         $('.fa-number').each(function (index, elm) {
             $(elm).text(toFaNumber($(elm).text()))
+        });
+
+        $(document).on('change', 'select[name=state]', function () {
+            let _this = $(this),
+                value = _this.val()
+                form = _this.closest('form');
+
+            if(_this.find('option[value='+value+']').hasClass('final-failed')) {
+                form.find('input[name=next_followup_date]').addClass('d-none');
+                form.find('select[name=failureReason]').removeClass('d-none');
+            } else {
+                form.find('input[name=next_followup_date]').removeClass('d-none');
+                form.find('select[name=failureReason]').addClass('d-none');
+            }
         });
     });
 </script>

@@ -3,10 +3,9 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Exceptions\AuthExceptions;
 use App\Core\Authentication\Utilities\Verification;
-use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
@@ -14,8 +13,9 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
-use App\Core\User\Validators\API\MobileVerificationCodeValidator;
+use App\Core\User\Services\UserSlugService;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Core\User\Validators\API\UploadProfileImageValidator;
@@ -27,7 +27,6 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
-use Creativeorange\Gravatar\Facades\Gravatar;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -35,11 +34,8 @@ use InvalidArgumentException;
 
 class UserController extends Controller
 {
-    private UserRichCollector $userRichCollector;
-
-    public function __construct()
+    public function __construct(private UserSlugService $userSlugService, private UserRichCollector $userRichCollector)
     {
-        $this->userRichCollector = new UserRichCollector();
     }
 
     public function rich(Request $request)
@@ -91,30 +87,20 @@ class UserController extends Controller
     public function find(Request $request, $id)
     {
         $with = json_decode($request->get('with') ?? '', true) ?? [];
-        $usersFilter = new UsersFilter();
-        $user = $usersFilter
-            ->with($with)
-            ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
-            ->first();
+        $user = UserService::find($id, $with);
 
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 
-    public function me(Request $request)
+    public function me(Request $request, Avatar $avatar)
     {
         $user = $request->user();
-        if (is_null($user->avatar_url) && $user->email && is_valid_email($user->email)) {
-            $user->avatar_url = Gravatar::get($user->email);
-        }
+        $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
-                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
+                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::FAILED])
                     ->where('user_id', '=', $user->id);
             })->count();
-
-        unset($user['password']);
 
         return JsonResponse::success('', $user->toArray());
     }
@@ -127,19 +113,16 @@ class UserController extends Controller
         }
 
         try {
-            $user = $request->user();
+            $user = UserService::user();
+            $user->real_name = $updateUserValidator->get('real_name');
+            $user->display_name = $updateUserValidator->get('display_name');
+            $user->username = $updateUserValidator->get('username');
+            $user->gender = $updateUserValidator->get('gender');
+            $user->birth_date = $updateUserValidator->get('birth_date');
 
-            $updatedUser = $user->update([
-                'real_name' => $updateUserValidator->get('real_name'),
-                'display_name' => $updateUserValidator->get('display_name'),
-                'username' => $updateUserValidator->get('username'),
-                'gender' => $updateUserValidator->get('gender'),
-                'birth_date' => $updateUserValidator->get('birth_date'),
-            ]);
+            $user->updateDescription($updateUserValidator->get('description'));
 
-            $user->updateDescription($updateUserValidator->get('description'))->save();
-
-            if (!$updatedUser) {
+            if (!$user->save()) {
                 throw new InvalidArgumentException('لطفا دوباره تلاش کنید');
             }
         } catch (Exception $exception) {

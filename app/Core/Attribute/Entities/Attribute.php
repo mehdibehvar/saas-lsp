@@ -7,10 +7,11 @@ use App\Core\Attribute\Enums\AttributeType;
 use App\Core\Term\Entities\Term;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Attribute extends Model
 {
-    use HasFactory;
+    use SoftDeletes, HasFactory;
 
     protected $table = 'core_attributes';
     protected $perPage = 20;

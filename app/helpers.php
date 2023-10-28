@@ -11,6 +11,13 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
+if (!function_exists('menu')) {
+    function menu(): \App\Core\Access\Services\MenuService
+    {
+        return new \App\Core\Access\Services\MenuService();
+    }
+}
+
 if (!function_exists('convert_seconds_to_hour')) {
     function convert_seconds_to_hour($seconds)
     {
@@ -95,11 +102,7 @@ if (!function_exists('has_min_access')) {
             return false;
         }
 
-        if ($roleLevelByPermission->value >= $roleLevel->value) {
-            return true;
-        }
-
-        return false;
+        return $roleLevelByPermission->value >= $roleLevel->value;
     }
 }
 
@@ -126,7 +129,7 @@ if (!function_exists('has_access')) {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
         } else {
-            $user = \Illuminate\Support\Facades\Auth::user();
+            $user = UserService::user();
             $userPermissions = $user->permissions ?? [];
         }
 
@@ -915,8 +918,7 @@ if (!function_exists('get_verification_fields')) {
     {
         $verificationFields = json_decode(setting('verification_fields'), true);
 
-        return !is_array($verificationFields) || empty($verificationFields)
-            ? config('platform.default_verification_fields') : $verificationFields;
+        return $verificationFields ?? [];
     }
 }
 
@@ -992,14 +994,14 @@ if (!function_exists('nice_price')) {
             $format = str_replace('%.1f', '%d', $format);
         }
 
-        return sprintf($format, $digit, $string);
+        return to_persian(sprintf($format, $digit, $string));
     }
 }
 
 if (!function_exists('nice_date')) {
     function nice_date($date, string $pattern = '%d %B Y'): string
     {
-        return verta($date)->format($pattern);
+        return to_persian(verta($date)->format($pattern));
     }
 }
 
@@ -1010,7 +1012,7 @@ if (!function_exists('nice_remaining_time')) {
             $date = Carbon::parse($date);
         }
 
-        return $date->diffForHumans();
+        return to_persian($date->diffForHumans());
     }
 }
 
@@ -1018,5 +1020,15 @@ if (!function_exists('remove_shared_cookie')) {
     function remove_shared_cookie(string $cookieName)
     {
         setcookie($cookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
+    }
+}
+
+if (!function_exists('client_url')) {
+    function client_url($path = '')
+    {
+        $base = rtrim(setting('client_url'), '/');
+        $path = ltrim($path, '/');
+
+        return "$base/$path";
     }
 }

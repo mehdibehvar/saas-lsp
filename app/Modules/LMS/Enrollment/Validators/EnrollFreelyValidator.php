@@ -3,11 +3,13 @@
 namespace App\Modules\LMS\Enrollment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\UserProductService;
 use function PHPUnit\Framework\matches;
 
 class EnrollFreelyValidator extends EntityValidator
@@ -45,8 +47,8 @@ class EnrollFreelyValidator extends EntityValidator
         } elseif ($entityType == ProductItem::class) {
             $this->entity = ProductItem::find($entityId);
         }
-
-        if (Enrollment::exists($this->requestData['user_id'], $entityId, $entityType)) {
+        $userProductService = new UserProductService();
+        if ($userProductService->getEnrollment($this->entity, User::find($this->requestData['user_id']))) {
             $this->setError("این کاربر قبلا در محصول {$this->entity->title} ثبت نام شده است.");
 
             return true;

@@ -290,11 +290,11 @@
       > .content{
         background: var(--section-bg);
         flex-grow: 1;
-        margin: calc(var(--base-gutter) * 1.5 * -1) 0 0 0;
+        margin-top: calc(var(--base-gutter) * 1.5 * -1);
         display: -webkit-flex;
         display: flex;
         flex-direction: column;
-        padding: calc(var(--base-gutter) * 1.5) 0;
+        padding: calc(var(--base-gutter) * 2) 0  calc(var(--base-gutter) * 1.5) 0;
         border-radius: 0 0 var(--base-radius) var(--base-radius);
         --overlay: white;
         .sticky-header{

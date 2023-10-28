@@ -18,8 +18,7 @@ use Illuminate\Support\Carbon;
  * @property UnitType $type
  * @property string $name_en
  * @property string $name_fa
- * @property string $icon_image
- * @property string $icon_code
+ * @property string $icon_url
  * @property boolean $is_buyable
  * @property boolean $is_active
  * @property boolean $is_cashable
@@ -28,7 +27,6 @@ use Illuminate\Support\Carbon;
  * @property json $payload
  * @property json $convert_conditions
  * @property json $transfer_conditions
- * @property json $access_for
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -46,7 +44,6 @@ class Unit extends Model
         'is_buyable' => 'boolean',
         'is_cashable' => 'boolean',
         'is_active' => 'boolean',
-        'access_for' => 'array',
         'transfer_conditions' => 'array',
         'convert_conditions' => 'array',
         'payload' => 'array',
@@ -81,18 +78,6 @@ class Unit extends Model
         $spentUserUnits = self::getSumSpentUnits($user, $unitId);
 
         return $earnUserUnits - $spentUserUnits;
-    }
-
-    public function getAccessForPositions(): array
-    {
-        $positions = $this->access_for['positions'] ?? [];
-        if (count($positions) <= 0) {
-            return [];
-        }
-
-        return Position::query()
-            ->whereIn('name_en', $positions)
-            ->get(['name_en', 'name_fa', 'id'])->toArray();
     }
 
     public function getTransferConditionsPositions(): array

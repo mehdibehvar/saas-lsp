@@ -1,35 +1,38 @@
 @extends('layouts.base')
 @section('title', 'دانشجویان')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['دانشجویان'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-3','input_class' => ''])
-                <div class="col-9 d-flex d-lg-none me-auto ltr">
+                @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-1','input_class' => ''])
+                <div class="col-9 d-flex align-items-center d-md-none me-auto ltr">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                    <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
+                       data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
+                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified" data-tooltip="صدور گواهی پایان دوره "></a>
+                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square" data-tooltip="افزودن ثبت نامی جدید"></a>
+                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus" data-tooltip="فعالسازی دوره هدیه"></a>
                 </div>
-                <div class="col-xl-2 col-lg-3 col-md-2 col-sm-6 d-none d-lg-flex filter-content">
+                <div class="col-xl-2 col-md-2 col-6 d-none d-md-flex filter-content">
                     <div class="input sm">
                         <input type="text" name="min_progress">
                         <label>حداقل پیشرفت</label>
                     </div>
                 </div>
-                <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="product" id="" class="select2 sm">
-                        @foreach($onSaleProducts as $product)
-                            <option value="{{ $product->id }}">{{ $product->title }}</option>
-                        @endforeach
-                    </select>
+                <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
+                    <select name="product" id="product_search"></select>
                 </div>
-                <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                </div>
-                <div class="col-xl-3 col-lg-12 col-sm-6 ltr d-none d-lg-flex filter-content">
+                <div class="col-xl-5 col-lg-4 ltr d-none d-md-flex">
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
-                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"></a>
-                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square"></a>
-                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus"></a>
-                    <button class="btn-circle sm si-filter-2 filter-btn d-inline-flex d-none"></button>
+                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified" data-tooltip="صدور گواهی پایان دوره "></a>
+                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square" data-tooltip="افزودن ثبت نامی جدید"></a>
+                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus" data-tooltip="فعالسازی دوره هدیه"></a>
                 </div>
             </div>
             <div class="content">
@@ -74,6 +77,108 @@
                                 id: item.id,
                                 text: item.real_name + " - " + item.email,
                             };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#product_search').select2({
+                selectionCssClass: "sm",
+                placeholder: 'انتخاب دوره',
+                ajax: {
+                    url: '<?= route('lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
+                            per_page: 20,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id  + '-' + item.item_type,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id  + '-' + item.item_type,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
+
+                        });
+                        return {
+                            results: results,
+                        };
+                    },
+                }
+            });
+
+            $('#product_chapter_lists').select2({
+                ajax: {
+                    url: '<?= route('lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
+                            per_page: 20,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id  + '-' + item.item_type,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id  + '-' + item.item_type,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#src_product_id, #target_product_id').select2({
+                ajax: {
+                    url: '<?= route('lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            product_search_keyword: params.term,
+                            product_item_search_keyword: params.term,
+                            productItemType: 1,
+                            per_page: 20,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            if(item.item_type == 'product'){
+                                return {
+                                    id: item.id + '-' + item.item_type,
+                                    text: 'دوره: ' + item.title,
+                                };
+                            }else{
+                                return {
+                                    id: item.id +  '-' + item.item_type,
+                                    text: 'سرفصل: ' + item.title,
+                                };
+                            }
                         });
                         return {
                             results: results,

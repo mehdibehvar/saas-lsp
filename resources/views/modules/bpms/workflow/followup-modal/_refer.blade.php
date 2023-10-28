@@ -20,8 +20,9 @@
                         <label>اولویت</label>
                         <select name="priority" class="select2">
                             @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
-                                <option {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
-                                        value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                                <option
+                                    {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
+                                    value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -31,7 +32,9 @@
                         <label>مرحله</label>
                         <select name="state">
                             @foreach($workflow->states as $state)
-                                <option value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                                <option class="{{ $state->position->isFinalFailed() ? 'final-failed' : '' }}"
+                                        value="{{ $state->id }}"
+                                    {{ $task->state_id == $state->id ? 'selected' : '' }}>{{ $state->name_fa }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -53,8 +56,17 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-8">
-                            <input type="text" class="sm datepicker-end ltr" name="next_followup_date"
-                                   placeholder="تاریخ پیگیری بعدی"/>
+                            <input type="text"
+                                   class="sm datepicker-end ltr {{ $task->state->position->isFinalFailed() ? 'd-none' : '' }}"
+                                   name="next_followup_date" placeholder="تاریخ پیگیری بعدی" autocomplete="off"/>
+                            <select class="sm {{ !$task->state->position->isFinalFailed() ? 'd-none' : '' }}"
+                                    name="failureReason">
+                                <option value="" disabled selected>انتخاب دلیل شکست</option>
+                                @foreach($workflow->failureReasons as $failureReason)
+                                    <option {{ $task->failure_reason_id == $failureReason->id ? 'selected' : '' }}
+                                            value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="col-lg-2 col-4">
                             <button class="btn-success sm w-100">ارجاع</button>

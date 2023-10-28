@@ -76,7 +76,7 @@
             <input type="hidden" name="is_filterable" value="0"/>
             <input class="switch" type="checkbox"
                    value="1"
-                   name="is_filterable" {{ isset($attribute) && $attribute->is_attributeable ? 'checked' : '' }}>
+                   name="is_filterable" {{ isset($attribute) && $attribute->is_filterable ? 'checked' : '' }}>
             نمایش در لیست فیلترها
         </label>
     </div>

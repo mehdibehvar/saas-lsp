@@ -76,18 +76,19 @@
                             </div>
                         </div>
                         <div class="row mt-3 align-items-center">
-                            <div class="col-sm-6">
+                            <div class="col-sm-7">
                                 <div class="input-group">
-                                    <label>نویسنده مقاله</label>
-                                    <select name="author_id" id="" class="select2">
-                                        @foreach($authors as $author)
-                                            <option value="{{ $author->id }}"
-                                                    @if($author->id == $currentUser->id) selected="selected" @endif>{{ $author->display_name }}</option>
-                                        @endforeach
-                                    </select>
+                                    <label>نویسنده</label>
+                                    {{--                                    <select name="author_id" id="" class="select2">--}}
+                                    {{--                                        @foreach($authors as $author)--}}
+                                    {{--                                            <option value="{{ $author->id }}"--}}
+                                    {{--                                                    @if($author->id == $currentUser->id) selected="selected" @endif>{{ $author->display_name }}</option>--}}
+                                    {{--                                        @endforeach--}}
+                                    {{--                                    </select>--}}
+                                    <select name="author_id" class="select2_user_avatar"></select>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-5">
                                 <div class="input-group">
                                     <label>تاریخ انتشار</label>
                                     <input type="text" class="datepicker ltr" name="deadline"
@@ -133,4 +134,5 @@
 @section('footer')
     @include('Script::ckeditor-mini')
     @include('Script::date-picker')
+    <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
 @endsection

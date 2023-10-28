@@ -2,8 +2,6 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -29,19 +27,18 @@ class TopicController
 {
     public function list(Request $request)
     {
-        event(new UserRegistered(User::query()->find(32470)));
-
         $user = UserService::user();
         $topics = (new TopicsFilter)
+            ->withCount('replies')
+            ->with(['creator', 'attachments', 'community', 'lastReplier', 'resolver'])
             ->status($request->get('status'))
-            ->search($request->get('s'))
-            ->orderByTeam();
+            ->search($request->get('s'));
 
         if ($request->get('me') == 1) {
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('created_at', 'DESC')
+        $topics = $topics->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.support.topic.list', compact('topics'));
@@ -52,7 +49,7 @@ class TopicController
         $user = UserService::user();
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topic->addViews();
+        $topic->addViews()->save();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }

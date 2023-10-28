@@ -18,7 +18,7 @@ class BadgeController
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $badges = (new BadgeFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
+            ->orderByDesc('created_at')
             ->paginate($paginatePerPage);
 
         return WebResponse::view('modules.gamification.badge.list', compact('badges'));
@@ -49,24 +49,23 @@ class BadgeController
         $validator = BadgeValidator::validateOrFail($request->all());
         $data = $validator->only([
             'name_fa', 'name_en', 'badge_group',
-            'order_in_group', 'is_active', 'icon_image',
-            'icon_code', 'payload', 'assignment_conditions',
+            'order_in_group', 'is_active', 'icon_url',
+            'payload', 'assignment_conditions',
         ]);
 
         $badge->name_en = $data['name_en'];
         $badge->name_fa = $data['name_fa'];
-        $badge->icon_code = $data['icon_code'];
         $badge->badge_group = $data['badge_group'];
         $badge->order_in_group = $data['order_in_group'];
         $badge->is_active = isset($data['is_active']);
         $badge->payload = $data['payload'] ?? null;
-
         $badge->assignment_conditions = $data['assignment_conditions'] ?? null;
 
-        if (isset($data['icon_image'])) {
-            $fileData = json_decode($data['icon_image'], true);
+        $badge->icon_url = '';
+        if (isset($data['icon_url'])) {
+            $fileData = json_decode($data['icon_url'], true);
             $attachment = Attachment::createOrUpdate($fileData, $data['name_en']);
-            $badge->icon_image = $attachment->url;
+            $badge->icon_url = storage_url($attachment->url);
         }
 
         $badge->save();
@@ -85,6 +84,6 @@ class BadgeController
     private function getUnites(): array
     {
         return Unit::query()
-            ->select(['id', 'name_fa', 'icon_code', 'name_fa'])->get()->toArray();
+            ->select(['id', 'name_fa', 'icon_url', 'name_fa'])->get()->toArray();
     }
 }

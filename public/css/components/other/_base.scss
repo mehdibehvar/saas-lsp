@@ -448,7 +448,7 @@ tool-tip {
     }
 }
 .sticky-action{
-    z-index: 1000000;
+    z-index: 3;
     position: fixed;
     left: calc(var(--base-gutter) * 2);
     bottom: calc(var(--base-gutter) * 2);
@@ -463,16 +463,42 @@ tool-tip {
         bottom: 30px;
         width: 275px;
         max-width: calc(100vw - (var(--base-gutter) * 6));
+        height: fit-content;
         box-shadow: 0 0 24px rgba(8, 25, 43, .1);
         transform-origin: left bottom;
         transition: .15s;
         z-index: 2;
         overflow: hidden;
+        &.md{
+            width: 400px;
+        }
     }
     &:not(.show){
         .action-content{
             transform: scale(0);
             opacity: 0;
         }
+    }
+    &.bottom-start{
+        .action-content{
+            left: inherit;
+            bottom: inherit;
+            right: 20px;
+            top: 30px;
+            transform-origin: right top;
+        }
+    }
+    &.bottom-end{
+        .action-content{
+            left: 30px;
+            bottom: inherit;
+            right: inherit;
+            top: 30px;
+            transform-origin: left top;
+        }
+    }
+    &.position-relative{
+        left: inherit;
+        bottom: inherit;
     }
 }

@@ -1,23 +1,29 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $document->creator ? $document->creator->avatar : asset('img/robot.svg') }}"
-                 alt="{{ $document->creator->name ?? 'Robot' }}">
-            <div class="list-col md">
-                <span class="title">{{ $document->creator->display_name ?? 'سیستم' }}</span>
-                <span class="subtitle fa-number">{{ nice_date($document->created_at) }}</span>
-            </div>
+            <img class="avatar xxl"
+                 src="{{ $document->user?->avatar_url }}"
+                 alt="{{ $document->creator->name ?? 'Robot' }}"
+                 data-tooltip="سند توسط {{ $document->creator->display_name ?? 'سیستم' }} با {{ to_persian(sizeof($document->records)) }} رکورد ایجاد شد.">
             <div class="list-col lg d-none d-md-flex">
                 <span class="title">{!! $document->user?->display_name !!}</span>
                 <span class="subtitle">{!! $document->description1 !!}</span>
             </div>
         </div>
-        <div class="list-col sm">{{ $document->type->toPersian() }}</div>
-        <div class="list-col sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
-        <div class="list-col sm fa-number">{{ number_format($document->sum_amount) }} تومان</div>
+        <div class="list-col sm">
+            <span class="title"> {{ $document->type->toPersian() }} </span>
+            <span class="subtitle fa-number">{{ number_format($document->sum_amount) }} تومان</span>
+        </div>
+        <div class="list-col sm ">
+            <span
+                class="title fs-14 {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</span>
+            <span class="subtitle fa-number">{{ nice_date($document->created_at) }}</span>
+
+        </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
-            <a href="{{ route('accounting.document.edit', $document->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="{{ route('accounting.document.edit', $document->id) }}"
+               class="row-icon btn-circle sm si-edit-3"></a>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
                   data-modal='{"action":"{{ route('accounting.document.delete', $document->id) }}","header":"حذف سند","message":"آیا قصد دارید این سند را حذف کنید؟","btn":"حذف"}'></span>
         </div>
@@ -49,14 +55,16 @@
                         <div class="list-row bg-primary-3">
                             <div class="content align-items-center">
                                 <div class="list-col md">
-                                    <span class="title">Σ:</span>
+                                    <span class="title fs-15">مجموع:</span>
                                 </div>
                                 <div class="list-col flex-grow-1"></div>
                                 <div class="list-col sm">
-                                    <span class="title text-danger">{{ number_format($document->sumDebtorAmountRecords()) }}</span>
+                                    <span
+                                        class="title text-danger">{{ to_persian(number_format($document->sumDebtorAmountRecords())) }}</span>
                                 </div>
                                 <div class="list-col sm">
-                                    <span class="title text-success">{{ number_format($document->sumCreditorAmountRecords()) }}</span>
+                                    <span
+                                        class="title text-success">{{ to_persian(number_format($document->sumCreditorAmountRecords())) }}</span>
                                 </div>
                             </div>
                         </div>

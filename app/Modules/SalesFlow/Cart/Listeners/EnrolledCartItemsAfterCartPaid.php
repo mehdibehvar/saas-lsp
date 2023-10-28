@@ -13,9 +13,11 @@ use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Shop\Enums\OrderPaymentStatus;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
@@ -29,12 +31,13 @@ class EnrolledCartItemsAfterCartPaid
     {
         $user = $event->user;
         $cart = $event->cart;
+        $payment = $event->payment;
         if (!$cart->status->isPaid()) {
             CartException::cartCannotBePaid();
         }
 
         /* @var CartItem $item */
-        foreach ($cart->items as $item) {
+        foreach ($cart->items()->with('cart', 'cart.coupon')->get() as $item) {
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {
                 $this->handleLMSProduct($item, $entity, $user);
@@ -47,14 +50,8 @@ class EnrolledCartItemsAfterCartPaid
             }
 
             if (get_class($entity) == ShopProduct::class) {
-                $this->handleShopProduct($item, $entity, $user);
+                $this->handleShopProduct($item, $entity, $user, $payment);
             }
-        }
-
-        try {
-            event(new SalesFlowCompleted($cart, $user));
-        }catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
         }
     }
 
@@ -63,7 +60,7 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->amountPaidForThisItem())->save();
     }
 
     /**
@@ -71,11 +68,13 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->amountPaidForThisItem())->save();
     }
 
-    private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)
+    private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user, Payment $payment)
     {
-        ShopOrder::direct($item, $user)->save();
+        ShopOrder::direct($item, $user, $payment)->update([
+            'payment_status'=> OrderPaymentStatus::Succeeded->value,
+        ]);
     }
 }

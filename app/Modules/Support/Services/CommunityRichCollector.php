@@ -3,15 +3,15 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
-use App\Modules\Support\Http\Resources\BestUsersResource;
-use Illuminate\Support\Facades\DB;
+use App\Modules\Support\Http\Resources\Api\V1\BestUsersResource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CommunityRichCollector extends RichCollector
 {
@@ -91,12 +91,12 @@ class CommunityRichCollector extends RichCollector
             $communitiesId = array_merge($communityChildren, [$community->id]);
         }
 
-        $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
+        $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
             ->whereIn('community_id', $communitiesId);
 
         if (CommunityTopicOrder::Newest->value == $data['filter_by']) {
             $topics = $topics
-                ->orderByDesc('created_at')
+                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } elseif (CommunityTopicOrder::MostControversial->value == $data['filter_by']) {
 
@@ -113,7 +113,7 @@ class CommunityRichCollector extends RichCollector
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         } else {
             $topics = $topics
-                ->orderByDesc('created_at')
+                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         }
 
@@ -192,9 +192,23 @@ class CommunityRichCollector extends RichCollector
 
     public function participantsCount(Request $request)
     {
-        $this->data['participants_count'] = Reply::query()
+        $repliesCount = (int)Reply::query()
             ->select(['replier_id'])
             ->groupBy('replier_id')
+            ->get()
             ->count();
+
+        $creatorCount = (int)Topic::query()
+            ->select(['creator_id'])
+            ->groupBy('creator_id')
+            ->get()
+            ->count();
+
+        $this->data['participants_count'] = $repliesCount + $creatorCount;
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return null;
     }
 }

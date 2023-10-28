@@ -4,11 +4,13 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
+use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $items_count
  * @property string $ip
  * @property CartStatus $status
+ * @property CartSourceDevice $source_device
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -45,6 +48,7 @@ class Cart extends Model
 
     protected $casts = [
         'status' => CartStatus::class,
+        'source_device' => CartSourceDevice::class,
     ];
 
     protected static function newFactory(): CartFactory
@@ -64,6 +68,7 @@ class Cart extends Model
             $cart->user_id = $user->id;
             $cart->ip = $ip;
             $cart->status = CartStatus::DRAFT;
+            $cart->source_device = RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
             $cart->save();
         }
 
@@ -160,6 +165,21 @@ class Cart extends Model
         return $this->hasMany(CartItem::class, 'cart_id');
     }
 
+    public function shopProductItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'shop_products');
+    }
+
+    public function lmsProductItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'lms_products');
+    }
+
+    public function hlmsCourseItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'hlms_courses');
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'cart_id');
@@ -190,9 +210,9 @@ class Cart extends Model
         }
 
         if ($this->coupon->type == CouponType::PERCENT) {
-            return floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100));
+            return max(floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100)), 0);
         }
 
-        return $finalItemsPrice - $this->coupon->value;
+        return max($finalItemsPrice - $this->coupon->value, 0);
     }
 }

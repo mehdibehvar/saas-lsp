@@ -3,6 +3,7 @@
 namespace App\Core\Providers;
 
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
+use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
@@ -10,12 +11,13 @@ use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
-use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\User\Services\UserRichCollector;
+use App\Core\User\Services\UserSlugService;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -35,9 +37,18 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
         $this->app->register(AutoActionEventServiceProvider::class);
+        $this->app->register(BIServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
+        });
+
+        $this->app->singleton(UserSlugService::class, function (){
+            return new UserSlugService();
+        });
+
+        $this->app->singleton(UserRichCollector::class, function (){
+            return new UserRichCollector();
         });
     }
 

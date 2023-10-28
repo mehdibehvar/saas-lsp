@@ -5,6 +5,7 @@ namespace App\Core\User\DTOs;
 use App\Core\User\Entities\User;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
+use App\Modules\HR\Shared\Enums\Positions;
 
 class ResumeDTO
 {
@@ -26,6 +27,7 @@ class ResumeDTO
     private ?string $landlineNumber;
     private ?string $email;
     private ?string $address;
+    private ?string $avatarUrl;
 
     public function __construct(private array $requestData)
     {
@@ -47,6 +49,7 @@ class ResumeDTO
         $this->landlineNumber = $this->requestData['landline_number'] ?? null;
         $this->email = $this->requestData['email'] ?? null;
         $this->address = $this->requestData['address'] ?? null;
+        $this->avatarUrl = $this->requestData['avatar_url'] ?? null;
 
 //        $this->experiences = $this->requestData[''] ?? null;
 //        $this->languages = $this->requestData[''] ?? null;
@@ -57,17 +60,6 @@ class ResumeDTO
 //        $this->portfolio = $this->requestData[''] ?? null;
 //        $this->contactInfo = $this->requestData[''] ?? null;
 //        $this->socialInfo = $this->requestData[''] ?? null;
-    }
-
-    public function getType(User $user)
-    {
-        $employee = $user->employee;
-
-        return match ($employee?->position?->name_en) {
-            'teacher' => ResumeType::Teacher,
-            'mentor' => ResumeType::Mentor,
-            default => ResumeType::User,
-        };
     }
 
     public function getStatus(): ?ResumeStatus
@@ -153,5 +145,10 @@ class ResumeDTO
             'instagram' => $this->instagram,
             'website' => $this->website,
         ];
+    }
+
+    public function getAvatarUrl(): ?string
+    {
+        return $this->avatarUrl;
     }
 }

@@ -7,6 +7,7 @@ use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
+use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
@@ -21,12 +22,16 @@ Route::prefix('core/bpms/workflow')
             ->name('toScreen');
 
         Route::get('{workflow:id}/screen', [WorkflowScreenController::class, 'screen'])
-            ->can('screen', 'workflow')
+            ->can('view', 'workflow')
             ->name('screen');
 
-        Route::post('{workflow:id}/{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
-            ->can('screen', 'workflow')
+        Route::post('{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+            ->can('view', Task::class . ',task')
             ->name('followup.modal');
+
+        Route::post('globally/search', [WorkflowScreenController::class, 'globallySearch'])
+            ->can('viewAny', Workflow::class)
+            ->name('globallySearch');
     });
 
 // Task routes:
@@ -34,40 +39,40 @@ Route::prefix('core/bpms/workflow/{workflow:id}/task')
     ->name('bpms.workflow.')
     ->group(function () {
         Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
-            ->can('create', Task::class . ',workflow')
+            ->can('create', Task::class)
             ->name('task.available.owners');
 
         Route::post('update-form', [TaskController::class, 'updateTaskForm'])
-            ->can('create', Task::class . ',workflow')
+            ->can('create', Task::class)
             ->name('task.updateForm');
 
-        Route::post('add', [TaskController::class, 'createOrUpdateTask'])
-            ->can('create', Task::class . ',workflow')
+        Route::post('add', [TaskController::class, 'createOrUpdate'])
+            ->can('create', Task::class)
             ->name('task.store');
 
-        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdateTask'])
-            ->can('update', Task::class . ',workflow,task')
+        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdate'])
+            ->can('update', Task::class . ',task')
             ->name('task.update');
     });
 
-
+// Followup route
 Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
     ->group(function () {
         Route::post('add', [FollowupController::class, 'store'])
-            ->can('create', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('store');
 
         Route::post('refer', [FollowupController::class, 'refer'])
-            ->can('refer', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('refer');
 
         Route::post('coupon', [FollowupController::class, 'coupon'])
-            ->can('coupon', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('coupon');
 
         Route::post('send-message', [FollowupController::class, 'sendMessage'])
-            ->can('sendMessage', Followup::class . ',task')
+            ->can('create', Followup::class)
             ->name('sendMessage');
     });
 
@@ -98,6 +103,14 @@ Route::prefix('core/bpms/workflow')
         Route::post('{workflow:id}/delete', [WorkflowController::class, 'delete'])
             ->can('delete', 'workflow')
             ->name('delete');
+
+        Route::post('{workflow:id}/toggle-default', [WorkflowController::class, 'toggleDefault'])
+            ->can('update', 'workflow')
+            ->name('toggleDefault');
+
+        Route::post('{workflow:id}/upload-banner', [WorkflowController::class, 'uploadBanner'])
+            ->can('update', 'workflow')
+            ->name('uploadBanner');
     });
 
 // Workflow variables routes:
@@ -154,4 +167,21 @@ Route::prefix('core/bpms/state/{state:id}')
         Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
 //            ->can('update', Workflow::class . ',workflow')
             ->name('updateForm');
+    });
+
+// Failure reason routes:
+Route::prefix('core/bpms/failure-reason/{workflow:id}')
+    ->name('bpms.failureReason.')
+    ->group(function () {
+        Route::post('add', [WorkflowFailureReasonController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store');
+
+        Route::post('{failureReason:id}/edit', [WorkflowFailureReasonController::class, 'createOrUpdate'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update');
+
+        Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete');
     });

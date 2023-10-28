@@ -13,20 +13,14 @@ class PaidCartAfterPaymentPaid
     public function handle(PaymentPaid $event)
     {
         $cart = $event->payment->cart;
-        if ($cart->status->isPaid() || $event->payment->status->isUnpaid()) {
+        if ($cart->status->isPaid()) {
+            return;
+        }
+        if ($event->payment->status->isUnpaid()) {
             return;
         }
 
-        DB::beginTransaction();
-        try {
-            $cart->paid()->save();
-            event(new CartPaid($cart, $event->user));
-        }catch (Exception $e) {
-            DB::rollBack();
-            Log::error('error on UpdateCartStatusPaid: '.$e->getMessage(), $e->getTrace());
-
-            return;
-        }
-        DB::commit();
+        $cart->paid()->save();
+        event(new CartPaid($cart, $event->user, $event->payment));
     }
 }

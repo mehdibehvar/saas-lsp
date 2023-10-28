@@ -2,7 +2,7 @@
     <img src="{{ auth()->user()?->avatar_url }}" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ route('me.profile') }}" class="header">
-            <img class="avatar xxl d-none d-md-flex" src="{{ auth()->user()?->avatar_url }}" alt="{{ auth()->user()?->real_name }}">
+            <img class="avatar xxl" src="{{ auth()->user()?->avatar_url }}" alt="{{ auth()->user()?->real_name }}">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
                     {{ auth()->user()?->real_name }}
@@ -11,7 +11,7 @@
             </div>
         </a>
         <div class="separator"></div>
-        <a href="{{ route('dashboard.subscriber') }}">
+        <a href="{{ route('dashboard') }}">
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>

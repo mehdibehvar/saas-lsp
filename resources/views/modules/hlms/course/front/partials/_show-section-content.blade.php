@@ -4,7 +4,7 @@
     ->where('entity_id', '=', $section->id)->first();
 @endphp
 <section>
-    <div class="header py-2 padding-left px-0 card-info border-0">
+    <div class="header py-2 padding-left px-0 card-info b-0">
         <div class="item">
             <div class="title padding-x">
                 <h3 class="t-title lg">{{ $section->name_fa }}</h3>

@@ -1,1 +1,1 @@
-<div class="ap-musical_note">{!! $content !!}</div>
+<div class="sc-note">{!! $content !!}</div>

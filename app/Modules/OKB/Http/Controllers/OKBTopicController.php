@@ -30,7 +30,7 @@ class OKBTopicController
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('created_at', 'DESC')
+        $topics = $topics->orderByDesc('created_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::view('modules.okb.topic.list', compact('topics', 'customTypes'));

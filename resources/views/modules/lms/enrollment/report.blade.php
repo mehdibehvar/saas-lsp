@@ -9,8 +9,8 @@
             <section class="transparent">
                 <div class="card-info grid row row-fix mb-2 mb-sm-0">
                     <div class="col-xl-3 col-6">
-                        <div class="item lg active" style="--color-active: var(--primary)">
-                            <i class="icon si-video-queue"></i>
+                        <div class="item active" style="--color-active: var(--primary)">
+                            <i class="icon md si-video-queue"></i>
                             <div class="text">
                                 <span class="title">٪۳۷ پیشرفت</span>
                                 <span class="subtitle d-none d-md-flex">۳۵ از ۱۴۹ جلسه</span>
@@ -18,8 +18,8 @@
                         </div>
                     </div>
                     <div class="col-xl-3 col-6">
-                        <div class="item lg active" style="--color-active: var(--warning)">
-                            <i class="icon si-emotion-smile"></i>
+                        <div class="item active" style="--color-active: var(--warning)">
+                            <i class="icon md si-emotion-smile"></i>
                             <div class="text">
                                 <span class="title">۳.۷ رضایتمندی</span>
                                 <span class="subtitle d-none d-md-flex">۲۵ ثبت فیدبک</span>
@@ -27,8 +27,8 @@
                         </div>
                     </div>
                     <div class="col-xl-3 col-6">
-                        <div class="item lg active" style="--color-active: var(--success)">
-                            <i class="icon si-comments"></i>
+                        <div class="item active" style="--color-active: var(--success)">
+                            <i class="icon md si-comments"></i>
                             <div class="text">
                                 <span class="title">تعامل</span>
                                 <span class="subtitle d-none d-md-flex">۲۴ تاپیک و ۱۲ رپلای</span>
@@ -36,8 +36,8 @@
                         </div>
                     </div>
                     <div class="col-xl-3 col-6">
-                        <div class="item lg active" style="--color-active: var(--danger)">
-                            <i class="icon si-shopping-bag"></i>
+                        <div class="item active" style="--color-active: var(--danger)">
+                            <i class="icon md si-shopping-bag"></i>
                             <div class="text">
                                 <span class="title">خرید در ۲۴ آذر ۱۴۰۲</span>
                                 <span class="subtitle d-none d-md-flex">۱۳۴۶ روز با سون لرن</span>
@@ -407,7 +407,7 @@
                     </a>
                 </div>
                 <div class="tab-content active">
-                    <div class="list lg inline border-0 padding-x pb-3">
+                    <div class="list lg inline b-0 padding-x pb-3">
                         <a href="#">
                             <i class="icon si-play-circle-r"></i>
                             <span>آشنایی با اصول و مبانی طراحی</span>

@@ -16,6 +16,13 @@
                         <span class="title">داشبورد</span>
                     </div>
                 </a>
+                <a href="{{ route('marketing.seo.general') }}"
+                   class="item @if(request()->url() == route('marketing.seo.general')) active @endif">
+                    <i class="icon si-gear"></i>
+                    <div class="text">
+                        <span class="title">عمومی</span>
+                    </div>
+                </a>
                 <a href="{{ route('marketing.seo.cache.setting') }}"
                    class="item @if(request()->url() == route('marketing.seo.cache.setting')) active @endif">
                     <i class="icon si-rocket"></i>
@@ -35,6 +42,13 @@
                     <i class="icon si-flag-2"></i>
                     <div class="text">
                         <span class="title">Robot.Txt</span>
+                    </div>
+                </a>
+                <a href="{{ route('marketing.seo.monitor-404') }}"
+                   class="item @if(request()->url() == route('marketing.seo.monitor-404')) active @endif">
+                    <i class="icon si-bug"></i>
+                    <div class="text">
+                        <span class="title">404</span>
                     </div>
                 </a>
             </div>

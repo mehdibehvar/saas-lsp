@@ -29,6 +29,11 @@ $(document).ready(function ($) {
         }, 1000)
     });
 
+    $('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
+        .each(function () {
+            $(this).attr('autocomplete', 'off')
+        });
+
     $(document).on('change', '.en-number', function (e) {
         $(this).text(toEnNumber($(this).text()));
     });
@@ -425,6 +430,41 @@ $(document).ready(function ($) {
 
 });
 
+// inpage search script
+$(document).on('keyup', '#inpagesearch', function (e) {
+    // inpage search script
+    keyword = $(this).val().toLowerCase();
+    $(".srbox, .srtext").removeClass("srmatch srhide");
+    $(".srcontext .srmsg").remove();
+    if (keyword.length == 0)
+        return false;
+    var matches = 0;
+    $(".srtext").each(function (i, tag) {
+        box = $(this).closest(".srbox");
+        if ($(this).html().toLowerCase().includes(keyword)) {
+            $(this).removeClass("srhide");
+            box.addClass("srmatch").removeClass("srhide");
+            matches++;
+        } else {
+            $(this).addClass("srhide");
+            if (!box.is('.srmatch'))
+                box.addClass("srhide");
+        }
+    });
+    matches = toFaNumber(matches);
+    if($(".srcontext").hasClass('msginputgroup')){
+        $("<div class='srmsg max-w-fit d-flex align-items-center ps-xxs'>" +
+            "<span class='badge bg-primary-20 text-secondary h-fit py-1 px-xxs t-small fs-13'>"+matches+" نتیجه</span>" +
+            "</div>").appendTo(".srmsgparent");
+    }else{
+        if(matches == 0){
+            $("<p class='srmsg t-title text-secondary-60 text-end'>نتیجه ای برای این جستجو یافت نشد</p>").prependTo(".srcontext");
+        }else{
+            $("<p class='srmsg t-title text-secondary-60 text-end'>"+matches+" نتیجه یافت شد.</p>").prependTo(".srcontext");
+        }
+    }
+});
+
 class AjaxForm {
     constructor(form) {
         this.form = form;
@@ -784,12 +824,8 @@ class Tooltipper {
         } else if (tooltipLeft < 4) {
             tooltipLeft = 4;
         }
-        let tooltipTop = elBounds.top + elBounds.height - window.scrollY;
-        if (tooltipTop + tipBounds.height > window.innerHeight - 4) {
-            tooltipTop = elBounds.top - tipBounds.height;
-        } else if (tooltipTop + tipBounds.height > window.scrollY) {
-            tooltipTop = elBounds.top + elBounds.height + window.scrollY;
-        }
+        let tooltipTop = elBounds.top + window.scrollY - (tipBounds.height + 3);
+
         tooltip.style.top = `${tooltipTop}px`;
         tooltip.style.left = `${tooltipLeft}px`;
     }
@@ -1054,6 +1090,9 @@ const Utils = {
                     ajaxForm.form.closest('.wizard-item').hide().fadeOut();
                     let wizard = ajaxForm.form.attr("data-wizard");
                     $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    break;
+                case 'replace':
+                    $(formTag.data('target')).css('opacity', 1);
                     break;
             }
             let fnName = ajaxForm.form.data('after-failed');

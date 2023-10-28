@@ -69,32 +69,21 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <label class="btn w-100 full position-relative" for="icon_image">
-                        <i class="si-paperclip-r"></i> تصویر ایکون
-                        <input type="file" name="icon_image" id="icon_image" class="d-none">
+                    <label class="btn w-100 full position-relative" for="icon_url">
+                        @if(isset($unit) && $unit->icon_url)
+                            <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}">
+                            <span>تصویر ایکون</span>
+                        @else
+                            <i class="si-paperclip-r"></i>
+                            <span>تصویر ایکون</span>
+                        @endif
+                        <input type="file" name="icon_url" id="icon_url" class="d-none">
                     </label>
-                </div>
-
-                <div class="col-12">
-                    <div class="input-group">
-                        <label>در دسترس چه کاربرانی باشد؟</label>
-                        <select name="access_for[positions][]" multiple multiple class="access_for">
-                            @isset($unit)
-                                @foreach($unit->getAccessForPositions() as $position)
-                                    <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
-                                @endforeach
-                            @endisset
-                        </select>
-                    </div>
                 </div>
 
                 <div class="col-12">
                     <label for="description">توضیحات</label>
                     <textarea name="payload[description]" id="description" rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
-                </div>
-                <div class="col-12">
-                    <label for="icon_code">کد svg ایکون</label>
-                    <textarea name="icon_code" id="icon_code" rows="3" class="ltr">{{ $unit->icon_code ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>

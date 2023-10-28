@@ -12,7 +12,6 @@
                     <th class="text-end">دوره</th>
                     <th style="width: 140px">ویرایش</th>
                     <th style="width: 140px">مشاهده</th>
-                    <th style="width: 140px">لندینگ</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -23,19 +22,12 @@
                             <a href="{{ route('lms.product.editor', $product->slug) }}"
                                target="_blank" class="btn-light-primary sm">
                                 <i class="si-edit-3-r"></i>
-                                ویرایش جلسات
+                                مدیریت جلسات
                             </a>
                         </td>
                         <td>
                             <a href="{{ $product->chapters_url }}" target="_blank" class="btn-light-primary sm">
-                                <i class="si-tv-r"></i>
-                                مشاهده
-                            </a>
-                        </td>
-                        <td>
-                            <a href="٫" class="btn-light-primary sm">
-                                <i class="si-monitor-r"></i>
-                                لندینگ دوره
+                                <i class="si-play fs-18"></i>
                             </a>
                         </td>
                     </tr>

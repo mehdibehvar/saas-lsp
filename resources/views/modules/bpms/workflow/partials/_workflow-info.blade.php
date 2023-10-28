@@ -14,8 +14,8 @@
 
                     <div class="col-md-6">
                         <div class="input-group">
-                            <label>نام انگلیسی</label>
-                            <input class="ltr" type="text" name="name_en" value="{{ $workflow->name_en ?? '' }}">
+                            <input class="ltr slugify" type="text" name="name_en" value="{{ $workflow->name_en ?? '' }}">
+                            <label style="min-width: auto">SLUG</label>
                         </div>
                     </div>
 
@@ -63,7 +63,26 @@
                     </div>
 
                     <div class="col-12">
-                        <button type="submit" class="btn-success float-start px-5">ذخیره</button>
+                        <label>
+                            <input class="switch" type="checkbox" name="prevent_duplicates"
+                                {{ isset($workflow) && $workflow->prevent_duplicates ? 'checked' : ''  }}>
+                            <span>جلوگیری از ثبت تسک تکراری</span>
+                        </label>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="row align-items-center">
+                            <div class="col-lg-4">
+                                <label>
+                                    <input class="switch" type="checkbox" name="merge_finals_in_one_column"
+                                        {{ isset($workflow) && $workflow->merge_finals_in_one_column ? 'checked' : ''  }}>
+                                    <span>ادغام ستون های وضعیت پایانی</span>
+                                </label>
+                            </div>
+                            <div class="col-lg-8 d-flex">
+                                <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

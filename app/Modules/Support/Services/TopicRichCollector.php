@@ -3,55 +3,82 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\Support\DTOs\TopicListDto;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
+use App\Modules\Support\Http\Resources\TopicResourceCollection;
+use App\Modules\Support\Validators\TopicWithWhiteListValidator;
 use Illuminate\Http\Request;
 
 class TopicRichCollector extends RichCollector
 {
-    public function list(Request $request, array $data)
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return match ($methodName) {
+            'list' => TopicListDto::fromRequest($requestData),
+            default => null,
+        };
+    }
+
+    public function list(Request $request, TopicListDto $data)
     {
         $user = UserService::user();
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
-            ->search(($data['s'] ?? null))
-            ->entityItem(($data['entity_type'] ?? null), ($data['entity_id'] ?? null))
-            ->creator((isset($data['user_id']) ? User::find($data['user_id']) : null))
-            ->status(($data['status'] ?? null));
+            ->search($data->getS())
+            ->entityItem($data->getEntityType(), $data->getEntityId())
+            ->creator(($data->getUserId() ? User::find($data->getUserId()) : null))
+            ->orderBy('created_at', 'DESC')
+            ->status($data->getStatus());
 
-        if (isset($data['mine'])) {
+        if (!is_null($data->getMine())) {
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->paginate(((int)$data['per_page']) ?? config('pagination.default_per_page'));
+        $topics = $topics->paginate(($data->getPerPage()) ?? config('pagination.default_per_page'), ['*'], 'page', ($data->getFilter()['page'] ?? null));
 
-
-        $topics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
+        TopicResourceCollection::collection($topics);
 
         $this->data['list'] = $topics->toArray();
     }
 
     public function find(Request $request, array $data)
     {
+        $validator = TopicWithWhiteListValidator::fromRequest(array_merge($request->all(), $data));
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            throw new \InvalidArgumentException($validator->errorsForApi()[0]);
+        }
+
         $topicsFilter = new TopicsFilter();
         $topic = $topicsFilter
-            ->with(($data['with'] ?? []))
+            ->with($validator->get('with'))
             ->cloneQuery()
             ->find($data['id']);
 
         if (!$topic) {
-            return JsonResponse::notFound('');
+            throw new \InvalidArgumentException('تاپیک پیدا نشد');
         }
 
-        $topic->uri = $topic->uri;
+        if (isset($topic->toArray()['replies'])) {
+            $positionsIds = config('hr.allowed_positions_for_from_support');
+            $replierIds = $topic->replies->pluck('replier_id')->toArray();
+            $employeeIds = $this->getEmployeeIds($replierIds, $positionsIds);
 
-        $this->data['find'] = $topic->toArray();
+            $topic->replies->each(function ($reply) use ($employeeIds) {
+                if (!in_array($reply->replier_id, $employeeIds)) {
+                    $reply->from_support = false;
+                } else {
+                    $reply->from_support = true;
+                }
+            });
+        }
+
+        $this->data['find'] = (new TopicResourceCollection($topic))->toArray($request);
     }
 
     public function relatedTopics(Request $request, array $data)
@@ -64,25 +91,22 @@ class TopicRichCollector extends RichCollector
             ->take(5)
             ->get();
 
-        $relatedTopics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
-
-        $this->data['related_topics'] = $relatedTopics->toArray();
+        $this->data['related_topics'] = TopicResourceCollection::collection($relatedTopics)->toArray($request);
     }
 
     public function participants(Request $request, array $data)
     {
-        $data['topic'] = $this->findTopic($data);
+        /*** @var Topic $topic ** */
+        $topic = $this->findTopic($data);
 
-        $participants = $data['topic']
+        $participants = $topic
             ->replies()
             ->pluck('replier_id')
             ->unique()
             ->toArray();
 
-        if (!in_array($data['topic']->creator_id, $participants)) {
-            $participants[] = $data['topic']->creator_id;
+        if (!in_array($topic->creator_id, $participants)) {
+            $participants[] = $topic->creator_id;
         }
 
         $participants = User::findMany($participants)->toArray();
@@ -97,5 +121,21 @@ class TopicRichCollector extends RichCollector
         }
 
         return $data['topic_id'];
+    }
+
+    private function getEmployeeIds(array $replierIds, array $positionsIds): array
+    {
+        return Employee::query()
+            ->whereIn('user_id', $replierIds)
+            ->where(function ($query) use ($positionsIds) {
+                $query->whereIn('position_id', $positionsIds)
+                    ->orWhere(function ($query) use ($positionsIds) {
+                        foreach ($positionsIds as $id) {
+                            $query->orWhereJsonContains('other_positions', "$id");
+                        }
+                    });
+            })
+            ->pluck('user_id')
+            ->toArray();
     }
 }

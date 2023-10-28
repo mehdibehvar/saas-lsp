@@ -2,7 +2,7 @@
 
 namespace App\Core\GalleryImage\Http\Resources\Api\V1;
 
-use App\Core\User\Facades\UserService;
+use App\Core\Attachment\Http\Resources\API\V1\AttachmentResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class GalleryImageResource extends JsonResource
@@ -17,7 +17,9 @@ class GalleryImageResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'attachment'=> $this->attachment,
+            'attachment_id'=> $this->attachment_id,
+            'attachment'=> new AttachmentResource($this->attachment),
+            'sort_order'=> $this->sort_order,
             'is_main'=> $this->is_main,
         ];
     }

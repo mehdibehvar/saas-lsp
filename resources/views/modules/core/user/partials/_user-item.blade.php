@@ -1,29 +1,26 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ Gravatar::get($user?->email) }}"
-                 alt="{{ $user->real_name }}">
-            <div class="list-col">
-                <span class="title">{{ $user->real_name }}</span>
-                <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
-            </div>
+            <x-user-info :user="$user"></x-user-info>
             <div class="separator"></div>
             <div class="list-col">
-                <span class="title">نقش کاربری:</span>
-                <small class="subtitle">{{ $user->roles_in_string }}</small>
+                <span class="title">{{ $user->position?->name_fa }}</span>
+                <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
             </div>
-            <div class="list-col">
-                <span class="title">{{ $user->mobile }}</span>
-                <small class="subtitle">{{ $user->email }}</small>
-            </div>
-            {{--            <div class="list-col">--}}
-            {{--                <small class="title">seo</small>--}}
-            {{--                <small class="subtitle">google</small>--}}
-            {{--            </div>--}}
         </div>
-        <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $user->real_name }}"></a>
-        <a href="" class="row-icon btn-circle sm si-credit-card"></a>
-        <a href="" class="row-icon btn-circle sm si-shield-check"></a>
-        <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+        @if(!$user->hasPosition('platform_owner'))
+            <a href="{{ route('core.user.login-as', $user->id) }}"
+               class="row-icon btn-circle sm si-user-arrow-right"
+               data-tooltip="ورود به اکانت {{ $user->real_name }}"></a>
+        @endif
+        <span class="row-icon btn-circle sm si-shield-check"
+              data-jsc="footer.collapse-content-role" data-tooltip="نقش کاربر"></span>
+        <span class="row-icon btn-circle sm si-edit-3"
+              data-jsc="footer.collapse-content-info" data-tooltip="ویرایش کاربر"></span>
+        <a href="{{ route('core.user.resume.form', $user->id) }}"
+           class="row-icon btn-circle sm si-clipboard-check" data-tooltip="رزومه"></a>
     </div>
+
+    @relativeInclude('user-positions')
+    @relativeInclude('user-info')
 </div>

@@ -117,6 +117,7 @@ class ReviewController extends Controller
         $reviewFilter = new ReviewFilter();
         $review = $reviewFilter
             ->with($apiDTO->getWith())
+            ->orderByDesc('created_at')
             ->cloneQuery();
 
         if ($type == ReviewType::ItemReview->value) {

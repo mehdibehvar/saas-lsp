@@ -1,8 +1,6 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            {{--            <img class="avatar lg" src="<?=asset('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">--}}
-            {{--<i class="icon {{ $product->icon_multi_color ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>--}}
             @if($product->icon_multi_color)
                 <img src="{{ $product->icon_multi_color }}" alt="{{ $product->title }}" class="avatar lg">
             @endif
@@ -13,7 +11,7 @@
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
-                <span class="title">{{ $product->enrollments_count_in_persian }} دانشجو</span>
+                <span class="title">{{ to_persian($product->enrollments_count) }} دانشجو</span>
                 <span class="subtitle">
                     @if($product->price == 0)
                         رایگان
@@ -24,11 +22,11 @@
             </div>
             <div class="separator"></div>
             <div class="list-col">
-                <span class="title">{{ to_persian($product->all_chapters_count) }} سرفصل
-                    | {{ to_persian($product->chapters_count) }} منتشر شده
+                <span class="title">{{ to_persian($product->chapters_count) }} سرفصل
+                    | {{ to_persian($product->published_chapters_count) }} منتشر شده
                 </span>
-                <span class="subtitle">{{ to_persian($product->all_items_count) }} جلسه
-                    | {{ to_persian($product->items_count) }} منتشر شده
+                <span class="subtitle">{{ to_persian($product->items_count_without_chapters_and_headings) }} جلسه
+                    | {{ to_persian($product->published_items_count_without_chapters_and_headings) }} منتشر شده
                 </span>
             </div>
         </div>

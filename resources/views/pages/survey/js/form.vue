@@ -28,12 +28,12 @@
                     </template>
                     <!--Header-->
                     <!--TextFields-->
-                    <div v-if="isHasTextInput(item)" class="input border-0 w-fit">
+                    <div v-if="isHasTextInput(item)" class="input b-0 w-fit">
                         <input type="text" v-model="answers[index].value">
                     </div>
                     <!--TextFields-->
                     <!--LongText-->
-                    <div v-else-if="item.type === surveyItemType['LongText']" class="input textarea border-0">
+                    <div v-else-if="item.type === surveyItemType['LongText']" class="input textarea b-0">
                         <textarea name="" v-model="answers[index].value"></textarea>
                     </div>
                     <!--LongText-->
@@ -55,7 +55,7 @@
                     <!--MultipleChoice-->
                     <!--DropdownList-->
                     <div v-else-if="item.type === surveyItemType['DropdownList']">
-                        <select name="" id="" class="border-0" v-model="answers[index].value">
+                        <select name="" id="" class="b-0" v-model="answers[index].value">
                             <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
                             <template v-for="(option,index) in item.options">
                                 <option :value="option.id">{{ option.title }}</option>

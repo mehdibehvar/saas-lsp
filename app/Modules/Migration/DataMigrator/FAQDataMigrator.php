@@ -50,6 +50,12 @@ class FAQDataMigrator extends Command
 
     public function mapOldSchemaToNewOKBTopic($faq): array
     {
+        $meta = [];
+        if (!empty($faq->answer_media)) {
+            $meta['voice']['url'] = $faq->answer_media;
+            $meta['voice']['user_id'] = $faq->answer_owner;
+        }
+
         return [
             'super_type_id' => $this->getFAQSuperTypeId(),
             'creator_id' => $faq->created_by,
@@ -58,6 +64,7 @@ class FAQDataMigrator extends Command
             'is_public' => 1,
             'views' => $faq->views,
             'likes' => 0,
+            'meta' => json_encode($meta),
             'entity_type' => $this->mapOldPostTypeToEntityType($faq->pagetype),
             'entity_id' => $this->mapPageIdToEntityId($faq->pagetype, $faq->pageid),
             'deleted_at' => $faq->deleted_at,

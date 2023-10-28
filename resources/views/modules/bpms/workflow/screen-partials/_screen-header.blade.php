@@ -1,95 +1,118 @@
-@php($filter = request('filter', 'today'))
-<div class="col-lg-4 col-md-4 col-sm-5">
-    <div class="row">
-        <div class="col-4 px-1">
-            <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="filter" value="{{ request('filter') }}">
-                <input type="hidden" name="s" value="{{ request('s') }}">
-                @if(request()->has('showAny'))
-                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                @endif
-                <select name="type" class="sm border-0">
-                    @foreach($relatedWorkflow as $id => $name)
-                        <option {{ $workflow->id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name }}</option>
-                    @endforeach
-                </select>
-            </form>
+<section class="px-0">
+    <div class="header bg-primary-10 py-0 pe-0">
+        <div class="dropdown card-info d-md-none">
+            <div class="item active select dropdown-arrow">
+                <span class="title fw-900 ps-2">
+                    {{ $workflow->name_fa }}
+                    <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($totalTasks) }}</span>
+                </span>
+            </div>
+            <div class="menu">
+                @foreach($relatedWorkflows->where('id', '!=', $workflow->id) as $relatedWorkflow)
+                    <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}">
+                        {{ $relatedWorkflow->name_fa }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
+                    </a>
+                @endforeach
+            </div>
         </div>
-        <div class="col-4 px-1">
-            <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="s" value="{{ request('s') }}">
-                @if(request()->has('showAny'))
-                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                @endif
-                <select name="filter" class="sm border-0">
-                    <option {{ $filter == 'today' ? 'selected' : '' }} value="today">تسک‌های امروز</option>
-                    <option {{ $filter == 'yesterday' ? 'selected' : '' }} value="yesterday">تسک‌های دیروز</option>
-                    <option {{ $filter == 'tomorrow' ? 'selected' : '' }} value="tomorrow">تسک‌های فردا</option>
-                    <option {{ $filter == 'current_week' ? 'selected' : '' }} value="current_week">تسک‌های هفته کنونی
-                    </option>
-                    <option {{ $filter == 'previous_week' ? 'selected' : '' }} value="previous_week">تسک‌های هفته قبل
-                    </option>
-                    <option {{ $filter == 'next_week' ? 'selected' : '' }} value="next_week">تسک‌های هفته بعد</option>
-                    <option {{ $filter == 'previous_month' ? 'selected' : '' }} value="previous_month">تسک‌های ماه قبل
-                    </option>
-                    <option {{ $filter == 'next_month' ? 'selected' : '' }} value="next_month">تسک‌های ماه بعد</option>
-                    <option {{ $filter == 'delayed_to_a_week' ? 'selected' : '' }}
-                            value="delayed_to_a_week">تسک‌های عقب افتاده تا یک هفته
-                    </option>
-                    <option {{ $filter == 'delayed_to_a_month' ? 'selected' : '' }}
-                            value="delayed_to_a_month">تسک‌های عقب افتاده تا یک ماه
-                    </option>
-                    <option {{ $filter == 'delayed_for_more_than_a_month' ? 'selected' : '' }}
-                            value="delayed_for_more_than_a_month">تسک‌های عقب افتاده بیش از یک ماه
-                    </option>
-                </select>
-            </form>
+        <div class="card-info d-none d-md-flex">
+            @foreach($relatedWorkflows as $relatedWorkflow)
+                <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}"
+                   class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
+                    <span class="title fw-700">
+                        {{ $relatedWorkflow->name_fa }}
+                        <span class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
+                    </span>
+                </a>
+            @endforeach
         </div>
-        <div class="col-4 px-1">
-            <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                <input type="hidden" name="filter" value="{{ request('filter') }}">
-                <input type="hidden" name="s" value="{{ request('s') }}">
-                @if(request()->has('showAny'))
-                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                @endif
-
-                <select name="related_to" class="sm related_to">
-                    <option value="">مربوط به</option>
-                    @if(request()->has('course') && isset($relatedTo))
-                        <option value="{{ request('course') }}"
-                        >{{ $relatedTo->title ?? $relatedTo->name_fa ?? ($relatedTo->title_fa ?? null) }}</option>
+        <button class="btn-circle transparent si-search-r me-auto" type="button"
+                onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+    </div>
+    <div class="content padding-x bg-primary-13 ">
+        <div class="row">
+            <div class="col-lg-6 col-8 d-flex gap-2">
+                <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
+                    @if(request()->has('showAny'))
+                        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                     @endif
-                </select>
-            </form>
+                    <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
+                    <div class="action-content card md p-4 gap-1">
+                        <div class="p-0 gap-1">
+                            <select class="select2-sm related_to">
+                                <option value="">انتخاب محصول</option>
+                                @if(!empty($relatedEntity))
+                                    <option value="{{ $relatedEntity->id }}" selected
+                                    >{{ $relatedEntity->title ?? $relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null) }}</option>
+                                @endif
+                            </select>
+                            <select name="failureReason" class="select2-sm" data-placeholder="انتخاب دلیل شکست">
+                                <option value=""></option>
+                                @foreach($workflow->failureReasons as $failureReason)
+                                    <option {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
+                                            value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
+                                @endforeach
+                            </select>
+                            <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
+                            <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
+                            <div class="d-flex gap-1 flex-column flex-sm-row">
+                                <input type="text" name="from_date" value="{{ request('from_date') }}"
+                                       class="datepicker w-100 w-md-50 sm ltr text-center" placeholder="از تاریخ">
+                                <input type="text" name="to_date" value="{{ request('to_date') }}"
+                                       class="datepicker w-100 w-md-50 sm ltr text-center" placeholder="تا تاریخ">
+                            </div>
+                            <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
+                            <div class="d-flex gap-1">
+                                <button type="submit" for="" class="btn-primary sm w-50">اعمال فیلتر</button>
+                                <a href="{{ route('bpms.workflow.screen', $workflow->id) }}" class="btn-danger sm w-50">حذف فیلتر</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                    @if(request()->has('showAny'))
+                        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
+                    @endif
+                    <select name="date_range" class="sm select2-sm-solid">
+                        @foreach($allDateRanges as $value => $label)
+                            <option {{ $dateRangeParam == $value ? 'selected' : '' }}
+                                    value="{{ $value }}">{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </form>
+                @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
+                    @if(request('showAny') == 1)
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
+                            <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
+                        </a>
+                    @else
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
+                            همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
+                        </a>
+                    @endif
+                @endif
+
+                @if(($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
+                    <a class="d-inline-block sm btn btn-outline-danger" href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                        <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                        <span class="me-1">X</span>
+                    </a>
+                @endif
+            </div>
+            <div class="col-lg-3 col-3 d-flex gap-2 me-auto justify-content-end">
+                <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
+                    <i class="si-plus-r"></i>
+                    <span class="d-none d-sm-flex">جدید</span>
+                </button>
+{{--                <button class="sm btn-white icon" data-jsc="modal#modal-generate-social-link">--}}
+{{--                    <i class="si-link-2-r"></i>--}}
+{{--                </button>--}}
+            </div>
         </div>
     </div>
-</div>
+</section>
 
-<form class="col-lg-2 col-md-4 col-sm-5 sm px-1" action="{{ url()->current() }}" method="get">
-    <div class="input-group sm border-0">
-        <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="{{ old('s') ?? request('s') }}">
-        <button class="sm si-search-r"></button>
-    </div>
-</form>
 
-<div class="col-lg-6 col-md-4 col-sm-2 align-items-center d-flex justify-content-end gap-5 pe-0 ps-1">
-    @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
-        @if(request('showAny') == 1)
-            <a class="sm"
-               href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 0])) }}">تسک‌های
-                من</a>
-        @else
-            <a class="sm"
-               href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 1])) }}">همه
-                تسک‌ها</a>
-        @endif
-    @endif
-    <div class="text-secondary-50 d-none d-lg-flex">
-        <span>امروز،</span>
-        <span class="fa-number ms-2">{{ nice_date(now()) }}</span>
-        (<span class="text-secondary fa-number">{{ $workflow->tasks_count }} تسک</span>)
-    </div>
-    <button class="sm btn-primary left w-100 w-sm-fit mb-2 mt-3 m-sm-0" data-jsc="modal#create_task">
-        <i class="si-plus-r"></i><span>ایجاد تسک {{ $workflow->name_fa }}</span>
-    </button>
-</div>

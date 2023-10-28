@@ -2,17 +2,19 @@
 
 namespace App\Modules\Shop\Http\Controllers\API;
 
+use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
+use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Http\Resources\API\V1\TermResource;
 use App\Http\Controllers\Controller;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostResource;
-use App\Modules\CMS\Validators\SignalValidator;
+use App\Modules\Shop\Entities\Variant;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
+use App\Modules\Shop\Http\Resources\Api\V1\FilterResource;
 use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -21,20 +23,50 @@ class ProductController extends Controller
     {
         $apiDTO = APIDTO::fromRequest($request);
         $productsFilter = (new ProductFilter());
-        $productsFilter->byStatus(ProductStatus::OnSale->value);
-        $products = $apiDTO->filterInstance($productsFilter);
+        $productsFilter->byStatus(ProductStatus::OnSale->value)
+            ->byAttributes($request)
+            ->byPrices($request)
+            ->bySort($request)
+            ->with(['attributes', 'variants']);
 
-        if ($request->has('order_by')) {
-            $products = $products->orderBy('id', $request->get('order_by'));
-        } else {
-            $products = $products->orderByDesc('id');
-        }
+        $products = $apiDTO->filterInstance($productsFilter);
+        $productsCount = $products->get()->count();
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        //ProductResource::collection($products);
+        return JsonResponse::success('', ProductResource::collection($products)->additional([
+            'products_count' => $productsCount,
+        ]));
+    }
 
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+
+    public function filter(Request $request)
+    {
+        $filterableAttributes = [];
+
+        if ($request->filled('category_id')) {
+            $categoryId = $request->get('category_id');
+            $category = Term::findOrFail($categoryId);
+            $filterableAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
+            $categories = Term::whereParentId($categoryId)->get();
+
+            $variants = Variant::whereHas('product', function ($query) use ($categoryId) {
+                $query->where('category_id', $categoryId);
+            })->where('inventory', '>=', 1);
+
+        } else {
+            $categories = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
+            $variants = Variant::where('inventory', '>=', 1);
+        }
+
+        $minPrice = $variants->min('price_percent');
+        $maxPrice = $variants->max('price_percent');
+        return JsonResponse::success('', FilterResource::make([
+            'attributes' => $filterableAttributes,
+            'categories' => $categories,
+            'min_price' => $minPrice,
+            'max_price' => $maxPrice,
+        ]));
     }
 
     public function find(Request $request, $id)
@@ -53,8 +85,6 @@ class ProductController extends Controller
             return JsonResponse::notFound('');
         }
 
-       // ProductResource::make($product);
-
-        return JsonResponse::success('', ($product?->toArray() ?? []));
+        return JsonResponse::success('', ProductResource::make($product));
     }
 }

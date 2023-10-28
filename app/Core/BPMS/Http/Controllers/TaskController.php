@@ -2,17 +2,21 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class TaskController
 {
@@ -32,13 +36,19 @@ class TaskController
     {
         $searchKey = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedInitiators[] = 'platform_owner';
+        $allowedPositions = Position::query()
+            ->whereIn('name_en', $allowedInitiators)
+            ->pluck('id')
+            ->toArray();
 
         $data = User::query()
-            ->whereHas('employee', function (Builder $query) use ($allowedInitiators) {
-                $query->whereHas('position', function (Builder $query) use ($allowedInitiators) {
-                    $query->whereIn('name_en', $allowedInitiators);
-                });
+            ->whereHas('employee', function (Builder $query) use ($allowedPositions) {
+                $query->whereIn('position_id', $allowedPositions)
+                    ->orWhere(function (Builder $query) use ($allowedPositions) {
+                        foreach ($allowedPositions as $positionId) {
+                            $query->orWhereJsonContains('other_positions', "$positionId");
+                        }
+                    });
             })
             ->search($searchKey)
             ->get(['id', 'display_name']);
@@ -46,43 +56,35 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function createOrUpdateTask(Workflow $workflow, Task $task, Request $request)
+    public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
     {
+        $updating = $task->exists;
+        $beforeUpdate = clone $task;
         $validator = TaskValidator::validateOrFail($request->all());
-        $data = $validator->only([
-            'priority', 'variable_values', 'next_followup_date',
-            'description', 'entity_type', 'entity_id', 'state',
-            'owner', 'full_name', 'mobile', 'email',
-        ]);
+        $currentUser = UserService::user();
 
-        /* @var User $user */
-        $user = User::query()
-            ->where('mobile', '=', $data['mobile'])
-            ->when($data['email'] ?? false, function (Builder $query) use ($data) {
-                $query->orWhere('mobile', '=', $data['email']);
-            })
-            ->first();
+        $user = TaskUtility::findUser(
+            $validator->get('mobile'),
+            $validator->get('email'),
+            $validator->get('user')
+        );
+        $taskData = (new TaskDTO($validator->get('full_name'), $validator->get('mobile')))
+            ->setEmail($validator->get('email'))
+            ->setUserId($user?->id)
+            ->setEntityType($validator->get('entity_type'))
+            ->setEntityId($validator->get('entity_id'))
+            ->setVariableValues($validator->get('variable_values'))
+            ->setDescription($validator->get('description'))
+            ->setState($validator->get('state'))
+            ->setOwner($validator->get('owner'))
+            ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
+            ->setPriority(TaskPriority::from($validator->get('priority')));
 
-        /* @var WorkflowState $state */
-        $state = WorkflowState::query()->find($data['state']);
+        $task->prepareTask($workflow, $taskData, $currentUser)->save();
 
-        $task->workflow_id = $workflow->id;
-        $task->created_by = UserService::userId();
-        $task->entity_type = $data['entity_type'];
-        $task->entity_id = $data['entity_id'];
-        $task->owner_id = $data['owner'] ?? UserService::userId();
-        $task->state_id = $state->id;
-        $task->current_state_position = $state->position;
-        $task->user_id = $user?->id;
-        $task->full_name = $data['full_name'];
-        $task->mobile = $data['mobile'];
-        $task->email = $data['email'] ?? null;
-        $task->description = $data['description'] ?? '';
-        $task->priority = $data['priority'] ?? TaskPriority::Medium;
-        $task->variable_values = $data['variable_values'] ?? null;
-        $task->next_followup_date = $data['next_followup_date'];
-        $task->must_done_at = now()->addSeconds($workflow->max_duration);
-        $task->save();
+        if ($updating) {
+            event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+        }
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }

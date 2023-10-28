@@ -1,10 +1,10 @@
 <section class="md h-fit transparent drawer-section">
     <section class="transparent sticky-top drawer-section">
         <div class="row">
-            <div class="{{ $topic->isClosed() ? 'col-12' : 'col-6' }}">
+            <div class="{{ $topic->status->isClosed() ? 'col-12' : 'col-6' }}">
                 <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال پاسخ جدید</a>
             </div>
-            @if(! $topic->isClosed())
+            @if(!$topic->status->isClosed())
                 <div class="col-6">
                     <a href="#" class="btn-danger w-100 d-none d-lg-inline-flex" data-jsc="modal#action-modal"
                        data-modal='{"action":"{{ route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن

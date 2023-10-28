@@ -1,21 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $mentor->user->avatar_url }}"
-                 alt="{{ $mentor->user->real_name }}">
-            <div class="list-col">
-                <small class="subtitle">منتور</small>
-                <span class="title">{{ $mentor->user->real_name }}</span>
-            </div>
-            <div class="separator"></div>
-            <div class="list-col sm">
-                <small class="subtitle">موبایل</small>
-                <span class="title">{{ $mentor->user->mobile }}</span>
-            </div>
-            <div class="list-col">
-                <small class="subtitle">ایمیل</small>
-                <span class="title">{{ $mentor->user->email }}</span>
-            </div>
+            <x-user-info :user="$mentor->user"></x-user-info>
             <div class="list-col sm">
                 <small class="subtitle">سطح</small>
                 <span class="title">{{ $mentor->level->toPersian() }}</span>

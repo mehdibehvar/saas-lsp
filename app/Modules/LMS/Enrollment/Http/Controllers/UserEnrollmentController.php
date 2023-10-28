@@ -7,7 +7,10 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
+use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -24,6 +27,13 @@ use Illuminate\Support\Facades\DB;
 
 class UserEnrollmentController
 {
+    private EnrollmentLogService $enrollmentLogService;
+
+    public function __construct()
+    {
+        $this->enrollmentLogService = new EnrollmentLogService();
+    }
+
     public function list(Request $request)
     {
         $enrollments = Enrollment::query()
@@ -31,6 +41,7 @@ class UserEnrollmentController
             ->with(['entity'])
             ->where('user_id', $request->user()->id)
             ->whereNull('refunded_at')
+            ->where('is_active', true)
             ->orderByDesc('last_log_date')
             ->get();
 
@@ -40,6 +51,9 @@ class UserEnrollmentController
     public function start(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if(!$enrollment){
+            return redirect()->route('me.enrollment.list');
+        }
         $item = $this->getLastVisitedItem($enrollment);
 
         return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
@@ -47,6 +61,16 @@ class UserEnrollmentController
 
     public function chapters(Request $request, Product $product)
     {
+        $product->loadCount([
+            'items as chapters_count' => function ($query) {
+                $query->where('type', ProductItemType::Chapter)
+                    ->whereNotNull('published_at');
+            },
+            'items' => function ($query) {
+                $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    ->whereNotNull('published_at');
+            }
+        ]);
         $chapters = ProductItem::query()
             ->withCount(['items'])
             ->where('product_id', $product->id)
@@ -56,6 +80,9 @@ class UserEnrollmentController
             ->get();
 
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if(!$enrollment){
+            return redirect()->route('me.enrollment.list');
+        }
 
         $chaptersLog = EnrollmentLog::query()
             ->whereIn('product_item_id', $chapters->pluck('id')->toArray())
@@ -64,7 +91,10 @@ class UserEnrollmentController
             ->get()
             ->keyBy('product_item_id');
 
-        return WebResponse::view('modules.lms.product.chapters.index', compact('product', 'chapters', 'chaptersLog'));
+        return WebResponse::view(
+            'modules.lms.product.chapters.index',
+            compact('product', 'chapters', 'chaptersLog')
+        );
     }
 
     public function startChapter(Request $request, Product $product, $chapterId)
@@ -111,7 +141,7 @@ class UserEnrollmentController
 
 
         $topics = Topic::query()
-            ->with(['last_replier', 'resolver', 'creator'])
+            ->with(['lastReplier', 'resolver', 'creator'])
             ->where('entity_type', 'lms_product_items')
             ->where('entity_id', $item->id)
             ->orderByDesc('id')
@@ -120,7 +150,14 @@ class UserEnrollmentController
         $reviews = Review::itemReviews($item->id, null, ['user']);
         $reviewsCount = $reviews->groupBy('rate');
 
-        EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $product,
+            $item,
+            UserService::user(),
+            $request->ip(),
+            EnrollmentLogType::Visited,
+        );
+        $this->enrollmentLogService->log($enrollmentLogDto);
 
         return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
     }
@@ -128,9 +165,15 @@ class UserEnrollmentController
     public function completeItem(Request $request, Product $product, $itemId)
     {
         $productItem = ProductItem::find($itemId);
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
-        EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
+        $enrollmentLogDto = new EnrollmentLogDTO(
+            $product,
+            $productItem,
+            UserService::user(),
+            $request->ip(),
+            EnrollmentLogType::Completed,
+        );
+        $this->enrollmentLogService->log($enrollmentLogDto);
 
         if ($request->has('rate')) {
             $currentItem = ProductItem::find($itemId);
@@ -175,7 +218,7 @@ class UserEnrollmentController
                 $chapterItemsLog->push($log);
             }
         }
-        $chapter->progress_percent = PercentageCalculation::twoNumber($chapterItemsLog->count(), $chapter->items->count());
+        $chapter->progress_percent = PercentageCalculation::part($chapterItemsLog->count())->whole($chapter->items->count())->calculate();
 
         return $chapter;
     }

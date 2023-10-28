@@ -12,11 +12,6 @@
             line-height: 28px;
         }
     }
-    &-info {
-        .item, .tab {
-            padding: 14px 16px;
-        }
-    }
     &-enrollment{
         padding: var(--base-gutter);
         gap: var(--base-gutter);
@@ -79,6 +74,11 @@
         > .list-col {
             &.md-fit {
                 width: fit-content;
+            }
+        }
+        .scrollable{
+            &:after{
+                width: 50px;
             }
         }
     }

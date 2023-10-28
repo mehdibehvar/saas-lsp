@@ -5,18 +5,10 @@ namespace App\Core\BPMS\Policies;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 
-// TODO: develop TaskPolicy.
-class TaskPolicy
+class TaskPolicy extends Policy
 {
-    public function create(User $user, Workflow $workflow): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
-
-    public function update(User $user, Workflow $workflow, Task $task): AccessResponse
-    {
-        return AccessResponse::allow();
-    }
+    protected string $module = 'crm';
 }

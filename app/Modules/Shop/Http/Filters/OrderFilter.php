@@ -7,6 +7,7 @@ use App\Core\General\Contracts\EntityFilter;
 use App\Modules\Shop\Entities\Order;
 use App\Modules\Shop\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 
 class OrderFilter extends EntityFilter
 {
@@ -18,49 +19,18 @@ class OrderFilter extends EntityFilter
     public function search(string $searchKey = null): static
     {
         $this->query->where(function (Builder $query) use ($searchKey) {
-            $query->where('title_fa', 'LIKE', "%$searchKey%")
-                ->orWhere('title_en', 'LIKE', "%$searchKey%")
-                ->orWhere('short_description', 'LIKE', "%$searchKey%")
-                ->orWhere('long_description', 'LIKE', "%$searchKey%");
+            $query->where('id', 'LIKE', "%$searchKey%")
+                ->orWhere('code', 'LIKE', "%$searchKey%");
         });
 
         return $this;
     }
 
-    public function latest(): static
+    public function byPaymentStatus(Request $request): static
     {
-        $this->query->latest();
-        return $this;
-    }
-
-    public function select(string|array $columns = '*'): static
-    {
-        $this->query->select($columns);
-        return $this;
-    }
-
-
-    public function where(string $column, string $condition, string $target): static
-    {
-        $this->query->where($column, $condition, $target);
-        return $this;
-    }
-
-    public function whereNotIn(string $column,array $target=null): static
-    {
-        if (empty($target) && !is_array($target)){
-            return $this;
+        if ($request->filled('payment_status')) {
+            $this->query->where('payment_status', $request->get('payment_status'));
         }
-        $this->query->whereNotIn($column, $target);
-        return $this;
-    }
-
-    public function between(string $column, string $start = null, string $end = null): static
-    {
-        if (!empty($start))
-            $this->query->where($column, '>=', $start);
-        if (!empty($end))
-            $this->query->where($column, '<=', $end);
         return $this;
     }
 }

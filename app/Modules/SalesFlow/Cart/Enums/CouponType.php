@@ -7,12 +7,17 @@ enum CouponType : string
     case AMOUNT = 'amount';
     case PERCENT = 'percent';
 
-    public function isAmount()
+    public function isAmount(): bool
     {
         return $this == self::AMOUNT;
     }
 
-    public function isPercent()
+    public function isPercent(): bool
+    {
+        return $this == self::PERCENT;
+    }
+
+    public function isDefault(): bool
     {
         return $this == self::PERCENT;
     }

@@ -14,7 +14,8 @@ class AddToCartValidator extends EntityValidator
         return [
             'entity_type' => 'required|string|in:'.implode(',', EntitiesMap::allTableName()),
             'entity_id' => "required|numeric|exists:$entity_type,id",
-            'ip' => 'nullable|ip',
+            'variant_type' => 'nullable|string|in:shop_product_variants',
+            'variant_id' => "nullable|numeric|exists:shop_product_variants,id",
         ];
     }
 }

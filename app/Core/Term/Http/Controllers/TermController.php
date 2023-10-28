@@ -13,6 +13,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Http\Filters\TermFilter;
 use App\Core\Term\Validators\UpdateTermValidator;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Symfony\Component\HttpFoundation\Response;
@@ -56,7 +57,7 @@ class TermController extends Controller
 
         $term = Term::create($createTermValidator);
 
-        event(new TermCreated($term));
+        event(new TermCreated($term, UserService::user()));
 
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('core.term.list', ['type' => $createTermValidator['type'], 'module' => $createTermValidator['module']])
@@ -76,7 +77,7 @@ class TermController extends Controller
         $updateTermValidator['parent_id'] = empty($updateTermValidator['parent_id']) ? null : $updateTermValidator['parent_id'];
         $term->update($updateTermValidator);
 
-        event(new TermUpdated($term));
+        event(new TermUpdated($term, UserService::user()));
 
         return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }
@@ -92,7 +93,7 @@ class TermController extends Controller
 
         $term->delete();
 
-        event(new TermDeleted($term));
+        event(new TermDeleted($term, UserService::user()));
 
         return JsonResponse::json('عملیات حذف با موفقیت انجام شد', Response::HTTP_ACCEPTED);
     }

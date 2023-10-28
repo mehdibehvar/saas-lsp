@@ -6,13 +6,10 @@ use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
 class ReplyCreated extends BaseBusinessEvent
 {
-    use SerializesModels;
-
     public function __construct(public Topic $topic, public Reply $reply, public User $user)
     {
     }

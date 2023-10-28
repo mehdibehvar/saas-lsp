@@ -26,6 +26,9 @@
             @if($task->description)
                 <div class="list-row-simple m-0 py-4 mb-4">
                     <p class="t-text text-secondary-70 d-block">{!! $task->description !!}</p>
+                    @if($task->failureReason)
+                        <p class="text-danger-50">دلیل شکست : {{ $task->failureReason->reason }}</p>
+                    @endif
                 </div>
             @endif
 

@@ -2,12 +2,12 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\DTOs\FollowupDTO;
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,12 +24,14 @@ use Illuminate\Support\Carbon;
  * @property integer $workflow_id
  * @property integer $state_id
  * @property integer $user_id
+ * @property integer $failure_reason_id
  *
  * @property string $mobile
  * @property string $email
  * @property string $full_name
  * @property string $description
  *
+ * @property-read string $entity_title
  * @property string $entity_type
  * @property integer $entity_id
  *
@@ -60,6 +62,7 @@ use Illuminate\Support\Carbon;
  * @property-read Workflow $workflow
  * @property-read WorkflowState $state
  * @property-read Model $entity
+ * @property-read FailureReason $failureReason
  */
 class Task extends Model
 {
@@ -83,6 +86,77 @@ class Task extends Model
         'must_done_at', 'finalized_at',
     ];
 
+    /**
+     * @param Workflow $workflow
+     * @param TaskDTO $taskData
+     * @param User|null $creator
+     * @return Task
+     */
+    public function prepareTask(
+        Workflow $workflow,
+        TaskDTO  $taskData,
+        ?User    $creator = null,
+    ): Task
+    {
+        $state = null;
+        if (!is_null($taskData->state)) {
+            /* @var ?WorkflowState $state */
+            $state = WorkflowState::query()->find($taskData->state);
+        }
+
+        $this->workflow_id = $workflow->id;
+        $this->created_by = $this->created_by ?? $creator?->id;
+        $this->entity_type = $taskData->entityType ?? null;
+        $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
+        $this->owner_id = $taskData->owner ?? $creator?->id;
+        $this->state_id = $state->id ?? $workflow->defaultState()?->id;
+        $this->current_state_position = $state->position ?? StatePosition::Start;
+        $this->user_id = $taskData->userId;
+        $this->full_name = $taskData->fullName;
+        $this->mobile = $taskData->mobile;
+        $this->email = $taskData->email ?? null;
+        $this->description = $taskData->description ?? '';
+        $this->priority = $taskData->priority ?? TaskPriority::Medium;
+        $this->variable_values = $taskData->variableValues ?? null;
+        $this->next_followup_date = $taskData->nextFollowupDate;
+        $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
+        $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
+
+        return $this;
+    }
+
+    public static function toPersianAttributes(): array
+    {
+        return [
+            'full_name' => 'نام',
+            'mobile' => 'موبایل',
+            'email' => 'ایمیل',
+            'entity_title' => 'محصول',
+            'state' => 'وضعیت',
+            'owner' => 'مسئول پیگیری',
+            'next_followup_date' => 'تاریخ پیگیری بعدی',
+            'priority' => 'اولویت',
+        ];
+    }
+
+    public function prepareFollowup(FollowupDTO $followupData): Followup
+    {
+        $followup = new Followup;
+        $followup->created_by = $followupData->creatorId;
+        $followup->task_id = $this->id;
+        $followup->current_state_id = $this->state_id;
+        $followup->next_state_id = $followupData->stateId ?? $this->state_id;
+        $followup->refer_to_id = $followupData->referToId;
+        $followup->type = $followupData->type;
+        $followup->next_followup_date = $followupData->nextFollowupDate;
+        $followup->success_probability = $followupData->successProbability;
+        $followup->result = $followupData->result;
+        $followup->channel = $followupData->channel;
+        $followup->payload = $followupData->payload;
+
+        return $followup;
+    }
+
     public function getUsernameAttribute()
     {
         return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
@@ -95,6 +169,22 @@ class Task extends Model
         }
 
         return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+    }
+
+    public function customToArray(): array
+    {
+        return [
+            'full_name' => $this->full_name,
+            'mobile' => $this->mobile,
+            'email' => $this->email,
+            'entity_title' => $this->getEntityTitle(),
+            'variable_values' => $this->variable_values,
+            'payload' => $this->payload,
+            'state' => $this->state->name_fa,
+            'owner' => $this->owner->display_name,
+            'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
+            'priority' => $this->priority->toPersian(),
+        ];
     }
 
     public function entity(): MorphTo
@@ -130,5 +220,10 @@ class Task extends Model
     public function state(): BelongsTo
     {
         return $this->belongsTo(WorkflowState::class, 'state_id');
+    }
+
+    public function failureReason(): BelongsTo
+    {
+        return $this->belongsTo(FailureReason::class, 'failure_reason_id');
     }
 }

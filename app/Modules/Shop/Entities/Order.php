@@ -14,7 +14,9 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Shop\Enums\OrderShipmentMethod;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -35,6 +37,7 @@ class Order extends Model
 
     protected $casts = [
         'shipment_method' => OrderShipmentMethod::class,
+        'payment_status'=> OrderPaymentStatus::class,
         'address' => 'array',
         'status_logs' => 'array',
         'payload' => 'array',
@@ -58,27 +61,23 @@ class Order extends Model
 
     public function status()
     {
-        return $this->belongsTo(CartStatus::class, 'current_status_id');
+        return $this->belongsTo(CustomStatus::class, 'current_status_id');
     }
 
-    public static function direct(CartItem $item, User $user)
+    public static function direct(CartItem $item, User $user, Payment $payment)
     {
 
         $order = new self();
-        $order->user_id = $user->id;
-        $order->cart_id = $item->cart_id;
-        $order->payment_id = $item->cart->payment_id;
-        $order->pay_amount = $item->cart->final_price;
-        //$order->shipment_method = OrderShipmentMethod::Direct->value;
-        //$order->address = $item->cart->address;
-        $order->current_status_id = CustomStatus::where('entity_type', CustomStatusEntity::ShopOrders->value)->where('position', CustomStatusPosition::Start->value)->first()->id;
-        return $order;
+        $order->where('user_id', $user->id)
+            ->where('cart_id',$item->cart_id)
+            ->where('payment_id', $payment->id);
+        return $order->first();
     }
 
     public function generateRandomCode()
     {
 
-        $this->code = random_int(100000000, 999999999);
+        $this->code = random_int(100000, 999999);
         $this->save();
     }
 

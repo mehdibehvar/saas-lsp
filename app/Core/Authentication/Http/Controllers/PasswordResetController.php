@@ -2,8 +2,8 @@
 
 namespace App\Core\Authentication\Http\Controllers;
 
-use App\Core\Authentication\Exceptions\AuthExceptions;
-use App\Core\Authentication\Service\AuthManager;
+use App\Core\Authentication\AuthService\AuthManager;
+use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Validators\ResetPasswordValidator;
 use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -29,13 +29,13 @@ class PasswordResetController
 
         $data = $validator->only(['input', 'otp']);
         try {
-            $user = AuthManager::otpProvider()->login($data);
-            $user->allowToPasswordReset()->save();
+            $response = AuthManager::otpProvider()->login($data);
+            $response->user()->allowToPasswordReset()->save();
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('تایید شد.', ['token' => $user->getRelation('plainTextToken')]);
+        return JsonResponse::success('تایید شد.', ['token' => $response->userToken()]);
     }
 
     public function resetForm()

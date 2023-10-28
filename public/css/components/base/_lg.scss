@@ -1,37 +1,38 @@
 .dash{
   &-base{
-    &:not(.sidebar-expanded){
-      .dash-sidebar{
-          width: 0 !important;
-          padding-right: 0;
-          padding-left: 1px;
-          opacity: 0;
-          .accordion{
-              width: 0;
-          }
-      }
-    }
-    &.sidebar-expanded{
-      .dash-sidebar{
-          &:before{
-              position: fixed;
-              content: '';
-              background: rgb(2,0,36);
-              background: linear-gradient(0deg, rgba(238,245,254,0) 0%, var(--primary-7) 35%);
-              top: 0;
-              width: 240px;
-              height: 85px;
-              margin-right: calc(var(--base-gutter) * -1);
-          }
-          > .header{
-              display: inline-flex;
-              .navbar-brand{
-                  top: 4px;
-                  position: relative;
+      &:not(.sidebar-expanded){
+          .dash-sidebar{
+              width: 0 !important;
+              padding-right: 0;
+              padding-left: 1px;
+              opacity: 0;
+              .accordion{
+                  width: 0;
               }
           }
       }
-    }
+      &.sidebar-expanded{
+          .dash-sidebar{
+              &:before{
+                  position: fixed;
+                  content: '';
+                  background: rgb(2,0,36);
+                  background: linear-gradient(0deg, rgba(238,245,254,0) 0%, var(--primary-7) 35%);
+                  top: 0;
+                  width: 240px;
+                  height: 85px;
+                  margin-right: calc(var(--base-gutter) * -1);
+              }
+              > .header{
+                  display: inline-flex;
+                  .navbar-brand{
+                      top: 4px;
+                      position: relative;
+                  }
+              }
+          }
+      }
+
   }
   &-navbar {
     .navbar-brand {
@@ -150,7 +151,7 @@
     top: 0;
     height: 100vh;
     box-shadow: 0 0 12px rgba(0,0,0,.1);
-    z-index: 1024;
+    z-index: 10000000;
     padding-top: 72px;
   }
   &-stickybar {

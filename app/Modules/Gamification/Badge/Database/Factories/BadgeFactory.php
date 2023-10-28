@@ -16,8 +16,7 @@ class BadgeFactory extends Factory
         return [
             'name_en' => $this->faker->unique()->name,
             'name_fa' => $fakerFa->name,
-            'icon_image' => 'test',
-            'icon_code' => 'None',
+            'icon_url' => '',
             'is_active' => rand(0,1),
             'badge_group' => $fakerFa->title,
             'order_in_group' => rand(1,3),

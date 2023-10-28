@@ -6,47 +6,35 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\SalesFlow\Cart\Entities\Additive;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
+use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
+use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
+use App\Modules\SalesFlow\Cart\Validators\CartValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class CartController extends Controller
 {
-    public function screen()
+    public function screen(Request $request)
     {
-        /* @var Cart $cart */
-        $cart = Cart::query()
-            ->with('coupon')
-            ->where('user_id', '=', UserService::userId())
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
-            ->orderBy('created_at', 'DESC')
-            ->first();
-
-        if (! $cart) {
-            return JsonResponse::success('');
+        $cartValidator = CartValidator::fromRequest($request->all());
+        if ($cartValidator->hasErrors() or $cartValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($cartValidator->errorsForApi()[0]);
         }
 
-        $items = CartItem::query()
-            ->with(['coupon'])
-            ->where('cart_id', '=', $cart->id)
-            ->get();
+        $cart = (new CartFilter(Cart::query()))
+            ->where('user_id', '=', UserService::userId())
+            ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING, CartStatus::FAILED])
+            ->with($cartValidator->getWith())
+            ->firstOrFail();
 
-        $items->where('entity_type', '=', 'lms_products')
-            ->load(['entity' => function ($query) {
-                $query->select('id','slug','title','price','meta')->withCount('items');
-            }]);
-
-        $items->where('entity_type', '=', 'hlms_courses')
-            ->load('entity:id,slug,name_fa,name_en,description,price');
-
-        // TODO: add Shop product to cart
-
-        $data = array_merge($cart->toArray(), ['items' => $items->toArray()]);
+        $data = (new CartScreenResource($cart));
 
         return JsonResponse::success('', $data);
     }
@@ -58,7 +46,6 @@ class CartController extends Controller
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $ip = $request->get('ip');
         $user = UserService::user();
         $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
 
@@ -66,9 +53,17 @@ class CartController extends Controller
         if ($response->denied()) {
             return JsonResponse::unprocessableEntity($response->message());
         }
+        $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
-        $cart = Cart::init($user, $ip);
-        $cartItem = CartItem::newItem($cart, $entity);
+        $cart = Cart::init($user, $request->ip());
+        $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
+        if ($request->filled('additive')) {
+            Additive::query()->updateOrCreate([
+                'cart_item_id' => $cartItem->id,
+            ], [
+                'data' => $request->get('additive')
+            ]);
+        }
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(

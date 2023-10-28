@@ -7,8 +7,8 @@
         </div>
 
         <div class="p-0 gap-0">
-            @if($task->user?->enrollments->count() > 0)
-                @foreach($task->user->enrollments as $enrollment)
+            @if($enrollments->count() > 0)
+                @foreach($enrollments as $enrollment)
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">

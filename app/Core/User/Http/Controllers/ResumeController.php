@@ -7,7 +7,10 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\Resume;
 use App\Core\User\Entities\User;
+use App\Core\User\Enums\ResumeType;
+use App\Core\User\Services\UserResumeService;
 use App\Core\User\Validators\SaveResumeValidator;
+use App\Modules\HR\Shared\Enums\Positions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,36 +29,9 @@ class ResumeController
 
         $resume = $resumeValidator->asDTO();
 
-        $createdResume = Resume::query()->updateOrCreate([
-            'user_id' => $user->id,
-        ], [
-            'type' => $resume->getType($user), // fix it
-            'status' => $resume->getStatus(),
-            'banner_url' => $resume->getBannerUrl(),
-            'full_name' => $resume->getFullName(),
-            'position' => $resume->getPosition(),
-            'description' => $resume->getDescription(),
-            'experiences' => $resume->getExperiences(),
-            'languages' => $resume->getLanguages(),
-            'education' => $resume->getEducation(),
-            'skills' => $resume->getSkills(),
-            'courses' => $resume->getCourses(),
-            'certifications' => $resume->getCertifications(),
-            'portfolio' => $resume->getPortfolio(),
-            'contact_info' => $resume->getContactInfo(),
-            'social_info' => $resume->getSocialInfo(),
-        ]);
-
-        if ($request->has('avatar_url')) {
-            $catalogue = json_decode($resumeValidator->get('avatar_url'), true);
-            $attachmentAvatarUrl = Attachment::createOrUpdate($catalogue);
-            $avatarFullUrl = Storage::url($attachmentAvatarUrl->url);
-
-            $createdResume->avatar_url = $avatarFullUrl;
-            $createdResume->save();
-        }
+        $userResumeService = new UserResumeService($user, $resume);
+        $userResumeService->save();
 
         return JsonResponse::success('ذخیره شد');
     }
-
 }

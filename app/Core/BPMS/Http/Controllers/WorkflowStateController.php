@@ -39,7 +39,8 @@ class WorkflowStateController
         $state->order = $state->nextOrder();
         $state->save();
 
-        return JsonResponse::success('ذخیره شد.',
+        return JsonResponse::success(
+            'ذخیره شد.',
             ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states'])]
         );
     }
@@ -48,7 +49,8 @@ class WorkflowStateController
     {
         $state->delete();
 
-        return JsonResponse::success('حذف شد.',
+        return JsonResponse::success(
+            'حذف شد.',
             ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states'])]
         );
     }

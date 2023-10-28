@@ -1,6 +1,6 @@
 .dash{
     &-base{
-        &.sidebar-expanded{
+        &.sidebar-expanded:not(.default-expanded), &.default-expanded:not(.sidebar-expanded){
             .dash-sidebar{
                 width: 0 !important;
                 padding-right: 0;

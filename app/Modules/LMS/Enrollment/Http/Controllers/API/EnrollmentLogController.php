@@ -7,19 +7,32 @@ use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function logs(Request $request, Enrollment $enrollment)
     {
+        $productItemLockService = new ProductItemLockService();
+
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
@@ -36,6 +49,10 @@ class EnrollmentLogController extends Controller
             ->get()
             ->keyBy('id');
 //            ->toArray();
+
+        $items->each(function ($item) use ($enrollment, $productItemLockService) {
+            $item->locked = $productItemLockService->isLock($enrollment, $item);
+        });
 
         $data = [
             'enrollment_id' => $enrollment->id,
@@ -74,8 +91,11 @@ class EnrollmentLogController extends Controller
         if (is_null($productItem)) {
             return JsonResponse::unprocessableEntity('سرفصل پیدا نشد');
         }
-
-        if (!Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)) {
+        $user = User::find($request->get('user_id'));
+        if (
+            ! $this->userProductService->getEnrollment($productItem->product, $user)
+            && !$this->userProductService->getEnrollment($productItem, $user)
+        ) {
             return JsonResponse::unprocessableEntity('کاربر این دوره را ندارد');
         }
 
@@ -102,21 +122,26 @@ class EnrollmentLogController extends Controller
         if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
             return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
         }
+        $productItem = ProductItem::find($productItemId);
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
+            if (!$this->userProductService->getEnrollment($productItem, UserService::user())) {
+                if (!$this->userProductService->getEnrollment($enrollment->entity, UserService::user())) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
-            EnrollmentLog::{$request->get('signal')}(
-                ProductItem::find($productItemId),
-                $enrollment,
-                $request->user(),
-                new Ip($request->ip())
+            $enrollmentLogService = new EnrollmentLogService();
+
+            $enrolmentLogDto = new EnrollmentLogDTO(
+                $productItem->product,
+                $productItem,
+                UserService::user(),
+                $request->ip(),
+                EnrollmentLogType::tryFrom($request->get('signal'))
             );
+
+            $enrollmentLogService->log($enrolmentLogDto);
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
@@ -132,6 +157,15 @@ class EnrollmentLogController extends Controller
             ->where('user_id', UserService::userId())
             ->orderByDesc('updated_at')
             ->first();
+
+        $logsCount = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollment->id)
+            ->whereHas('productItem',
+                fn($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                    ->whereNotNull('published_at')
+            )
+            ->whereNotNull('completed_at')
+            ->count();
 
         if (!$latestLog) {
             // get first item and first chapter and send response
@@ -155,6 +189,7 @@ class EnrollmentLogController extends Controller
             return JsonResponse::success('', [
                 'chapter' => $productItemChapter,
                 'item' => $productItem,
+                'logs_count' => $logsCount,
             ]);
         }
 
@@ -169,6 +204,7 @@ class EnrollmentLogController extends Controller
             return JsonResponse::success('', [
                 'chapter' => $latestLog->productItem->id,
                 'item' => $nextItemOfChapter,
+                'logs_count' => $logsCount,
             ]);
         }
 
@@ -181,6 +217,7 @@ class EnrollmentLogController extends Controller
         return JsonResponse::success('', [
             'chapter' => $productItemChapter,
             'item' => $latestLog->productItem,
+            'logs_count' => $logsCount,
         ]);
     }
 

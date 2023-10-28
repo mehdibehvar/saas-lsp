@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
+use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
+use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
 use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
@@ -11,7 +14,6 @@ use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
-use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Marketing\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
@@ -21,8 +23,8 @@ use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Core\Access\Entities\Role;
-use App\Modules\HR\Shared\DTOs\EmployeeContractType;
-use App\Modules\HR\Shared\DTOs\EmployeeStatus;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class ProductionSeeder extends Seeder
 {
@@ -54,7 +56,7 @@ class ProductionSeeder extends Seeder
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
-        $position = Position::query()->updateOrCreate(['name_en' => 'platform_owner'], [
+        $position = Position::query()->updateOrCreate(['id' => 42], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,
@@ -80,11 +82,13 @@ class ProductionSeeder extends Seeder
             ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
             EntitiesMapTableSeeder::class,
-            WidgetTableSeeder::class,
+            BiDatabaseSeeder::class,
             ServicesSettingsSeeder::class,
             GatewaySeeder::class,
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
+            BPMSSettingsSeeder::class,
+            CustomStatusTableSeeder::class,
         ]);
 
     }
