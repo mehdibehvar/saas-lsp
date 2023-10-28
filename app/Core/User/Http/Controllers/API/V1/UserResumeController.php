@@ -12,7 +12,10 @@ class UserResumeController
 {
     public function resume(Request $request, $keyword)
     {
-        $user = UserService::find($keyword, ['resume']);
+        $user = UserService::findBySlug($keyword, ['resume']);
+        if(!$user){
+            return JsonResponse::notFound('کاربر پیدا نشد');
+        }
         $resume = $user->resume;
         $userAsFacultyMember = $user->faculty;
         if (!$userAsFacultyMember) {

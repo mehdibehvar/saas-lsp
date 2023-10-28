@@ -57,4 +57,12 @@ class UserService
             })
             ->first();
     }
+
+    public function findBySlug($slug, array $with = []): ?User
+    {
+        return User::query()
+            ->with($with)
+            ->where('slug', $slug)
+            ->first();
+    }
 }
