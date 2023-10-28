@@ -44,8 +44,7 @@ class CreateShortLinkForHlmsCourses
                 ->setSlug('h' . base_convert($course->id, 10, 32))
                 ->setEntityType($course->getMorphClass())
                 ->setEntityId($course->id)
-                ->setDomainId($defaultDomain->id)
-                ->setSource(ShortLinkSource::NoUTM);
+                ->setDomainId($defaultDomain->id);
 
             try {
                 $this->shortener->create($data);

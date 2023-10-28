@@ -44,8 +44,7 @@ class CreateShortLinkForLmsProducts
                 ->setSlug('c' . base_convert($product->id, 10, 32))
                 ->setEntityType($product->getMorphClass())
                 ->setEntityId($product->id)
-                ->setDomainId($defaultDomain->id)
-                ->setSource(ShortLinkSource::NoUTM);
+                ->setDomainId($defaultDomain->id);
 
             try {
                 $this->shortener->create($data);

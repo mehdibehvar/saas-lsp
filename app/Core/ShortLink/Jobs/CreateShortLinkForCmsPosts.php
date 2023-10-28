@@ -44,8 +44,7 @@ class CreateShortLinkForCmsPosts
                 ->setSlug('p' . base_convert($post->id, 10, 32))
                 ->setEntityType($post->getMorphClass())
                 ->setEntityId($post->id)
-                ->setDomainId($defaultDomain->id)
-                ->setSource(ShortLinkSource::NoUTM);
+                ->setDomainId($defaultDomain->id);
 
             try {
                 $this->shortener->create($data);

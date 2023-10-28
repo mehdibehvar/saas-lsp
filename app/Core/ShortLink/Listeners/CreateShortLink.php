@@ -42,8 +42,7 @@ class CreateShortLink implements ShouldQueue
             ->setSlug($this->getSlug($event))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain->id)
-            ->setSource(ShortLinkSource::NoUTM);
+            ->setDomainId($defaultDomain->id);
 
         try {
             $this->shortener->create($data);
