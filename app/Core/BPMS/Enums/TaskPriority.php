@@ -9,7 +9,7 @@ enum TaskPriority: string
     case High = 'high';
     case Emergency = 'emergency';
 
-    public function toPersian()
+    public function toPersian():string
     {
         return match ($this) {
           self::Low => 'پایین',
@@ -19,7 +19,7 @@ enum TaskPriority: string
         };
     }
 
-    public function color()
+    public function getColorClass():string
     {
         return match ($this) {
           self::Low => 'secondary',
@@ -29,7 +29,7 @@ enum TaskPriority: string
         };
     }
 
-    public function bgColor()
+    public function bgColor():string
     {
         return match ($this) {
           self::Low => 'bg-secondary-7',
@@ -38,7 +38,7 @@ enum TaskPriority: string
           self::Emergency => 'bg-danger-7',
         };
     }
-    public function textColor()
+    public function textColor():string
     {
         return match ($this) {
           self::Low => 'text-secondary-85',

@@ -1,4 +1,4 @@
-<ul class="board-tabs-vertical mb-2 b-0 bg-{{ $task->priority->color() }}-30"
+<ul class="board-tabs-vertical mb-2 b-0 bg-{{ $task->priority->getColorClass() }}-30"
     data-tooltip="
     تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
@@ -8,7 +8,7 @@
     ">
     <li class="header">
         <span class="subtitle">{{ $task->state->name_fa }}</span>
-        <span class="badge-{{ $task->priority->color() }}-light sm me-auto">{{ $task->priority->toPersian() }}</span>
+        <span class="badge-{{ $task->priority->getColorClass() }}-light sm me-auto">{{ $task->priority->toPersian() }}</span>
     </li>
 </ul>
 <ul class="board-tabs-vertical">
