@@ -3,6 +3,7 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\FacultyMemberResourceCollection;
 use App\Modules\LMS\Faculty\Enums\Type;
@@ -10,12 +11,8 @@ use Illuminate\Http\Request;
 
 class UserResumeController
 {
-    public function resume(Request $request, $keyword)
+    public function resume(Request $request, User $user)
     {
-        $user = UserService::findBySlug($keyword, ['resume']);
-        if(!$user){
-            return JsonResponse::notFound('کاربر پیدا نشد');
-        }
         $resume = $user->resume;
         $userAsFacultyMember = $user->faculty;
         if (!$userAsFacultyMember) {

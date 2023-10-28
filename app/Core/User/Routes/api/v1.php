@@ -42,5 +42,5 @@ Route::prefix('users')->group(function () {
 });
 
 Route::prefix('user/resume')->group(function (){
-    Route::get('{keyword}', [UserResumeController::class, 'resume']);
+    Route::get('{user:slug}', [UserResumeController::class, 'resume']);
 });
