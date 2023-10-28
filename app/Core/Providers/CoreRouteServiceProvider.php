@@ -90,6 +90,10 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
+            ->group(core_path('Notification/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
             ->group(core_path('Persona/Routes/api/v1.php'));
 
         Route::prefix('api/v1')

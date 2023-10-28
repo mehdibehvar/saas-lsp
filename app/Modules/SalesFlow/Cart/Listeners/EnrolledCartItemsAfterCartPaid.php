@@ -17,6 +17,7 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Shop\Enums\OrderPaymentStatus;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
@@ -72,6 +73,8 @@ class EnrolledCartItemsAfterCartPaid
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user, Payment $payment)
     {
-        ShopOrder::direct($item, $user, $payment)->save();
+        ShopOrder::direct($item, $user, $payment)->update([
+            'payment_status'=> OrderPaymentStatus::Succeeded->value,
+        ]);
     }
 }

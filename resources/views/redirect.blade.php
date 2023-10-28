@@ -52,6 +52,7 @@
             margin: 10px auto;
             cursor: pointer;
             border-radius: 8px;
+            width: 200px;
         }
 
         .red {
@@ -69,16 +70,21 @@
 </head>
 <body>
 <div>
+    @php($webDevice = \App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice::WEB->value)
     @if($form === 'callback')
         <h3 class="text-center {{$status === 1 ? 'green' : 'red'}}">{{$message}}</h3>
-        <p class="text-center">در صورت منتقل نشدن به {{$device === \App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice::WEB->value ? 'سایت' : 'اپلیکیشن'}} روی دکمه زیر کلیک کنید ...</p>
-        <button class="my-button" onclick="submitForm()" href="{{$action}}">{{$device === \App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice::WEB->value ? 'بازگشت به سایت' : 'بازگشت به اپلیکیشن'}}</button>
+        <p class="text-center">در صورت منتقل نشدن به {{$device === $webDevice ? 'سایت' : 'اپلیکیشن'}}روی دکمه زیر کلیک کنید ...</p>
+        @if($device === $webDevice)
+            <button class="my-button" onclick="submitForm()" href="{{$action}}">بازگشت به سایت</button>
+        @else
+            <a href="{{$action}}" class="my-button">بازگشت به اپلیکیشن</a>
+        @endif
     @endif
     @if($form === 'redirect')
-            <h3 class="text-center">در حال انتقال به درگاه بانک ...</h3>
-            <p class="text-center">در صورت منتقل نشدن به بانک روی دکمه زیر کلیک کنید ...</p>
-            <button class="my-button" onclick="submitForm()" href="{{$action}}">کلیک کنید</button>
-        @endif
+        <h3 class="text-center">در حال انتقال به درگاه بانک ...</h3>
+        <p class="text-center">در صورت منتقل نشدن به بانک روی دکمه زیر کلیک کنید ...</p>
+        <button class="my-button" onclick="submitForm()">کلیک کنید</button>
+    @endif
     <div id="loader"></div>
 </div>
 
@@ -88,13 +94,15 @@
     @endforeach
 </form>
 
-@include('Script::jquery')
-<script>
-    function submitForm() {
-        document.getElementById('redirect-form').submit()
-    }
+@if(($form === 'callback' && $device === $webDevice) || $form === 'redirect')
+    @include('Script::jquery')
+    <script>
+        function submitForm() {
+            document.getElementById('redirect-form').submit()
+        }
 
-    window.setTimeout("submitForm()", 2000);
-</script>
+        window.setTimeout("submitForm()", 2000);
+    </script>
+@endif
 </body>
 </html>

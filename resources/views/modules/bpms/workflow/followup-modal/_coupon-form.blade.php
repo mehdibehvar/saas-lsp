@@ -26,8 +26,8 @@
             <label for="type">نوع</label>
             <select name="type" class="select2">
                 @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
-                    <option
-                        {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                    <option {{ (!$coupon && $type->isDefault()) || $coupon?->type == $type ? 'selected' : '' }}
+                        value="{{ $type->value }}">{{ $type->toPersian() }}</option>
                 @endforeach
             </select>
         </div>
@@ -53,6 +53,13 @@
             </div>
         </div>
     @endif
+
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="input-group">
+            <label for="capacity">تعداد قابل استفاده</label>
+            <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? 1 }}">
+        </div>
+    </div>
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">

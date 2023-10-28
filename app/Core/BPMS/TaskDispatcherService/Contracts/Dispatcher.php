@@ -243,19 +243,13 @@ abstract class Dispatcher
             $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall) . '<br />';
         }
 
-        $followupDTO = new FollowupDTO(
-            null,
-            FollowupType::Refer,
-            $preferredTimeToCall . sprintf(
-                'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
-                $referTo->display_name
-            ),
-            null,
-            null,
-            $nextFollowupDate,
-            null,
-            $referTo->id,
-        );
+        $followupDTO = (new FollowupDTO(FollowupType::Refer))
+            ->setResult($preferredTimeToCall . sprintf(
+                    'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
+                    $referTo->display_name
+                ))
+            ->setNextFollowupDate($nextFollowupDate)
+            ->setReferToId($referTo->id);
         $this->task->prepareFollowup($followupDTO)->save();
         $this->task->owner_id = $referTo->id;
 

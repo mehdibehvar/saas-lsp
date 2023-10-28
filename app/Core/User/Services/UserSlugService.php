@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Core\User\Services;
+
+use App\Core\General\Utilities\StringConversion;
+use App\Core\General\Utilities\StringUtility;
+use App\Core\User\Entities\User;
+use Illuminate\Support\Str;
+
+class UserSlugService
+{
+    private int $defaultRandomNumberFrom = 100;
+    private int $defaultRandomNumberTo = 1000;
+
+    public function make(User $user): string
+    {
+        if (!empty(trim($user->email))) {
+            $slug = $this->extractFromEmail($user->email);
+            return $this->ensureSlugIsUnique($slug);
+        }
+
+        if (!empty(trim($user->display_name))) {
+            $slug = $this->extractFromName($user->display_name);
+            return $this->ensureSlugIsUnique($slug);
+        }
+
+        if (!empty(trim($user->real_name))) {
+            $slug = $this->extractFromName($user->real_name);
+            return $this->ensureSlugIsUnique($slug);
+        }
+
+        $slug = $this->makeRandomSlug($user);
+        return $this->ensureSlugIsUnique($slug);
+    }
+
+    private function ensureSlugIsUnique($slug): string
+    {
+        do {
+            $isSlugUnique = User::query()
+                ->where('slug', $slug)
+                ->exists();
+
+            if ($isSlugUnique) {
+                $slug = sprintf("%s%s", $slug, $this->generateRandomNumber());
+                $isSlugUnique = User::query()
+                    ->where('slug', $slug)
+                    ->exists();
+            }
+        } while ($isSlugUnique);
+
+        return $slug;
+    }
+
+    private function extractFromEmail(string $email): string
+    {
+        if (str_contains($email, '+')) {
+            $email = substr($email, 0, strpos($email, '+'));
+        } elseif (str_contains($email, '@')) {
+            $email = substr($email, 0, strpos($email, '@'));
+        }
+
+        return preg_replace('/[^a-zA-Z0-9]/', '', strtolower($email));
+    }
+
+    private function extractFromName(string $name): string
+    {
+        return sprintf("%s%s", preg_replace('/\s+/', '', StringConversion::persianToEnglish($name)), $this->generateRandomNumber());
+    }
+
+    private function makeRandomSlug(User $user): string
+    {
+        return sprintf("%s%s%s", strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
+    }
+
+    private function generateRandomNumber(): int
+    {
+        return rand($this->defaultRandomNumberFrom, $this->defaultRandomNumberTo);
+    }
+}

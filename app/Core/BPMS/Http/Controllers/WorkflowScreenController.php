@@ -16,6 +16,7 @@ use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -66,7 +67,8 @@ class WorkflowScreenController
             ->setEntityId($validator->get('entity_id'))
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
             ->setFromDate($validator->get('from_date'))
-            ->setToDate($validator->get('to_date'));
+            ->setToDate($validator->get('to_date'))
+            ->setFailureReason($validator->get('failureReason'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -77,7 +79,7 @@ class WorkflowScreenController
             ->where('type', '=', $workflow->type)
             ->get();
 
-        $workflow->load(['variables', 'states']);
+        $workflow->load(['variables', 'states', 'failureReasons']);
         $tasks = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state'])
@@ -104,13 +106,8 @@ class WorkflowScreenController
     {
         $currentTab = $request->get('tab');
         $workflow = $task->workflow;
-        $workflow->load('states');
-        $task->load([
-            'state', 'user',
-            'user.enrollments' => function ($query) {
-                $query->orderByDesc('created_at');
-            }, 'user.enrollments.entity',
-        ]);
+        $workflow->load(['states', 'variables']);
+        $task->load(['state', 'user', 'creator', 'owner']);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->when($task->next_followup_date, function (Builder $query) use ($task) {
@@ -120,7 +117,7 @@ class WorkflowScreenController
             ->first();
 
         $followups = Followup::query()
-            ->with('task', 'task.entity', 'task.user', 'task.owner')
+            ->with(['task', 'task.entity', 'task.user', 'task.owner', 'creator'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
@@ -136,12 +133,32 @@ class WorkflowScreenController
             ->orderByDesc('created_at')
             ->get();
 
-        $taskEnrollments = $task->user?->enrollments
+        $enrollments = Enrollment::query()
+            ->with(['entity', 'user'])
+            ->where(function (Builder $query) use ($task) {
+                $query->where('user_id', '=', $task->user_id)
+                    ->orWhereHas('user', function (Builder $query) use ($task) {
+                        $query
+                            ->where(function (Builder $query) use ($task) {
+                                $query
+                                    ->when(!is_null($task->mobile), function (Builder $query) use ($task) {
+                                        $query->orWhere('mobile', '=', $task->mobile);
+                                    })
+                                    ->when(!is_null($task->email), function (Builder $query) use ($task) {
+                                        $query->orWhere('email', '=', $task->email);
+                                    });
+                            });
+                    });
+            })
+            ->orderByDesc('created_at')
+            ->get();
+
+        $taskEnrollments = $enrollments
             ->where('entity_type', '=', $task->entity_type)
             ->where('entity_id', '=', $task->entity_id);
         $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($taskEnrollments);
 
-        $otherEnrollments = $task->user?->enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
+        $otherEnrollments = $enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
         $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
 
         $notices = Followup::query()
@@ -170,7 +187,9 @@ class WorkflowScreenController
 
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.followup-modal._index',
-            compact('task', 'workflow', 'nextTask', 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons', 'notices', 'currentTab')
+            compact('task', 'workflow', 'nextTask',
+                'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
+                'notices', 'currentTab', 'enrollments')
         );
 
         return JsonResponse::success('', compact('html'));
@@ -194,7 +213,7 @@ class WorkflowScreenController
             ->orderByDesc('next_followup_date')->get();
 
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials.search-result',
+            'modules.bpms.workflow.screen-partials._globally-search-result',
             compact('tasksSearchResult', 'searchKey', 'type')
         );
 

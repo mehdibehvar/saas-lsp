@@ -13,6 +13,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -35,13 +36,19 @@ class TaskController
     {
         $searchKey = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedInitiators[] = 'platform_owner';
+        $allowedPositions = Position::query()
+            ->whereIn('name_en', $allowedInitiators)
+            ->pluck('id')
+            ->toArray();
 
         $data = User::query()
-            ->whereHas('employee', function (Builder $query) use ($allowedInitiators) {
-                $query->whereHas('position', function (Builder $query) use ($allowedInitiators) {
-                    $query->whereIn('name_en', $allowedInitiators);
-                });
+            ->whereHas('employee', function (Builder $query) use ($allowedPositions) {
+                $query->whereIn('position_id', $allowedPositions)
+                    ->orWhere(function (Builder $query) use ($allowedPositions) {
+                        foreach ($allowedPositions as $positionId) {
+                            $query->orWhereJsonContains('other_positions', "$positionId");
+                        }
+                    });
             })
             ->search($searchKey)
             ->get(['id', 'display_name']);

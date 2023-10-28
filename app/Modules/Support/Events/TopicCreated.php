@@ -4,13 +4,10 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
-use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Topic;
 
 class TopicCreated extends BaseBusinessEvent
 {
-    use SerializesModels;
-
     public function __construct(public Topic $topic, public User $user)
     {
     }

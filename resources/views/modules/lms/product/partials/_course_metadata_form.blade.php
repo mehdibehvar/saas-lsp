@@ -73,7 +73,7 @@
 
     </form>
     <div class="line-separator mt-0"></div>
-    <h2 class="mb-2">آپلود بنر</h2>
+    <h2 class="mb-2">آپلود بنر (کاور ویدیو)</h2>
     <form class="padding-x col-12 ajax-form" method="post"
           action="{{ route('lms.product.banner.upload', $product->id) }}"
           data-jsc="ajax-form"
@@ -229,7 +229,7 @@
                         </div>
 
                         <div class="col-md-1">
-                            @if(!is_null($product->catalogue_url))
+                            @if(!empty($product->catalogue_url))
                                 <a class="btn-success w-100 sm" target="_blank"
                                    href="{{ $product->catalogue_url }}">دانلود</a>
                             @else

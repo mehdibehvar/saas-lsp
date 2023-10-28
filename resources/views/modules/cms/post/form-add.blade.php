@@ -85,7 +85,7 @@
                                     {{--                                                    @if($author->id == $currentUser->id) selected="selected" @endif>{{ $author->display_name }}</option>--}}
                                     {{--                                        @endforeach--}}
                                     {{--                                    </select>--}}
-                                    <select name="author_id" class="select2_user_info"></select>
+                                    <select name="author_id" class="select2_user_avatar"></select>
                                 </div>
                             </div>
                             <div class="col-sm-5">
@@ -134,5 +134,5 @@
 @section('footer')
     @include('Script::ckeditor-mini')
     @include('Script::date-picker')
-    <x-select2-user-info :users="$authors" class="select2_user_info"></x-select2-user-info>
+    <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
 @endsection

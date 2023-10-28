@@ -2,10 +2,12 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
 use App\Core\BPMS\TaskDispatcherService\Dispatchers;
+use App\Core\BPMS\Validators\WorkflowUploadBannerValidator;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -122,5 +124,26 @@ class WorkflowController
                 $workflow->type->toPersian()
             )
         );
+    }
+
+    public function uploadBanner(Workflow $workflow, Request $request)
+    {
+        $validator = WorkflowUploadBannerValidator::fromRequest($request->all());
+        if ($validator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
+        $fileData = json_decode($validator->get('banner'), true);
+        $fileData['entity_type'] = $workflow->getMorphClass();
+        $fileData['entity_id'] = $workflow->id;
+        $banner = Attachment::createOrUpdate($fileData, $workflow->name_en);
+        if (is_null($banner)) {
+            return JsonResponse::unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+        }
+        $workflow->banner_url = $banner->url;
+        $workflow->save();
+        $workflow->attachments()->sync($banner);
+
+        return JsonResponse::success('بنر با موفقیت بارگزاری شد.');
     }
 }

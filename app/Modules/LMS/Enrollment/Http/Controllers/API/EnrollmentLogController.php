@@ -18,10 +18,17 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function logs(Request $request, Enrollment $enrollment)
     {
         $productItemLockService = new ProductItemLockService();
@@ -84,8 +91,11 @@ class EnrollmentLogController extends Controller
         if (is_null($productItem)) {
             return JsonResponse::unprocessableEntity('سرفصل پیدا نشد');
         }
-
-        if (!Enrollment::findByUserAndProduct((int)$request->get('user_id'), $productItem->product_id)) {
+        $user = User::find($request->get('user_id'));
+        if (
+            ! $this->userProductService->getEnrollment($productItem->product, $user)
+            && !$this->userProductService->getEnrollment($productItem, $user)
+        ) {
             return JsonResponse::unprocessableEntity('کاربر این دوره را ندارد');
         }
 
@@ -112,18 +122,17 @@ class EnrollmentLogController extends Controller
         if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
             return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
         }
+        $productItem = ProductItem::find($productItemId);
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->entity->id, 'lms_products')) {
-                if (!Enrollment::exists($request->user()->id, $productItemId, 'lms_product_items')) {
+            if (!$this->userProductService->getEnrollment($productItem, UserService::user())) {
+                if (!$this->userProductService->getEnrollment($enrollment->entity, UserService::user())) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             $enrollmentLogService = new EnrollmentLogService();
 
-            $productItem = ProductItem::find($productItemId);
             $enrolmentLogDto = new EnrollmentLogDTO(
                 $productItem->product,
                 $productItem,
@@ -152,7 +161,7 @@ class EnrollmentLogController extends Controller
         $logsCount = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
             ->whereHas('productItem',
-                fn ($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
+                fn($query) => $query->whereNotIn('type', [ProductItemType::Heading, ProductItemType::Chapter])
                     ->whereNotNull('published_at')
             )
             ->whereNotNull('completed_at')

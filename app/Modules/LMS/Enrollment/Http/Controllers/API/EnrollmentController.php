@@ -15,15 +15,18 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
     private EnrollmentRichCollector $enrollmentRichCollector;
+    private UserProductService $userProductService;
 
     public function __construct()
     {
         $this->enrollmentRichCollector = new EnrollmentRichCollector();
+        $this->userProductService = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -62,6 +65,7 @@ class EnrollmentController extends Controller
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment::query()
+            ->where('entity_type', (new Product())->getMorphClass())
             ->where('user_id', UserService::userId())
             ->whereNull('refunded_at')
             ->where('is_active', true)
@@ -93,10 +97,11 @@ class EnrollmentController extends Controller
 
     public function accessToItem(Request $request, ProductItem $productItem)
     {
-        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $productItem->parent_id);
+        $chapterEnrollment = $this->userProductService->getEnrollment($productItem, UserService::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
-                'has_access' => true
+                'has_access' => true,
+                'enrollment' => $chapterEnrollment,
             ]);
         }
 
@@ -104,12 +109,14 @@ class EnrollmentController extends Controller
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
-                'has_access' => true
+                'has_access' => true,
+                'enrollment' => $enrollment,
             ]);
         }
 
         return JsonResponse::success('', [
             'has_access' => false,
+            'enrollment' => null,
         ]);
     }
 

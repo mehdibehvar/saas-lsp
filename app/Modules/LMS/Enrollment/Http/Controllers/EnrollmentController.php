@@ -24,6 +24,7 @@ use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -34,6 +35,13 @@ use League\Csv\UnavailableStream;
 
 class EnrollmentController extends Controller
 {
+    private UserProductService $userProductService;
+
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function index(Request $request)
     {
         $minProgress = intval($request->get('min_progress', 0)) / 100.0;
@@ -76,7 +84,7 @@ class EnrollmentController extends Controller
         }
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
-        if (Enrollment::exists($newUser->id, $enrollment->entity_id)) {
+        if ($this->userProductService->getEnrollment($enrollment->entity, $newUser)) {
             return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->entity->title));
         }
 
@@ -137,7 +145,7 @@ class EnrollmentController extends Controller
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
-            if (Enrollment::exists($enrollment->user_id, $targetProduct->id)) {
+            if ($this->userProductService->getEnrollment($targetProduct, User::find($enrollment->user_id))) {
                 continue;
             }
 
@@ -159,13 +167,14 @@ class EnrollmentController extends Controller
     public function enrollChapterFreely($userId, $chapterIds)
     {
         $enrolledChapterCount = 0;
+        $user = User::find($userId);
         foreach ($chapterIds as $chapterId) {
             $chapter = ProductItem::find($chapterId);
-            if (is_null($chapter) or ChapterEnrollment::exists($userId, $chapterId)) {
+            if (is_null($chapter) or $this->userProductService->getEnrollment($chapter, $user)) {
                 continue;
             }
 
-            $chapterEnrollment = ChapterEnrollment::free($userId, $chapterId);
+            $chapterEnrollment = Enrollment::direct($chapter, $user, EnrollmentType::Chapter);
             $chapterEnrollment->save();
 
             $enrolledChapterCount++;

@@ -7,6 +7,7 @@ use App\Core\Authentication\AuthService\AuthStore;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Services\UserSlugService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 //TODO refactor this

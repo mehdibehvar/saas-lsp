@@ -24,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property integer $workflow_id
  * @property integer $state_id
  * @property integer $user_id
+ * @property integer $failure_reason_id
  *
  * @property string $mobile
  * @property string $email
@@ -61,6 +62,7 @@ use Illuminate\Support\Carbon;
  * @property-read Workflow $workflow
  * @property-read WorkflowState $state
  * @property-read Model $entity
+ * @property-read FailureReason $failureReason
  */
 class Task extends Model
 {
@@ -218,5 +220,10 @@ class Task extends Model
     public function state(): BelongsTo
     {
         return $this->belongsTo(WorkflowState::class, 'state_id');
+    }
+
+    public function failureReason(): BelongsTo
+    {
+        return $this->belongsTo(FailureReason::class, 'failure_reason_id');
     }
 }

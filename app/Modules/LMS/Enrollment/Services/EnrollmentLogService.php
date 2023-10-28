@@ -12,14 +12,21 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Carbon\Carbon;
 
 class EnrollmentLogService
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     public function log(EnrollmentLogDTO $enrollmentLogDTO): EnrollmentLog
     {
-        $enrollment = $this->getUserEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
-        if (! $enrollment) {
+        $enrollment = $this->getUserEnrollment($enrollmentLogDTO);
+        if (!$enrollment) {
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
@@ -70,7 +77,7 @@ class EnrollmentLogService
                 ]);
             }
 
-            if (! $enrollmentLogChapter && $enrollmentLogCount !== 0) {
+            if (!$enrollmentLogChapter && $enrollmentLogCount !== 0) {
                 EnrollmentLog::query()->create([
                     'enrollment_id' => $enrollment->id,
                     'product_item_id' => $chapter->id,
@@ -158,9 +165,14 @@ class EnrollmentLogService
         ]);
     }
 
-    private function getUserEnrollment(Product $product, User $user): ?Enrollment
+    private function getUserEnrollment(EnrollmentLogDTO $enrollmentLogDTO): ?Enrollment
     {
-        return Enrollment::findByUserAndProduct($user->id, $product->id);
+        $enrollment = $this->userProductService->getEnrollment($enrollmentLogDTO->getProduct(), $enrollmentLogDTO->getUser());
+        if ($enrollment) {
+            return $enrollment;
+        }
+
+        return $this->userProductService->getEnrollment($enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
     }
 
     private function updateEnrollmentProgressPercent(Enrollment $enrollment): void

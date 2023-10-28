@@ -4,13 +4,11 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -24,6 +22,12 @@ use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
  */
 class ProductItemController extends Controller
 {
+    private UserProductService $userProductService;
+    public function __construct()
+    {
+        $this->userProductService = new UserProductService();
+    }
+
     /**
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/update",
@@ -172,14 +176,13 @@ class ProductItemController extends Controller
     public function isLocked(Request $request, ProductItem $productItem)
     {
         $chapter = $productItem->parent()->first();
-        $chapterEnrollment = ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id);
+        $chapterEnrollment = $this->userProductService->getEnrollment($chapter, UserService::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'locked' => false,
             ]);
         }
-
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $productItem->product_id);
+        $enrollment = $this->userProductService->getEnrollment($productItem->product, UserService::user());
         if (!$enrollment) {
             return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
         }

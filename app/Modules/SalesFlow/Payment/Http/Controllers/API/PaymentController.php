@@ -18,8 +18,9 @@ class PaymentController
         $payment = $paymentService->init($cart, $request->ip(), $request->redirect_url, $request->gateway);
 
         $link = route('payment.redirect', ['payment' => $payment->id, 'hash' => $paymentService->makeHash($payment)]);
+        $payment_id = $payment->id;
 
-        return JsonResponse::success('لینک پرداخت ارسال شد.', compact('link'));
+        return JsonResponse::success('لینک پرداخت ارسال شد.', compact('link','payment_id'));
     }
 
     public function check(PaymentModel $payment, Request $request): \Illuminate\Http\JsonResponse

@@ -1,6 +1,6 @@
 @include('layouts.header')
 <body
-    class="dash-base {{ request()->routeIs([
+    class="dash-base{{ request()->routeIs([
     'hlms.show',
     'me.enrollment.screen',
     'core.user.import',
@@ -9,7 +9,7 @@
     'bpms.workflow.screen',
     'survey.builder',
     'survey.builder',
-    ]) ? 'sidebar-expanded' : '' }}">
+    ]) ? ' default-expanded' : '' }}">
 <x-quickbar-links/>
 <div class="dash-screen">
     @include('layouts.navbar')

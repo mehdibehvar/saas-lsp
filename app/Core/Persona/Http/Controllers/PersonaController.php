@@ -53,7 +53,7 @@ class PersonaController
 
         $fileData = json_decode($personaValidator->get('image'), true);
         if ($fileData) {
-            $fileData['entity_type'] = 'core_personas';
+            $fileData['entity_type'] = $persona->getMorphClass();
             $fileData['entity_id'] = $persona->getKey();
             $image = Attachment::createOrUpdate($fileData, $persona->name);
 

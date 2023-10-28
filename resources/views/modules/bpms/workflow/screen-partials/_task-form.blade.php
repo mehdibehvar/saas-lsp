@@ -43,7 +43,7 @@
             <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required>
                 @if(isset($task) && $task->entity)
-                    <option value="{{ $task->entity->getMorphClass().','.$task->entity->id }}"
+                    <option value="{{ $task->entity->getMorphClass().'-'.$task->entity->id }}"
                     >{{ $task->entity->title ?? $task->entity->name_fa ?? $task->entity->title_fa }}</option>
                 @endif
             </select>
@@ -56,7 +56,7 @@
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="owner">
-                @if(isset($task))
+                @if(isset($task) && !empty($task->owner))
                     <option value="{{ $task->owner_id }}">{{ $task->owner->display_name }}</option>
                 @elseif(isset($currentUser))
                     <option value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>
@@ -100,7 +100,8 @@
         <div class="input-group">
             <label>زمان پیگیری</label>
             <input type="text" name="next_followup_date" class="datepicker-middle ltr"
-                   value="{{ isset($task->next_followup_date) ? $task->next_followup_date->format('Y-m-d H:i:s') : now()->addHour()->format('Y-m-d H:i:s') }}">
+                   value="{{ isset($task->next_followup_date) ? $task->next_followup_date->format('Y-m-d H:i:s') : now()->addHour()->format('Y-m-d H:i:s') }}"
+                   autocomplete="off">
         </div>
     </div>
 

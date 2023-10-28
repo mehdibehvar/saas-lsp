@@ -9,6 +9,7 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Events\Hooks\HookCreated;
@@ -78,7 +79,7 @@ class HookController extends Controller
 
         $this->syncTerms($request, $hook);
 
-        event(new HookCreated($hook));
+        event(new HookCreated($hook, UserService::user()));
 
         return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
@@ -119,9 +120,9 @@ class HookController extends Controller
 
         $this->syncTerms($request, $hook);
 
-        event(new HookUpdated($hook));
+        event(new HookUpdated($hook, UserService::user()));
 
-        if ($hook->status->value == 'published') event(new HookPublished($hook));
+        if ($hook->status->value == 'published') event(new HookPublished($hook, UserService::user()));
 
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

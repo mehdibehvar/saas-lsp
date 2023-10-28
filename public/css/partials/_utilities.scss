@@ -1,4 +1,32 @@
 @use "colors";
+@each $name , $code in $primary_colors {
+    .bg-#{$name}{
+        background-color: var(--#{$name}) !important;
+    }
+    .text-#{$name}{
+        color: var(--#{$name}) !important;
+    }
+    @each $level in $color_levels {
+        .bg-#{$name}-#{$level}{
+            background-color: var(--#{$name}-#{$level}) !important;
+        }
+        .text-#{$name}-#{$level}{
+            color: var(--#{$name}-#{$level}) !important;
+        }
+
+
+    }
+}
+.text-primary-dark {
+    color: var(--primary-dark) !important;
+}
+.bg-white{
+    background-color: white !important;
+}
+.bg-transparent{
+    background-color: transparent !important;
+}
+
 .rtl{
   direction: rtl !important;
 }
@@ -67,6 +95,9 @@
 .border-radius-base{
     border-radius: var(--base-radius) !important;
 }
+.border-radius-50{
+    border-radius: 50% !important;
+}
 .text-start {
   text-align: left !important; }
 
@@ -76,12 +107,6 @@
 .text-center {
   text-align: center !important; }
 
-.bg-white{
-  background-color: white !important;
-}
-.bg-transparent{
-  background-color: transparent !important;
-}
 .sticky-top, .sticky-bottom{
     position: -webkit-sticky;
     position: sticky;

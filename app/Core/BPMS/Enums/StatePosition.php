@@ -10,6 +10,11 @@ enum StatePosition: string
     case FinalFailed = 'final-failed';
     case FinalClosed = 'final-closed';
 
+    public static function finalFailed()
+    {
+        return [self::FinalClosed, self::FinalFailed];
+    }
+
     public function isStart()
     {
         return $this == self::Start;
@@ -18,6 +23,11 @@ enum StatePosition: string
     public function isFinal()
     {
         return str_contains($this->value, 'final');
+    }
+
+    public function isFinalFailed()
+    {
+        return in_array($this, self::finalFailed());
     }
 
     public function toPersian()

@@ -16,6 +16,8 @@ use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\User\Services\UserRichCollector;
+use App\Core\User\Services\UserSlugService;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -39,6 +41,14 @@ class CoreServiceProvider extends ServiceProvider
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
+        });
+
+        $this->app->singleton(UserSlugService::class, function (){
+            return new UserSlugService();
+        });
+
+        $this->app->singleton(UserRichCollector::class, function (){
+            return new UserRichCollector();
         });
     }
 

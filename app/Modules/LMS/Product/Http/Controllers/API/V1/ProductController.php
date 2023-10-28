@@ -7,7 +7,6 @@ use App\Core\General\Utilities\Paginator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -22,6 +21,7 @@ use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
+use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
@@ -35,11 +35,13 @@ class ProductController extends Controller
     private array $terms = [];
     private ProductRichCollector $productRichCollector;
     private ProductItemLockService $productItemLockService;
+    private UserProductService $userProductService;
 
     public function __construct()
     {
         $this->productRichCollector = new ProductRichCollector();
         $this->productItemLockService = new ProductItemLockService();
+        $this->userProductService = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -221,7 +223,7 @@ class ProductController extends Controller
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        if (ChapterEnrollment::findByUserAndChapter(UserService::userId(), $chapter->id)) {
+        if ($this->userProductService->getEnrollment($chapter, UserService::user())) {
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 

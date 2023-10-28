@@ -57,7 +57,7 @@ class CommentController extends Controller
             ])
         );
 
-        event(new CommentCreated($comment));
+        event(new CommentCreated($comment, UserService::user()));
 
         return JsonResponse::json('کامنت با موفقیت ثبت شد!', Response::HTTP_ACCEPTED);
     }
@@ -67,9 +67,9 @@ class CommentController extends Controller
         PartialUpdateCommentValidator::validateOrFail($request->all());
         $comment->update($request->all());
 
-        event(new CommentUpdated($comment));
+        event(new CommentUpdated($comment, UserService::user()));
 
-        if ($comment->status == 'approved') event(new CommentApproved($comment));
+        if ($comment->status == 'approved') event(new CommentApproved($comment, UserService::user()));
 
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
@@ -78,7 +78,7 @@ class CommentController extends Controller
     {
         $comment->delete();
 
-        event(new CommentDeleted($comment));
+        event(new CommentDeleted($comment, UserService::user()));
 
         return JsonResponse::json('کامنت با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }

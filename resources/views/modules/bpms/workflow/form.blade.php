@@ -11,21 +11,29 @@
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 @php($tab = request('tab'))
-                <div class="item {{ !$tab || $tab == 'info' ? 'active' : '' }}">
+                <div class="item cursor-pointer {{ !$tab || $tab == 'info' ? 'active' : '' }}">
                     <i class="icon si-info-r"></i>
                     <span class="title">اطلاعات فرایند</span>
                 </div>
-                <div class="item {{ $tab == 'variables' ? 'active' : '' }}">
+                <div class="item cursor-pointer {{ $tab == 'variables' ? 'active' : '' }}">
                     <i class="icon si-file-invoice-r"></i>
                     <span class="title">متغییر های فرایند</span>
                 </div>
-                <div class="item {{ $tab == 'states' ? 'active' : '' }}">
+                <div class="item cursor-pointer {{ $tab == 'states' ? 'active' : '' }}">
                     <i class="icon si-list-ordered-2-r"></i>
                     <span class="title">مراحل فرایند</span>
                 </div>
-                <div class="item {{ $tab == 'distribution' ? 'active' : '' }}">
-                    <i class="icon si-list-ordered-2-r"></i>
+                <div class="item cursor-pointer {{ $tab == 'distribution' ? 'active' : '' }}">
+                    <i class="icon si-calendar-note-r"></i>
                     <span class="title">برنامه توزیع</span>
+                </div>
+                <div class="item cursor-pointer {{ $tab == 'failureReason' ? 'active' : '' }}">
+                    <i class="icon si-list-unordered-5-r"></i>
+                    <span class="title">دلایل شکست</span>
+                </div>
+                <div class="item cursor-pointer {{ $tab == 'banner' ? 'active' : '' }}">
+                    <i class="icon si-image-3"></i>
+                    <span class="title">بنر</span>
                 </div>
             </div>
 
@@ -33,17 +41,15 @@
             @relativeInclude('partials._workflow-variables')
             @relativeInclude('partials._workflow-states')
             @relativeInclude('partials._distribution-plan')
+            @relativeInclude('partials._failure-reasons')
+            @relativeInclude('partials._banner')
 
         </section>
     </div>
 @endsection
 
 @section('modals')
-    <div class="modal">
-        <div class="card">
-
-        </div>
-    </div>
+    @include('Component::action-modal')
 @endsection
 
 @push('scripts')

@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
@@ -27,12 +28,14 @@ use Illuminate\Support\Carbon;
  * @property integer $created_by
  * @property string $name_en
  * @property string $name_fa
+ * @property string $banner_url
  * @property integer $max_duration in seconds
  *
  * @property WorkflowType $type
  * @property array $allowed_initiators
  * @property array $distribution_plan
  * @property boolean $is_default
+ * @property boolean $active
  * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
@@ -45,10 +48,12 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<WorkflowState> $states
  * @property-read Collection<WorkflowVariable> $variables
  * @property-read Collection<Task> $tasks
+ * @property-read Collection<FailureReason> $failureReasons
  */
 class Workflow extends Model
 {
-    use EntityHasMetadataTrait, HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait, HasFactory,
+        SoftDeletes, HasAttachment;
 
     protected $table = 'bpms_workflows';
 
@@ -61,11 +66,33 @@ class Workflow extends Model
         'is_default' => 'boolean',
         'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
+        'active' => 'boolean',
+        'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
+        'active' => 'boolean',
+        'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
+        'active' => 'boolean',
+        'is_default' => 'boolean',
+        'prevent_duplicates' => 'boolean',
+        'merge_finals_in_one_column' => 'boolean',
     ];
 
     protected static function newFactory()
     {
         return WorkflowFactory::new();
+    }
+
+    public function delete()
+    {
+        if (!$this->forceDeleting) {
+            $this->active = null;
+            $this->save();
+        }
+
+        return parent::delete();
     }
 
     public function metadata(): EntityMetadata
@@ -203,5 +230,10 @@ class Workflow extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'workflow_id');
+    }
+
+    public function failureReasons(): HasMany
+    {
+        return $this->hasMany(FailureReason::class, 'workflow_id');
     }
 }

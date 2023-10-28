@@ -13,7 +13,6 @@ $(document).ready(function ($) {
         videoRating.removeClass('show')
     });
 
-
     $('.sticky-action .action-btn').click(function (){
         $(this.parentNode).toggleClass('show');
     });
@@ -26,4 +25,8 @@ $(document).ready(function ($) {
         e.preventDefault();
         window.location = $(this).data("link");
     });
+
+    $('.filter-btn').click(function (){
+        $('.filter-content').toggleClass('d-none')
+    })
 })

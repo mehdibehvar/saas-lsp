@@ -38,7 +38,12 @@ class ProductRichCollector
     {
         $apiDto = APIDTO::fromRequest($request);
         $productsFilter = (new ProductsFilter())
-            ->withCount(['publishedItems', 'enrollments'])
+            ->withCount([
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                },
+                'enrollments'])
             ->with(['terms'])
             ->onSale();
         $products = $apiDto->filterInstance($productsFilter);
@@ -75,7 +80,12 @@ class ProductRichCollector
     {
         $apiDTO = APIDTO::fromRequest($request);
         $product = (new ProductsFilter())
-            ->withCount(['publishedItems', 'enrollments'])
+            ->withCount([
+                'items as published_items_count_without_chapters_and_headings' => function ($query) {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at');
+                },
+                'enrollments'])
             ->with(array_merge(['terms'], $apiDTO->getWith()))
             ->cloneQuery()
             ->where('slug', $data['id'])

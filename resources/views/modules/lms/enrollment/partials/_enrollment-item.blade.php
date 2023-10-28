@@ -12,7 +12,7 @@
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
         </div>
-        <label class="ms-4" data-tooltip="فعال/غیرفعال">
+        <label class="ms-4 d-none d-sm-flex" data-tooltip="فعال/غیرفعال">
             <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
                   method="post">
                 @method('put')
@@ -21,15 +21,48 @@
                        @if($enrollment->is_active == 1) checked @endif>
             </form>
         </label>
-        @include('Component::progress-circle', ['percent' => $enrollment->progress_percent])
+        @include('Component::progress-circle', ['class'=>'d-none d-sm-flex','percent' => $enrollment->progress_percent])
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
-           class="row-icon btn-circle sm si-user-arrow-right"
-           title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
+           class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex" data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
         <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
-           class="row-icon btn-circle sm si-activity"
-           title="گزارش عملکرد {{ $enrollment->user->real_name }}"></a>
-        <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
-        <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content"></span>
+           class="row-icon btn-circle sm si-activity d-none d-md-flex" data-tooltip="گزارش عملکرد"></a>
+        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها"></span>
+        <span class="row-icon btn-circle sm si-edit-3 d-none d-md-flex" data-jsc="footer.collapse-content" data-tooltip="ویرایش"></span>
+        <div class="dropdown left border-radius-50">
+            <button class="row-icon btn-circle sm si-info"></button>
+            <div class="menu">
+                <div class="sm d-sm-none pb-0">
+                    @include('Component::progress-circle', ['size'=>'xs','margin'=>'','percent' => $enrollment->progress_percent])
+                    میزان پیشرفت
+                </div>
+                <form class="sm d-sm-none"
+                      action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
+                      method="post">
+                    @method('put')
+                    @csrf
+                    <input type="checkbox" class="switch success" name="is_active"
+                           @if($enrollment->is_active == 1) checked @endif>
+                    {{ $enrollment->is_active == 1 ? 'فعال' : 'غیرفعال' }}
+                </form>
+                <div class="separator d-sm-none"></div>
+                <a href="{{ route('core.user.login-as', $enrollment->user->id) }}" class="sm">
+                    <i class="si-user-arrow-right sm"></i>
+                    ورود به اکانت
+                </a>
+                <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" class="sm">
+                    <i class="si-activity sm"></i>
+                    گزارش عملکرد
+                </a>
+                <a href="#" class="sm" data-jsc="footer.info">
+                    <i class="si-shopping-bag sm"></i>
+                    خریدها
+                </a>
+                <a href="#" class="sm" data-jsc="footer.collapse-content">
+                    <i class="si-edit-3 sm"></i>
+                    ویرایش
+                </a>
+            </div>
+        </div>
     </div>
     <div class="footer info">
         <div class="card-inline">

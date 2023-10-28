@@ -30,6 +30,12 @@ class UserResumeCollection extends JsonResource
             'social_info' => $this->social_info,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'path' => $this->getResumePath(),
         ];
+    }
+
+    private function getResumePath(): string
+    {
+        return sprintf("%s/%s", $this->type->value, $this->user->slug);
     }
 }
