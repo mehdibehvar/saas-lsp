@@ -17,5 +17,6 @@ class EncryptCookies extends Middleware
         'payment_back_url',
         'logout_referer',
         'panel_auth_referer',
+        'utm_log_data',
     ];
 }

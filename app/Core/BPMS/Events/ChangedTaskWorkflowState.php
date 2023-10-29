@@ -10,7 +10,12 @@ use App\Core\User\Entities\User;
 
 class ChangedTaskWorkflowState extends BaseBusinessEvent
 {
-    public function __construct(public Task $task, public Workflow $workflow, public WorkflowState $state, public User $user)
+    public function __construct(
+        public Task $task,
+        public Workflow $workflow,
+        public WorkflowState $state,
+        public User $user
+    )
     {
     }
 
