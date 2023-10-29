@@ -8,7 +8,6 @@ use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
-use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -22,6 +21,8 @@ use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Core\User\Validators\API\VerifyCodeForUpdatingMobileNumberValidator;
 use App\Http\Controllers\Controller;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Utilities\EmployeeUtility;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -94,13 +95,20 @@ class UserController extends Controller
 
     public function me(Request $request, Avatar $avatar)
     {
-        $user = $request->user();
+        $user = User::query()
+            ->with(['employee.position'])
+            ->find(UserService::userId());
+
         $user->avatar_url = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::FAILED])
                     ->where('user_id', '=', $user->id);
             })->count();
+
+        if ($user?->employee) {
+            $user->positions_name_en = EmployeeUtility::getPositions($user->employee)->pluck('name_en')->toArray();
+        }
 
         return JsonResponse::success('', $user->toArray());
     }
