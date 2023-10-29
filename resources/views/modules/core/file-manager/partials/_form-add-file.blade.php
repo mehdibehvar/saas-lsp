@@ -12,13 +12,13 @@
         <div class="col-lg-5 col-md-5 col-6">
             <div class="input">
                 <input type="text" name="title" value="{{ $attachment->title ?? '' }}">
-                <label>عنوان</label>
+                <label>عنوان فایل برای آپلود</label>
             </div>
         </div>
         @if(! isset($attachment))
             <div class="col-lg-5 col-md-5 col-6">
                 <label class="btn w-100 position-relative" for="file">
-                    <i class="si-paperclip-r"></i> پیوست
+                    <i class="si-file"></i> انتخاب فایل
                     <input type="file" name="file" id="file" class="d-none">
                 </label>
             </div>
