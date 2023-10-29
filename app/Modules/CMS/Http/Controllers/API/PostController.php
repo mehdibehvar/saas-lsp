@@ -2,8 +2,10 @@
 
 namespace App\Modules\CMS\Http\Controllers\API;
 
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\DTOs\PostListDTO;
@@ -11,6 +13,7 @@ use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\API\V1\PostResource;
+use App\Modules\CMS\Services\PostCommentService;
 use App\Modules\CMS\Services\PostRichCollector;
 use App\Modules\CMS\Validators\SignalValidator;
 use Illuminate\Http\Request;
@@ -43,6 +46,11 @@ class PostController extends Controller
         $postsFilter = new PostFilter();
         $post = $postsFilter
             ->with($apiDTO->getWith())
+            ->withCount([
+                'comments'=> function($query){
+                    $query->where('status', CommentStatus::Approved->value);
+                }
+            ])
             ->cloneQuery()
             ->orWhere('slug', $id)
             ->orWhere('id', $id)
@@ -51,6 +59,14 @@ class PostController extends Controller
         if (is_null($post)) {
             return JsonResponse::notFound('');
         }
+
+        $postCommentService = new PostCommentService($post);
+        $post->comments = $postCommentService->comments();
+        $post->related_posts = RelatedEntity::query()
+            ->where('entity_type', 'cms_posts')
+            ->where('entity_id', $post->id)
+            ->first()
+            ?->related_entities_objects['post'];
 
         RelatedEntitiesService::update($post);
 
