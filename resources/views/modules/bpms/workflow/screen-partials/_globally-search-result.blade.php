@@ -11,7 +11,7 @@
             </div>
         @else
             @foreach($tasksSearchResult as $task)
-                @relativeInclude('_task-item', ['withStateBadge' => false])
+                @relativeInclude('_task-item', ['isSearchResult' => true])
             @endforeach
         @endif
     </div>

@@ -1,5 +1,5 @@
 <section class="px-0">
-    <div class="header bg-primary-10 py-0 pe-0">
+    <div class="header bg-primary-10 py-0 pe-0 ps-2">
         <div class="dropdown card-info d-md-none">
             <div class="item active select dropdown-arrow">
                 <span class="title fw-900 ps-2">
@@ -30,7 +30,7 @@
         <button class="btn-circle transparent si-search-r me-auto" type="button"
                 onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
     </div>
-    <div class="content padding-x bg-primary-13 ">
+    <div class="content bg-primary-13 p-2 pt-3">
         <div class="row">
             <div class="col-lg-6 col-8 d-flex gap-2">
                 <form action="{{ url()->current() }}" class="sticky-action bottom-start position-relative start-0 bottom-0 p-0">
@@ -103,6 +103,12 @@
                 @endif
             </div>
             <div class="col-lg-3 col-3 d-flex gap-2 me-auto justify-content-end">
+                <button class="sm btn-white collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
+                    <i class="si-maximize-2-flipped-r"></i>
+                    <span class="">بستن همه</span>
+                    <i class="d-none si-maximize-flipped-r"></i>
+                    <span class="d-none">نمایش همه</span>
+                </button>
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
