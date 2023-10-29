@@ -2,6 +2,7 @@
 
 namespace App\Core\Comment\Http\Resources;
 
+use App\Core\User\Utilities\AvatarUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CommentResource extends JsonResource
@@ -33,8 +34,6 @@ class CommentResource extends JsonResource
 
     private function userAvatarUrl()
     {
-        return (!is_null($this->user) && !is_null($this->user->avatar_url))
-            ? $this->user->avatar_url
-            : asset('img/gravatar.jpeg');
+        return !is_null($this->user) ? AvatarUtility::user($this->user) : null;
     }
 }

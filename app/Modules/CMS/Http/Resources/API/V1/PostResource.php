@@ -5,6 +5,7 @@ namespace App\Modules\CMS\Http\Resources\API\V1;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Utilities\AvatarUtility;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,7 +27,7 @@ class PostResource extends JsonResource
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments_count,
                 'comments' => $this->comments,
-                'author' => $this->user,
+                'author' => $this->author(),
                 'is_featured' => $this->is_featured,
                 'views' => $this->views,
                 'likes' => $this->likes,
@@ -36,5 +37,12 @@ class PostResource extends JsonResource
                 'related_posts' => $this->related_posts,
             ]
         );
+    }
+
+    private function author()
+    {
+        $this->user->avatar_url = AvatarUtility::user($this->user);
+
+        return $this->user;
     }
 }
