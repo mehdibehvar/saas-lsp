@@ -22,7 +22,7 @@ class PostResource extends JsonResource
             $this->resource->toArray(),
             [
                 'content' => is_null($this->content) ? '' : do_shortcode($this->content),
-                'mainCategory' => $this->mainCategories()->first(),
+                'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments_count,
                 'comments' => $this->comments,
