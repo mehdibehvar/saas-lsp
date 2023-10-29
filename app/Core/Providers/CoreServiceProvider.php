@@ -78,6 +78,7 @@ class CoreServiceProvider extends ServiceProvider
             'superType' => 'SuperType/Config/super_type.php',
             'platform' => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
+            'shortLink' => 'ShortLink/Config/shortLink.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);

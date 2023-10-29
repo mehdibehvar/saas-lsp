@@ -5,6 +5,7 @@ namespace App\Core\ShortLink\Services\LinkShortener;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
+use Illuminate\Support\Facades\Log;
 
 class LinkShortener
 {
@@ -20,6 +21,36 @@ class LinkShortener
         $responseData = $this->manager->create($linkData);
         $shortLink = $this->prepareShortLink(new ShortLink(), $linkData, $responseData);
         $shortLink->save();
+
+        return $shortLink;
+    }
+
+    public function retryingCreateWithoutSlug(LinkData $linkData): ?ShortLink
+    {
+        try {
+            $linkData->setSlug(null);
+            $shortLink = $this->create($linkData);
+        } catch (ShortenerExceptions $e) {
+            Log::error($e->getMessage(), array_merge(
+                $linkData->toArray(),
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
+            ));
+
+            return null;
+        }
+
+        return $shortLink;
+    }
+
+    public function createAndSkipDuplicateSlug(LinkData $linkData): ?ShortLink
+    {
+        try {
+            $shortLink = $this->create($linkData);
+        } catch (ShortenerExceptions $e) {
+            // If the link is not created for any reason,
+            // we will try to shorten the link once again without specifying the slug
+            $shortLink = $this->retryingCreateWithoutSlug($linkData);
+        }
 
         return $shortLink;
     }

@@ -19,8 +19,14 @@ class CreateShortLinkForEntities
 
     public function handle(): void
     {
-        $jobsDone = Cache::get('link_shortener_jobs_is_done', []);
-        $job = collect($this->map)->diff($jobsDone)->first();
-        $job::dispatch(resolve(LinkShortener::class));
+        $jobsDone = Cache::get(config('shortLink.key_cache_for_shortener_jobs_done'), []);
+        foreach ($this->map as $job) {
+            if (in_array($job, $jobsDone)) {
+                continue;
+            }
+
+            $job::dispatch(resolve(LinkShortener::class));
+            return;
+        }
     }
 }
