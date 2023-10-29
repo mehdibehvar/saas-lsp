@@ -4,7 +4,7 @@
      'studentsNum'=>[123, 142, 15, 127, 143, 202, 117, 131, 122, 70, 112, 106]
     ]
 @endphp
-<section id="widget__teacher-monthly-sale">
+<section id="widgetTeacherMonthlySale">
     <div class="header p-0 card-info sticky-header overflow-inherit">
         <div class="item active ms-auto">
             <span class="title">آمار فروش ماهانه</span>
@@ -18,6 +18,6 @@
         @include('components.filter', ['inputName'=>'widget__teacher-monthly-sale'])
     </div>
     <div class="content">
-        <div id="chart_widget__teacher_monthly_sale" class="padding-top" data-json="{{ @json_encode($teacherMonthlySaleData) }}"></div>
+        <div id="chartTeacherMonthlySale" class="padding-top" data-json="{{ @json_encode($teacherMonthlySaleData) }}"></div>
     </div>
 </section>

@@ -8,7 +8,7 @@ $mentorTimeActivityData=[
     'dateTime'=>[]
 ]
  @endphp
-<section class="transparent" id="widget__mentor-time-activity">
+<section class="transparent" id="widgetMentorTimeActivity">
     <div class="header p-0 card-info sticky-header overflow-inherit">
         <div class="item active ms-auto">
         <span class="title"> فعالیت زمانی شما</span>
@@ -17,6 +17,6 @@ $mentorTimeActivityData=[
         @include('components.filter', ['inputName'=>'widget__mentor-time-activity'])
     </div>
     <div class="content">
-        <div id="chart_widget__mentor_time_activity" data-json="{{ @json_encode($mentorTimeActivityData) }}"></div>
+        <div id="chartMentorTimeActivity" data-json="{{ @json_encode($mentorTimeActivityData) }}"></div>
     </div>
 </section>

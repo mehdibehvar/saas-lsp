@@ -1,4 +1,4 @@
-<section class="transparent" id="widget__crm-general-statistics">
+<section class="transparent" id="widgetCrmGeneralStatistics">
     <div class="card-info grid row row-fix">
         <div class="col-xxl-3 col-6">
             <div class="item sm active" style="--color-active: var(--primary)">

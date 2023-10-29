@@ -1,7 +1,7 @@
 @php
     $teacherCoursesSaleData=[]
  @endphp
-<section data-jsc="tabs" id="widget__teacher-courses-sale">
+<section data-jsc="tabs" id="widgetTeacherCoursesSale">
     <div class="header p-0 card-info sticky-header overflow-inherit">
         <div class="tab item active">
             <span class="title">فروش دوره ها </span>
@@ -13,7 +13,7 @@
         @include('components.filter', ['inputName'=>'widget__teacher-courses-sal'])
     </div>
     <div class="padding tab-content active">
-        <div id="chart_widget__teacher_courses_sale" data-json="{{ @json_encode($teacherCoursesSaleData) }}"></div>
+        <div id="chartTeacherCourseSale" data-json="{{ @json_encode($teacherCoursesSaleData) }}"></div>
     </div>
     <div class="tab-content padding-bottom">
         <div class="table-responsive">

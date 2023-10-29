@@ -1,4 +1,4 @@
-<section class="transparent" id="widget__crm-myPursuit-statistics">
+<section class="transparent" id="widgetCrmMyPursuitStatistics">
     <div class="row g-0">
         <div class="col-12  h-100">
             <section data-jsc="tabs">
@@ -30,10 +30,10 @@
                      $crmActivityData=['date'=>$persianDate,'timeActivity'=>$timeActivity];
                 @endphp
                 <div class="padding tab-content active">
-                    <div id="chart_widget__crm_daily_Pursuit" class="padding-top" data-json="{{ @json_encode($dailyPursuitData) }}"></div>
+                    <div id="chartCrmDailyPursuit" class="padding-top" data-json="{{ @json_encode($dailyPursuitData) }}"></div>
                 </div>
                 <div class="tab-content">
-                    <div id="chart_widget__crm_time_activity" class="padding-top" data-json="{{ @json_encode($crmActivityData) }}"></div>
+                    <div id="chartCrmTimeActivity" class="padding-top" data-json="{{ @json_encode($crmActivityData) }}"></div>
                 </div>
                 <div class="tab-content">
                     <div class="table-responsive">

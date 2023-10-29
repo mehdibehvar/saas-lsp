@@ -1,7 +1,7 @@
 /////crm crm_myPursuit_statistics chart
-const dailyPursuitData = JSON.parse(document.getElementById('chart_widget__crm_daily_Pursuit')
+const dailyPursuitData = JSON.parse(document.getElementById('chartCrmDailyPursuit')
     .dataset.json);
-let chart_widget__crm_daily_Pursuit_options = {
+let chartCrmDailyPursuit_options = {
     series: [{
         name: 'فروش',
         type: 'column',
@@ -113,12 +113,12 @@ yaxis: [{
     }
 }]
 };
-let chart_widget__crm_daily_Pursuit = new ApexCharts(document.querySelector("#chart_widget__crm_daily_Pursuit"), chart_widget__crm_daily_Pursuit_options);
-chart_widget__crm_daily_Pursuit.render();
+let chartCrmDailyPursuit = new ApexCharts(document.querySelector("#chartCrmDailyPursuit"), chartCrmDailyPursuit_options);
+chartCrmDailyPursuit.render();
 
 //////crm time activity chart
-const crmActivityData = JSON.parse(document.getElementById('chart_widget__crm_time_activity').dataset.json);
-let chart_widget__crm_time_activity_options = {
+const crmActivityData = JSON.parse(document.getElementById('chartCrmTimeActivity').dataset.json);
+let chartCrmTimeActivity_options = {
     colors: ["#2679d5", "#d9b42d", "#05e293"],
     chart: {
         type: 'scatter',
@@ -223,12 +223,12 @@ legend: {
     },
 }
 };
-var chart_widget__crm_time_activity = new ApexCharts(document.querySelector("#chart_widget__crm_time_activity"), chart_widget__crm_time_activity_options);
-chart_widget__crm_time_activity.render();
+var chartCrmTimeActivity = new ApexCharts(document.querySelector("#chartCrmTimeActivity"), chartCrmTimeActivity_options);
+chartCrmTimeActivity.render();
 
 ////mentor scatter dateTime chart
-const mentorTimeActivityData=JSON.parse(document.getElementById("chart_widget__mentor_time_activity").dataset.json);
-let chart_widget__mentor_time_activity_options = {
+const mentorTimeActivityData=JSON.parse(document.getElementById("chartMentorTimeActivity").dataset.json);
+let chartMentorTimeActivity_options = {
     colors: ["#2679d5", "#d9b42d", "#05e293", "#a492e0"],
     chart: {
         type: 'scatter',
@@ -333,12 +333,12 @@ legend: {
     },
 }
 };
-var chart_widget__mentor_time_activity = new ApexCharts(document.querySelector("#chart_widget__mentor_time_activity"), chart_widget__mentor_time_activity_options);
-chart_widget__mentor_time_activity.render();
+var chartMentorTimeActivity = new ApexCharts(document.querySelector("#chartMentorTimeActivity"), chartMentorTimeActivity_options);
+chartMentorTimeActivity.render();
 
 //////teacher monthly mixed_charts_line////
-const teacherMonthlySaleData=JSON.parse(document.getElementById('chart_widget__teacher_monthly_sale').dataset.json)
-let chart_widget__teacher_monthly_sale_options = {
+const teacherMonthlySaleData=JSON.parse(document.getElementById('chartTeacherMonthlySale').dataset.json)
+let chartTeacherMonthlySale_options = {
     series: [{
         name: 'فروش ماه',
         type: 'column',
@@ -435,11 +435,11 @@ yaxis: [{
     }
 }]
 };
-let chart_widget__teacher_monthly_sale = new ApexCharts(document.querySelector("#chart_widget__teacher_monthly_sale"), chart_widget__teacher_monthly_sale_options);
-chart_widget__teacher_monthly_sale.render();
+let chartTeacherMonthlySale = new ApexCharts(document.querySelector("#chartTeacherMonthlySale"), chartTeacherMonthlySale_options);
+chartTeacherMonthlySale.render();
 
 ///////teacher courses sale chart
-const teacherCoursesSaleData=JSON.parse(document.getElementById('chart_widget__teacher_courses_sale').dataset.json)
+const teacherCoursesSaleData=JSON.parse(document.getElementById('chartTeacherCourseSale').dataset.json)
 const chartData = [{
     name: 'java',
     data: 3000000
@@ -470,7 +470,7 @@ const chartData = [{
     },
 ];
 
-let chart_widget__teacher_courses_sale_options = {
+let chartTeacherCourseSale_options = {
     labels: chartData.map(item => item.name),
     series: chartData.map(item => item.data),
 
@@ -545,5 +545,5 @@ let chart_widget__teacher_courses_sale_options = {
         },
     },
 };
-let chart_widget__teacher_courses_sale = new ApexCharts(document.querySelector("#chart_widget__teacher_courses_sale"), chart_widget__teacher_courses_sale_options);
-chart_widget__teacher_courses_sale.render();
+let chartTeacherCourseSale = new ApexCharts(document.querySelector("#chartTeacherCourseSale"), chartTeacherCourseSale_options);
+chartTeacherCourseSale.render();

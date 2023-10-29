@@ -1,4 +1,4 @@
-<section class="transparent" id="widget__mentor-topics">
+<section class="transparent" id="widgetMentorTopics">
     <div class="row g-0">
         <div class="col-12  h-100">
             <section data-jsc="tabs">
