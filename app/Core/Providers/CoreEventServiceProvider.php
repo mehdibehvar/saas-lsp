@@ -17,6 +17,7 @@ use App\Core\Quiz\Listeners\UpdateAnswersheet;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\ShortLink\Listeners\CreateShortLink;
+use App\Core\ShortLink\Listeners\UpdateShortLink;
 use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
 use App\Modules\CMS\Events\PostCreated;
@@ -36,11 +37,11 @@ class CoreEventServiceProvider extends EventServiceProvider
         RateIsGiven::class => [ApplyRateToEntityType::class],
         TaskUpdated::class => [RegisterChangesTaskFollowup::class],
         PostCreated::class => [CreateShortLink::class],
-        PostUpdated::class => [CreateShortLink::class],
+        PostUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
         ProductCreated::class => [CreateShortLink::class],
-        ProductUpdated::class => [CreateShortLink::class],
+        ProductUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
         CourseCreated::class => [CreateShortLink::class],
-        CourseUpdated::class => [CreateShortLink::class],
+        CourseUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
         TopicCreated::class => [CreateShortLink::class],
     ];
 
