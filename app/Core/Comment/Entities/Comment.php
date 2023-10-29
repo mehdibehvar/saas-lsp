@@ -47,7 +47,7 @@ class Comment extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'author_id', 'id', 'author_email');
+        return $this->belongsTo(User::class, 'author_id');
     }
 
     public function getRateAttribute()
