@@ -3,11 +3,7 @@
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
-use App\Core\ShortLink\Jobs\CreateShortLinkForCmsPosts;
-use App\Core\ShortLink\Jobs\CreateShortLinkForHlmsCourses;
-use App\Core\ShortLink\Jobs\CreateShortLinkForLmsProducts;
-use App\Core\ShortLink\Jobs\CreateShortLinkForSupportTopics;
-use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
+use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Enrollment\Commands\MigrateChapterEnrollmentsToEnrollmentsTable;
@@ -76,18 +72,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
         $schedule
-            ->call(function () {
-                // We can shorten only sixty link per minute with Zaya,
-                // so we cannot run all the jobs separately.
-                $map = [
-                    CreateShortLinkForCmsPosts::class,
-                    CreateShortLinkForHlmsCourses::class,
-                    CreateShortLinkForLmsProducts::class,
-                    CreateShortLinkForSupportTopics::class,
-                ];
-                $class = Arr::random($map);
-                $class::dispatch(resolve(LinkShortener::class));
-            })
+            ->call(fn() => CreateShortLinkForEntities::dispatch())
             ->everyTwoMinutes()
             ->name('create-short-link-for-entities')
             ->withoutOverlapping();

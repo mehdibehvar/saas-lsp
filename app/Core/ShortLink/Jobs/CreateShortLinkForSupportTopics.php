@@ -11,6 +11,7 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class CreateShortLinkForSupportTopics
@@ -35,6 +36,10 @@ class CreateShortLinkForSupportTopics
             ->get();
 
         if ($topicWithoutShortLinks->isEmpty()) {
+            $jobsDone = Cache::get('link_shortener_jobs_is_done', []);
+            $jobsDone[] = self::class;
+            Cache::set('link_shortener_jobs_is_done', $jobsDone);
+
             return;
         }
 
