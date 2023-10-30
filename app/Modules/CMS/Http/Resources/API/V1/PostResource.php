@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Http\Resources\API\V1;
 
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Utilities\AvatarUtility;
 use Illuminate\Http\Request;
@@ -39,7 +40,7 @@ class PostResource extends JsonResource
         );
     }
 
-    private function author()
+    private function author(): User
     {
         $this->user->avatar_url = AvatarUtility::user($this->user);
 

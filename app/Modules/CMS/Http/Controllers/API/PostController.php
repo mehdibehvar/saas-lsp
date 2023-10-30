@@ -16,6 +16,7 @@ use App\Modules\CMS\Http\Resources\API\V1\PostResource;
 use App\Modules\CMS\Services\PostCommentService;
 use App\Modules\CMS\Services\PostRichCollector;
 use App\Modules\CMS\Validators\SignalValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -52,8 +53,11 @@ class PostController extends Controller
                 }
             ])
             ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
+            ->where(function (Builder $query) use ($id){
+              $query
+                  ->orWhere('slug', $id)
+                  ->orWhere('id', $id);
+            })
             ->first();
 
         if (is_null($post)) {
