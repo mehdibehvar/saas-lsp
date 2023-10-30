@@ -70,4 +70,11 @@ return [
         'pattern' => env('SMS_VERIFICATION_CODE_PATTERN_KEY'),
         'verification_code_length' => env('SMS_VERIFICATION_CODE_LENGTH'),
     ],
+
+    'shortener' => [
+        'provider' => env('LINK_SHORTENER_PROVIDER', 'zaya'),
+        'api_key' => env('LINK_SHORTENER_API_KEY'),
+        'default_domain_id' => env('LINK_SHORTENER_DEFAULT_DOMAIN_ID'),
+        'default_domain_name' => env('LINK_SHORTENER_DEFAULT_DOMAIN_NAME')
+    ],
 ];

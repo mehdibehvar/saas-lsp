@@ -56,6 +56,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->enforceMorphMap();
         $this->LoadMigrations();
+        $this->registerTranslations();
         $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
@@ -78,6 +79,7 @@ class CoreServiceProvider extends ServiceProvider
             'superType' => 'SuperType/Config/super_type.php',
             'platform' => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
+            'shortLink' => 'ShortLink/Config/shortLink.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
@@ -95,7 +97,7 @@ class CoreServiceProvider extends ServiceProvider
             'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',
             'Persona/Database/Migrations',
-            'Shortlink/Database/Migrations',
+            'ShortLink/Database/Migrations',
             'Term/Database/Migrations',
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',
@@ -132,5 +134,15 @@ class CoreServiceProvider extends ServiceProvider
         Notification::resolved(static function (ChannelManager $service) {
             $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
         });
+    }
+
+    private function registerTranslations(): void
+    {
+        $translations = [
+            'location' => 'Location/Resources/lang/',
+        ];
+        foreach ($translations as $name => $path) {
+            $this->loadTranslationsFrom(core_path($path), $name);
+        }
     }
 }

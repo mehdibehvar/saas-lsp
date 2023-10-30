@@ -16,7 +16,7 @@
         height: 100%;
         display: flex;
         align-items: center;
-      padding: var(--input-padding) !important;
+      padding: 0 var(--input-padding-single) 0 50px !important;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap; }

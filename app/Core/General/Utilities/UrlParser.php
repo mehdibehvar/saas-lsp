@@ -3,6 +3,7 @@
 namespace App\Core\General\Utilities;
 
 use Illuminate\Database\Eloquent\Model;
+use stdClass;
 
 class UrlParser
 {
@@ -16,7 +17,10 @@ class UrlParser
         }
 
         foreach ($data as $key => $value) {
-            $url = str_replace("{{{$key}}}", $value, $url);
+            if (str_contains($url, "{{{$key}}}")) {
+                $value = urlencode($value);
+                $url = str_replace("{{{$key}}}", $value, $url);
+            }
         }
 
         return $url;

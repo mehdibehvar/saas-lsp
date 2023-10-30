@@ -2,18 +2,18 @@
     <div class="card h-100 gap-0">
         <div class="header d-block py-3">
             <div class="row">
-                <div class="col-sm-6 d-flex align-items-center gap-2">
+                <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
                     <i class="icon si-clipboard-text-r"></i>
                     <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span
                         class="badge-primary-light sm rounded">{{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}</span>
                 </div>
-                <div class="col-sm-6 d-flex justify-content-end">
+                <div class="col-xxl-3 col-xl-4 col-lg-5 col-md-4 d-flex justify-content-end">
                     <label class="btn sm me-auto ms-2 btn-light-secondary">
                         <input type="checkbox" class="switch show-all-task"
                                onclick="toggleClass(this, '.other-task', 'd-none')">
-                        <span class="d-none d-md-inline">نمایش همه</span>
+                        نمایش همه
                     </label>
                     <button class="btn-primary sm"
                             onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری

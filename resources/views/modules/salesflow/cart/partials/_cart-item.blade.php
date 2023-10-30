@@ -1,3 +1,4 @@
+@php($item = $cart->items->first())
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
@@ -8,7 +9,7 @@
                     @if($cart->items->count() >= 2)
                         {{ $cart->items->count() }} آیتم
                     @else
-                        {{ $cart->items->first()->entity->title ?? 'نامشخص' }}
+                        {{$item->entity_title}}
                     @endif
                 </span>
                 <small class="subtitle">
@@ -28,9 +29,19 @@
                   data-tooltip="{{ nice_remaining_time($cart->created_at) }}">{{ nice_date($cart->created_at) }}</span>
         </span>
         {{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
-        <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+        @if($item->entity_type === 'shop_products')
+            <a href="{{ route('shop.order.list', ['s' => $cart->user->email]) }}"
+           class="row-icon btn-circle sm si-video-library" data-tooltip="تمام محصولات خریداری شده کاربر"
+           target="_blank"></a>
+        @elseif($item->entity_type === 'lms_products')
+            <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
            target="_blank"></a>
+        @else
+            <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+           class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
+           target="_blank"></a>
+        @endif
         <span {{ $cart->payments->count() > 0 ? 'data-jsc=footer.payments' : '' }}
               class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"
               data-tooltip="جزئیات درگاه"></span>

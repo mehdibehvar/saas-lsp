@@ -5,6 +5,7 @@ namespace App\Core\Comment\Entities;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Comment\Database\Factories\CommentFactory;
@@ -44,7 +45,7 @@ class Comment extends Model
         return $this->morphTo('entity');
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
     }

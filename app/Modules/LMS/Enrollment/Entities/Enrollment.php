@@ -376,7 +376,9 @@ class Enrollment extends Model
 
     public function getPayAmountInPersianAttribute(): string
     {
-        return Lang::toPersianPrice($this->attributes['pay_amount']);
+        return !is_null($this->attributes['pay_amount'])
+            ? Lang::toPersianPrice($this->attributes['pay_amount'])
+            : '۰';
     }
 
     public function getCreatedAtInPersianAttribute(): string

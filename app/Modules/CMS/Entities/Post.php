@@ -186,43 +186,6 @@ class Post extends Model
         return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
-    public function getCommentsWithChildrenAttribute()
-    {
-        $parents = $this->comments()
-            ->orderByDesc('created_at')
-            ->where('status', CommentStatus::Approved->value)
-            ->where('parent_id', null)
-            ->get();
-        return $this->findChildren($parents);
-    }
-
-    public function findChildren($comments)
-    {
-        $comments->each(function ($comment) {
-            $user = User::findByEmail($comment->author_email);
-            if (!is_null($user)) {
-                $comment->avatar_url = $user->avatar_url;
-            } else {
-                $comment->avatar_url = asset('img/gravatar.jpeg');
-            }
-
-            $authorAsEmployee = Employee::where('user_id', $comment->author_id)->first();
-            if (!is_null($authorAsEmployee) and $authorAsEmployee->name != 'user') {
-                $comment->from_support = true;
-            } else {
-                $comment->from_support = false;
-            }
-            $children = $this->comments()
-                ->orderBy('id')
-                ->where('status', CommentStatus::Approved->value)
-                ->where('parent_id', $comment->id)
-                ->get();
-            $children = $this->findChildren($children);
-            $comment['children'] = $children;
-        });
-        return CommentResource::collection($comments);
-    }
-
     public function getIsFeaturedAttribute(): bool
     {
         $postMeta = json_decode($this->attributes['meta'], true);

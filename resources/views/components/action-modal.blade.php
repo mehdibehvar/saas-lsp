@@ -1,6 +1,7 @@
 <form method="POST" action="" class="modal sm" id="action-modal"
       data-jsc="ajax-form" data-after-success="refresh" style="display: none;">
     @csrf
+    <input type="hidden" name="_method" value="POST">
     <input type="hidden" name="backurl" value="">
 
     <div class="card mb-0">

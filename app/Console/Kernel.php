@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
+use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Enrollment\Commands\MigrateChapterEnrollmentsToEnrollmentsTable;
@@ -29,6 +30,7 @@ use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBab
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Arr;
 
 class Kernel extends ConsoleKernel
 {
@@ -62,16 +64,19 @@ class Kernel extends ConsoleKernel
     /**
      * Define the application's command schedule.
      *
-     * @param \Illuminate\Console\Scheduling\Schedule $schedule
+     * @param Schedule $schedule
      * @return void
      */
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
-        $schedule->call(function () {
-            CloseOldTopics::dispatch();
-        })
+        $schedule
+            ->call(fn() => CreateShortLinkForEntities::dispatch())
+            ->everyTwoMinutes()
+            ->name('create-short-link-for-entities')
+            ->withoutOverlapping();
+        $schedule->call(fn() => CloseOldTopics::dispatch())
             ->daily()
             ->name('CloseOldTopics')
             ->withoutOverlapping();

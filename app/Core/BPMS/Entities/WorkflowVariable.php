@@ -4,8 +4,6 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Database\Factories\WorkflowVariableFactory;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class WorkflowVariable extends Model
 {
-    use EntityHasMetadataTrait, HasFactory;
+    use HasFactory;
 
     protected $table = 'bpms_workflow_variables';
 
@@ -51,11 +49,6 @@ class WorkflowVariable extends Model
     public function normalizedName()
     {
         return strtolower(str_replace(' ', '_', $this->name_en));
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Workflow variable', 'متغیرهای فرایند');
     }
 
     public function workflow(): BelongsTo

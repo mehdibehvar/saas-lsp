@@ -9,9 +9,8 @@ use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\OKB\Database\factories\OKBReplyFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int id
@@ -20,9 +19,9 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property string content
  * @property int $likes
  * @property LikesLogObject $likesLog
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null deleted_at
  *
  * relations
  * @property OKBTopic $topic
@@ -31,7 +30,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class OKBReply extends Model
 {
     use HasAttachment, HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'okb_replies';
 
@@ -40,10 +38,6 @@ class OKBReply extends Model
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('OKB reply', 'پاسخ OKB');
-	}
 
     public static function newFactory()
     {

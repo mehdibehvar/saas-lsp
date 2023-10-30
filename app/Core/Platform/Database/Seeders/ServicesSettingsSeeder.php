@@ -160,6 +160,7 @@ class ServicesSettingsSeeder extends Seeder
             'options' => ['zaya' => 'زایا'],
             'value' => 'zaya',
         ]);
+
         Setting::query()->firstOrCreate(['key' => '_env_link_shortener_api_key'], [
             'module' => 'platform.services',
             'hidden' => 1,
@@ -168,12 +169,15 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید api کوتاه کننده لینک',
             'value' => null,
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_link_shortener_default_short_domain'], [
+
+        Setting::query()->where('key', '=', '_env_link_shortener_default_short_domain')->delete();
+        Setting::query()->firstOrCreate(['key' => 'link_shortener_default_domain'], [
             'module' => 'platform.services',
             'hidden' => 1,
             'payload' => ['is_ltr' => 1],
-            'type' => SettingType::Text,
-            'title' => 'دامنه کوتاه شده',
+            'title' => 'دامنه پیشفرض',
+            'type' => SettingType::Select,
+            'options' => [],
             'value' => null,
         ]);
     }

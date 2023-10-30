@@ -1,0 +1,40 @@
+@extends('layouts.base')
+@section('title', 'کوتاه کننده لینک')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['کوتاه کننده لینک'])
+    @endcomponent
+@endsection
+@section('content')
+    <div class="dash-content">
+        <section>
+            <div class="header row">
+                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+            </div>
+            <div class="content">
+                <div class="list-row-simple collapse collapsed pb-3 mb-5">
+                    @relativeInclude('partials._link-form', ['shortLink' => null])
+                </div>
+
+                <div class="padding-x">
+                    @forelse($shortLinks as $shortLink)
+                        @relativeInclude('partials._link-item')
+                    @empty
+                        آیتمی یافت نشد!
+                    @endforelse
+                </div>
+                
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $shortLinks->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+@endsection
+@section('modals')
+    @include('Component::action-modal')
+@endsection
+
+@relativeInclude('partials._list-scripts')

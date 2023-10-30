@@ -9,21 +9,18 @@ use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Support\Str;
 
 class SurveyAnswersheet extends Model
 {
+    use HasFactory;
+
     protected static function booted()
     {
         static::created(function ($model) {
             $model->generateUniqueHash();
         });
     }
-
-    use HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
     protected $casts = [
@@ -92,12 +89,6 @@ class SurveyAnswersheet extends Model
     {
         $this->hash = Str::random(8); // Generate a random code
         $this->save();
-    }
-
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Survey answer sheet', 'پاسخ نامه ارزیابی');
     }
 
     public function survey(): BelongsTo

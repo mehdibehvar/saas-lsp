@@ -6,9 +6,8 @@ use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -20,16 +19,15 @@ use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
  *
  * @property json $condition
  *
- * @property \Illuminate\Support\Carbon $expires_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $expires_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read  Gift $gift
  */
 class GiftUnlockCondition extends Model
 {
     use HasFactory, HasEvent;
-    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_gift_unlock_conditions';
 
@@ -38,10 +36,6 @@ class GiftUnlockCondition extends Model
     protected $dates = ['expires_at'];
 
     protected $casts = ['condition' => 'array'];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Gift unlock condition', 'شرط آزاد شدن هدیه');
-	}
 
     protected static function newFactory()
     {
