@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ImportLog extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'import_logs';
 
     protected $guarded = ['id'];
