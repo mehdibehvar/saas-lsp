@@ -19,9 +19,9 @@ return new class extends Migration{
             $table->string('entity_type', 256);
             $table->unsignedBigInteger('entity_id');
 
-            $table->string('campaign', 256)->nullable();
-            $table->string('source', 256)->nullable();
-            $table->string('medium', 256)->nullable();
+            $table->string('campaign', 256)->nullable()->comment('utm_campaign');
+            $table->string('source', 256)->comment('utm_source');
+            $table->string('medium', 256)->nullable()->comment('utm_medium');
             $table->string('ip', 32)->nullable();
             $table->string('device', 256)->nullable();
 

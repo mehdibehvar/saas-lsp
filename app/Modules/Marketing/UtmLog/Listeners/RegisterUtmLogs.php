@@ -3,6 +3,8 @@
 namespace App\Modules\Marketing\UtmLog\Listeners;
 
 use App\Core\Comment\Events\CommentCreated;
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Marketing\UtmLog\DTOs\UtmLogData;
@@ -29,9 +31,9 @@ class RegisterUtmLogs
      * salesflow_payments
      * core_comments
      */
-    public function handle($event): void
+    public function handle(BusinessEvent $event): void
     {
-        $utm = Cookie::get('utm_log_data');
+        $utm = Cookie::get(config('utmLog.utm_log_cookie_name'));
         if (!$utm) {
             return;
         }
@@ -39,12 +41,12 @@ class RegisterUtmLogs
         if (!$this->isValidEvent($event)) {
             return;
         }
-        $utmData = (new UtmLogData($this->getEntity($event)))
+        $utmData = (new UtmLogData(BusinessEventUtil::getEntity($event)))
             ->setIp(request()->ip())
             ->setUserId($event->user->id)
             ->setMedium($utm['medium'] ?? null)
             ->setDevice($utm['device'] ?? null)
-            ->setSource($utm['source'] ?? null)
+            ->setSource($utm['source'] ?? '')
             ->setCampaign($utm['campaign'] ?? null);
 
         $utmLog = new UtmLog;
@@ -61,16 +63,5 @@ class RegisterUtmLogs
             EnrolledHLMSCourse::class,
             CommentCreated::class,
         ]);
-    }
-
-    private function getEntity($event)
-    {
-        return match (get_class($event)) {
-            CartCreated::class => $event->cart,
-            PaymentPaid::class => $event->payment,
-            EnrolledLMSProduct::class => $event->product,
-            EnrolledHLMSCourse::class => $event->course,
-            CommentCreated::class => $event->comment,
-        };
     }
 }

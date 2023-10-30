@@ -28,6 +28,7 @@ class MarketingServiceProvider extends ServiceProvider
     {
         $configs = [
             'product' => 'Banner/Config/config.php',
+            'utmLog' => 'UtmLog/Config/utmLog.php',
         ];
 
         $this->publishes([
