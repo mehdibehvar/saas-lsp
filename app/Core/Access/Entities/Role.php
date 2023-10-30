@@ -6,23 +6,21 @@ use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Access\Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read string name
  * @property-read string name_fa
  * @property-read string name_en
  * @property-read array permissions
- * @property-read \Illuminate\Support\Carbon created_at
- * @property-read \Illuminate\Support\Carbon updated_at
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
  * */
 class Role extends Model
 {
     //SoftDeletes
     use HasFactory;
-    use EntityHasMetadataTrait;
 
     public $table = 'user_roles';
 
@@ -32,11 +30,6 @@ class Role extends Model
         'permissions' => 'array',
         'level' => RoleLevel::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
-    {
-        return new EntityMetadata('Role', 'تقش کاربری');
-    }
 
     protected static function newFactory()
     {

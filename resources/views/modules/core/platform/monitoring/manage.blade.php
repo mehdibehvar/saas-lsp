@@ -36,7 +36,7 @@
                 @endif
             </div>
             <div class="content tab-content padding">
-                @include('components._settings_render',[
+                @include('components._settings-render',[
                     'settings' => $telescopeSetting,
                     'module' => $module
                 ])

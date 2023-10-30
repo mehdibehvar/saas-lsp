@@ -6,8 +6,6 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
 use Illuminate\Support\Carbon;
 
@@ -30,7 +28,6 @@ use Illuminate\Support\Carbon;
 class Badge extends Model
 {
     use HasFactory, HasAttachment;
-    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_badges';
 
@@ -46,11 +43,6 @@ class Badge extends Model
     {
         return BadgeFactory::new();
     }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Badge', 'نشان');
-	}
 
     public function getAssignmentConditionsPositions(): array
     {

@@ -8,10 +8,9 @@ use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Organization\Entities\Organization;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\Gamification\Gift\Enums\GiftAccessMode;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Gamification\Gift\Database\Factories\GiftFactory;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -26,8 +25,8 @@ use App\Modules\Gamification\Gift\Database\Factories\GiftFactory;
  *
  * @property json $gift_meta
  *
- * @property Illuminate\Support\Carbon $created_at
- * @property Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read Organization $organization
  * @property-read User $creator
@@ -35,7 +34,6 @@ use App\Modules\Gamification\Gift\Database\Factories\GiftFactory;
 class Gift extends Model
 {
     use HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_gifts';
 
@@ -47,11 +45,6 @@ class Gift extends Model
         'is_active' => 'boolean',
         'gift_meta' => 'array',
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Gift', 'هدیه');
-	}
 
     protected static function newFactory()
     {

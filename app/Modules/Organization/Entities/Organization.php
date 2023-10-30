@@ -12,8 +12,6 @@ use App\Modules\Organization\Enums\OrganizationSize;
 use App\Modules\Organization\Enums\OrganizationType;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Organization\Database\Factories\OrganizationFactory;
 
 /**
@@ -44,7 +42,6 @@ use App\Modules\Organization\Database\Factories\OrganizationFactory;
 class Organization extends Model
 {
     use HasFactory, HasAttachment, SoftDeletes;
-    use EntityHasMetadataTrait;
 
     protected $table = 'org_organizations';
 
@@ -55,11 +52,6 @@ class Organization extends Model
         'size' => OrganizationSize::class,
         'type' => OrganizationType::class,
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Organization', 'سازمان');
-	}
 
     protected static function newFactory()
     {

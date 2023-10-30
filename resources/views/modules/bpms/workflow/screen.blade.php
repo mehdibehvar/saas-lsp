@@ -26,7 +26,7 @@
     @include('Component::action-modal')
     @include('modules.bpms.workflow.screen-partials._modal-create-task')
     @include('modules.bpms.workflow.screen-partials._modal-task-details')
-{{--    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')--}}
+    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')
@@ -102,7 +102,7 @@
                     processResults: function (data) {
                         let results = data.data.data.map(item => {
                             return {
-                                id: item.table + ',' + item.id,
+                                id: item.table + '-' + item.id,
                                 text: item.table_fa + ' > ' + item.title,
                             };
                         });

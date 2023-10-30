@@ -30,6 +30,8 @@ use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Policies\AnswerPolicy;
 use App\Core\Quiz\Policies\QuestionPolicy;
 use App\Core\Quiz\Policies\QuizPolicy;
+use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\Policies\ShortLinkPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
@@ -49,6 +51,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Workflow::class => WorkflowPolicy::class,
         Task::class => TaskPolicy::class,
         Followup::class => FollowupPolicy::class,
+        ShortLink::class => ShortLinkPolicy::class,
     ];
 
     public function boot()

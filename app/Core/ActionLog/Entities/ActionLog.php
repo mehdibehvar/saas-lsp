@@ -8,8 +8,6 @@ use App\Core\ActionLog\Enums\ActionLogType;
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -28,8 +26,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class ActionLog extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_action_logs';
 
     protected $guarded = ['id'];
@@ -38,11 +34,6 @@ class ActionLog extends Model
         'action' => ActionLogType::class,
         'info' => 'array',
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Action log', 'لاگ ها');
-    }
 
     public static function add(int $user_id, Model $model, int $action, int $value = null): self
     {

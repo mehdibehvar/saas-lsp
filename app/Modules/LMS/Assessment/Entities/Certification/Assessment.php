@@ -9,8 +9,6 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
 
@@ -28,8 +26,6 @@ use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
  * */
 class Assessment extends Model
 {
-    use EntityHasMetadataTrait;
-
     public $table = 'lms_assessments';
 
     protected $guarded = [];
@@ -52,11 +48,6 @@ class Assessment extends Model
         $assessment->step = $step;
         return $assessment;
     }
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Assessment', 'ارزیابی');
-	}
-
 
     public static function findByUserAndProductAndEnrollment(int $userId, int $productId, int $enrollmentId)
     {

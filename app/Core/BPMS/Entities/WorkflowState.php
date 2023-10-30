@@ -5,8 +5,6 @@ namespace App\Core\BPMS\Entities;
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\Notification\Traits\HasNotificationMessage;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
@@ -43,7 +41,7 @@ use Illuminate\Support\Carbon;
  */
 class WorkflowState extends Model
 {
-    use EntityHasMetadataTrait, HasFactory, SoftDeletes,
+    use HasFactory, SoftDeletes,
         HasNotificationMessage, HasAutoAction;
 
     protected $table = 'bpms_workflow_states';
@@ -87,11 +85,6 @@ class WorkflowState extends Model
             ->get(['name_fa', 'name_en']);
 
         return $this->relations['allowedOwners'];
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Workflow state', 'مراحل فرایند');
     }
 
     public function workflow(): BelongsTo
