@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Validators;
 
 use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\General\Contracts\EntityValidator;
@@ -46,13 +47,15 @@ class TaskValidator extends EntityValidator
     {
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
+        /* @var Task $task */
+        $task = request()->route('task');
 
         $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))
             ->setUserId($this->get('user'))
             ->setEntityType($this->get('entity_type'))
             ->setEntityId($this->get('entity_id'))
             ->setEmail($this->get('email'));
-        if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData))) {
+        if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData, $task->id))) {
             $errorMessage = 'پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد: <br />';
             $errorMessage .= "$duplicateTask->full_name / $duplicateTask->mobile / $duplicateTask->email <br />";
             $errorMessage .= "{$duplicateTask->workflow->name_fa} : {$duplicateTask->current_state_position->toPersian()} : {$duplicateTask->getEntityTitle()} <br />";

@@ -184,9 +184,12 @@ class Workflow extends Model
         return true;
     }
 
-    public function isThereATask(TaskDTO $taskData): ?Task
+    public function isThereATask(TaskDTO $taskData, int $ignoreTaskId = null): ?Task
     {
         return Task::query()
+            ->when(!empty($ignoreTaskId), function (Builder $query) use ($ignoreTaskId) {
+                $query->where('id', '!=', $ignoreTaskId);
+            })
             ->whereHas('workflow', function (Builder $query) {
                 $query->where('type', '=', $this->type);
             })
