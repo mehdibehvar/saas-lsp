@@ -31,6 +31,13 @@ Route::get('/maintenance-mode', function () {
     return view('errors.maintenance-mode');
 });
 
+
+Route::view('/ui-widgets','widgets.index')->name('ui-widgets');
+Route::view('/teacher-sale-details','widgets.teacherSale.index')->name('teacher-sale-details');
+Route::view('/my-points/{id}', 'widgets.mypoints.index')->name('my-points');
+
+
 Route::get('/ui-shortlinks', function () {
     return view('modules.core.shortlinks-ui.modal');
 });
+
