@@ -33,11 +33,20 @@ class Order extends Model
         static::created(function ($model) {
             $model->generateRandomCode();
         });
+        static::saved(function (Model $model) {
+            if ($model->isDirty('current_status_id')) {
+                $status = $model->status;
+
+                $statusLogs = $model->status_logs ?? [];
+                $statusLogs[] = ['id' => $status->id, 'value' => $status->name_fa];
+                $model->updateQuietly(['status_logs' => collect($statusLogs)->unique('id')->toArray()]);
+            }
+        });
     }
 
     protected $casts = [
         'shipment_method' => OrderShipmentMethod::class,
-        'payment_status'=> OrderPaymentStatus::class,
+        'payment_status' => OrderPaymentStatus::class,
         'address' => 'array',
         'status_logs' => 'array',
         'payload' => 'array',
@@ -69,7 +78,7 @@ class Order extends Model
 
         $order = new self();
         $order->where('user_id', $user->id)
-            ->where('cart_id',$item->cart_id)
+            ->where('cart_id', $item->cart_id)
             ->where('payment_id', $payment->id);
         return $order->first();
     }

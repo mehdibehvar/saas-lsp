@@ -5,7 +5,6 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -16,6 +15,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
+use App\Modules\SalesFlow\Cart\Http\Resources\CartResourceTransformer;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +35,8 @@ class CartController
             ->status($request->get('status'))
             ->orderByDesc('updated_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+
+        $carts = CartResourceTransformer::collection($carts);
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }

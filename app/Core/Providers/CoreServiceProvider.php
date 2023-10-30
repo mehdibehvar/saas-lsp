@@ -56,6 +56,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->enforceMorphMap();
         $this->LoadMigrations();
+        $this->registerTranslations();
         $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
@@ -133,5 +134,15 @@ class CoreServiceProvider extends ServiceProvider
         Notification::resolved(static function (ChannelManager $service) {
             $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
         });
+    }
+
+    private function registerTranslations(): void
+    {
+        $translations = [
+            'location' => 'Location/Resources/lang/',
+        ];
+        foreach ($translations as $name => $path) {
+            $this->loadTranslationsFrom(core_path($path), $name);
+        }
     }
 }
