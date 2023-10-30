@@ -125,6 +125,7 @@ class EnrollmentController extends Controller
 
         event(new EnrollmentRegistered(
             Enrollment::find($subscription->id),
+            $user,
             $request->ip()
         ));
 
@@ -154,6 +155,7 @@ class EnrollmentController extends Controller
 
             event(new EnrollmentRegistered(
                 Enrollment::find($gift->id),
+                $enrollment->user,
                 $request->ip()
             ));
 

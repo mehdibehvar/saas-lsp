@@ -1,0 +1,13 @@
+{
+    "type": "sub_module",
+    "name": "UtmLog",
+    "alias": "utm-log",
+    "slug": "utm-log",
+    "name_en": "UtmLog",
+    "name_fa": "",
+    "description": "",
+    "namespace": "App\\Modules\\Marketing\\UtmLog",
+    "icon_class": "si-face-id-r",
+    "route_name": "",
+    "is_active": 1
+}
