@@ -332,6 +332,7 @@ class ProductRichCollector extends RichCollector
             ->where('core_entity_has_attachment.entity_type', 'lms_product_items')
             ->where('lms_product_items.product_id', $product->id)
             ->where('lms_product_items.is_demo', 1)
+            ->whereNotNull('lms_product_items.published_at')
             ->where('lms_product_items.type', ProductItemType::Video)
             ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
             ->whereNull('core_attachments.stream_service')
