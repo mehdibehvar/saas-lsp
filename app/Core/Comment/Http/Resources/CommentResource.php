@@ -34,6 +34,6 @@ class CommentResource extends JsonResource
 
     private function userAvatarUrl()
     {
-        return !is_null($this->user) ? AvatarUtility::user($this->user) : null;
+        return !is_null($this->user) ? AvatarUtility::user($this->user) : asset('img/gravatar.jpeg');
     }
 }
