@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
@@ -324,11 +326,16 @@ class ProductRichCollector extends RichCollector
             return;
         }
 
-        $demoVideoItems = $product
-            ->items()
-            ->with(['attachments'])
-            ->where('type', ProductItemType::Video)
-            ->where('is_demo', 1)
+        $demoVideoItems = HasAttachment::query()
+            ->join('lms_product_items', 'core_entity_has_attachment.entity_id', '=', 'lms_product_items.id')
+            ->join('core_attachments', 'core_attachments.id', '=', 'core_entity_has_attachment.attachment_id')
+            ->where('core_entity_has_attachment.entity_type', 'lms_product_items')
+            ->where('lms_product_items.product_id', $product->id)
+            ->where('lms_product_items.is_demo', 1)
+            ->where('lms_product_items.type', ProductItemType::Video)
+            ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
+            ->whereNull('core_attachments.stream_service')
+            ->whereNull('core_attachments.stream_id')
             ->inRandomOrder()
             ->take(($demoVideosDTO->getVideoCount() ?? 5))
             ->get();
@@ -336,15 +343,7 @@ class ProductRichCollector extends RichCollector
         $videosLink = [];
 
         foreach ($demoVideoItems as $item) {
-            $mainVideo = $item
-                ->attachments
-                ->where('type', AttachmentType::MAIN_VIDEO)
-                ->whereNull('stream_service')
-                ->whereNull('stream_id')
-                ->first();
-            if ($mainVideo) {
-                $videosLink[] = Storage::url($mainVideo->url);
-            }
+            $videosLink[] = Storage::url($item->url);
         }
 
         $this->data['demo_videos'] = $videosLink;
