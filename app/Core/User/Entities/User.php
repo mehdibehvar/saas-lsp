@@ -11,6 +11,7 @@ use App\Core\Location\Entities\Address;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\Calendar\Entities\Occasion;
+use App\Modules\CMS\Jobs\UpdateUserPostComments;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
@@ -137,7 +138,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function new(array $data): self
     {
-        return self::query()
+        $createdUser = self::query()
             ->create([
                 'mobile' => $data['mobile'] ?? null,
                 'email' => $data['email'] ?? null,
@@ -149,6 +150,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
+
+        UpdateUserPostComments::dispatch($createdUser);
+
+        return $createdUser;
     }
 
     public static function findByEmail(string $email): ?User
