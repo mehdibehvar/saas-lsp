@@ -23,7 +23,7 @@
               data-tooltip="{{ nice_date($followup->created_at) }}">{{ nice_remaining_time($followup->created_at) }}</span>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
-                 style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
+                 style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
         @else
             <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
         @endif
