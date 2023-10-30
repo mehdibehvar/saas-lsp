@@ -627,6 +627,9 @@
                 align-self: stretch;
                 flex-shrink: 0;
             }
+            :last-child{
+                margin-left: 0;
+            }
         }
 
         .scrollable + * {
