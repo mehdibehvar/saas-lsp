@@ -6,13 +6,13 @@
                 <img class="avatar ms-2" data-tooltip="{{ $followup->user->display_name }}"
                      src="{{ $followup->user->avatar_url }}">
             </div>
-            <div class="list-col md">
+            <div class="list-col">
                 <span class="title">اقدامات کاربر</span>
                 <small class="subtitle">{{ $followup->entity->title ?? $followup->entity->name_fa }}</small>
             </div>
             <img src="{{ $followup->entity->icon }}" class="separator"
                  alt="{{ $followup->entity->title ?? $followup->entity->name_fa }}">
-            <div class="list-col xl">
+            <div class="list-col lg">
                 <p class="subtitle fa-number">
                     در {{ nice_date($followup->created_at) }} با
                     مبلغ {{ number_format($followup->pay_amount) }} تومان
