@@ -5,7 +5,7 @@
                 <img class="avatar xxl ms-2" data-tooltip="{{ $followup->creator->display_name ?? 'سیستم' }}"
                      src="{{ $followup->creator->avatar_url ?? asset('img/7l-robot-light.png') }}">
             </div>
-            <div class="list-col md">
+            <div class="list-col">
                     <span class="title">{{ $followup->type->toPersian() }}
                         @isset($followup->payload['channels'])
                             <span> ({{ $followup->payload['channels'][0] }})</span>
@@ -15,7 +15,7 @@
             </div>
             <div
                 class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
-            <div class="list-col xl">
+            <div class="list-col lg">
                 <p class="subtitle">{!! $followup->description() !!}</p>
                 @if($followup->type->isTaskChanges())
                     <span class="cursor-pointer d-flex align-items-center text-primary-70" data-jsc="footer.change-log">
@@ -30,7 +30,7 @@
         </span>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
-                 style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
+                 style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
         @else
             <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
         @endif

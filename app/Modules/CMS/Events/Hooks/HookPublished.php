@@ -10,7 +10,7 @@ class HookPublished extends BaseBusinessEvent
 {
     use HookCustomVariables;
 
-    public function __construct(public Hook $post, public User $user)
+    public function __construct(public Hook $hook, public User $user)
     {
     }
 

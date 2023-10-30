@@ -31,6 +31,15 @@ enum OrderPaymentStatus: int
         };
     }
 
+    public function toClass(): string
+    {
+        return match ($this) {
+            self::Failed => 'text-danger',
+            self::Pending => 'text-secondary',
+            self::Succeeded => 'text-success',
+        };
+    }
+
     public static function list(): array
     {
         $list = [];

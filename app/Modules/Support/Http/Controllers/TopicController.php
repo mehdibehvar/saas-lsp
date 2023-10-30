@@ -123,7 +123,9 @@ class TopicController
             $topic->attachments()->save($attachment);
         }
 
-        event(new TopicCreated($topic, $user));
+        if ($topic->wasRecentlyCreated) {
+            event(new TopicCreated($topic, $user));
+        }
 
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد', [
             'id' => $topic->id,

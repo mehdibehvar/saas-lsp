@@ -41,7 +41,7 @@ enum StatePosition: string
         };
     }
 
-    public function color()
+    public function color():string
     {
         return match ($this) {
             self::Start => 'secondary',
@@ -52,12 +52,23 @@ enum StatePosition: string
         };
     }
 
-    public function textColor()
+    public function getUIClass():string
+    {
+        return match ($this) {
+            self::Start => 'start',
+            self::Middle => 'middle',
+            self::FinalSuccess => 'success',
+            self::FinalFailed => 'failed',
+            self::FinalClosed => 'closed',
+        };
+    }
+
+    public function textColor():string
     {
         return "text-{$this->color()}";
     }
 
-    public function bgColor()
+    public function bgColor():string
     {
         return "bg-{$this->color()}";
     }

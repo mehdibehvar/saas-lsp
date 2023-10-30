@@ -2,10 +2,7 @@
 
 namespace App\Core\Platform\EntitiesMap\Entities;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 
@@ -17,8 +14,6 @@ use Illuminate\Support\Facades\Cache;
  */
 class EntitiesMap extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected static $entitiesMap;
 
     protected $table = 'core_entities_map';
@@ -81,10 +76,5 @@ class EntitiesMap extends Model
         }
 
         return $modelNamespace::query()->find($entityId);
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('EntitiesMap', 'مپ موجودیت ها');
     }
 }

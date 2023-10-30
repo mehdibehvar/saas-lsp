@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Core\ShortLink\Http\Controllers;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\Enums\ShortLinkSource;
+use App\Core\ShortLink\Http\Filters\ShortLinkFilter;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\DomainParams;
+use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
+use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
+use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
+use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
+use App\Core\ShortLink\Utilities\DomainUtility;
+use App\Core\ShortLink\Validator\ShortLinkValidator;
+use App\Core\User\Facades\UserService;
+use Illuminate\Http\Request;
+
+class ShortLinkController
+{
+    public function list(Request $request)
+    {
+        $pageSize = $request->get('p', config('pagination.default_per_page'));
+        $shortLinks = (new ShortLinkFilter)
+            ->search($request->get('s'))
+            ->orderByDesc('created_at')
+            ->paginate($pageSize);
+
+        $defaultDomain = DomainUtility::getDefault();
+        /* @var array<ShortLinkSource> $sources */
+        $sources = ShortLinkSource::cases();
+
+        return WebResponse::view(
+            'modules.core.short-link.list',
+            compact('shortLinks', 'defaultDomain', 'sources')
+        );
+    }
+
+    public function createOrUpdate(Request $request, ShortLink $shortLink, LinkShortener $shortener)
+    {
+        $validator = ShortLinkValidator::validateOrFail($request->all());
+        $user = UserService::user();
+        $data = (new LinkData($validator->get('url')))
+            ->setCreatorId($user->id)
+            ->setSource(ShortLinkSource::from($validator->get('source')))
+            ->setDomainId($validator->get('domain_id'))
+            ->setSlug($validator->get('slug'));
+
+        try {
+
+            if ($shortLink->exists) {
+                $shortener->update($shortLink, $data);
+            } else {
+                $shortener->create($data);
+            }
+
+        } catch (ShortenerExceptions $e) {
+            return JsonResponse::error($e->getMessage());
+        }
+
+        return JsonResponse::success('لینک شما با موفقیت کوتاه شد.');
+    }
+
+    public function delete(ShortLink $shortLink, LinkShortener $shortener)
+    {
+        try {
+            $shortener->delete($shortLink);
+        } catch (ShortenerExceptions $e) {
+            return JsonResponse::error($e->getMessage());
+        }
+
+        return JsonResponse::success('لینک شما با موفقیت حذف شد.');
+    }
+
+    public function getDomains(Request $request, LinkShortenerManager $manager)
+    {
+        try {
+            $domains = $manager->getDomains(
+                (new DomainParams())
+                    ->setPage($request->get('page', 1))
+                    ->setSearch($request->get('s'))
+                    ->setSort('desc')
+            );
+
+            $domains = $domains['data'] ?? [];
+        } catch (ShortenerExceptions $e) {
+            $domains = [];
+        }
+
+        return JsonResponse::success('', ['data' => $domains]);
+    }
+}

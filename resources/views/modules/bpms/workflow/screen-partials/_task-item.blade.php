@@ -1,40 +1,47 @@
-<div class="board-list-card task-item" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+<div class="board-list-card task-item {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
+     data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
-    <div class="title">
-        <img class="avatar"
-             src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="{{ $task->username }}">
-        <span>{{ $task->username }}</span>
-        @if($task->user_id)
-            <i class="si-user-check text-primary-85 me-auto"></i>
-        @endif
+    <div class="header">
+        <div class="avatar-info lg">
+            <img class="avatar"
+                 src="{{ $task?->user?->avatar_url ? $task->user->avatar_url : asset('img/gravatar.jpeg') }}"
+                 alt="{{ $task->username }}">
+            @if($task->user_id)
+                <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
+            @endif
+        </div>
+        <div class="text">
+            <span class="title">{{ $task->username }}</span>
+            <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
+        </div>
     </div>
-    <div class="content">
-        <small class="subtitle">{{ $task->getEntityTitle() }}</small>
-        <p class="paragraph">{!! $task->description ?? '' !!}</p>
-        <small class="subtitle fw-600">
-            <div class="me-auto">
-                <div class="board-badge ps-1 fs-13 m-0">
-                    <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>
-                    <i class="si-call-calling-r text-secondary-70 fs-12"></i>
-                </div>
-                <small class="board-badge bg-{{ $task->priority->toClass() }}">
-                    {{ $task->priority->toPersian() }}
-                </small>
-                @if($withStateBadge)
-                    <small class="board-badge {{ $task->state->position->bgColor() }}">
-                        {{ $task->state->name_fa }}
-                    </small>
-                @endif
+    @if(isset($isSearchResult))
+        <div class="header mt-2 gap-2">
+            <div class="board-badge {{ $task->workflow->is_default ? 'bg-primary' : 'bg-secondary-70' }} ">
+                {{ $task->workflow->name_fa }}
             </div>
-        </small>
+        </div>
+    @endif
+
+    <div class="content">
+        <p class="paragraph">{!! $task->description ?? '' !!}</p>
+        <div class="d-flex align-items-center justify-content-end gap-2">
+            <div class="board-badge bg-secondary-7 text-secondary-85">
+                <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
+                <i class="si-call-calling-r"></i>
+            </div>
+            <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                {{ $task->priority->toPersian() }}
+            </small>
+        </div>
     </div>
-    <small class="subtitle">
+    <small class="footer subtitle sm">
         @if($task->owner)
             <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
             <span>{{ $task->owner->display_name }}</span>
         @endif
         <div class="subtitle sm me-auto">
-            <span class="{{ $task->next_followup_date && $task->next_followup_date < now() ? 'text-danger' : '' }}">
+            <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}">
                 {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
             </span>
         </div>
@@ -53,7 +60,7 @@
             @endif
             @if($task->mobile)
                 <div class="sm ltr">
-                    <span class="truncate fa-number">{{ $task->mobile }}</span>
+                    <span class="truncate">{{ to_persian($task->mobile) }}</span>
                     <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="{{ $task->mobile }}"></i>
                 </div>
             @endif

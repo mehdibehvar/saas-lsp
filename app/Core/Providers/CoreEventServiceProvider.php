@@ -16,8 +16,17 @@ use App\Core\Quiz\Events\AnswerCorrected;
 use App\Core\Quiz\Listeners\UpdateAnswersheet;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
+use App\Core\ShortLink\Listeners\CreateShortLink;
+use App\Core\ShortLink\Listeners\UpdateShortLink;
 use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
+use App\Modules\CMS\Events\PostCreated;
+use App\Modules\CMS\Events\PostUpdated;
+use App\Modules\HLMS\Events\CourseCreated;
+use App\Modules\HLMS\Events\CourseUpdated;
+use App\Modules\LMS\Product\Events\ProductCreated;
+use App\Modules\LMS\Product\Events\ProductUpdated;
+use App\Modules\Support\Events\TopicCreated;
 use App\Providers\EventServiceProvider;
 
 class CoreEventServiceProvider extends EventServiceProvider
@@ -27,6 +36,13 @@ class CoreEventServiceProvider extends EventServiceProvider
         AnswerCorrected::class => [UpdateAnswersheet::class],
         RateIsGiven::class => [ApplyRateToEntityType::class],
         TaskUpdated::class => [RegisterChangesTaskFollowup::class],
+        PostCreated::class => [CreateShortLink::class],
+        PostUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
+        ProductCreated::class => [CreateShortLink::class],
+        ProductUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
+        CourseCreated::class => [CreateShortLink::class],
+        CourseUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
+        TopicCreated::class => [CreateShortLink::class],
     ];
 
     protected $observers = [
