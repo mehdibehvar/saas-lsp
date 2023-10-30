@@ -36,6 +36,9 @@ class AuthUtility
     public static function getBackUrl(Request $request): string|null
     {
         $backUrl = $request->cookie(AuthController::panelAuthReferer);
+        if ($request->filled('callback_url')){
+            $backUrl = $request->callback_url;
+        }
         Cookie::queue(AuthController::panelAuthReferer, null, time() - 3600);
 
         return $backUrl;
