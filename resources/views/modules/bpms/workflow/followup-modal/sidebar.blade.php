@@ -19,7 +19,7 @@
             @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
             @if($lastFollowup && $lastFollowup->success_probability)
                 <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
-                     style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;right: calc(50% - 15px);bottom: -20%;cursor: default;"></div>
+                     style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
             @endif
         </div>
         <span class="title lg d-flex flex-column">
