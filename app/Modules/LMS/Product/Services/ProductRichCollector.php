@@ -112,7 +112,7 @@ class ProductRichCollector extends RichCollector
 
         $prevItem = (new ProductItemNavigationService())->prevCourse($productItem, UserService::user());
 
-        if (!$prevItem) {
+        if (! $prevItem) {
             $this->data['prev_item'] = null;
             return;
         }
@@ -126,7 +126,7 @@ class ProductRichCollector extends RichCollector
 
         $nextItem = (new ProductItemNavigationService())->nextCourse($productItem, UserService::user());
 
-        if (!$nextItem) {
+        if (! $nextItem) {
             $this->data['next_item'] = null;
             return;
         }
@@ -142,7 +142,7 @@ class ProductRichCollector extends RichCollector
 
         $prevChapter = $service->prevChapter($productItem, UserService::user());
 
-        if (!$prevChapter) {
+        if (! $prevChapter) {
             $this->data['prev_chapter'] = null;
             return;
         }
@@ -163,7 +163,7 @@ class ProductRichCollector extends RichCollector
 
         $nextChapter = $service->nextChapter($productItem, UserService::user());
 
-        if (!$nextChapter) {
+        if (! $nextChapter) {
             $this->data['next_chapter'] = null;
             return;
         }
