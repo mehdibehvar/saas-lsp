@@ -38,6 +38,9 @@ class RegisterUtmLogs
             return;
         }
         $utm = json_decode($utm, true);
+        if (empty($utm)) {
+            return;
+        }
         if (!$this->isValidEvent($event)) {
             return;
         }
