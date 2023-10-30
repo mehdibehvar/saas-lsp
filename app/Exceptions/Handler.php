@@ -4,11 +4,10 @@ namespace App\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Core\Http\Responses\ApiResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Throwable;
 use Sentry\Laravel\Integration;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
@@ -49,7 +48,9 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            Integration::captureUnhandledException($e);
+            dispatch(function () use ($e) {
+                Integration::captureUnhandledException($e);
+            })->afterResponse();
         });
     }
 
