@@ -35,6 +35,8 @@
 
 - [Utilities](#utilities)
 
+- [BaseResourceTransformer](#BaseResourceTransformer)
+
 - [<a href="https://7learn2022.iran.liara.run/api/documentation#/default" target="_blank">API documentation</a>]()
 
 # Up and Running
@@ -437,6 +439,51 @@ The rest are very simple, and you can use them by looking at the examples.
   
 
 ## Utilities
+
+
+## BaseResourceTransformer
+A custom resource has been created for the Blade side, which closely same Laravel's resources.
+
+Always append "Transformer" to the end of the names of resources that extend this class.
+
+How to use
+```php
+class OrderResourceTransformer extends BaseResourceTransformer
+{
+    public function toArray($request): array
+    {
+        return [
+            'id' => $this->id,
+            'status' => $this->status,
+            'payment_status' => $this->payment_status,
+            'shipment_method' => $this->shipment_method,
+            'code' => $this->code,
+            'pay_amount' => $this->pay_amount,
+            'shipment_tracking_code' => $this->shipment_tracking_code,
+            'current_status_id' => $this->current_status_id,
+            'address' => Address::toString($this->address),
+            'user' => $this->relationLoaded('user') ? $this->user : null,
+            'cart' => (new CartResourceTransformer($this->cart))->resolve(),
+            'payment' => $this->relationLoaded('payment') ? $this->payment : null,
+        ];
+    }
+}
+```
+
+Call in controller
+
+for collection of model
+```php
+$orders = OrderResourceTransformer::collection($orders);
+```
+for single of model
+```php
+(new CartResourceTransformer($this->cart))->resolve()
+```
+To check if relations are loaded, you can use this method.
+```php
+$this->relationLoaded('user')
+```
 
 You can use the utilities in your source code.
 
