@@ -15,7 +15,7 @@ class PostFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Post::query();
+        $this->query = Post::query()->with(['user']);
     }
 
     public function search(string $searchKey = null): static
