@@ -107,7 +107,7 @@ class UserController extends Controller
                     ->where('user_id', '=', $user->id);
             })->count();
 
-        if ($user->employee) {
+        if (isset($user->toArray()['employee'])) {
             $user->positions_name_en = $user->employee->allPositions()->pluck('name_en')->toArray();
         }
 
