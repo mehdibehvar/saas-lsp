@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
+use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
@@ -56,6 +57,9 @@ class CartController extends Controller
         $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
         $cart = Cart::init($user, $request->ip());
+        if ($cart->wasRecentlyCreated) {
+            event(new CartCreated($cart, $user));
+        }
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
         if ($request->filled('additive')) {
             Additive::query()->updateOrCreate([
