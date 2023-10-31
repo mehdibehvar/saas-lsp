@@ -26,17 +26,20 @@ class PostParamDTO implements RichCollectorDTOs
 
         $self->s = $data['s'] ?? null;
         $self->with = $data['with'] ?? [];
-        $self->byCategory = $data['filters']['by_category'] ?? null;
         $self->isFeatured = $data['is_featured'] ?? false;
-        $self->type = $data['filters']['type'] ?? null;
-        $self->status = $data['filters']['status'] ?? null;
-        $self->columns = $data['custom_params'] ?? ['*'];
         $self->count = $data['count'] ?? null;
         $self->perPage = $data['per_page'] ?? null;
         $self->page = $data['page'] ?? null;
+        $self->responseKeyAs = $data['as'] ?? 'param';
+        $self->columns = $data['custom_params'] ?? ['*'];
+        if ($self->columns != ['*']) {
+            $self->columns = array_unique(array_merge(['id', 'author_id'], $self->columns));
+        }
+        $self->byCategory = $data['filters']['by_category'] ?? null;
+        $self->type = $data['filters']['type'] ?? null;
+        $self->status = $data['filters']['status'] ?? null;
         $self->orderBy = $data['filters']['order-by'] ?? null;
         $self->dir = $data['filters']['dir'] ?? null;
-        $self->responseKeyAs = $data['as'] ?? 'param';
 
         return $self;
     }
@@ -103,9 +106,6 @@ class PostParamDTO implements RichCollectorDTOs
 
     public function getColumns(): array
     {
-        if ($this->columns != ['*']) {
-            return array_unique(array_merge(['id', 'author_id'], $this->columns));
-        }
         return $this->columns;
     }
 
