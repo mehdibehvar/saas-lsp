@@ -9,8 +9,8 @@ use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\DTOs\PostListDTO;
+use App\Modules\CMS\DTOs\PostParamDTO;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\API\V1\PostResource;
 use App\Modules\CMS\Services\PostCommentService;
@@ -48,15 +48,15 @@ class PostController extends Controller
         $post = $postsFilter
             ->with($apiDTO->getWith())
             ->withCount([
-                'comments'=> function($query){
+                'comments' => function ($query) {
                     $query->where('status', CommentStatus::Approved->value);
                 }
             ])
             ->cloneQuery()
-            ->where(function (Builder $query) use ($id){
-              $query
-                  ->orWhere('slug', $id)
-                  ->orWhere('id', $id);
+            ->where(function (Builder $query) use ($id) {
+                $query
+                    ->orWhere('slug', $id)
+                    ->orWhere('id', $id);
             })
             ->first();
 
@@ -81,31 +81,11 @@ class PostController extends Controller
 
     public function param(Request $request)
     {
-        $exceptsColumns = $request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category', 'is_featured', 'route', 'type', 'status']) ?? [];
-        $customParams = $request->get('custom_params');
-        $columns = $customParams[0]['columns'] ?? ['*'];
-        $posts = (new PostFilter())
-            ->search($request->get('s'))
-            ->with(($request->get('with') ?? []))
-            ->byCategory($request->get('by_category'))
-            ->isFeatured($request->get('is_featured'))
-            ->byType($request->get('type'))
-            ->byStatus($request->get('status'))
-            ->queryParams($exceptsColumns);
+        $postParamDto = PostParamDTO::fromRequest($request->all());
 
-        if ($request->has('order-by')) {
-            $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
-        }
+        $this->postRichCollector->param($request, $postParamDto);
 
-        if ($request->has('count') and is_numeric($request->get('count'))) {
-            $posts = $posts->take($request->get('count'))->get($columns);
-        } else {
-            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', ($request->get('page') ?? 1));
-        }
-
-        PostResource::collection($posts);
-
-        return JsonResponse::success('', ($posts?->toArray($request) ?? []));
+        return JsonResponse::success('', $this->postRichCollector->result($postParamDto->getResponseKeyAs()));
     }
 
     public function signal(Request $request, Post $post)
