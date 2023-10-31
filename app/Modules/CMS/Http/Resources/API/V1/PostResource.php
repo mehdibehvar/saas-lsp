@@ -42,9 +42,7 @@ class PostResource extends JsonResource
 
     private function author(): User
     {
-        if($this->user){
-            $this->user->avatar_url = AvatarUtility::user($this->user);
-        }
+        $this->user->avatar_url = AvatarUtility::user($this->user);
 
         return $this->user;
     }
