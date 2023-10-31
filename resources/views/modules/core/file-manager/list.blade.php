@@ -18,6 +18,7 @@
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content tab-content active">
+                {{--                @relativeInclude('partials._filters')--}}
                 @relativeInclude('partials._form-add-file')
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
