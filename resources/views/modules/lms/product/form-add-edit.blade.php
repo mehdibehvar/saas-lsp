@@ -178,25 +178,25 @@
                                     </div>
                                 </div>
 
-                                <div class="col-xl-6">
-                                    <div class="input-group">
-                                        <label>سرویس ذخیره سازی و پخش ویدیو</label>
-                                        <select name="stream_service" id="">
-                                            <option value="">انتخاب کنید ...</option>
-                                            @foreach($productStreamService as $key => $value)
-                                                <option
-                                                    value="{{ $key }}" {{ $key == $product->stream_service ? 'selected' : '' }}>{{ $value }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+{{--                                <div class="col-xl-6">--}}
+{{--                                    <div class="input-group">--}}
+{{--                                        <label>سرویس ذخیره سازی و پخش ویدیو</label>--}}
+{{--                                        <select name="stream_service" id="">--}}
+{{--                                            <option value="">انتخاب کنید ...</option>--}}
+{{--                                            @foreach($productStreamService as $key => $value)--}}
+{{--                                                <option--}}
+{{--                                                    value="{{ $key }}" {{ $key == $product->stream_service ? 'selected' : '' }}>{{ $value }}</option>--}}
+{{--                                            @endforeach--}}
+{{--                                        </select>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
-                                <div class="col-xl-6">
-                                    <div class="input">
-                                        <input type="text" name="stream_id" value="{{ $product->stream_id ?? ''  }}">
-                                        <label>آیدی فولدر یا محصول در سرویس استریمینگ</label>
-                                    </div>
-                                </div>
+{{--                                <div class="col-xl-6">--}}
+{{--                                    <div class="input">--}}
+{{--                                        <input type="text" name="stream_id" value="{{ $product->stream_id ?? ''  }}">--}}
+{{--                                        <label>آیدی فولدر یا محصول در سرویس استریمینگ</label>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
                                 <div class="col-xl-6">
                                     <label>
