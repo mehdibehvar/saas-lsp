@@ -31,9 +31,16 @@ class PostParamDTO implements RichCollectorDTOs
         $self->perPage = $data['per_page'] ?? null;
         $self->page = $data['page'] ?? null;
         $self->responseKeyAs = $data['as'] ?? 'param';
-        $self->columns = $data['custom_params'] ?? ['*'];
-        if ($self->columns != ['*']) {
+        $customParam = $data['custom_params'];
+        //TODO: remove the multidimensional array call
+        if (isset($customParam[0][0]['columns']) and !empty($customParam[0][0]['columns'])) {
+            $self->columns = $customParam[0][0]['columns'];
             $self->columns = array_unique(array_merge(['id', 'author_id'], $self->columns));
+        }elseif(isset($data['custom_params']) and !empty($data['custom_params'])){
+            $self->columns = $data['custom_params'];
+            $self->columns = array_unique(array_merge(['id', 'author_id'], $self->columns));
+        }else{
+            $self->columns = ['*'];
         }
         $self->byCategory = $data['filters']['by_category'] ?? null;
         $self->type = $data['filters']['type'] ?? null;
