@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property string $medium
  * @property string $ip
  * @property string $device
+ * @property array $user_agent_info
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -36,6 +37,10 @@ class UtmLog extends Model
     protected $table = 'marketing_utm_logs';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'user_agent_info' => 'array'
+    ];
 
     protected static function newFactory()
     {
@@ -52,6 +57,7 @@ class UtmLog extends Model
         $this->device = $data->device;
         $this->ip = $data->ip;
         $this->medium = $data->medium;
+        $this->user_agent_info = $data->userAgentInfo;
 
         return $this;
     }

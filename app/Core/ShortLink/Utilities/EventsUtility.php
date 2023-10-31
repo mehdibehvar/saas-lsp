@@ -45,14 +45,4 @@ class EventsUtility
             ),
         };
     }
-
-    public static function getEntity($event): Model
-    {
-        return match (get_class($event)) {
-            PostCreated::class, PostUpdated::class => $event->post,
-            ProductCreated::class, ProductUpdated::class => $event->product,
-            CourseCreated::class, CourseUpdated::class => $event->course,
-            TopicCreated::class => $event->topic,
-        };
-    }
 }

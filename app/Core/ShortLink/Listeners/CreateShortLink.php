@@ -2,8 +2,9 @@
 
 namespace App\Core\ShortLink\Listeners;
 
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
-use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
@@ -17,7 +18,6 @@ use App\Modules\LMS\Product\Events\ProductUpdated;
 use App\Modules\Support\Events\TopicCreated;
 use InvalidArgumentException;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Log;
 
 class CreateShortLink implements ShouldQueue
 {
@@ -25,12 +25,12 @@ class CreateShortLink implements ShouldQueue
     {
     }
 
-    public function handle($event): void
+    public function handle(BusinessEvent $event): void
     {
         if (!$this->eventIsValid($event)) {
             throw new InvalidArgumentException('The Event is invalid!');
         }
-        $entity = EventsUtility::getEntity($event);
+        $entity = BusinessEventUtil::getEntity($event);
         if (EntitiesUtility::haveShortLink($entity)) {
             return;
         }
@@ -42,23 +42,7 @@ class CreateShortLink implements ShouldQueue
             ->setEntityId($entity->getKey())
             ->setDomainId($defaultDomain->id);
 
-        try {
-            $this->shortener->create($data);
-            return;
-        } catch (ShortenerExceptions $e) {
-        }
-
-        // If the link is not created for any reason,
-        // we will try to shorten the link once again without specifying the slug
-        try {
-            $data->setSlug(null);
-            $this->shortener->create($data);
-        } catch (ShortenerExceptions $e) {
-            Log::error($e->getMessage(), array_merge(
-                $data->toArray(),
-                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
-            ));
-        }
+        $this->shortener->createAndSkipDuplicateSlug($data);
     }
 
     private function eventIsValid($event): bool

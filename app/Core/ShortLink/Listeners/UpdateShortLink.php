@@ -2,6 +2,8 @@
 
 namespace App\Core\ShortLink\Listeners;
 
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
@@ -20,12 +22,12 @@ class UpdateShortLink implements ShouldQueue
     {
     }
 
-    public function handle($event): void
+    public function handle(BusinessEvent $event): void
     {
         if (!$this->eventIsValid($event)) {
             throw new InvalidArgumentException('The Event is invalid!');
         }
-        $entity = EventsUtility::getEntity($event);
+        $entity = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
         if (!$shortLink) {
