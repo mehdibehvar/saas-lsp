@@ -12,6 +12,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Http\Resources\UserMeResourceCollection;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
@@ -106,11 +107,11 @@ class UserController extends Controller
                     ->where('user_id', '=', $user->id);
             })->count();
 
-        if ($user?->employee) {
-            $user->positions_name_en = EmployeeUtility::getPositions($user->employee)->pluck('name_en')->toArray();
+        if ($user->employee) {
+            $user->positions_name_en = $user->employee->allPositions()->pluck('name_en')->toArray();
         }
 
-        return JsonResponse::success('', $user->toArray());
+        return JsonResponse::success('', (new UserMeResourceCollection($user)));
     }
 
     public function update(Request $request)

@@ -321,10 +321,10 @@ class ProductRichCollector extends RichCollector
             return;
         }
 
-        if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
-            $this->data['demo_videos'] = $product->meta['demo_video_urls'];
-            return;
-        }
+//        if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
+//            $this->data['demo_videos'] = $product->meta['demo_video_urls'];
+//            return;
+//        }
 
         $demoVideoItems = HasAttachment::query()
             ->join('lms_product_items', 'core_entity_has_attachment.entity_id', '=', 'lms_product_items.id')
@@ -337,9 +337,10 @@ class ProductRichCollector extends RichCollector
             ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
             ->whereNull('core_attachments.stream_service')
             ->whereNull('core_attachments.stream_id')
-            ->inRandomOrder()
             ->take(($demoVideosDTO->getVideoCount() ?? 5))
             ->get();
+
+        $demoVideoItems = $demoVideoItems->shuffle();
 
         $videosLink = [];
 
