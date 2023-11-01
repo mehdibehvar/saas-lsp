@@ -68,9 +68,12 @@ class ProductSaveService
     {
         $data = $this->prepareData();
 
-        Product::query()
-            ->find($this->productDTO->getProductId())
-            ->update($data);
+        $product = Product::query()->find($this->productDTO->getProductId());
+        $data['stream_service'] = $product->stream_service;
+        $data['stream_id'] = $product->stream_id;
+        $data['use_streaming'] = $product->use_streaming;
+
+        $product->update($data);
 
         $updatedProduct = Product::query()->find($this->productDTO->getProductId());
 
