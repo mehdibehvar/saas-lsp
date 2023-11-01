@@ -32,7 +32,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'categories' => 'required|numeric',
             'pre_reqs' => 'nullable',
             'gift_products' => 'nullable',
-            'tags' => 'required|array',
+//            'tags' => 'required|array',
             'estimated_time' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
             'status' => 'required|numeric',
