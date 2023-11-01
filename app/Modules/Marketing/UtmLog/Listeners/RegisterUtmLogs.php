@@ -29,7 +29,6 @@ class RegisterUtmLogs
      */
     public function handle(BusinessEvent $event): void
     {
-        // TODO: Cookie always is null.
         $utm = Cookie::get(config('utmLog.utm_log_cookie_name'));
         if (!$utm) {
             return;

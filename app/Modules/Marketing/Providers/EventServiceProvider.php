@@ -3,6 +3,7 @@
 namespace App\Modules\Marketing\Providers;
 
 use App\Core\Comment\Events\CommentCreated;
+use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs;
@@ -18,5 +19,6 @@ class EventServiceProvider extends BaseEventServiceProvider
         EnrolledLMSProduct::class => [RegisterUtmLogs::class],
         EnrolledHLMSCourse::class => [RegisterUtmLogs::class],
         CommentCreated::class => [RegisterUtmLogs::class],
+        UserRegistered::class => [RegisterUtmLogs::class],
     ];
 }
