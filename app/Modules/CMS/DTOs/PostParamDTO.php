@@ -31,7 +31,7 @@ class PostParamDTO implements RichCollectorDTOs
         $self->perPage = $data['per_page'] ?? null;
         $self->page = $data['page'] ?? null;
         $self->responseKeyAs = $data['as'] ?? 'param';
-        $customParam = $data['custom_params'];
+        $customParam = $data['custom_params'] ?? [];
         //TODO: remove the multidimensional array call
         if (isset($customParam[0][0]['columns']) and !empty($customParam[0][0]['columns'])) {
             $self->columns = $customParam[0][0]['columns'];
