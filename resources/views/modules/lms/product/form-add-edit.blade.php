@@ -178,7 +178,7 @@
                                     </div>
                                 </div>
 
-                                @if(!$product->id && config('services.video_streaming.api_key'))
+                                @if(!$product->id && config('services.video_streaming.api_key') && config('services.video_streaming.provider') != 'انتخاب کنید ...')
                                     <div class="col-xl-6">
                                         <label>
                                             <input class="switch" type="checkbox" checked
@@ -186,7 +186,7 @@
                                            محل آپلود ویدیوها: سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }}
                                         </label>
                                     </div>
-                                @elseif(!$product->id && !config('services.video_streaming.api_key'))
+                                @elseif(!$product->id && !config('services.video_streaming.api_key') && config('services.video_streaming.provider') != 'انتخاب کنید ...')
                                     <div class="col-xl-6">
                                         <label>
                                             <input class="switch" type="checkbox" checked
