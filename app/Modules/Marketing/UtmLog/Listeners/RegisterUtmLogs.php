@@ -39,12 +39,14 @@ class RegisterUtmLogs
         }
         $source = $utm['source'] ?? '';
         $entity = BusinessEventUtil::getEntity($event);
+        $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
         $utmData = (new UtmLogData($entity, $source))
             ->setUserId($event->user->id)
             ->setCampaign($utm['campaign'] ?? null)
             ->setMedium($utm['medium'] ?? null)
-            // TODO: set device data.
-            ->setUserAgentInfo(ParseUserAgent::getInfo(request()->header('user-agent')))
+            // TODO: More detailed information about the device is needed.
+            ->setDevice($userAgentInfo['device'])
+            ->setUserAgentInfo($userAgentInfo)
             ->setIp(request()->ip());
 
         $utmLog = new UtmLog;
