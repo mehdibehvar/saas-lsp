@@ -6,6 +6,7 @@ use App\Core\Authentication\AuthService\AuthResponse;
 use App\Core\Authentication\AuthService\Contracts\AuthProvider;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use Illuminate\Support\Facades\Hash;
 
@@ -45,6 +46,7 @@ class PasswordProvider extends AuthProvider
         $isRegistered = !$user;
         if ($isRegistered) {
             $user = User::new($data);
+            event(new UserRegistered($user));
         }
         $token = $user->createToken(config('sanctum.token_name'));
         UserService::loginUsingId($user->id, true);

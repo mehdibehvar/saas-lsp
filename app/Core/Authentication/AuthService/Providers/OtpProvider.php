@@ -9,6 +9,7 @@ use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 
 class OtpProvider extends AuthProvider
@@ -42,6 +43,7 @@ class OtpProvider extends AuthProvider
         $isRegistered = !$user;
         if ($isRegistered) {
             $user = User::new($data);
+            event(new UserRegistered($user));
         }
         Verification::verifyUserInput($user, $data['input']);
         $token = $user->createToken(config('sanctum.token_name'));

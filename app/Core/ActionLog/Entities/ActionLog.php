@@ -8,6 +8,7 @@ use App\Core\ActionLog\Enums\ActionLogType;
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -18,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $value
  * @property array $info
  *
- * @property Illuminate\Support\Carbon created_at
- * @property Illuminate\Support\Carbon deleted_at
+ * @property Carbon created_at
+ * @property Carbon deleted_at
  *
  * Relations:
  * @property User $user
@@ -42,7 +43,7 @@ class ActionLog extends Model
         $log->entity()->associate($model);
         $log->action = $action;
         $log->value = $value;
-        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getUserAgentInfo());
+        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getInfo());
 
         return $log;
     }

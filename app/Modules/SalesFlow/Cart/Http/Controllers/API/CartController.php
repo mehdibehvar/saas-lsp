@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
+use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;

@@ -6,11 +6,11 @@ use App\Core\Authentication\AuthService\AuthResponse;
 use App\Core\Authentication\AuthService\AuthStore;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
-use App\Core\User\Services\UserSlugService;
 use Exception;
 use Illuminate\Support\Facades\Log;
-//TODO refactor this
+
 abstract class AuthProvider
 {
     public function __construct(protected AuthStore $store)
@@ -28,6 +28,7 @@ abstract class AuthProvider
             $token = $user->createToken(config('sanctum.token_name'));
             UserService::loginUsingId($user->id, true);
             $this->store->store($token);
+            event(new UserRegistered($user));
         } catch (Exception $e) {
             Log::error($e->getMessage());
             throw AuthExceptions::registeredFailed();

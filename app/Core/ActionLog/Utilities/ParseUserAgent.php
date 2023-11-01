@@ -7,9 +7,9 @@ use WhichBrowser\Parser as UserAgent;
 class ParseUserAgent
 {
     // [ArrayShape(['device' => "null|string", 'os' => "null|string", 'browser' => "null|string"])]
-    public static function getAgentInfo(): array
+    public static function getInfo(string $userAgent = null): array
     {
-        $userAgent = new UserAgent(getallheaders());
+        $userAgent = new UserAgent($userAgent ?? getallheaders());
 
         return [
             'device' => $userAgent->device->type ?? null,

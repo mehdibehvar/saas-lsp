@@ -17,10 +17,6 @@ Route::prefix('salesflow/cart')
         Route::post('{cart}/delete', [CartController::class, 'delete'])
             ->can('delete', 'cart')
             ->name('delete');
-
-        // For Test :
-        Route::post('add', [CartController::class, 'createOrUpdate'])
-            ->name('store');
     });
 
 
