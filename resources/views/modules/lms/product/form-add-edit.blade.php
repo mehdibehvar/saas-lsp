@@ -178,33 +178,44 @@
                                     </div>
                                 </div>
 
-{{--                                <div class="col-xl-6">--}}
-{{--                                    <div class="input-group">--}}
-{{--                                        <label>سرویس ذخیره سازی و پخش ویدیو</label>--}}
-{{--                                        <select name="stream_service" id="">--}}
-{{--                                            <option value="">انتخاب کنید ...</option>--}}
-{{--                                            @foreach($productStreamService as $key => $value)--}}
-{{--                                                <option--}}
-{{--                                                    value="{{ $key }}" {{ $key == $product->stream_service ? 'selected' : '' }}>{{ $value }}</option>--}}
-{{--                                            @endforeach--}}
-{{--                                        </select>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
+                                @if(!$product->id && config('services.video_streaming.api_key'))
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox" checked
+                                                   name="use_streaming" value="true">
+                                           محل آپلود ویدیوها: سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }}
+                                        </label>
+                                    </div>
+                                @elseif(!$product->id && !config('services.video_streaming.api_key'))
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox" checked
+                                                   name="use_streaming" value="false">
+                                            هاست دانلود معمولی (با امکان دانلود)
+                                        </label>
+                                    </div>
+                                @endif
 
-{{--                                <div class="col-xl-6">--}}
-{{--                                    <div class="input">--}}
-{{--                                        <input type="text" name="stream_id" value="{{ $product->stream_id ?? ''  }}">--}}
-{{--                                        <label>آیدی فولدر یا محصول در سرویس استریمینگ</label>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
+                                @if($product->use_streaming)
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox" checked
+                                                   name="use_streaming" value="true">
+                                            <i class="si-checkbox-circle-r"></i>
+                                            آیدی فلودر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }} {{ $product->stream_id }} می باشد.
+                                        </label>
+                                    </div>
+                                @elseif($product->use_streaming && !$product->stream_id)
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox" checked
+                                                   name="use_streaming" value="false">
+                                            <i class="si-cross-circle-r"></i>
+                                            فولدر دوره در {{  \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))  }} ایجاد نشده است. برای ایجاد آن لطفا فرم دوره را مجدد ذخیره کنید.
+                                        </label>
+                                    </div>
+                                @endif
 
-                                <div class="col-xl-6">
-                                    <label>
-                                        <input class="switch" type="checkbox"
-                                               name="is_downloadable" {{ $product->is_downloadable == 1 ? 'checked' : '' }}>
-                                        اجازه دانلود محتوا داده شود
-                                    </label>
-                                </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>

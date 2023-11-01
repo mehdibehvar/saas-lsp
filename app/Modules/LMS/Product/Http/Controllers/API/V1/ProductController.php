@@ -9,7 +9,7 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -24,6 +24,7 @@ use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
+use App\Modules\LMS\Product\Services\ProductSaveService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
@@ -370,15 +371,11 @@ class ProductController extends Controller
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
         }
 
+        $productSaveService = new ProductSaveService($productInfo, UserService::user());
         try {
-            return DB::transaction(function () use ($productInfo, $request) {
-                if (!$request->has('product_id')) {
-                    $product = Product::new($productInfo);
-                    event(new ProductCreated($product, UserService::user()));
-                } else {
-                    $product = $this->updateProduct($request, $productInfo);
-                    event(new ProductUpdated($product, UserService::user()));
-                }
+            return DB::transaction(function () use ($productInfo, $request, $productSaveService) {
+                $product = $productSaveService->save();
+
                 $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });
@@ -521,7 +518,7 @@ class ProductController extends Controller
         return JsonResponse::success('', $paginator->toArray());
     }
 
-    private function updateProduct(Request $request, UpdateProductDTO $productInfo)
+    private function updateProduct(Request $request, ProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));
         if (!$product) {

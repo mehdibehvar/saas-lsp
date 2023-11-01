@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Modules\LMS\Product\Services;
+
+use App\Core\General\Services\VideoStream\VideoStream;
+use App\Core\Platform\Entities\Setting;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Product\DTOs\ProductDTO;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductSlug;
+use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\Enums\ProductStreamService;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Events\ProductCreated;
+use App\Modules\LMS\Product\Events\ProductUpdated;
+use Mockery\Exception;
+
+class ProductSaveService
+{
+    private ?VideoStream $videoStream;
+    private ?string $videoStreamServiceProviderSetting;
+
+    public function __construct(private ProductDTO $productDTO, private User $creator)
+    {
+        try {
+            $this->videoStreamServiceProviderSetting = !config('services.video_streaming.api_key') ? null : config('services.video_streaming.provider');
+            $this->videoStream = new VideoStream();
+        } catch (Exception $exception) {
+            $this->videoStream = null;
+        }
+    }
+
+    public function save(): Product
+    {
+        if (!is_null($this->productDTO->getProductId()) && $this->productAlreadyExists()) {
+            return $this->updateProduct();
+        }
+
+        return $this->createProduct();
+    }
+
+    private function createProduct(): Product
+    {
+        $data = $this->prepareData();
+        if ($this->videoStream) {
+            $data['use_streaming'] = true;
+            $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
+            if (config('services.video_streaming.provider') == 'kavimo') {
+                $data['stream_service'] = ProductStreamService::Kavimo->value;
+            } elseif (config('services.video_streaming.provider') == 'arvan') {
+                $data['stream_service'] = ProductStreamService::Arvan->value;
+            }
+
+            $data['stream_id'] = $createdChannel['data']['id'] ?? null;
+        } else {
+            $data['stream_service'] = ProductStreamService::OriginalVideo->value;
+        }
+
+        $createdProduct = Product::query()->create($data);
+
+        event(new ProductCreated($createdProduct, UserService::user()));
+
+        return $createdProduct;
+    }
+
+    private function updateProduct(): Product
+    {
+        $data = $this->prepareData();
+
+        Product::query()
+            ->find($this->productDTO->getProductId())
+            ->update($data);
+
+        $updatedProduct = Product::query()->find($this->productDTO->getProductId());
+
+        event(new ProductUpdated($updatedProduct, UserService::user()));
+
+        return $updatedProduct;
+    }
+
+    private function productAlreadyExists(): bool
+    {
+        return Product::query()
+            ->where('slug', ProductSlug::fromString($this->updateProductDTO->getSlug()))
+            ->first();
+    }
+
+    private function prepareData(): array
+    {
+        return [
+            'type' => ProductType::from($this->productDTO->getProductType()),
+            'title' => $this->productDTO->getTitle(),
+            'slug' => ProductSlug::fromString($this->productDTO->getSlug()),
+            'age_range' => $this->productDTO->getAgeRange(),
+            'support_type' => $this->productDTO->getSupportType(),
+            'supertype' => $this->productDTO->getSupertype(),
+            'starts_at' => $this->productDTO->getStartsAt(),
+            'category_id' => $this->productDTO->getCategoryId(),
+            'pre_reqs' => $this->productDTO->getPreReqs(),
+            'tags' => $this->productDTO->getTags(),
+            'gift_products' => $this->productDTO->getGiftProducts(),
+            'estimated_time' => $this->productDTO->getEstimatedTime(),
+            'price' => $this->productDTO->getPrice(),
+            'status' => ProductStatus::from($this->productDTO->getStatus()),
+            'creator_id' => $this->creator->id,
+            'is_on_sale' => $this->productDTO->getIsOnSale(),
+            'interviewer_ids' => $this->productDTO->getInterviewerIds(),
+            'teachers' => $this->productDTO->getTeachers(),
+            'free_access' => $this->productDTO->getFreeAccess(),
+            'required_interview' => $this->productDTO->getIsRequiredInterview(),
+            'sale_days' => $this->productDTO->getSaleDays(),
+            'cycle_days' => $this->productDTO->getCycleDays(),
+            'persona_ids' => $this->productDTO->getPersonaIds(),
+            'community_id' => $this->productDTO->getCommunityId(),
+            'use_streaming' => false,
+        ];
+    }
+}

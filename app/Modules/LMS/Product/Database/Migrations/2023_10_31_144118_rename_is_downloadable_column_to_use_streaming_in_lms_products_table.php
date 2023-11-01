@@ -13,8 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('use_streaming_in_lms_products', function (Blueprint $table) {
-            //
+        Schema::table('lms_products', function (Blueprint $table) {
+            $table->renameColumn('is_downloadable', 'use_streaming');
         });
     }
 
@@ -25,8 +25,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('use_streaming_in_lms_products', function (Blueprint $table) {
-            //
+        Schema::table('lms_products', function (Blueprint $table) {
+            $table->renameColumn('use_streaming', 'is_downloadable');
         });
     }
 };

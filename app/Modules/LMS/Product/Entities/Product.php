@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -108,7 +108,7 @@ class Product extends Model
         'tags', 'gift_products', 'teachers', 'mentors', 'estimated_time',
         'faculty', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'is_downloadable',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'seo', 'community_id', 'creator_id',
     ];
@@ -118,7 +118,7 @@ class Product extends Model
         return ProductFactory::new();
     }
 
-    public static function new(UpdateProductDTO $productDTO): Product
+    public static function new(ProductDTO $productDTO): Product
     {
         $existProduct = self::where('slug', ProductSlug::fromString($productDTO->getSlug()))->first();
         if ($existProduct) {
