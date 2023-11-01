@@ -517,47 +517,4 @@ class ProductController extends Controller
 
         return JsonResponse::success('', $paginator->toArray());
     }
-
-    private function updateProduct(Request $request, ProductDTO $productInfo)
-    {
-        $product = Product::find($request->get('product_id'));
-        if (!$product) {
-            throw ProductApplicationException::couldNotFindProduct();
-        }
-
-        $existProduct = Product::where('id', '!=', $product->id)->where('slug', $productInfo->getSlug())->first();
-        if ($existProduct) {
-            throw ProductApplicationException::theProductSlugMustBeUnique();
-        }
-
-        $product->update([
-            'type' => ProductType::from($productInfo->getProductType()),
-            'title' => $productInfo->getTitle(),
-            'slug' => $productInfo->getSlug(),
-            'age_range' => $productInfo->getAgeRange(),
-            'support_type' => $productInfo->getSupportType(),
-            'supertype' => $productInfo->getSupertype(),
-            'starts_at' => $productInfo->getStartsAt(),
-            'category_id' => $productInfo->getCategoryId(),
-            'pre_reqs' => $productInfo->getPreReqs(),
-            'tags' => $productInfo->getTags(),
-            'gift_products' => $productInfo->getGiftProducts(),
-            'estimated_time' => $productInfo->getEstimatedTime(),
-            'price' => $productInfo->getPrice(),
-            'status' => ProductStatus::from($productInfo->getStatus()),
-            'is_on_sale' => $productInfo->getIsOnSale(),
-            'interviewer_ids' => $productInfo->getInterviewerIds(),
-            'teachers' => $productInfo->getTeachers(),
-            'free_access' => $productInfo->getFreeAccess(),
-            'stream_service' => $productInfo->getStreamService(),
-            'stream_id' => $productInfo->getStreamId(),
-            'is_downloadable' => $productInfo->getIsDownloadable(),
-            'required_interview' => $productInfo->getIsRequiredInterview(),
-            'sale_days' => $productInfo->getSaleDays(),
-            'cycle_days' => $productInfo->getCycleDays(),
-            'persona_ids' => $productInfo->getPersonaIds(),
-            'community_id' => $productInfo->getCommunityId(),
-        ]);
-        return $product;
-    }
 }

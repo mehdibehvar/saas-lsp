@@ -118,44 +118,6 @@ class Product extends Model
         return ProductFactory::new();
     }
 
-    public static function new(ProductDTO $productDTO): Product
-    {
-        $existProduct = self::where('slug', ProductSlug::fromString($productDTO->getSlug()))->first();
-        if ($existProduct) {
-            throw ProductApplicationException::theProductSlugMustBeUnique();
-        }
-
-        return Product::create([
-            'type' => ProductType::from($productDTO->getProductType()),
-            'title' => $productDTO->getTitle(),
-            'slug' => ProductSlug::fromString($productDTO->getSlug()),
-            'age_range' => $productDTO->getAgeRange(),
-            'support_type' => $productDTO->getSupportType(),
-            'supertype' => $productDTO->getSupertype(),
-            'starts_at' => $productDTO->getStartsAt(),
-            'category_id' => $productDTO->getCategoryId(),
-            'pre_reqs' => $productDTO->getPreReqs(),
-            'tags' => $productDTO->getTags(),
-            'gift_products' => $productDTO->getGiftProducts(),
-            'estimated_time' => $productDTO->getEstimatedTime(),
-            'price' => $productDTO->getPrice(),
-            'status' => ProductStatus::from($productDTO->getStatus()),
-            'creator_id' => UserService::userId(),
-            'is_on_sale' => $productDTO->getIsOnSale(),
-            'interviewer_ids' => $productDTO->getInterviewerIds(),
-            'teachers' => $productDTO->getTeachers(),
-            'free_access' => $productDTO->getFreeAccess(),
-            'stream_service' => $productDTO->getStreamService(),
-            'stream_id' => $productDTO->getStreamId(),
-            'is_downloadable' => $productDTO->getIsDownloadable(),
-            'required_interview' => $productDTO->getIsRequiredInterview(),
-            'sale_days' => $productDTO->getSaleDays(),
-            'cycle_days' => $productDTO->getCycleDays(),
-            'persona_ids' => $productDTO->getPersonaIds(),
-            'community_id' => $productDTO->getCommunityId(),
-        ]);
-    }
-
     public static function getOnSaleProducts($type = 'all')
     {
         return Product::query()

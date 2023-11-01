@@ -43,7 +43,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'interviewer_ids' => 'nullable|array',
             'stream_service' => 'nullable|string',
             'stream_id' => 'required_if:stream_service,' . ProductStreamService::Kavimo->value . '',
-            'is_downloadable' => 'nullable|in:on',
+            'use_streaming' => 'nullable|in:on',
             'required_interview' => 'nullable|in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|numeric',
