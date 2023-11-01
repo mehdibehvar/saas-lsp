@@ -2,6 +2,7 @@
 
 namespace App\Core\Comment\Http\Resources;
 
+use App\Core\User\Utilities\AvatarUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CommentResource extends JsonResource
@@ -15,7 +16,24 @@ class CommentResource extends JsonResource
     public function toArray($request)
     {
         return array_merge(parent::toArray($request), [
-            'created_at_in_persian' => $this->createdAtInPersian
+            'rate' => [
+                'show' => true,
+                'value' => $this->meta['rate'] ?? null,
+            ],
+            'avatar_url' => $this->userAvatarUrl(),
+            'from_support' => $this->fromSupport(),
+            'children' => CommentResource::collection($this->children),
+            'created_at_in_persian' => $this->createdAtInPersian,
         ]);
+    }
+
+    private function fromSupport(): bool
+    {
+        return !is_null($this?->user?->employee);
+    }
+
+    private function userAvatarUrl(): string
+    {
+        return !is_null($this->user) ? AvatarUtility::user($this->user) : asset('img/gravatar.jpeg');
     }
 }

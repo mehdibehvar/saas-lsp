@@ -7,6 +7,7 @@ use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
@@ -70,6 +71,8 @@ class Cart extends Model
             $cart->status = CartStatus::DRAFT;
             $cart->source_device = RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
             $cart->save();
+
+            event(new CartCreated($cart, $user));
         }
 
         return $cart;

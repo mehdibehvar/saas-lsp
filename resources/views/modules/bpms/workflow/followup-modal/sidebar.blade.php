@@ -1,4 +1,4 @@
-<ul class="board-tabs-vertical mb-2 b-0 bg-{{ $task->priority->toClass() }}-30"
+<ul class="board-tabs-vertical mb-2 b-0 bg-{{ $task->priority->getColorClass() }}-30"
     data-tooltip="
     تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
@@ -8,7 +8,7 @@
     ">
     <li class="header">
         <span class="subtitle">{{ $task->state->name_fa }}</span>
-        <span class="badge-{{ $task->priority->toClass() }}-light sm me-auto">{{ $task->priority->toPersian() }}</span>
+        <span class="badge-{{ $task->priority->getColorClass() }}-light sm me-auto">{{ $task->priority->toPersian() }}</span>
     </li>
 </ul>
 <ul class="board-tabs-vertical">
@@ -24,7 +24,7 @@
         </div>
         <span class="title lg d-flex flex-column">
             <span>{{ $task->username }}</span>
-            <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16 fa-number">{{ $task->mobile }}</a>
+            <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16">{{ to_persian($task->mobile) }}</a>
         </span>
     </li>
     <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">

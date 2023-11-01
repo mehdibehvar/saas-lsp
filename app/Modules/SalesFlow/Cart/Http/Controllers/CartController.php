@@ -5,7 +5,6 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -16,6 +15,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
+use App\Modules\SalesFlow\Cart\Http\Resources\CartResourceTransformer;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +36,8 @@ class CartController
             ->orderByDesc('updated_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
+        $carts = CartResourceTransformer::collection($carts);
+
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }
 
@@ -44,51 +46,5 @@ class CartController
         $cart->delete();
 
         return JsonResponse::success('سبد خرید با موفقیت حذف شد.');
-    }
-
-    public function add()
-    {
-        $products = Product::query()
-            ->pluck('title', 'id')->toArray();
-        $chapters = ProductItem::query()
-            ->where('type', '=', ProductItemType::Chapter->value)
-            ->pluck('title', 'id')->toArray();
-
-        return WebResponse::view('modules.salesflow.cart.form', compact('products', 'chapters'));
-    }
-
-    public function edit(Cart $cart)
-    {
-        return WebResponse::view('modules.salesflow.cart.form', compact('cart'));
-    }
-
-    public function createOrUpdate(Request $request, Cart $cart)
-    {
-        $data = $request->only(['product', 'coupon']);
-        DB::beginTransaction();
-
-        try {
-            $coupon = Coupon::query()->find($data['coupon'] ?? null);
-            $product = Product::query()->find($data['product']);
-
-            if (! $product) {
-                return JsonResponse::error('محصولی یافت نشد.');
-            }
-            $user = User::query()->inRandomOrder()->first();
-            $cart->user_id = $user->id;
-            $cart->coupon_id = $coupon->id ?? null;
-            $cart->ip = $request->ip();
-            $cart->status = CartStatus::DRAFT;
-            $cart->save();
-
-            $item = CartItem::newItem($cart, $product, $coupon);
-            event(new CartCreated($cart, $user));
-            event(new AddedItemToCart($cart, $item, $user));
-        } catch (Exception $e) {
-            DB::rollBack();
-        }
-        DB::commit();
-
-        return JsonResponse::success('اضافه شد.');
     }
 }

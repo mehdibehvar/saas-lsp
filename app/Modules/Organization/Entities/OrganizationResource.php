@@ -5,8 +5,6 @@ namespace App\Modules\Organization\Entities;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -24,16 +22,9 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class OrganizationResource extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'org_organization_resources';
 
     protected $guarded = ['id'];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Organization resource', 'منبع سازمان');
-	}
 
     public function entity(): MorphTo
     {

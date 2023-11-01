@@ -6,6 +6,8 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
+use App\Modules\HLMS\Events\CourseCreated;
+use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\HLMS\Http\Filters\CourseFilter;
 use App\Modules\HLMS\Validators\CourseValidator;
 use Illuminate\Http\Request;
@@ -49,8 +51,9 @@ class CourseController
             'slug', 'name_en', 'name_fa', 'is_sequential',
             'description', 'teachers', 'price', 'status',
         ]);
+        $user = UserService::user();
 
-        $course->created_by = UserService::userId();
+        $course->created_by = $user->id;
         $course->slug = $data['slug'];
         $course->name_en = $data['name_en'];
         $course->name_fa = $data['name_fa'];
@@ -60,6 +63,12 @@ class CourseController
         $course->status = $data['status'];
         $course->is_sequential = isset($data['is_sequential']);
         $course->save();
+
+        if ($course->wasRecentlyCreated) {
+            event(new CourseCreated($course, $user));
+        } else {
+            event(new CourseUpdated($course, $user));
+        }
 
         return JsonResponse::success('دوره مورد نظر با موفقیت ذخیره شد.');
     }

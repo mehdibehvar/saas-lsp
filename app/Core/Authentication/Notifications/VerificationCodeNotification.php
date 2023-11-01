@@ -11,7 +11,7 @@ class VerificationCodeNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(private readonly TemporaryCode $otp)
+    public function __construct(private readonly TemporaryCode $otp, private readonly ?string $appSignature = null)
     {
     }
 
@@ -27,6 +27,7 @@ class VerificationCodeNotification extends Notification
             'to' => [$this->otp->value],
             'data' => [
                 'token' => $this->otp->code,
+                'token2' => $this->appSignature,
             ],
             'template-slug' => config('services.sms.pattern'),
         ];

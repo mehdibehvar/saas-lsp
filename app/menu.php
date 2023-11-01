@@ -7,11 +7,11 @@ use App\Core\SuperType\Entities\SuperType;
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
 return [
     "core" => [
-        ["icon" => "si-chart-column-r", "title" => "داشبوردها", "url" => route('dashboard.manager.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-chart-column-r", "title" => "داشبوردها", "url" => route('dashboard.manager.list'), 'sub_module' => 'bi', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-folder-open-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
+        ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlink.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
 //        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
@@ -71,10 +71,10 @@ return [
         ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list'), 'min_access' => RoleLevel::Editor],
         ["icon" => "si-google", "title" => "مدیریت سئو", "url" => route('marketing.seo.dashboard'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('marketing-reports'), 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'marketing']), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'marketing', 'menu' => 'marketing']), 'min_access' => RoleLevel::Manager],
     ],
     "salesflow" => [
-        ["icon" => "si-shopping-cart-r", "title" => "سفارشات", "url" => route('salesflow.cart.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Author],
+        ["icon" => "si-shopping-cart-r", "title" => "سبد خرید", "url" => route('salesflow.cart.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Author],
         ["icon" => "si-procent-circle-r", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list'), 'sub_module' => 'cart', 'min_access' => RoleLevel::Author],
         ["icon" => "si-cash-r", "title" => "پرداخت ها", "url" => route('salesflow.payment.list'), 'sub_module' => 'payment', 'min_access' => RoleLevel::Supervisor],
 //        ["icon" => "si-credit-card-outcome-r", "title" => "لینک پرداخت مستقیم", "url" => '', 'min_access' => RoleLevel::Author],

@@ -16,9 +16,7 @@ class SearchText implements SearchHandler
                     ->orWhere('email', 'LIKE', "%$param%")
                     ->orWhere('mobile', 'LIKE', "%$param%")
                     ->orWhere('full_name', 'LIKE', "%$param%")
-                    ->orWhereHas('owner', function (Builder $query) use ($param) {
-                        $query->where('display_name', 'LIKE', "%$param%");
-                    }));
+                );
             });
     }
 }

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Modules\SalesFlow\Cart\Http\Resources;
+
+use App\Http\Resources\BaseResourceTransformer;
+
+class CartResourceTransformer extends BaseResourceTransformer
+{
+    public function toArray($request): array
+    {
+        return [
+            'id' => $this->id,
+            'total_price' => $this->total_price,
+            'final_price' => $this->final_price,
+            'status' => $this->status,
+            'created_at' => $this->created_at,
+            'items' => CartItemResourceTransformer::collection($this->items),
+            'user' => $this->relationLoaded('user') ? $this->user : null,
+            'payments' => $this->relationLoaded('payments') ? $this->payments : null,
+        ];
+    }
+}

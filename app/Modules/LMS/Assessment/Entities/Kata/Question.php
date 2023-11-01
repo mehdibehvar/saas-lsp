@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Kata;
 
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\KataDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
@@ -11,6 +9,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -21,8 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read bool $has_score
  * @property-read int|null $max_score
  * @property-read int created_by
- * @property-read \Illuminate\Support\Carbon updated_at
- * @property-read \Illuminate\Support\Carbon created_at
+ * @property-read Carbon updated_at
+ * @property-read Carbon created_at
  *
  * relations
  * @property-read User $creator
@@ -33,8 +32,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Question extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'lms_kata_questions';
     protected $casts = [
         'is_active' => 'boolean',
@@ -129,10 +126,5 @@ class Question extends Model
         }
 
         return $maxXp;
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Kata question', 'سوال کاتا');
     }
 }

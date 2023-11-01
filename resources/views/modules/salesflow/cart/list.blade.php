@@ -33,24 +33,6 @@
                         {{ $carts->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
-                <div class="row row-fix-m">
-                    <form action="{{ route('salesflow.cart.store') }}" method="post" data-jsc="ajax-form"
-                          data-after-success="refresh">
-                        @csrf
-                        <input type="hidden" name="product"
-                               value="{{ \App\Modules\LMS\Product\Entities\Product::query()->inRandomOrder()->first()->id ?? null }}">
-                        @if(rand(0,1))
-                            <input type="hidden" name="coupon"
-                                   value="{{ \App\Modules\SalesFlow\Cart\Entities\Coupon::query()->inRandomOrder()->first()->id ?? null }}">
-                        @endif
-                        @if(config('app.env') == 'local')
-                            <button class="btn-secondary sm">
-                                <i class="si-plus-r"></i>
-                                <span>سفارش جدید</span>
-                            </button>
-                        @endif
-                    </form>
-                </div>
             </div>
         </section>
     </div>

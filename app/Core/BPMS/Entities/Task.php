@@ -157,6 +157,11 @@ class Task extends Model
         return $followup;
     }
 
+    public function isDelayed(): bool
+    {
+        return $this->next_followup_date && $this->next_followup_date < now();
+    }
+
     public function getUsernameAttribute()
     {
         return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
@@ -181,7 +186,7 @@ class Task extends Model
             'variable_values' => $this->variable_values,
             'payload' => $this->payload,
             'state' => $this->state->name_fa,
-            'owner' => $this->owner->display_name,
+            'owner' => $this->owner?->display_name,
             'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
             'priority' => $this->priority->toPersian(),
         ];

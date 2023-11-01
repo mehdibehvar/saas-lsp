@@ -2,13 +2,12 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -19,8 +18,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read string|null $correct_answer_description
  * @property-read QuizDifficultyLevel $difficulty_level
  * @property-read bool $is_active
- * @property-read \Illuminate\Support\Carbon created_at
- * @property-read \Illuminate\Support\Carbon updated_at
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
  *
  * relations
  * @property-read Product $product
@@ -30,8 +29,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Question extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'lms_quiz_questions';
     protected $casts = [
         'is_active' => 'boolean',
@@ -139,10 +136,5 @@ class Question extends Model
     public function answerSheet(): BelongsTo
     {
         return $this->belongsTo(AnswerSheet::class, 'quiz_id');
-    }
-
-    public function metadata(): EntityMetadata
-    {
-       return new EntityMetadata('Quiz question', 'سوال کوییز');
     }
 }

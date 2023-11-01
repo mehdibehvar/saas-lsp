@@ -6,9 +6,8 @@ use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Assessment\Enums\CertificationInterviewAnswerSheetStatus;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int id
@@ -16,22 +15,16 @@ use App\Modules\LMS\Assessment\Enums\CertificationInterviewAnswerSheetStatus;
  * @property-read int product_item_id
  * @property-read string description
  * @property-read CertificationInterviewAnswerSheetStatus $status
- * @property-read \Illuminate\Support\Carbon updated_at
- * @property-read \Illuminate\Support\Carbon created_at
+ * @property-read Carbon updated_at
+ * @property-read Carbon created_at
  * */
 class InterviewAnswerSheet extends Model
 {
-    use EntityHasMetadataTrait;
-
     public $table = 'lms_interview_answer_sheets';
     protected $guarded = [];
     protected $casts = [
         'status' => CertificationInterviewAnswerSheetStatus::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Interview answer sheet', 'پاسخنامه مصاحبه');
-	}
 
     public static function new(int $userId, int $productItemId): self
     {

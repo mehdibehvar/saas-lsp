@@ -6,17 +6,16 @@ use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\Gamification\Badge\Database\Factories\UserBadgeFactory;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
  * @property int $user_id
  * @property int $badge_id
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read  Badge $badge
  * @property-read  User $user
@@ -24,15 +23,10 @@ use App\Modules\Gamification\Badge\Database\Factories\UserBadgeFactory;
 class UserBadge extends Model
 {
     use HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_user_badges';
 
     protected $guarded = ['id'];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('User badge', 'نشان کاربر');
-	}
 
     protected static function newFactory()
     {

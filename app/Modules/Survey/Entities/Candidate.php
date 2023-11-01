@@ -7,13 +7,9 @@ use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Candidate extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = "survey_candidates";
     protected $guarded = ['id'];
     protected $casts = [
@@ -23,11 +19,6 @@ class Candidate extends Model
     public function entity()
     {
         return $this->morphTo();
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Candidate', 'کاندیدا');
     }
 
     public function getCreatedAtInPersianAttribute(): string

@@ -7,8 +7,6 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -35,7 +33,6 @@ use Illuminate\Support\Carbon;
  * @property array $allowed_initiators
  * @property array $distribution_plan
  * @property boolean $is_default
- * @property boolean $active
  * @property boolean $prevent_duplicates
  * @property boolean $merge_finals_in_one_column
  *
@@ -52,8 +49,7 @@ use Illuminate\Support\Carbon;
  */
 class Workflow extends Model
 {
-    use EntityHasMetadataTrait, HasFactory,
-        SoftDeletes, HasAttachment;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'bpms_workflows';
 
@@ -66,38 +62,11 @@ class Workflow extends Model
         'is_default' => 'boolean',
         'prevent_duplicates' => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
-        'active' => 'boolean',
-        'is_default' => 'boolean',
-        'prevent_duplicates' => 'boolean',
-        'merge_finals_in_one_column' => 'boolean',
-        'active' => 'boolean',
-        'is_default' => 'boolean',
-        'prevent_duplicates' => 'boolean',
-        'merge_finals_in_one_column' => 'boolean',
-        'active' => 'boolean',
-        'is_default' => 'boolean',
-        'prevent_duplicates' => 'boolean',
-        'merge_finals_in_one_column' => 'boolean',
     ];
 
     protected static function newFactory()
     {
         return WorkflowFactory::new();
-    }
-
-    public function delete()
-    {
-        if (!$this->forceDeleting) {
-            $this->active = null;
-            $this->save();
-        }
-
-        return parent::delete();
-    }
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Workflow', 'فرایند');
     }
 
     public function getAllowedInitiators()
@@ -184,9 +153,12 @@ class Workflow extends Model
         return true;
     }
 
-    public function isThereATask(TaskDTO $taskData): ?Task
+    public function isThereATask(TaskDTO $taskData, ?int $ignoreTaskId = null): ?Task
     {
         return Task::query()
+            ->when(!is_null($ignoreTaskId), function (Builder $query) use ($ignoreTaskId) {
+                $query->where('id', '!=', $ignoreTaskId);
+            })
             ->whereHas('workflow', function (Builder $query) {
                 $query->where('type', '=', $this->type);
             })

@@ -13,9 +13,7 @@
         <section class="parent h-100">
             @relativeInclude('screen-partials._screen-header')
             <div class="board">
-                <div id="globally-search">
-                    @relativeInclude('screen-partials._globally-search', ['type' => $workflow->type])
-                </div>
+                @relativeInclude('screen-partials._globally-search', ['type' => $workflow->type])
                 @foreach($separatedTasks as $separatedTask)
                     @relativeInclude('screen-partials._board-item')
                 @endforeach
@@ -28,7 +26,7 @@
     @include('Component::action-modal')
     @include('modules.bpms.workflow.screen-partials._modal-create-task')
     @include('modules.bpms.workflow.screen-partials._modal-task-details')
-{{--    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')--}}
+    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')
@@ -40,8 +38,8 @@
                 let parent = $(this).closest("[data-jsc=tabs-modal]");
                 parent.find('.board-tabs-vertical .item').removeClass('active');
                 $(this).addClass('active');
-                parent.find("> * > .tab-contents > .tab-content").removeClass('active');
-                parent.find("> * > .tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
+                parent.find(".tab-contents > .tab-content").removeClass('active');
+                parent.find(".tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
             });
 
             $('select.user').select2({
@@ -125,7 +123,6 @@
             function updateRelatedTo(_this) {
                 let value = _this.val(),
                     values = value.split('-');
-
                 _this.parent().find('input[name=entity_type]').val(values[0]);
                 _this.parent().find('input[name=entity_id]').val(values[1]);
             }
@@ -137,5 +134,5 @@
             });
         });
     </script>
-    @include('Script::simplebar')
+    <script src="{{ asset('js/pages/bpms-workflow-screen.js') }}"></script>
 @endpush

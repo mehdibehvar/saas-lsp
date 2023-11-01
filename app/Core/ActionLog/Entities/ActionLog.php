@@ -8,8 +8,7 @@ use App\Core\ActionLog\Enums\ActionLogType;
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -20,16 +19,14 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property int $value
  * @property array $info
  *
- * @property Illuminate\Support\Carbon created_at
- * @property Illuminate\Support\Carbon deleted_at
+ * @property Carbon created_at
+ * @property Carbon deleted_at
  *
  * Relations:
  * @property User $user
  */
 class ActionLog extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_action_logs';
 
     protected $guarded = ['id'];
@@ -39,11 +36,6 @@ class ActionLog extends Model
         'info' => 'array',
     ];
 
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Action log', 'لاگ ها');
-    }
-
     public static function add(int $user_id, Model $model, int $action, int $value = null): self
     {
         $log = new self;
@@ -51,7 +43,7 @@ class ActionLog extends Model
         $log->entity()->associate($model);
         $log->action = $action;
         $log->value = $value;
-        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getUserAgentInfo());
+        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getInfo());
 
         return $log;
     }

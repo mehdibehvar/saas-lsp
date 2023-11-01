@@ -9,7 +9,7 @@ use App\Core\User\Entities\User;
 
 class TopicVerified extends BaseBusinessEvent
 {
-    public function __construct(public Reply $reply, public User $replier)
+    public function __construct(public Reply $reply, public User $user)
     {
     }
 
@@ -54,7 +54,7 @@ class TopicVerified extends BaseBusinessEvent
                 return $event->reply->topic->creator->display_name;
             },
             'reply.replier.display_name' => function (self $event) {
-                return $event->replier->display_name;
+                return $event->user->display_name;
             },
         ];
     }

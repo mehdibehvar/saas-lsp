@@ -12,10 +12,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\OKB\Database\factories\OKBTopicFactory;
 use App\Core\SuperType\Entities\SuperType;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use Illuminate\Support\Carbon;
 
@@ -45,7 +43,6 @@ use Illuminate\Support\Carbon;
 class OKBTopic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'okb_topics';
 
@@ -56,11 +53,6 @@ class OKBTopic extends Model implements HasAttachmentContract
         'likes_log' => LikesLogCast::class,
         'meta' => 'array',
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
-    {
-        return new EntityMetadata('OKB topic', 'تاپیک OKB');
-    }
 
     public static function newFactory()
     {

@@ -53,43 +53,43 @@
                 </div>
             </div>
             <div class="content padding tab-content active">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $smsSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $mailSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $googleRecaptchaV3Setting
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $videoStreamingSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $linkShortenerSettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $sentrySettings
                 ])
             </div>
             <div class="content padding tab-content">
-                @include('components._settings_render', [
+                @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $clientSettings
                 ])
