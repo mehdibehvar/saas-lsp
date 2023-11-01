@@ -178,7 +178,11 @@
                                     </div>
                                 </div>
 
+<<<<<<< HEAD
                                 @if(!$product->id && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
+=======
+                                @if(!$product->id && config('services.video_streaming.api_key'))
+>>>>>>> 4fd98d334 (product save service implemented)
                                     <div class="col-xl-6">
                                         <label>
                                             <input class="switch" type="checkbox" checked
