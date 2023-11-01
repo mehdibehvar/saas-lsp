@@ -55,7 +55,7 @@ class TaskValidator extends EntityValidator
             ->setEntityType($this->get('entity_type'))
             ->setEntityId($this->get('entity_id'))
             ->setEmail($this->get('email'));
-        if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData, $task->id))) {
+        if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData, $task?->id))) {
             $errorMessage = 'پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد: <br />';
             $errorMessage .= "$duplicateTask->full_name / $duplicateTask->mobile / $duplicateTask->email <br />";
             $errorMessage .= "{$duplicateTask->workflow->name_fa} : {$duplicateTask->current_state_position->toPersian()} : {$duplicateTask->getEntityTitle()} <br />";
