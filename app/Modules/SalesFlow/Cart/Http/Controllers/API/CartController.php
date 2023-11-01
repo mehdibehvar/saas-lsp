@@ -57,9 +57,6 @@ class CartController extends Controller
         $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
         $cart = Cart::init($user, $request->ip());
-        if ($cart->wasRecentlyCreated) {
-            event(new CartCreated($cart, $user));
-        }
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
         if ($request->filled('additive')) {
             Additive::query()->updateOrCreate([

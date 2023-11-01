@@ -13,6 +13,7 @@ class RegisterUtmLogs
 {
     /*
      * Actions:
+     * User Registered
      * Create cart
      * payment paid
      * TODO: register lied
