@@ -1,14 +1,12 @@
 <?php
 
-namespace App\Modules\Marketing\Database\Seeders;
+namespace App\Modules\Marketing\Seo\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 
 class SeoSettingsSeeder extends Seeder
 {

@@ -23,7 +23,6 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         $routes = [
-            'Routes/web.php',
             'Banner/Routes/web.php',
             'PromotionPosition/Routes/web.php',
             'Seo/Routes/web.php',
@@ -35,10 +34,6 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
-            ->middleware('api')
-            ->group(module_path('Marketing', '/Routes/web.php'));
-
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(module_path('Marketing', 'PromotionPosition/Routes/api/v1.php'));
