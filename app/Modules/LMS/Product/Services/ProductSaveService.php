@@ -59,7 +59,7 @@ class ProductSaveService
 
         $createdProduct = Product::query()->create($data);
 
-        event(new ProductCreated($createdProduct, UserService::user()));
+        event(new ProductCreated($createdProduct, $this->creator));
 
         return $createdProduct;
     }
@@ -77,7 +77,7 @@ class ProductSaveService
 
         $updatedProduct = Product::query()->find($this->productDTO->getProductId());
 
-        event(new ProductUpdated($updatedProduct, UserService::user()));
+        event(new ProductUpdated($updatedProduct, $this->creator));
 
         return $updatedProduct;
     }
@@ -85,8 +85,8 @@ class ProductSaveService
     private function productAlreadyExists(): bool
     {
         return Product::query()
-            ->where('slug', ProductSlug::fromString($this->updateProductDTO->getSlug()))
-            ->first();
+            ->where('slug', ProductSlug::fromString($this->productDTO->getSlug()))
+            ->exists();
     }
 
     private function prepareData(): array
