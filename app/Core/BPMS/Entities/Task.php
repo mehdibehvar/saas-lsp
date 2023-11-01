@@ -186,7 +186,7 @@ class Task extends Model
             'variable_values' => $this->variable_values,
             'payload' => $this->payload,
             'state' => $this->state->name_fa,
-            'owner' => $this->owner->display_name,
+            'owner' => $this->owner?->display_name,
             'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
             'priority' => $this->priority->toPersian(),
         ];
