@@ -12,6 +12,7 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -161,6 +162,22 @@ class Cart extends Model
     public function coupon(): BelongsTo
     {
         return $this->belongsTo(Coupon::class, 'coupon_id');
+    }
+
+    public function hasCoupon(): bool
+    {
+        return $this->coupon_id || $this->items()->has('coupon')->exists();
+    }
+
+    public function hasSpecialCoupon(Coupon $coupon): bool
+    {
+        if ($this->coupon_id == $coupon->id) {
+            return true;
+        }
+
+        return $this->items()
+            ->whereHas('coupon', fn(Builder $query) => $query->where('id', '=', $coupon->id))
+            ->exists();
     }
 
     public function items(): HasMany

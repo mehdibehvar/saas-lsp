@@ -24,6 +24,7 @@ class RegisterChangesTaskFollowup
                 'variables' => $event->beforeUpdate->workflow->variables()
                     ->pluck('name_fa', 'name_en')->toArray()
             ]);
-        $event->beforeUpdate->prepareFollowup($followupDTO)->save();
+        $followup = $event->beforeUpdate->prepareFollowup($followupDTO);
+        $followup->save();
     }
 }

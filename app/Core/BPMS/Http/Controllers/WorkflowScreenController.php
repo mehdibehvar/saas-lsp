@@ -181,7 +181,8 @@ class WorkflowScreenController
 
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
-            ->where('source', '=', "task:$task->id")
+            ->where('owner_type', '=', $task->getMorphClass())
+            ->where('owner_id', '=', $task->id)
             ->latest()
             ->get();
 

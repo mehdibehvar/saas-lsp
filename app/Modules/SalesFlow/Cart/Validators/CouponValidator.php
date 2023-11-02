@@ -22,6 +22,7 @@ class CouponValidator extends EntityValidator
             'type' => 'required|in:' . implode(',', array_column(CouponType::cases(), 'value')),
             'value' => 'required|numeric',
             'capacity' => 'required|numeric',
+            'limit_per_user' => 'required|numeric',
             'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',

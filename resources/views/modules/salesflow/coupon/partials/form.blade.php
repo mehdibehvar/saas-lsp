@@ -40,12 +40,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_users">فقط برای کاربران خاص</label>
-                <select name="applicable_users[]" multiple id="applicable_users" class="select2">
-                    @foreach($users as $user)
-                        <option {{ isset($coupon->applicable_users) && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
-                                value="{{ $user['id'] }}">{{ $user['display_name'].' - '.$user['email'] }}</option>
-                    @endforeach
-                </select>
+                <select name="applicable_users[]" multiple id="applicable_users" class="select2"></select>
             </div>
         </div>
         <div class="col-12">
@@ -83,6 +78,13 @@
             <label for="expires_at">انقضا</label>
             <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
                    value="{{ $coupon?->expires_at?->format('Y-m-d') ?? now()->addDays(3)->format('Y-m-d') }}">
+        </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="input-group">
+            <label for="limit_per_user">تعداد قابل استفاده برای هر کاربر</label>
+            <input type="number" name="limit_per_user" id="limit_per_user" value="{{ $coupon->limit_per_user ?? 1 }}">
         </div>
     </div>
 
