@@ -71,6 +71,11 @@ class ProductSaveService
         $data['stream_id'] = $product->stream_id;
         $data['use_streaming'] = $product->use_streaming;
 
+        if($product->use_streaming && !$product->stream_id){
+            $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
+            $data['stream_id'] = $createdChannel['data']['id'] ?? null;
+        }
+
         $product->update($data);
 
         $updatedProduct = Product::query()->find($this->productDTO->getProductId());
