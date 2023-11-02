@@ -47,7 +47,7 @@ class CreateShortLinkForSupportTopics
                 ->setSlug('t' . base_convert($topic->id, 10, 32))
                 ->setEntityType($topic->getMorphClass())
                 ->setEntityId($topic->id)
-                ->setDomainId($defaultDomain->id);
+                ->setDomainId($defaultDomain?->id);
 
             $this->shortener->createAndSkipDuplicateSlug($data);
         }
