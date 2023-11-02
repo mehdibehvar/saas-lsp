@@ -60,6 +60,10 @@ class ProductParamService
         $products = $products->cloneQuery()
             ->paginate($this->perPage(), ['*'], 'page', $this->page());
 
+        $products->each(function ($product){
+            $product->main_teacher = $product->mainTeacher();
+        });
+
         ProductsResource::collection($products);
 
         return $products?->toArray() ?? [];

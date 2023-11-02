@@ -58,6 +58,7 @@ class ProductsResource extends JsonResource
             'color' => $this->color ,
             'icon_multi_color' => $this->icon_multi_color,
             'icon_single_color' => $this->icon_single_color,
+            'main_teacher' => $this->main_teacher ?? [],
         ];
     }
 
