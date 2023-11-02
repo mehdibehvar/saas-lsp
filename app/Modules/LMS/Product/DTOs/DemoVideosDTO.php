@@ -10,11 +10,11 @@ class DemoVideosDTO implements RichCollectorDTOs
     private ?int $productId = null;
     private ?int $videoCount = null;
 
-    public static function arguments(array $data): self
+    public static function fromRequest(Request $request): self
     {
         $self = new self();
-        $self->productId = $data['product_id'] ?? null;
-        $self->videoCount = $data['count'] ?? null;
+        $self->productId = $request->get('product_id');
+        $self->videoCount = $request->get('count');
         return $self;
     }
 
