@@ -131,12 +131,12 @@
             $(elm).text(toFaNumber($(elm).text()))
         });
 
-        $(document).on('change', 'select[name=state]', function () {
+        $(document).on('change', 'select[name=state], input[name=state]', function () {
             let _this = $(this),
                 value = _this.val()
                 form = _this.closest('form');
 
-            if(_this.find('option[value='+value+']').hasClass('final-failed')) {
+            if(_this.find('option[value='+value+']').hasClass('final-failed') || _this.hasClass('final-failed')) {
                 form.find('input[name=next_followup_date]').addClass('d-none');
                 form.find('select[name=failureReason]').removeClass('d-none');
             } else {

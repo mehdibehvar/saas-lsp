@@ -301,4 +301,12 @@
             }
         }
     }
+    &.sm{
+        > * {
+            font-size: 13px;
+            line-height: 13px;
+            font-weight: 600;
+            padding: calc(var(--base-gutter)/2.5) calc(var(--base-gutter)*.85);
+        }
+    }
 }
