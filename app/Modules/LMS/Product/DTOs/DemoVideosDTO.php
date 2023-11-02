@@ -3,17 +3,18 @@
 namespace App\Modules\LMS\Product\DTOs;
 
 use App\Core\General\Contracts\RichCollectorDTOs;
+use Illuminate\Http\Request;
 
 class DemoVideosDTO implements RichCollectorDTOs
 {
     private ?int $productId;
     private ?int $videoCount;
 
-    public static function fromRequest(array $data): self
+    public static function fromRequest(Request $request): self
     {
         $self = new self();
-        $self->productId = $data['product_id'] ?? null;
-        $self->videoCount = $data['count'] ?? null;
+        $self->productId = $request->get('product_id');
+        $self->videoCount = $request->get('count');
         return $self;
     }
 

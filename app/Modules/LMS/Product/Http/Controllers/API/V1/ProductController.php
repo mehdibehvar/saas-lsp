@@ -470,7 +470,7 @@ class ProductController extends Controller
 
     public function getDemoVideos(Request $request, Product $product)
     {
-        $demoVideoDTO = DemoVideosDTO::fromRequest($request->all());
+        $demoVideoDTO = DemoVideosDTO::fromRequest($request);
         if (!$demoVideoDTO->getProductId()) {
             $demoVideoDTO->setProductId($product->id);
         }
