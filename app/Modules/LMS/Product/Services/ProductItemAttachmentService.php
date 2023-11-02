@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Services;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Modules\LMS\Product\DTOs\ProductItemAttachmentServiceDTO;
 use Mockery\Exception;
@@ -57,7 +58,7 @@ class ProductItemAttachmentService
     {
         $product = $this->productItemAttachmentServiceDTO->getProductItem()->product;
 
-        if (!$product->use_streaming && !$product->stream_id) {
+        if (!$product->use_streaming && !$product->stream_id && $attachment->type != AttachmentType::MAIN_VIDEO) {
             return;
         }
 
