@@ -76,11 +76,11 @@
                 width: fit-content;
             }
         }
-        .scrollable{
-            &:after{
-                width: 50px;
-            }
-        }
+        //.scrollable{
+        //    &:after{
+        //        width: 50px;
+        //    }
+        //}
     }
     &.timeline {
         &:after {

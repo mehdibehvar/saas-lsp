@@ -8,12 +8,15 @@ class UtmLogData
 {
     public ?int $userId = null;
     public ?string $campaign = null;
-    public ?string $source = null;
     public ?string $medium = null;
-    public ?string $ip = null;
     public ?string $device = null;
+    public array $userAgentInfo = [];
+    public ?string $ip = null;
 
-    public function __construct(public Model $entity)
+    public function __construct(
+        public Model  $entity,
+        public string $source,
+    )
     {
     }
 
@@ -31,16 +34,16 @@ class UtmLogData
         return $this;
     }
 
-    public function setSource(?string $source): self
+    public function setMedium(?string $medium): self
     {
-        $this->source = $source;
+        $this->medium = $medium;
 
         return $this;
     }
 
-    public function setMedium(?string $medium): self
+    public function setDevice(?string $device): self
     {
-        $this->medium = $medium;
+        $this->device = $device;
 
         return $this;
     }
@@ -52,9 +55,9 @@ class UtmLogData
         return $this;
     }
 
-    public function setDevice(?string $device): self
+    public function setUserAgentInfo(?array $userAgentInfo): self
     {
-        $this->device = $device;
+        $this->userAgentInfo = $userAgentInfo ?? [];
 
         return $this;
     }

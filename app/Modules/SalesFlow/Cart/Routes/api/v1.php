@@ -16,8 +16,6 @@ Route::prefix('cart')
 
         Route::delete('delete/{cartItem}', [CartController::class, 'deleteItem'])
             ->can('delete', 'cartItem');
-
-        //Route::get('{id}', [CartController::class, 'find']);
     });
 
 Route::prefix('coupon')

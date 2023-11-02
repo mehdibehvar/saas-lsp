@@ -2,21 +2,18 @@
 
 namespace App\Modules\Marketing\UtmLog\Listeners;
 
-use App\Core\Comment\Events\CommentCreated;
+use App\Core\ActionLog\Utilities\ParseUserAgent;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use App\Modules\HLMS\Events\EnrolledHLMSCourse;
-use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Marketing\UtmLog\DTOs\UtmLogData;
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
-use App\Modules\SalesFlow\Cart\Events\CartCreated;
-use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use Illuminate\Support\Facades\Cookie;
 
 class RegisterUtmLogs
 {
     /*
      * Actions:
+     * User Registered
      * Create cart
      * payment paid
      * TODO: register lied
@@ -41,30 +38,20 @@ class RegisterUtmLogs
         if (empty($utm)) {
             return;
         }
-        if (!$this->isValidEvent($event)) {
-            return;
-        }
-        $utmData = (new UtmLogData(BusinessEventUtil::getEntity($event)))
-            ->setIp(request()->ip())
+        $source = $utm['source'] ?? '';
+        $entity = BusinessEventUtil::getEntity($event);
+        $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
+        $utmData = (new UtmLogData($entity, $source))
             ->setUserId($event->user->id)
+            ->setCampaign($utm['campaign'] ?? null)
             ->setMedium($utm['medium'] ?? null)
-            ->setDevice($utm['device'] ?? null)
-            ->setSource($utm['source'] ?? '')
-            ->setCampaign($utm['campaign'] ?? null);
+            // TODO: More detailed information about the device is needed.
+            ->setDevice($userAgentInfo['device'])
+            ->setUserAgentInfo($userAgentInfo)
+            ->setIp(request()->ip());
 
         $utmLog = new UtmLog;
         $utmLog->prepareUtmLog($utmData);
         $utmLog->save();
-    }
-
-    private function isValidEvent($event)
-    {
-        return in_array(get_class($event), [
-            CartCreated::class,
-            PaymentPaid::class,
-            EnrolledLMSProduct::class,
-            EnrolledHLMSCourse::class,
-            CommentCreated::class,
-        ]);
     }
 }
