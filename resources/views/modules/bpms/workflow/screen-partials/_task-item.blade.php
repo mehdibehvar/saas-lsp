@@ -17,8 +17,13 @@
     </div>
     @if(isset($isSearchResult))
         <div class="header mt-2 gap-2">
-            <div class="board-badge {{ $task->workflow->is_default ? 'bg-primary' : 'bg-secondary-70' }} ">
-                {{ $task->workflow->name_fa }}
+            <div class="workflow-states without-icon sm">
+                <span style="--theme: {{ $task->workflow->is_default ? 'var(--primary-20)' : 'var(--secondary-20)' }}">
+                    {{ $task->workflow->name_fa }}
+                </span>
+                <span style="--theme: {{ $task->state->payload['color'] ?? '#eaeaea' }}">
+                    {{ $task->state->name_fa }}
+                </span>
             </div>
         </div>
     @endif

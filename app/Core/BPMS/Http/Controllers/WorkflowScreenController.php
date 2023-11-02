@@ -208,8 +208,8 @@ class WorkflowScreenController
             ->setSearchKey($searchKey)
             ->setType(WorkflowType::from($type));
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
-            ->withCount(['followups', 'workflow'])
-            ->with(['user', 'owner', 'entity'])
+            ->withCount(['followups'])
+            ->with(['user', 'owner', 'entity', 'state', 'workflow'])
             ->orderByDesc('next_followup_date')->get();
 
         $html = WebResponse::viewRender(
