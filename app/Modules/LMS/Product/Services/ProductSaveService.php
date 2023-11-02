@@ -43,18 +43,16 @@ class ProductSaveService
     private function createProduct(): Product
     {
         $data = $this->prepareData();
+        $data['stream_service'] = ProductStreamService::OriginalVideo->value;
         if ($this->videoStream) {
             $data['use_streaming'] = true;
             $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
-            if (config('services.video_streaming.provider') == 'kavimo') {
-                $data['stream_service'] = ProductStreamService::Kavimo->value;
-            } elseif (config('services.video_streaming.provider') == 'arvan') {
-                $data['stream_service'] = ProductStreamService::Arvan->value;
-            }
-
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
-        } else {
-            $data['stream_service'] = ProductStreamService::OriginalVideo->value;
+
+            $data['stream_service'] = match(config('services.video_streaming.provider')){
+                'kavimo' => ProductStreamService::Kavimo->value,
+                'arvan' => ProductStreamService::Arvan->value,
+            };
         }
 
         $createdProduct = Product::query()->create($data);
