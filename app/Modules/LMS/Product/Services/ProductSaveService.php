@@ -23,8 +23,8 @@ class ProductSaveService
 
     public function __construct(private ProductDTO $productDTO, private User $creator)
     {
+        $this->videoStreamServiceProviderSetting = !config('services.video_streaming.api_key') ? null : config('services.video_streaming.provider');
         try {
-            $this->videoStreamServiceProviderSetting = !config('services.video_streaming.api_key') ? null : config('services.video_streaming.provider');
             $this->videoStream = new VideoStream();
         } catch (Exception $exception) {
             $this->videoStream = null;
