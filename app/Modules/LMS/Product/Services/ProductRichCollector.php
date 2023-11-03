@@ -381,7 +381,7 @@ class ProductRichCollector extends RichCollector
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
         return match ($methodName) {
-            'demoVideos' => DemoVideosDTO::fromRequest($requestData),
+            'demoVideos' => DemoVideosDTO::arguments($requestData),
             default => null,
         };
     }

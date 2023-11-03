@@ -7,14 +7,14 @@ use Illuminate\Http\Request;
 
 class DemoVideosDTO implements RichCollectorDTOs
 {
-    private ?int $productId;
-    private ?int $videoCount;
+    private ?int $productId = null;
+    private ?int $videoCount = null;
 
-    public static function fromRequest(Request $request): self
+    public static function arguments(array $data): self
     {
         $self = new self();
-        $self->productId = $request->get('product_id');
-        $self->videoCount = $request->get('count');
+        $self->productId = $data['product_id'] ?? null;
+        $self->videoCount = $data['count'] ?? null;
         return $self;
     }
 
