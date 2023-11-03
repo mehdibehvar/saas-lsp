@@ -27,6 +27,10 @@ class CreateShortLink implements ShouldQueue
 
     public function handle(BusinessEvent $event): void
     {
+        if (!LinkShortener::isActive()) {
+            return;
+        }
+
         if (!$this->eventIsValid($event)) {
             throw new InvalidArgumentException('The Event is invalid!');
         }
@@ -40,7 +44,7 @@ class CreateShortLink implements ShouldQueue
             ->setSlug(EventsUtility::getSlug($event))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain->id);
+            ->setDomainId($defaultDomain?->id);
 
         $this->shortener->createAndSkipDuplicateSlug($data);
     }

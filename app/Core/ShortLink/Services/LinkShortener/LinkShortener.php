@@ -13,6 +13,14 @@ class LinkShortener
     {
     }
 
+    public static function isActive(): bool
+    {
+        $provider = config('services.shortener.provider');
+        $apiKey = config('services.shortener.api_key');
+
+        return !is_null($provider) && !is_null($apiKey);
+    }
+
     /**
      * @throws ShortenerExceptions
      */
