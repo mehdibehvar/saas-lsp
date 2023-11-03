@@ -24,6 +24,10 @@ class UpdateShortLink implements ShouldQueue
 
     public function handle(BusinessEvent $event): void
     {
+        if (!LinkShortener::isActive()) {
+            return;
+        }
+
         if (!$this->eventIsValid($event)) {
             throw new InvalidArgumentException('The Event is invalid!');
         }

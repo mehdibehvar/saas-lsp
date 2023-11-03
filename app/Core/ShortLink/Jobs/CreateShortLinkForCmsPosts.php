@@ -47,7 +47,7 @@ class CreateShortLinkForCmsPosts
                 ->setSlug('p' . base_convert($post->id, 10, 32))
                 ->setEntityType($post->getMorphClass())
                 ->setEntityId($post->id)
-                ->setDomainId($defaultDomain->id);
+                ->setDomainId($defaultDomain?->id);
 
             $this->shortener->createAndSkipDuplicateSlug($data);
         }
