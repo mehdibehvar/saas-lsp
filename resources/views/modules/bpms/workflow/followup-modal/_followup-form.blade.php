@@ -9,7 +9,8 @@
             @foreach($workflow->states as $state)
                 <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
                     <span class="label-text">{{ $state->name_fa }}</span>
-                    <input type="radio" name="state" value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }} {{ $state->position->isFinalFailed() ? 'final-failed' : '' }}>
+                    <input type="radio" name="state" class="{{ $state->position->isFinalFailed() ? 'final-failed' : '' }}"
+                           value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }}>
                 </label>
             @endforeach
             </div>
