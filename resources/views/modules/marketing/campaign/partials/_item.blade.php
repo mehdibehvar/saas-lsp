@@ -21,7 +21,14 @@
                name="is_active" {{ $campaign->is_active ? 'checked' : ''  }}>
         <a href="{{ route('marketing.campaign.edit', $campaign->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
+        <span data-jsc="footer.details" class="row-icon btn-circle sm si-info" data-tooltip="جزئیات کمپین"></span>
         <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ route('marketing.campaign.delete', $campaign->id) }}","method":"delete","backurl":"{{ route('marketing.campaign.list') }}","header":"حذف کمپین","message":"آیا قصد دارید این کمپین را حذف کنید؟","btn":"حذف"}'></a>
+    </div>
+
+    <div class="footer details" style="display: none;">
+        <div class="mt-3">
+            @relativeInclude('_details')
+        </div>
     </div>
 </div>

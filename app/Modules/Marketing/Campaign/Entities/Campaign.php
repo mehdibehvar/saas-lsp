@@ -4,10 +4,12 @@ namespace App\Modules\Marketing\Campaign\Entities;
 
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Modules\Marketing\Campaign\DTOs\CampaignData;
+use App\Modules\Marketing\UtmLog\Entities\UtmLog;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -26,6 +28,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Collection<Coupon> $coupons
  * @property-read Collection<ShortLink> $shortLinks
+ * @property-read Collection<UtmLog> $utmLogs
  */
 class Campaign extends Model
 {
@@ -69,5 +72,10 @@ class Campaign extends Model
     public function shortLinks(): MorphMany
     {
         return $this->morphMany(ShortLink::class, 'entity');
+    }
+
+    public function utmLogs(): HasMany
+    {
+        return $this->hasMany(UtmLog::class, 'campaign', 'slug');
     }
 }

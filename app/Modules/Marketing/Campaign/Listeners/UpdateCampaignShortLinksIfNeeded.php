@@ -25,7 +25,7 @@ class UpdateCampaignShortLinksIfNeeded
         $url = $campaign->landing_url;
         $utmCampaign = $campaign->slug;
         foreach ($campaign->shortLinks as $shortLink) {
-            $url = URLTools::addQueryParams($url, ['utm_campaign' => $utmCampaign, 'utm_source' => $shortLink->source]);
+            $url = URLTools::addQueryParams($url, ['utm_campaign' => $utmCampaign, 'utm_source' => $shortLink->source->value]);
             $linkData = (new LinkData($url))
                 ->setEntityType($campaign->getMorphClass())
                 ->setEntityId($campaign->id)

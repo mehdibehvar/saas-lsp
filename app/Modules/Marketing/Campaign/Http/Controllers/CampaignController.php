@@ -20,7 +20,7 @@ class CampaignController
     public function list(Request $request)
     {
         $campaigns = (new CampaginFilter)
-            ->with(['coupons'])
+            ->with(['coupons', 'shortLinks', 'utmLogs'])
             ->search($request->get('s'))
             ->latest()
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
