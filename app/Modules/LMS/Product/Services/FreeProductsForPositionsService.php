@@ -25,6 +25,7 @@ class FreeProductsForPositionsService
         $employeeCurrentPositionsName = $employee->allPositions()->pluck('name_en')->toArray();
 
         return Product::query()
+            ->where('is_on_sale', 1)
             ->whereJsonContains('free_access', $employeeCurrentPositionsName)
             ->where(function (Builder $query) {
                 $enrollmentProductsIds = Enrollment::query()
