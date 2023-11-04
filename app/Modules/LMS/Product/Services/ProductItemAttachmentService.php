@@ -11,6 +11,8 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use Exception;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class ProductItemAttachmentService
 {
@@ -20,6 +22,7 @@ class ProductItemAttachmentService
         try {
             $this->videoStream = new VideoStream();
         } catch (Exception $exception) {
+            Log::warning($exception->getMessage());
             $this->videoStream = null;
         }
     }
@@ -28,9 +31,9 @@ class ProductItemAttachmentService
     {
         if ($this->productItemAttachmentServiceDTO->getAttachmentId()) {
             return $this->updateAttachment();
-        } else {
-            return $this->createAttachment();
         }
+
+        return $this->createAttachment();
     }
 
     private function updateAttachment(): Attachment
@@ -58,15 +61,17 @@ class ProductItemAttachmentService
         return $attachment;
     }
 
-    private function uploadToStreamService(Attachment $attachment)
+    private function uploadToStreamService(Attachment $attachment): bool
     {
         $product = $this->productItemAttachmentServiceDTO->getProductItem()->product;
 
         if (!$product->use_streaming && !$product->stream_id && $attachment->type != AttachmentType::MAIN_VIDEO) {
-            return;
+            return false;
         }
 
-        $this->videoStream?->updateVideo($attachment->id, $attachment->title);
+        $this->videoStream?->createVideo($product->stream_id,$attachment->title, Storage::url($attachment->url));
+
+        return true;
     }
 
     private function addAttachmentToProductItem(Attachment $attachment): void
@@ -78,22 +83,24 @@ class ProductItemAttachmentService
 
         $productItem->attachments()->save($attachment);
 
-        $this->updateProductItemAttachmentDurationSum($productItem);
-        $this->updateChapterAttachmentDurationSum($productItem->parent);
-        $this->updateProductAttachmentDurationSum($productItem->product);
+        if($attachment->isMainVideo()){
+            $this->updateProductItemAttachmentDurationSum($productItem);
+            $this->updateChapterAttachmentDurationSum($productItem->parent);
+            $this->updateProductAttachmentDurationSum($productItem->product);
+        }
     }
 
-    private function updateProductItemAttachmentDurationSum(ProductItem $productItem): void
+    private function updateProductItemAttachmentDurationSum(ProductItem $productItem): bool
     {
         $payload = json_decode($this->productItem->payload ?? '', true) ?? [];
         $payload['attachment_duration_sum'] = $productItem->attachments()->sum('duration');
 
-        $productItem->update([
+        return $productItem->update([
             'payload' => json_encode($payload),
         ]);
     }
 
-    private function updateChapterAttachmentDurationSum(ProductItem $chapter): void
+    private function updateChapterAttachmentDurationSum(ProductItem $chapter): bool
     {
         $parentPayload = json_decode($chapter->payload ?? '', true) ?? [];
 
@@ -107,12 +114,12 @@ class ProductItemAttachmentService
             ->whereIn('id', $attachmentsIds)
             ->sum('duration') ?? 0;
 
-        $chapter->update([
+        return $chapter->update([
             'payload' => json_encode($parentPayload),
         ]);
     }
 
-    private function updateProductAttachmentDurationSum(Product $product): void
+    private function updateProductAttachmentDurationSum(Product $product): bool
     {
         $meta = $product->meta ?? [];
 
@@ -126,7 +133,7 @@ class ProductItemAttachmentService
             ->whereIn('id', $attachmentsIds)
             ->sum('duration');
 
-        $product->update([
+        return $product->update([
             'meta' => $meta,
         ]);
     }

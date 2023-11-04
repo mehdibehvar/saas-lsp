@@ -14,6 +14,7 @@ use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
+use Illuminate\Support\Facades\Log;
 use Mockery\Exception;
 
 class ProductSaveService
@@ -27,6 +28,7 @@ class ProductSaveService
         try {
             $this->videoStream = new VideoStream();
         } catch (Exception $exception) {
+            Log::warning($exception->getMessage());
             $this->videoStream = null;
         }
     }
