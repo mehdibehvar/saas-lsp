@@ -18,7 +18,7 @@
                     @endforeach
                 </div>
 
-                @if(!$freeProductsForCurrentUser->isEmpty())
+                @if(!is_null($freeProductsForCurrentUser) && !$freeProductsForCurrentUser->isEmpty())
                     <div class="row row-fix-m mt-5">
                         <span class="title">دوره های رایگان آماده ثبت نام</span>
 
