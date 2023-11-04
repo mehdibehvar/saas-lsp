@@ -2,6 +2,7 @@
 
 namespace App\Core\ShortLink\Services\LinkShortener;
 
+use App\Core\General\Utilities\URLTools;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
@@ -89,17 +90,8 @@ class LinkShortener
 
     private function isUtmCampaignBeQuantified(LinkData $linkData): bool
     {
-        $url = $linkData->url;
-        $queryParams = parse_url($url, PHP_URL_QUERY);
-        if (empty($queryParams)) {
-            return false;
-        }
-        parse_str($queryParams, $parameters);
-        if (array_key_exists('utm_campaign', $parameters) || !array_key_exists('utm_source', $parameters)) {
-            return false;
-        }
-
-        return true;
+        return !URLTools::checkQueryParamExists($linkData->url, 'utm_campaign') &&
+            URLTools::checkQueryParamExists($linkData->url, 'utm_source');
     }
 
     /*
@@ -111,16 +103,8 @@ class LinkShortener
         if (!$this->isUtmCampaignBeQuantified($linkData)) {
             return $linkData;
         }
-
-        $url = $linkData->url;
-        parse_str(
-            parse_url($url, PHP_URL_QUERY),
-            $parameters
-        );
-        $parameters['utm_campaign'] = $linkData->slug;
-        $linkData->setUrl(
-            strtok($url, '?') . '?' . http_build_query($parameters)
-        );
+        $url = URLTools::addQueryParams($linkData->url, ['utm_campaign' => $linkData->slug]);
+        $linkData->setUrl($url);
 
         return $linkData;
     }

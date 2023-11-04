@@ -9,7 +9,7 @@
                 <i class="si-refresh-cw-r me-auto reload-coupon-code" style="cursor: pointer"></i>
             </label>
             <input type="text" name="label" id="label" class="ltr"
-                   value="{{ $coupon->label ?? \App\Modules\SalesFlow\Cart\Entities\Coupon::newLabel() }}">
+                   value="{{ $coupon->label ?? newLabel() }}">
         </div>
     </div>
 
@@ -45,10 +45,8 @@
         </div>
         <div class="col-12">
             <div class="input-group">
-                <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[]" multiple id="applicable_products" class="select2">
-
-                </select>
+                <label for="applicable_products">فقط برای این محصولات</label>
+                <select name="applicable_entities[]" multiple id="applicable_products" class="select2"></select>
             </div>
         </div>
         <div class="col-12">
@@ -69,7 +67,7 @@
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
             <label for="min_cart_price">حداقل مبلغ سفارش</label>
-            <input type="number" name="min_cart_price" id="min_cart_price" value="{{ $coupon->min_cart_price ?? '' }}">
+            <input type="number" name="min_cart_price" id="min_cart_price" value="{{ $coupon->min_cart_price ?? 0 }}">
         </div>
     </div>
 
@@ -83,7 +81,7 @@
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
-            <label for="limit_per_user">تعداد قابل استفاده برای هر کاربر</label>
+            <label for="limit_per_user">ظرفیت برای هر کاربر</label>
             <input type="number" name="limit_per_user" id="limit_per_user" value="{{ $coupon->limit_per_user ?? 1 }}">
         </div>
     </div>

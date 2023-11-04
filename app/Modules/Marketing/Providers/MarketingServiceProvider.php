@@ -44,6 +44,7 @@ class MarketingServiceProvider extends ServiceProvider
             'Banner/Database/Migrations',
             'PromotionPosition/Database/Migrations',
             'UtmLog/Database/Migrations',
+            'Campaign/Database/Migrations',
         ];
 
         foreach ($migrations as $migration) {

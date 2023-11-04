@@ -58,7 +58,7 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="min_cart_price" class="w-max-content">حداقل مبلغ سفارش</label>
-                <input type="number" name="min_cart_price" id="min_cart_price" class="ltr" value="{{ $coupon->min_cart_price ?? '' }}">
+                <input type="number" name="min_cart_price" id="min_cart_price" class="ltr" value="{{ $coupon->min_cart_price ?? 0 }}">
             </div>
         </div>
 

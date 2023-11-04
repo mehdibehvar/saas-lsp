@@ -26,6 +26,7 @@ class RouteServiceProvider extends ServiceProvider
             'Banner/Routes/web.php',
             'PromotionPosition/Routes/web.php',
             'Seo/Routes/web.php',
+            'Campaign/Routes/web.php',
         ];
         foreach ($routes as $route)
             Route::middleware('web')

@@ -66,7 +66,7 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support', 'menu' => 'support']), 'min_access' => RoleLevel::Manager],
     ],
     "marketing" => [
-        ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => '#', 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing.campaign.list'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-image-3-r", "title" => "جایگاه های پروموشن", "url" => route('marketing.promotion-position.list'), 'min_access' => RoleLevel::Editor],
         ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => '#', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-google", "title" => "مدیریت سئو", "url" => route('marketing.seo.dashboard'), 'min_access' => RoleLevel::Supervisor],
