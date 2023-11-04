@@ -4,7 +4,9 @@ namespace App\Modules\LMS\Product\Services;
 
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 class FreeProductsForPositionsService
@@ -24,6 +26,15 @@ class FreeProductsForPositionsService
 
         return Product::query()
             ->whereJsonContains('free_access', $employeeCurrentPositionsName)
+            ->where(function (Builder $query) {
+                $enrollmentProductsIds = Enrollment::query()
+                    ->where('user_id', $this->user->id)
+                    ->where('entity_type', 'lms_products')
+                    ->pluck('entity_id')
+                    ->toArray();
+
+                $query->whereNotIn('id', $enrollmentProductsIds);
+            })
             ->get();
     }
 }

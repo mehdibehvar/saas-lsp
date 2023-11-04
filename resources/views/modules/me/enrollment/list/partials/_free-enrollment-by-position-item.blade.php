@@ -13,11 +13,13 @@
                 <small class="subtitle">{{$product->mainTeacher()?->full_name }}</small>
             </div>
         </div>
-        <div class="footer">
-            <button href="#" class="btn-success w-100">
+        <form class="footer" data-jsc="ajax-form" method="POST" data-after-success="refresh" action="{{ route('me.enrollment.enroll-freely', $product->id) }}">
+            @csrf
+            <input type="hidden" name="backUrl" >
+            <button class="btn-success w-100">
                 <i class="si-gift-r"></i>
-                ثبت نام رایگان
+                ثبت نام رایگان و مشاهده دوره
             </button>
-        </div>
+        </form>
     </div>
 </div>

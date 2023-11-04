@@ -18,13 +18,15 @@
                     @endforeach
                 </div>
 
-                <div class="row row-fix-m mt-5">
-                    <span class="title">دوره های رایگان آماده ثبت نام</span>
+                @if(!$freeProductsForCurrentUser->isEmpty())
+                    <div class="row row-fix-m mt-5">
+                        <span class="title">دوره های رایگان آماده ثبت نام</span>
 
-                    @foreach($freeProductsForCurrentUser as $product)
-                        @relativeInclude('partials._free-enrollment-by-position-item')
-                    @endforeach
-                </div>
+                        @foreach($freeProductsForCurrentUser as $product)
+                            @relativeInclude('partials._free-enrollment-by-position-item')
+                        @endforeach
+                    </div>
+                @endif
             </div>
             <div class="padding tab-content">
                 <div class="row align-items-stretch">

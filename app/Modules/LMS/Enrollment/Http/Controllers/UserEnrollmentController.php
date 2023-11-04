@@ -10,6 +10,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -59,6 +60,9 @@ class UserEnrollmentController
             return redirect()->route('me.enrollment.list');
         }
         $item = $this->getLastVisitedItem($enrollment);
+        if(is_null($item['item_id']) && is_null($item['chapter_id'])){
+            return redirect()->route('me.enrollment.list');
+        }
 
         return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
     }
@@ -207,6 +211,23 @@ class UserEnrollmentController
         $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
 
         return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn', 'enrollments'));
+    }
+
+    public function enrollFreely(Request $request, Product $product)
+    {
+        if(Enrollment::exists(UserService::userId(), $product->id, 'lms_products')){
+            return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
+        }
+
+        $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();
+
+        if(!$enrolled){
+            return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
+        }
+
+        return JsonResponse::success('ثبت نام انجام شد', [
+            'backUrl' => route('course.chapters', $product->slug)
+        ]);
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
