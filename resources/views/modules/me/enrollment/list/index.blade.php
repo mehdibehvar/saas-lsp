@@ -8,15 +8,21 @@
                     <i class="icon si-play-circle"></i>
                     <span class="title">دوره های من</span>
                 </a>
-                <a class="item">
-                    <i class="icon si-gift-r"></i>
-                    <span class="title">رایگان برای من</span>
-                </a>
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m">
+                    <span class="title">دوره های ثبت نام شده</span>
+
                     @foreach($enrollments as $enrollment)
                         @relativeInclude('partials._enrollment-item')
+                    @endforeach
+                </div>
+
+                <div class="row row-fix-m mt-5">
+                    <span class="title">دوره های رایگان آماده ثبت نام</span>
+
+                    @foreach($freeProductsForCurrentUser as $product)
+                        @relativeInclude('partials._free-enrollment-by-position-item')
                     @endforeach
                 </div>
             </div>

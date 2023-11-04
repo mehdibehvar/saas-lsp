@@ -54,6 +54,13 @@ class Employee extends Model
         return self::whereIn('position_id', $managerPositions)->get();
     }
 
+    public static function findByUserId(int $id): ?Employee
+    {
+        return self::query()
+            ->where('user_id', $id)
+            ->first();
+    }
+
     public static function findByUserAndPosition(int $userId, array $positionIds): ?Employee
     {
         return Employee::query()
@@ -119,6 +126,13 @@ class Employee extends Model
         return $this->HasOne(Employee::class, 'id', 'supervisor_employee_id');
     }
 
+    public function allPositions(): \Illuminate\Database\Eloquent\Collection
+    {
+        $positionId = $this->position_id;
+        $otherPositionsIds = $this->other_positions ?? [];
+        $allPositions = array_merge([$positionId], $otherPositionsIds);
+        return Position::query()->findMany($allPositions);
+    }
 
     public function otherPositions(?Collection $positions = null): Collection
     {

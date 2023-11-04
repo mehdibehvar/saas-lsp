@@ -16,6 +16,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Services\FreeProductsForPositionsService;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Enums\ReviewType;
@@ -45,7 +46,10 @@ class UserEnrollmentController
             ->orderByDesc('last_log_date')
             ->get();
 
-        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
+        $freeProductsForPositionsService = new FreeProductsForPositionsService(UserService::user());
+        $freeProductsForCurrentUser = $freeProductsForPositionsService->products();
+
+        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
     }
 
     public function start(Request $request, Product $product)
