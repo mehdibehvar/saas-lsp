@@ -50,7 +50,7 @@ class Campaign extends Model
         $this->title = $campaignData->title;
         $this->slug = $campaignData->slug;
         $this->landing_url = $campaignData->landingUrl;
-        $this->is_active = $campaignData->isActive;
+        $this->is_active = $campaignData->isActive();
         $this->starts_at = $campaignData->startsAt;
         $this->ends_at = $campaignData->endsAt;
 
@@ -62,7 +62,7 @@ class Campaign extends Model
         return $this->morphMany(Coupon::class, 'owner');
     }
 
-    public function findPrimaryCoupon()
+    public function findPrimaryCoupon(): ?Coupon
     {
         return $this->coupons
             ->sortByDesc('value')

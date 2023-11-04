@@ -6,7 +6,7 @@ use Carbon\Carbon;
 
 class CampaignData
 {
-    public bool $isActive = false;
+    private bool $isActive = false;
 
     public function __construct(
         public string $slug,
@@ -23,5 +23,10 @@ class CampaignData
         $this->isActive = (bool)$isActive;
 
         return $this;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->isActive;
     }
 }

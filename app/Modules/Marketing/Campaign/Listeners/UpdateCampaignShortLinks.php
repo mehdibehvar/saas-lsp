@@ -9,7 +9,7 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use Illuminate\Support\Facades\Log;
 
-class UpdateCampaignShortLinksIfNeeded
+class UpdateCampaignShortLinks
 {
     public function __construct(private readonly LinkShortener $shortener)
     {

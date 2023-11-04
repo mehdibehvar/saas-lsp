@@ -80,7 +80,7 @@ class LinkShortener
      */
     public function update(ShortLink $shortLink, LinkData $linkData): ShortLink
     {
-        $linkData = $this->utmManager($linkData);
+        $linkData = $this->setUtmCampaignParam($linkData);
         $responseData = $this->manager->update($shortLink->zaya_id, $linkData);
         $shortLink = $this->prepareShortLink($shortLink, $linkData, $responseData);
         $shortLink->save();
@@ -95,10 +95,10 @@ class LinkShortener
     }
 
     /*
-     * UTM manager add utm_campaign param if utm_campaign not exists and utm_source exists.
+     * This method add utm_campaign param if utm_campaign not exists and utm_source exists.
      * In this case, the utm_campaign will be the slug value.
      */
-    private function utmManager(LinkData $linkData): LinkData
+    private function setUtmCampaignParam(LinkData $linkData): LinkData
     {
         if (!$this->isUtmCampaignBeQuantified($linkData)) {
             return $linkData;
