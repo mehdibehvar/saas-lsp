@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
@@ -24,6 +25,7 @@ use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -47,8 +49,27 @@ class UserEnrollmentController
             ->orderByDesc('last_log_date')
             ->get();
 
-        $freeProductsForPositionsService = new FreeProductsForPositionsService(UserService::user());
-        $freeProductsForCurrentUser = $freeProductsForPositionsService->products();
+        $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            $freeProductsForCurrentUser = null;
+
+            return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
+        }
+
+        $employeeCurrentPositionsName = $employee->allPositions()->pluck('name_en')->toArray();
+        $freeProductsForCurrentUser = Product::query()
+            ->where('is_on_sale', 1)
+            ->whereJsonContains('free_access', $employeeCurrentPositionsName)
+            ->where(function (Builder $query) {
+                $enrollmentProductsIds = Enrollment::query()
+                    ->where('user_id', UserService::userId())
+                    ->where('entity_type', 'lms_products')
+                    ->pluck('entity_id')
+                    ->toArray();
+
+                $query->whereNotIn('id', $enrollmentProductsIds);
+            })
+            ->get();
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
     }
