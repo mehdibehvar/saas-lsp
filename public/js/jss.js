@@ -965,6 +965,18 @@ const toNumberFormat = function (elm) {
     });
 }
 
+const setQueryParam = function (url, name, value) {
+    urlObject = new URL(url);
+
+    if (value == '') {
+        urlObject.searchParams.delete(name);
+    }else {
+        urlObject.searchParams.set(name, value);
+    }
+
+    return urlObject.href;
+}
+
 function generateRandomString(length, justLowerCase = false) {
     let result = '';
     let characters;

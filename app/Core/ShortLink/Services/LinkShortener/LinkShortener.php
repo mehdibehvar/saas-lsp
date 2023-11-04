@@ -29,6 +29,17 @@ class LinkShortener
         $responseData = $this->manager->create($linkData);
         $shortLink = $this->prepareShortLink(new ShortLink(), $linkData, $responseData);
         $shortLink->save();
+        /*
+         *  In a special situation we need to add the UTM campaign parameter to the URL,
+         *  The value of the UTM campaign parameter must be a slug,
+         *  And because the SLUG may not exist at build time,
+         *  We need to update the created short link again with the new URL which contains the UTM campaign parameter.
+         */
+        if ($this->isUtmCampaignBeQuantified($linkData)) {
+            $linkData->setSlug($responseData['alias']);
+
+            return $this->update($shortLink, $linkData);
+        }
 
         return $shortLink;
     }
@@ -68,11 +79,50 @@ class LinkShortener
      */
     public function update(ShortLink $shortLink, LinkData $linkData): ShortLink
     {
+        $linkData = $this->utmManager($linkData);
         $responseData = $this->manager->update($shortLink->zaya_id, $linkData);
         $shortLink = $this->prepareShortLink($shortLink, $linkData, $responseData);
         $shortLink->save();
 
         return $shortLink;
+    }
+
+    private function isUtmCampaignBeQuantified(LinkData $linkData): bool
+    {
+        $url = $linkData->url;
+        $queryParams = parse_url($url, PHP_URL_QUERY);
+        if (empty($queryParams)) {
+            return false;
+        }
+        parse_str($queryParams, $parameters);
+        if (array_key_exists('utm_campaign', $parameters) || !array_key_exists('utm_source', $parameters)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /*
+     * UTM manager add utm_campaign param if utm_campaign not exists and utm_source exists.
+     * In this case, the utm_campaign will be the slug value.
+     */
+    private function utmManager(LinkData $linkData): LinkData
+    {
+        if (!$this->isUtmCampaignBeQuantified($linkData)) {
+            return $linkData;
+        }
+
+        $url = $linkData->url;
+        parse_str(
+            parse_url($url, PHP_URL_QUERY),
+            $parameters
+        );
+        $parameters['utm_campaign'] = $linkData->slug;
+        $linkData->setUrl(
+            strtok($url, '?') . '?' . http_build_query($parameters)
+        );
+
+        return $linkData;
     }
 
     /**
