@@ -2,6 +2,11 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\General\Contracts\RichCollector;
+use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
@@ -11,23 +16,25 @@ use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
+use App\Modules\LMS\Product\Http\Resources\DemoVideoResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
-class ProductRichCollector
+class ProductRichCollector extends RichCollector
 {
     private ProductEditorController $productEditorController;
-    private array $data = [];
 
     public function __construct()
     {
@@ -304,31 +311,44 @@ class ProductRichCollector
         ];
     }
 
-    public function demoVideos(Request $request, array $data)
+    public function demoVideos(Request $request, DemoVideosDTO $demoVideosDTO)
     {
         /* @var ?Product $product */
-        if ($data['product_id'] instanceof Product) {
-            $product = $data['product_id'];
-        } else {
-            $product = Product::query()->find($data['product_id']);
-        }
+        $product = Product::query()->find($demoVideosDTO->getProductId());
 
         if (!$product) {
             $this->data['demo_videos'] = null;
             return;
         }
 
-        $demoVideos = $product
-            ->items()
-            ->with(['attachments'])
-            ->where('type', ProductItemType::Video)
-            ->where('is_demo', 1)
-            ->inRandomOrder()
-            ->take(($data['count'] ?? 7))
-            ->get()
-            ->toArray();
+        if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
+            $this->data['demo_videos'] = $product->meta['demo_video_urls'];
+            return;
+        }
 
-        $this->data['demo_videos'] = $demoVideos;
+        $demoVideoItems = HasAttachment::query()
+            ->join('lms_product_items', 'core_entity_has_attachment.entity_id', '=', 'lms_product_items.id')
+            ->join('core_attachments', 'core_attachments.id', '=', 'core_entity_has_attachment.attachment_id')
+            ->where('core_entity_has_attachment.entity_type', 'lms_product_items')
+            ->where('lms_product_items.product_id', $product->id)
+            ->where('lms_product_items.is_demo', 1)
+            ->whereNotNull('lms_product_items.published_at')
+            ->where('lms_product_items.type', ProductItemType::Video)
+            ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
+            ->whereNull('core_attachments.stream_service')
+            ->whereNull('core_attachments.stream_id')
+            ->take(($demoVideosDTO->getVideoCount() ?? 5))
+            ->get();
+
+        $demoVideoItems = $demoVideoItems->shuffle();
+
+        $videosLink = [];
+
+        foreach ($demoVideoItems as $item) {
+            $videosLink[] = Storage::url($item->url);
+        }
+
+        $this->data['demo_videos'] = $videosLink;
     }
 
     public function result(string $key = null): array
@@ -356,5 +376,13 @@ class ProductRichCollector
         }
 
         return $productItem;
+    }
+
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
+    {
+        return match ($methodName) {
+            'demoVideos' => DemoVideosDTO::arguments($requestData),
+            default => null,
+        };
     }
 }
