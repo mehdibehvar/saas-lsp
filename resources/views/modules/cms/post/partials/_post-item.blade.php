@@ -5,6 +5,7 @@
             <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
                 <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
+                <a href="#" data-jsc="footer.edit-post">ویرایش سریع</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
                        data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
@@ -58,6 +59,54 @@
                     </span>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="footer edit-post">
+        <div class="card-inline row justify-content-between align-items-start">
+            <form class="row" action="{{ route('cms.post.partial.update', $post->id) }}" method="post"
+                  data-jsc="ajax-form"
+                  data-after-success="refresh">
+                @csrf
+                <input type="hidden" name="id" value="{{ $post->id }}">
+                <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="title" value="{{ $post->title }}" placeholder="عنوان">
+                    </div>
+                </div>
+                <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>اسلاگ</label>
+                        <input type="text" name="title" value="{{ $post->slug }}" placeholder="اسلاگ" class="ltr">
+                    </div>
+                </div>
+                <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>نویسنده</label>
+                        <select name="author_id" class="select2_user_avatar"
+                                data-selected="{{ $post->author_id }}"></select>
+                    </div>
+                </div>
+
+                <div class="col-xxl-4 col-lg-4 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>وضعیت</label>
+                        <select name="status">
+                            @foreach($postStatuses as $postStatus)
+                                <option value="{{ $postStatus->value }}"
+                                        @if($postStatus->value == $post->status->value) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-xxl-2 col-lg-2 col-md-6 mt-2 mt-2">
+                    <button class="btn-primary sm me-auto w-100">
+                        <i class="si-diskette d-none d-sm-inline-flex"></i>
+                        بروزرسانی
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

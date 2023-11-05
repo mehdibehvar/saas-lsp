@@ -77,10 +77,12 @@ class PostController extends Controller
         $postsCount = $postsCount->toBase()->get();
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
+        $postStatuses = PostStatus::cases();
+        $authors = User::findByPosition(config('allowed_position_ids.authors'));
 
         $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('module', 'cms')->where('type', TermType::Category->value)->get();
 
-        return WebResponse::view('modules.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
+        return WebResponse::view('modules.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories', 'postStatuses', 'authors'));
     }
 
     public function contentCalendar(Request $request)
