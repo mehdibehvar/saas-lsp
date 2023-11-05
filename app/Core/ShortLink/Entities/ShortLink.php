@@ -8,6 +8,7 @@ use App\Core\ShortLink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -26,12 +27,15 @@ use Illuminate\Support\Carbon;
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property-read  Carbon $deleted_at
  *
  * @property-read User $creator
  * @property-read Model $entity
  */
 class ShortLink extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'core_shortlinks';
 
     protected $guarded = ['id'];
