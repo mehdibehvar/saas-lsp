@@ -17,9 +17,9 @@ class PostListDTO implements RichCollectorDTOs
     public static function fromRequest($data): self
     {
         $self = new self();
-        $self->with = $data['with'] ?? [];
-        $self->filter = $data['filter'] ?? [];
-        $self->params = $data['params'] ?? [];
+        $self->with = json_decode($data['with'] ?? '', true) ?? [];
+        $self->filter = json_decode($data['filter'] ?? '', true) ?? [];
+        $self->params = json_decode($data['params'] ?? '', true) ?? [];
         $self->orderBy = $data['order_by'] ?? null;
         $self->perPage = $data['per_page'] ?? null;
         $self->columns = $data['columns'] ?? ['*'];

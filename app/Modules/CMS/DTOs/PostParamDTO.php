@@ -9,7 +9,7 @@ class PostParamDTO implements RichCollectorDTOs
     private ?string $s;
     private ?array $with;
     private ?int $byCategory;
-    private bool $isFeatured;
+    private ?bool $isFeatured;
     private string|array|null $type;
     private ?string $status;
     private array $columns;
@@ -26,7 +26,7 @@ class PostParamDTO implements RichCollectorDTOs
 
         $self->s = $data['s'] ?? null;
         $self->with = $data['with'] ?? [];
-        $self->isFeatured = $data['is_featured'] ?? false;
+        $self->isFeatured = $data['is_featured'] ?? null;
         $self->count = $data['count'] ?? null;
         $self->perPage = $data['per_page'] ?? null;
         $self->page = $data['page'] ?? null;
@@ -81,7 +81,7 @@ class PostParamDTO implements RichCollectorDTOs
         $this->byCategory = $byCategory;
     }
 
-    public function getIsFeatured(): bool
+    public function getIsFeatured(): ?bool
     {
         return $this->isFeatured;
     }
