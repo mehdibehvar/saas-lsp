@@ -54,6 +54,13 @@ class Employee extends Model
         return self::whereIn('position_id', $managerPositions)->get();
     }
 
+    public static function findByUserId(int $id): ?Employee
+    {
+        return self::query()
+            ->where('user_id', $id)
+            ->first();
+    }
+
     public static function findByUserAndPosition(int $userId, array $positionIds): ?Employee
     {
         return Employee::query()
