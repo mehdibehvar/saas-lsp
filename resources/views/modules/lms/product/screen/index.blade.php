@@ -19,7 +19,7 @@
                         </div>
                     @endif
                     <div class="item tab ms-auto">
-                        <span class="title">امتیازها</span>
+                        <span class="title">نظرات</span>
                     </div>
                     <div class="tab p-0 ps-2 d-flex d-xl-none">
                         <button class="btn-circle sm si-menu-r"
