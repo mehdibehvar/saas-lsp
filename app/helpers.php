@@ -5,6 +5,7 @@ use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -1147,5 +1148,12 @@ if (!function_exists('getFavIcon')) {
         }
 
         return asset("img/icons/$folder/$name.$extension");
+    }
+}
+
+if (!function_exists('newLabel')) {
+    function newLabel(): string
+    {
+        return Coupon::newLabel();
     }
 }

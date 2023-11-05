@@ -250,7 +250,8 @@ abstract class Dispatcher
                 ))
             ->setNextFollowupDate($nextFollowupDate)
             ->setReferToId($referTo->id);
-        $this->task->prepareFollowup($followupDTO)->save();
+        $followup = $this->task->prepareFollowup($followupDTO);
+        $followup->save();
         $this->task->owner_id = $referTo->id;
 
         return $this->task->save();

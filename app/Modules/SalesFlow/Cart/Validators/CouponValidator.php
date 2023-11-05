@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,7 @@ class CouponValidator extends EntityValidator
     public function rules(): array
     {
         $coupon = request()->route('coupon');
+        $ownerType = $this->get('owner_type');
 
         return [
             'applicable_users' => 'nullable|array',
@@ -22,11 +24,14 @@ class CouponValidator extends EntityValidator
             'type' => 'required|in:' . implode(',', array_column(CouponType::cases(), 'value')),
             'value' => 'required|numeric',
             'capacity' => 'required|numeric',
+            'limit_per_user' => 'required|numeric',
             'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',
             'apply_separately_to_all' => 'nullable|in:on',
             'source' => 'nullable|string',
+            'owner_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'owner_id' => "nullable|numeric|exists:$ownerType,id",
         ];
     }
 

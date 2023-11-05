@@ -7,6 +7,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
+use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
@@ -26,7 +27,10 @@ use Illuminate\Support\Str;
  * @property int $capacity
  * @property int $available_count
  * @property int $min_cart_price
- * @property string $source
+ * @property int $limit_per_user
+ *
+ * @property int $owner_id
+ * @property string $owner_type
  *
  * @property array $applicable_users
  * @property array $applicable_entities
@@ -40,7 +44,6 @@ use Illuminate\Support\Str;
  * @property Carbon $updated_at
  *
  * @property User $creator
- * @property User $user
  * @property HasMany $carts
  * @property HasMany $items
  */
@@ -73,40 +76,25 @@ class Coupon extends Model
         return strtolower(Str::random(8));
     }
 
-    public static function storeCoupon(array $data, User $creator, ?Coupon $coupon)
+    public function prepareCoupon(CouponData $couponData)
     {
-        $coupon = $coupon ?? new self();
-        $coupon->creator_id = $creator->id;
-        $coupon->label = strtolower($data['label']);
-        $coupon->type = $data['type'];
-        $coupon->value = $data['value'];
-        $coupon->capacity = $data['capacity'];
-        $coupon->available_count = $data['capacity'];
-        $coupon->min_cart_price = $data['min_cart_price'];
-        $coupon->expires_at = $data['expires_at'];
-        $coupon->applicable_users = $data['applicable_users'] ?? null;
-        $coupon->applicable_entities = self::separateEntities($data['applicable_entities'] ?? null);
-        $coupon->must_have_entities = self::separateEntities($data['must_have_entities'] ?? null);
-        $coupon->apply_separately_to_all = isset($data['apply_separately_to_all']);
-        $coupon->source = $data['source'] ?? null;
-        $coupon->save();
+        $this->creator_id = $couponData->creatorId;
+        $this->label = $couponData->label;
+        $this->type = $couponData->type;
+        $this->value = $couponData->value;
+        $this->capacity = $couponData->capacity;
+        $this->available_count = $couponData->availableCount;
+        $this->min_cart_price = $couponData->minCartPrice;
+        $this->expires_at = $couponData->expiresAt;
+        $this->applicable_users = $couponData->applicableUsers;
+        $this->applicable_entities = $couponData->applicableEntities;
+        $this->must_have_entities = $couponData->mustHaveEntities;
+        $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
+        $this->limit_per_user = $couponData->limitPerUser;
+        $this->owner_type = $couponData->ownerType;
+        $this->owner_id = $couponData->ownerId;
 
-        return $coupon;
-    }
-
-    private static function separateEntities(?array $data)
-    {
-        if (!$data) {
-            return;
-        }
-
-        $result = [];
-        foreach ($data as $entity) {
-            [$entityType, $entityId] = explode(',', $entity);
-            $result[$entityType][] = $entityId;
-        }
-
-        return $result;
+        return $this;
     }
 
     public function isActive()
@@ -182,11 +170,11 @@ class Coupon extends Model
                 continue;
             }
 
-            // TODO: check ignore refunded enrollment
             if (!Enrollment::query()
                 ->where('user_id', '=', $user->id)
                 ->whereIn('entity_id', $ids)
                 ->where('entity_type', $table)
+                ->where('is_active', '=', true)
                 ->exists()) {
                 return false;
             }
@@ -210,16 +198,18 @@ class Coupon extends Model
         return true;
     }
 
-    public function hasUserUsedTheCoupon(User $user): bool
+    public function hasUserUsedMoreThanLimitPerUser(User $user): bool
     {
-        return $this->carts()
+        $numberUsed = $this->carts()
             ->where('status', '=', CartStatus::PAID)
-            ->where('user_id', '=', $user->id)->exists();
+            ->where('user_id', '=', $user->id)->count();
+
+        return $numberUsed >= $this->limit_per_user;
     }
 
-    public function user(): BelongsTo
+    public function isCartPriceLessThanMinCartPrice(Cart $cart): bool
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->min_cart_price && $this->min_cart_price > $cart->total_price;
     }
 
     public function creator(): BelongsTo

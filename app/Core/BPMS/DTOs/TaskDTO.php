@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\DTOs;
 
 use App\Core\BPMS\Enums\TaskPriority;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 
 class TaskDTO
 {

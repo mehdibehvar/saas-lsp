@@ -35,15 +35,14 @@ class RegisterUtmLogs
             return;
         }
         $utm = json_decode($utm, true);
-        if (empty($utm)) {
+        if (empty($utm) || !isset($utm['campaign'])) {
             return;
         }
-        $source = $utm['source'] ?? '';
         $entity = BusinessEventUtil::getEntity($event);
         $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
-        $utmData = (new UtmLogData($entity, $source))
+        $utmData = (new UtmLogData($entity, $utm['campaign']))
             ->setUserId($event->user->id)
-            ->setCampaign($utm['campaign'] ?? null)
+            ->setSource($utm['source'] ?? null)
             ->setMedium($utm['medium'] ?? null)
             // TODO: More detailed information about the device is needed.
             ->setDevice($userAgentInfo['device'])

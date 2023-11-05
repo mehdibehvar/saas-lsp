@@ -72,4 +72,11 @@ class LinkData implements Arrayable
             'source' => $this->source,
         ];
     }
+
+    public function setUrl(string $url): self
+    {
+        $this->url = $url;
+
+        return $this;
+    }
 }

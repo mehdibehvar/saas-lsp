@@ -15,6 +15,5 @@ class MarketingDatabaseSeeder extends Seeder
         $this->call(
             BannerSeeder::class,
         );
-        // $this->call("OthersTableSeeder");
     }
 }

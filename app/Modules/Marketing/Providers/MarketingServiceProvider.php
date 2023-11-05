@@ -27,13 +27,8 @@ class MarketingServiceProvider extends ServiceProvider
     protected function registerConfig()
     {
         $configs = [
-            'product' => 'Banner/Config/config.php',
             'utmLog' => 'UtmLog/Config/utmLog.php',
         ];
-
-        $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
-        ], 'config');
 
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(
@@ -49,6 +44,7 @@ class MarketingServiceProvider extends ServiceProvider
             'Banner/Database/Migrations',
             'PromotionPosition/Database/Migrations',
             'UtmLog/Database/Migrations',
+            'Campaign/Database/Migrations',
         ];
 
         foreach ($migrations as $migration) {

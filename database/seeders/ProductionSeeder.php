@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
@@ -14,17 +15,16 @@ use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
-use App\Modules\Marketing\Database\Seeders\SeoSettingsSeeder;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
-use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
-use App\Core\Access\Entities\Role;
-use App\Modules\HR\Shared\Enums\EmployeeContractType;
-use App\Modules\HR\Shared\Enums\EmployeeStatus;
 
 class ProductionSeeder extends Seeder
 {
