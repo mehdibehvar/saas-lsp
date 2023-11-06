@@ -6,6 +6,7 @@
                   action="{{ route('marketing.campaign.shortLinksStore', $campaign->id) }}"
                   data-jsc="ajax-form" class="row">
                 @csrf
+                <input type="hidden" name="backurl" value="{{ route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'shortlinks']) }}">
 
                 <div class="col-12 ltr">
                     <div class="input-group">
@@ -33,7 +34,7 @@
                                    data-value="{{ $shortLink->short_url }}" style="min-width: auto">
                                 <i class="si-copy-r"></i>
                             </label>
-                            <label style="min-width: auto" data-tooltip="{{ ucfirst($source->value) }}">
+                            <label style="min-width: auto" data-tooltip="{{ ucfirst($shortLink->source->value) }}">
                                 <i class="icon fs-24 {{ $shortLink->source->getIconClass() }}"
                                    style="{{ $shortLink->source->getIconStyle() }}"></i>
                             </label>

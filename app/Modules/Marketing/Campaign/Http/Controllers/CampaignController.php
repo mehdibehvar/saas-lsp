@@ -85,6 +85,8 @@ class CampaignController
 
     public function delete(Campaign $campaign)
     {
+        $campaign->shortLinks()->delete();
+        $campaign->coupons()->delete();
         $campaign->delete();
 
         return JsonResponse::success('کمپین با موفقیت حذف شد.');
