@@ -335,8 +335,6 @@ class ProductRichCollector extends RichCollector
             ->whereNotNull('lms_product_items.published_at')
             ->where('lms_product_items.type', ProductItemType::Video)
             ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
-            ->whereNull('core_attachments.stream_service')
-            ->whereNull('core_attachments.stream_id')
             ->take(($demoVideosDTO->getVideoCount() ?? 5))
             ->get();
 

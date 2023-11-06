@@ -50,9 +50,8 @@ class ProductItemAttachmentService
     private function createAttachment(): Attachment
     {
         $fileData = $this->productItemAttachmentServiceDTO->getFile();
-        if ($fileData['extension'] == 'mp4') {
-            $fileData['type'] = 'main_video';
-        }
+        $fileData['type'] = $this->productItemAttachmentServiceDTO->getFileType();
+
         $attachment = Attachment::createOrUpdate($fileData, $this->productItemAttachmentServiceDTO->getTitle());
 
         $this->addAttachmentToProductItem($attachment);
@@ -65,11 +64,15 @@ class ProductItemAttachmentService
     {
         $product = $this->productItemAttachmentServiceDTO->getProductItem()->product;
 
-        if (!$product->use_streaming && !$product->stream_id && $attachment->type != AttachmentType::MAIN_VIDEO) {
+        if ((!$product->use_streaming && !$product->stream_id) || $attachment->type != AttachmentType::MAIN_VIDEO) {
             return false;
         }
 
-        $this->videoStream?->createVideo($product->stream_id,$attachment->title, Storage::url($attachment->url));
+        $response = $this->videoStream?->createVideo($product->stream_id,$attachment->title, Storage::url($attachment->url));
+
+        $attachment->stream_id = $response['response']['media_id'] ?? null;
+        $attachment->stream_service = $this->productItemAttachmentServiceDTO->getProductItem()->product->stream_service;
+        $attachment->save();
 
         return true;
     }

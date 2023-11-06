@@ -200,8 +200,8 @@
                                     </div>
                                 @endif
 
-                                @if($product->use_streaming)
-                                    <div class="col-xl-6">
+                                @if($product->use_streaming && $product->stream_id)
+                                    <div class="col-xl-12">
                                         <label>
                                             <input class="switch" type="checkbox" checked
                                                    name="use_streaming" value="true">
@@ -210,7 +210,7 @@
                                         </label>
                                     </div>
                                 @elseif($product->use_streaming && !$product->stream_id)
-                                    <div class="col-xl-6">
+                                    <div class="col-xl-12">
                                         <label>
                                             <input class="switch" type="checkbox" checked
                                                    name="use_streaming" value="false">
