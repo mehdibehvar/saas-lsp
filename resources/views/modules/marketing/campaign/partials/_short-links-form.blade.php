@@ -34,7 +34,7 @@
                                    data-value="{{ $shortLink->short_url }}" style="min-width: auto">
                                 <i class="si-copy-r"></i>
                             </label>
-                            <label style="min-width: auto" data-tooltip="{{ ucfirst($source->value) }}">
+                            <label style="min-width: auto" data-tooltip="{{ ucfirst($shortLink->source->value) }}">
                                 <i class="icon fs-24 {{ $shortLink->source->getIconClass() }}"
                                    style="{{ $shortLink->source->getIconStyle() }}"></i>
                             </label>
