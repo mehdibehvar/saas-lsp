@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\DTOs;
 
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Carbon\Carbon;
 
@@ -11,9 +12,9 @@ class CouponData
     public bool $applySeparatelyToAll = false;
     public int $minCartPrice = 0;
     public int $limitPerUser = 0;
-    public array $applicableEntities = [];
+    public CouponEntities $applicableEntities;
+    public CouponEntities $mustHaveEntities;
     public array $applicableUsers = [];
-    public array $mustHaveEntities = [];
     public ?Carbon $expiresAt = null;
     public ?int $ownerId = null;
     public ?string $ownerType = null;
@@ -28,6 +29,8 @@ class CouponData
     )
     {
         $this->label = strtolower($label);
+        $this->applicableEntities = CouponEntities::empty();
+        $this->mustHaveEntities = CouponEntities::empty();
     }
 
     public function setIsGrouped(bool $isGrouped): self
@@ -67,31 +70,16 @@ class CouponData
 
     public function setMustHaveEntities(?array $mustHaveEntities): self
     {
-        $this->mustHaveEntities = $this->separateEntities($mustHaveEntities);
+        $this->mustHaveEntities = CouponEntities::normalized($mustHaveEntities);
 
         return $this;
     }
 
     public function setApplicableEntities(?array $applicableEntities): self
     {
-        $this->applicableEntities = $this->separateEntities($applicableEntities);
+        $this->applicableEntities = CouponEntities::normalized($applicableEntities);
 
         return $this;
-    }
-
-    private function separateEntities(?array $data): array
-    {
-        if (!$data) {
-            return [];
-        }
-
-        $result = [];
-        foreach ($data as $entity) {
-            [$entityType, $entityId] = explode(',', $entity);
-            $result[$entityType][] = $entityId;
-        }
-
-        return $result;
     }
 
     public function setOwnerId(?int $ownerId): self

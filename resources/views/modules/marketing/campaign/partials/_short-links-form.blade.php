@@ -6,6 +6,7 @@
                   action="{{ route('marketing.campaign.shortLinksStore', $campaign->id) }}"
                   data-jsc="ajax-form" class="row">
                 @csrf
+                <input type="hidden" name="backurl" value="{{ route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'shortlinks']) }}">
 
                 <div class="col-12 ltr">
                     <div class="input-group">

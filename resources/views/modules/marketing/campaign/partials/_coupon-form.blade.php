@@ -9,6 +9,7 @@
                 <input type="hidden" name="expires_at" value="{{ $campaign->ends_at }}">
                 <input type="hidden" name="owner_type" value="{{ $campaign->getMorphClass() }}">
                 <input type="hidden" name="owner_id" value="{{ $campaign->id }}">
+                <input type="hidden" name="backurl" value="{{ route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'coupon']) }}">
 
                 <div class="col-lg-4 col-md-6 col-12">
                     <div class="input-group">
@@ -31,7 +32,7 @@
                 <div class="col-lg-4 col-md-6 col-12">
                     <div class="input-group">
                         <label for="capacity">کل ظرفیت</label>
-                        <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? 1 }}">
+                        <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? 1000 }}">
                     </div>
                 </div>
 
@@ -55,7 +56,13 @@
                     <div class="input-group">
                         <label for="applicable_products">فقط برای این محصولات</label>
                         <select name="applicable_entities[]" multiple id="applicable_products"
-                                class="select2"></select>
+                                class="select2">
+                            @if(isset($coupon) && !$coupon->applicable_entities->isEmpty())
+                                @foreach($coupon->applicable_entities->toSelectOptions() as $value => $title)
+                                    <option value="{{ $value }}" selected>{{ $title }}</option>
+                                @endforeach
+                            @endif
+                        </select>
                     </div>
                 </div>
 

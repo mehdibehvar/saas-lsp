@@ -34,11 +34,11 @@ class CouponPolicy extends Policy
             return AccessResponse::deny('مبلغ سبد شما کمتر از حد مجاز است.');
         }
 
-        if (!$coupon->isApplicableUser($user) || !$coupon->haveUserEntities($user)) {
+        if (!$coupon->isApplicableUser($user) || !$coupon->must_have_entities->haveUserEntities($user)) {
             return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
         }
 
-        if (!$coupon->isApplicableCartEntities($cart)) {
+        if (!$coupon->applicable_entities->isApplicableCartEntities($cart)) {
             $text = $cart->items->count() > 1 ? 'محصولات' : 'محصول';
 
             return AccessResponse::deny("این کدتخفیف برای این $text قابل استفاده نیست.");

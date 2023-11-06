@@ -4,7 +4,7 @@
       data-fn="reloadCurrentTask" data-tab="coupons">
     @csrf
 
-    <input type="hidden" name="capacity" value="1">
+    <input type="hidden" name="limit_per_user" value="1">
     @if($task->user_id)
         <input type="hidden" name="applicable_users[]" value="{{ $task->user_id }}">
     @endif
