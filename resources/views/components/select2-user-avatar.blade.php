@@ -1,6 +1,7 @@
+@php($class = $class ?? 'select2_user_avatar')
 <script>
     $(document).ready(function () {
-        $(".{{ $class ?? 'select2_user_avatar'}}").select2({
+        $(".{{ $class }}").select2({
             data: [
                     @foreach($users as $user)
                 {
@@ -22,5 +23,9 @@
                 return data.selection;
             }
         })
+        $(".{{ $class }}").each(function () {
+            $(this).val($(this).data('selected'));
+            $(this).trigger('change');
+        });
     })
 </script>

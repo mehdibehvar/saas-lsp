@@ -134,4 +134,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
+    <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
 @endsection
