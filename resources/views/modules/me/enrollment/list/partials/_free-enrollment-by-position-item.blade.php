@@ -1,5 +1,5 @@
 <div class="col-xl-4 col-sm-6">
-    <div class="card-enrollment" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
+    <div class="card-enrollment" style="--theme: {{ $product->color != "" ? $product->color : 'var(--primary)' }}">
         <div class="header">
             <div class="icon">
                 @if($product->icon_single_color != '')
