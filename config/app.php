@@ -223,4 +223,6 @@ return [
             'Gravatar' => Creativeorange\Gravatar\Facades\Gravatar::class,
         ])->toArray(),
 
+    'default_message_error' => 'متاسفانه خطایی رخ داده است.' . PHP_EOL . ' %s',
+
 ];

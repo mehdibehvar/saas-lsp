@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Sentry\Laravel\Integration;
+use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -58,18 +59,24 @@ class Handler extends ExceptionHandler
     {
         // Handle Entity Validator exceptions.
         if ($e instanceof ValidateException) {
-            if ($request->ajax()) {
+            if ($request->ajax() || $request->is('api/*')) {
                 return JsonResponse::unprocessableEntity($e->firstError());
             }
 
             return back()->withErrors($e->getErrors());
         }
 
-        if ($e instanceof ModelNotFoundException) {
-            $routePrefix = $request->route()->getPrefix();
-            if ($routePrefix && str_contains($routePrefix, 'api')) {
+        if ($request->is('api/*')) {
+            if ($e instanceof ModelNotFoundException) {
                 return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
             }
+
+            return JsonResponse::error(
+                sprintf(
+                    config('app.default_message_error', '%s'),
+                    Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
+                )
+            );
         }
 
         return parent::render($request, $e);
