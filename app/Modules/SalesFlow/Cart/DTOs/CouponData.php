@@ -70,14 +70,14 @@ class CouponData
 
     public function setMustHaveEntities(?array $mustHaveEntities): self
     {
-        $this->mustHaveEntities = CouponEntities::normalized($mustHaveEntities);
+        $this->mustHaveEntities = CouponEntities::fromArray($mustHaveEntities);
 
         return $this;
     }
 
     public function setApplicableEntities(?array $applicableEntities): self
     {
-        $this->applicableEntities = CouponEntities::normalized($applicableEntities);
+        $this->applicableEntities = CouponEntities::fromArray($applicableEntities);
 
         return $this;
     }

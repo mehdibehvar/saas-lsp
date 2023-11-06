@@ -2,21 +2,18 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities\ValueObjects;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\Shop\Entities\Product as ShopProduct;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Collection;
+use InvalidArgumentException;
 
 class CouponEntities
 {
     /* Construct name */
-    public static function normalized(?array $data): self
+    public static function fromArray(?array $data): self
     {
         if (is_null($data)) {
             return self::empty();
@@ -25,6 +22,9 @@ class CouponEntities
         $result = [];
         foreach ($data as $entity) {
             [$entityType, $entityId] = explode(',', $entity);
+            if (!in_array($entityType, self::validEntityTypes())) {
+                throw new InvalidArgumentException('پارامتر ارسال شده معتبر نمی باشد.');
+            }
             $result[$entityType][] = $entityId;
         }
 
@@ -37,62 +37,18 @@ class CouponEntities
         return new self([]);
     }
 
+    private static function validEntityTypes(): array
+    {
+        return [
+            (new LmsProduct)->getMorphClass(),
+            (new HLMSCourse)->getMorphClass(),
+            (new SurveyItem)->getMorphClass(),
+            (new ShopProduct)->getMorphClass(),
+        ];
+    }
+
     public function __construct(private array $entities)
     {
-    }
-
-    public function haveUserEntities(User $user): bool
-    {
-        if ($this->isEmpty()) {
-            return true;
-        }
-
-        foreach ($this->entities() as $table => $ids) {
-            if (!$ids) {
-                continue;
-            }
-
-            if (!in_array($table, EntitiesMap::allTableName())) {
-                continue;
-            }
-
-            if (!Enrollment::query()
-                ->where('user_id', '=', $user->id)
-                ->whereIn('entity_id', $ids)
-                ->where('entity_type', $table)
-                ->where('is_active', '=', true)
-                ->exists()) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public function isApplicableCartEntities(Cart $cart): bool
-    {
-        if ($this->isEmpty()) {
-            return true;
-        }
-
-        foreach ($this->entities() as $table => $ids) {
-            if (!$ids) {
-                continue;
-            }
-
-            if (!in_array($table, EntitiesMap::allTableName())) {
-                continue;
-            }
-
-            if (!$cart->items()
-                ->where('entity_type', '=', $table)
-                ->whereIn('entity_id', $ids)
-                ->exists()) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     public function toSelectOptions(): array
