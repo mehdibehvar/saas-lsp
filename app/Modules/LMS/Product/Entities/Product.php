@@ -22,7 +22,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
