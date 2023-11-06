@@ -19,7 +19,7 @@
                         </div>
                     @endif
                     <div class="item tab ms-auto">
-                        <span class="title">فیدبک‌ها</span>
+                        <span class="title">نظرات</span>
                     </div>
                     <div class="tab p-0 ps-2 d-flex d-xl-none">
                         <button class="btn-circle sm si-menu-r"
@@ -62,13 +62,13 @@
         let videoRatingSubmitBtn = $('.video-screen .btn-submit');
         let videoRatingCloseBtn = $('.video-screen .close')
         let videoRatingShowBtn = $('.video-screen-rating-show')
-        videoRatingShowBtn.click(function (){
+        videoRatingShowBtn.click(function () {
             videoRating.toggleClass('rating')
         });
-        videoRatingCloseBtn.click(function (){
+        videoRatingCloseBtn.click(function () {
             videoRating.removeClass('rating')
         });
-        videoRatingEmoji.click(function (){
+        videoRatingEmoji.click(function () {
             videoRatingTextarea.attr("placeholder", 'نظر خودت رو بنویس...');
             videoRatingTextarea.removeClass('d-none');
             videoRatingSubmitBtn.removeClass('d-none');
