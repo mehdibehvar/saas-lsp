@@ -40,9 +40,7 @@ class ProductItemAttachmentService
     {
         $attachment = Attachment::find($this->productItemAttachmentServiceDTO->getAttachmentId());
         $fileData = $this->productItemAttachmentServiceDTO->getFile();
-        if ($fileData['extension'] == 'mp4') {
-            $fileData['type'] = 'main_video';
-        }
+        $fileData['type'] = $this->productItemAttachmentServiceDTO->getFileType();
 
         return Attachment::createOrUpdate($fileData, $this->productItemAttachmentServiceDTO->getTitle(), $attachment);
     }
