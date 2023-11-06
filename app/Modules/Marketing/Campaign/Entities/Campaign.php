@@ -57,6 +57,11 @@ class Campaign extends Model
         return $this;
     }
 
+    public function isActive(): bool
+    {
+        return $this->is_active && now()->between($this->starts_at, $this->ends_at);
+    }
+
     public function coupons(): MorphMany
     {
         return $this->morphMany(Coupon::class, 'owner');

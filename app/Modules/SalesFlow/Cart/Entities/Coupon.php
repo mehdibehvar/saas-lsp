@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -46,6 +47,7 @@ use Illuminate\Support\Str;
  * @property Carbon $updated_at
  *
  * @property User $creator
+ * @property Model $ownerEntity
  * @property HasMany $carts
  * @property HasMany $items
  */
@@ -143,5 +145,10 @@ class Coupon extends Model
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class, 'coupon_id');
+    }
+
+    public function ownerEntity(): MorphTo
+    {
+        return $this->morphTo('owner');
     }
 }

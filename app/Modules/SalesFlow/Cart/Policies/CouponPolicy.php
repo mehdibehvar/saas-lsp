@@ -3,8 +3,11 @@
 namespace App\Modules\SalesFlow\Cart\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Enums\PlatformType;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 
@@ -42,6 +45,21 @@ class CouponPolicy extends Policy
             $text = $cart->items->count() > 1 ? 'محصولات' : 'محصول';
 
             return AccessResponse::deny("این کدتخفیف برای این $text قابل استفاده نیست.");
+        }
+
+        if (!is_null($coupon->ownerEntity) && $coupon->ownerEntity instanceof Campaign) {
+            $marketingModuleIsActive = (bool) Platform::query()
+                ->where('type', '=', PlatformType::Module)
+                ->where('slug', '=', 'marketing')
+                ->pluck('is_active')
+                ->first();
+            if (!$marketingModuleIsActive) {
+                return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
+            }
+
+            if (!$coupon->ownerEntity->isActive()) {
+                return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
+            }
         }
 
         return AccessResponse::allow();
