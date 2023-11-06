@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Services;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\RichCollector;

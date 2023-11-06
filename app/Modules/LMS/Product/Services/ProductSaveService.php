@@ -3,9 +3,7 @@
 namespace App\Modules\LMS\Product\Services;
 
 use App\Core\General\Services\VideoStream\VideoStream;
-use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductSlug;
