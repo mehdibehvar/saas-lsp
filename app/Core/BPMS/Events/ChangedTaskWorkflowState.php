@@ -21,7 +21,7 @@ class ChangedTaskWorkflowState extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return 'ورود به مرحله فرایند کار';
+        return 'تغییر مرحله فرایند تسک CRM';
     }
 
     public static function entityVarName(): string

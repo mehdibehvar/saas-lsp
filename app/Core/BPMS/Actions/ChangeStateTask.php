@@ -22,7 +22,6 @@ class ChangeStateTask implements Action
         /* @var ?Task $task */
         $task = Task::query()
             ->where('workflow_id', '=', $actionEntity->workflow_id)
-            ->where('state_id', '=', $actionEntity->id)
             ->where('user_id', '=', $event->user->id)
             ->where('entity_type', '=', $eventEntity?->getMorphClass())
             ->where('entity_type', '=', $eventEntity?->getKey())
@@ -30,9 +29,11 @@ class ChangeStateTask implements Action
         if (!$task) {
             return;
         }
+
+        $task->state_id = $actionEntity->id;
         $task->current_state_position = $actionEntity->position;
         $task->save();
 
-        event(new ChangedTaskWorkflowState($task, $actionEntity, $event->user));
+        event(new ChangedTaskWorkflowState($task, $actionEntity->workflow, $actionEntity, $event->user));
     }
 }
