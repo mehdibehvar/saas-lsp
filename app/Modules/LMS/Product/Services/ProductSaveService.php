@@ -76,7 +76,7 @@ class ProductSaveService
         $data['stream_service'] = $product->stream_service;
         $data['stream_id'] = $product->stream_id;
 
-        if($product->use_streaming && !$product->stream_id){
+        if($this->videoStream && $product->use_streaming && !$product->stream_id){
             $createdChannel = $this->videoStream->createChannel($data['title']);
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
         }
