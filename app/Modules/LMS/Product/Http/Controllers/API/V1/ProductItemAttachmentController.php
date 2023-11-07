@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Modules\LMS\Product\DTOs\ProductItemAttachmentServiceDTO;
+use App\Modules\LMS\Product\Http\Resources\AttachmentResourceCollection;
 use App\Modules\LMS\Product\Services\ProductItemAttachmentService;
 use Exception;
 use Illuminate\Http\Request;
@@ -33,9 +34,9 @@ class ProductItemAttachmentController extends Controller
      */
     public function list(Request $request, ProductItem $productItem)
     {
-        $attachments = $productItem->attachments()->get()->toArray();
+        $attachments = $productItem->attachments()->get();
 
-        return JsonResponse::success('', $attachments);
+        return JsonResponse::success('', AttachmentResourceCollection::collection($attachments));
     }
 
     /**
