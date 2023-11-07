@@ -24,7 +24,7 @@ class ProductSaveService
     {
         $this->videoStreamServiceProviderSetting = (
             !config('services.video_streaming.api_key')
-            || config('services.video_streaming.provider')
+            || !config('services.video_streaming.provider')
         ) ? null : config('services.video_streaming.provider');
 
         try {
