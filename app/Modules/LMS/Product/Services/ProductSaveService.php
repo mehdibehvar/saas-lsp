@@ -22,12 +22,19 @@ class ProductSaveService
 
     public function __construct(private ProductDTO $productDTO, private User $creator)
     {
-        $this->videoStreamServiceProviderSetting = !config('services.video_streaming.api_key') ? null : config('services.video_streaming.provider');
+        $this->videoStreamServiceProviderSetting = (
+            !config('services.video_streaming.api_key')
+            || config('services.video_streaming.provider')
+        ) ? null : config('services.video_streaming.provider');
+
         try {
-            $this->videoStream = new VideoStream();
+            if($this->videoStreamServiceProviderSetting){
+                $this->videoStream = new VideoStream();
+            }else{
+                $this->videoStream = null;
+            }
         } catch (Exception $exception) {
             Log::warning($exception->getMessage());
-            $this->videoStream = null;
         }
     }
 
@@ -43,7 +50,7 @@ class ProductSaveService
     private function createProduct(): Product
     {
         $data = $this->prepareData();
-        $data['stream_service'] = ProductStreamService::OriginalVideo->value;
+
         if ($this->videoStream && $data['use_streaming']) {
             $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
