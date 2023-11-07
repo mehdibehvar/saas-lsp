@@ -1,16 +1,17 @@
 .progress {
     position: relative;
-    height: 16px;
-    border-radius: 8px;
+    --h: 16px;
+    height: var(--h);
+    border-radius: calc(var(--h) / 2);
     background: var(--secondary-15);
     color: white;
     display: block;
     width: 100%;
-    overflow: hidden;
     --bg: var(--primary);
 
-    > * {
-        border-radius: 0 8px 8px 0;
+    > *:not(.tooltip) {
+        width: var(--w);
+        border-radius: calc(var(--h) / 2);
         position: absolute;
         left: 0;
         top: 0;
@@ -28,11 +29,9 @@
     }
 
     &.xl {
-        height: 34px;
-        border-radius: 17px;
+        --h: 34px;
 
         > * {
-            border-radius: 0 17px 17px 0;
             font-size: 14px;
             line-height: 14px;
             font-weight: 700;
@@ -41,11 +40,9 @@
     }
 
     &.lg {
-        height: 24px;
-        border-radius: 12px;
+        --h: 24px;
 
         > * {
-            border-radius: 0 12px 12px 0;
             font-size: 14px;
             line-height: 14px;
             font-weight: 700;
@@ -54,11 +51,9 @@
     }
 
     &.sm {
-        height: 8px;
-        border-radius: 4px;
+        --h: 8px;
 
         > * {
-            border-radius: 0 4px 4px 0;
             font-size: 8px;
             line-height: 8px;
             font-weight: 500;
@@ -66,14 +61,45 @@
     }
 
     &.xs {
-        height: 4px;
-        border-radius: 2px;
+        --h: 4px;
 
         > * {
-            border-radius: 0 2px 2px 0;
             font-size: 4px;
             line-height: 4px;
             font-weight: 500;
+        }
+    }
+
+    .tooltip{
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        color: white;
+        padding: 4px 7px 1px;
+        position: absolute;
+        bottom: calc(var(--h) / 2 + 4px);
+        width: 36px;
+        left: calc(var(--w) - 18px);
+        text-align: center;
+        z-index: 1;
+        &:before, &:after{
+            position: absolute;
+            content: '';
+            z-index: -1;
+        }
+        &:before{
+            inset: 0;
+            background: var(--bg);
+            border-radius: 4px;
+        }
+        &:after{
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 4px 4px 0 4px;
+            border-color: var(--bg) transparent transparent transparent;
+            bottom: -4px;
+            left: calc(50% - 4px);
         }
     }
 
@@ -115,6 +141,7 @@
             width: 32px;
         }
     }
+
 }
 
 .workflow-states {
