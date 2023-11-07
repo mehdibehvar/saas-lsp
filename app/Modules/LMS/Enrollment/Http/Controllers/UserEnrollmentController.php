@@ -241,6 +241,18 @@ class UserEnrollmentController
             return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
         }
 
+        $productPublishedChaptersCount = $product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->count();
+
+        if($productPublishedChaptersCount == 1){
+            return JsonResponse::success('ثبت نام انجام شد', [
+                'backUrl' => route('course.start', $product->slug)
+            ]);
+        }
+
         return JsonResponse::success('ثبت نام انجام شد', [
             'backUrl' => route('course.chapters', $product->slug)
         ]);
