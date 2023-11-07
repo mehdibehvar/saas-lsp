@@ -192,11 +192,12 @@ class WorkflowScreenController
             ->latest()
             ->get();
 
+        $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.followup-modal._index',
             compact('task', 'workflow', 'nextTask',
                 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
-                'notices', 'currentTab', 'enrollments')
+                'notices', 'currentTab', 'enrollments', 'userHaveMinAccessSupervisor')
         );
 
         return JsonResponse::success('', compact('html'));

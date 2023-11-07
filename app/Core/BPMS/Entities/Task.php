@@ -8,10 +8,12 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -230,5 +232,10 @@ class Task extends Model
     public function failureReason(): BelongsTo
     {
         return $this->belongsTo(FailureReason::class, 'failure_reason_id');
+    }
+
+    public function coupons(): MorphMany
+    {
+        return $this->morphMany(Coupon::class, 'owner');
     }
 }

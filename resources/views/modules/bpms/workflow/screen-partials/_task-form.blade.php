@@ -113,7 +113,11 @@
         @relativeInclude('variable-inputs.'.$variable->type->value)
     @endforeach
 
-    <div class="col-12 me-auto d-flex">
+    <div class="col-12 me-auto d-flex align-items-center">
+        @if(isset($task) && isset($userHaveMinAccessSupervisor) && $userHaveMinAccessSupervisor)
+            <span data-jsc="modal#action-modal" class="text-danger cursor-pointer fs-14"
+                  data-modal='{"action":"{{ route('bpms.workflow.task.delete', $task->id) }}","method":"delete","backurl":"{{ route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف</span>
+        @endif
         <button type="submit" class="btn-primary px-5 me-auto">
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
