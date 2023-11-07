@@ -20,4 +20,13 @@ enum ProductStreamService: int
             self::Arvan => 'ابر آروان',
         };
     }
+
+    public static function nameToPersian(string $name): string
+    {
+        return match (strtolower($name)) {
+            strtolower(self::OriginalVideo->name) => 'ویدیو خام در هاست دانلود',
+            strtolower(self::Kavimo->name) => 'کاویمو',
+            strtolower(self::Arvan->name) => 'ابر آروان',
+        };
+    }
 }

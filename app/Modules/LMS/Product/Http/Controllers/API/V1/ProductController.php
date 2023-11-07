@@ -9,28 +9,23 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\Enums\ProductType;
-use App\Modules\LMS\Product\Events\ProductCreated;
-use App\Modules\LMS\Product\Events\ProductUpdated;
-use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductRichCollector;
+use App\Modules\LMS\Product\Services\ProductSaveService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
@@ -370,15 +365,11 @@ class ProductController extends Controller
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
         }
 
+        $productSaveService = new ProductSaveService($productInfo, UserService::user());
         try {
-            return DB::transaction(function () use ($productInfo, $request) {
-                if (!$request->has('product_id')) {
-                    $product = Product::new($productInfo);
-                    event(new ProductCreated($product, UserService::user()));
-                } else {
-                    $product = $this->updateProduct($request, $productInfo);
-                    event(new ProductUpdated($product, UserService::user()));
-                }
+            return DB::transaction(function () use ($productInfo, $request, $productSaveService) {
+                $product = $productSaveService->save();
+
                 $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });
@@ -519,48 +510,5 @@ class ProductController extends Controller
         $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
         return JsonResponse::success('', $paginator->toArray());
-    }
-
-    private function updateProduct(Request $request, UpdateProductDTO $productInfo)
-    {
-        $product = Product::find($request->get('product_id'));
-        if (!$product) {
-            throw ProductApplicationException::couldNotFindProduct();
-        }
-
-        $existProduct = Product::where('id', '!=', $product->id)->where('slug', $productInfo->getSlug())->first();
-        if ($existProduct) {
-            throw ProductApplicationException::theProductSlugMustBeUnique();
-        }
-
-        $product->update([
-            'type' => ProductType::from($productInfo->getProductType()),
-            'title' => $productInfo->getTitle(),
-            'slug' => $productInfo->getSlug(),
-            'age_range' => $productInfo->getAgeRange(),
-            'support_type' => $productInfo->getSupportType(),
-            'supertype' => $productInfo->getSupertype(),
-            'starts_at' => $productInfo->getStartsAt(),
-            'category_id' => $productInfo->getCategoryId(),
-            'pre_reqs' => $productInfo->getPreReqs(),
-            'tags' => $productInfo->getTags(),
-            'gift_products' => $productInfo->getGiftProducts(),
-            'estimated_time' => $productInfo->getEstimatedTime(),
-            'price' => $productInfo->getPrice(),
-            'status' => ProductStatus::from($productInfo->getStatus()),
-            'is_on_sale' => $productInfo->getIsOnSale(),
-            'interviewer_ids' => $productInfo->getInterviewerIds(),
-            'teachers' => $productInfo->getTeachers(),
-            'free_access' => $productInfo->getFreeAccess(),
-            'stream_service' => $productInfo->getStreamService(),
-            'stream_id' => $productInfo->getStreamId(),
-            'is_downloadable' => $productInfo->getIsDownloadable(),
-            'required_interview' => $productInfo->getIsRequiredInterview(),
-            'sale_days' => $productInfo->getSaleDays(),
-            'cycle_days' => $productInfo->getCycleDays(),
-            'persona_ids' => $productInfo->getPersonaIds(),
-            'community_id' => $productInfo->getCommunityId(),
-        ]);
-        return $product;
     }
 }

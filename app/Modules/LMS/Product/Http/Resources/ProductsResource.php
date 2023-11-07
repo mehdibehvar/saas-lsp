@@ -38,7 +38,7 @@ class ProductsResource extends JsonResource
             'persona_ids' => $this->persona_ids,
             'free_access' => $this->free_access,
             'required_interview' => $this->required_interview,
-            'is_downloadable' => $this->is_downloadable,
+            'use_streaming' => $this->use_streaming,
             'sale_days' => $this->sale_days,
             'cycle_days' => $this->cycle_days,
             'meta' => $this->meta,

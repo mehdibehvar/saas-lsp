@@ -7,7 +7,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
-class UpdateProductDTO
+class ProductDTO
 {
     private ?int $productId;
     private int $productType;

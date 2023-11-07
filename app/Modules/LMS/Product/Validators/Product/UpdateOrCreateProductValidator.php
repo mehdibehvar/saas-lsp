@@ -9,7 +9,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductCycleDays;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use Carbon\Carbon;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
@@ -19,6 +19,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
     public function rules(): array
     {
         return [
+            'product_id' => 'nullable|numeric|exists:lms_products,id',
             'type' => 'required|numeric',
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
@@ -31,7 +32,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'categories' => 'required|numeric',
             'pre_reqs' => 'nullable',
             'gift_products' => 'nullable',
-            'tags' => 'required|array',
+//            'tags' => 'required|array',
             'estimated_time' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
             'status' => 'required|numeric',
@@ -42,7 +43,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'interviewer_ids' => 'nullable|array',
             'stream_service' => 'nullable|string',
             'stream_id' => 'required_if:stream_service,' . ProductStreamService::Kavimo->value . '',
-            'is_downloadable' => 'nullable|in:on',
+//            'use_streaming' => 'nullable|in:on',
             'required_interview' => 'nullable|in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|numeric',
@@ -90,8 +91,8 @@ class UpdateOrCreateProductValidator extends EntityValidator
         return false;
     }
 
-    public function asDTO(): UpdateProductDTO
+    public function asDTO(): ProductDTO
     {
-        return UpdateProductDTO::fromRequest($this->all());
+        return ProductDTO::fromRequest($this->all());
     }
 }

@@ -20,7 +20,6 @@ use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Http\Controllers\Product\Question;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -115,6 +114,7 @@ class ProductController extends Controller
         $estimatedTime = ProductEstimatedTime::persianList();
         $isEdit = str_contains($request->getUri(), 'edit');
         $personas = Persona::all();
+        $settingStreamService = config('services.video_streaming.provider');
 
         $product->load('terms');
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
@@ -133,7 +133,15 @@ class ProductController extends Controller
 
         $communites = Community::all();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers', 'communites'));
+        return WebResponse::view(
+            'modules.lms.product.form-add-edit',
+            compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange',
+                'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags',
+                'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime',
+                'isEdit', 'productCategories', 'productTags', 'personas',
+                'interviewers', 'teachers', 'communites', 'settingStreamService'
+            )
+        );
     }
 
     public function importChapters(Request $request, Product $product)
