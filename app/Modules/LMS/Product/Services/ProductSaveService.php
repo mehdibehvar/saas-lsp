@@ -44,8 +44,7 @@ class ProductSaveService
     {
         $data = $this->prepareData();
         $data['stream_service'] = ProductStreamService::OriginalVideo->value;
-        if ($this->videoStream) {
-            $data['use_streaming'] = true;
+        if ($this->videoStream && $data['use_streaming']) {
             $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
 
@@ -69,7 +68,6 @@ class ProductSaveService
         $product = Product::query()->find($this->productDTO->getProductId());
         $data['stream_service'] = $product->stream_service;
         $data['stream_id'] = $product->stream_id;
-        $data['use_streaming'] = $product->use_streaming;
 
         if($product->use_streaming && !$product->stream_id){
             $createdChannel = $this->videoStream->createChannel($data['title']);
@@ -119,7 +117,7 @@ class ProductSaveService
             'cycle_days' => $this->productDTO->getCycleDays(),
             'persona_ids' => $this->productDTO->getPersonaIds(),
             'community_id' => $this->productDTO->getCommunityId(),
-            'use_streaming' => false,
+            'use_streaming' => $this->productDTO->getUseStreaming(),
         ];
     }
 }

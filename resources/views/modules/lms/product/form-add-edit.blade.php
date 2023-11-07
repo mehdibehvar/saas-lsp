@@ -186,10 +186,10 @@
                                            محل آپلود ویدیوها: سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }}
                                         </label>
                                     </div>
-                                @elseif(!$product->id && !config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
+                                @elseif(!$product->id && !config('services.video_streaming.api_key') && !config('services.video_streaming.provider'))
                                     <div class="col-xl-6">
                                         <label>
-                                            <input class="switch" type="checkbox" checked
+                                            <input class="switch" type="checkbox"
                                                    name="use_streaming" value="false">
                                             هاست دانلود معمولی (با امکان دانلود)
                                         </label>
@@ -209,9 +209,36 @@
                                     <div class="col-xl-12">
                                         <label>
                                             <input class="switch" type="checkbox" checked
-                                                   name="use_streaming" value="false">
+                                                   name="use_streaming" value="true">
                                             <i class="si-cross-circle-r"></i>
                                             فولدر دوره در {{  \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))  }} ایجاد نشده است. برای ایجاد آن لطفا فرم دوره را مجدد ذخیره کنید.
+                                        </label>
+                                    </div>
+
+                                @elseif(($product->id && !$product->use_streaming && $product->stream_id))
+                                    <div class="col-xl-12">
+                                        <label>
+                                            <input class="switch" type="checkbox"
+                                                   name="use_streaming">
+                                            <i class="si-checkbox-circle-r"></i>
+                                            آیدی فلودر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }} {{ $product->stream_id }} می باشد.
+                                        </label>
+                                    </div>
+                                @elseif(!$product->use_streaming && !$product->stream_id  && !config('services.video_streaming.provider'))
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox"
+                                                   name="use_streaming" value="false">
+                                            هاست دانلود معمولی (با امکان دانلود)
+                                        </label>
+                                    </div>
+
+                                @elseif(!$product->use_streaming && !$product->stream_id  && config('services.video_streaming.provider'))
+                                    <div class="col-xl-6">
+                                        <label>
+                                            <input class="switch" type="checkbox" checked
+                                                   name="use_streaming">
+                                            هاست دانلود معمولی (با امکان دانلود)
                                         </label>
                                     </div>
                                 @endif
