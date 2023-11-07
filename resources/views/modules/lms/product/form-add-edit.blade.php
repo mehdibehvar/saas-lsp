@@ -177,8 +177,7 @@
                                         </select>
                                     </div>
                                 </div>
-
-                                @if(!$product->id && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
+                                 @if(!$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
                                     <div class="col-xl-6">
                                         <label>
                                             <input class="switch" type="checkbox" checked
