@@ -84,6 +84,7 @@ class WorkflowScreenController
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')
+            ->orderByDesc('next_followup_date')
             ->limit(1500)
             ->get();
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
