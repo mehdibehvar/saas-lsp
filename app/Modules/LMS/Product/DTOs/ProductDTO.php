@@ -33,7 +33,7 @@ class ProductDTO
     private ?array $freeAccess;
     private ?int $streamService;
     private ?string $streamId;
-    private bool $isDownloadable;
+    private bool $useStreaming;
     private bool $requiredInterview;
     private int $saleDays;
     private int $cycleDays;
@@ -66,7 +66,7 @@ class ProductDTO
         $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
         $updateProduct->streamId = $data['stream_id'] ?? null;
-        $updateProduct->isDownloadable = $data['is_downloadable'] ?? 0;
+        $updateProduct->useStreaming = $data['use_streaming'] ?? false;
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
@@ -210,9 +210,9 @@ class ProductDTO
         return $this->streamId;
     }
 
-    public function getIsDownloadable(): bool
+    public function getUseStreaming(): bool
     {
-        return $this->isDownloadable;
+        return $this->useStreaming;
     }
 
     public function getIsRequiredInterview(): bool

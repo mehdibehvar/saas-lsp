@@ -17,13 +17,23 @@ use Illuminate\Support\Facades\Storage;
 class ProductItemAttachmentService
 {
     private ?VideoStream $videoStream;
+    private ?string $videoStreamServiceProviderSetting;
+
     public function __construct(private ProductItemAttachmentServiceDTO $productItemAttachmentServiceDTO)
     {
+        $this->videoStreamServiceProviderSetting = (
+            !config('services.video_streaming.api_key')
+            || !config('services.video_streaming.provider')
+        ) ? null : config('services.video_streaming.provider');
+
         try {
-            $this->videoStream = new VideoStream();
+            if($this->videoStreamServiceProviderSetting) {
+                $this->videoStream = new VideoStream();
+            }else{
+                $this->videoStream = null;
+            }
         } catch (Exception $exception) {
             Log::warning($exception->getMessage());
-            $this->videoStream = null;
         }
     }
 
