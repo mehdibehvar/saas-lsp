@@ -14,7 +14,7 @@ class ChangedTaskWorkflowState extends BaseBusinessEvent
         public Task $task,
         public Workflow $workflow,
         public WorkflowState $state,
-        public User $user
+        public ?User $user
     )
     {
     }

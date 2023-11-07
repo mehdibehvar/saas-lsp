@@ -3,7 +3,8 @@
         <div class="header d-block py-3">
             <div class="row">
                 <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
-                    <i class="icon si-clipboard-text-r"></i>
+                    <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
+                         style="border-radius: 7px;" src="{{ $task->owner->avatar_url ?? asset('img/7l-robot-light.png') }}">
                     <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span

@@ -20,6 +20,7 @@ class RegisterUtmLogs
      * product enrollment
      * course enrollment
      * create comment
+     * create task
      * ---------------------
      * Entity types:
      * users
@@ -38,10 +39,11 @@ class RegisterUtmLogs
         if (empty($utm) || !isset($utm['campaign'])) {
             return;
         }
+        $actor = BusinessEventUtil::getActor($event);
         $entity = BusinessEventUtil::getEntity($event);
         $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
         $utmData = (new UtmLogData($entity, $utm['campaign']))
-            ->setUserId($event->user?->id)
+            ->setUserId($actor?->id)
             ->setSource($utm['source'] ?? null)
             ->setMedium($utm['medium'] ?? null)
             // TODO: More detailed information about the device is needed.

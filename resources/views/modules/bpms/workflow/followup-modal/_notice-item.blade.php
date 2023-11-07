@@ -10,11 +10,11 @@
                 <div class="header gap-2">
                     <div class="workflow-states without-icon sm fs-12">
                         <span
-                            style="font-size: 11px;--theme: var(--primary-20);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
-                            {{ $notice->task->getEntityTitle() }}
+                            style="font-size: 10px;--theme: var(--primary-10);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
+                            {{ $notice->task->workflow->name_fa }}
                         </span>
                         <span
-                            style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:9px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
+                            style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:10px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
                             {{ $notice->currentState->name_fa }}
                         </span>
                     </div>

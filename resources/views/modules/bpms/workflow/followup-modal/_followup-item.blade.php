@@ -13,10 +13,10 @@
                     </span>
                 <div class="header gap-2">
                     <div class="workflow-states without-icon sm fs-12">
-                        <span style="font-size: 11px;--theme: var(--primary-20);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
-                            {{ $followup->task->getEntityTitle() }}
+                        <span style="font-size: 10px;--theme: var(--primary-10);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
+                            {{ $followup->task->workflow->name_fa }}
                         </span>
-                            <span style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:9px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
+                            <span style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:10px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
                             {{ $followup->currentState->name_fa }}
                         </span>
                     </div>
@@ -25,11 +25,11 @@
             <div
                 class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>
             <div class="list-col lg">
+                <p class="subtitle text-secondary-70">{{ $followup->task->getEntityTitle() }}</p>
                 <p class="subtitle">{!! $followup->description() !!}</p>
                 @if($followup->type->isTaskChanges())
-                    <span class="cursor-pointer d-flex align-items-center text-primary-70" data-jsc="footer.change-log">
-                        <i class="si-info ms-2"></i>
-                        <span>مشاهده جزییات</span>
+                    <span class="cursor-pointer d-flex align-items-center text-primary-90 subtitle" data-jsc="footer.change-log">
+                        <span>بیشتر ...</span>
                     </span>
                 @endif
             </div>
