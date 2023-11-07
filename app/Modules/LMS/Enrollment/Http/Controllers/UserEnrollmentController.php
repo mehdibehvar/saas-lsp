@@ -52,9 +52,14 @@ class UserEnrollmentController
         }
 
         $employeeCurrentPositionsName = $employee->allPositions()->pluck('name_en')->toArray();
+
         $freeProductsForCurrentUser = Product::query()
             ->where('is_on_sale', 1)
-            ->whereJsonContains('free_access', $employeeCurrentPositionsName)
+            ->where(function (Builder $query) use ($employeeCurrentPositionsName) {
+                foreach ($employeeCurrentPositionsName as $name) {
+                    $query->orWhereJsonContains('free_access', $name);
+                }
+            })
             ->where(function (Builder $query) {
                 $enrollmentProductsIds = Enrollment::query()
                     ->where('user_id', UserService::userId())

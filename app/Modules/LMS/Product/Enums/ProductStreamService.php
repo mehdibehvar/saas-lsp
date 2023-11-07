@@ -29,4 +29,13 @@ enum ProductStreamService: int
             strtolower(self::Arvan->name) => 'ابر آروان',
         };
     }
+
+    public static function nameToValue(string $name): string
+    {
+        return match (strtolower($name)) {
+            strtolower(self::OriginalVideo->name) => self::OriginalVideo->value,
+            strtolower(self::Kavimo->name) => self::Kavimo->value,
+            strtolower(self::Arvan->name) => self::Arvan->value,
+        };
+    }
 }
