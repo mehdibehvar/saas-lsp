@@ -34,14 +34,19 @@ class SearchService
                 ->query($query, $relatedEntity);
         }
 
-        if (!empty($params->type())) {
+        if (!is_null($params->type())) {
             $query = $this->factory->createHandler(HandlerMap::OnlyWorkflowTypeTasks)
                 ->query($query, $params->currentUser());
         }
 
-        if (!empty($params->failureReason())) {
+        if (!is_null($params->failureReason())) {
             $query = $this->factory->createHandler(HandlerMap::OnlyFailureReasonTasks)
                 ->query($query, $params->failureReason());
+        }
+
+        if (!is_null($params->owner())) {
+            $query = $this->factory->createHandler(HandlerMap::Owner)
+                ->query($query, $params->owner());
         }
 
         return $query;

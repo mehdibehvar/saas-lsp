@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -15,6 +16,7 @@ use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -68,7 +70,8 @@ class WorkflowScreenController
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
             ->setFromDate($validator->get('from_date'))
             ->setToDate($validator->get('to_date'))
-            ->setFailureReason($validator->get('failureReason'));
+            ->setFailureReason($validator->get('failureReason'))
+            ->setOwner($validator->get('owner'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -97,7 +100,9 @@ class WorkflowScreenController
                     'totalTasks' => $tasks->count(),
                     'currentUser' => $params->currentUser(),
                     'dateRangeParam' => $params->dateRangeParam(),
-                    'relatedEntity' => $params->relatedEntity()
+                    'relatedEntity' => $params->relatedEntity(),
+                    'userHaveMinAccessSupervisor' => has_min_access(RoleLevel::Supervisor, 'bpms'),
+                    'owner' => $request->filled('owner') ? User::query()->find($request->get('owner')) : null,
                 ]
             )
         );
