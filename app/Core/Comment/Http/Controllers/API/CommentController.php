@@ -13,6 +13,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class CommentController extends Controller
 {
@@ -42,10 +43,7 @@ class CommentController extends Controller
         if ($createCommentValidator->hasErrors() or $createCommentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
-        $author = null;
-        if ($request->has('user_code') and !is_null($request->get('user_code'))) {
-            $author = User::findByCode($request->has('user_code'));
-        }
+        $author = UserService::user();
 
         try {
             $comment = Comment::create([
@@ -60,7 +58,7 @@ class CommentController extends Controller
                 'parent_id' => $createCommentValidator->get('parent_id'),
             ]);
 
-            event(new CommentCreated($comment, UserService::user()));
+            event(new CommentCreated($comment, $author));
             event(new RateIsGiven($comment));
         } catch (\Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
