@@ -10,7 +10,7 @@ class CommentCreated extends BaseBusinessEvent
 {
     use CommentCustomVariables;
 
-    public function __construct(public Comment $comment, public User $user)
+    public function __construct(public Comment $comment, public ?User $user)
     {
     }
 
