@@ -194,7 +194,7 @@
                                             <input class="switch" type="checkbox" checked
                                                    name="use_streaming" value="true">
                                             <i class="si-checkbox-circle-r"></i>
-                                            آیدی فلودر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
+                                            آیدی فولدر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
                                         </label>
                                     </div>
                                 @elseif($product->use_streaming && !$product->stream_id)
@@ -213,7 +213,7 @@
                                             <input class="switch" type="checkbox"
                                                    name="use_streaming">
                                             <i class="si-checkbox-circle-r"></i>
-                                            آیدی فلودر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
+                                            آیدی فولدر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
                                         </label>
                                     </div>
                                 @endif
