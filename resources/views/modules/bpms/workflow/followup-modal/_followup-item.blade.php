@@ -11,7 +11,16 @@
                             <span> ({{ $followup->payload['channels'][0] }})</span>
                         @endisset
                     </span>
-                <small class="subtitle">{{ $followup->task->getEntityTitle() }}</small>
+                <div class="header gap-2">
+                    <div class="workflow-states without-icon sm fs-12">
+                        <span style="font-size: 11px;--theme: var(--primary-20);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
+                            {{ $followup->task->getEntityTitle() }}
+                        </span>
+                            <span style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:9px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
+                            {{ $followup->currentState->name_fa }}
+                        </span>
+                    </div>
+                </div>
             </div>
             <div
                 class="separator {{ $followup->type->isNotice() && $followup->channel ? $followup->channel->toIcon() : $followup->type->toClass() }}"></div>

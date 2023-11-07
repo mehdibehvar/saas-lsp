@@ -35,7 +35,7 @@
             @if($taskFollowups->count() > 0)
                 @foreach($taskFollowups as $followup)
                     @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
-                        @relativeInclude('_followup-enrollment-item')
+                        @relativeInclude('_followup-enrollment-item', ['enrollment' => $followup])
                     @else
                         @relativeInclude('_followup-item')
                     @endif
@@ -46,7 +46,7 @@
 
             @foreach($otherFollowups as $followup)
                 @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
-                    @relativeInclude('_followup-enrollment-item', ['notRelatedToTheTask' => true])
+                    @relativeInclude('_followup-enrollment-item', ['enrollment' => $followup, 'notRelatedToTheTask' => true])
                 @else
                     @relativeInclude('_followup-item', ['notRelatedToTheTask' => true])
                 @endif

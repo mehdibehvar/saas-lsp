@@ -118,7 +118,7 @@ class WorkflowScreenController
             ->first();
 
         $followups = Followup::query()
-            ->with(['task', 'task.entity', 'task.user', 'task.owner', 'creator'])
+            ->with(['task', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
@@ -163,7 +163,7 @@ class WorkflowScreenController
         $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
 
         $notices = Followup::query()
-            ->with('task', 'task.entity', 'task.user', 'task.owner')
+            ->with(['task', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
