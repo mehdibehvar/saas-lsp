@@ -477,7 +477,7 @@ class ProductEditorController extends Controller
         }
 
 
-        $items = $items->each(function ($item) use ($justPublished, $with) {
+        $items = $items->each(function ($item) use ($justPublished, $with, $product) {
             if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
                 $items = $item->items()->with($with)->orderBy('order');
                 if ($justPublished) {
@@ -486,9 +486,10 @@ class ProductEditorController extends Controller
                     $items = $items->get();
                 }
 
-                $item->items = $items->each(function ($item) use ($with) {
+                $item->items = $items->each(function ($item) use ($with, $product) {
                     $item->chapter_url = $item->chapter_url;
                     $item->item_url = $item->item_url;
+                    $item->watch_item_link = route('course.item', [$product->slug, $item->parent_id, $item->id]);
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
                     if (!empty($with) and !is_null($with)) {
                         $attachments = $item->attachments;
