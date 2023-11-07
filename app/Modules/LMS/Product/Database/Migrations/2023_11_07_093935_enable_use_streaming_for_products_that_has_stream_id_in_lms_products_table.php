@@ -17,6 +17,7 @@ return new class extends Migration
             \App\Modules\LMS\Product\Entities\Product::query()
                 ->where('use_streaming', 0)
                 ->whereNotNull('stream_id')
+                ->whereNotNull('stream_service')
                 ->update([
                     'use_streaming' => 1,
                 ]);
