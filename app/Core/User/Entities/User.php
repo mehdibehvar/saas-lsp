@@ -542,6 +542,23 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $avatar;
     }*/
 
+    public function getAvatarUrlAttribute()
+    {
+        $hasAvatar = is_valid_url($this->attributes['avatar_url']);
+        $hasEmail = is_valid_email($this->attributes['email']);
+
+        if (!$hasAvatar and !$hasEmail) {
+            return asset('img/gravatar.jpeg');
+        }
+
+        return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);
+    }
+
+    public function getAvatarLgUrlAttribute()
+    {
+        return str_replace('s=80', 's=580', $this->getAvatarUrlAttribute());
+    }
+
     public function setOtpAttribute(int $otp): void
     {
         $this->addMeta('otp', $otp);

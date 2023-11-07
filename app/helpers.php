@@ -145,16 +145,23 @@ if (!function_exists('has_access')) {
 }
 
 if (!function_exists('is_valid_email')) {
-    function is_valid_email(string $email): bool
+    function is_valid_email(string $email = null): bool
     {
-        return filter_var($email, FILTER_VALIDATE_EMAIL);
+        return !empty($email) and filter_var($email, FILTER_VALIDATE_EMAIL);
     }
 }
 
 if (!function_exists('is_valid_mobile')) {
-    function is_valid_mobile(string $mobile): bool
+    function is_valid_mobile(string $mobile = null): bool
     {
-        return preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
+        return !empty($mobile) and preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
+    }
+}
+
+if (!function_exists('is_valid_url')) {
+    function is_valid_url(string $url = null): bool
+    {
+        return !empty($url) and filter_var($url, FILTER_VALIDATE_URL);
     }
 }
 
