@@ -614,6 +614,15 @@
                 display: none;
             }
 
+            .dropdown{
+                .menu{
+                    position: fixed;
+                    right: inherit;
+                    left: inherit;
+                    top: inherit;
+                }
+            }
+
             .info {
                 margin-right: 0;
                 margin-left: var(--base-gutter);
