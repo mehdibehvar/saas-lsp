@@ -177,7 +177,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                 @if(!$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
+                                 @if(!$product->stream_service && !$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
                                     <div class="col-xl-6">
                                         <label>
                                             <input class="switch" type="checkbox" checked
@@ -206,7 +206,7 @@
                                         </label>
                                     </div>
 
-                                @elseif(($product->id && !$product->use_streaming && $product->stream_id))
+                                @elseif(($product->id && !$product->use_streaming && $product->stream_id && $product->stream_service))
                                     <div class="col-xl-12">
                                         <label>
                                             <input class="switch" type="checkbox"
