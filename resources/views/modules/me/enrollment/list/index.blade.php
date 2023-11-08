@@ -11,8 +11,6 @@
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m">
-                    <span class="title">دوره های ثبت نام شده</span>
-
                     @foreach($enrollments as $enrollment)
                         @relativeInclude('partials._enrollment-item')
                     @endforeach
