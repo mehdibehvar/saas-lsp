@@ -35,24 +35,28 @@ Route::prefix('core/bpms/workflow')
     });
 
 // Task routes:
-Route::prefix('core/bpms/workflow/{workflow:id}/task')
+Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
     ->group(function () {
-        Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
+        Route::get('{workflow:id}/task/get-available-owners', [TaskController::class, 'getAvailableOwners'])
             ->can('create', Task::class)
             ->name('task.available.owners');
 
-        Route::post('update-form', [TaskController::class, 'updateTaskForm'])
+        Route::post('{workflow:id}/task/update-form', [TaskController::class, 'updateTaskForm'])
             ->can('create', Task::class)
             ->name('task.updateForm');
 
-        Route::post('add', [TaskController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/add', [TaskController::class, 'createOrUpdate'])
             ->can('create', Task::class)
             ->name('task.store');
 
-        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/{task:id}/edit', [TaskController::class, 'createOrUpdate'])
             ->can('update', Task::class . ',task')
             ->name('task.update');
+
+        Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
+            ->can('delete', Task::class . ',task')
+            ->name('task.delete');
     });
 
 // Followup route
