@@ -179,14 +179,14 @@
                                 </div>
 
                                 @if(!$product->stream_service && !$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
-                                    @relativeInclude('partials._stream-service', ['title'=> sprintf("سرویس %s", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))) ])
+                                    @relativeInclude('partials._stream-service', ['title'=> sprintf("سرویس %s", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')))])
                                 @endif
                                 @if($product->use_streaming && $product->stream_id)
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id)])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
                                 @elseif($product->use_streaming && !$product->stream_id)
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا فرم دوره را مجدد ذخیره کنید.", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')))])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا فرم دوره را مجدد ذخیره کنید.", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-cross-circle-r'])
                                 @elseif(($product->id && !$product->use_streaming && $product->stream_id && $product->stream_service))
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id)])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
                                 @endif
 
 
