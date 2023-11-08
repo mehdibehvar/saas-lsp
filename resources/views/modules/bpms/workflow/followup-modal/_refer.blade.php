@@ -6,8 +6,9 @@
         </div>
         <div class="list-row-simple bg-white m-0">
             <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}" class="row"
-                  data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
+                  data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
+                <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
 
                 @if(count($workflow->states) < 7)
                     <div class="workflow-states without-icon">

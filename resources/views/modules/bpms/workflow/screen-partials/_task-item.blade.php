@@ -46,9 +46,16 @@
             <span>{{ $task->owner->display_name }}</span>
         @endif
         <div class="subtitle sm me-auto">
-            <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}">
-                {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
-            </span>
+            @if($task->current_state_position->isFinal())
+                <span data-tooltip="{{ $task->last_followup_date ? nice_remaining_time($task->last_followup_date) : '' }}">
+                    {{ $task->last_followup_date ? nice_date($task->last_followup_date, '%d %B Y H:i') : '' }}
+                </span>
+            @else
+                <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}"
+                      data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
+                    {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
+                </span>
+            @endif
         </div>
     </small>
     <div class="board-btn square dropdown left">
