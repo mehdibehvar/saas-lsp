@@ -5,9 +5,11 @@ namespace App\Core\Providers;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Access\Listeners\UpdateUserPermissions;
 use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Observers\FollowupObserver;
+use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
 use App\Core\Quiz\Entities\Answer;
@@ -50,5 +52,6 @@ class CoreEventServiceProvider extends EventServiceProvider
         Answer::class => [AnswerObserver::class],
         Question::class => [QuestionObserver::class],
         Followup::class => [FollowupObserver::class],
+        Task::class => [TaskObserver::class],
     ];
 }

@@ -94,8 +94,6 @@ class TaskController
 
     public function delete(Task $task)
     {
-        $task->coupons()->delete();
-        $task->followups()->delete();
         $task->delete();
 
         return JsonResponse::success('تسک با موفقیت حذف شد.');
