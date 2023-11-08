@@ -16,9 +16,11 @@
                         <span style="font-size: 10px;--theme: var(--primary-10);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">
                             {{ $followup->task->workflow->name_fa }}
                         </span>
+                        @if($followup->currentState)
                             <span style="white-space: nowrap;overflow: hidden;padding-right:10px;font-size:10px;--theme: {{ $followup->currentState->payload['color'] ?? '#eaeaea' }}">
-                            {{ $followup->currentState->name_fa }}
-                        </span>
+                                {{ $followup->currentState->name_fa }}
+                            </span>
+                        @endif
                     </div>
                 </div>
             </div>
