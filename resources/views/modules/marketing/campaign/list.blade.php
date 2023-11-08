@@ -23,7 +23,7 @@
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
                         @foreach($campaigns as $campaign)
-                            @relativeInclude('partials._item')
+                            @relativeInclude('partials._campaign-item')
                         @endforeach
                     </div>
                 </div>

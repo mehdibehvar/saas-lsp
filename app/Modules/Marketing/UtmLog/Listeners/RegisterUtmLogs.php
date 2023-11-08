@@ -28,6 +28,7 @@ class RegisterUtmLogs
      * lms_enrollments
      * salesflow_payments
      * core_comments
+     * bpms_tasks
      */
     public function handle(BusinessEvent $event): void
     {
