@@ -241,6 +241,10 @@ class UserEnrollmentController
         }
 
         $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            return JsonResponse::forbidden('شما کارمند سازمان نیستید');
+        }
+
         $employeeAllPositions = $employee->allPositions()->pluck('name_en')->toArray();
         if(empty(array_intersect($employeeAllPositions,($product->free_access ?? [])))) {
             return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
