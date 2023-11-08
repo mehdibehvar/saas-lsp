@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\Providers;
 
+use App\Core\BPMS\Events\CreatedTask;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
@@ -22,6 +23,7 @@ class EventServiceProvider extends BaseEventServiceProvider
         EnrolledHLMSCourse::class => [RegisterUtmLogs::class],
         CommentCreated::class => [RegisterUtmLogs::class],
         UserRegistered::class => [RegisterUtmLogs::class],
+        CreatedTask::class => [RegisterUtmLogs::class],
         CampaignUpdated::class => [UpdateCampaignShortLinks::class],
     ];
 }

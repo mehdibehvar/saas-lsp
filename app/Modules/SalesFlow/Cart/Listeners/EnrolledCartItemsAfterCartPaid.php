@@ -12,14 +12,11 @@ use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
-use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
-use Exception;
-use Illuminate\Support\Facades\Log;
 
 class EnrolledCartItemsAfterCartPaid
 {

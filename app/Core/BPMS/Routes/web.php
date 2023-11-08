@@ -9,7 +9,6 @@ use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
 use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
-use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
@@ -160,7 +159,7 @@ Route::prefix('core/bpms/distribution/{workflow:id}')
             ->name('store');
     });
 
-// TODO: refactor
+// TODO: Add policy for auto actions
 Route::prefix('core/bpms/state/{state:id}')
     ->name('bpms.state.action.')
     ->group(function () {

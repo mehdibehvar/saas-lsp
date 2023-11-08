@@ -1043,7 +1043,7 @@ const Utils = {
                     break;
                 case 'hide-modal':
                     setTimeout(function () {
-                        ajaxForm.form.closest('.modal').modal('hide')
+                        ajaxForm.form.closest('.modal').hide()
                     }, 1000)
                     break
                 case 'hide-form':

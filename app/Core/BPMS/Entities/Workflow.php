@@ -159,9 +159,7 @@ class Workflow extends Model
             ->when(!is_null($ignoreTaskId), function (Builder $query) use ($ignoreTaskId) {
                 $query->where('id', '!=', $ignoreTaskId);
             })
-            ->whereHas('workflow', function (Builder $query) {
-                $query->where('type', '=', $this->type);
-            })
+            ->where('workflow_id', '=', $this->id)
             ->where('entity_type', '=', $taskData->entityType)
             ->where('entity_id', '=', $taskData->entityId)
             ->where(function (Builder $query) use ($taskData) {

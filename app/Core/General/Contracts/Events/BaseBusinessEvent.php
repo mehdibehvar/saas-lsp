@@ -2,6 +2,8 @@
 
 namespace App\Core\General\Contracts\Events;
 
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+
 abstract class BaseBusinessEvent implements BusinessEvent
 {
     public static function conditions(): array
@@ -18,16 +20,16 @@ abstract class BaseBusinessEvent implements BusinessEvent
     {
         return [
             'actor.id' => function (self $event) {
-                return $event->user->id;
+                return BusinessEventUtil::getActor($event)?->id;
             },
             'actor.display_name' => function (self $event) {
-                return $event->user->display_name;
+                return BusinessEventUtil::getActor($event)?->display_name;
             },
             'actor.email' => function (self $event) {
-                return $event->user->email;
+                return BusinessEventUtil::getActor($event)?->email;
             },
             'actor.mobile' => function (self $event) {
-                return $event->user->mobile;
+                return BusinessEventUtil::getActor($event)?->mobile;
             },
         ];
     }
