@@ -28,7 +28,7 @@
 
     <div class="footer details" style="display: none;">
         <div class="mt-3">
-            @relativeInclude('_details')
+            <x-campaign-details :campaign="$campaign" />
         </div>
     </div>
 </div>
