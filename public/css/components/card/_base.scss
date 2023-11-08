@@ -513,6 +513,18 @@
         > .thumbnail{
             width: 100%;
             border-radius: calc(var(--base-gutter) / 2);
+            position: relative;
+            overflow: hidden;
+            img{
+                width: 100%;
+            }
+            &.theme:after{
+                position: absolute;
+                content: '';
+                inset: 0;
+                background: var(--primary);
+                mix-blend-mode: color;
+            }
         }
         > .progress-section{
             display: -webkit-flex;
