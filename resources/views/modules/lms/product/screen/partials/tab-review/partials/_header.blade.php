@@ -39,8 +39,8 @@
         color: var(--secondary-70);
     }
 </style>
-<div class="emoji-rate-chart padding mb-5">
-    <div class="full">
+<div class="emoji-rate-chart padding mb-5 align-items-center justify-content-center justify-content-md-end">
+    <div class="full w-100 w-md-fit align-items-center align-items-md-start mb-4 mb-md-0">
         <span class="t-title md">امتیازهای کاربران</span>
         <small class="t-subtitle">تاکنون {{ !is_null($reviews) ? to_persian(sizeof($reviews)) : '' }} کاربر امتیاز ثبت
             کرده‌اند</small>
