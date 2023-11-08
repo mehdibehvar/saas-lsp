@@ -240,6 +240,16 @@ class UserEnrollmentController
             return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
         }
 
+        $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            return JsonResponse::forbidden('شما کارمند سازمان نیستید');
+        }
+
+        $employeeAllPositions = $employee->allPositions()->pluck('name_en')->toArray();
+        if(empty(array_intersect($employeeAllPositions,($product->free_access ?? [])))) {
+            return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
+        }
+
         $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();
 
         if(!$enrolled){
