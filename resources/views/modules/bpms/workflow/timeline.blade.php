@@ -93,25 +93,19 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-5">
-                            <span class="t-title">
-                                <i class="icon si-clipboard-text-r"></i>
-                                ۱۰ تسک دیگه برای امروز داری ...
-                            </span>
-                        </div>
-                        <div class="col-lg-7 d-flex align-items-center gap-3 justify-content-end">
-                            <button class="btn-light-primary sm btn-circle dropdown left">
+                        <div class="col-lg-7 d-flex align-items-center gap-3">
+                            <button class="btn-light-primary sm btn-circle dropdown right">
                                 <i class="si-menu-r"></i>
-                                <span class="menu lg">
+                                <span class="menu xl">
                                     @for($i=0;$i<=3;$i++)
                                         <span>
-                                        <img class="avatar lg" src="{{ asset('img/demo/avatar/'.rand(1,10).'.png') }}" alt="">
+                                        <img class="avatar xl" src="{{ asset('img/demo/avatar/'.rand(1,10).'.png') }}" alt="">
                                         <span class="d-flex flex-column align-items-start">
-                                            <span class="title">{{ FAKER('full_name') }}</span>
-                                        <span class="subtitle">{{ FAKER('course') }}</span>
+                                            <span class="title fw-600">{{ FAKER('full_name') }} <span class="text-secondary-60">({{ FAKER('course') }})</span></span>
+                                            <span class="subtitle pt-2">۳۲۹۹۰۰۰ تومان - ۲۳ فروردین ۱۴۰۲</span>
                                         </span>
                                     </span>
-                                        @endfor
+                                    @endfor
                                 </span>
                             </button>
                             <span class="t-title">
@@ -121,9 +115,15 @@
                                 ۲۷.۳ میلیون تومان
                             </span>
                         </div>
+                        <div class="col-lg-5 d-flex justify-content-end">
+                            <span class="t-title">
+                                <i class="icon si-clipboard-text-r"></i>
+                                ۱۰ تسک دیگه برای امروز داری ...
+                            </span>
+                        </div>
                         <div class="col-12">
                             <div class="line-separator h-fit m-0 p-0 mt-4" style="--line-separator-border: var(--primary-30)"></div>
-                            <div class="board-list-card task-item middle mt-4 " data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="{&quot;route&quot;: &quot;https://panel.blue.mg/core/bpms/workflow/28636/task-modal&quot;}">
+                            <div class="board-list-card task-item mt-4 " data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
                                 <div class="header padding-s">
                                     <div class="avatar-info xl">
                                         <img class="avatar" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g" alt="سیستم">
@@ -133,6 +133,7 @@
                                         <span class="title md fw-700">{{ FAKER('full_name') }}</span>
                                         <small class="subtitle">الگوهای طراحی حرفه ای - PHP</small>
                                     </div>
+
                                     <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
                                         <span class="pe-1 text-secondary-70">۰</span>
                                         <i class="si-call-calling-r"></i>
@@ -144,26 +145,119 @@
                                         ۴ هفته پیش
                                     </div>
                                 </div>
-                                <div class="content padding row flex-row align-items-center bb-0">
-                                    <div class="col-lg-6">
-                                        <span class="paragraph md text-secondary fw-700">توضیحات:</span>
-                                        <p class="paragraph md">با شخص تماس گرفتم و گفت توان پرداخت یکجا مبلغ دوره را ندارد</p>
-                                        <div class="workflow-states without-icon mt-4">
-                                        <span style="--theme: var(--primary-20)">
-                                            <img src="{{ asset('img/demo/avatar/1.png') }}" alt="" class="avatar">
-                                            لقمان آوند
-                                        </span>
-                                            <span style="--theme: var(--secondary-20)">
-                                            قیف فروش اصلی
-                                        </span>
-                                            <span style="--theme: rgb(241, 188, 188)">
-                                            ناموفق
-                                        </span>
+                                <div class="content">
+                                    <div class="padding row flex-row">
+                                        <div class="col-lg-6">
+                                            <p class="paragraph md pt-3">با شخص تماس گرفتم و گفت توان پرداخت یکجا مبلغ دوره را ندارد</p>
+                                        </div>
+                                        <div class="col-lg-6 d-flex flex-column bg-secondary-3 border-radius-base padding">
+                                            <span class="paragraph md fw-70"><span class="text-secondary">سن:</span> ۱۲</span>
+                                            <span class="paragraph md fw-700"><span class="text-secondary">نظر شما چیست:</span> خیلی ممنونم بنظرم دوره خیلی خوبی باشه</span>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 d-flex flex-column bg-secondary-3 border-radius-base padding">
-                                        <span class="paragraph md fw-70"><span class="text-secondary">سن:</span> ۱۲</span>
-                                        <span class="paragraph md fw-700"><span class="text-secondary">نظر شما چیست:</span> خیلی ممنونم بنظرم دوره خیلی خوبی باشه</span>
+                                </div>
+                                <div class="footer">
+                                    <div class="row align-items-center padding">
+                                        <div class="col-lg-6">
+                                            <div class="workflow-states without-icon">
+                                        <span style="--theme: var(--primary-20)" data-tooltip="لقمان آوند">
+                                            <img src="{{ asset('img/demo/avatar/1.png') }}" alt="" class="avatar">
+                                        </span>
+                                                <span style="--theme: var(--secondary-20)">
+                                            قیف فروش اصلی
+                                        </span>
+                                                <span style="--theme: rgb(241, 188, 188)">
+                                            ناموفق
+                                        </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 d-flex justify-content-end">
+                                            <div class="board-badge md bg-secondary-7 text-secondary-70 me-auto">
+                                                {{ to_persian(FAKER('email')) }}
+                                                <i class="si-email-r"></i>
+                                            </div>
+                                            <div class="board-badge md bg-secondary-7 text-secondary-70 me-3">
+                                                {{ to_persian(FAKER('mobile')) }}
+                                                <i class="si-smartphone-r"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="board-btn square dropdown left">
+                                    <i class="si-copy-r"></i>
+                                    <div class="menu" style="width: 250px">
+                                        <div class="sm ltr">
+                                            <span class="truncate">
+                                                <span>شناسه کاربر: </span>
+                                                <span>28636</span>
+                                            </span>
+                                            <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="28636"></i>
+                                        </div>
+                                        <div class="sm ltr">
+                                            <span class="truncate">۰۹۱۲۵۰۲۹۵۶۴</span>
+                                            <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="09125029564"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="board-list-card task-item mt-4 collapsed" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
+                                <div class="header padding-s">
+                                    <div class="avatar-info xl">
+                                        <img class="avatar" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g" alt="سیستم">
+                                        <img src="https://panel.blue.mg/img/icons/verify.svg" class="info bg-transparent">
+                                    </div>
+                                    <div class="text">
+                                        <span class="title md fw-700">{{ FAKER('full_name') }}</span>
+                                        <small class="subtitle">الگوهای طراحی حرفه ای - PHP</small>
+                                    </div>
+
+                                    <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
+                                        <span class="pe-1 text-secondary-70">۰</span>
+                                        <i class="si-call-calling-r"></i>
+                                    </div>
+                                    <small class="board-badge md bg-primary-7 text-primary-85">
+                                        متوسط
+                                    </small>
+                                    <div class="board-badge md bg-danger-7 text-danger-85">
+                                        ۴ هفته پیش
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <div class="padding row flex-row">
+                                        <div class="col-lg-6">
+                                            <p class="paragraph md pt-3">با شخص تماس گرفتم و گفت توان پرداخت یکجا مبلغ دوره را ندارد</p>
+                                        </div>
+                                        <div class="col-lg-6 d-flex flex-column bg-secondary-3 border-radius-base padding">
+                                            <span class="paragraph md fw-70"><span class="text-secondary">سن:</span> ۱۲</span>
+                                            <span class="paragraph md fw-700"><span class="text-secondary">نظر شما چیست:</span> خیلی ممنونم بنظرم دوره خیلی خوبی باشه</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="footer">
+                                    <div class="row align-items-center padding">
+                                        <div class="col-lg-6">
+                                            <div class="workflow-states without-icon">
+                                        <span style="--theme: var(--primary-20)" data-tooltip="لقمان آوند">
+                                            <img src="{{ asset('img/demo/avatar/1.png') }}" alt="" class="avatar">
+                                        </span>
+                                                <span style="--theme: var(--secondary-20)">
+                                            قیف فروش اصلی
+                                        </span>
+                                                <span style="--theme: rgb(241, 188, 188)">
+                                            ناموفق
+                                        </span>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 d-flex justify-content-end">
+                                            <div class="board-badge md bg-secondary-7 text-secondary-70 me-auto">
+                                                {{ to_persian(FAKER('email')) }}
+                                                <i class="si-email-r"></i>
+                                            </div>
+                                            <div class="board-badge md bg-secondary-7 text-secondary-70 me-3">
+                                                {{ to_persian(FAKER('mobile')) }}
+                                                <i class="si-smartphone-r"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="board-btn square dropdown left">
