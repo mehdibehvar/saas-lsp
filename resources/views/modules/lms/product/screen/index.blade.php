@@ -52,7 +52,7 @@
     </div>
 @endsection
 @section('footer')
-
+    <script src="{{ asset('js/pages/lms-product-screen.js') }}"></script>
     @include('Script::video-js')
     @include('Script::ckeditor-mini')
 @endsection
