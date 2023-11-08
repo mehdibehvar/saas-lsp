@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 
 class TaskValidator extends EntityValidator
 {
@@ -56,18 +57,12 @@ class TaskValidator extends EntityValidator
             ->setEntityId($this->get('entity_id'))
             ->setEmail($this->get('email'));
         if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData, $task?->id))) {
-            $errorMessage = 'پیش از این یک تسک تکراری با مشخصات زیر در سیستم ثبت شده است و امکان ثبت تکراری وجود ندارد: <br />';
-            $errorMessage .= "$duplicateTask->full_name / $duplicateTask->mobile / $duplicateTask->email <br />";
-            $errorMessage .= "{$duplicateTask->workflow->name_fa} : {$duplicateTask->current_state_position->toPersian()} : {$duplicateTask->getEntityTitle()} <br />";
-            $errorMessage .= sprintf('مسئول تسک: %s', $duplicateTask->owner?->display_name);
-            $errorMessage .= sprintf('| %d پیگیری انجام شده <br />', $duplicateTask->followup_count);
-            $errorMessage .= sprintf('آخرین پیگیری %s بوده است.', nice_date($duplicateTask->next_followup_date));
-            $errorMessage .= '<button type="button" class="btn btn-outline-danger py-3 sm me-auto" ';
-            $errorMessage .= 'data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax=\'';
-            $errorMessage .= '{"route": "' . route('bpms.workflow.followup.modal', $duplicateTask->id) . '"}\'';
-            $errorMessage .= sprintf('">%s</button>', 'مشاهده تسک تکراری');
-
-            $this->setError($errorMessage);
+            $this->setError(
+                WebResponse::viewRender(
+                    'modules.bpms.workflow.components._task-error-message',
+                    compact('duplicateTask')
+                )
+            );
 
             return true;
         }
