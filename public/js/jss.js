@@ -1111,9 +1111,9 @@ const Utils = {
             }
             let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
-                window[fnName](({"tag": tag, "response": response.responseJSON.data ?? null}));
+                window[fnName](({"tag": formTag, "response": response.responseJSON ?? null}));
             }
-            if (response.responseJSON) {
+            if (response.responseJSON && formTag.data('without-toast') != true) {
                 Utils.dumpErrors(response.responseJSON.message)
                 if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                     console.log(response.responseJSON)

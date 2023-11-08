@@ -1,5 +1,6 @@
 <form class="content row" method="post" data-jsc="ajax-form" enctype="multipart/form-data"
       action="{{ isset($task) ? route('bpms.workflow.task.update', ['task' => $task->id, 'workflow' => $workflow->id]) : route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
+      data-after-failed="taskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
 
@@ -122,77 +123,8 @@
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
     </div>
+
+    <div id="response-message"></div>
 </form>
 
-<script>
-    $(document).ready(function () {
-        $('select.user').select2({
-            ajax: {
-                url: '/api/v1/users',
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: function (data) {
-                    let results = data.data.data.map(item => {
-                        return {
-                            id: item.id,
-                            text: item.display_name,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-
-        $('select.owner').select2({
-            ajax: {
-                url: '{{ route('bpms.workflow.task.available.owners', $workflow->id) }}',
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: function (data) {
-                    let results = data.data.data.map(item => {
-                        return {
-                            id: item.id,
-                            text: item.display_name,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-
-        $('select.related_to').select2({
-            ajax: {
-                url: '{{ route('getAvailableForPurchase') }}',
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: function (data) {
-                    let results = data.data.data.map(item => {
-                        return {
-                            id: item.table + '-' + item.id,
-                            text: item.table_fa + ' > ' + item.title,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-    });
-</script>
+@relativeInclude('_task-form-scripts')

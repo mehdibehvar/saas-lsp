@@ -62,6 +62,10 @@ class TaskValidator extends EntityValidator
             $errorMessage .= sprintf('مسئول تسک: %s', $duplicateTask->owner?->display_name);
             $errorMessage .= sprintf('| %d پیگیری انجام شده <br />', $duplicateTask->followup_count);
             $errorMessage .= sprintf('آخرین پیگیری %s بوده است.', nice_date($duplicateTask->next_followup_date));
+            $errorMessage .= '<button type="button" class="btn btn-outline-danger py-3 sm me-auto" ';
+            $errorMessage .= 'data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax=\'';
+            $errorMessage .= '{"route": "' . route('bpms.workflow.followup.modal', $duplicateTask->id) . '"}\'';
+            $errorMessage .= sprintf('">%s</button>', 'مشاهده تسک تکراری');
 
             $this->setError($errorMessage);
 
