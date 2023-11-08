@@ -53,9 +53,15 @@ video{
             text-align: center;
         }
         .video-list{
+            list-style: none;
+            display: flex;
+            display: -webkit-flex;
+            flex-direction: column;
             gap: 0;
             padding: 0 var(--base-gutter);
             .item{
+                display: flex;
+                display: -webkit-flex;
                 padding: calc(var(--base-gutter) / 1.75) var(--base-gutter);
                 cursor: pointer;
                 gap: var(--base-gutter);

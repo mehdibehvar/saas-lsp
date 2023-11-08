@@ -49,8 +49,8 @@ $(document).ready(function ($) {
             listRow = $('.list-row .scrollable .dropdown.show');
         }
 
-        let positionTop = listRow.offset().top
-        let positionLeft = listRow.offset().left
+        let positionTop = listRow.offset()?.top
+        let positionLeft = listRow.offset()?.left
         let height = listRow.outerHeight()
         let width = listRow.outerWidth()
         let menu = listRow.find('.menu')
