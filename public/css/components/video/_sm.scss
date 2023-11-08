@@ -2,7 +2,6 @@
   .side-overlay{
     .simplebar-content {
       gap: calc(var(--base-gutter)/2.5);
-      padding-top: calc(var(--base-gutter) / 2) !important;
     }
     .side-title {
       font-size: 15px;
@@ -13,8 +12,8 @@
     }
     .video-list {
       padding: 0 calc(var(--base-gutter) * .5) var(--base-gutter);
-      .item {
-        padding: 0 calc(var(--base-gutter) * .75);
+      .list-item {
+        padding: 0 var(--base-gutter);
         &:after{
           display: none;
         }
@@ -28,12 +27,12 @@
       }
     }
     .card-info{
-      padding: 0 calc(var(--base-gutter) * .75) 0 0;
+        padding: 0 var(--base-gutter) 0 0;
       gap: calc(var(--base-gutter) / 4);
       position: sticky;
       right: 100%;
-      bottom: calc(var(--base-gutter) / 2);
-      margin-left: calc(var(--base-gutter) / 2);
+        bottom: var(--base-gutter);
+        margin-left: var(--base-gutter);
       border-radius: 7px;
       align-items: center;
       justify-content: center;

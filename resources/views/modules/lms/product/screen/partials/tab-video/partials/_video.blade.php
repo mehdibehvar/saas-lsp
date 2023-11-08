@@ -35,6 +35,7 @@
                         </a>
                     </p>
                 </video>
+                @include('Script::video-js')
             @endif
             @if(!$item?->log?->completed_at)
                 @relativeInclude('_video-feedback-overlay')

@@ -2,7 +2,7 @@
     <span class="side-title" data-user="{{ auth()->user()?->display_name != '' ? auth()->user()?->display_name : auth()->user()?->real_name }}">حس شما نسبت به این جلسه چی بود ؟</span>
     <small class="side-subtitle">پس از ثبت نظر به جلسه بعدی می‌روید</small>
     <ul class="video-list mt-auto">
-        <li class="item"
+        <li class="list-item"
             data-jsc="ajax-request"
             data-stable="true"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"5"}'
@@ -12,7 +12,7 @@
             <img class="icon" src="{{ asset('img/face/hearts.svg') }}" alt="">
             <span class="title">عالی بود</span>
         </li>
-        <li class="item"
+        <li class="list-item"
             data-jsc="ajax-request"
             data-stable="true"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"4"}'
@@ -22,7 +22,7 @@
             <img class="icon" src="{{ asset('img/face/smile.svg') }}" alt="">
             <span class="title">خوب بود</span>
         </li>
-        <li class="item"
+        <li class="list-item"
             data-jsc="ajax-request"
             data-stable="true"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"3"}'
@@ -32,7 +32,7 @@
             <img class="icon" src="{{ asset('img/face/meh.svg') }}" alt="">
             <span class="title">نسبتا خوب بود</span>
         </li>
-        <li class="item"
+        <li class="list-item"
             data-jsc="ajax-request"
             data-stable="true"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"2"}'
@@ -42,7 +42,7 @@
             <img class="icon" src="{{ asset('img/face/frown-slight.svg') }}" alt="">
             <span class="title">بد بود</span>
         </li>
-        <li class="item"
+        <li class="list-item"
             data-stable="true"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"1"}'
             data-after-success="closure"
