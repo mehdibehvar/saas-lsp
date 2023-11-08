@@ -5,9 +5,8 @@ namespace App\Core\BPMS\TaskSearchService;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
-use http\Exception\InvalidArgumentException;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 
 class CRMSearchParams
 {
@@ -20,6 +19,7 @@ class CRMSearchParams
     private ?string $fromDate = null;
     private ?string $toDate = null;
     private ?int $failureReason = null;
+    private ?int $owner = null;
 
     public function __construct(private readonly User $currentUser)
     {
@@ -101,6 +101,11 @@ class CRMSearchParams
         return $this->failureReason;
     }
 
+    public function owner(): ?int
+    {
+        return $this->owner;
+    }
+
     // Setters
     public function setSearchKey(?string $searchKey): self
     {
@@ -158,9 +163,16 @@ class CRMSearchParams
         return $this;
     }
 
-    public function setFailureReason(?int $failureReason)
+    public function setFailureReason(?int $failureReason): self
     {
         $this->failureReason = $failureReason;
+
+        return $this;
+    }
+
+    public function setOwner(?int $owner): self
+    {
+        $this->owner = $owner;
 
         return $this;
     }

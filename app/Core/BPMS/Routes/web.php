@@ -3,6 +3,7 @@
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
@@ -159,12 +160,11 @@ Route::prefix('core/bpms/distribution/{workflow:id}')
             ->name('store');
     });
 
-// TODO: Add policy for auto actions
 Route::prefix('core/bpms/state/{state:id}')
     ->name('bpms.state.action.')
     ->group(function () {
         Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
-//            ->can('update', Workflow::class . ',workflow')
+            ->can('updateActionForm', WorkflowState::class . ',state')
             ->name('updateForm');
     });
 

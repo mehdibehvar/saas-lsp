@@ -81,15 +81,24 @@
                         @endforeach
                     </select>
                 </form>
-                @if(has_min_access(\App\Core\Access\Enums\RoleLevel::Supervisor, 'bpms', $currentUser))
+                @if($userHaveMinAccessSupervisor)
+                    <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                        <input type="hidden" name="showAny" value="1">
+                        <select name="owner" class="owner sm" data-placeholder="پیگیری کننده‌ها">
+                            @if(!is_null($owner))
+                                <option value="{{ $owner->id }}" selected>{{ $owner->display_name }}</option>
+                            @endisset
+                        </select>
+                    </form>
+
                     @if(request('showAny') == 1)
                         <a class="btn-white sm"
-                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
                             <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
                         </a>
                     @else
                         <a class="btn-white sm"
-                           href="{{ route('bpms.workflow.screen', array_merge(request()->all(), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
                             همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
                         </a>
                     @endif

@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\TaskSearchService;
 
+use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Database\Eloquent\Builder;
 
 class SearchService
@@ -23,7 +24,7 @@ class SearchService
                 ->query($query, $params->dateRange());
         }
 
-        if (!$params->showAny()) {
+        if (!$params->showAny() && !has_min_access(RoleLevel::Supervisor, 'bpms')) {
             $query = $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
                 ->query($query, $params->currentUser());
         }
@@ -34,14 +35,19 @@ class SearchService
                 ->query($query, $relatedEntity);
         }
 
-        if (!empty($params->type())) {
+        if (!is_null($params->type())) {
             $query = $this->factory->createHandler(HandlerMap::OnlyWorkflowTypeTasks)
                 ->query($query, $params->currentUser());
         }
 
-        if (!empty($params->failureReason())) {
+        if (!is_null($params->failureReason())) {
             $query = $this->factory->createHandler(HandlerMap::OnlyFailureReasonTasks)
                 ->query($query, $params->failureReason());
+        }
+
+        if (!is_null($params->owner()) && $params->showAny() && has_min_access(RoleLevel::Supervisor, 'bpms')) {
+            $query = $this->factory->createHandler(HandlerMap::Owner)
+                ->query($query, $params->owner());
         }
 
         return $query;
