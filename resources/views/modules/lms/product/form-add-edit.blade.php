@@ -177,45 +177,21 @@
                                         </select>
                                     </div>
                                 </div>
-                                 @if(!$product->stream_service && !$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
-                                    <div class="col-xl-6">
-                                        <label>
-                                            <input class="switch" type="checkbox" checked
-                                                   name="use_streaming" value="true">
-                                           محل آپلود ویدیوها: سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')) }}
-                                        </label>
-                                    </div>
-                                @endif
 
+                                @if(!$product->stream_service && !$product->use_streaming && config('services.video_streaming.api_key') && config('services.video_streaming.provider'))
+                                    @relativeInclude('partials._stream-service', ['title'=> sprintf("سرویس %s", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => ''])
+                                @endif
                                 @if($product->use_streaming && $product->stream_id)
-                                    <div class="col-xl-12">
-                                        <label>
-                                            <input class="switch" type="checkbox" checked
-                                                   name="use_streaming" value="true">
-                                            <i class="si-checkbox-circle-r"></i>
-                                            آیدی فولدر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
-                                        </label>
-                                    </div>
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
                                 @elseif($product->use_streaming && !$product->stream_id)
-                                    <div class="col-xl-12">
-                                        <label>
-                                            <input class="switch" type="checkbox" checked
-                                                   name="use_streaming" value="true">
-                                            <i class="si-cross-circle-r"></i>
-                                            فولدر دوره در {{  \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))  }} ایجاد نشده است. برای ایجاد آن لطفا فرم دوره را مجدد ذخیره کنید.
-                                        </label>
-                                    </div>
-
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (بدون فولدر آیدی)", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => ''])
+                                    <p class="alert bg-danger"><i class="icon si-cross-circle-r"></i> {{sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
+                                        فرم دوره را مجدد ذخیره کنید.",
+                                        \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')))}}</p>
                                 @elseif(($product->id && !$product->use_streaming && $product->stream_id && $product->stream_service))
-                                    <div class="col-xl-12">
-                                        <label>
-                                            <input class="switch" type="checkbox"
-                                                   name="use_streaming">
-                                            <i class="si-checkbox-circle-r"></i>
-                                            آیدی فولدر این دوره در سرویس {{ \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() }} {{ $product->stream_id }} می باشد.
-                                        </label>
-                                    </div>
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
                                 @endif
+
 
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
