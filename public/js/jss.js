@@ -207,6 +207,11 @@ $(document).ready(function ($) {
         }
     });
 
+    $(document).on('open-modal', '.modal', function (e) {
+        Utils.closeAllModals();
+        $(this).css('display', 'flex');
+    });
+
     // Footer
     $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
         e.preventDefault();
@@ -1209,6 +1214,9 @@ const Utils = {
                     case 'replace':
                         target.html(response.data.html);
                         target.trigger('change');
+                        if (target.hasClass('modal') && target.css('display') != 'flex') {
+                            target.trigger('open-modal');
+                        }
                         break;
                     case 'append':
                         target.append(response.data.html);

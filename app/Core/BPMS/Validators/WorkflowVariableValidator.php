@@ -17,7 +17,8 @@ class WorkflowVariableValidator extends EntityValidator
             'description' => 'nullable|string',
             'payload' => 'nullable|array',
             'direction' => 'nullable|in:ltr,rtl',
-            'display_in_client_form' => 'nullable|in:on'
+            'display_in_client_form' => 'nullable|in:on',
+            'is_key' => 'nullable|in:on',
         ];
     }
 }

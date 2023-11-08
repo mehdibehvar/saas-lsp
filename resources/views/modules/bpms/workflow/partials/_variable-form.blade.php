@@ -69,14 +69,20 @@
 
         <div class="col-12 ">
             <div class="row align-items-center">
-                <div class="col-lg-4">
+                <div class="col-lg-8 d-flex gap-4">
                     <label>
                         <input class="switch" type="checkbox"
                                name="display_in_client_form" {{ isset($variable) && $variable->display_in_client_form ? 'checked' : ''  }}>
                         <span>نمایش در فرم عمومی</span>
                     </label>
+
+                    <label>
+                        <input class="switch" type="checkbox"
+                               name="is_key" {{ isset($variable) && $variable->is_key ? 'checked' : ''  }}>
+                        <span>متغیر اصلی</span>
+                    </label>
                 </div>
-                <div class="col-lg-8 d-flex">
+                <div class="col-lg-4 d-flex">
                     <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
                 </div>
             </div>

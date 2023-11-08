@@ -17,7 +17,7 @@ class WorkflowVariableController
         $data = $validator->only([
             'name_fa', 'name_en', 'type', 'direction',
             'validation', 'description', 'payload',
-            'display_in_client_form'
+            'display_in_client_form', 'is_key',
         ]);
 
         $choices = null;
@@ -35,6 +35,7 @@ class WorkflowVariableController
         $variable->description = $data['description'] ?? null;
         $variable->payload = compact('choices', 'direction');
         $variable->display_in_client_form = isset($data['display_in_client_form']);
+        $variable->is_key = isset($data['is_key']);
         $variable->save();
 
         return JsonResponse::success('متغیر فرایند با موفقیت ذخیره شد.',
