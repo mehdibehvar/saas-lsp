@@ -221,7 +221,7 @@
                                     <div class="board-badge md bg-danger-7 text-danger-85">
                                         ۴ هفته پیش
                                     </div>
-                                    <button class="sm btn-circle si-chevron-down-r btn-light-secondary" onclick="$(this).closest('.board-list-card').toggleClass('collapsed op-70')"></button>
+                                    <button class="sm btn-circle si-chevron-down-r btn-light-secondary transition" onclick="$(this).toggleClass('rotate-180');$(this).closest('.board-list-card').toggleClass('collapsed op-70')"></button>
                                 </div>
                                 <div class="content">
                                     <div class="padding row flex-row">
