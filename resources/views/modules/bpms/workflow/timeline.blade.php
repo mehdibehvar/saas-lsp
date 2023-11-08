@@ -200,7 +200,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="board-list-card task-item mt-4 collapsed op-70" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
+                            <div class="board-list-card task-item mt-4 collapsed op-70 hover-op-1" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
                                 <div class="header ps-2">
                                     <div class="avatar-info xl">
                                         <img class="avatar" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g" alt="سیستم">
