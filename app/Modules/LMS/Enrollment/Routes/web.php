@@ -15,7 +15,7 @@ Route::prefix('course')->name('course.')->group(function () {
     Route::get('{product:slug}/start', [UserEnrollmentController::class, 'start'])->name('start');
     Route::get('{product:slug}/c-{chapterId}/start', [UserEnrollmentController::class, 'startChapter'])->name('chapter');
     Route::get('{product:slug}/c-{chapterId}/i-{itemId}', [UserEnrollmentController::class, 'startItem'])->name('item');
-    Route::put('{product:slug}/{itemId}/complete', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
+    Route::post('{product:slug}/{itemId}/complete', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');
     Route::get('{product:slug}/chapters', [UserEnrollmentController::class, 'chapters'])->name('chapters');
 });
 

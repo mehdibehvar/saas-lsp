@@ -5,7 +5,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
-            data-ajax='{"route": "{{ site_url('panel/course/complete') }}","rate":"5","product_id":"{{$item->product_id}}","chapter_id":"{{$item->parent_id}}","item_id":"{{$item->id}}"}'
+            data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"5"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
         >
@@ -15,7 +15,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
-            data-ajax='{"route": "{{ site_url('panel/course/complete') }}","rate":"4","product_id":"{{$item->product_id}}","chapter_id":"{{$item->parent_id}}","item_id":"{{$item->id}}"}'
+            data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"4"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
         >
@@ -25,7 +25,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
-            data-ajax='{"route": "{{ site_url('panel/course/complete') }}","rate":"3","product_id":"{{$item->product_id}}","chapter_id":"{{$item->parent_id}}","item_id":"{{$item->id}}"}'
+            data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"3"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
         >
@@ -35,7 +35,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
-            data-ajax='{"route": "{{ site_url('panel/course/complete') }}","rate":"2","product_id":"{{$item->product_id}}","chapter_id":"{{$item->parent_id}}","item_id":"{{$item->id}}"}'
+            data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"2"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
         >
@@ -44,7 +44,7 @@
         </li>
         <li class="item"
             data-stable="true"
-            data-ajax='{"route": "{{ site_url('panel/course/complete') }}","rate":"1","product_id":"{{$item->product_id}}","chapter_id":"{{$item->parent_id}}","item_id":"{{$item->id}}"}'
+            data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"1"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
         >
