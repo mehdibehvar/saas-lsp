@@ -5,8 +5,9 @@
             <span class="title">ارجاع به همکار</span>
         </div>
         <div class="list-row-simple bg-white m-0">
-            <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}" class="row"
-                  data-jsc="ajax-form" data-after-success="refresh">
+            <form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}"
+                  class="row" data-jsc="ajax-form" {{--data-after-success="refresh"--}}
+                  data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
                 @csrf
                 <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
 
