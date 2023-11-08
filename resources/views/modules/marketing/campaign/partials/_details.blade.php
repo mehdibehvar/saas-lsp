@@ -54,6 +54,13 @@
                             </div>
                             <div style="line-height: 24px" class="fs-12 text-secondary-40">کامنت</div>
                         </div>
+                        <div style="line-height: 24px" class="text-center">
+                            <div style="line-height: 24px;font-weight: 600" class="fs-14 fa-number">
+                                {{ $campaign->utmLogs->where('source', '=', $shortLink->source->value)
+                                        ->where('entity_type', '=', 'bpms_tasks')->count() }}
+                            </div>
+                            <div style="line-height: 24px" class="fs-12 text-secondary-40">تسک</div>
+                        </div>
                     </div>
                 </div>
             </div>
