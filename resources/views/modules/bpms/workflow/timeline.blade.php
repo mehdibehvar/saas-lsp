@@ -129,9 +129,9 @@
                                         <img class="avatar" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g" alt="سیستم">
                                         <img src="https://panel.blue.mg/img/icons/verify.svg" class="info bg-transparent">
                                     </div>
-                                    <div class="text">
-                                        <span class="title md fw-700">{{ FAKER('full_name') }}</span>
-                                        <small class="subtitle">الگوهای طراحی حرفه ای - PHP</small>
+                                    <div class="d-flex flex-column gap-3 py-2">
+                                        <span class="title md fw-700 lh-1">{{ FAKER('full_name') }}</span>
+                                        <small class="subtitle lh-1">الگوهای طراحی حرفه ای - PHP</small>
                                     </div>
 
                                     <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
@@ -200,15 +200,15 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="board-list-card task-item mt-4 collapsed" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
-                                <div class="header padding-s">
+                            <div class="board-list-card task-item mt-4 collapsed op-70" data-jsc="ajax-request" data-after-success="replace" data-target="#task-details" data-ajax="">
+                                <div class="header ps-2">
                                     <div class="avatar-info xl">
                                         <img class="avatar" src="https://www.gravatar.com/avatar/40bbde0e1bf5643f1d7a5c73031eeaa5.jpg?s=80&amp;d=mp&amp;r=g" alt="سیستم">
                                         <img src="https://panel.blue.mg/img/icons/verify.svg" class="info bg-transparent">
                                     </div>
-                                    <div class="text">
-                                        <span class="title md fw-700">{{ FAKER('full_name') }}</span>
-                                        <small class="subtitle">الگوهای طراحی حرفه ای - PHP</small>
+                                    <div class="d-flex flex-column gap-3 py-2">
+                                        <span class="title md fw-700 lh-1">{{ FAKER('full_name') }}</span>
+                                        <small class="subtitle lh-1">الگوهای طراحی حرفه ای - PHP</small>
                                     </div>
 
                                     <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
@@ -221,6 +221,7 @@
                                     <div class="board-badge md bg-danger-7 text-danger-85">
                                         ۴ هفته پیش
                                     </div>
+                                    <button class="sm btn-circle si-chevron-down-r btn-light-secondary" onclick="$(this).closest('.board-list-card').toggleClass('collapsed op-70')"></button>
                                 </div>
                                 <div class="content">
                                     <div class="padding row flex-row">
