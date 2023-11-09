@@ -4,7 +4,8 @@
             <div class="row">
                 <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
-                         style="border-radius: 7px;" src="{{ $task->owner->avatar_url ?? asset('img/7l-robot-light.png') }}">
+                         style="border-radius: 7px;"
+                         src="{{ $task->owner->avatar_url ?? asset('img/7l-robot-light.png') }}">
                     <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span
@@ -24,14 +25,25 @@
         </div>
         @relativeInclude('_followup-form')
         <div class="pt-4 gap-0">
-            @if($task->description)
-                <div class="list-row-simple m-0 py-4 mb-4">
+
+            <div class="list-row-simple m-0 py-4 mb-4">
+                @if($task->description)
                     <p class="t-text text-secondary-70 d-block">{!! $task->description !!}</p>
-                    @if($task->failureReason)
-                        <p class="text-danger-50">دلیل شکست : {{ $task->failureReason->reason }}</p>
-                    @endif
-                </div>
-            @endif
+                @endif
+
+                @if(!$workflow->variables->where('is_key', '=', true)->isEmpty())
+                    @foreach($workflow->variables->where('is_key', '=', true) as $variable)
+                        <p class="t-text text-secondary-70 d-flex gap-3">
+                            <span style="font-weight: bold">{{ $variable->name_fa }}</span>
+                            <span>{{ $task->variable_values[$variable->normalizedName()] ?? 'بدون پاسخ' }}</span>
+                        </p>
+                    @endforeach
+                @endif
+
+                @if($task->failureReason)
+                    <p class="text-danger-50">دلیل شکست : {{ $task->failureReason->reason }}</p>
+                @endif
+            </div>
 
             @if($taskFollowups->count() > 0)
                 @foreach($taskFollowups as $followup)

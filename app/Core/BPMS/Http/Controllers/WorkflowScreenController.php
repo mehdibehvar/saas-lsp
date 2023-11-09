@@ -123,7 +123,7 @@ class WorkflowScreenController
             ->first();
 
         $followups = Followup::query()
-            ->with(['task', 'task.entity', 'creator', 'currentState'])
+            ->with(['task', 'task.workflow', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
