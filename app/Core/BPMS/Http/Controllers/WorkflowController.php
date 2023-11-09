@@ -4,6 +4,7 @@ namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
 use App\Core\BPMS\TaskDispatcherService\Dispatchers;
@@ -42,7 +43,17 @@ class WorkflowController
 
     public function edit(Workflow $workflow)
     {
-        $workflow->load('states', 'states.notificationMessages', 'states.autoActions');
+        $workflow->load([
+            'states',
+            'variables' => function($query) {
+                $query->with(['state'])->orderBy('state_id')
+                    ->orderByDesc('id');
+            },
+            'states.notificationMessages',
+            'states.autoActions'
+        ]);
+        $dispatchers = Dispatchers::cases();
+        $variableTypes = WorkflowVariablesType::cases();
         $event = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
         $conditions = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
@@ -56,13 +67,14 @@ class WorkflowController
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
             ->get(['name_fa', 'name_en']);
-        $dispatchers = Dispatchers::cases();
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
             compact(
-                'customVariableKeys', 'columns', 'workflow', 'event',
-                'workflowStateEvents', 'conditions', 'positions', 'dispatchers'
+                'customVariableKeys', 'columns',
+                'workflow', 'event', 'workflowStateEvents',
+                'conditions', 'positions', 'dispatchers',
+                'variableTypes',
             )
         );
     }

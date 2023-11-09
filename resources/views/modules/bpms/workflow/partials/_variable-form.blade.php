@@ -7,7 +7,7 @@
             <div class="input-group">
                 <label>نوع</label>
                 <select name="type" class="workflow-variable-type">
-                    @foreach(\App\Core\BPMS\Enums\WorkflowVariablesType::cases() as $case)
+                    @foreach($variableTypes as $case)
                         <option {{ isset($variable) && $variable->type == $case ? 'selected' : '' }}
                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                     @endforeach
@@ -29,17 +29,28 @@
             </div>
         </div>
 
-        <div class="col-12">
-            <div class="row">
-                <div class="col-md-4 col-12">
-                    <div class="input-group">
-                        <label>جهت نمایش متن</label>
-                        <select name="direction">
-                            <option {{ !isset($variable->payload['direction']) || $variable->payload['direction'] == 'rtl' ? 'selected' : '' }} value="rtl">راست چین</option>
-                            <option {{ isset($variable->payload['direction']) && $variable->payload['direction'] == 'ltr' ? 'selected' : '' }} value="ltr">چپ چین</option>
-                        </select>
-                    </div>
-                </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="input-group">
+                <label>جهت نمایش متن</label>
+                <select name="direction">
+                    <option {{ !isset($variable->payload['direction']) || $variable->payload['direction'] == 'rtl' ? 'selected' : '' }}
+                            value="rtl">راست چین</option>
+                    <option {{ isset($variable->payload['direction']) && $variable->payload['direction'] == 'ltr' ? 'selected' : '' }}
+                            value="ltr">چپ چین</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+            <div class="input-group">
+                <label>مرحله مربوطه</label>
+                <select name="state_id" class="state_id">
+                    <option value="">متغیر سراسری</option>
+                    @foreach($workflow->states as $state)
+                        <option {{ isset($variable) && $variable->state_id == $state->id ? 'selected' : '' }}
+                                value="{{ $state->id }}">{{ $state->name_fa }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
 

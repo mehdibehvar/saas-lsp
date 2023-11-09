@@ -8,6 +8,12 @@
                 </div>
                 <i class="separator"></i>
                 <div class="list-col sm fs-13">{{ $variable->type->toPersian() }}</div>
+                <div class="list-col sm fs-13">
+                    <span class="subtitle">مرحله</span>
+                    <span class="{{ $variable->state?->position->textColor() ?? 'text-primary-50' }}">
+                        {{ $variable->state->name_fa ?? 'سراسری' }}
+                    </span>
+                </div>
             </div>
 
             <span data-jsc="footer.edit-form" data-tooltip="ویرایش" class="row-icon btn-circle sm si-edit-3"></span>

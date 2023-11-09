@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read int $id
  *
  * @property int $workflow_id
+ * @property int $state_id
  * @property string $name_en
  * @property string $name_fa
  * @property string $description
@@ -23,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property boolean $is_key
  *
  * @property-read Workflow $workflow
+ * @property-read WorkflowState $state
  */
 class WorkflowVariable extends Model
 {
@@ -54,5 +56,10 @@ class WorkflowVariable extends Model
     public function workflow(): BelongsTo
     {
         return $this->belongsTo(Workflow::class, 'workflow_id');
+    }
+
+    public function state(): BelongsTo
+    {
+        return $this->belongsTo(WorkflowState::class, 'state_id');
     }
 }
