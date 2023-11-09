@@ -34,8 +34,8 @@
                 @if(!$workflow->variables->where('is_key', '=', true)->isEmpty())
                     @foreach($workflow->variables->where('is_key', '=', true) as $variable)
                         <p class="t-text text-secondary-70 d-flex gap-3">
-                            {{ $variable->name_fa }}
-                            <span class="text-primary-70">{{ $task->variable_values[$variable->normalizedName()] ?? 'بدون پاسخ' }}</span>
+                            <span style="font-weight: bold">{{ $variable->name_fa }}</span>
+                            <span>{{ $task->variable_values[$variable->normalizedName()] ?? 'بدون پاسخ' }}</span>
                         </p>
                     @endforeach
                 @endif
