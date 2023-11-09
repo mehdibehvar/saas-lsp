@@ -80,7 +80,7 @@ function videoFeedback(){
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
     let videoScreenSubtitle = $('.video-screen .side-overlay .side-subtitle')
-    let videoScreenListItem = $('.video-screen .side-overlay .video-list .item')
+    let videoScreenListItem = $('.video-screen .side-overlay .video-list .list-item')
     let videoScreenNextItem = $('.video-screen .side-overlay .next-item')
     let videoScreenCircleCountDown = $('.video-screen .side-overlay .countdown-circle');
     let showVideoScreenSideOverlay = $('.show-video-screen-side-overlay');
