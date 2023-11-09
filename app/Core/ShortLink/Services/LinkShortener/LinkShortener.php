@@ -129,7 +129,7 @@ class LinkShortener
         $shortLink->created_by = $linkData->creatorId;
         $shortLink->entity_type = $linkData->entityType;
         $shortLink->entity_id = $linkData->entityId;
-        $shortLink->source = $linkData->source->value;
+        $shortLink->source = $linkData->source?->value;
         $shortLink->zaya_id = $responseData['id'];
         $shortLink->slug = $responseData['alias'];
         $shortLink->url = $responseData['url'];
