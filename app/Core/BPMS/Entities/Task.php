@@ -40,7 +40,6 @@ use Illuminate\Support\Carbon;
  * @property StatePosition $current_state_position
  * @property TaskPriority $priority
  * @property boolean $current_success_probability
- * @property array $failure_reasons
  * @property array $variable_values
  * @property array $payload
  *
@@ -78,7 +77,6 @@ class Task extends Model
         'current_state_position' => StatePosition::class,
         'priority' => TaskPriority::class,
         'current_success_probability' => SuccessProbability::class,
-        'failure_reasons' => 'array',
         'variable_values' => 'array',
         'payload' => 'array',
     ];

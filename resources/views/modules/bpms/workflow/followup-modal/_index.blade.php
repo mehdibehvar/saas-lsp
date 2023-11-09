@@ -29,7 +29,8 @@
                 @relativeInclude('_enrollments')
                 @relativeInclude('_coupons')
                 @relativeInclude('_notices')
-                @relativeInclude('_task')
+                @relativeInclude('_task-data')
+                @relativeInclude('_task-edit')
             </div>
         </div>
     </div>
