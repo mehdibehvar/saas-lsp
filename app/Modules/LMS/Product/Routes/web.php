@@ -9,7 +9,7 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
     Route::get('add', [ProductController::class, 'addOrEdit'])->name('add');
     Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('edit');
     Route::get('search', [ProductController::class,'search'])->name('search');
-    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->middleware('auth.sanctum.login')->name('editor');
+    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('editor');
     Route::view('{id}/payment_plans', 'modules.lms.product.product-payment-plans')->name('payment.plans');
     Route::get('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBannerForm'])->name('catalogue-and-banner.form');
     Route::post('{product:id}/import-items', [ProductController::class, 'importItems'])->name('import-items');

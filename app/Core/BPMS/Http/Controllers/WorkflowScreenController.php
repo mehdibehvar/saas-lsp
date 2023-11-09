@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -15,6 +16,7 @@ use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -68,7 +70,8 @@ class WorkflowScreenController
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
             ->setFromDate($validator->get('from_date'))
             ->setToDate($validator->get('to_date'))
-            ->setFailureReason($validator->get('failureReason'));
+            ->setFailureReason($validator->get('failureReason'))
+            ->setOwner($validator->get('owner'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -84,6 +87,7 @@ class WorkflowScreenController
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')
+            ->orderByDesc('next_followup_date')
             ->limit(1500)
             ->get();
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
@@ -96,7 +100,9 @@ class WorkflowScreenController
                     'totalTasks' => $tasks->count(),
                     'currentUser' => $params->currentUser(),
                     'dateRangeParam' => $params->dateRangeParam(),
-                    'relatedEntity' => $params->relatedEntity()
+                    'relatedEntity' => $params->relatedEntity(),
+                    'userHaveMinAccessSupervisor' => has_min_access(RoleLevel::Supervisor, 'bpms'),
+                    'owner' => $request->filled('owner') ? User::query()->find($request->get('owner')) : null,
                 ]
             )
         );
@@ -117,7 +123,7 @@ class WorkflowScreenController
             ->first();
 
         $followups = Followup::query()
-            ->with(['task', 'task.entity', 'task.user', 'task.owner', 'creator'])
+            ->with(['task', 'task.workflow', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
@@ -162,7 +168,7 @@ class WorkflowScreenController
         $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
 
         $notices = Followup::query()
-            ->with('task', 'task.entity', 'task.user', 'task.owner')
+            ->with(['task', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
                 $query
                     ->when($task->user_id, function (Builder $query) use ($task) {
@@ -181,15 +187,17 @@ class WorkflowScreenController
 
         $taskRelatedCoupons = Coupon::query()
             ->with('creator')
-            ->where('source', '=', "task:$task->id")
+            ->where('owner_type', '=', $task->getMorphClass())
+            ->where('owner_id', '=', $task->id)
             ->latest()
             ->get();
 
+        $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.followup-modal._index',
             compact('task', 'workflow', 'nextTask',
                 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
-                'notices', 'currentTab', 'enrollments')
+                'notices', 'currentTab', 'enrollments', 'userHaveMinAccessSupervisor')
         );
 
         return JsonResponse::success('', compact('html'));

@@ -19,7 +19,8 @@ class GenerateMetaDataCommand extends Command
         'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'Enums',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
-        'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak'
+        'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak',
+        'DTOs'
     ];
 
     protected const CORE = 'core';

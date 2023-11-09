@@ -207,6 +207,11 @@ $(document).ready(function ($) {
         }
     });
 
+    $(document).on('open-modal', '.modal', function (e) {
+        Utils.closeAllModals();
+        $(this).css('display', 'flex');
+    });
+
     // Footer
     $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
         e.preventDefault();
@@ -965,6 +970,18 @@ const toNumberFormat = function (elm) {
     });
 }
 
+const setQueryParam = function (url, name, value) {
+    urlObject = new URL(url);
+
+    if (value == '') {
+        urlObject.searchParams.delete(name);
+    }else {
+        urlObject.searchParams.set(name, value);
+    }
+
+    return urlObject.href;
+}
+
 function generateRandomString(length, justLowerCase = false) {
     let result = '';
     let characters;
@@ -1031,7 +1048,7 @@ const Utils = {
                     break;
                 case 'hide-modal':
                     setTimeout(function () {
-                        ajaxForm.form.closest('.modal').modal('hide')
+                        ajaxForm.form.closest('.modal').hide()
                     }, 1000)
                     break
                 case 'hide-form':
@@ -1099,9 +1116,9 @@ const Utils = {
             }
             let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
-                window[fnName](({"tag": tag, "response": response.responseJSON.data ?? null}));
+                window[fnName](({"tag": formTag, "response": response.responseJSON ?? null}));
             }
-            if (response.responseJSON) {
+            if (response.responseJSON && formTag.data('without-toast') != true) {
                 Utils.dumpErrors(response.responseJSON.message)
                 if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                     console.log(response.responseJSON)
@@ -1197,6 +1214,9 @@ const Utils = {
                     case 'replace':
                         target.html(response.data.html);
                         target.trigger('change');
+                        if (target.hasClass('modal') && target.css('display') != 'flex') {
+                            target.trigger('open-modal');
+                        }
                         break;
                     case 'append':
                         target.append(response.data.html);

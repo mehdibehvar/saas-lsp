@@ -3,34 +3,35 @@
 namespace App\Core\BPMS\Actions;
 
 use App\Core\AutoAction\Contracts\Action;
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Events\ChangedTaskWorkflowState;
+use App\Core\BPMS\Events\CreatedTask;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Database\Eloquent\Model;
 
 class CreateTask implements Action
 {
-    public function handle(BusinessEvent $event, ?Model $actionEntity = null)
+    public function handle(BusinessEvent $event, ?Model $actionEntity = null): void
     {
         if (!$actionEntity instanceof WorkflowState) {
             return;
         }
         $eventEntity = BusinessEventUtil::getEntity($event);
-
+        $actor = BusinessEventUtil::getActor($event);
+        if (is_null($actor)) {
+            return;
+        }
+        $data = (new TaskDTO($actor->mobile, $actor->display_name))
+            ->setState($actionEntity->id)
+            ->setUserId($actor->id)
+            ->setEmail($actor->email)
+            ->setEntityType($eventEntity?->getMorphClass())
+            ->setEntityId($eventEntity?->getKey());
         $task = new Task;
-        $task->workflow_id = $actionEntity->workflow_id;
-        $task->state_id = $actionEntity->id;
-        $task->user_id = $event->user->id;
-        $task->mobile = $event->user->mobile;
-        $task->email = $event->user->email;
-        $task->full_name = $event->user->display_name;
-        $task->entity_type = $eventEntity?->getMorphClass();
-        $task->entity_id = $eventEntity?->getKey();
-        $task->current_state_position = $actionEntity->position;
-        $task->save();
+        $task->prepareTask($actionEntity->workflow, $data)->save();
 
-        event(new ChangedTaskWorkflowState($task, $actionEntity, $event->user));
+        event(new CreatedTask($task, $actor));
     }
 }

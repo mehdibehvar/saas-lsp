@@ -11,11 +11,16 @@
     <div class="col-12">
         <div class="input-group">
             <label data-tooltip="لینک کوتاه ایجاد شده برای استفاده در کجاست؟">UTM Source</label>
+            <div class="card-checked no-after" data-tooltip="No-utm">
+                <i class="icon si-minus-circle-r"></i>
+                <input class="hide" type="radio" {{ !isset($shortLink) || !$shortLink->source ? 'checked' : '' }}
+                       name="source" value="">
+            </div>
             @foreach($sources as $source)
                 <div class="card-checked no-after" data-tooltip="{{ ucfirst($source->value) }}">
                     <i class="icon {{ $source->getIconClass() }}" style="{{ $source->getIconStyle() }}"></i>
                     <input class="hide" type="radio" name="source" value="{{ $source->value }}"
-                        {{ isset($shortLink->source) && $shortLink->source == $source || $source->isDefault() ? 'checked' : '' }}>
+                        {{ isset($shortLink->source) && $shortLink->source == $source ? 'checked' : '' }}>
                 </div>
             @endforeach
         </div>
@@ -34,12 +39,12 @@
                             <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
                         @endisset
                     </select>
-                    <input type="text" placeholder="a7kh" style="min-width: 130px"
+                    <input type="text" placeholder="a7kh" style="max-width: 100px"
                            name="slug" value="{{ $shortLink->slug ?? '' }}">
                 </div>
             </div>
             <div class="col-7">
-                <input type="text" name="url" placeholder="{{ site_url('your/long/url/here') }}"
+                <input type="text" name="url" placeholder="{{ client_url('your/long/url/here') }}"
                        value="{{ $shortLink->url ?? '' }}">
             </div>
             <div class="col-2">

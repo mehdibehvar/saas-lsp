@@ -1,19 +1,21 @@
 <?php
 
+use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\AutoAction\Http\Controllers\AutoActionController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/action')
     ->name('core.action.')
     ->group(function () {
         Route::post('add', [AutoActionController::class, 'createOrUpdate'])
-//            ->can('update', Workflow::class . ',workflow')
+            ->can('create', AutoAction::class)
             ->name('store');
 
         Route::post('{action:id}/update', [AutoActionController::class, 'createOrUpdate'])
-//            ->can('update', Workflow::class . ',workflow')
+            ->can('update', 'action')
             ->name('update');
 
         Route::post('{action:id}/delete', [AutoActionController::class, 'delete'])
-//            ->can('update', Workflow::class . ',workflow')
+            ->can('delete', 'action')
             ->name('delete');
     });

@@ -6,6 +6,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\TaskValidator;
@@ -84,8 +85,17 @@ class TaskController
 
         if ($updating) {
             event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+        }else {
+            event(new CreatedTask($task, $currentUser));
         }
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
+    }
+
+    public function delete(Task $task)
+    {
+        $task->delete();
+
+        return JsonResponse::success('تسک با موفقیت حذف شد.');
     }
 }

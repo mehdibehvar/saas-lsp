@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class UtmLogData
 {
     public ?int $userId = null;
-    public ?string $campaign = null;
+    public ?string $source = null;
     public ?string $medium = null;
     public ?string $device = null;
     public array $userAgentInfo = [];
@@ -15,7 +15,7 @@ class UtmLogData
 
     public function __construct(
         public Model  $entity,
-        public string $source,
+        public string $campaign,
     )
     {
     }
@@ -27,9 +27,9 @@ class UtmLogData
         return $this;
     }
 
-    public function setCampaign(?string $campaign): self
+    public function setSource(?string $source): self
     {
-        $this->campaign = $campaign;
+        $this->source = $source;
 
         return $this;
     }

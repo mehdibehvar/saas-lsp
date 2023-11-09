@@ -3,6 +3,7 @@
 namespace App\Modules\Marketing\UtmLog\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\UtmLog\Database\Factories\UtmLogFactory;
 use App\Modules\Marketing\UtmLog\DTOs\UtmLogData;
 use Illuminate\Database\Eloquent\Model;
@@ -70,5 +71,10 @@ class UtmLog extends Model
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
+    }
+
+    public function campaign(): BelongsTo
+    {
+        return $this->belongsTo(Campaign::class, 'slug', 'campaign');
     }
 }

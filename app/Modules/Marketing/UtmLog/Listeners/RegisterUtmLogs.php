@@ -20,6 +20,7 @@ class RegisterUtmLogs
      * product enrollment
      * course enrollment
      * create comment
+     * create task
      * ---------------------
      * Entity types:
      * users
@@ -27,6 +28,7 @@ class RegisterUtmLogs
      * lms_enrollments
      * salesflow_payments
      * core_comments
+     * bpms_tasks
      */
     public function handle(BusinessEvent $event): void
     {
@@ -35,15 +37,15 @@ class RegisterUtmLogs
             return;
         }
         $utm = json_decode($utm, true);
-        if (empty($utm)) {
+        if (empty($utm) || !isset($utm['campaign'])) {
             return;
         }
-        $source = $utm['source'] ?? '';
+        $actor = BusinessEventUtil::getActor($event);
         $entity = BusinessEventUtil::getEntity($event);
         $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
-        $utmData = (new UtmLogData($entity, $source))
-            ->setUserId($event->user->id)
-            ->setCampaign($utm['campaign'] ?? null)
+        $utmData = (new UtmLogData($entity, $utm['campaign']))
+            ->setUserId($actor?->id)
+            ->setSource($utm['source'] ?? null)
             ->setMedium($utm['medium'] ?? null)
             // TODO: More detailed information about the device is needed.
             ->setDevice($userAgentInfo['device'])

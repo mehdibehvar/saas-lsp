@@ -3,29 +3,25 @@
         <div class="status bg-primary-70"></div>
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
-                <img class="avatar ms-2" data-tooltip="{{ $followup->user->display_name }}"
-                     src="{{ $followup->user->avatar_url }}">
+                <img class="avatar ms-2" data-tooltip="{{ $enrollment->user->display_name }}"
+                     src="{{ $enrollment->user->avatar_url }}">
             </div>
             <div class="list-col">
                 <span class="title">اقدامات کاربر</span>
-                <small class="subtitle">{{ $followup->entity->title ?? $followup->entity->name_fa }}</small>
+                <small style="white-space: nowrap;overflow: hidden;"
+                       class="subtitle">{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}</small>
             </div>
-            <img src="{{ $followup->entity->icon }}" class="separator"
-                 alt="{{ $followup->entity->title ?? $followup->entity->name_fa }}">
+            <img src="{{ $enrollment->entity->icon }}" class="separator">
             <div class="list-col lg">
                 <p class="subtitle fa-number">
-                    در {{ nice_date($followup->created_at) }} با
-                    مبلغ {{ number_format($followup->pay_amount) }} تومان
-                    محصول {{ $followup->entity->title ?? $followup->entity->name_fa }} را خرید.</p>
+                    در {{ nice_date($enrollment->created_at) }} با
+                    مبلغ {{ number_format($enrollment->pay_amount) }} تومان
+                    محصول {{ $enrollment->entity->title ?? $enrollment->entity->name_fa }} را خرید.</p>
             </div>
         </div>
-        <span class="sm subtitle fa-number"
-              data-tooltip="{{ nice_date($followup->created_at) }}">{{ nice_remaining_time($followup->created_at) }}</span>
-        @if($followup->success_probability)
-            <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
-                 style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
-        @else
-            <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
-        @endif
+        <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($enrollment->created_at) }}">
+            {{ nice_remaining_time($enrollment->created_at) }}
+        </span>
+        <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
     </div>
 </div>

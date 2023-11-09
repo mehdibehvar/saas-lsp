@@ -1,1 +1,1 @@
-<script src="{{ asset('js/jss.js?v=6') }}"></script>
+<script src="{{ asset('js/jss.js?v=8') }}"></script>

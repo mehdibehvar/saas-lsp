@@ -17,13 +17,11 @@ use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -108,7 +106,7 @@ class Product extends Model
         'tags', 'gift_products', 'teachers', 'mentors', 'estimated_time',
         'faculty', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'is_downloadable',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'seo', 'community_id', 'creator_id',
     ];
@@ -116,44 +114,6 @@ class Product extends Model
     protected static function newFactory()
     {
         return ProductFactory::new();
-    }
-
-    public static function new(UpdateProductDTO $productDTO): Product
-    {
-        $existProduct = self::where('slug', ProductSlug::fromString($productDTO->getSlug()))->first();
-        if ($existProduct) {
-            throw ProductApplicationException::theProductSlugMustBeUnique();
-        }
-
-        return Product::create([
-            'type' => ProductType::from($productDTO->getProductType()),
-            'title' => $productDTO->getTitle(),
-            'slug' => ProductSlug::fromString($productDTO->getSlug()),
-            'age_range' => $productDTO->getAgeRange(),
-            'support_type' => $productDTO->getSupportType(),
-            'supertype' => $productDTO->getSupertype(),
-            'starts_at' => $productDTO->getStartsAt(),
-            'category_id' => $productDTO->getCategoryId(),
-            'pre_reqs' => $productDTO->getPreReqs(),
-            'tags' => $productDTO->getTags(),
-            'gift_products' => $productDTO->getGiftProducts(),
-            'estimated_time' => $productDTO->getEstimatedTime(),
-            'price' => $productDTO->getPrice(),
-            'status' => ProductStatus::from($productDTO->getStatus()),
-            'creator_id' => UserService::userId(),
-            'is_on_sale' => $productDTO->getIsOnSale(),
-            'interviewer_ids' => $productDTO->getInterviewerIds(),
-            'teachers' => $productDTO->getTeachers(),
-            'free_access' => $productDTO->getFreeAccess(),
-            'stream_service' => $productDTO->getStreamService(),
-            'stream_id' => $productDTO->getStreamId(),
-            'is_downloadable' => $productDTO->getIsDownloadable(),
-            'required_interview' => $productDTO->getIsRequiredInterview(),
-            'sale_days' => $productDTO->getSaleDays(),
-            'cycle_days' => $productDTO->getCycleDays(),
-            'persona_ids' => $productDTO->getPersonaIds(),
-            'community_id' => $productDTO->getCommunityId(),
-        ]);
     }
 
     public static function getOnSaleProducts($type = 'all')

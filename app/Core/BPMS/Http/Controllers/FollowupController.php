@@ -14,7 +14,9 @@ use App\Core\BPMS\Validators\FollowupReferValidator;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -35,7 +37,9 @@ class FollowupController
             ->setNextFollowupDate($nextFollowupDate)
             ->setStateId($validator->get('state'));
 
-        $task->prepareFollowup($followupDTO)->save();
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
+
         $task->priority = $validator->get('priority', $task->priority);
         $task->failure_reason_id = $validator->get('failureReason');
         $task->save();
@@ -53,7 +57,8 @@ class FollowupController
             ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
             ->setStateId($validator->get('state'))
             ->setReferToId($validator->get('refer_to_id'));
-        $task->prepareFollowup($followupDTO)->save();
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
         $task->priority = $validator->get('priority', $task->priority);
         $task->owner_id = $validator->get('refer_to_id');
         $task->failure_reason_id = $validator->get('failureReason');
@@ -66,19 +71,30 @@ class FollowupController
     {
         $validator = CouponValidator::validateOrFail($request->all());
         $user = UserService::user();
-        $data = $validator->only([
-            'label', 'type', 'value', 'capacity',
-            'is_grouped', 'expires_at', 'user_id',
-            'applicable_entities', 'must_have_entities',
-            'applicable_users', 'apply_separately_to_all',
-            'available_count', 'min_cart_price', 'source',
-        ]);
+        $expiresAt = $validator->get('expires_at');
+        $expiresAt = $expiresAt ? Carbon::parse($expiresAt) : null;
+        $data = new CouponData(
+            $user->id,
+            $validator->get('label'),
+            CouponType::from($validator->get('type')),
+            $validator->get('value'),
+            $validator->get('capacity'),
+            $coupon->available_count ?? $validator->get('capacity'),
+        );
+        $data
+            ->setExpiresAt($expiresAt)
+            ->setApplicableUsers($validator->get('applicable_users'))
+            ->setApplicableEntities($validator->get('applicable_entities'))
+            ->setMinCartPrice($validator->get('min_cart_price'))
+            ->setOwnerType($task->getMorphClass())
+            ->setOwnerId($task->id);
+        $coupon->prepareCoupon($data)->save();
 
-        $coupon = Coupon::storeCoupon($data, $user, $coupon);
         $followupDTO = (new FollowupDTO(FollowupType::Coupon))
             ->setCreatorId($user->id)
             ->setResult(sprintf('کد تخفیف %s برای کاربر ثبت شد.', $coupon->label));
-        $task->prepareFollowup($followupDTO)->save();
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
 
         return JsonResponse::success('کد تخفیف با موفقیت ثبت شد.');
     }

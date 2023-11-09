@@ -40,7 +40,7 @@ abstract class AuthProvider
     public function logout()
     {
         UserService::user()->tokens()?->delete();
-        if (request()->hasCookie(AuthStore::AuthTokenName)) {
+        if (in_array('web', request()->route()->middleware())) {
             UserService::logout();
         }
         $this->store->forget();

@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\TaskDispatcherService\AutomaticTaskDispatcher;
 use App\Core\BPMS\Utilities\TaskUtility;
@@ -46,6 +47,7 @@ class WorkflowFormController
             ]);
 
         $task->prepareTask($workflow, $taskData)->save();
+        event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
 
         return JsonResponse::success('درخواست مشاوره شما با موفقیت ثبت شد.');

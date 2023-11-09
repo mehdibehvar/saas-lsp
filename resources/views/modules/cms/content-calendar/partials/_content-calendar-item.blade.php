@@ -13,7 +13,7 @@
                     <a href="#" class="text-primary-dark">{{ $post->title }}</a>
                 </span>
                 <small class="subtitle">
-                    <img class="avatar sm" src="{{ $post->user->avatar_url }}"
+                    <img class="avatar sm" src="{{ $post?->user?->avatar_url }}"
                          alt="{{ $post->user->display_name }}">
                     {{ $post->user->display_name }}
                 </small>

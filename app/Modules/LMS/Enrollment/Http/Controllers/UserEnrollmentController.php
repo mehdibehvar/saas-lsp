@@ -4,12 +4,13 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -18,12 +19,10 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
-use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Http\Filters\TopicsFilter;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class UserEnrollmentController
 {
@@ -45,7 +44,34 @@ class UserEnrollmentController
             ->orderByDesc('last_log_date')
             ->get();
 
-        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
+        $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            $freeProductsForCurrentUser = null;
+
+            return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
+        }
+
+        $employeeCurrentPositionsName = $employee->allPositions()->pluck('name_en')->toArray();
+
+        $freeProductsForCurrentUser = Product::query()
+            ->where('is_on_sale', 1)
+            ->where(function (Builder $query) use ($employeeCurrentPositionsName) {
+                foreach ($employeeCurrentPositionsName as $name) {
+                    $query->orWhereJsonContains('free_access', $name);
+                }
+            })
+            ->where(function (Builder $query) {
+                $enrollmentProductsIds = Enrollment::query()
+                    ->where('user_id', UserService::userId())
+                    ->where('entity_type', 'lms_products')
+                    ->pluck('entity_id')
+                    ->toArray();
+
+                $query->whereNotIn('id', $enrollmentProductsIds);
+            })
+            ->get();
+
+        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
     }
 
     public function start(Request $request, Product $product)
@@ -55,6 +81,9 @@ class UserEnrollmentController
             return redirect()->route('me.enrollment.list');
         }
         $item = $this->getLastVisitedItem($enrollment);
+        if(is_null($item['item_id']) && is_null($item['chapter_id'])){
+            return redirect()->route('me.enrollment.list');
+        }
 
         return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
     }
@@ -203,6 +232,45 @@ class UserEnrollmentController
         $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
 
         return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn', 'enrollments'));
+    }
+
+    public function enrollFreely(Request $request, Product $product)
+    {
+        if(Enrollment::exists(UserService::userId(), $product->id, 'lms_products')){
+            return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
+        }
+
+        $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            return JsonResponse::forbidden('شما کارمند سازمان نیستید');
+        }
+
+        $employeeAllPositions = $employee->allPositions()->pluck('name_en')->toArray();
+        if(empty(array_intersect($employeeAllPositions,($product->free_access ?? [])))) {
+            return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
+        }
+
+        $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();
+
+        if(!$enrolled){
+            return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
+        }
+
+        $productPublishedChaptersCount = $product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
+            ->count();
+
+        if($productPublishedChaptersCount == 1){
+            return JsonResponse::success('ثبت نام انجام شد', [
+                'backUrl' => route('course.start', $product->slug)
+            ]);
+        }
+
+        return JsonResponse::success('ثبت نام انجام شد', [
+            'backUrl' => route('course.chapters', $product->slug)
+        ]);
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)

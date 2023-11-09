@@ -4,7 +4,7 @@
       data-fn="reloadCurrentTask" data-tab="coupons">
     @csrf
 
-    <input type="hidden" name="capacity" value="1">
+    <input type="hidden" name="limit_per_user" value="1">
     @if($task->user_id)
         <input type="hidden" name="applicable_users[]" value="{{ $task->user_id }}">
     @endif
@@ -64,7 +64,7 @@
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
             <label for="min_cart_price">حداقل مبلغ سفارش</label>
-            <input type="number" name="min_cart_price" value="{{ $coupon->min_cart_price ?? '' }}">
+            <input type="number" name="min_cart_price" value="{{ $coupon->min_cart_price ?? 0 }}">
         </div>
     </div>
 

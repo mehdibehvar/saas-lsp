@@ -36,8 +36,10 @@ class AuthUtility
     public static function getBackUrl(Request $request): string|null
     {
         $backUrl = $request->cookie(AuthController::panelAuthReferer);
-        if ($request->filled('callback_url')){
-            $backUrl = $request->callback_url;
+        if ($request->filled('callback_url')) {
+            $callbackHost = parse_url($request->callback_url, PHP_URL_HOST);
+            $currentHost = parse_url($request->url(), PHP_URL_HOST);
+            $backUrl = $callbackHost === $currentHost ? $request->callback_url : $backUrl;
         }
         Cookie::queue(AuthController::panelAuthReferer, null, time() - 3600);
 

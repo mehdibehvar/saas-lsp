@@ -5,6 +5,7 @@ use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -964,12 +965,29 @@ if (!function_exists('base_storage_url')) {
 }
 
 if (!function_exists('get_cookie_domain')) {
-    function get_cookie_domain()
+    function get_cookie_domain(): string
     {
-        $host = parse_url(config('app.url'))['host'] ?? null;
-        $array = explode(".", $host);
+        $currentHostUrl = parse_url(request()->url(), PHP_URL_HOST);
+        $foreignHostUrl = null;
+        if (isset($_ENV['CORE_URL'])) {
+            $foreignHostUrl = parse_url($_ENV['CORE_URL'], PHP_URL_HOST);
+        } elseif (!is_null(setting('client_url'))) {
+            $foreignHostUrl = parse_url(setting('client_url'), PHP_URL_HOST);
+        }
 
-        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "") . "." . $array[count($array) - 1];
+        if (is_null($currentHostUrl) || is_null($foreignHostUrl) || $currentHostUrl == $foreignHostUrl) {
+            return '';
+        }
+
+        $urlParts = explode('.', $currentHostUrl);
+        $topLevelDomain = end($urlParts);
+        $secondLevelDomain = $urlParts[count($urlParts) - 2] ?? '';
+        if (empty($secondLevelDomain)) {
+            return '';
+        }
+
+        // Example: .7learn.com
+        return ".$secondLevelDomain.$topLevelDomain";
     }
 }
 
@@ -1154,5 +1172,12 @@ if (!function_exists('getFavIcon')) {
         }
 
         return asset("img/icons/$folder/$name.$extension");
+    }
+}
+
+if (!function_exists('newLabel')) {
+    function newLabel(): string
+    {
+        return Coupon::newLabel();
     }
 }

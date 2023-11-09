@@ -19,20 +19,22 @@ class ChangeStateTask implements Action
         }
 
         $eventEntity = BusinessEventUtil::getEntity($event);
+        $actor = BusinessEventUtil::getActor($event);
         /* @var ?Task $task */
         $task = Task::query()
             ->where('workflow_id', '=', $actionEntity->workflow_id)
-            ->where('state_id', '=', $actionEntity->id)
-            ->where('user_id', '=', $event->user->id)
+            ->where('user_id', '=', $actor?->id)
             ->where('entity_type', '=', $eventEntity?->getMorphClass())
             ->where('entity_type', '=', $eventEntity?->getKey())
             ->first();
         if (!$task) {
             return;
         }
+
+        $task->state_id = $actionEntity->id;
         $task->current_state_position = $actionEntity->position;
         $task->save();
 
-        event(new ChangedTaskWorkflowState($task, $actionEntity, $event->user));
+        event(new ChangedTaskWorkflowState($task, $actionEntity->workflow, $actionEntity, $actor));
     }
 }

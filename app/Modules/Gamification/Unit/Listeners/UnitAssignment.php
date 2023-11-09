@@ -60,6 +60,7 @@ class UnitAssignment implements ShouldQueue
     private function unitAlreadyGivenToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): bool
     {
         $entityVarName = $gamificationEvent::entityVarName();
+        $user = BusinessEventUtil::getActor($gamificationEvent);
 
         return UserUnit::query()
             ->where('event_id', '=', $currentEvent->id)
@@ -67,17 +68,18 @@ class UnitAssignment implements ShouldQueue
             ->where('unit_id', '=', $assignmentCondition->unit_id)
             ->where('entity_type', '=', $gamificationEvent->$entityVarName->getMorphClass())
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
-            ->where('actor_id', '=', $gamificationEvent->user->id)
+            ->where('actor_id', '=', $user?->id)
             ->exists();
     }
 
     private function giveUnitToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): void
     {
         $entityVarName = $gamificationEvent::entityVarName();
+        $user = BusinessEventUtil::getActor($gamificationEvent);
 
         $userUnit = new UserUnit;
         $userUnit->event_id = $currentEvent->id;
-        $userUnit->actor_id = $gamificationEvent->user->id;
+        $userUnit->actor_id = $user?->id;
         $userUnit->type = UserUnitType::EARN;
         $userUnit->to_id = $targetUser->id;
         $userUnit->unit_id = $assignmentCondition->unit_id;

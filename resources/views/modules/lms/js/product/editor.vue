@@ -153,7 +153,7 @@
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
-                                                            <a :href="item.id" target="_blank" class="ha-show btn-circle xs si-external-link-r"></a>
+                                                            <a :href="item.watch_item_link" target="_blank" class="ha-show btn-circle xs si-eye"></a>
                                                         </td>
                                                     </tr>
                                                 </template>

@@ -5,6 +5,7 @@ namespace App\Core\Platform\Entities;
 use App\Core\Platform\Database\Factories\ThemeFactory;
 use App\Core\Platform\Enums\ThemeMode;
 use App\Core\User\Entities\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -20,10 +21,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property object $variables
  * @property boolean $is_current
  *
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $deleted_at
  *
- * @property \App\Core\User\Entities\User $creator
+ * @property User $creator
  */
 class Theme extends Model
 {
@@ -31,7 +32,7 @@ class Theme extends Model
 
     protected $table = 'core_themes';
 
-    protected $guarded = 'id';
+    protected $guarded = ['id'];
 
     protected $casts = [
         'mode' => ThemeMode::class,

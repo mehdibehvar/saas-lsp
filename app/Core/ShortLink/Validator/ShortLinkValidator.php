@@ -16,7 +16,7 @@ class ShortLinkValidator extends EntityValidator
 
         return [
             'url' => 'required|url|max:2048',
-            'source' => 'required|string|in:' . implode(',', array_column(ShortLinkSource::cases(), 'value')),
+            'source' => 'nullable|string|in:' . implode(',', array_column(ShortLinkSource::cases(), 'value')),
             'slug' => [
                 'nullable',
                 'max:32',

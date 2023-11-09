@@ -11,7 +11,6 @@ return new class extends Migration {
         Schema::table('core_shortlinks', function (Blueprint $table) {
             $table->enum('source', array_column(ShortLinkSource::cases(), 'value'))
                 ->nullable()
-                ->default(ShortLinkSource::NoUTM->value)
                 ->after('clicks');
         });
     }

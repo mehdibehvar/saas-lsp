@@ -14,14 +14,14 @@ class ChangedTaskWorkflowState extends BaseBusinessEvent
         public Task $task,
         public Workflow $workflow,
         public WorkflowState $state,
-        public User $user
+        public ?User $user
     )
     {
     }
 
     public static function toPersian(): string
     {
-        return 'ورود به مرحله فرایند کار';
+        return 'تغییر مرحله فرایند تسک CRM';
     }
 
     public static function entityVarName(): string

@@ -3,6 +3,7 @@
 namespace App\Core\Providers;
 
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
+use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
@@ -37,6 +38,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
         $this->app->register(AutoActionEventServiceProvider::class);
+        $this->app->register(AutoActionPoliciesServiceProvider::class);
         $this->app->register(BIServiceProvider::class);
 
         $this->app->singleton('setting', function () {

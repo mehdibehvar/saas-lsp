@@ -1,7 +1,8 @@
 <form class="list-row-simple bg-secondary-7 m-0 user-file-form d-none"
       method="POST" action="{{ route('bpms.workflow.followup.store', $task->id) }}"
-      data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask">
+      data-jsc="ajax-form" {{--data-after-success="refresh"--}} data-after-success="closure" data-fn="reloadCurrentTask">
     @csrf
+    <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
 
     <div class="row">
         @if(count($workflow->states) < 7)

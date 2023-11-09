@@ -37,6 +37,11 @@ class BusinessEventUtil
         return $businessEvent->$varName ?? null;
     }
 
+    public static function getActor(BusinessEvent $businessEvent): ?User
+    {
+        return $businessEvent->user;
+    }
+
     public static function getTargetUser(BusinessEvent $businessEvent, Event $currentEvent, string $userIdColumn): ?User
     {
         [$tableName, $column] = explode('.', $userIdColumn);

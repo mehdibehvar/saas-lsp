@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div class="col-12 select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
+        <div class="{{--col-md-6--}} col-12 select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
             <div class="textarea">
                 <label>موارد قابل انتخاب (هر آیتم در یک خط، کلید:مقدار)</label>
                 <textarea name="payload[choices]" rows="3"
@@ -69,14 +69,26 @@
 
         <div class="col-12 ">
             <div class="row align-items-center">
-                <div class="col-lg-4">
-                    <label>
+                <div class="col-lg-8 d-flex gap-4">
+{{--                    <label data-tooltip="ورود مقدار این متغیر در فرم الزامی می باشد.">
+                        <input class="switch" type="checkbox"
+                               name="validation[required]" {{ isset($variable->validation['required']) && $variable->validation['required'] ? 'checked' : ''  }}>
+                        <span>فیلد الزامی</span>
+                    </label>--}}
+
+                    <label data-tooltip="با فعال سازی این گزینه این متغیر در فرم هایی که به کاربر نشان داده می‌شود وجود خواهد داشت.">
                         <input class="switch" type="checkbox"
                                name="display_in_client_form" {{ isset($variable) && $variable->display_in_client_form ? 'checked' : ''  }}>
-                        <span>نمایش در فرم عمومی</span>
+                        <span>نمایش در فرم سمت کاربر</span>
+                    </label>
+
+                    <label data-tooltip="مقدار متغیر های ویژه در بخش توضیحات تسک های CRM نمایش داده می‌شود.">
+                        <input class="switch" type="checkbox"
+                               name="is_key" {{ isset($variable) && $variable->is_key ? 'checked' : ''  }}>
+                        <span>متغیر ویژه</span>
                     </label>
                 </div>
-                <div class="col-lg-8 d-flex">
+                <div class="col-lg-4 d-flex">
                     <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
                 </div>
             </div>

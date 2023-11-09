@@ -2,6 +2,9 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Modules\LMS\Product\DTOs\ProductItemAttachmentServiceDTO;
+use App\Modules\LMS\Product\Http\Resources\AttachmentResourceCollection;
+use App\Modules\LMS\Product\Services\ProductItemAttachmentService;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -31,9 +34,9 @@ class ProductItemAttachmentController extends Controller
      */
     public function list(Request $request, ProductItem $productItem)
     {
-        $attachments = $productItem->attachments()->get()->toArray();
+        $attachments = $productItem->attachments()->get();
 
-        return JsonResponse::success('', $attachments);
+        return JsonResponse::success('', AttachmentResourceCollection::collection($attachments));
     }
 
     /**
@@ -94,22 +97,12 @@ class ProductItemAttachmentController extends Controller
             return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errors());
         }
 
+        $productItemAttachmentService = new ProductItemAttachmentService(
+            ProductItemAttachmentServiceDTO::fromRequest($request, $productItem)
+        );
+
         try {
-            if ($createAttachmentValidator->get('attachment_id')) {
-                $attachment = Attachment::find($createAttachmentValidator->get('attachment_id'));
-                $fileData = json_decode($createAttachmentValidator->get('file'), true);
-                if ($fileData['extension'] == 'mp4') {
-                    $fileData['type'] = 'main_video';
-                }
-                $attachment = Attachment::createOrUpdate($fileData, $createAttachmentValidator->get('title'), $attachment);
-            } else {
-                $fileData = json_decode($createAttachmentValidator->get('file'), true);
-                if ($fileData['extension'] == 'mp4') {
-                    $fileData['type'] = 'main_video';
-                }
-                $attachment = Attachment::createOrUpdate($fileData, $createAttachmentValidator->get('title'));
-                $productItem->addAttachment($attachment);
-            }
+            $attachment = $productItemAttachmentService->save();
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
