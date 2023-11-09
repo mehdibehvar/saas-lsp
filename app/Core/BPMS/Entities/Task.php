@@ -9,6 +9,7 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -64,6 +65,8 @@ use Illuminate\Support\Carbon;
  * @property-read WorkflowState $state
  * @property-read Model $entity
  * @property-read FailureReason $failureReason
+ *
+ * @method static Builder relatedTask(self $relatedTask)
  */
 class Task extends Model
 {
@@ -235,5 +238,22 @@ class Task extends Model
     public function coupons(): MorphMany
     {
         return $this->morphMany(Coupon::class, 'owner');
+    }
+
+    public function scopeRelatedTask(Builder $query, self $relatedTo): Builder
+    {
+        return $query
+            ->where(function (Builder $query) use ($relatedTo) {
+                $query
+                    ->when($relatedTo->user_id, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('user_id', '=', $relatedTo->user_id);
+                    })
+                    ->when($relatedTo->mobile, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('mobile', '=', $relatedTo->mobile);
+                    })
+                    ->when($relatedTo->email, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('email', '=', $relatedTo->email);
+                    });
+            });
     }
 }

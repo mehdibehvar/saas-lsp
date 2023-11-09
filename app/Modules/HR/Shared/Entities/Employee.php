@@ -90,7 +90,12 @@ class Employee extends Model
                     'other_positions' => $otherPositions
                 ]
             );
-        UserPositionUpdated::dispatch($user->id, $position->roles);
+        $otherPositions = Position::query()
+            ->whereIn('id', $otherPositions)
+            ->select('roles')
+            ->pluck('roles')
+            ->toArray();
+        UserPositionUpdated::dispatch($user->id, array_merge(array_merge(...$otherPositions), $position->roles));
 
         return $userEmployee;
     }

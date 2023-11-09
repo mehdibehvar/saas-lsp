@@ -24,6 +24,7 @@
         });
 
         $('select.owner').select2({
+            selectionCssClass: "sm b-0",
             ajax: {
                 url: '{{ route('bpms.workflow.task.available.owners', $workflow->id) }}',
                 dataType: 'json',
