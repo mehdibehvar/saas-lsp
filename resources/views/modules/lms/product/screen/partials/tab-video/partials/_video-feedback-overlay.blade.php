@@ -5,6 +5,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
+            data-method="PUT"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"5"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
@@ -15,6 +16,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
+            data-method="PUT"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"4"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
@@ -25,6 +27,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
+            data-method="PUT"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"3"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
@@ -35,6 +38,7 @@
         <li class="item"
             data-jsc="ajax-request"
             data-stable="true"
+            data-method="PUT"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"2"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
@@ -44,6 +48,7 @@
         </li>
         <li class="item"
             data-stable="true"
+            data-method="PUT"
             data-ajax='{"route": "{{ route('course.complete-item', [$product->slug, $item->id]) }}","rate":"1"}'
             data-after-success="closure"
             data-fn="videoFeedbackSave"
