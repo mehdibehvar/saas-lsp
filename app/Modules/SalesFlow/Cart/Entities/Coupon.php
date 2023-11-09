@@ -3,15 +3,14 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Casts\CouponEntities;
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEntitiesObject;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -120,9 +119,16 @@ class Coupon extends Model
 
     public function hasUserUsedMoreThanLimitPerUser(User $user): bool
     {
-        $numberUsed = $this->carts()
+        $numberUsed = Cart::query()
+            ->where(function (Builder $query) {
+                $query->where('coupon_id', '=', $this->id)
+                    ->orWhereHas('items', function (Builder $query) {
+                       $query->where('coupon_id', '=', $this->id);
+                    });
+            })
             ->where('status', '=', CartStatus::PAID)
-            ->where('user_id', '=', $user->id)->count();
+            ->where('user_id', '=', $user->id)
+            ->count();
 
         return $numberUsed >= $this->limit_per_user;
     }
