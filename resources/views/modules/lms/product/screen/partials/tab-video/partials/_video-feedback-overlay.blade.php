@@ -1,5 +1,5 @@
 <div class="side-overlay {{ is_null($nextItem) ? 'dont-next-item' : '' }}" {!! !is_null($nextItem) ? ' data-redirect="'.route('course.item',[$product->slug,$chapter->id,$nextItem->id]).'"' : '' !!} data-simplebar data-simplebar-direction='rtl'>
-    <span class="side-title" data-user="{{ auth()->user()?->display_name != '' ? auth()->user()?->display_name : auth()->user()?->real_name }}">حس شما نسبت به این جلسه چی بود ؟</span>
+    <span class="side-title" data-success-message-redirect="{{ $FeedbackSuccessMessageRedirect }}" data-success-message="{{ $FeedbackSuccessMessage }}">حس شما نسبت به این جلسه چی بود ؟</span>
     <small class="side-subtitle">پس از ثبت نظر به جلسه بعدی می‌روید</small>
     <ul class="video-list mt-auto">
         <li class="list-item"
@@ -54,7 +54,7 @@
     </ul>
     @if(!is_null($nextItem))
         <a class="card-info next-item disable" data-redirect="{{ route('course.item',[$product->slug,$chapter->id,$nextItem->id]) }}">
-            <div class="text truncate flex-row flex-md-column align-items-center align-items-md-start">
+            <div class="text truncate">
                 <small class="subtitle op-50 truncate">جلسه بعدی<span class="d-none--sm">:</span></small>
                 <span class="title truncate">{{ $nextItem->title }}</span>
             </div>

@@ -23,6 +23,7 @@ use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserEnrollmentController
 {
@@ -187,8 +188,12 @@ class UserEnrollmentController
             EnrollmentLogType::Visited,
         );
         $this->enrollmentLogService->log($enrollmentLogDto);
+        $user = UserService::user();
+        $userName = $user->real_name ?? $user->display_name;
+        $FeedbackSuccessMessageRedirect = 'مرسی '.$userName.' عزیز، در حال انتقال به جلسه بعدی';
+        $FeedbackSuccessMessage = 'مرسی '.$userName.' عزیز، دیدگاهت با موفقیت ذخیره شد';
 
-        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
+        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount', 'FeedbackSuccessMessageRedirect','FeedbackSuccessMessage'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)

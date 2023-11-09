@@ -123,11 +123,11 @@ function videoFeedbackSave(data) {
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
     if (typeof videoScreenSideOverlay.data('redirect') !== 'undefined') {
         window.location.replace(videoScreenSideOverlay.data('redirect'))
-        videoScreenTitle.text('مرسی '+videoScreenTitle.data('user')+' عزیز، در حال انتقال به جلسه بعدی')
+        videoScreenTitle.text(videoScreenTitle.data('success-message-redirect'))
     }
     else{
         videoScreenSideOverlay.find('.spinner').remove()
-        videoScreenTitle.text('مرسی '+videoScreenTitle.data('user')+' عزیز، دیدگاهت با موفقیت ذخیره شد')
+        videoScreenTitle.text(videoScreenTitle.data('success-message'))
         window.setTimeout(function (){
             videoScreenSideOverlay.removeClass('show')
         },1000)
