@@ -192,6 +192,19 @@ class Task extends Model
         ];
     }
 
+    public function getVariableValue(WorkflowVariable $variable): string
+    {
+        if (empty($this->variable_values[$variable->normalizedName()])) {
+            return 'بدون پاسخ';
+        }
+
+        if (isset($variable->payload['choices'][$this->variable_values[$variable->normalizedName()]])) {
+            return $variable->payload['choices'][$this->variable_values[$variable->normalizedName()]];
+        }
+
+        return $this->variable_values[$variable->normalizedName()];
+    }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');

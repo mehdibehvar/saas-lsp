@@ -7,6 +7,22 @@
 
         <div class="list-row-simple bg-white m-0">
             <div class="row">
+                @if(!$workflow->variables->isEmpty())
+                    <div class="col-12">
+                        <div class="row">
+                            @foreach($workflow->variables as $variable)
+                                <div class="col-lg-3 col-md-4 col-6">
+                                    <div class="text-secondary-70">{{ $variable->name_fa }}</div>
+                                    <span>{{ $task->getVariableValue($variable) }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="line-separator first p-0 mt-0"></div>
+                    </div>
+                @endif
+
                 <div class="col-lg-3 col-md-4 col-6">
                     <div class="text-secondary-70">شناسه</div>
                     <span class="d-flex align-items-center gap-2 cursor-pointer" data-jsc="copy"
@@ -52,10 +68,10 @@
                         {{ $task->creator->display_name }}</span>
                     @else
                         <span>
-                                <img class="avatar lg ms-2" data-tooltip="سیستم"
-                                     src="{{ asset('img/7l-robot-light.png') }}">
-                                سیستم
-                            </span>
+                            <img class="avatar lg ms-2" data-tooltip="سیستم"
+                                 src="{{ asset('img/7l-robot-light.png') }}">
+                            سیستم
+                        </span>
                     @endif
                 </div>
                 <div class="col-lg-3 col-md-4 col-6">
