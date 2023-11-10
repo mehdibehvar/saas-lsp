@@ -94,7 +94,7 @@ class WorkflowScreenController
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
 
         return WebResponse::view(
-            'modules.bpms.workflow.screen',
+            'modules.bpms.screen.index',
             array_merge(
                 compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks'),
                 [
@@ -190,7 +190,7 @@ class WorkflowScreenController
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.followup-modal._index',
+            'modules.bpms.followup-modal._index',
             compact(
                 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
                 'userHaveMinAccessSupervisor', 'userOpenTasks', 'userFinalTasks',

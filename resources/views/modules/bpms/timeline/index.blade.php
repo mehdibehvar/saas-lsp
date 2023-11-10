@@ -20,7 +20,8 @@
                         @relativeInclude('partials._progress')
                         @relativeInclude('partials._stats')
                         <div class="col-12">
-                            <div class="line-separator h-fit m-0 p-0 mt-4" style="--line-separator-border: var(--primary-30)"></div>
+                            <div class="line-separator h-fit m-0 p-0 mt-4"
+                                 style="--line-separator-border: var(--primary-30)"></div>
                             @relativeInclude('partials._timeline-task-item')
                             @relativeInclude('partials._timeline-task-item', ['mode' => 'minimal'])
                         </div>
@@ -33,7 +34,7 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @include('modules.bpms.workflow.screen-partials._modal-task-details')
+    @include('modules.bpms.components._modal-task-details')
 @endsection
 
 @push('scripts')

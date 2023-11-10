@@ -2,7 +2,7 @@
     <div class="row justify-content-between align-items-stretch">
         <div class="col-xxl-2-5 col-lg-4">
             <div class="position-sticky top-0">
-                @relativeInclude('sidebar')
+                @relativeInclude('_sidebar')
                 @if($nextTask)
                     <div class="mt-4 mb-2 mb-xl-0 row">
                         <div class="col-6">
@@ -24,17 +24,18 @@
         </div>
         <div class="col-xxl-9-5 col-lg-8">
             <div class="pe-0 pe-lg-4 tab-contents">
-                @relativeInclude('_followups')
-                @relativeInclude('_open-tasks')
-                @relativeInclude('_refer')
-                @relativeInclude('_enrollments')
-                @relativeInclude('_coupons')
-                @relativeInclude('_notices')
-                @relativeInclude('_task-data')
-                @relativeInclude('_task-edit')
+                @relativeInclude('dossier._dossier')
+                @relativeInclude('open-tasks._index')
+                @relativeInclude('refer._index')
+                @relativeInclude('purchases-and-actions._index')
+                @relativeInclude('coupon._index')
+                @relativeInclude('notice._index')
+                @relativeInclude('task-data._index')
+                @relativeInclude('task-edit._index')
             </div>
         </div>
     </div>
 </div>
 
 @relativeInclude('_modal-scripts')
+@stack('modal-scripts')

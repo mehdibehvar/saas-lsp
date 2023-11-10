@@ -1,4 +1,4 @@
-<div class="tab-content {{ $tab == 'distribution' ? 'active' : '' }}">
+<div class="tab-content {{ isset($tab) && $tab == 'distribution' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
             @php($distributionPlan = $workflow->distribution_plan)

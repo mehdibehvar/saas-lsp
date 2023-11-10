@@ -1,4 +1,4 @@
-<div class="tab-content {{ $tab == 'banner' ? 'active' : '' }}">
+<div class="tab-content {{ isset($tab) && $tab == 'banner' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
             <form action="{{ route('bpms.workflow.uploadBanner', ['workflow' => $workflow->id]) }}"

@@ -1,4 +1,4 @@
-<div class="tab-content {{ $tab == 'failureReason' ? 'active' : '' }}">
+<div class="tab-content {{ isset($tab) && $tab == 'failureReason' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
             @relativeInclude('_failure-reason-form')

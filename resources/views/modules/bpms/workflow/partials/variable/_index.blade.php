@@ -1,4 +1,4 @@
-<div class="tab-content {{ $tab == 'variables' ? 'active' : '' }}">
+<div class="tab-content {{ isset($tab) && $tab == 'variables' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
             @relativeInclude('_variable-form')

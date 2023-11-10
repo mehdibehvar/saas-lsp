@@ -7,7 +7,12 @@
 
         <div class="list-row-simple bg-white m-0">
             <div class="row">
-                @include('modules.bpms.workflow.screen-partials._task-form', ['afterSuccess' => 'closure', 'actionData' => 'data-fn=reloadCurrentTask data-tab=edit-task'])
+                @include('modules.bpms.components._task-form',
+                    [
+                        'afterSuccess' => 'closure',
+                        'actionData' => 'data-fn=reloadCurrentTask data-tab=edit-task'
+                    ]
+                )
             </div>
         </div>
 

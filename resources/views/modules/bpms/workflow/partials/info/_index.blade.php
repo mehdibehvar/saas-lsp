@@ -1,4 +1,4 @@
-<div class="tab-content {{ !$tab || $tab == 'info' ? 'active' : '' }}">
+<div class="tab-content {{ !isset($tab) || $tab == 'info' ? 'active' : '' }}">
     <form data-jsc="ajax-form" class="padding-x" data-after-success="refresh" method="post"
           action="{{ isset($workflow) ? route('bpms.workflow.update', $workflow->id) : route('bpms.workflow.store') }}">
         @csrf

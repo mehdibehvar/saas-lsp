@@ -6,7 +6,7 @@
             <i class="close si-cross-r"></i>
         </div>
         <div class="content task-form-wrapper">
-            @relativeInclude('_task-form', ['task' => null])
+            @include('modules.bpms.components._task-form', ['task' => null])
         </div>
     </div>
 </div>

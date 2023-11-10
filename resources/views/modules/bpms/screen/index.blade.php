@@ -11,11 +11,11 @@
 @section('content')
     <div class="dash-content p-stable" style="height: calc(100vh - var(--navbar-height));">
         <section class="parent h-100">
-            @relativeInclude('screen-partials._screen-header')
+            @relativeInclude('partials._screen-header')
             <div class="board">
                 @include('modules.bpms.components._globally-search', ['type' => $workflow->type])
                 @foreach($separatedTasks as $separatedTask)
-                    @relativeInclude('screen-partials._board-item')
+                    @relativeInclude('partials._board-item')
                 @endforeach
             </div>
         </section>
@@ -24,13 +24,13 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @include('modules.bpms.workflow.screen-partials._modal-create-task')
-    @include('modules.bpms.workflow.screen-partials._modal-task-details')
-    @include('modules.bpms.workflow.screen-partials._modal-generate-social-link')
+    @include('modules.bpms.components._modal-create-task')
+    @include('modules.bpms.components._modal-task-details')
+    @include('modules.bpms.screen.partials._modal-generate-social-link')
 @endsection
 
 @push('scripts')
     @include('Script::date-picker')
-    @relativeInclude('screen-partials._screen-scripts')
+    @relativeInclude('partials._screen-scripts')
     <script src="{{ asset('js/pages/bpms-workflow-screen.js') }}"></script>
 @endpush

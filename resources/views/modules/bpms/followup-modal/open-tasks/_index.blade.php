@@ -9,7 +9,7 @@
             <div class="row align-content-stretch">
                 @foreach($userOpenTasks as $task)
                     <div class="col-lg-4 col-md-6 col-12 h-100">
-                        @include('modules.bpms.workflow.screen-partials._task-item', ['isSearchResult' => true])
+                        @include('modules.bpms.components._task-item', ['isSearchResult' => true])
                     </div>
                 @endforeach
 
@@ -22,7 +22,7 @@
 
                 @foreach($userFinalTasks as $task)
                     <div class="col-lg-4 col-md-6 col-12 h-100">
-                        @include('modules.bpms.workflow.screen-partials._task-item', ['isSearchResult' => true])
+                        @include('modules.bpms.components._task-item', ['isSearchResult' => true])
                     </div>
                 @endforeach
             </div>
