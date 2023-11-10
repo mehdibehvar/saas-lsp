@@ -7,9 +7,10 @@
             </span>
         @endif
     </div>
-    <div class="board-list-cards" id="state-{{ $separatedTask->uniqueKey }}" data-simplebar data-simplebar-direction='rtl'>
+    <div class="board-list-cards" id="state-{{ $separatedTask->uniqueKey }}"
+         data-simplebar data-simplebar-direction='rtl'>
         @foreach($separatedTask->tasks as $task)
-            @relativeInclude('_task-item')
+            @include('modules.bpms.components._task-item')
         @endforeach
     </div>
 </div>

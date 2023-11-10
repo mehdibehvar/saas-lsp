@@ -59,7 +59,7 @@ class TaskValidator extends EntityValidator
         if ($workflow->prevent_duplicates && !is_null($duplicateTask = $workflow->isThereATask($taskData, $task?->id))) {
             $this->setError(
                 WebResponse::viewRender(
-                    'modules.bpms.workflow.components._task-error-message',
+                    'modules.bpms.components._task-error-message',
                     compact('duplicateTask')
                 )
             );

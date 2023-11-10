@@ -220,7 +220,7 @@ class WorkflowScreenController
             ->orderByDesc('next_followup_date')->get();
 
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._globally-search-result',
+            'modules.bpms.components._globally-search-result',
             compact('tasksSearchResult', 'searchKey', 'type')
         );
 

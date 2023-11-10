@@ -42,5 +42,5 @@ Route::get('/ui-shortlinks', function () {
 });
 
 Route::get('ui-crm-timeline', function () {
-    return view('modules.bpms.workflow.timeline');
+    return view('modules.bpms.timeline.index');
 })->name('crm-timeline');

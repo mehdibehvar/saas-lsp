@@ -27,7 +27,7 @@
                 </a>
             @endforeach
         </div>
-        <button class="btn-circle transparent si-search-r me-auto" type="button"
+        <button class="btn-circle transparent si-search-r me-auto" type="button" data-tooltip="جستجو در همه تسک ها"
                 onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
     </div>
     <div class="content bg-primary-13 p-2 pt-3">
@@ -118,7 +118,8 @@
                     <i class="d-none si-maximize-flipped-r"></i>
                     <span class="d-none">نمایش همه</span>
                 </button>
-                <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}" data-jsc="modal#create_task">
+                <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}"
+                        data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
                 </button>
