@@ -40,7 +40,6 @@ use Illuminate\Support\Carbon;
  * @property StatePosition $current_state_position
  * @property TaskPriority $priority
  * @property boolean $current_success_probability
- * @property array $failure_reasons
  * @property array $variable_values
  * @property array $payload
  *
@@ -78,7 +77,6 @@ class Task extends Model
         'current_state_position' => StatePosition::class,
         'priority' => TaskPriority::class,
         'current_success_probability' => SuccessProbability::class,
-        'failure_reasons' => 'array',
         'variable_values' => 'array',
         'payload' => 'array',
     ];
@@ -192,6 +190,19 @@ class Task extends Model
             'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
             'priority' => $this->priority->toPersian(),
         ];
+    }
+
+    public function getVariableValue(WorkflowVariable $variable): string
+    {
+        if (empty($this->variable_values[$variable->normalizedName()])) {
+            return 'بدون پاسخ';
+        }
+
+        if (isset($variable->payload['choices'][$this->variable_values[$variable->normalizedName()]])) {
+            return $variable->payload['choices'][$this->variable_values[$variable->normalizedName()]];
+        }
+
+        return $this->variable_values[$variable->normalizedName()];
     }
 
     public function entity(): MorphTo
