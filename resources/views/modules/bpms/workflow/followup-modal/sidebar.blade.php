@@ -30,6 +30,10 @@
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
     </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
+        <i class="si-book-open-r"></i>
+        <span class="title">تسک های باز</span>
+    </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
         <i class="si-arrow-swap-r"></i>
         <span class="title">ارجاع به همکار</span>
@@ -47,7 +51,7 @@
         <span class="title">ارسال پیام</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'task-data' ? 'active' : '' }}">
-        <i class="si-comment-text-r"></i>
+        <i class="si-info-r"></i>
         <span class="title">اطلاعات تسک</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">

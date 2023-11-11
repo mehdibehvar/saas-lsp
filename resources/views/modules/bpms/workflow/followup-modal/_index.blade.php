@@ -25,6 +25,7 @@
         <div class="col-xxl-9-5 col-lg-8">
             <div class="pe-0 pe-lg-4 tab-contents">
                 @relativeInclude('_followups')
+                @relativeInclude('_open-tasks')
                 @relativeInclude('_refer')
                 @relativeInclude('_enrollments')
                 @relativeInclude('_coupons')
