@@ -68,9 +68,16 @@ class FacultyMemberResourceCollection extends JsonResource
             return [];
         }
 
-        $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
-
-        return ProductItemResourceCollection::collection(collect($flattenDemoVideos)->random($randomCount))->toArray($request);
+        $randomCount = (int)$request->get(
+            'random_demo_video_count',
+            min(
+                config('user.resumes.demo_videos.limit'),
+                count($flattenDemoVideos)
+            )
+        );
+        
+        $randomVideos = collect($flattenDemoVideos)->random($randomCount);
+        return ProductItemResourceCollection::collection($randomVideos)->toArray($request);
     }
 
     private function getCommunities($products)

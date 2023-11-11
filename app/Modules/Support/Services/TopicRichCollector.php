@@ -2,6 +2,8 @@
 
 namespace App\Modules\Support\Services;
 
+use App\Core\General\Contracts\Exceptions\ValidateException;
+use App\Exceptions\LSPInvalidData;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\User\Entities\User;
@@ -51,7 +53,7 @@ class TopicRichCollector extends RichCollector
     {
         $validator = TopicWithWhiteListValidator::fromRequest(array_merge($request->all(), $data));
         if ($validator->hasErrors() or $validator->hasCustomError()) {
-            throw new \InvalidArgumentException($validator->errorsForApi()[0]);
+            throw new ValidateException($validator->errorsForApi()[0]);
         }
 
         $topicsFilter = new TopicsFilter();
@@ -61,7 +63,7 @@ class TopicRichCollector extends RichCollector
             ->find($data['id']);
 
         if (!$topic) {
-            throw new \InvalidArgumentException('تاپیک پیدا نشد');
+            throw new LSPInvalidData('تاپیک پیدا نشد');
         }
 
         if (isset($topic->toArray()['replies'])) {

@@ -6,7 +6,7 @@ use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\DB;
-use InvalidArgumentException;
+use App\Exceptions\LSPInvalidData;
 
 class CRMSearchParams
 {
@@ -65,7 +65,7 @@ class CRMSearchParams
         }
 
         if (!in_array($this->entityType, ['lms_products', 'shop_products', 'hlms_courses', 'survey_items'])) {
-            throw new InvalidArgumentException('فیلتر اعمال شده معتبر نمی باشد.');
+            throw new LSPInvalidData('فیلتر اعمال شده معتبر نمی باشد.');
         }
 
         $relatedEntity = DB::table($this->entityType)->find($this->entityId);

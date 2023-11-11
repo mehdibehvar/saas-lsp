@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Services;
 
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Assessment\Entities\Form\FormField;
 
 class FormValidation
@@ -41,7 +42,7 @@ class FormValidation
         $min = explode(':', $role[0]);
         if(strlen($this->value) < $min[1])
         {
-            throw new \InvalidArgumentException('طول فیلد '. $this->formField->title .' باید حداقل '. $min[1] .' باشد.');
+            throw new LSPInvalidData('طول فیلد '. $this->formField->title .' باید حداقل '. $min[1] .' باشد.');
         }
     }
 
@@ -50,14 +51,14 @@ class FormValidation
         $max = explode(':', $role[0]);
         if(strlen($this->value) > $max[1])
         {
-            throw new \InvalidArgumentException('طول فیلد '. $this->formField->title .' باید حداکثر '. $max[1] .' باشد');
+            throw new LSPInvalidData('طول فیلد '. $this->formField->title .' باید حداکثر '. $max[1] .' باشد');
         }
     }
 
     private function email($role)
     {
         if (!filter_var($this->value, FILTER_VALIDATE_EMAIL)) {
-            throw new \InvalidArgumentException('مقدار '. $this->formField->title .' یک ایمیل معتبر نمی باشد.');
+            throw new LSPInvalidData('مقدار '. $this->formField->title .' یک ایمیل معتبر نمی باشد.');
         }
     }
 
@@ -65,7 +66,7 @@ class FormValidation
     {
         if(empty($this->value) or is_null($this->value))
         {
-            throw new \InvalidArgumentException('فیلد '. $this->formField->title .' اجباری است');
+            throw new LSPInvalidData('فیلد '. $this->formField->title .' اجباری است');
         }
     }
 }

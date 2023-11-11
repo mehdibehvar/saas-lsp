@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Entities;
 
+use App\Core\BI\Database\factories\DashboardFactory;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;

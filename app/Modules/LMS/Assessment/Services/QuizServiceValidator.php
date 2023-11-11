@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Services;
 
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Assessment\Exceptions\Business\QuizApplicationException;
 use Illuminate\Support\Carbon;
 
@@ -59,7 +60,7 @@ class QuizServiceValidator
     public function checkIfCurrentQuestionDoesNotExist()
     {
         if (!$this->quizService->currentQuestion) {
-            throw new \InvalidArgumentException('سوال یافت نشد');
+            throw new LSPInvalidData('سوال یافت نشد');
         }
     }
 }
