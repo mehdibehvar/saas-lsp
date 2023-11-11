@@ -7,6 +7,7 @@ use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class FacultyMemberResourceCollection extends JsonResource
@@ -68,9 +69,16 @@ class FacultyMemberResourceCollection extends JsonResource
             return [];
         }
 
-        $randomCount = (int)$request->get('random_demo_video_count') == 0 ? 4 : $request->get('random_demo_video_count');
-
-        return ProductItemResourceCollection::collection(collect($flattenDemoVideos)->random($randomCount))->toArray($request);
+        $randomCount = (int)$request->get(
+            'random_demo_video_count',
+            min(
+                config('user.resumes.demo_videos.limit'),
+                count($flattenDemoVideos)
+            )
+        );
+        
+        $randomVideos = collect($flattenDemoVideos)->random($randomCount);
+        return ProductItemResourceCollection::collection($randomVideos)->toArray($request);
     }
 
     private function getCommunities($products)

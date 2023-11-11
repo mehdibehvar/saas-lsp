@@ -6,6 +6,7 @@ use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Sentry\Laravel\Integration;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -28,6 +29,7 @@ class Handler extends ExceptionHandler
      */
     protected $dontReport = [
         ValidateException::class,
+        HttpResponseException::class,
     ];
 
     /**
@@ -69,6 +71,8 @@ class Handler extends ExceptionHandler
         if ($request->is('api/*')) {
             if ($e instanceof ModelNotFoundException) {
                 return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
+            } else if ($e instanceof HttpResponseException) {
+                return JsonResponse::json($e->getResponse()->getData()->message, $e->getResponse()->getStatusCode());
             }
 
             return JsonResponse::error(
