@@ -46,6 +46,12 @@ class UserController extends Controller
 
         $positions = Position::all();
 
+        if ($request->ajax()) {
+            return JsonResponse::success('', [
+                'users' => $users,
+            ]);
+        }
+
         return WebResponse::view(
             'modules.core.user.list',
             compact('users', 'positions')

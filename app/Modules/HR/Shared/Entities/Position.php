@@ -26,6 +26,11 @@ class Position extends Model
         return PositionFactory::new();
     }
 
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
+
     public static function getForSelect()
     {
         return static::query()->pluck('name_fa', 'name_en')->toArray();
