@@ -26,7 +26,9 @@
            class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex" data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
         <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
            class="row-icon btn-circle sm si-activity d-none d-md-flex" data-tooltip="گزارش عملکرد"></a>
-        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها"></span>
+        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها">
+            <span class="badge">{{ to_persian(count($enrollment->user->enrollments)) }}</span>
+        </span>
         <span class="row-icon btn-circle sm si-edit-3 d-none d-md-flex" data-jsc="footer.collapse-content" data-tooltip="ویرایش"></span>
         <div class="dropdown left border-radius-50">
             <button class="row-icon btn-circle sm si-info"></button>
@@ -79,34 +81,34 @@
                     <td class="text-end">{{ $enrollment->pay_amount_in_persian }} تومان</td>
                     <td>{{ $enrollment->support_expiration_date_in_persian }}</td>
                     <td>{{ $enrollment->expiration_date_in_persian }}</td>
-                    {{--                    <td>-</td>--}}
-                    {{--                    <td class="text-start">-</td>--}}
                 </tr>
                 </tbody>
             </table>
-            {{--            <table class="text-center">--}}
-            {{--                <caption>فاکتورها:</caption>--}}
-            {{--                <thead>--}}
-            {{--                <tr>--}}
-            {{--                    <th class="text-end">عنوان</th>--}}
-            {{--                    <th>سررسید</th>--}}
-            {{--                    <th>مبلغ</th>--}}
-            {{--                    <th>تغیر مبلغ</th>--}}
-            {{--                    <th class="text-start">تغیر وضعیت</th>--}}
-            {{--                </tr>--}}
-            {{--                </thead>--}}
-            {{--                <tbody class="b-0">--}}
-            {{--                <tr>--}}
-            {{--                    <td class="text-end">پرداخت کامل</td>--}}
-            {{--                    <td><?= FAKER('date') ?></td>--}}
-            {{--                    <td><?= FAKER('price') ?></td>--}}
-            {{--                    <td class="text-success">پرداخت شده</td>--}}
-            {{--                    <td class="text-start text-success">--}}
-            {{--                        <i class="si-check-circle icon"></i>--}}
-            {{--                    </td>--}}
-            {{--                </tr>--}}
-            {{--                </tbody>--}}
-            {{--            </table>--}}
+                        <table class="text-center">
+                            <caption>خریدها:</caption>
+                            <thead>
+                            <tr>
+                                <th class="text-end">عنوان</th>
+                                <th>نوع محصول</th>
+                                <th>مبلغ</th>
+                                <th>تاریخ</th>
+{{--                                <th class="text-start">تغیر وضعیت</th>--}}
+                            </tr>
+                            </thead>
+                            <tbody class="b-0">
+                            @foreach($enrollment->user->enrollments as $enrollment)
+                                <tr>
+                                    <td class="text-end">{{ $enrollment->entity->title }}</td>
+                                    <td>{{ $enrollment->type?->toPersian() ?? 'محصول' }}</td>
+                                    <td>{{ $enrollment->pay_amount_in_persian }} تومان</td>
+                                    <td>{{ $enrollment->created_at_in_persian }}</td>
+{{--                                    <td class="text-start text-success">--}}
+{{--                                        <i class="si-check-circle icon"></i>--}}
+{{--                                    </td>--}}
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
         </div>
     </div>
     {{--                    active--}}

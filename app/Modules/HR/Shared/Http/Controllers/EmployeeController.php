@@ -11,6 +11,7 @@ use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
+use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
 use App\Modules\HR\Shared\Http\Resources\EmployeeEditFormResourceCollection;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
@@ -23,6 +24,7 @@ class EmployeeController extends Controller
     {
         $employees = (new EmployeeFilter)
             ->search($request->get('s'))
+            ->whereNotIn('position_id', [Positions::User->value, Positions::Employee->value])
             ->paginate(config('pagination.default_per_page'));
 
         return WebResponse::view('modules.hr.employees.list', compact('employees'));
@@ -30,6 +32,10 @@ class EmployeeController extends Controller
 
     public function addOrEditForm(Request $request, Employee $employee)
     {
+        if(in_array($employee->position_id, [Positions::User->value, Positions::Employee->value])){
+            return redirect()->route('hr.employees.list');
+        }
+
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
