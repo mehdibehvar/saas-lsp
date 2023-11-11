@@ -63,7 +63,7 @@
                                             <select
                                                 class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
                                                 {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
-                                                <option>انتخاب کنید ...</option>
+                                                <option disabled>انتخاب کنید ...</option>
                                                 @if($setting->options)
                                                     @foreach($setting->options as $key => $value)
                                                         @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
