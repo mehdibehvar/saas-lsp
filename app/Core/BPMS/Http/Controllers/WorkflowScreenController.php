@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\TaskSeparatorService\TaskSeparator;
@@ -125,16 +126,7 @@ class WorkflowScreenController
         $followups = Followup::query()
             ->with(['task', 'task.workflow', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query
-                    ->when($task->user_id, function (Builder $query) use ($task) {
-                        $query->where('user_id', '=', $task->user_id);
-                    })
-                    ->when($task->mobile, function (Builder $query) use ($task) {
-                        $query->where('mobile', '=', $task->mobile);
-                    })
-                    ->when($task->email, function (Builder $query) use ($task) {
-                        $query->where('email', '=', $task->email);
-                    });
+                $query->relatedTask($task);
             })
             ->orderByDesc('created_at')
             ->get();
@@ -170,16 +162,7 @@ class WorkflowScreenController
         $notices = Followup::query()
             ->with(['task', 'task.entity', 'creator', 'currentState'])
             ->whereHas('task', function (Builder $query) use ($task) {
-                $query
-                    ->when($task->user_id, function (Builder $query) use ($task) {
-                        $query->where('user_id', '=', $task->user_id);
-                    })
-                    ->when($task->mobile, function (Builder $query) use ($task) {
-                        $query->where('mobile', '=', $task->mobile);
-                    })
-                    ->when($task->email, function (Builder $query) use ($task) {
-                        $query->where('email', '=', $task->email);
-                    });
+                $query->relatedTask($task);
             })
             ->where('type', '=', FollowupType::Notice->value)
             ->orderByDesc('created_at')
@@ -192,12 +175,28 @@ class WorkflowScreenController
             ->latest()
             ->get();
 
+        $userTasks = Task::relatedTask($task)
+            ->withCount(['followups'])
+            ->with(['user', 'owner', 'entity', 'state', 'workflow'])
+            ->where('id', '!=', $task->id)
+            ->orderByDesc('priority')
+            ->orderByDesc('next_followup_date')
+            ->get();
+        $finalStates = $workflow->states
+            ->whereIn('position', [StatePosition::FinalSuccess, StatePosition::FinalFailed, StatePosition::FinalClosed])
+            ->pluck('id')->toArray();
+        $userFinalTasks = $userTasks->whereIn('state_id', $finalStates);
+        $userOpenTasks = $userTasks->whereNotIn('id', $userFinalTasks->pluck('id')->toArray());
+
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(
             'modules.bpms.workflow.followup-modal._index',
-            compact('task', 'workflow', 'nextTask',
+            compact(
                 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
-                'notices', 'currentTab', 'enrollments', 'userHaveMinAccessSupervisor')
+                'userHaveMinAccessSupervisor', 'userOpenTasks', 'userFinalTasks',
+                'notices', 'currentTab', 'enrollments',
+                'task', 'workflow', 'nextTask',
+            )
         );
 
         return JsonResponse::success('', compact('html'));

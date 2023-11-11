@@ -22,8 +22,6 @@ use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Core\User\Validators\API\VerifyCodeForUpdatingMobileNumberValidator;
 use App\Http\Controllers\Controller;
-use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Utilities\EmployeeUtility;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -32,7 +30,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use InvalidArgumentException;
+use App\Exceptions\TechnicalException;
 
 class UserController extends Controller
 {
@@ -132,7 +130,7 @@ class UserController extends Controller
             $user->updateDescription($updateUserValidator->get('description'));
 
             if (!$user->save()) {
-                throw new InvalidArgumentException('لطفا دوباره تلاش کنید');
+                throw new TechnicalException('لطفا دوباره تلاش کنید');
             }
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

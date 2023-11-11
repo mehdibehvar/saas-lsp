@@ -25,7 +25,7 @@ class CreateShortLinkForHlmsCourses
         $defaultDomain = DomainUtility::getDefault();
         $courseShortLinks = ShortLink::query()
             ->where('entity_type', '=', (new Course)->getMorphClass())
-            ->where('source', '=', ShortLinkSource::NoUTM)
+            ->whereNull('source')
             ->pluck('entity_id')->toArray();
         $coursesWithoutShortLinks = Course::query()
             ->whereNotIn('id', $courseShortLinks)

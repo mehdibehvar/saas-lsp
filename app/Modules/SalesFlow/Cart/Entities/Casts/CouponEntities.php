@@ -4,7 +4,7 @@ namespace App\Modules\SalesFlow\Cart\Entities\Casts;
 
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEntitiesObject;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
-use InvalidArgumentException;
+use App\Exceptions\LSPInvalidData;
 
 class CouponEntities implements CastsAttributes
 {
@@ -21,7 +21,7 @@ class CouponEntities implements CastsAttributes
     public function set($model, string $key, $value, array $attributes)
     {
         if (!$value instanceof CouponEntitiesObject) {
-            throw new InvalidArgumentException('پارامتر ارسال شده معتبر نمی باشد.');
+            throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
         }
 
         return json_encode($value->entities(), JSON_UNESCAPED_UNICODE);

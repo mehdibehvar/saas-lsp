@@ -6,7 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use InvalidArgumentException;
+use App\Exceptions\LSPInvalidData;
 
 abstract class Policy
 {
@@ -57,7 +57,7 @@ abstract class Policy
     public function __get($key)
     {
         if (!isset(static::$$key)) {
-            throw new InvalidArgumentException("Child class ".get_called_class()." failed to define $key property.");
+            throw new LSPInvalidData("Child class ".get_called_class()." failed to define $key property.");
         }
 
         return static::$$key;

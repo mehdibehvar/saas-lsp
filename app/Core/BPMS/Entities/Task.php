@@ -9,6 +9,7 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -40,7 +41,6 @@ use Illuminate\Support\Carbon;
  * @property StatePosition $current_state_position
  * @property TaskPriority $priority
  * @property boolean $current_success_probability
- * @property array $failure_reasons
  * @property array $variable_values
  * @property array $payload
  *
@@ -65,6 +65,8 @@ use Illuminate\Support\Carbon;
  * @property-read WorkflowState $state
  * @property-read Model $entity
  * @property-read FailureReason $failureReason
+ *
+ * @method static Builder relatedTask(self $relatedTask)
  */
 class Task extends Model
 {
@@ -78,7 +80,6 @@ class Task extends Model
         'current_state_position' => StatePosition::class,
         'priority' => TaskPriority::class,
         'current_success_probability' => SuccessProbability::class,
-        'failure_reasons' => 'array',
         'variable_values' => 'array',
         'payload' => 'array',
     ];
@@ -194,6 +195,19 @@ class Task extends Model
         ];
     }
 
+    public function getVariableValue(WorkflowVariable $variable): string
+    {
+        if (empty($this->variable_values[$variable->normalizedName()])) {
+            return 'بدون پاسخ';
+        }
+
+        if (isset($variable->payload['choices'][$this->variable_values[$variable->normalizedName()]])) {
+            return $variable->payload['choices'][$this->variable_values[$variable->normalizedName()]];
+        }
+
+        return $this->variable_values[$variable->normalizedName()];
+    }
+
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
@@ -237,5 +251,22 @@ class Task extends Model
     public function coupons(): MorphMany
     {
         return $this->morphMany(Coupon::class, 'owner');
+    }
+
+    public function scopeRelatedTask(Builder $query, self $relatedTo): Builder
+    {
+        return $query
+            ->where(function (Builder $query) use ($relatedTo) {
+                $query
+                    ->when($relatedTo->user_id, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('user_id', '=', $relatedTo->user_id);
+                    })
+                    ->when($relatedTo->mobile, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('mobile', '=', $relatedTo->mobile);
+                    })
+                    ->when($relatedTo->email, function (Builder $query) use ($relatedTo) {
+                        $query->orWhere('email', '=', $relatedTo->email);
+                    });
+            });
     }
 }

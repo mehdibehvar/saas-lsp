@@ -3,6 +3,7 @@
       data-after-failed="taskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
+    <div id="response-message"></div>
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
@@ -124,7 +125,6 @@
         </button>
     </div>
 
-    <div id="response-message"></div>
 </form>
 
 @relativeInclude('_task-form-scripts')

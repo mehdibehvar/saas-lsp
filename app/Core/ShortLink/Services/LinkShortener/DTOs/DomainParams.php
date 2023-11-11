@@ -2,6 +2,7 @@
 
 namespace App\Core\ShortLink\Services\LinkShortener\DTOs;
 
+use App\Exceptions\LSPInvalidData;
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Support\Arrayable;
 
@@ -29,7 +30,7 @@ class DomainParams implements Arrayable
     public function setSort(?string $sort): self
     {
         if (!in_array($sort, ['desc', 'asc'])) {
-            throw new InvalidArgumentException('مقدار ارسالی نامعتبر است.');
+            throw new LSPInvalidData('مقدار ارسالی نامعتبر است.');
         }
 
         $this->sort = $sort;

@@ -16,10 +16,9 @@
         <div class="avatar-info xxl">
             <img class="avatar ms-2" alt="{{ $task->username }}"
                  src="{{ $task->user ? $task->user->avatar_url : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
-            @php($lastFollowup = $taskFollowups->whereNotNull('success_probability')->sortByDesc('created_at')->first())
-            @if($lastFollowup && $lastFollowup->success_probability)
-                <div data-tooltip="{{ $lastFollowup->success_probability->toPersian() }}" class="radio-image info"
-                     style="background-image: url({{ $lastFollowup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
+            @if($task->current_success_probability)
+                <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
+                     style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
             @endif
         </div>
         <span class="title lg d-flex flex-column">
@@ -30,6 +29,10 @@
     <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
+        <i class="si-book-open-r"></i>
+        <span class="title">تسک های باز</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
         <i class="si-arrow-swap-r"></i>
@@ -46,6 +49,10 @@
     <li class="item {{ isset($currentTab) && $currentTab == 'notices' ? 'active' : '' }}">
         <i class="si-comment-text-r"></i>
         <span class="title">ارسال پیام</span>
+    </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'task-data' ? 'active' : '' }}">
+        <i class="si-info-r"></i>
+        <span class="title">اطلاعات تسک</span>
     </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">
         <i class="si-edit-3-r"></i>

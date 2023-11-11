@@ -25,7 +25,7 @@ class CreateShortLinkForCmsPosts
         $defaultDomain = DomainUtility::getDefault();
         $postShortLinks = ShortLink::query()
             ->where('entity_type', '=', (new Post)->getMorphClass())
-            ->where('source', '=', ShortLinkSource::NoUTM)
+            ->whereNull('source')
             ->pluck('entity_id')->toArray();
         $postsWithoutShortLinks = Post::query()
             ->whereNotIn('id', $postShortLinks)
