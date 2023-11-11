@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'مدیریت ماژول')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items',[route('platform.module.list') => 'مدیریت ماژول', "ویرایش ماژول‌ $module->name_fa"])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section data-jsc="tabs">
