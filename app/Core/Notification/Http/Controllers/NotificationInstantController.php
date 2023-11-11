@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notification\Validators\NotificationInstantValidator;
 use App\Core\Notification\Validators\NotificationMessageValidator;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -33,7 +34,12 @@ class NotificationInstantController extends Controller
                 $userIds = $position->employees->pluck('user_id')->toArray();
                 break;
             case 'roles':
-                $role = Role::with('users')->find($request->get('role_id'));
+                $positions = Position::whereJsonContains('roles', (int)$request->get('role_id'))
+                    ->whereJsonLength('roles', '>', 0)
+                    ->get()
+                    ->pluck('id')->toArray();
+                $userIds = Employee::whereIn('position_id', $positions)
+                    ->pluck('user_id')->toArray();
                 break;
             case 'users':
                 $userIds = $request->get('user_id');
