@@ -19,7 +19,7 @@ class LinkShortener
         $provider = config('services.shortener.provider');
         $apiKey = config('services.shortener.api_key');
 
-        return !is_null($provider) && !is_null($apiKey);
+        return !is_null($provider) && !is_null($apiKey) && !in_array($provider, LinkShortenerMap::cases());
     }
 
     /**
