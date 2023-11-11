@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService\Handlers;
+namespace App\Core\BPMS\Services\TaskSearch\Handlers;
 
-use App\Core\BPMS\TaskSearchService\Contracts\SearchHandler;
-use App\Core\User\Entities\User;
+use App\Core\BPMS\Services\TaskSearch\Contracts\SearchHandler;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 
 class OnlyRelatedEntityTasks implements SearchHandler
 {

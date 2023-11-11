@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService;
+namespace App\Core\BPMS\Services\TaskSearch;
 
-use App\Core\BPMS\TaskSearchService\Handlers\OnDateRange;
-use App\Core\BPMS\TaskSearchService\Handlers\OnDateRangeForDelayed;
-use App\Core\BPMS\TaskSearchService\Handlers\OnlyCurrentOwnerTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\OnlyFailureReasonTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\OnlyRelatedEntityTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\OnlyWorkflowTypeTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\OwnerTasks;
-use App\Core\BPMS\TaskSearchService\Handlers\SearchText;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnDateRange;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnDateRangeForDelayed;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyCurrentOwnerTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\SearchText;
 
 enum HandlerMap: string
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\BPMS\TaskDispatcherService;
+namespace App\Core\BPMS\Services\TaskDispatcher;
 
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers\Random;
+use App\Core\BPMS\Services\TaskDispatcher\Contracts\Dispatcher;
+use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\Random;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class AutomaticTaskDispatcher

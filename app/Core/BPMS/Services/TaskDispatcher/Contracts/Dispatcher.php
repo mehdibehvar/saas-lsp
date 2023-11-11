@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\TaskDispatcherService\Contracts;
+namespace App\Core\BPMS\Services\TaskDispatcher\Contracts;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;

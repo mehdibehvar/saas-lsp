@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\BPMS\TaskDispatcherService\Dispatchers;
+namespace App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
 
 use App\Core\BPMS\DTOs\DateRange;
-use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
+use App\Core\BPMS\Services\TaskDispatcher\Contracts\Dispatcher;
 
-class LastFollowerInTheLastWeek extends Dispatcher
+class LastFollowerInTheLastMonth extends Dispatcher
 {
     public function dispatch(): bool
     {

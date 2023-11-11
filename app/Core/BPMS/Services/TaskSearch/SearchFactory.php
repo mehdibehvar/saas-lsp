@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService;
+namespace App\Core\BPMS\Services\TaskSearch;
 
-use App\Core\BPMS\TaskSearchService\Contracts\SearchFactory as SearchFactoryInterface;
-use App\Core\BPMS\TaskSearchService\Contracts\SearchHandler;
+use App\Core\BPMS\Services\TaskSearch\Contracts\SearchFactory as SearchFactoryInterface;
+use App\Core\BPMS\Services\TaskSearch\Contracts\SearchHandler;
 
 class SearchFactory implements SearchFactoryInterface
 {

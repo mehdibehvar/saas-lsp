@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\TaskSeparatorService;
+namespace App\Core\BPMS\Services\TaskSeparator;
 
 use App\Core\BPMS\Entities\Workflow;
 use Illuminate\Database\Eloquent\Collection;

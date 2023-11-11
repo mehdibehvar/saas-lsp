@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService\Contracts;
+namespace App\Core\BPMS\Services\TaskSearch\Contracts;
 
-use App\Core\BPMS\TaskSearchService\HandlerMap;
+use App\Core\BPMS\Services\TaskSearch\HandlerMap;
 
 interface SearchFactory
 {

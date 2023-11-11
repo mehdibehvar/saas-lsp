@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\BPMS\TaskDispatcherService\Dispatchers;
+namespace App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
 
-use App\Core\BPMS\TaskDispatcherService\Contracts\Dispatcher;
+use App\Core\BPMS\Services\TaskDispatcher\Contracts\Dispatcher;
 
 class MostIdleEmployee extends Dispatcher
 {

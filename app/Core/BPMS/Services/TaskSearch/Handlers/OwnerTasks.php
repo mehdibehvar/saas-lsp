@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService\Handlers;
+namespace App\Core\BPMS\Services\TaskSearch\Handlers;
 
-use App\Core\BPMS\TaskSearchService\Contracts\SearchHandler;
+use App\Core\BPMS\Services\TaskSearch\Contracts\SearchHandler;
 use Illuminate\Database\Eloquent\Builder;
 
 class OwnerTasks implements SearchHandler

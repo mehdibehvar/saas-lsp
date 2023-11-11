@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService;
+namespace App\Core\BPMS\Services\TaskSearch;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Enums\WorkflowType;

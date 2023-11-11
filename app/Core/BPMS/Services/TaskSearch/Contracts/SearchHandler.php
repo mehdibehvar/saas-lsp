@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\TaskSearchService\Contracts;
+namespace App\Core\BPMS\Services\TaskSearch\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
 
