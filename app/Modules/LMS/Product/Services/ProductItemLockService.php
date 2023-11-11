@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Services;
 
 use App\Core\General\Utilities\PercentageCalculation;
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -14,7 +15,7 @@ class ProductItemLockService
     public function isLock(Enrollment $enrollment, ProductItem $productItem): bool
     {
         if ($enrollment->entity_id != $productItem->product_id) {
-            throw new \InvalidArgumentException('Enrollment does not match with product item');
+            throw new LSPInvalidData('Enrollment does not match with product item');
         }
 
         $totalProductPublishedItemsCount = $this->getTotalProductItemsCount($productItem);

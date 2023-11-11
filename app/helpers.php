@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
+use App\Exceptions\LSPInvalidData;
 
 if (!function_exists('menu')) {
     function menu(): \App\Core\Access\Services\MenuService
@@ -221,7 +222,7 @@ if (!function_exists('can')) {
     function can(string|array $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
-            throw new InvalidArgumentException('User is not login');
+            throw new LSPInvalidData('User is not login');
         }
         if (!is_null($user)) {
             return in_array($permission, $user->permissions);

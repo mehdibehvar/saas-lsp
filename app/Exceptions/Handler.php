@@ -30,6 +30,7 @@ class Handler extends ExceptionHandler
     protected $dontReport = [
         ValidateException::class,
         HttpResponseException::class,
+        LSPInvalidData::class,
     ];
 
     /**
@@ -60,7 +61,7 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $e)
     {
         // Handle Entity Validator exceptions.
-        if ($e instanceof ValidateException) {
+        if ($e instanceof ValidateException || $e instanceof LSPInvalidData) {
             if ($request->ajax() || $request->is('api/*')) {
                 return JsonResponse::unprocessableEntity($e->firstError());
             }

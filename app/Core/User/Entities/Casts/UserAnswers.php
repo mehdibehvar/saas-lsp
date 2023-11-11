@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities\Casts;
 
+use App\Exceptions\LSPInvalidData;
 use App\Core\Persona\Entities\UserQuestion;
 use App\Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
 use http\Exception\InvalidArgumentException;
@@ -29,7 +30,7 @@ final class UserAnswers implements CastsAttributes
     public function set($model, $key, $value, $attributes)
     {
         if (! $value instanceof UserAnswersValueObject) {
-            throw new InvalidArgumentException('The given value is not an Address instance.');
+            throw new LSPInvalidData('The given value is not an Address instance.');
         }
 
         return json_encode([

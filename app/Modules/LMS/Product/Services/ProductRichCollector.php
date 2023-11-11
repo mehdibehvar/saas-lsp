@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Exceptions\LSPInvalidData;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\RichCollector;
@@ -350,7 +351,7 @@ class ProductRichCollector extends RichCollector
 
     public function result(string $key = null): array
     {
-        return is_null($key) ? $this->data : $this->data[$key];
+        return is_null($key) ? $this->data : ($this->data[$key] ?? []);
     }
 
     private function findProduct($productId): Product
@@ -358,7 +359,7 @@ class ProductRichCollector extends RichCollector
         $product = Product::find($productId);
 
         if (!$product) {
-            throw new \InvalidArgumentException('Product not found');
+            throw new LSPInvalidData('Product not found');
         }
 
         return $product;
@@ -369,7 +370,7 @@ class ProductRichCollector extends RichCollector
         $productItem = ProductItem::find($productItemId);
 
         if (!$productItem) {
-            throw new \InvalidArgumentException('Product item not found');
+            throw new LSPInvalidData('Product item not found');
         }
 
         return $productItem;

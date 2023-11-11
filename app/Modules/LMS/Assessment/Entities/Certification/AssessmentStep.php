@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use App\Exceptions\LSPInvalidData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -106,7 +107,7 @@ class AssessmentStep extends Model
             return $this->belongsTo(KataQuestion::class, 'item_id');
         }
 
-        throw new \InvalidArgumentException('Item for this type does not exist');
+        throw new LSPInvalidData('Item for this type does not exist');
     }
 
     public function quiz(): BelongsTo
@@ -134,7 +135,7 @@ class AssessmentStep extends Model
             return $this->belongsTo(InterviewAnswerSheet::class, 'answer_sheet_id');
         }
 
-        throw new \InvalidArgumentException('Answer Sheet for this type does not exist');
+        throw new LSPInvalidData('Answer Sheet for this type does not exist');
     }
 
     /*Statuses*/

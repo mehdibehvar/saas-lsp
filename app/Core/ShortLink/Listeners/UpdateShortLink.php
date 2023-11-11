@@ -14,7 +14,7 @@ use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use InvalidArgumentException;
+use App\Exceptions\LSPInvalidData;
 
 class UpdateShortLink implements ShouldQueue
 {
@@ -29,7 +29,7 @@ class UpdateShortLink implements ShouldQueue
         }
 
         if (!$this->eventIsValid($event)) {
-            throw new InvalidArgumentException('The Event is invalid!');
+            throw new LSPInvalidData('The Event is invalid!');
         }
         $entity = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
