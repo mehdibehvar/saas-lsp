@@ -2,7 +2,7 @@
 @section('title', 'تنظیمات سئو')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['تنظیمات سئو', 'مارکتینگ'])
+        @slot('items', ['مدیریت سئو'])
     @endcomponent
 @endsection
 @section('content')

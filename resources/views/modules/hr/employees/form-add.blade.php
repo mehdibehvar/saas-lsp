@@ -1,5 +1,12 @@
 @extends('layouts.base')
-@section('title', 'افزودن/ویرایش کارمند')
+@php($title=request()->is('*/edit')?'ویرایش کارمند':'افزودن کارمند')
+@section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [
+                route('hr.employees.list') => 'کارکنان',$title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -7,7 +14,7 @@
                 <div class="item active">
                     <i class="icon si-user-plus"></i>
                     <div class="text">
-                        <span class="title">افزودن/ویرایش کارمند</span>
+                        <span class="title">{{$title}}</span>
                     </div>
                 </div>
             </div>

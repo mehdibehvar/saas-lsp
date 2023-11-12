@@ -1,5 +1,10 @@
 @extends('layouts.base')
-@section('title', 'افزودن/ویرایش شایستگی')
+@section('title', 'افزودن شایستگی')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('hr.competency.list')=>'شایستگی ها','افزودن شایستگی'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -7,7 +12,7 @@
                 <div class="item active">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">افزودن/ویرایش شایستگی</span>
+                        <span class="title">افزودن شایستگی</span>
                     </div>
                 </div>
             </div>
