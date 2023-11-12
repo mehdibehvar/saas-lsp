@@ -26,7 +26,7 @@ class TaskController
         $currentUser = UserService::user();
         $user = User::query()->find($request->get('user'));
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._task-form',
+            'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser')
         );
 

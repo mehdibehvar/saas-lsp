@@ -66,6 +66,9 @@ use Illuminate\Support\Carbon;
  * @property-read Model $entity
  * @property-read FailureReason $failureReason
  *
+ * Accessor
+ * @property-read string $username
+ *
  * @method static Builder relatedTask(self $relatedTask)
  */
 class Task extends Model
