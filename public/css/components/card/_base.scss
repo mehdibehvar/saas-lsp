@@ -474,13 +474,16 @@
                 position: absolute;
                 inset: 0;
                 content: '';
-                background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
+                background: linear-gradient(0deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 50%);
                 z-index: 3;
             }
             img{
                 width: 100%;
                 position: relative;
                 z-index: 1;
+            }
+            &:not(.theme){
+                color: white;
             }
             &.theme {
                 &:before{
