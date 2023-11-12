@@ -27,8 +27,12 @@
                 </a>
             @endforeach
         </div>
-        <button class="btn-circle transparent si-search-r me-auto" type="button" data-tooltip="جستجو در همه تسک ها"
-                onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+        <div class="me-auto">
+            <a class="btn-circle transparent si-crosshair-r" data-tooltip="نمایش متمرکز"
+               href="{{ route('bpms.workflow.timeline', $workflow->type) }}"></a>
+            <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
+                    onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+        </div>
     </div>
     <div class="content bg-primary-13 p-2 pt-3">
         <div class="row">
@@ -64,7 +68,7 @@
                             </div>
                             <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
                             <div class="d-flex gap-1">
-                                <button type="submit" for="" class="btn-primary sm w-50">اعمال فیلتر</button>
+                                <button type="submit" class="btn-primary sm w-50">اعمال فیلتر</button>
                                 <a href="{{ route('bpms.workflow.screen', $workflow->id) }}" class="btn-danger sm w-50">حذف فیلتر</a>
                             </div>
                         </div>

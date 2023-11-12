@@ -37,5 +37,6 @@
     </div>
 </div>
 
-@relativeInclude('_modal-scripts')
+@include('Script::date-picker')
+<script src="{{ asset('js/pages/bpms-task-modal.js') }}"></script>
 @stack('modal-scripts')

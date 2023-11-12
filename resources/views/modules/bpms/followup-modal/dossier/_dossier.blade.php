@@ -27,8 +27,10 @@
         <div class="pt-4 gap-0">
 
             <div class="list-row-simple m-0 py-4 mb-4">
-                @if($task->description)
-                    <p class="t-text text-secondary-70 d-block">{!! $task->description !!}</p>
+                @if(!is_null($task->description))
+                    <p class="t-text text-secondary-70 d-block">
+                        {!! str_replace(PHP_EOL, '<br />', $task->description) !!}
+                    </p>
                 @endif
 
                 @if(!$workflow->variables->where('is_key', '=', true)->isEmpty())

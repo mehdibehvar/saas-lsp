@@ -71,7 +71,7 @@
         <div class="col-12">
             <p>توضیحات</p>
             <textarea name="description" rows="2" style="height: auto"
-                      class="">{!! $task->description ?? '' !!}</textarea>
+                      class="">{!! $task && !is_null($task->description) ? str_replace(['<br>', '<br />', '<br/>'], PHP_EOL, $task->description) : '' !!}</textarea>
         </div>
     </div>
 

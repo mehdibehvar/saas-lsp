@@ -7,7 +7,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers;
+use App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
 use App\Core\BPMS\Validators\WorkflowUploadBannerValidator;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;

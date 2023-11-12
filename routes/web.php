@@ -40,7 +40,3 @@ Route::view('/my-points/{id}', 'widgets.mypoints.index')->name('my-points');
 Route::get('/ui-shortlinks', function () {
     return view('modules.core.shortlinks-ui.modal');
 });
-
-Route::get('ui-crm-timeline', function () {
-    return view('modules.bpms.timeline.index');
-})->name('crm-timeline');

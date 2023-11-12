@@ -24,7 +24,7 @@ class SearchService
                 ->query($query, $params->dateRange());
         }
 
-        if (!$params->showAny() && !has_min_access(RoleLevel::Supervisor, 'bpms')) {
+        if (!$params->showAny() || !has_min_access(RoleLevel::Supervisor, 'bpms')) {
             $query = $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
                 ->query($query, $params->currentUser());
         }

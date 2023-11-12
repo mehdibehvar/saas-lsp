@@ -1,7 +1,6 @@
 @extends('layouts.base')
 
 @section('title', 'پیگیری‌های ')
-@php($type = 'sale')
 
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard' => true])
@@ -17,13 +16,16 @@
                 <div class="content bg-primary-13 padding">
                     @include('modules.bpms.components._globally-search', ['type' => $type, 'position' => 'right'])
                     <div class="row align-items-center g-2">
-                        @relativeInclude('partials._progress')
-                        @relativeInclude('partials._stats')
+                        <div class="all-progress">
+                            @relativeInclude('partials._timeline-progress')
+                        </div>
+                        @relativeInclude('partials._timeline-stats')
                         <div class="col-12">
                             <div class="line-separator h-fit m-0 p-0 mt-4"
                                  style="--line-separator-border: var(--primary-30)"></div>
-                            @relativeInclude('partials._timeline-task-item')
-                            @relativeInclude('partials._timeline-task-item', ['mode' => 'minimal'])
+                            @foreach($tasks as $task)
+                                @relativeInclude('partials._timeline-task-item', ['mode' => $loop->first ? 'normal' : 'minimal'])
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -39,4 +41,5 @@
 
 @push('scripts')
     @include('Script::date-picker')
+    @relativeInclude('partials._timeline-scripts')
 @endpush

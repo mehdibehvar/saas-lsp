@@ -4,7 +4,7 @@
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
-                 src="{{ $task?->user?->avatar_url ? $task->user->avatar_url : asset('img/gravatar.jpeg') }}"
+                 src="{{ $task?->user?->avatar_url ?? asset('img/gravatar.jpeg') }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
@@ -29,7 +29,9 @@
     @endif
 
     <div class="content">
-        <p class="paragraph">{!! $task->description ?? '' !!}</p>
+        @if(!is_null($task->description))
+            <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
+        @endif
         <div class="d-flex align-items-center justify-content-end gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
                 <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
@@ -63,23 +65,23 @@
         <div class="menu" style="width: 250px">
             @if($task->id)
                 <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->id }}"></i>
                     <span class="truncate">
-                        <span>شناسه کاربر: </span>
+                        <span>User id:</span>
                         <span>{{ $task->id }}</span>
                     </span>
-                    <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="{{ $task->id }}"></i>
                 </div>
             @endif
             @if($task->mobile)
                 <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->mobile }}"></i>
                     <span class="truncate">{{ to_persian($task->mobile) }}</span>
-                    <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="{{ $task->mobile }}"></i>
                 </div>
             @endif
             @if($task->email)
                 <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->email }}"></i>
                     <span class="truncate">{{ $task->email }}</span>
-                    <i class="si-copy-r ms-auto cursor-pointer" data-jsc="copy" data-value="{{ $task->email }}"></i>
                 </div>
             @endif
         </div>

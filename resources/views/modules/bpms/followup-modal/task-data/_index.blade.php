@@ -65,7 +65,7 @@
                     @if(!is_null($task->creator))
                         <img class="avatar lg ms-2" data-tooltip="{{ $task->creator->display_name }}"
                              src="{{ $task->creator->avatar_url }}">
-                        {{ $task->creator->display_name }}</span>
+                        <span>{{ $task->creator->display_name }}</span>
                     @else
                         <span>
                             <img class="avatar lg ms-2" data-tooltip="سیستم"
@@ -149,10 +149,10 @@
                     </div>
                 </div>
 
-                @if($task->description)
+                @if(!is_null($task->description))
                     <div class="col-12">
                         <div class="text-secondary-70">توضیحات</div>
-                        <span>{{ $task->description }}</span>
+                        <span>{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</span>
                     </div>
                 @endif
             </div>

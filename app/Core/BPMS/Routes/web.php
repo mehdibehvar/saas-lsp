@@ -6,11 +6,14 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
+use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
+use App\Core\BPMS\Http\Controllers\TaskModalController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
 use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
+use App\Core\BPMS\Http\Controllers\WorkflowTimelineController;
 use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,13 +28,20 @@ Route::prefix('core/bpms/workflow')
             ->can('view', 'workflow')
             ->name('screen');
 
-        Route::post('{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+        Route::post('{task:id}/task-modal', [TaskModalController::class, 'getModal'])
             ->can('view', Task::class . ',task')
             ->name('followup.modal');
 
-        Route::post('globally/search', [WorkflowScreenController::class, 'globallySearch'])
+        Route::post('globally/search', [TaskGloballySearchController::class, 'search'])
             ->can('viewAny', Workflow::class)
             ->name('globallySearch');
+    });
+
+Route::prefix('core/bpms/crm')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
+            ->name('timeline');
     });
 
 // Task routes:
