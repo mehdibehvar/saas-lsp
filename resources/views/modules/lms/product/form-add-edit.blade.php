@@ -182,7 +182,7 @@
                                     @relativeInclude('partials._stream-service', ['title'=> sprintf("سرویس %s", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => ''])
                                 @endif
                                 @if($product->use_streaming && $product->stream_id)
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian(), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", ($product->stream_service ? \App\Modules\LMS\Product\Enums\ProductStreamService::from($product->stream_service)->toPersian() : ''), $product->stream_id), 'icon' => 'si-checkbox-circle-r'])
                                 @elseif($product->use_streaming && !$product->stream_id)
                                     @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (بدون فولدر آیدی)", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-alert-triangle'])
                                     <p class="alert bg-danger"><i class="icon si-alert-triangle"></i> {{sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
