@@ -38,7 +38,7 @@ class ProductResource extends JsonResource
     private function getAdditives(Request $request)
     {
         // TODO:Ask about a dedicated key for each project
-        $appName = $request->header('app_name');
+        $appName = $request->header('APP-NAME');
         if (!is_null($appName)) {
             if ($appName === 'lux_cake') {
                 return [
