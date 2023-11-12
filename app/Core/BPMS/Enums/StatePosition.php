@@ -25,6 +25,11 @@ enum StatePosition: string
         return $this == self::Start;
     }
 
+    public function isFinalSuccess(): bool
+    {
+        return $this == self::FinalSuccess;
+    }
+
     public function isFinal(): bool
     {
         return str_contains($this->value, 'final');
@@ -76,5 +81,14 @@ enum StatePosition: string
     public function bgColor(): string
     {
         return "bg-{$this->colorClass()}";
+    }
+
+    public function getJSActionClass(): string
+    {
+        return match ($this) {
+            self::FinalClosed, self::Start, self::Middle => '',
+            self::FinalSuccess => 'hidden-followup-date',
+            self::FinalFailed => 'replace-followup-date',
+        };
     }
 }

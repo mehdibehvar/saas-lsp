@@ -54,12 +54,11 @@
             </div>
         </div>
 
-        <div class="{{--col-md-6--}} col-12 select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
+        <div class="col-12 d-none select-choices {{ isset($variable) && !$variable->type->isSelect() ? 'd-none' : '' }}">
             <div class="textarea">
                 <label>موارد قابل انتخاب (هر آیتم در یک خط، کلید:مقدار)</label>
-                <textarea name="payload[choices]" rows="3"
-                          placeholder="Sample: &#10;easy:آسان &#10;hard:سخت"
-                          class="ltr">{!! isset($variable->payload['choices']) ? serializeKeyValue($variable->payload['choices']) : '' !!}</textarea>
+                <textarea name="payload[choices]" rows="3" placeholder="Sample: &#10;easy:آسان &#10;hard:سخت" class="ltr"
+                >{!! isset($variable->payload['choices']) ? serializeKeyValue($variable->payload['choices']) : '' !!}</textarea>
             </div>
         </div>
 

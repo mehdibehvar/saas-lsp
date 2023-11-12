@@ -5,8 +5,11 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\SuccessProbability;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -21,6 +24,9 @@ class TaskModalController
         $currentTab = $request->get('tab');
         $workflow = $task->workflow;
         $workflow->load(['states', 'variables']);
+        $taskPriority = TaskPriority::cases();
+        $successProbability = SuccessProbability::cases();
+        $followupChannels = FollowupChannel::cases();
         $task->load(['state', 'user', 'creator', 'owner']);
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
@@ -101,8 +107,9 @@ class TaskModalController
             compact(
                 'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
                 'userHaveMinAccessSupervisor', 'userOpenTasks', 'userFinalTasks',
-                'notices', 'currentTab', 'enrollments',
-                'task', 'workflow', 'nextTask',
+                'notices', 'currentTab', 'enrollments', 'taskPriority',
+                'task', 'workflow', 'nextTask', 'successProbability',
+                'followupChannels',
             )
         );
 

@@ -1,5 +1,4 @@
 <div class="header p-0 card-info sticky-header">
-    @php($tab = request('tab'))
     <div class="item cursor-pointer {{ !$tab || $tab == 'info' ? 'active' : '' }}">
         <i class="icon si-info-r"></i>
         <span class="title">اطلاعات فرایند</span>
