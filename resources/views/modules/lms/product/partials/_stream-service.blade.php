@@ -8,7 +8,7 @@
 
         <div class="card-checked no-after" data-tooltip="">
             <label data-tooltip="">هاست دانلود معمولی (با امکان دانلود)<i class="icon" style=""></i></label>
-            <input class="hide" type="radio" name="use_streaming" value="false" {{ (!$product?->use_streaming && !config('services.video_streaming.provider')) ? 'checked' : '' }}>
+            <input class="hide" type="radio" name="use_streaming" value="false" {{ (!$product?->stream_service && !$product?->use_streaming && !config('services.video_streaming.provider')) ? 'checked' : '' }}>
         </div>
 
     </div>
