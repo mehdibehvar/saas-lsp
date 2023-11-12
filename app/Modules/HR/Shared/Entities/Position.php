@@ -6,6 +6,7 @@ use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\HR\Shared\Database\factories\PositionFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Position extends Model
 {
@@ -26,7 +27,7 @@ class Position extends Model
         return PositionFactory::new();
     }
 
-    public function employees()
+    public function employees(): HasMany
     {
         return $this->hasMany(Employee::class);
     }

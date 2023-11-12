@@ -56,37 +56,4 @@
         </div>
     </div>
 </form>
-
-@section('footer')
-    <script>
-        $(document).ready(function () {
-            $('.select-type').change(function () {
-                $(this).closest('.row').find('.select2').prop('disabled', true);
-                $(this).closest('div').find('.select2').prop('disabled', false);
-            });
-
-            $('#users_list').select2({
-                ajax: {
-                    url: '/core/user/list',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.users.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.real_name + " - " + item.email,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
-@endsection
+@relativeInclude('_notification-instant-form-script')

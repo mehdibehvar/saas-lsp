@@ -14,9 +14,10 @@ class NotificationInstantValidator extends EntityValidator
 
         return [
             'type' => ['required', Rule::in(['positions', 'roles', 'users'])],
-            'position_id'=> 'required_if:type,positions',
-            'role_id'=> 'required_if:type,roles',
-            'user_id' => 'required_if:type,users',
+            'position_id' => 'required_if:type,positions,exists:hr_positions,id',
+            'role_id' => 'required_if:type,roles,exists:hr_roles,id',
+            'user_id' => 'required_if:type,users,array',
+            'user_id.*' => 'exists:users,id',
             'title' => 'required|string|max:2048',
             'channels' => 'required|array',
             'channels.*' => 'string|in:' . implode(',', array_column(NotificationChannels::cases(), 'value')),

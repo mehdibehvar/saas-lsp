@@ -56,7 +56,11 @@ class NotificationInstantController extends Controller
             'payload',
         ]);
 
-        InstantNotificationJob::dispatch($userIds, $notificationMessage);
+        $userIdsChunks = array_chunk($userIds, 100);
+
+        foreach ($userIdsChunks as $chunk) {
+            InstantNotificationJob::dispatch($chunk, $notificationMessage);
+        }
 
         return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
     }
