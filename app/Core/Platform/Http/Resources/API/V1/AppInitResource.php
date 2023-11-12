@@ -25,7 +25,7 @@ class AppInitResource extends JsonResource
             "version" => [
                 "last_version" => "1.1.1",
                 "need_update" => $needUpdate,
-                "force_update" => true,
+                "force_update" => false,
                 "landing_url" => "https://example.com",
                 "cafe_bazar_url" => "https://cafebazar.ir",
                 "google_play_url" => "https://play.google.com/store/apps",
