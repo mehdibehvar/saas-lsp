@@ -52,7 +52,7 @@ class TimelineService implements Timeline
         }
 
         if (is_null($currentLevel)) {
-            TimelineLevel::All;
+            return TimelineLevel::All;
         }
 
         return $this->findLevel($currentLevel);
