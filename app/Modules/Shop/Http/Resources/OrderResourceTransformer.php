@@ -21,7 +21,7 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'current_status_id' => $this->current_status_id,
             'address' => $this->address ? Address::toString($this->address) : '-',
             'user' => $this->user,
-            'cart' => (new CartResourceTransformer($this->cart))->resolve(),
+            'cart' => CartResourceTransformer::create($request, $this->cart),
             'payment' => $this->payment,
         ];
     }
