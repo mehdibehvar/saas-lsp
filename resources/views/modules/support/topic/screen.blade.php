@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'پشتیبانی | '.$topic->title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('support.topic.list')=>'تاپیک‌های پشتیبانی','پشتیبانی | '.$topic->title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent pb-5">

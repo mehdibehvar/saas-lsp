@@ -2,7 +2,7 @@
 @section('title', 'آزمون ساز')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['آزمون ساز'])
+        @slot('items', [route('core.persona.list') => 'پرسونا','آزمون ساز'])
     @endcomponent
 @endsection
 @section('content')

@@ -2,7 +2,7 @@
 @section('title', 'تم‌‌های سیستم')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['تم‌‌های سیستم'])
+        @slot('items', ['تنظیمات ظاهری'])
     @endcomponent
 @endsection
 @section('content')

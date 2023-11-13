@@ -2,7 +2,7 @@
 @section('title', 'آموزش سازمانی')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['آموزش سازمانی'])
+        @slot('items', ['مدیریت سازمان‌ها'])
     @endcomponent
 @endsection
 @section('content')
