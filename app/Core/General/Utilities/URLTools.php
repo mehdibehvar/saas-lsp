@@ -30,4 +30,24 @@ class URLTools
     {
         return array_key_exists($param, self::getQueryParams($url));
     }
+
+    public static function isClientUrl(string $url): bool
+    {
+        $hostUrl = parse_url($url, PHP_URL_HOST);
+        $clientHost = parse_url(client_url(), PHP_URL_HOST);
+
+        return $hostUrl == $clientHost;
+    }
+
+    public static function isExternal(?string $url): bool
+    {
+        if (is_null($url)) {
+            return true;
+        }
+
+        $hostURL = parse_url($url, PHP_URL_HOST);
+        $currentHost = parse_url(site_url(''), PHP_URL_HOST);
+
+        return $currentHost != $hostURL;
+    }
 }
