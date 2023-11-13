@@ -9,6 +9,11 @@ enum TaskPriority: string
     case High = 'high';
     case Emergency = 'emergency';
 
+    public function isMedium(): bool
+    {
+        return $this == self::Medium;
+    }
+
     public function toPersian():string
     {
         return match ($this) {
@@ -38,6 +43,7 @@ enum TaskPriority: string
           self::Emergency => 'bg-danger-7',
         };
     }
+
     public function textColor():string
     {
         return match ($this) {

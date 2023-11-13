@@ -91,15 +91,31 @@ $(document).ready(function () {
         $(elm).text(toFaNumber($(elm).text()))
     });
 
+    $('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
+        .each(function () {
+            $(this).attr('autocomplete', 'off')
+        });
+
     $(document).on('change', 'select[name=state], input[name=state]', function () {
         let _this = $(this),
-            value = _this.val()
+            value = _this.val(),
+            isNeedToHiddenFollowupDate = _this.find('option[value='+value+']').hasClass('hidden-followup-date') ||
+                _this.hasClass('hidden-followup-date'),
+            isNeedToReplaceFollowupDate = _this.find('option[value='+value+']').hasClass('replace-followup-date') ||
+                _this.hasClass('replace-followup-date');
         form = _this.closest('form');
 
-        if(_this.find('option[value='+value+']').hasClass('final-failed') || _this.hasClass('final-failed')) {
+        if (isNeedToHiddenFollowupDate) {
+            form.find('input[name=next_followup_date]').addClass('d-none');
+            form.find('select[name=failureReason]').addClass('d-none');
+        }else {
+            form.find('input[name=next_followup_date]').removeClass('d-none');
+        }
+
+        if(isNeedToReplaceFollowupDate) {
             form.find('input[name=next_followup_date]').addClass('d-none');
             form.find('select[name=failureReason]').removeClass('d-none');
-        } else {
+        } else if (!isNeedToHiddenFollowupDate) {
             form.find('input[name=next_followup_date]').removeClass('d-none');
             form.find('select[name=failureReason]').addClass('d-none');
         }

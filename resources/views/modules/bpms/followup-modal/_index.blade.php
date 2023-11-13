@@ -38,5 +38,5 @@
 </div>
 
 @include('Script::date-picker')
-<script src="{{ asset('js/pages/bpms-task-modal.js') }}"></script>
+<script src="{{ asset('js/pages/bpms-task-modal.js?v=2') }}"></script>
 @stack('modal-scripts')
