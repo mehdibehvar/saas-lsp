@@ -11,10 +11,6 @@
         <h3 class="card-heading">ورود به وبسایت</h3>
     </div>
 
-    @if(request('callback_url'))
-        <input type="text" name="callback_url" hidden value="{{request('callback_url')}}">
-    @endif
-
     <div class="">
         <div class="inputs">
             <div class="input lg align-items-center">
