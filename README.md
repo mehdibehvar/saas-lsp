@@ -463,7 +463,7 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'current_status_id' => $this->current_status_id,
             'address' => Address::toString($this->address),
             'user' => $this->relationLoaded('user') ? $this->user : null,
-            'cart' => (new CartResourceTransformer($this->cart))->resolve(),
+            'cart' => CartResourceTransformer::create($request, $this->cart),
             'payment' => $this->relationLoaded('payment') ? $this->payment : null,
         ];
     }
@@ -474,11 +474,11 @@ Call in controller
 
 for collection of model
 ```php
-$orders = OrderResourceTransformer::collection($orders);
+$orders = OrderResourceTransformer::collection($request, $orders);
 ```
 for single of model
 ```php
-(new CartResourceTransformer($this->cart))->resolve()
+CartResourceTransformer::create($request, $this->cart)
 ```
 To check if relations are loaded, you can use this method.
 ```php

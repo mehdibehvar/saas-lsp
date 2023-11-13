@@ -10,12 +10,14 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Http\Resources\TaskFormTransformer;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class TaskModalController
 {
@@ -100,6 +102,7 @@ class TaskModalController
             ->pluck('id')->toArray();
         $userFinalTasks = $userTasks->whereIn('state_id', $finalStates);
         $userOpenTasks = $userTasks->whereNotIn('id', $userFinalTasks->pluck('id')->toArray());
+        $taskInfo = TaskFormTransformer::create($request, $task);
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(
@@ -109,7 +112,7 @@ class TaskModalController
                 'userHaveMinAccessSupervisor', 'userOpenTasks', 'userFinalTasks',
                 'notices', 'currentTab', 'enrollments', 'taskPriority',
                 'task', 'workflow', 'nextTask', 'successProbability',
-                'followupChannels',
+                'followupChannels', 'taskInfo',
             )
         );
 

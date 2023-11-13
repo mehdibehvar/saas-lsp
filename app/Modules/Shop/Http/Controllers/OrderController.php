@@ -33,7 +33,7 @@ class OrderController extends Controller
 
         $statuses = CustomStatus::query()->where('entity_type', 'shop_orders')->get();
 
-        $orders = OrderResourceTransformer::collection($orders);
+        $orders = OrderResourceTransformer::collection($request, $orders);
 
         return WebResponse::view('modules.shop.order.list', compact('orders', 'statuses'));
     }
