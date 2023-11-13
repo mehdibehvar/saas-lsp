@@ -2,9 +2,9 @@
     <div class="content">
         <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>
         <div class="list-col flex-grow-1">
-            <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
+            <a href="{{ route('cms.post.edit', $post->id) }}"
+               class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
-                <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
                 <a href="#" data-jsc="footer.edit-post">ویرایش سریع</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
@@ -15,7 +15,6 @@
                        data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">افزودن به زباله‌دان</a>
                 @endif
-                <a href="#">پیش‌نمایش</a>
             </div>
         </div>
         <div class="list-col sm">
