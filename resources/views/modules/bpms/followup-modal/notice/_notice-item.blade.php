@@ -22,7 +22,7 @@
             </div>
             <div  class="separator">
                 <i class="{{ $notice->channel?->toIcon() ?? 'si-comment-text-r' }}"
-                   data-tooltip="{{ $notice->channel->toPersian() }}"></i>
+                   data-tooltip="{{ $notice->channel?->toPersian() ?? '' }}"></i>
             </div>
             <div class="list-col lg">
                 <p class="subtitle">{{ $notice->payload['content'] ?? null }}</p>
