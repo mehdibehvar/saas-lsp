@@ -9,7 +9,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
-use http\Exception\RuntimeException;
+use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
@@ -148,16 +148,31 @@ abstract class Dispatcher
     /**
      * @param DateRange $dateRange
      * @return ?User
+     *
+     * We need to find the employee who has the least number of tasks
+     * These tasks should include delayed tasks
      */
     protected function findMostIdleFollower(DateRange $dateRange): ?User
     {
-        return User::query()
+        $users = User::query()
             ->select(['id', 'display_name'])
-            ->withCount(['tasksToFollow' => function ($query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', $dateRange->toArray());
+            ->withCount(['tasksToFollow as incoming_tasks_count' => function (Builder $query) use ($dateRange) {
+                $query->whereBetween('next_followup_date', [now(), $dateRange->end]);
+            }])
+            ->withCount(['tasksToFollow as delayed_tasks_count' => function (Builder $query) use ($dateRange) {
+                // To include delayed tasks
+                $query->where('next_followup_date', '<=', now());
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
-            ->get()->sortBy('tasks_to_follow_count')->first();
+            ->get();
+
+        $users->each(function ($user) {
+            // Applying the penalty factor for delayed tasks.
+            $user->count_tasks_to_follow = ($user->delayed_tasks_count * setting('delayed_task_penalty_factor', 2))
+                + $user->incoming_tasks_count;
+        });
+
+        return $users->sortBy('count_tasks_to_follow')->first();
     }
 
     /**
