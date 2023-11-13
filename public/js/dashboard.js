@@ -1,17 +1,4 @@
 $(document).ready(function ($) {
-    let videoRating = $('.video-rating');
-    let videoRatingEmoji = $('.video-rating .rates > *');
-    let videoRatingTextarea = $('.video-rating textarea');
-    let videoRatingSubmitBtn = $('.video-rating .btn-submit');
-    let videoRatingCloseBtn = $('.video-rating .close');
-    videoRatingEmoji.click(function (){
-        videoRatingTextarea.attr("placeholder", $(this).data('placeholder'));
-        videoRatingTextarea.removeClass('d-none')
-        videoRatingSubmitBtn.removeClass('d-none')
-    });
-    videoRatingCloseBtn.click(function (){
-        videoRating.removeClass('show')
-    });
 
     $('.sticky-action .action-btn').click(function (){
         $(this.parentNode).toggleClass('show');
@@ -41,25 +28,52 @@ $(document).ready(function ($) {
     $('.list-row .scrollable').scroll(function () {
         listRowDropDown()
     });
-    function listRowDropDown(listRowTarget){
-        let listRow
-        if(listRowTarget){
-            listRow = listRowTarget;
-        }else{
-            listRow = $('.list-row .scrollable .dropdown.show');
-        }
+    circleCountDown()
 
-        let positionTop = listRow.offset().top
-        let positionLeft = listRow.offset().left
-        let height = listRow.outerHeight()
-        let width = listRow.outerWidth()
-        let menu = listRow.find('.menu')
-        menu.css("top", positionTop-$(window).scrollTop()+height+'px')
-        if (listRow.hasClass('right')){
-            menu.css("left", positionLeft+(width - menu.outerWidth())+'px')
-        }
-        else if (listRow.hasClass('left')){
-            menu.css("left", positionLeft+'px')
-        }
-    }
 })
+function circleCountDown(){
+    $(".countdown-circle").each(function() {
+        if(!$(this).hasClass('d-none')){
+            let element = $(this);
+            let countdownNumberEl = $(this).find('.number');
+            let time = $(this).data('time');
+            let icon = $(this).data('icon');
+            let countdown = time;
+            countdownNumberEl.text(countdown);
+            let timer = setInterval(function() {
+                if(countdown>1 && !element.hasClass('finished')){
+                    countdown = --countdown <= 0 ? time : countdown;
+                    countdownNumberEl.text(countdown);
+                }else{
+                    element.css('--time','0').addClass('finished');
+                    countdownNumberEl.text('').addClass('icon').addClass(icon);
+                    clearInterval(timer);
+                    if(typeof window[element.data('finished-fn')] == "function"){
+                        window[element.data('finished-fn')].call();
+                    }
+                }
+            }, 1000);
+        }
+    });
+}
+function listRowDropDown(listRowTarget){
+    let listRow
+    if(listRowTarget){
+        listRow = listRowTarget;
+    }else{
+        listRow = $('.list-row .scrollable .dropdown.show');
+    }
+
+    let positionTop = listRow.offset()?.top
+    let positionLeft = listRow.offset()?.left
+    let height = listRow.outerHeight()
+    let width = listRow.outerWidth()
+    let menu = listRow.find('.menu')
+    menu.css("top", positionTop-$(window).scrollTop()+height+'px')
+    if (listRow.hasClass('right')){
+        menu.css("left", positionLeft+(width - menu.outerWidth())+'px')
+    }
+    else if (listRow.hasClass('left')){
+        menu.css("left", positionLeft+'px')
+    }
+}
