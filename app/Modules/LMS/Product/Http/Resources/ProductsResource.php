@@ -60,6 +60,7 @@ class ProductsResource extends JsonResource
             'icon_multi_color' => $this->icon_multi_color,
             'icon_single_color' => $this->icon_single_color,
             'main_teacher' => $this->main_teacher ?? [],
+            'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
         ];
     }
 
