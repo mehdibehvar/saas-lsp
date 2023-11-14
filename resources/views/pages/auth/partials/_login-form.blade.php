@@ -17,8 +17,7 @@
                 <input type="password" name="password" style="border-left: solid 1px var(--input-group-child-border) !important;"
                        class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}">
                 <label>رمز عبور</label>
-                <a href="{{ route('auth.reset-password.request') }}" class="transparent fs-13 "
-                   style="width: 180px;line-height: 54px;">فراموش کردید؟</a>
+                <a href="{{ route('auth.reset-password.request') }}" class="btn-white sm px-4">فراموش کردید؟</a>
             </div>
         </div>
 
