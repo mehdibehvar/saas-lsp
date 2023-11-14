@@ -5,9 +5,6 @@
         @slot('items', [' گزارش عملکرد دانشجو  میلاد بسحاق'])
     @endcomponent
 @endsection
-@section('breadcrumb')
-    <span class="t-title px-2">گزارش عملکرد میلاد بسحاق در مشاهده دوره متخصص طراحی رابط کاربری</span>
-@endsection
 @section('content')
     <div class="dash-content">
         <section class="parent">
