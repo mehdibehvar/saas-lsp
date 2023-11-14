@@ -1,5 +1,11 @@
 @extends('layouts.base')
-@section('title', 'افزودن/ویرایش پوزیشن‌ شغلی')
+@php($title=isset($position->id)?'ویرایش پوزیشن‌ شغلی':'افزودن پوزیشن‌ شغلی')
+@section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('hr.position.list')=>'عناوین شغلی',$title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -7,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-briefcase"></i>
                     <div class="text">
-                        <span class="title">افزودن/ویرایش پوزیشن‌ شغلی</span>
+                        <span class="title">{{$title}}</span>
                     </div>
                 </div>
             </div>

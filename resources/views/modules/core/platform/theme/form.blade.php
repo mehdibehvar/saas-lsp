@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('platform.theme.list') => 'تم‌‌های سیستم', $title])
+        @slot('items', [route('platform.theme.list') => 'تنظیمات ظاهری', $title])
     @endcomponent
 @endsection
 @section('content')

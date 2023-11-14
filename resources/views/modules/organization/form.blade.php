@@ -2,7 +2,7 @@
 @section('title', 'افزودن سازمان')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('app.organization.list') => 'آموزش سازمانی', 'افزودن'])
+        @slot('items', [route('app.organization.list') => 'مدیریت سازمان‌ها', 'افزودن سازمان'])
     @endcomponent
 @endsection
 @section('content')

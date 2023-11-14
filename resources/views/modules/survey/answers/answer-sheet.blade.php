@@ -1,5 +1,12 @@
 @extends('layouts.base')
 @section('title', 'پاسخنامه '.$answersheet->user->display_name)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('survey.list')=>'پرسشنامه‌ها',
+        route('survey.answer.list')=>'لیست پاسخنامه',
+        'پاسخنامه '])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

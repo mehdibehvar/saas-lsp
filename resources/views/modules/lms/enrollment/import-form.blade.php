@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'ایمپورت دسته جمعی دانشجویان')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('lms.enrollment.list')=>'دانشجویان','ایمپورت دسته جمعی دانشجویان'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

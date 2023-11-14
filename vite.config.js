@@ -8,6 +8,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/js/app/themes/default.js',
+                'resources/js/pages/widgets.js'
             ],
             refresh: true,
         }),

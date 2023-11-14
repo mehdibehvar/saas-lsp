@@ -2,7 +2,7 @@
 @section('title', 'افزودن تاپیک')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('support.topic.list') => 'تاپیک های پشتیبانی', 'افزودن'])
+        @slot('items', [route('support.topic.list') => 'تاپیک های پشتیبانی', 'افزودن تاپیک'])
     @endcomponent
 @endsection
 @section('content')
