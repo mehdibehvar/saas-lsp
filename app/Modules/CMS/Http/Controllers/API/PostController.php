@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\CMS\DTOs\PostListDTO;
 use App\Modules\CMS\DTOs\PostParamDTO;
 use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\API\V1\PostResource;
 use App\Modules\CMS\Services\PostCommentService;
@@ -46,6 +47,7 @@ class PostController extends Controller
 
         $postsFilter = new PostFilter();
         $post = $postsFilter
+            ->byStatus(PostStatus::Published->value)
             ->with($apiDTO->getWith())
             ->withCount([
                 'comments' => function ($query) {
