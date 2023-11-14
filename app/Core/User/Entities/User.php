@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -98,7 +99,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 {
     use HasFactory, HasApiTokens, MessengerReacts,
         MessengerReports, Notifiable, HasAttachment,
-        HasHlmsCourse, HasTask, HasCart;
+        HasHlmsCourse, HasTask, HasCart, SoftDeletes;
 
     public const SYSTEM_ID = 7;
 

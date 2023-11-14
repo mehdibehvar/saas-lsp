@@ -11,8 +11,8 @@
             <select name="user" class="user" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
-                @if(isset($task) && $task->user)
-                    <option value="{{ $task->user->id }}">{{ $task->user->display_name }}</option>
+                @if(isset($task) && $taskInfo->user_id)
+                    <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
                 @elseif(isset($user) && $user->id)
                     <option value="{{ $user->id }}">{{ $user->display_name }}</option>
                 @endif
