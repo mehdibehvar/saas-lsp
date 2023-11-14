@@ -50,7 +50,7 @@ class DashboardController extends Controller
 
     public function screen(Dashboard $dashboard)
     {
-        $widgets = Widget::checkRequiredModules($dashboard->widgets)->pluck('slug');
+        $widgets = WidgetService::checkRequiredModules($dashboard)->pluck('slug');
 
         return WebResponse::view(
             'modules.dashboard.screen',

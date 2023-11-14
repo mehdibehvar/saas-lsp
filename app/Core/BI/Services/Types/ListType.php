@@ -4,11 +4,6 @@ namespace App\Core\BI\Services\Types;
 
 class ListType extends BaseType
 {
-    public function __construct()
-    {
-        $this->options = [];
-    }
-
     public function makeRow(array ...$columns)
     {
         $this->options[] = $columns;

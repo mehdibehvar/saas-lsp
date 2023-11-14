@@ -1,15 +1,15 @@
 <template>
   <section v-if="data.length === 1">
-    <a v-for="option in data" :href="option.link ?? '#'">
-      <img :src="option.image" :alt="option.alt">
+    <a v-for="option in data" :href="option.href ?? '#'">
+      <img :src="option.src" :alt="option.alt">
     </a>
   </section>
 
   <div v-else class="swiper mySwiper">
     <div class="swiper-wrapper">
       <div class="swiper-slide" v-for="option in data">
-        <a :href="option.link ?? '#'">
-          <img :src="option.image" :alt="option.alt">
+        <a :href="option.href ?? '#'">
+          <img :src="option.src" :alt="option.alt">
         </a>
       </div>
     </div>
@@ -20,7 +20,7 @@
 <script>
 
 export default {
-  name: 'banner',
+  name: 'Banner',
   props: {
     data: Array
   },

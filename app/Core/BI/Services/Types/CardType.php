@@ -7,11 +7,6 @@ use App\Core\BI\Services\Enums\IconSizeEnum;
 
 class CardType extends BaseType
 {
-    public function __construct()
-    {
-        $this->options = [];
-    }
-
     public function addCard(
         string $title,
         array $subtitles,

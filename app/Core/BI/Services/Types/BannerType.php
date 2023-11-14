@@ -4,20 +4,9 @@ namespace App\Core\BI\Services\Types;
 
 class BannerType extends BaseType
 {
-    private array $datasets = [];
-
-    public function __construct()
+    public function setDataset(string $src, string $href, string $alt): self
     {
-        $this->options = [];
-    }
-
-    public function setDataset(string $image, string $link, string $alt): self
-    {
-        $dataset = compact('image', 'link', 'alt');
-
-        $this->datasets[] = $dataset;
-
-        $this->setOption($this->datasets);
+        $this->options[] = compact('src', 'href', 'alt');
 
         return $this;
     }

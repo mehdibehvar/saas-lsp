@@ -3,20 +3,14 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Types\BannerType;
+use App\Core\BI\Services\Types\StructureType;
 
 class StaticBannerWidget extends BaseWidget
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return false;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            'type' => 'banner',
-            'method' => 'banner',
-        ];
+        return (new StructureType($this))
+            ->make('banner', 'banner');
     }
 
     public function banner(): BannerType

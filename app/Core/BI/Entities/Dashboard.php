@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Entities;
 
+use App\Core\BI\Database\factories\DashboardFactory;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
@@ -96,7 +97,7 @@ class Dashboard extends Model
         return $this->belongsToMany(
             Widget::class, 'bi_dashboard_widgets',
             'dashboard_id', 'widget_id'
-        );
+        )->withPivot('order');
     }
 
     public function scopeUserHaveAccess(Builder $query, User $user): Builder

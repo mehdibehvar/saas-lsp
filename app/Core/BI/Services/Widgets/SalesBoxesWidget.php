@@ -4,23 +4,17 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\CardType;
+use App\Core\BI\Services\Types\StructureType;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 
-class BusinessInsightWidget extends BaseWidget
+class SalesBoxesWidget extends BaseWidget
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return false;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            'type' => 'card',
-            'method' => 'card',
-        ];
+        return (new StructureType($this))
+            ->make('card', 'card');
     }
 
     public function card(): CardType

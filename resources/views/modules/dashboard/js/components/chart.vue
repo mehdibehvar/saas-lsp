@@ -9,7 +9,7 @@
 import VueApexCharts from "vue3-apexcharts";
 
 export default {
-  name: 'chart',
+  name: 'Chart',
   components: {
     "apexchart": VueApexCharts
   },

@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 class ChartType extends BaseType
 {
     private array $datasets = [];
+    private array $yaxis = [];
 
     public function __construct()
     {
@@ -61,6 +62,8 @@ class ChartType extends BaseType
                 'categories' => [],
             ],
 
+            'yaxis' => [],
+
             'grid' => [
                 'xaxis' => [
                     'lines' => [
@@ -76,7 +79,7 @@ class ChartType extends BaseType
 
             'markers' => [
                 'size' => 4,
-                'colors' => $colors,
+//                'colors' => [],
                 'strokeColors' => "#fff",
                 'strokeWidth' => 2,
                 'strokeOpacity' => 0.9,
@@ -94,7 +97,7 @@ class ChartType extends BaseType
                 'curve' => 'smooth',
                 'show' => true,
                 'width' => 4,
-                'colors' => $colors
+//                'colors' => []
             ],
 
             'legend' => [
@@ -172,6 +175,8 @@ class ChartType extends BaseType
             'labels' => $labels,
         ]);
 
+        $this->xaxis($labels);
+
         return $this;
     }
 
@@ -180,9 +185,14 @@ class ChartType extends BaseType
         $this->setOption([
             'series' => $series,
         ]);
+        if ($this->yaxis) {
+            $this->setOption([
+                'yaxis' => $this->yaxis,
+            ]);
+        }
     }
 
-    public function setDataset(string $name, string $type, array|Collection $data): self
+    public function setDataset(string $name, string $type, array|Collection $data, ColorEnum $color): self
     {
         if ($data instanceof Collection) {
             $data = $data->toArray();
@@ -194,7 +204,9 @@ class ChartType extends BaseType
             return $this;
         }
 
-        $dataset = compact('name', 'type', 'data');
+        $this->yaxis($name, $color);
+        $color = $color->value;
+        $dataset = compact('name', 'type', 'data', 'color');
 
         $this->datasets[] = $dataset;
 
@@ -247,6 +259,47 @@ class ChartType extends BaseType
                 'lines' => [
                     'show' => true,
                 ],
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function yaxis(string $name, ColorEnum $color): self
+    {
+        $this->yaxis[] = [
+            'seriesName' => $name,
+            'axisTicks' => [
+                'show' => true,
+            ],
+            'axisBorder' => [
+                'show' => true,
+                'color' => $color->value
+            ],
+            'labels' => [
+                'style' => [
+                    'colors' => $color->value,
+                ]
+            ],
+            'title' => [
+                'text' => $name,
+                'style' => [
+                    'color' => $color->value,
+                ]
+            ],
+            'tooltip' => [
+                'enabled' => true
+            ]
+        ];
+
+        return $this;
+    }
+
+    public function xaxis(array $labels): self
+    {
+        $this->setOption([
+            'xaxis' => [
+                'categories' => $labels,
             ],
         ]);
 

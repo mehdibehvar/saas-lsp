@@ -7,12 +7,12 @@
           <div class="text">
             <span class="title fa-number">{{ option.title }}</span>
             <div class="subtitle">
-              <span class="fa-number" v-for="(subtitle, index) in option.subtitles">{{
-                  subtitle
-                }} {{ option.subtitles.length - 1 !== index ? ', ' : '' }}</span>
+              <span class="fa-number" v-for="(subtitle, index) in option.subtitles">
+                {{ subtitle }} {{ option.subtitles.length - 1 !== index ? ', ' : '' }}
+              </span>
             </div>
             <div class="overlay" v-if="option.overlay">
-              {{option.overlay}}
+              {{ option.overlay }}
             </div>
           </div>
         </div>
@@ -23,7 +23,7 @@
 
 <script>
 export default {
-  name: 'card',
+  name: 'Card',
   props: {
     data: Array
   },

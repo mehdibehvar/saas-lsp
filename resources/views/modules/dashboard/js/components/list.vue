@@ -23,7 +23,7 @@
 
 <script>
 export default {
-  name: 'list',
+  name: 'List',
   props: {
     data: Array
   },

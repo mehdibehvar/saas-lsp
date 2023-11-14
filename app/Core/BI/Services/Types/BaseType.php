@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 
 abstract class BaseType
 {
-    public array $options;
+    protected array $options = [];
 
     protected function setOption(array|Collection $options = []): void
     {

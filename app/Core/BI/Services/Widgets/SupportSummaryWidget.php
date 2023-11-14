@@ -2,34 +2,18 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Types\ListType;
+use App\Core\BI\Services\Types\StructureType;
 
-class SupportSummaryWidget extends BaseWidget
+class SupportSummaryWidget extends BaseWidget implements WidgetTabable
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return true;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            [
-                'type' => 'list',
-                'title' => 'آخرین تیکت‌های من',
-                'method' => 'list',
-            ],
-            [
-                'type' => 'list',
-                'title' => 'سوالات دوره‌های من',
-                'method' => 'list1',
-            ],
-            [
-                'type' => 'list',
-                'title' => 'نظرات',
-                'method' => 'list2',
-            ]
-        ];
+        return (new StructureType($this))
+            ->make('list', 'list', 'آخرین تیکت‌های من')
+            ->make('list', 'list1', 'سوالات دوره‌های من')
+            ->make('list', 'list2', 'نظرات');
     }
 
     public function list(): ListType

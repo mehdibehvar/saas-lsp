@@ -2,29 +2,17 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Types\ChartType;
+use App\Core\BI\Services\Types\StructureType;
 
-class LmsStatsWidget extends BaseWidget
+class LmsStatsWidget extends BaseWidget implements WidgetTabable
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return true;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            [
-                'type' => 'chart',
-                'title' => 'ثبت نام سیستم آموزشی ویدیویی',
-                'method' => 'chart',
-            ],
-            [
-                'type' => 'chart',
-                'title' => 'ثبت نام سیستم آموزشی هاروارد',
-                'method' => 'chart1',
-            ]
-        ];
+        return (new StructureType($this))
+            ->make('chart', 'chart', 'ثبت نام سیستم آموزشی ویدیویی')
+            ->make('chart', 'chart1', 'ثبت نام سیستم آموزشی هاروارد');
     }
 
     public function chart(): ChartType

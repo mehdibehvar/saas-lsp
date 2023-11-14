@@ -2,26 +2,21 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\CardType;
+use App\Core\BI\Services\Types\StructureType;
 use App\Core\Comment\Entities\Comment;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
 
-class UserInsightWidget extends BaseWidget
+class UserInsightWidget extends BaseWidget implements WidgetTabable
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return false;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            'type' => 'card',
-            'method' => 'card',
-        ];
+        return (new StructureType($this))
+            ->make('card', 'card');
     }
 
     public function card(): CardType

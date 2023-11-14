@@ -1,7 +1,7 @@
 <template>
-  <div class="sticky-action position-relative mx-3 bottom-end">
-    <button class="action-btn btn-circle sm si-filter-2 shadow-none"></button>
-    <div class="action-content card">
+  <div class="sticky-action position-relative mx-3 bottom-end" ref="filterBox">
+    <button class="action-btn btn-circle sm si-filter-2 shadow-none" @click="showFilterBox"></button>
+    <div class="action-content card show">
       <div class="card-info">
         <div class="tab active">
           <span class="title">فیلتر کردن نمودارها</span>
@@ -11,10 +11,10 @@
         <div class="d-flex flex-column gap-1">
           <div class="input-group sm">
             <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-              <input type="radio" name="{{'order' }}" value="day" checked> روزانه
+              <input type="radio" name="order" value="day" v-model="period"> روزانه
             </label>
             <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-              <input type="radio" name="order" value="month"> ماهانه
+              <input type="radio" name="order" value="month" v-model="period"> ماهانه
             </label>
           </div>
           <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
@@ -28,7 +28,23 @@
 
 <script>
 export default {
-  name: 'filter',
+  name: 'FilterBox',
+  data() {
+    return {
+      isShow: false,
+      period: 'day'
+    }
+  },
+  watch: {
+    period: function (period) {
+      this.$emit('filters', {period: period})
+    }
+  },
+  methods: {
+    showFilterBox() {
+      this.$refs.filterBox.classList.toggle('show')
+    }
+  }
 }
 </script>
 

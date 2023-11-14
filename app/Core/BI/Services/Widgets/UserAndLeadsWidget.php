@@ -2,30 +2,18 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Types\ChartType;
+use App\Core\BI\Services\Types\StructureType;
 use App\Core\BI\Services\Types\TableType;
 
-class UserAndLeadsWidget extends BaseWidget
+class UserAndLeadsWidget extends BaseWidget implements WidgetTabable
 {
-    public function hasTab(): bool
+    public function structure(): StructureType
     {
-        return true;
-    }
-
-    public function getStructure(): array
-    {
-        return [
-            [
-                'type' => 'chart',
-                'title' => 'کاربران و لیدها',
-                'method' => 'chart',
-            ],
-            [
-                'type' => 'table',
-                'title' => 'آمار',
-                'method' => 'table',
-            ]
-        ];
+        return (new StructureType($this))
+            ->make('chart', 'chart', 'کاربران و لیدها')
+            ->make('table', 'table', 'آمار');
     }
 
     public function chart(): ChartType

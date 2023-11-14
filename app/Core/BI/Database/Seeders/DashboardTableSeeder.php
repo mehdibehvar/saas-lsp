@@ -10,17 +10,26 @@ class DashboardTableSeeder extends Seeder
 {
     public function run()
     {
-        /* @var Dashboard $userDashboard */
-        $userDashboard = Dashboard::query()->updateOrCreate(['slug' => 'user'], [
-            'name_fa' => 'داشبورد کاربری',
-            'name_en' => 'User',
+        $this->dashboardManagement();
+    }
+
+    private function dashboardManagement()
+    {
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'management'], [
+            'name_fa' => 'داشبورد مدیریت',
+            'name_en' => 'management dashboard',
             'order' => 1,
             'is_active' => 1,
-            'allowed_roles' => [],
+            'allowed_roles' => ['manager', 'marketing_manager'],
             'allowed_users' => [],
         ]);
-        /* @var Widget $userWidget */
-        $userWidget = Widget::query()->where('slug', '=', 'user-insight')->first();
-        $userDashboard->widgets()->sync($userWidget->id);
+
+        $widgetId = Widget::query()->where('slug', 'sales-boxes')->first('id');
+        $dashboard->widgets()->attach($widgetId, ['order' => 1]);
+        $widgetId = Widget::query()->where('slug', 'sales-chart')->first('id');
+        $dashboard->widgets()->attach($widgetId, ['order' => 2]);
+        $widgetId = Widget::query()->where('slug', 'course-sales-chart')->first('id');
+        $dashboard->widgets()->attach($widgetId, ['order' => 3]);
     }
 }

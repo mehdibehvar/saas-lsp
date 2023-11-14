@@ -2,42 +2,95 @@
 
 namespace App\Core\BI\Services;
 
+use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Services\Types\BaseType;
 use App\Core\BI\Services\Widgets\BaseWidget;
+use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Enums\PlatformType;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 class WidgetService
 {
+    protected static array $activeModules = [];
+
+    public static function checkRequiredModules(Dashboard $dashboard): Collection
+    {
+        if (empty(self::$activeModules)) {
+            self::$activeModules = Platform::query()
+                ->where('type', '=', PlatformType::Module->value)
+                ->where('is_active', '=', true)
+                ->select('slug')
+                ->pluck('slug')
+                ->toArray();
+        }
+        $activeModules = self::$activeModules;
+
+        return $dashboard->widgets->sortBy('pivot.order')->filter(function (Widget $widget) use ($activeModules) {
+            $requiredModules = $widget->required_modules;
+            if (!$requiredModules || count($requiredModules) <= 0) {
+                return true;
+            }
+            $requiredModulesActive = true;
+            foreach ($requiredModules as $requiredModule) {
+                $moduleActive = false;
+                foreach (explode('|', $requiredModule) as $module) {
+                    $moduleActive = in_array($module, $activeModules) || $moduleActive;
+                }
+                $requiredModulesActive = $moduleActive && $requiredModulesActive;
+            }
+
+            return $requiredModulesActive;
+        });
+    }
+
     public function widgetRender(Widget $widget, ?string $method = null): array
     {
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
+
         $class = __NAMESPACE__.'\Widgets\\'.str($widget->slug)->studly()->value().'Widget';
 
         if (! class_exists($class)) {
             throw WidgetException::classDoesNotExist();
         }
 
-        $object = new $class;
+        $object = resolve($class, ['widget' => $widget, 'request' => request()]);
 
         if (! $object instanceof BaseWidget) {
             throw WidgetException::widgetDoesntImplementationAbstract(BaseWidget::class);
         }
 
-        $collection = $object->structure($method);
+        $structure = $object->getStructure($method);
 
-        foreach ($collection as $index => $collect) {
-            if (! method_exists($object, $collect['method'])) {
-                throw WidgetException::widgetDoesntImplementationMethod($collect['method']);
+        foreach ($structure as $index => $item) {
+            if (! method_exists($object, $item['method'])) {
+                throw WidgetException::widgetDoesntImplementationMethod($item['method']);
             }
 
-            $type = $object->{$collect['method']}($widget);
+            if (in_array($item['method'], request()->get('methods_loaded', []))) {
+                $item['load'] = true;
+                $structure[$index]['load'] = true;
+            }
+
+            if (isset($item['load']) && ! $item['load']) {
+                $structure[$index]['data'] = [];
+                continue;
+            }
+
+            $type = $object->{$item['method']}($widget);
 
             if (! $type instanceof BaseType) {
                 throw WidgetException::widgetReturnTypeDoesntImplementationAbstract(BaseType::class);
             }
 
-            $collection[$index]['data'] = $type->getOptions();
+            $structure[$index]['data'] = $type->getOptions();
         }
 
-        return $object->transform($collection);
+        config()->set('database.connections.mysql.strict', true);
+        DB::reconnect();
+
+        return $object->transform($structure, $method);
     }
 }
