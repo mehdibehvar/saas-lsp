@@ -123,7 +123,7 @@ abstract class Dispatcher
                 $query->whereIn('type', [WorkflowType::Crm, WorkflowType::Sale]);
             })
             ->where(function (Builder $query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', $dateRange->toArray());
+                $query->onDateRange($dateRange);
             })
             ->select(['next_followup_date'])
             ->get();
@@ -157,11 +157,12 @@ abstract class Dispatcher
         $users = User::query()
             ->select(['id', 'display_name'])
             ->withCount(['tasksToFollow as incoming_tasks_count' => function (Builder $query) use ($dateRange) {
-                $query->whereBetween('next_followup_date', [now(), $dateRange->end]);
+                $newDateRange = new DateRange(now(), $dateRange->end);
+                $query->onDateRange($newDateRange);
             }])
             ->withCount(['tasksToFollow as delayed_tasks_count' => function (Builder $query) use ($dateRange) {
                 // To include delayed tasks
-                $query->where('next_followup_date', '<=', now());
+                $query->lessThanDate(now());
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
             ->get();

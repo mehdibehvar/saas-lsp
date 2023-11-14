@@ -33,7 +33,7 @@ class TaskModalController
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->when($task->next_followup_date, function (Builder $query) use ($task) {
-                $query->where('next_followup_date', '>', $task->next_followup_date);
+                $query->moreThanDate($task->next_followup_date);
             })
             ->orderBy('next_followup_date')
             ->first();

@@ -15,6 +15,9 @@ class OnDateRange implements SearchHandler
      */
     public function query(Builder $query, $param): Builder
     {
-        return $query->whereBetween('next_followup_date', $param->toArray());
+        return $query
+            ->where(function (Builder $query) use ($param) {
+                $query->onDateRange($param);
+            });
     }
 }

@@ -22,13 +22,6 @@ class OnDateRangeForDelayed implements SearchHandler
                     StatePosition::FinalFailed, StatePosition::FinalSuccess, StatePosition::FinalClosed,
                 ]);
             })
-            ->where(function (Builder $query) use ($param) {
-                $query
-                    ->where(function (Builder $query) use ($param) {
-                        $query->whereNull('next_followup_date')
-                            ->orWhereBetween('next_followup_date', $param->toArray());
-                    })
-                    ->whereBetween('last_followup_date', $param->toArray());
-            });
+            ->onDateRange($param);
     }
 }
