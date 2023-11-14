@@ -6,14 +6,11 @@
     <div class="row">
 
         <div class="col-12">
-            <p class="mb-2">افزودن دلیل شکست</p>
-            <div class="textarea">
-                <textarea name="reason" rows="2">{!! $failureReason->reason ?? '' !!}</textarea>
+            <div class="input-group">
+                <label for="reason">افزودن دلیل شکست</label>
+                <input type="text" name="reason" value="{{ $failureReason->reason ?? '' }}">
+                <button class="px-5 btn-primary text-primary" type="submit">ذخیره</button>
             </div>
-        </div>
-
-        <div class="col-12 ">
-            <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
         </div>
     </div>
 </form>
