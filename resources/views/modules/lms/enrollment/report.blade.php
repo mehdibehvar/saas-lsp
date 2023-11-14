@@ -2,7 +2,7 @@
 @section('title', 'گزارش عملکرد دانشجو')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [' گزارش عملکرد دانشجو  میلاد بسحاق'])
+        @slot('items', ['گزارش عملکرد دانشجو'])
     @endcomponent
 @endsection
 @section('content')
