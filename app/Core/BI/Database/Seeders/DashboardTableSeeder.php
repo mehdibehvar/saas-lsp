@@ -25,11 +25,11 @@ class DashboardTableSeeder extends Seeder
             'allowed_users' => [],
         ]);
 
-        $widgetId = Widget::query()->where('slug', 'sales-boxes')->first('id');
-        $dashboard->widgets()->attach($widgetId, ['order' => 1]);
-        $widgetId = Widget::query()->where('slug', 'sales-chart')->first('id');
-        $dashboard->widgets()->attach($widgetId, ['order' => 2]);
-        $widgetId = Widget::query()->where('slug', 'course-sales-chart')->first('id');
-        $dashboard->widgets()->attach($widgetId, ['order' => 3]);
+        $widgetId = Widget::query()->where('slug', 'sales-boxes')->first('id')->id;
+        $dashboard->widgets()->sync([$widgetId => ['order' => 1]], false);
+        $widgetId = Widget::query()->where('slug', 'sales-chart')->first('id')->id;
+        $dashboard->widgets()->sync([$widgetId => ['order' => 2]], false);
+        $widgetId = Widget::query()->where('slug', 'course-sales-chart')->first('id')->id;
+        $dashboard->widgets()->sync([$widgetId => ['order' => 3]], false);
     }
 }
