@@ -145,6 +145,7 @@ $(document).ready(function ($) {
 
     // Copy text
     $(document).on('click', '[data-jsc=copy]', function (e) {
+        e.stopPropagation();
         e.preventDefault();
         try {
             let _this = $(this),

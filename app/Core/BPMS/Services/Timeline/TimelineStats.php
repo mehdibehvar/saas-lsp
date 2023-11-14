@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Services\Timeline;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\User\Entities\User;
@@ -53,7 +54,13 @@ class TimelineStats
 
     private function baseQuery(): Builder
     {
+        $dateRange = new DateRange(
+            now()->startOfDay(),
+            now()->endOfDay()
+        );
+
         return Task::query()
+            ->whereBetween('paid_at', $dateRange->toArray())
             ->where('owner_id', '=', $this->owner->id)
             ->whereHas('workflow', function (Builder $query) {
                 $query->where('type', '=', $this->workflowType);
@@ -61,6 +68,11 @@ class TimelineStats
             ->whereHas('state', function (Builder $query) {
                 $query->where('position', '=', StatePosition::FinalSuccess);
             });
+    }
+
+    public function noSale(): bool
+    {
+        return 0 == $this->successfulTasksCount;
     }
 
     public function successfulTasks(): Collection

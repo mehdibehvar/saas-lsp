@@ -17,7 +17,7 @@
                 <input type="radio" name="success_probability" class="radio-image" value="5" data-tooltip="خیلی زیاد" style="background-image: url({{ site_url('img/face/hearts.svg') }}) !important;">
                 <input type="radio" name="success_probability" class="radio-image" value="4" data-tooltip="نسبتاٌ زیاد" style="background-image: url({{ site_url('img/face/smile.svg') }}) !important;">
                 <input type="radio" name="success_probability" class="radio-image" value="3" data-tooltip="احتمالش هست" style="background-image: url({{ site_url('img/face/meh.svg') }}) !important;">
-                <input type="radio" name="success_probability" class="radio-image" value="2" data-tooltip="فکر نمی کنم" style="background-image: url({{ site_url('img/face/frown-slight.svg') }}) !important;">
+                <input type="radio" name="success_probability" class="radio-image" value="2" data-tooltip="فکر نمی کنم" style="background-image: url({{ site_url('img/face/bad.svg') }}) !important;">
                 <input type="radio" name="success_probability" class="radio-image" value="1" data-tooltip="خیر" style="background-image: url({{ site_url('img/face/angry.svg') }}) !important;">
             </div>
         </div>
