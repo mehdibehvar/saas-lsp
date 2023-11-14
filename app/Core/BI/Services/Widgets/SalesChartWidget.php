@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Services\Contracts\WidgetFilterable;
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\PeriodicWidgetMaker;
@@ -14,7 +15,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
-class SalesChartWidget extends BaseWidget implements WidgetTabable
+class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilterable
 {
     public function structure(): StructureType
     {
