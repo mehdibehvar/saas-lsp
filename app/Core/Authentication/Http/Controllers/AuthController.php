@@ -16,6 +16,7 @@ use App\Core\General\Utilities\URLTools;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class AuthController
 {
@@ -135,7 +136,7 @@ class AuthController
             $authStore->forget();
         }
 
-        if (AuthUtility::isExternal($backUrl)) {
+        if (URLTools::isExternal($backUrl)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 

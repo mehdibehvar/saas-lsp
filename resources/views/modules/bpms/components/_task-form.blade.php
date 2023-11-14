@@ -11,8 +11,8 @@
             <select name="user" class="user" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
-                @if(isset($taskInfo) && $taskInfo->user_id)
-                    <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
+                @if(isset($task) && $task->user)
+                    <option value="{{ $task->user->id }}">{{ $task->user->display_name }}</option>
                 @elseif(isset($user) && $user->id)
                     <option value="{{ $user->id }}">{{ $user->display_name }}</option>
                 @endif
@@ -44,7 +44,7 @@
         <div class="input-group">
             <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required>
-                @if(isset($taskInfo) && $taskInfo->merged_entity_type_entity_id)
+                @if(isset($taskInfo))
                     <option value="{{ $taskInfo->merged_entity_type_entity_id }}"
                     >{{ $taskInfo->entity_title }}</option>
                 @endif
@@ -90,9 +90,9 @@
         <div class="input-group">
             <label>اولویت</label>
             <select name="priority" class="select2">
-                @foreach(\App\Core\BPMS\Enums\TaskPriority::cases() as $case)
+                @foreach($taskPriority as $case)
                     <option
-                        {{ (!isset($task) && $case == \App\Core\BPMS\Enums\TaskPriority::Medium) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
+                        {{ (!isset($task) && $case->isMedium()) || (isset($task) && $task->priority == $case) ? 'selected' : '' }}
                         value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                 @endforeach
             </select>

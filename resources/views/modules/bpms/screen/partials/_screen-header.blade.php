@@ -28,7 +28,7 @@
             @endforeach
         </div>
         <div class="me-auto">
-            <a class="btn-circle transparent si-crosshair-r" data-tooltip="نمایش متمرکز"
+            <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ route('bpms.workflow.timeline', $workflow->type) }}"></a>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
                     onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>

@@ -65,7 +65,6 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property string $display_name
  * @property array $roles
  * @property boolean $is_blocked
- * @property FunnelStatus $funnel_status
  * @property FunnelMeta $funnel_meta
  * @property Badge $badges
  * @property UserAnswers $user_answer
@@ -267,8 +266,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
-    public function hasPosition($positionName)
+    public function hasPosition($positionName): bool
     {
+        if (is_array($positionName)) {
+            return $this->position && in_array($this->position->name_en, $positionName);
+        }
+
         return $this->position && $this->position->name_en == $positionName;
     }
 

@@ -1,5 +1,5 @@
 <div class="board-list toggle padding-x {{ isset($tasksSearchResult) ? 'active' : '' }}"
-    style="z-index: 99;{{ isset($position) && 'right' == $position ? 'left: auto;right: 1rem;' : '' }}">
+    style="z-index: 99;{{ isset($position) && 'right' == $position ? 'left: auto;right: -1rem;' : '' }}">
     <form method="post" action="{{ route('bpms.workflow.globallySearch') }}"
           class="board-list-header padding-y px-0 gap-2" data-jsc="ajax-form"
           data-after-success="replace" data-target="#globally-search-result">

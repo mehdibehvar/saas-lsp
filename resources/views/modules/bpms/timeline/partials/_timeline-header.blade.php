@@ -27,7 +27,7 @@
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
                     onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
             <a class="btn-circle transparent si-grid-14-r me-auto" data-tooltip="نمایش ستونی"
-               href="{{ route('bpms.workflow.toScreen', ['type' => $type]) }}">
+               href="{{ route('bpms.workflow.toScreen', ['type' => $type, 'mode' => 'columnar']) }}">
             </a>
         </div>
     </div>
@@ -36,7 +36,7 @@
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
                     onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
             <a class="btn-circle transparent si-grid-14-r me-auto" data-tooltip="نمایش ستونی"
-               href="{{ route('bpms.workflow.toScreen', ['type' => $type]) }}">
+               href="{{ route('bpms.workflow.toScreen', ['type' => $type, 'mode' => 'columnar']) }}">
             </a>
         </div>
         <div class="card-info me-auto levels">

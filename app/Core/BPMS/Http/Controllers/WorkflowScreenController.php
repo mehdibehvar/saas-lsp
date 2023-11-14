@@ -6,6 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskDateRange;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Core\BPMS\Services\TaskSeparator\TaskSeparator;
@@ -20,19 +21,17 @@ class WorkflowScreenController
 {
     public function toScreen(Request $request)
     {
-        $user = UserService::user();
         $type = $request->get('type');
+        /*$user = UserService::user();
         if (
-            !$user->hasPosition('platform_owner') &&
-            !$user->hasPosition('manager') &&
-            !$user->hasPosition('crm_manager') &&
-            !$user->hasPosition('marketing_manager')
+            !$user->hasPosition(['platform_owner', 'manager', 'crm_manager', 'marketing_manager']) &&
+            $request->get('mode') != 'columnar'
         ) {
             return WebResponse::redirectWithParameter(
                 'bpms.workflow.timeline',
                 ['type' => $type, 'menu' => 'crm']
             );
-        }
+        }*/
 
         $workflowId = $request->get('workflow_id');
         /* @var ?Workflow $workflow */
@@ -67,6 +66,7 @@ class WorkflowScreenController
                 ->withErrors($validator->errors());
         }
 
+        $taskPriority = TaskPriority::cases();
         $allDateRanges = TaskDateRange::all();
         $params = (new CRMSearchParams(UserService::user()))
             ->setSearchKey($validator->get('s'))
@@ -101,7 +101,7 @@ class WorkflowScreenController
         return WebResponse::view(
             'modules.bpms.screen.index',
             array_merge(
-                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks'),
+                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks', 'taskPriority'),
                 [
                     'totalTasks' => $tasks->count(),
                     'currentUser' => $params->currentUser(),

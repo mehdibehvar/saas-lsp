@@ -1,7 +1,8 @@
 @php($isMinimal = isset($mode) && $mode == 'minimal')
-<div class="board-list-card task-item mt-4 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $isMinimal ? 'collapsed op-70 hover-op-1' : '' }}"
-     data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
-     data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
+<div
+    class="board-list-card task-item mt-4 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $isMinimal ? 'collapsed op-70 hover-op-1' : '' }}"
+    data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+    data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
         <div class="avatar-info xl">
             <img class="avatar"
@@ -22,8 +23,9 @@
         <small class="board-badge md {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
             {{ $task->priority->toPersian() }}
         </small>
-        <span class="board-badge md {{ $task->isDelayed() ? 'bg-danger-7 text-danger-85' : '' }}"
-              data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
+        <span
+            class="board-badge md {{ $task->isDelayed() ? 'bg-danger-7 text-danger-85' : 'bg-primary-7 text-primary-85' }}"
+            data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
             {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
         </span>
         @if($isMinimal)
@@ -33,21 +35,21 @@
     </div>
     <div class="content">
         <div class="padding row flex-row">
-            @if($task->description)
-                <div class="col-lg-6">
+            <div class="col-lg-6">
+                @if($task->description)
                     <p class="paragraph md pt-3">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
-                </div>
-            @endif
-            <div class="col-lg-6 d-flex flex-column bg-secondary-3 border-radius-base padding">
-                @if(!$task->workflow->primaryVariable->isEmpty())
+                @endif
+            </div>
+            @if(!$task->workflow->primaryVariable->isEmpty())
+                <div class="col-lg-6 d-flex flex-column bg-secondary-3 border-radius-base padding">
                     @foreach($task->workflow->primaryVariable as $variable)
                         <span class="paragraph md fw-70">
                             <span class="text-secondary">{{ $variable->name_fa }}:</span>
                             <span class="fa-number">{{ $task->getVariableValue($variable) }}</span>
                         </span>
                     @endforeach
-                @endif
-            </div>
+                </div>
+            @endif
         </div>
     </div>
     <div class="footer">
@@ -56,7 +58,8 @@
                 <div class="workflow-states without-icon">
                     @if($task->owner)
                         <span style="--theme: var(--primary-20)" data-tooltip="{{ $task->owner->display_name }}">
-                            <img class="avatar" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+                            <img class="avatar" src="{{ $task->owner->avatar_url }}"
+                                 alt="{{ $task->owner->display_name }}">
                         </span>
                     @endif
                     <span style="--theme: var(--secondary-20)">{{ $task->workflow->name_fa }}</span>
@@ -66,18 +69,27 @@
                 </div>
             </div>
             <div class="col-lg-6 d-flex justify-content-end">
-                <div class="board-badge md bg-secondary-7 text-secondary-70 me-auto">
-                    {{ $task->email }}
-                    <i class="si-email-r"></i>
-                </div>
-                <div class="board-badge md bg-secondary-7 text-secondary-70 me-3">
-                    {{ $task->mobile }}
-                    <i class="si-smartphone-r"></i>
-                </div>
-                <div class="board-badge md bg-secondary-7 text-secondary-70 me-3">
-                    {{ $task->id }}
-                    <i class="si-user-r"></i>
-                </div>
+                @if($task->email)
+                    <div data-jsc="copy" data-value="{{ $task->email }}"
+                         class="board-badge md bg-secondary-7 text-secondary-70 me-auto">
+                        {{ $task->email }}
+                        <i class="si-email-r"></i>
+                    </div>
+                @endif
+                @if($task->mobile)
+                    <div data-jsc="copy" data-value="{{ $task->mobile }}"
+                         class="board-badge md bg-secondary-7 text-secondary-70 me-3">
+                        <span class="fa-number">{{ $task->mobile }}</span>
+                        <i class="si-smartphone-r"></i>
+                    </div>
+                @endif
+                @if($task->user_id)
+                    <div data-jsc="copy" data-value="{{ $task->user_id }}"
+                         class="board-badge md bg-secondary-7 text-secondary-70 me-3">
+                        <span class="fa-number">{{ $task->user_id }}</span>
+                        <i class="si-user-r"></i>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
