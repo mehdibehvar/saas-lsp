@@ -42,7 +42,7 @@ export default {
       this.$emit('close', false);
     },
     roundRate(rating) {
-      return (Math.round(rating * 2) / 2).toFixed(1)
+      return (Math.floor(rating * 2) / 2)
     }
   },
 }
