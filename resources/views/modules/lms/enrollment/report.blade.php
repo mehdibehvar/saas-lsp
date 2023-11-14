@@ -1,7 +1,9 @@
 @extends('layouts.base')
 @section('title', 'گزارش عملکرد دانشجو')
 @section('breadcrumb')
-    <span class="t-title px-2">گزارش عملکرد میلاد بسحاق در مشاهده دوره متخصص طراحی رابط کاربری</span>
+    @component('Component::breadcrumbs')
+        @slot('items', ['گزارش عملکرد دانشجو'])
+    @endcomponent
 @endsection
 @section('content')
     <div class="dash-content">

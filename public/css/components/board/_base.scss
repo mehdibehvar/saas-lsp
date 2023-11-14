@@ -113,6 +113,10 @@ $prefix: '.board';
                 line-height: 22px;
                 color: var(--secondary-50);
                 width: 100%;
+                &.md{
+                    font-size: 16px;
+                    line-height: 36px;
+                }
             }
             .title, .subtitle{
                 gap: calc(var(--base-gutter) / 2);
@@ -127,6 +131,10 @@ $prefix: '.board';
                 i{
                     font-size: 20px;
                 }
+                &.md{
+                    font-size: 17px;
+                    line-height: 40px;
+                }
             }
             .subtitle{
                 max-width: 100%;
@@ -138,6 +146,10 @@ $prefix: '.board';
                 }
                 &.sm{
                     font-size: 11px;
+                }
+                &.md{
+                    font-size: 15px;
+                    line-height: 30px;
                 }
             }
             #{$prefix}-btn{
@@ -361,6 +373,12 @@ $prefix: '.board';
             line-height: 13px;
             height: 13px;
             width: 13px;
+        }
+        &.md{
+            padding: 3px 12px 4px;
+            font-size: 13px;
+            line-height: 28px;
+            gap: 8px;
         }
     }
 }

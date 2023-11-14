@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'پلن‌های پرداختی دوره '.FAKER('course'))
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['پلن‌های پرداختی دوره '])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent" style="max-width: 1024px;margin-right: auto;margin-left: auto;">

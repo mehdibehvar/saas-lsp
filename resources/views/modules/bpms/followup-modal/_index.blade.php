@@ -1,0 +1,42 @@
+<div data-jsc="tabs-modal" data-simplebar data-simplebar-direction="rtl">
+    <div class="row justify-content-between align-items-stretch">
+        <div class="col-xxl-2-5 col-lg-4">
+            <div class="position-sticky top-0">
+                @relativeInclude('_sidebar')
+                @if($nextTask)
+                    <div class="mt-4 mb-2 mb-xl-0 row">
+                        <div class="col-6">
+                            <button type="button" class="btn sm b-0 w-100" data-jsc="ajax-request"
+                                    data-after-success="replace" data-target="#task-details"
+                                    data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $nextTask->id]) }}"}'>
+                                <i class="si-chevron-right-r"></i>
+                                <span>تسک بعدی</span>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+                <button class="reload-current-task d-none" data-jsc="ajax-request"
+                        data-after-success="replace" data-target="#task-details"
+                        data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
+                    بروزرسانی
+                </button>
+            </div>
+        </div>
+        <div class="col-xxl-9-5 col-lg-8">
+            <div class="pe-0 pe-lg-4 tab-contents">
+                @relativeInclude('dossier._dossier')
+                @relativeInclude('open-tasks._index')
+                @relativeInclude('refer._index')
+                @relativeInclude('purchases-and-actions._index')
+                @relativeInclude('coupon._index')
+                @relativeInclude('notice._index')
+                @relativeInclude('task-data._index')
+                @relativeInclude('task-edit._index')
+            </div>
+        </div>
+    </div>
+</div>
+
+@include('Script::date-picker')
+<script src="{{ asset('js/pages/bpms-task-modal.js?v=2') }}"></script>
+@stack('modal-scripts')

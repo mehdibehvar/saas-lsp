@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'متای دوره آموزشی')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('hlms.course.list') => 'دوره ها', 'متای دوره آموزشی'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section class="gap-0">

@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'افزودن قلاب')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('cms.hook.list')=>'قلاب ها','افزودن قلاب'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'مدرسین')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['هیئت علمی'])
+        @endcomponent
+    @endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -16,10 +21,13 @@
                         <span class="title">منتورها</span>
                     </div>
                 </a>
-                @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('Component::search-box', [
+                    'parent_class' => 'item py-0 me-auto',
+                    'input_class' => 'start',
+                ])
             </div>
             <div class="content tab-content active">
-                @foreach($teachers as $teacher)
+                @foreach ($teachers as $teacher)
                     @relativeInclude('partials._teacher-item')
                 @endforeach
 

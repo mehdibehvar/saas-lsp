@@ -1,0 +1,89 @@
+<div class="board-list-card task-item {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
+     data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+     data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
+    <div class="header">
+        <div class="avatar-info lg">
+            <img class="avatar"
+                 src="{{ $task?->user?->avatar_url ?? asset('img/gravatar.jpeg') }}"
+                 alt="{{ $task->username }}">
+            @if($task->user_id)
+                <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
+            @endif
+        </div>
+        <div class="text">
+            <span class="title">{{ $task->username }}</span>
+            <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
+        </div>
+    </div>
+    @if(isset($isSearchResult))
+        <div class="header mt-2 gap-2">
+            <div class="workflow-states without-icon sm">
+                <span style="--theme: {{ $task->workflow->is_default ? 'var(--primary-20)' : 'var(--secondary-20)' }}">
+                    {{ $task->workflow->name_fa }}
+                </span>
+                <span style="--theme: {{ $task->state->payload['color'] ?? '#eaeaea' }}">
+                    {{ $task->state->name_fa }}
+                </span>
+            </div>
+        </div>
+    @endif
+
+    <div class="content">
+        @if(!is_null($task->description))
+            <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
+        @endif
+        <div class="d-flex align-items-center justify-content-end gap-2">
+            <div class="board-badge bg-secondary-7 text-secondary-85">
+                <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
+                <i class="si-call-calling-r"></i>
+            </div>
+            <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                {{ $task->priority->toPersian() }}
+            </small>
+        </div>
+    </div>
+    <small class="footer subtitle sm">
+        @if($task->owner)
+            <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+            <span>{{ $task->owner->display_name }}</span>
+        @endif
+        <div class="subtitle sm me-auto">
+            @if($task->current_state_position->isFinal())
+                <span data-tooltip="{{ $task->last_followup_date ? nice_remaining_time($task->last_followup_date) : '' }}">
+                    {{ $task->last_followup_date ? nice_date($task->last_followup_date, '%d %B Y H:i') : '' }}
+                </span>
+            @else
+                <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}"
+                      data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
+                    {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
+                </span>
+            @endif
+        </div>
+    </small>
+    <div class="board-btn square dropdown left">
+        <i class="si-copy-r"></i>
+        <div class="menu" style="width: 250px">
+            @if($task->id)
+                <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->id }}"></i>
+                    <span class="truncate">
+                        <span>User id:</span>
+                        <span>{{ $task->id }}</span>
+                    </span>
+                </div>
+            @endif
+            @if($task->mobile)
+                <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->mobile }}"></i>
+                    <span class="truncate">{{ to_persian($task->mobile) }}</span>
+                </div>
+            @endif
+            @if($task->email)
+                <div class="sm ltr">
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->email }}"></i>
+                    <span class="truncate">{{ $task->email }}</span>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>

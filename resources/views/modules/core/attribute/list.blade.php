@@ -2,7 +2,7 @@
 @section('title', 'ویژگی ها')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['ویژگی ها'])
+        @slot('items', [route('shop.product.list')=>'محصولات','ویژگی ها'])
     @endcomponent
 @endsection
 @section('content')

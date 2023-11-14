@@ -10,11 +10,11 @@
                      @foreach ($workflow->states as $state)
                          @if(!$state->position->isFinal())
                             <span class="pb-md" style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}">
-                            {{ $state->name_fa }}
-                            <small class="footer">
-                                {{ to_persian($state->tasks_count) }}
-                            </small>
-                        </span>
+                                {{ $state->name_fa }}
+                                <small class="footer">
+                                    {{ to_persian($state->tasks_count) }}
+                                </small>
+                            </span>
                         @endif
                     @endforeach
                      <div class="dropdown right" style="--theme: var(--primary-20)">

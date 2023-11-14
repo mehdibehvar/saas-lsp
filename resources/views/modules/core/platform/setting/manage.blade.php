@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'مدیریت تنظیمات')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['مدیریت تنظیمات'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section data-jsc="tabs">

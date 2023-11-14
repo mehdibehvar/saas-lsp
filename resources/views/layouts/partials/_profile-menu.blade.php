@@ -15,6 +15,10 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
+        <a href="{{ client_url() }}">
+            <i class="icon si-home"></i>
+            صفحه اصلی
+        </a>
         {{--        <a href="{{ route('bpms.task.list') }}">--}}
         {{--            <i class="icon si-chart-bar"></i>--}}
         {{--            وظایف من--}}

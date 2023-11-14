@@ -7,7 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
-use App\Core\BPMS\TaskDispatcherService\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;

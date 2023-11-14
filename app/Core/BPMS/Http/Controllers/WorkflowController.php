@@ -7,7 +7,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
-use App\Core\BPMS\TaskDispatcherService\Dispatchers;
+use App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
 use App\Core\BPMS\Validators\WorkflowUploadBannerValidator;
 use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
@@ -41,7 +41,7 @@ class WorkflowController
         );
     }
 
-    public function edit(Workflow $workflow)
+    public function edit(Workflow $workflow, Request $request)
     {
         $workflow->load([
             'states',
@@ -52,6 +52,7 @@ class WorkflowController
             'states.notificationMessages',
             'states.autoActions'
         ]);
+        $tab = $request->get('tab');
         $dispatchers = Dispatchers::cases();
         $variableTypes = WorkflowVariablesType::cases();
         $event = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
@@ -74,7 +75,7 @@ class WorkflowController
                 'customVariableKeys', 'columns',
                 'workflow', 'event', 'workflowStateEvents',
                 'conditions', 'positions', 'dispatchers',
-                'variableTypes',
+                'variableTypes', 'tab',
             )
         );
     }
