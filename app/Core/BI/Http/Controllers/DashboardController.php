@@ -2,6 +2,8 @@
 
 namespace App\Core\BI\Http\Controllers;
 
+use App\Core\BI\Services\WidgetService;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -26,14 +28,14 @@ class DashboardController extends Controller
                 ->where('is_active', '=', true)
                 ->first();
         }
-        if (!isset($defaultDashboard) || !$defaultDashboard) {
+        if (! isset($defaultDashboard) || ! $defaultDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
                 ->where('is_active', '=', true)
                 ->orderBy('order')
                 ->first();
         }
-        if (!$defaultDashboard) {
+        if (! $defaultDashboard) {
             // We are sure of the existence of this dashboard because it was created in Seeders.
             $defaultDashboard = Dashboard::query()
                 ->where('slug', '=', 'user')
@@ -48,8 +50,7 @@ class DashboardController extends Controller
 
     public function screen(Dashboard $dashboard)
     {
-        $widgets = Widget::checkRequiredModules($dashboard->widgets)
-            ->pluck('slug')->toArray();
+        $widgets = WidgetService::checkRequiredModules($dashboard)->pluck('slug');
 
         return WebResponse::view(
             'modules.dashboard.screen',
@@ -57,14 +58,21 @@ class DashboardController extends Controller
         );
     }
 
+    public function widget(Widget $widget, ?string $method = null)
+    {
+        $data = (new WidgetService())->widgetRender($widget, $method);
+
+        return JsonResponse::success('success', $data);
+    }
+
     public function pin(Dashboard $dashboard)
     {
-        /* @var User $user*/
+        /* @var User $user */
         $user = UserService::user();
 
         try {
             $user->storeSetting('pined_dashboard', $dashboard->slug);
-        }catch (QueryException $e) {
+        } catch (QueryException $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
             return WebResponse::redirectBack()->withErrors('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
