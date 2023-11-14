@@ -29,7 +29,7 @@ class WorkflowTimelineController
                 $query->where('type', '=', $type);
             })
             ->when(!is_null($dataRange), function (Builder $query) use ($dataRange) {
-               $query->whereBetween('next_followup_date', $dataRange->toArray());
+               $query->onDateRange($dataRange);
             })
             ->orderByDesc('priority')
             ->orderByDesc('next_followup_date')

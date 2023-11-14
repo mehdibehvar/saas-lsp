@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
@@ -269,6 +270,54 @@ class Task extends Model
                     })
                     ->when($relatedTo->email, function (Builder $query) use ($relatedTo) {
                         $query->orWhere('email', '=', $relatedTo->email);
+                    });
+            });
+    }
+
+    public function scopeOnDateRange(Builder $query, DateRange $dateRange): Builder
+    {
+        return $query
+            ->where(function (Builder $query) use ($dateRange) {
+                $query
+                    ->where(function (Builder $query) use ($dateRange) {
+                        $query->whereNotNull('next_followup_date')
+                            ->whereBetween('next_followup_date', $dateRange->toArray());
+                    })
+                    ->orWhere(function (Builder $query) use ($dateRange) {
+                        $query->whereNull('next_followup_date')
+                            ->whereBetween('last_followup_date', $dateRange->toArray());
+                    });
+            });
+    }
+
+    public function scopeLessThanDate(Builder $query, \Carbon\Carbon $date)
+    {
+        return $query
+            ->where(function (Builder $query) use ($date) {
+                $query
+                    ->where(function (Builder $query) use ($date) {
+                        $query->whereNotNull('next_followup_date')
+                            ->where('next_followup_date', '<', $date);
+                    })
+                    ->orWhere(function (Builder $query) use ($date) {
+                        $query->whereNull('next_followup_date')
+                            ->where('last_followup_date', '<', $date);
+                    });
+            });
+    }
+
+    public function scopeMoreThanDate(Builder $query, \Carbon\Carbon $date)
+    {
+        return $query
+            ->where(function (Builder $query) use ($date) {
+                $query
+                    ->where(function (Builder $query) use ($date) {
+                        $query->whereNotNull('next_followup_date')
+                            ->where('next_followup_date', '>', $date);
+                    })
+                    ->orWhere(function (Builder $query) use ($date) {
+                        $query->whereNull('next_followup_date')
+                            ->where('last_followup_date', '>', $date);
                     });
             });
     }

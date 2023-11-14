@@ -58,7 +58,18 @@ class TimelineRepo
         foreach ($timelineLevels as $level) {
             if ($level->isDelayed()) {
                 $now = now()->startOfDay();
-                $cases[] = "count(CASE WHEN date(`next_followup_date`) < '$now' THEN id END ) as `$level->value`";
+                $cases[] = "
+                    count(CASE WHEN
+                        (
+                            `next_followup_date` is not null
+                            and date(`next_followup_date`) < '$now'
+                        )
+                        or (
+                            `next_followup_date` is null
+                            and `last_followup_date` < '$now'
+                        )
+                     THEN id END) as `$level->value`
+                ";
                 continue;
             }
             $dateRange = $level->dateRange();
@@ -68,7 +79,18 @@ class TimelineRepo
                 continue;
             }
 
-            $cases[] = "count(CASE WHEN `next_followup_date` between '$dateRange->start' and '$dateRange->end' THEN id END ) as `$level->value`";
+            $cases[] = "
+                count(CASE WHEN
+                    (
+                        `next_followup_date` is not null
+                        and `next_followup_date` between '$dateRange->start' and '$dateRange->end'
+                    )
+                    or (
+                        `next_followup_date` is null
+                        and `last_followup_date` between '$dateRange->start' and '$dateRange->end'
+                    )
+                 THEN id END ) as `$level->value`
+            ";
         }
 
         return $cases;
