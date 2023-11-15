@@ -10,7 +10,7 @@ use App\Http\Resources\BaseResourceTransformer;
  */
 class TaskFormTransformer extends BaseResourceTransformer
 {
-    public function toArray($request): array
+    public function transform(): array
     {
         return [
             'id' => $this->resource->id,

@@ -6,7 +6,7 @@ use App\Http\Resources\BaseResourceTransformer;
 
 class CartItemResourceTransformer extends BaseResourceTransformer
 {
-    public function toArray($request): array
+    public function transform(): array
     {
         if ($this->entity_type === 'shop_products') {
             $entityTitle = $this->entity->title_fa;
@@ -24,7 +24,7 @@ class CartItemResourceTransformer extends BaseResourceTransformer
             'quantity' => $this->quantity,
             'entity_type' => $this->entity_type,
             'entity_id' => $this->entity_id,
-            'coupon' => $this->relationLoaded('coupon') && ! empty($this->coupon) ? [
+            'coupon' => $this->resource->relationLoaded('coupon') && ! empty($this->coupon) ? [
                 'id' => $this->coupon->id,
                 'label' => $this->coupon->label,
             ] : null,

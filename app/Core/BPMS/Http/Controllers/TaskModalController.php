@@ -102,7 +102,7 @@ class TaskModalController
             ->pluck('id')->toArray();
         $userFinalTasks = $userTasks->whereIn('state_id', $finalStates);
         $userOpenTasks = $userTasks->whereNotIn('id', $userFinalTasks->pluck('id')->toArray());
-        $taskInfo = TaskFormTransformer::create($request, $task);
+        $taskInfo = TaskFormTransformer::make($request, $task);
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
         $html = WebResponse::viewRender(

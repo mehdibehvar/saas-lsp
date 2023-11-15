@@ -450,7 +450,7 @@ How to use
 ```php
 class OrderResourceTransformer extends BaseResourceTransformer
 {
-    public function toArray($request): array
+    public function transform(): array
     {
         return [
             'id' => $this->id,
@@ -462,9 +462,9 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'shipment_tracking_code' => $this->shipment_tracking_code,
             'current_status_id' => $this->current_status_id,
             'address' => Address::toString($this->address),
-            'user' => $this->relationLoaded('user') ? $this->user : null,
-            'cart' => CartResourceTransformer::create($request, $this->cart),
-            'payment' => $this->relationLoaded('payment') ? $this->payment : null,
+            'user' => $this->resource->relationLoaded('user') ? $this->user : null,
+            'cart' => CartResourceTransformer::make($request, $this->cart),
+            'payment' => $this->resource->relationLoaded('payment') ? $this->payment : null,
         ];
     }
 }
@@ -478,11 +478,11 @@ $orders = OrderResourceTransformer::collection($request, $orders);
 ```
 for single of model
 ```php
-CartResourceTransformer::create($request, $this->cart)
+CartResourceTransformer::make($request, $this->cart)
 ```
 To check if relations are loaded, you can use this method.
 ```php
-$this->relationLoaded('user')
+$this->resource->relationLoaded('user')
 ```
 
 You can use the utilities in your source code.
