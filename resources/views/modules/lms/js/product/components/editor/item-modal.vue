@@ -15,7 +15,7 @@
                     <input type="text" name="title" v-model="fields.title">
                 </div>
                 <div class="editor-box">
-                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                    <QuillEditor v-if="showEditor" theme="snow" :style="{ minHeight: '200px' }" v-model:content="fields.description"
                                  contentType="html"/>
                 </div>
                 <label>
@@ -110,5 +110,7 @@ export default {
 </script>
 
 <style scoped>
-
+.editor-box{
+    direction: ltr;
+}
 </style>

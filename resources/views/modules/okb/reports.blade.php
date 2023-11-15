@@ -159,7 +159,8 @@
                                     </div>
                                 @endif
                                 <div class="col-xl-12 col-lg-6 col-md-8 col-12 mx-auto">
-                                    <canvas id="pieChart" width="400" height="400"></canvas>
+                                    {{-- <canvas id="pieChart" width="400" height="400"></canvas> --}}
+                                    <div id="pieChart"></div>
                                 </div>
                             </div>
                         </div>
@@ -203,55 +204,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::chartjs')
-    <script>
-        new Chart(document.getElementById("pieChart"), {
-            type: 'pie',
-            data: {
-                labels: {!! json_encode(array_values($chart->get('names')), JSON_NUMERIC_CHECK) !!},
-                datasets: [{
-                    label: '# of Tomatoes',
-                    data: {!! json_encode(array_values($chart->get('data')), JSON_NUMERIC_CHECK) !!},
-                    backgroundColor: {!! json_encode(array_values($chart->get('backgroundColors')), JSON_NUMERIC_CHECK) !!}
-                }]
-            },
-            options: {
-                plugins: {
-                    legend: {
-                        labels: {
-                            font: {
-                                family: "'iransansxv', tahoma",
-                                size: 15
-                            },
-                            boxHeight: 15,
-                            boxWidth: 15,
-                            padding: 14
-                        },
-                        position: 'top'
-                    },
-                    tooltip: {
-                        pointStyle: "circle",
-                        borderRadius: 20,
-                        caretSize: 0,
-                        cornerRadius: 12,
-                        padding: {
-                            top: 15,
-                            bottom: 15,
-                            left: 20,
-                            right: 20,
-                        },
-                        rtl: true,
-                        titleFont: {
-                            family: "'iransansxv', tahoma",
-                            size: 17
-                        },
-                        bodyFont: {
-                            family: "'iransansxv', tahoma",
-                            size: 15
-                        }
-                    }
-                }
-            }
-        });
-    </script>
+  <script src="{{Vite::asset('resources/assets/js/charts/pieChart.js')}}" type="module"></script>
 @endsection

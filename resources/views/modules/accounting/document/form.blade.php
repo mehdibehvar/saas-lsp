@@ -32,7 +32,7 @@
             min-width: 100%;
         }
     </style>
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#parent_id').select2({
                 placeholder: "سند مادر",

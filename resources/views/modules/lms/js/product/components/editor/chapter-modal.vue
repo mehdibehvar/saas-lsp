@@ -137,6 +137,8 @@ export default {
 }
 </script>
 
-<style scoped>
-
+<style  scoped>
+.editor-box {
+    direction: ltr;
+}
 </style>

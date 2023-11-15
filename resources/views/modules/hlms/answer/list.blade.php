@@ -71,7 +71,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('change', '#question-type-filter input', function (e) {
             e.preventDefault();
 

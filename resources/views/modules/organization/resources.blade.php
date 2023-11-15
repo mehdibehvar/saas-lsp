@@ -44,7 +44,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('change', 'select.type', function (e, m) {
             $('#filter-type').submit();
         });

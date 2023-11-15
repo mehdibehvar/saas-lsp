@@ -2,7 +2,7 @@
     @foreach($dashboards as $dashboard)
         <a href="{{ route('dashboard.screen', $dashboard->slug) }}" class="item hover-action {{ $dashboard->slug === $current ? 'active' : '' }}">
             <span class="title fw-900">{{ $dashboard->name_fa }}</span>
-            <img src="{{ asset('img/icons/pin.svg') }}" class="js-redirect ha-show absolute-icon" data-link="{{ route('dashboard.pin', $dashboard->slug) }}" data-tooltip="{{ $dashboard->slug === $current ? 'پین شده' : 'پین کردن' }}">
+            <img src="{{ Vite::asset('resources/assets/img/icons/pin.svg') }}" class="js-redirect ha-show absolute-icon" data-link="{{ route('dashboard.pin', $dashboard->slug) }}" data-tooltip="{{ $dashboard->slug === $current ? 'پین شده' : 'پین کردن' }}">
         </a>
     @endforeach
 

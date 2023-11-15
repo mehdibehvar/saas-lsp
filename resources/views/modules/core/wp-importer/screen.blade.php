@@ -58,7 +58,7 @@
 @section('footer')
     @include('Script::date-picker')
     @if($site && $site->in_process)
-        <script>
+        <script type="module">
             setInterval(function () {
                 $.ajax({
                     url: '{{ route('core.wp.importer.updateTimelines', $site->id) }}',

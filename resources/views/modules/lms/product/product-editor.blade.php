@@ -13,6 +13,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include("Script::vitejs")
+    {{-- @include('Script::quill-editor-multiple') --}}
+    @include("Script::vue-template")
 @endsection

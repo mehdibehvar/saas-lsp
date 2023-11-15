@@ -19,5 +19,5 @@
 @section('footer')
     @include('Script::ckeditor-mini')
     @include('Script::date-picker')
-    @include('Script::vitejs')
+    @include('Script::vue-template')
 @endsection

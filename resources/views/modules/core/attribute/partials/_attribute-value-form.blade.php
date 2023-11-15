@@ -40,7 +40,7 @@
 
 @section("footer")
     @include('Script::magic-suggest')
-    <script>
+    <script type="module">
         $('.select-js-category').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',

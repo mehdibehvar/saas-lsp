@@ -1,2 +1,1 @@
-<script src="<?= asset('js/plugins/simplebar/simplebar.min.js') ?>"></script>
-<link rel="stylesheet" href="<?= asset('js/plugins/simplebar/simplebar.min.css') ?>">
+<script src="{{ Vite::asset('resources/assets/js/configs/simplebar.js') }}" type="module"></script>

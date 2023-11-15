@@ -1,0 +1,7 @@
+:root {
+    @include design-system;
+    --fs: 15px;
+    --fw: 420;
+    --lh: 35px;
+    @include colors;
+}

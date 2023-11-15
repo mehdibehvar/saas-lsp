@@ -80,7 +80,7 @@
 </form>
 
 @section("footer")
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('.js-cities').select2({
                 ajax: {

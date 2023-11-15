@@ -67,7 +67,7 @@
     </form>
 @endsection
 @section('footer')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('p').each(function () {
                 const _this = $(this);

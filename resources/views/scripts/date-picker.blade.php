@@ -1,5 +1,7 @@
-<link  href="<?= asset('js/plugins/datepicker/datepicker.css') ?>"  rel="stylesheet"/>
-<script src="<?= asset('js/plugins/datepicker/datepicker.js') ?>"></script>
+<script src="/jquery-1.10.1-min.js"></script>
+<script src="/datepicker/datepicker.js"></script>
+<link rel="stylesheet" href="{{Vite::asset('resources/assets/js/plugins/datepicker/datepicker.css')}}">
+
 <?php $date_format = $date_format ?? "YYYY-0M-0D" ?>
 
 <script>

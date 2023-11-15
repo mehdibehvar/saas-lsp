@@ -120,7 +120,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#supervisors').select2({
                 ajax: {

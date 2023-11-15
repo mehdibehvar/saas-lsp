@@ -83,7 +83,7 @@
 </form>
 
 @section("footer")
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('.js-banks').select2({
                 ajax: {

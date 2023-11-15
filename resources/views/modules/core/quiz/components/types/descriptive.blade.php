@@ -30,7 +30,7 @@
                         @foreach($question->answers as $answer)
                             <div data-content="{{ $answer->answer }}" data-star="{{ PERSIAN_NUMBER(rand(1,30)) }}"
                                  data-comment="{{ PERSIAN_NUMBER(rand(1,30)) }}">
-                                <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}"
+                                <img src="{{ Vite::asset('resources/assets/img/demo/avatar').'/'.rand(1,22).'.png' }}"
                                      alt="{{ $answer->user->display_name }}" class="avatar">
                                 <div class="info">
                                     <span class="subtitle">
@@ -51,7 +51,7 @@
         </div>
     </div>
     @push('scripts')
-        <script>
+        <script type="module">
             $(document).ready(function () {
                 let grid_items_gap = 16;
                 let grid_item_min_width = 160;

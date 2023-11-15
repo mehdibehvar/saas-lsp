@@ -94,7 +94,7 @@
 </div>
 @section('footer')
 
-    <script>
+    <script type="module">
         $(function () {
             $('.plus').click(function () {
                 let inputSpan = $(this).parent().find('span.value:first');

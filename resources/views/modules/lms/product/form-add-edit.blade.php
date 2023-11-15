@@ -410,7 +410,7 @@
     @include('Script::date-picker')
     @include('Script::select2')
 
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#gift-courses').select2({
                 ajax: {
