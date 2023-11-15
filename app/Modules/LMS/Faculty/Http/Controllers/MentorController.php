@@ -53,7 +53,7 @@ class MentorController extends Controller
     public function delete(Request $request, Faculty $faculty)
     {
         if (!$request->has('check')) {
-            JsonResponse::unprocessableEntity('لطفا بله یا خیر یا انتخاب کنید');
+            return JsonResponse::unprocessableEntity('لطفا بله یا خیر یا انتخاب کنید');
         }
 
         if ($request->get('check') == '0') {
