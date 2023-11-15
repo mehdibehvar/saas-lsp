@@ -8,7 +8,7 @@ use App\Modules\SalesFlow\Cart\Http\Resources\CartResourceTransformer;
 
 class OrderResourceTransformer extends BaseResourceTransformer
 {
-    public function toArray($request): array
+    public function transform(): array
     {
         return [
             'id' => $this->id,
@@ -21,7 +21,7 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'current_status_id' => $this->current_status_id,
             'address' => $this->address ? Address::toString($this->address) : '-',
             'user' => $this->user,
-            'cart' => CartResourceTransformer::create($request, $this->cart),
+            'cart' => CartResourceTransformer::make($this->request, $this->cart),
             'payment' => $this->payment,
         ];
     }

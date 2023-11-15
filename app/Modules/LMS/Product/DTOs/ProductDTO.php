@@ -66,7 +66,7 @@ class ProductDTO
         $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
         $updateProduct->streamId = $data['stream_id'] ?? null;
-        $updateProduct->useStreaming = $data['use_streaming'] == "true";
+        $updateProduct->useStreaming = ($data['use_streaming'] ?? null) == "true";
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
