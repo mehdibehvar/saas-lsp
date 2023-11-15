@@ -7,19 +7,17 @@
     <div class="padding">
         <div class="row align-items-stretch">
             @foreach($enrollments as $enrollment)
-                <div class="col-xxl-4 col-sm-6">
-                    <div class="card-enrollment" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
-                        <div class="header">
-                            <div class="icon">
-                                @if($enrollment->entity->icon_single_color != '')
-                                    <img src="{{ $enrollment->entity->icon_single_color }}" alt="{{ $enrollment->entity->title }}">
-                                @else
-                                    <i class="si-play-circle"></i>
-                                @endif
-                            </div>
-                            <div class="text">
-                                <span class="title">{{ $enrollment->entity->title }}</span>
-                                <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card-enrollment h-100" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
+                        <div class="thumbnail mb-2 mb-sm-2 mb-md-0 {{ empty($enrollment->entity->banner_url) ? 'theme' : '' }}">
+                            <img src="{{ !empty($enrollment->entity->banner_url) ? $enrollment->entity->banner_url : asset('img/thumbnail.png') }}" alt="{{ $enrollment->entity->title }}">
+                            <div class="header">
+                                <div class="text">
+                                    <span class="title">{{ $enrollment->entity->title }}</span>
+                                    @if(!is_null($enrollment->entity->mainTeacher()?->full_name))
+                                        <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="progress-section">
@@ -42,6 +40,7 @@
                         </div>
                     </div>
                 </div>
+
             @endforeach
             <div class="col-xxl-4">
                 <a href="{{ route('me.enrollment.list') }}" class="card-add-section secondary flex-xxl-column justify-content-center">
