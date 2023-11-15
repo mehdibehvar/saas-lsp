@@ -4,7 +4,7 @@
     \
     ایجاد کننده تسک: {{ $task->creator->display_name ?? 'سیستم' }}
     \
-    تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i:s') }}
+    تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i') }}
     ">
     <li class="header">
         <span class="subtitle">{{ $task->state->name_fa }}</span>

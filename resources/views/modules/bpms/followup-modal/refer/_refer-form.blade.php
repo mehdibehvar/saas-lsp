@@ -40,7 +40,8 @@
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
                             <label>همکار</label>
-                            <select   name="refer_to_id" data-ajax="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}" class="users-refer modal-select2-ajax"></select>
+                            <select data-url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                    name="refer_to_id" class="users-refer"></select>
                         </div>
                     </div>
                     <div class="col-sm-6 col-lg-12">
@@ -61,7 +62,7 @@
                             <div class="d-flex justify-content-center align-items-center gap-2 mb-4 mb-sm-0">
                                 @foreach($successProbability as $case)
                                     <input type="radio" name="success_probability" class="radio-image"
-                                           {{ $taskFollowups->first()?->success_probability == $case ? 'checked' : '' }}
+                                           {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
                                            value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
                                            style="background-image: url({{ $case->toImage() }}) !important;">
                                 @endforeach

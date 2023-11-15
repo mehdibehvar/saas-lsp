@@ -8,7 +8,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>کاربر</label>
-            <select  name="user" class="user" data-jsc="ajax-request-onChange"
+            <select name="user" class="user" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
@@ -43,21 +43,22 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>انتخاب محصول</label>
-            <select name="related_to"  data-ajax="{{ route('getAvailableForPurchase') }}" class="related_to select2-ajax" data-class="sm"  required>
+            <select name="related_to" class="related_to" required="required"
+                    data-url="{{ route('getAvailableForPurchase') }}">
                 @if(isset($taskInfo))
                     <option value="{{ $taskInfo->merged_entity_type_entity_id }}"
                     >{{ $taskInfo->entity_title }}</option>
                 @endif
             </select>
-            <input type="hidden" name="entity_type" value="{{ isset($taskInfo) ? $taskInfo->entity_type : '' }}">
-            <input type="hidden" name="entity_id" value="{{ isset($taskInfo) ? $taskInfo->entity_id : '' }}">
+            <input type="hidden" name="entity_type" value="{{ $taskInfo->entity_type ?? '' }}">
+            <input type="hidden" name="entity_id" value="{{ $taskInfo->entity_id ?? '' }}">
         </div>
     </div>
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>مسئول پیگیری</label>
-            <select name="owner" class="owner select2-ajax" data-ajax="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
+            <select name="owner" class="owner" data-url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
                 @if(isset($taskInfo) && $taskInfo->owner_display_name)
                     <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
                 @elseif(isset($currentUser))
@@ -101,8 +102,8 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>زمان پیگیری</label>
-            <input type="text" name="next_followup_date" class="datepicker-middle-crm ltr" autocomplete="off"
-                   value="{{ $taskInfo->next_followup_date ?? '' }}">
+            <input type="text" name="next_followup_date" autocomplete="off"
+                   class="datepicker-middle ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
         </div>
     </div>
 
@@ -125,5 +126,3 @@
     </div>
 
 </form>
-
-@relativeInclude('_task-form-scripts')

@@ -45,7 +45,7 @@
                 </span>
             </span>
             <span class="fs-12 text-secondary-50" data-tooltip="{{ nice_remaining_time($order->cart->created_at) }}">
-                {{ nice_date($order->cart->created_at) }}
+                {{ nice_date($order->cart->created_at, '%d %B Y h:i') }}
             </span>
         </span>
         <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card" data-tooltip="جزئیات پرداخت"></span>

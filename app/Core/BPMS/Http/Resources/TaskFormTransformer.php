@@ -24,6 +24,8 @@ class TaskFormTransformer extends BaseResourceTransformer
             'entity_title' => $this->resource->getEntityTitle(),
             'owner_id' => $this->resource->owner_id,
             'owner_display_name' => $this->resource->owner?->display_name,
+            'normalized_description' => !empty($this->resource->description) ?
+                str_replace(PHP_EOL, '<br />', $this->resource->description) : '',
             'description_for_textarea' => !empty($this->resource->description) ?
                 str_replace(['<br>', '<br />', '<br/>'], PHP_EOL, $this->resource->description) : '',
             'state_id' => $this->resource->state_id,

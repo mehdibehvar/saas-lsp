@@ -36,7 +36,3 @@
         </div>
     </div>
 </div>
-
-@include('Script::date-picker')
-
-@stack('modal-scripts')

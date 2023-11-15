@@ -32,7 +32,7 @@ class WorkflowTimelineController
                $query->onDateRange($dataRange);
             })
             ->orderByDesc('priority')
-            ->orderByDesc('next_followup_date')
+            ->orderBy('next_followup_date')
             ->limit(config('workflow.timeline.tasks.limit'))
             ->get();
 

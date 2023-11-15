@@ -40,6 +40,6 @@
 @endsection
 
 @push('scripts')
+    <script src="{{ asset('js/pages/workflow-tasks.js?v=1') }}"></script>
     @include('Script::date-picker')
-    @relativeInclude('partials._timeline-scripts')
 @endpush
