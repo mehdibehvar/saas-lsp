@@ -1,5 +1,5 @@
-<script>
-    $(document).ready(function () {
+<script >
+    $(function () {
         $('select.user').select2({
             ajax: {
                 url: '/api/v1/users',
@@ -69,6 +69,13 @@
                 }
             }
         });
+        $(".datepicker-middle-crm").persianDatepicker({
+        formatDate: "YYYY-0M-0D 12:00:00",
+        cellWidth: 40,
+        cellHeight: 40,
+        fontSize: 16,
+        showGregorianDate: 1
+    });
     });
 
     function taskAfterFailedAction(data) {

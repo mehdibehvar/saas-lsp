@@ -101,7 +101,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>زمان پیگیری</label>
-            <input type="text" name="next_followup_date" class="datepicker-middle ltr" autocomplete="off"
+            <input type="text" name="next_followup_date" class="datepicker-middle-crm ltr" autocomplete="off"
                    value="{{ $taskInfo->next_followup_date ?? '' }}">
         </div>
     </div>
