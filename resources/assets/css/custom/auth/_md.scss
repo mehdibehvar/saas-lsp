@@ -1,0 +1,24 @@
+.section-auth{
+    --before-width: 80%;
+    &.bg-right{
+        --before-width: 80%;
+    }
+    &.bg-left{
+        --before-width: 20%;
+    }
+    .card{
+        > .content{
+            .icon {
+                font-size: 40px;
+            }
+            .title {
+                font-size: 18px;
+            }
+            .subtitle{
+                font-size: 15px;
+                line-height: 27px;
+                margin: 0 24px 24px;
+            }
+        }
+    }
+}

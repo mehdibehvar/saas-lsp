@@ -1,0 +1,32 @@
+.section-enrollment-screen{
+    > section {
+        min-height: calc(100vh - var(--navbar-height) - var(--base-gutter));
+    }
+    .section-chapters{
+        max-height: calc(100vh - var(--navbar-height) - var(--base-gutter));
+        min-width: 400px !important;
+        max-width: 400px !important;
+        transition: all ease-in-out .15s;
+    }
+    .footer{
+        display: -webkit-flex;
+        display: flex;
+        background: var(--primary-15);
+        justify-content: space-between;
+        width: 100%;
+        margin-top: auto;
+        position: sticky;
+        bottom: 0;
+        &:after{
+            content: "";
+            position: absolute;
+            height: 60px;
+            color: transparent;
+            top: -60px;
+            left: 0;
+            right: 0;
+            background: rgb(255, 255, 255);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 100%);
+        }
+    }
+}

@@ -1,0 +1,21 @@
+.card-checked {
+    gap: 4px;
+    padding: 8px 16px;
+    .text {
+        width: 100%;
+        line-height: 24px;
+        font-size: 13px;
+    }
+    .icon{
+        font-size:18px;
+    }
+    .title {
+        font-size: 15px;
+        line-height: 32px;
+    }
+    input.hide::after {
+        left: 12px;
+        width: 16px;
+        height: 16px;
+    }
+}

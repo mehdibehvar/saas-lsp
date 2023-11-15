@@ -1,0 +1,18 @@
+.course-tableau{
+  a {
+    width: 20px;
+    height: 20px;
+  }
+  &.help{
+    display: block;
+    .text {
+      width: 49%;
+    }
+  }
+}
+.sticky-action{
+    .action-content{
+        left: 0;
+        bottom: 36px;
+    }
+}

@@ -1,6 +1,7 @@
-<link  href="{{ asset('js/plugins/video-js/style.min.css') }}"  rel="stylesheet"/>
-<script src="{{ asset('js/plugins/video-js/js.min.js') }}"></script>
-<script src="{{ asset('js/plugins/video-js/hotkeys.min.js') }}"></script>
+<script src="{{ Vite::asset('resources/assets/js/configs/videojs.js') }}" type="module"></script>
+
+<link rel="stylesheet" href="{{ Vite::asset('node_modules/video.js/dist/video-js.css')}}">
+
 <script>
     let player = videojs('video-js', {
         playbackRates: [0.5, 1, 1.25, 1.5, 2, 2.5, 3]

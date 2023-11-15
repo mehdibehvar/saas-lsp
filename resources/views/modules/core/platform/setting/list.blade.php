@@ -156,7 +156,7 @@
 
 @section('footer')
     @include('Script::date-picker')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('textarea.pretty-json').each(function (index, element) {
                 let ugly = element.value,

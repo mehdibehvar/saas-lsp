@@ -71,7 +71,7 @@
 </form>
 
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#just_for_users').select2({
                 ajax: {

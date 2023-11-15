@@ -31,7 +31,7 @@
             <div class="list-col lg">
                 <span class="title">
                     @if(rand(1,100) % 2 == 0)
-                        <img class="avatar" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar').'/'.FAKER('avatar') }}"
                              alt=""> {{ FAKER('full_name') }}
                     @else
                         @include('Component::avatar-stack', ['count' => '', 'class' => '']) {{ PERSIAN_NUMBER(rand(1, 20)) . ' دانشجو' }}

@@ -1,0 +1,93 @@
+.card {
+  &-info {
+    .item, .tab {
+      padding: 14px;
+      .icon {
+        font-size: 20px;
+
+          &.md {
+              font-size: 32px;
+          }
+      }
+    }
+
+    &.responsive-lg {
+      .item {
+        .text {
+          display: none;
+        }
+
+        &.active {
+          .text {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+}
+
+.list-row {
+  > .content {
+
+
+    .title, .title.md {
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .title.lg{
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 13px;
+    }
+
+    .info {
+      padding: 12px 8px;
+      gap: 2px;
+
+      .title {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+    }
+
+    .list-col {
+      &.w-min_lg-100 {
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin: 0;
+      }
+    }
+  }
+  &.type-text > .content .options {
+    margin-top: 8px;
+  }
+    .sticky-note {
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 15px;
+        }
+        .subtitle {
+            line-height: 12px;
+            font-size: 9px;
+        }
+        &.sm{
+            .title {
+                font-size: 10px;
+                line-height: 8px;
+            }
+            .subtitle {
+                font-size: 7px;
+                line-height: 6px;
+            }
+        }
+    }
+}

@@ -1,14 +1,14 @@
 <!-- Multiple quill editor in one page -->
 @include('Script::highlight')
-<link href="<?=asset('js/plugins/quill/quill.snow.css')?>" rel="stylesheet">
-<script src="<?=asset('js/plugins/quill/quill.min.js')?>"></script>
+<link href="{{ Vite::asset('resources/assets/js/plugins/quill/quill.snow.css')}}" rel="stylesheet">
+<script src="{{ Vite::asset('resources/assets/js/plugins/quill/quill.min.js')}}" type="module"></script>
 
 <!-- image uploader module -->
-<link href="<?=asset('js/plugins/quill/quill.imageUploader.min.css')?>" rel="stylesheet">
-<script src="<?=asset('js/plugins/quill/quill.imageUploader.min.js')?>"></script>
+<link href="{{ Vite::asset('resources/assets/js/plugins/quill/quill.imageUploader.min.css')}}" rel="stylesheet">
+<script src="{{ Vite::asset('resources/assets/js/plugins/quill/quill.imageUploader.min.js')}}"></script>
 
 
-<script>
+<script type="module">
 Quill.register("modules/imageUploader", ImageUploader);
 const toolbarItems = [
     [{
@@ -25,6 +25,9 @@ const toolbarItems = [
     ['code-block','image'],
     ['embed']
 ];
+
+
+let quill_options = {};
 
 quill_options = {
     modules: {

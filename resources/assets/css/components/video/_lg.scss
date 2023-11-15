@@ -1,0 +1,3 @@
+.video-screen{
+  margin: calc((var(--py) + 1px ) * -1) calc(((100vw - var(--bs-width) + var(--bs-gutter-x)) / 2) * -1) 0 calc(((100vw - var(--bs-width) + var(--bs-gutter-x)) / 2) * -1);
+}

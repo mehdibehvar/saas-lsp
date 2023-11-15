@@ -1,0 +1,19 @@
+[class^="btn-"], [class*=" btn-"], button, .btn{
+  @include typography('lh','30px');
+  @include typography('fs','14px');
+  @include typography('fw','500');
+  &.icon, i,.icon{
+    font-size: 14px;
+  }
+}
+.btn{
+  &-circle{
+    width: 40px;
+    height: 40px;
+    margin: 3px;
+    font-size: 20px;
+    i{
+      font-size: 20px;
+    }
+  }
+}

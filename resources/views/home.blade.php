@@ -19,7 +19,9 @@ $inEditMode = request('mode') == 'edit';
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @vite(['resources/assets/css/app.scss',
+    'resources/assets/js/jquery.js',
+    'resources/assets/js/app.js'])
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}"/>
     <link rel="preconnect" href="{{ base_storage_url() }}"/>
     <link rel="stylesheet" href="{{ asset('css/page-editor.css') }}"/>
@@ -161,8 +163,8 @@ $inEditMode = request('mode') == 'edit';
     </div>
 </section>
 
-@include('Script::jquery')
-@include('Script::jss')
+{{-- @include('Script::jquery')
+@include('Script::jss') --}}
 @if($inEditMode)
     @include('Script::page-editor')
 @endif

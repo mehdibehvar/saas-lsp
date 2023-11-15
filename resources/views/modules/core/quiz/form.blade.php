@@ -34,11 +34,12 @@
 @section('footer')
     @include('Script::ckeditor')
     <style>
+//TODO
         .ck-editor__editable {
             min-height: 155px;
         }
     </style>
-    <script>
+    <script type="module">
         function getId(name) {
             return name.replace('payload[options][', '').replace(']', '').replace('[text]', '');
         }

@@ -1,0 +1,8 @@
+.badge, [class^="badge-"], [class*=" badge-"]{
+  &:not(.badge-message,.badge-info){
+    font-size: 15px;
+    line-height: 32px;
+    padding: 3px 14px 1px;
+    border-radius: 8px;
+  }
+}

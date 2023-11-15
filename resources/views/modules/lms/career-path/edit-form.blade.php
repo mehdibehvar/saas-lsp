@@ -15,5 +15,5 @@
     </div>
 @endsection
 @section('footer')
-    @include("Script::vitejs")
+    @include("Script::vue-template")
 @endsection

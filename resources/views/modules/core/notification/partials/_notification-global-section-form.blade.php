@@ -58,7 +58,7 @@
 
 @once
     @push('scripts')
-        <script>
+        <script type="module">
             $(document).on('change', '.channels input[type=checkbox]', function () {
                 let _this = $(this);
 

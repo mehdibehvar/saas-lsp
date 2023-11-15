@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('header')
-    <link rel="stylesheet" href="{{ asset('css/custom/hlms/style.min.css') }}">
+    <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
     <style>
         .swiper {
             width: 100%;
@@ -33,7 +33,7 @@
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section class="parent">
 
             <x-dashboard-selector :current="$dashboard->slug"/>

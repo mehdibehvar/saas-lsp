@@ -56,7 +56,7 @@
     @include('Component::action-modal')
 @endsection
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('.access_for').select2({
                 ajax: {

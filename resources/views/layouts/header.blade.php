@@ -6,7 +6,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
-    <link rel="stylesheet" href="<?=asset('css/style.min.css')?>">
+    @vite(['resources/assets/css/app.scss',
+    'resources/assets/js/jquery.js',
+    'resources/assets/js/app.js'])
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
     <link rel="preconnect" href="{{ base_storage_url() }}" />
     <meta name="_token" content="{{ csrf_token() }}" />

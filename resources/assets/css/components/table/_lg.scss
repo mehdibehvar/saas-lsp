@@ -1,0 +1,14 @@
+table{
+  td,th,caption{
+    font-size: 15px;
+    line-height: 40px;
+  }
+}
+.table-responsive{
+  overflow-x: auto;
+  table{
+    td, th {
+      white-space: nowrap;
+    }
+  }
+}
