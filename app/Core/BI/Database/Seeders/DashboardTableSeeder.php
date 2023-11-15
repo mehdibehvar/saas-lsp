@@ -21,8 +21,7 @@ class DashboardTableSeeder extends Seeder
             'allowed_roles' => $roles,
             'allowed_users' => [],
         ]);
-        /* @var Widget $userWidget */
-        $userWidget = Widget::query()->where('slug', '=', 'user-insight')->first();
-        $userDashboard->widgets()->sync($userWidget->id);
+        $userWidgets = Widget::query()->whereIn('slug', ['user-insight', 'lms-user-course'])->get(['id']);
+        $userDashboard->widgets()->sync($userWidgets->pluck('id')->toArray());
     }
 }
