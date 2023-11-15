@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\ChartType;
 use App\Core\BI\Services\Types\StructureType;
 use App\Core\BI\Services\Types\TableType;
@@ -32,9 +33,9 @@ class CustomerSaleTimesWidget extends BaseWidget implements WidgetTabable
         return (new ChartType)
             ->setTitle('زمان خرید مشتری')
             ->setLabels($labels)
-            ->setDataset('دوره آموزشی ویدیویی', 'scatter', $data1)
-            ->setDataset('دوره آموزشی هاروارد', 'scatter', $data2)
-            ->setDataset('محصول فروشگاهی', 'scatter', $data3)
+            ->setDataset('دوره آموزشی ویدیویی', 'scatter', $data1, ColorEnum::Indigo)
+            ->setDataset('دوره آموزشی هاروارد', 'scatter', $data2, ColorEnum::Orange)
+            ->setDataset('محصول فروشگاهی', 'scatter', $data3, ColorEnum::Teal)
             ->isGridX()
             ->isGridY();
     }

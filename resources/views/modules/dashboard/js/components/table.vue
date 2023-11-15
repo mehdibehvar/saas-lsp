@@ -15,9 +15,9 @@
             <span v-if="td.type === 'tooltip'" :data-tooltip="td.text">{{ td.value }}</span>
             <i v-if="td.type === 'icon'" class="icon cursor-pointer" :class="td.icon" @click="loadModal(td.id)"></i>
           </template>
-          <template v-else>
+          <span class="fa-number" v-else>
             {{ td }}
-          </template>
+          </span>
         </td>
       </tr>
       </tbody>
@@ -44,6 +44,11 @@ export default {
       modalData: [],
       showModal: false
     }
+  },
+  mounted() {
+    $('.fa-number').each(function (index, elm) {
+      $(elm).text(toFaNumber($(elm).text()))
+    });
   },
   methods: {
     async loadModal(id) {

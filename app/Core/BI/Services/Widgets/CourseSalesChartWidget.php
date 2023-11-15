@@ -30,7 +30,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         $studentCollection = $this->getStudentData();
         $saleCollection = $this->getSaleData();
 
-        $this->data = $this->makeLabelData($studentCollection, $saleCollection);
+        $this->data = $this->makeLabelData($saleCollection, $studentCollection);
 
         $studentSum = $this->data->sum('student');
         $saleSum = $this->data->sum('sale');
@@ -41,8 +41,8 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
     {
         return (new ChartType)
             ->setLabels($this->data->pluck('title')->toArray())
-            ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Green)
-            ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Yellow)
+            ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Green)
+            ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Blue)
             ->withToolbar();
     }
 
@@ -56,14 +56,14 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             $collect = [
                 $item['title'],
                 $item['student'],
-                nice_price($item['sale']),
-                nice_price($saleCompany->where('id', $item['id'])->first()?->l7_share ?? 0),
+                nice_price($item['sale'], summary: true),
+                nice_price($saleCompany->where('id', $item['id'])->first()?->l7_share ?? 0, summary: true),
             ];
 
             $teachers = $saleTeachers->where('id', $item['id']);
             foreach ($teachers as $teacher) {
                 $collect[] = [
-                    'value' => nice_price($teacher['teacher_share']),
+                    'value' => nice_price($teacher['teacher_share'], summary: true),
                     'type' => 'tooltip',
                     'text' => $teacher['teacher_name']
                 ];
@@ -215,21 +215,21 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->get();
     }
 
-    public function makeLabelData(Collection $studentCollection, Collection $saleCollection): Collection
+    public function makeLabelData(Collection $saleCollection, Collection $studentCollection): Collection
     {
         $data = collect();
-        foreach ($studentCollection as $student) {
-            $studentCount = $student->value;
-            $saleCount = 0;
-            if (($sale = $saleCollection->where('entity_id', $student->entity_id)->first())) {
-                $saleCount = $sale->value;
+        foreach ($saleCollection->sortByDesc('value') as $sale) {
+            $saleValue = $sale->value;
+            $studentValue = 0;
+            if (($student = $studentCollection->where('entity_id', $sale->entity_id)->first())) {
+                $studentValue = $student->value;
             }
 
             $data->push([
-                'id' => $student->entity->id,
-                'title' => $student->entity->title,
-                'student' => $studentCount,
-                'sale' => $saleCount,
+                'id' => $sale->entity->id,
+                'title' => $sale->entity->title_short,
+                'student' => $studentValue,
+                'sale' => $saleValue,
             ]);
         }
 

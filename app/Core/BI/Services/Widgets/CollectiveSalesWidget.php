@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\ChartType;
 use App\Core\BI\Services\Types\StructureType;
 use App\Core\BI\Services\Types\TableType;
@@ -32,9 +33,9 @@ class CollectiveSalesWidget extends BaseWidget implements WidgetTabable
         return (new ChartType)
             ->setTitle('فروش تجمیعی')
             ->setLabels($labels)
-            ->setDataset('فروشگاه', 'bar', $data1)
-            ->setDataset('دوره‌های اموزش', 'bar', $data2)
-            ->setDataset('دوره‌های هاروارد', 'bar', $data3)
+            ->setDataset('فروشگاه', 'bar', $data1, ColorEnum::Danger)
+            ->setDataset('دوره‌های اموزش', 'bar', $data2, ColorEnum::Cyan)
+            ->setDataset('دوره‌های هاروارد', 'bar', $data3, ColorEnum::Info)
             ->isStacked()
             ->withToolbar();
     }

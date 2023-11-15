@@ -33,15 +33,20 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
         $this->users = $periodicWidgetMaker->makeData($this->getGroupedData(User::query(), 'COUNT(id)'));
         $this->students = $periodicWidgetMaker->makeData($this->getGroupedData(Enrollment::query(), 'COUNT(id)'));
         $this->sales = $periodicWidgetMaker->makeData($this->getGroupedData(AccountingDocument::query(), 'SUM(sum_amount)'));
+
+        $userSum = $this->users->sum();
+        $studentSum = $this->students->sum();
+        $saleSum = $this->sales->sum();
+        $this->titleTab = "$userSum کاربر، $studentSum دانشجو، ".nice_price($saleSum);
     }
 
     public function chart(): ChartType
     {
         return (new ChartType)
             ->setLabels($this->labels)
+            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Green)
             ->setDataset('کاربر', 'line', $this->users, ColorEnum::Blue)
-            ->setDataset('دانشجو', 'line', $this->students, ColorEnum::Green)
-            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Yellow)
+            ->setDataset('دانشجو', 'line', $this->students, ColorEnum::Secondary)
             ->withToolbar();
     }
 
@@ -59,17 +64,15 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
                 $label,
                 $this->users[$index],
                 $this->students[$index],
-                nice_price($this->sales[$index]),
+                nice_price($this->sales[$index], summary: true),
             ];
         }
         $collection[] = [
             'مجموع',
             $userSum,
             $studentSum,
-            nice_price($saleSum)
+            nice_price($saleSum, summary: true)
         ];
-
-        $this->titleTab = "$userSum کاربر، $studentSum دانشجو، ".nice_price($saleSum);
 
         return (new TableType())
             ->setHead([

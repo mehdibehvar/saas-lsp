@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\ChartType;
 use App\Core\BI\Services\Types\StructureType;
 use App\Core\BI\Services\Types\TableType;
@@ -30,8 +31,8 @@ class UserAndLeadsWidget extends BaseWidget implements WidgetTabable
         return (new ChartType)
             ->setTitle('کاربران و لیدها')
             ->setLabels($labels)
-            ->setDataset('کاربران', 'line', $data3)
-            ->setDataset('لیدها', 'area', $data4);
+            ->setDataset('کاربران', 'line', $data3, ColorEnum::Green)
+            ->setDataset('لیدها', 'area', $data4, ColorEnum::Red);
     }
 
     public function table(): TableType
