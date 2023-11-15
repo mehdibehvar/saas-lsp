@@ -205,6 +205,15 @@ return [
             'database' => env('REDIS_CACHE_DB', '1'),
         ],
 
+        'session' => [
+            'url' => env('SESSION_REDIS_URL', env('REDIS_URL')),
+            'host' => env('SESSION_REDIS_HOST', env('REDIS_HOST', '127.0.0.1')),
+            'username' => env('SESSION_REDIS_USERNAME', env('REDIS_USERNAME')),
+            'password' => env('SESSION_REDIS_PASSWORD', env('REDIS_PASSWORD')),
+            'port' => env('SESSION_REDIS_PORT', env('REDIS_PORT', '6379')),
+            'database' => env('SESSION_REDIS_DB', '2'),
+        ],
+
     ],
 
 ];
