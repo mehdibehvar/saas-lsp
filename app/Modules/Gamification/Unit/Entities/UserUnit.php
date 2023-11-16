@@ -6,6 +6,7 @@ use App\Core\Platform\Event\Entities\Event;
 use App\Modules\Gamification\Unit\Database\Factories\UserUnitFactory;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,11 +22,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $count
  * @property string $entity_type
  * @property int $entity_id
- * @property json $spent_details
- * @property json $payload
- * @property \Illuminate\Support\Carbon $expired_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
+ * @property array $spent_details
+ * @property array $payload
+ * @property Carbon $expired_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property-read  Unit $unit
  * @property-read  User $form
