@@ -5,3 +5,7 @@
     --lh: 35px;
     @include colors;
 }
+
+$logo: "../img/logo.svg";
+$logo-en: "../img/logo-en.svg";
+$logo-base: #{$logo};
