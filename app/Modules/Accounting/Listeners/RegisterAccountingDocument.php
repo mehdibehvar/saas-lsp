@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Listeners;
 
 use App\Modules\Accounting\Entities\AccountingAccount;
+use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -54,7 +55,7 @@ class RegisterAccountingDocument implements ShouldQueue
             }
         }catch (Exception $e) {
             DB::rollBack();
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         }
         DB::commit();
 

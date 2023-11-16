@@ -94,7 +94,7 @@ class FollowupManager
 
     protected function loadRelatedTasks(): self
     {
-        $this->relatedTasks = Task::relatedTask($this->task)
+        $this->relatedTasks = Task::relatedTask($this->task->user_id, $this->task->mobile, $this->task->email)
             ->pluck('id')
             ->toArray();
 

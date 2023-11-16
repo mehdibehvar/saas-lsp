@@ -44,7 +44,7 @@ class TaskModalController
             ->orderBy('next_followup_date')
             ->first();
 
-        $userTasks = Task::relatedTask($task)
+        $userTasks = Task::relatedTask($task->user_id, $task->mobile, $task->email)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state', 'workflow'])
             ->where('id', '!=', $task->id)

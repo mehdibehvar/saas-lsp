@@ -30,7 +30,7 @@ use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBab
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Artisan;
 
 class Kernel extends ConsoleKernel
 {
@@ -79,6 +79,11 @@ class Kernel extends ConsoleKernel
         $schedule->call(fn() => CloseOldTopics::dispatch())
             ->daily()
             ->name('CloseOldTopics')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('task:register-payment-info'))
+            ->daily()
+            ->name('RegisterTaskPaymentInfo')
             ->withoutOverlapping();
 
         $path = base_path();
