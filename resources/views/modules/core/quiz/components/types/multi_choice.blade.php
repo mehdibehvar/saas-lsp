@@ -14,7 +14,7 @@
 @else
     <div class="">
         <div id="pie-chart-{{ $question->id }}"></div>
-    </div>
+    </div> 
     @push('scripts')
         <script type="module">
             $(document).ready(function () {

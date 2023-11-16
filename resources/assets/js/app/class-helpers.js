@@ -1,4 +1,4 @@
-const toggleClass = function (_this, target, className) {
+export const toggleClass = function (_this, target, className) {
     _this = $(_this);
 
     if (target === 'self') {

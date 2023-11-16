@@ -85,7 +85,7 @@
 </form>
 
 @push('footer')
-    <script>
+    <script type="module">
 
         function showToast() {
             $('#toast-link').addClass('active')

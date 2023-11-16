@@ -3,6 +3,7 @@ $ = window.jQuery || window.$
 import { toFaNumber as toFaNumberI, toEnNumber as toEnNumberI } from './app/number-formatters.js';
 import {Utils as UtilsI} from './app/utils.js';
 import { GalleryUtils } from './app/gallery-utils.js';
+import { toggleClass } from './app/class-helpers.js';
 
 import './app/randoms.js';
 
@@ -68,3 +69,4 @@ window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;
 window.Utils = UtilsI;
 window.GalleryUtils = GalleryUtils;
+window.toggleClass = toggleClass;

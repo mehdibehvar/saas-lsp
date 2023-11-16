@@ -28,9 +28,9 @@
     @include('modules.bpms.components._modal-task-details')
     @include('modules.bpms.screen.partials._modal-generate-social-link')
 @endsection
-
 @push('scripts')
     @include('Script::date-picker')
     @relativeInclude('partials._screen-scripts')
-    <script src="{{ asset('js/pages/bpms-workflow-screen.js') }}"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms-workflow-screen.js') }}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms-task-modal.js') }}"  type="module"></script>
 @endpush

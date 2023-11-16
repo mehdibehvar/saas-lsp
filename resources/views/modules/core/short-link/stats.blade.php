@@ -37,4 +37,4 @@
     </div>
 @endsection
 
-@relativeInclude('stat-partials._simplebar-scripts')
+

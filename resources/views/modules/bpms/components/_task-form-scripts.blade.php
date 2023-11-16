@@ -1,5 +1,5 @@
-<script>
-    $(document).ready(function () {
+<script type="module">
+    $(function () {
         $('select.user').select2({
             ajax: {
                 url: '/api/v1/users',

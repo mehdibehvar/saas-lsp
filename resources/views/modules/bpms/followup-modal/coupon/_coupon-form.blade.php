@@ -86,7 +86,7 @@
 
 </form>
 
-<script>
+<script type="module">
     $(document).ready(function () {
         $('.applicable-products').select2({
             ajax: {

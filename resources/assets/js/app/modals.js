@@ -29,6 +29,11 @@ $(function() {
         }
     });
 
+    $(document).on('open-modal', '.modal', function (e) {
+        Utils.closeAllModals();
+        $(this).css('display', 'flex');
+    });
+    
     $(document).on('click', '.modal .close', function () {
         Utils.closeAllModals();
     });

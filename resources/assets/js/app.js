@@ -6,3 +6,4 @@ import './app/removeSnniper.js';
 import.meta.glob(['../img/**', '../fonts/**']);
 
 import './configs/select2-config.js'
+import './configs/simplebar.js'

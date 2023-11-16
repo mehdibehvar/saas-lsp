@@ -33,6 +33,9 @@ export default defineConfig({
                 'resources/assets/js/validations.js',
                 'resources/assets/js/helpers.js',
                 'resources/assets/js/auth.js',
+                'resources/assets/js/pages/bpms-workflow-screen.js',
+                'resources/assets/js/pages/bpms-task-modal.js',
+                'resources/assets/js/pages/lms-product-screen.js',
                 //charts
                 'resources/assets/js/charts/crm-follow-up-statistics.js',
                 'resources/assets/js/charts/customer-purchase-time.js',
@@ -46,6 +49,8 @@ export default defineConfig({
                 'resources/assets/js/charts/support-pieChart.js',
                 'resources/assets/js/charts/radar-multiple-series.js',
                 'resources/assets/js/charts/chartsBlade.js',
+                'resources/assets/js/charts/widgets-charts.js',
+                'resources/assets/js/charts/chart-small.js',
                 // ----- plugins
                 'resources/assets/js/page-editor.js',
                 'node_modules/quill/dist/quill.js',

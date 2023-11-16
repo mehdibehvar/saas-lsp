@@ -1,5 +1,5 @@
 @push('modal-scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('.users-refer').select2({
                 ajax: {

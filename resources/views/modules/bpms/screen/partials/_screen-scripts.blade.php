@@ -1,4 +1,4 @@
-<script>
+<script  type="module">
     $(document).ready(function () {
         $('select.user').select2({
             ajax: {

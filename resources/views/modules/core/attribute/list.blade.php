@@ -65,7 +65,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('submit', '.search-js', function (e) {
             e.preventDefault();
         });

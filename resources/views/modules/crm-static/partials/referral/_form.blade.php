@@ -31,7 +31,7 @@
     </form>
 </div>
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
         //User template
         var data_template_users = [

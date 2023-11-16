@@ -13,7 +13,7 @@
                     <span class="d-none d-md-inline">نمایش </span>همه
                 </label>
                 @push('scripts')
-                    <script>
+                    <script type="module">
                         $(document).ready(function(){
                             $('.show-all-task').prop('checked',false);
                         });

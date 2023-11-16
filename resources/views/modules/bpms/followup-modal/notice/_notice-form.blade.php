@@ -85,7 +85,7 @@
 
 </form>
 
-<script>
+<script type="module">
     $(document).on('change', '.channel input[type=radio]', function () {
         let _this = $(this);
 

@@ -403,7 +403,7 @@
 @endsection
 @section('footer')
     @include('Script::chartjs')
-    <script>
+    <script type="module">
         var ctx = $("#canvas");
         var data = {
             labels: ["مدیریت", "تخصص", "شخصیت", "مهارت"],

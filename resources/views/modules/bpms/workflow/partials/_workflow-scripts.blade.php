@@ -1,4 +1,4 @@
-<script>
+<script type="module">
     $(document).ready(function () {
         $('#allowed_initiators, .allowed_owners').select2({
             ajax: {

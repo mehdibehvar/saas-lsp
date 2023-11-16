@@ -1086,7 +1086,4 @@ $(<span style="background-color: #fff0f0">&quot;.select2_template_icon&quot;</sp
         </div>
     </div>
 @endsection
-@section('footer')
-    @include('Script::uikit-just-validate')
-    @include('Script::uikit-select2')
-@endsection
+
