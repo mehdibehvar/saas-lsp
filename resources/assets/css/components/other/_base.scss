@@ -114,10 +114,10 @@ $pink: #f65c8a;
         --size: var(--size-base);
     }
     .info{
-        width: calc(var(--size) / 1.75);
-        height: calc(var(--size) / 1.75);
-        font-size: calc(var(--size) / 2.5);
-        background-size: calc(var(--size) / 2.5);
+        width: calc(var(--size)/2);
+        height: calc(var(--size)/2);
+        font-size: calc(var(--size)/2);
+        background-size: calc(var(--size)/2);
         background-position: center;
         background-repeat: no-repeat;
         background-color: var(--primary);
@@ -126,7 +126,7 @@ $pink: #f65c8a;
         object-fit: cover;
         position: absolute;
         bottom: 0;
-        right: 0;
+        right: 2px;
         display: -webkit-flex;
         display: flex;
         align-items: center;

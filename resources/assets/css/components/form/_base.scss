@@ -780,3 +780,9 @@ select.ltr {
         }
     }
 }
+.input,textarea,select,.input-group,input:not(input[type="radio"],input[type="checkbox"]) {
+    &.solid {
+        --input-border: transparent;
+        --input-group-child-border: transparent;
+    }
+}
