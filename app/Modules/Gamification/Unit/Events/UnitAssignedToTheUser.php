@@ -20,7 +20,7 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
 
     public static function entityVarName(): string
     {
-        return 'unit';
+        return 'userUnit';
     }
 
     public static function conditions(): array
