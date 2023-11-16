@@ -97,6 +97,7 @@ $(document).ready(function () {
         });
 
     $(document).on('change', 'select[name=state], input[name=state]', function () {
+        let form;
         let _this = $(this),
             value = _this.val(),
             isNeedToHiddenFollowupDate = _this.find('option[value='+value+']').hasClass('hidden-followup-date') ||

@@ -33,7 +33,7 @@
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section class="parent">
 
             <x-dashboard-selector :current="$dashboard->slug"/>
