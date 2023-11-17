@@ -91,6 +91,11 @@ class Kernel extends ConsoleKernel
             ->name('DispatchAbandonedTasks')
             ->withoutOverlapping();
 
+        $schedule->call(fn() => Artisan::call('task:fetch-user-id'))
+            ->daily()
+            ->name('FetchTaskUserId')
+            ->withoutOverlapping();
+
         $path = base_path();
         $schedule->call(function () use ($path) {
             if (file_exists($path . '/queue.pid')) {

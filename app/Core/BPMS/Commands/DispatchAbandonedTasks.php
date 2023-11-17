@@ -45,26 +45,17 @@ class DispatchAbandonedTasks extends Command
             return;
         }
 
-        $tab = '          ';
         $this->progressBar->start($total);
-        $this->info(' ');
-        $this->warn("task_id $tab owner_id $tab next_followup_date");
         $baseQuery
-            ->chunkById(15, function ($results, $page) use ($tab) {
+            ->chunkById(15, function ($results, $page) {
 
                 /* @var Task $task */
                 foreach ($results as $task) {
                     AutomaticTaskDispatcher::dispatch($task);
-
-                    $task = $task->fresh();
-                    $this->info("$task->id $tab $task->owner_id $tab $task->next_followup_date");
-
                     $this->progressBar->advance();
-                    $this->info(' ');
                 }
 
             });
-
 
         $this->info(' ');
         $this->progressBar->finish();
