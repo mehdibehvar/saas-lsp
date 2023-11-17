@@ -16,7 +16,6 @@
 @endsection
 @section('footer')
     {{-- @include('Script::quill-editor-multiple') --}}
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script type="module">
 

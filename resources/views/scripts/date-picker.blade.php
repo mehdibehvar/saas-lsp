@@ -1,13 +1,12 @@
 <script src="/jquery-1.10.1-min.js"></script>
 <script src="/datepicker/datepicker.js"></script>
-<link rel="stylesheet" href="{{Vite::asset('resources/assets/js/plugins/datepicker/datepicker.css')}}">
+<link rel="stylesheet" href="{{ Vite::asset('resources/assets/js/plugins/datepicker/datepicker.css') }}">
 
-<?php $date_format = $date_format ?? "YYYY-0M-0D" ?>
+<?php $date_format = $date_format ?? 'YYYY-0M-0D'; ?>
 
 <script>
-
     $(".datepicker").persianDatepicker({
-        formatDate: "<?=$date_format?>",
+        formatDate: "<?= $date_format ?>",
         cellWidth: 40,
         cellHeight: 40,
         fontSize: 16,
@@ -35,7 +34,7 @@
         showGregorianDate: 1
     });
     $(".datepicker-fa").persianDatepicker({
-        formatDate: "<?=$date_format?>",
+        formatDate: "<?= $date_format ?>",
         cellWidth: 40,
         cellHeight: 40,
         fontSize: 16,
@@ -48,5 +47,4 @@
         fontSize: 16,
         showGregorianDate: 1
     });
-    
 </script>

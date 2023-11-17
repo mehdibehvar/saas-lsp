@@ -115,7 +115,6 @@
 </form>
 
 @section("footer")
-    @include('Script::magic-suggest')
     <script type="module">
         $('.select-js-category').magicSuggest({
             placeholder: 'انتخاب کنید ...',

@@ -411,7 +411,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::select2')
     @include('Script::chartjs')
     <script type="module">
         var ctx = $("#canvas");
