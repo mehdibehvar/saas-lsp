@@ -58,16 +58,8 @@
 
 @once
     @push('scripts')
-        <script type="module">
-            $(document).on('change', '.channels input[type=checkbox]', function () {
-                let _this = $(this);
+        <script src="{{ Vite::asset('resources/assets/js/pages/notif-global-form.js')}}" type="module">
 
-                if (this.checked == true) {
-                    $('.' + _this.val()).removeClass('d-none');
-                } else {
-                    $('.' + _this.val()).addClass('d-none');
-                }
-            });
         </script>
     @endpush
 @endonce

@@ -19,6 +19,7 @@ export default defineConfig({
                 'resources/assets/js/plugins/datepicker/datepicker.css',
                 'resources/assets/js/plugins/highlight/highlight.css',
                 'node_modules/video.js/dist/video-js.css',
+                'resources/assets/js/configs/bootstrap.js',
                 // js
                 // ----- app\
                 'resources/assets/js/jquery.js',
@@ -38,6 +39,15 @@ export default defineConfig({
                 'resources/assets/js/pages/lms-product-screen.js',
                 'resources/assets/js/pages/select2/bmps-select2.js',
                 'resources/assets/js/pages/select2/crm-modal-select2.js',
+                ///pages
+                'resources/assets/js/pages/accounting-script.js',
+                'resources/assets/js/pages/bank-account-form.js',
+                'resources/assets/js/pages/location-address-form.js',
+                'resources/assets/js/pages/notif-global-form.js',
+                'resources/assets/js/pages/platform-icon.js',
+                'resources/assets/js/pages/quiz-form.js',
+                'resources/assets/js/pages/dashboard-manager.js',
+                'resources/assets/js/pages/gamification-unit.js',
                 //charts
                 'resources/assets/js/charts/crm-follow-up-statistics.js',
                 'resources/assets/js/charts/customer-purchase-time.js',

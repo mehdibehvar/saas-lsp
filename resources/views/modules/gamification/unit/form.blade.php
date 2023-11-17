@@ -56,30 +56,7 @@
     @include('Component::action-modal')
 @endsection
 @push('scripts')
-    <script type="module">
-        $(document).ready(function () {
-            $('.access_for').select2({
-                ajax: {
-                    url: '{{ route('hr.position.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.name_en,
-                                text: item.name_fa,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
+    <script src="{{ Vite::asset('resources/assets/js/pages/gamification-unit.js')}}" type="module" id="gamif-unit-form" data-json="{{ @json_encode(route('hr.position.getForSelect'))}}">
+  
     </script>
 @endpush

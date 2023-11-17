@@ -83,47 +83,8 @@
 </form>
 
 @section("footer")
-    <script type="module">
-        $(document).ready(function () {
-            $('.js-banks').select2({
-                ajax: {
-                    url: '/core/bank/list',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        return {
-                            results: data.data
-                        };
-                    }
-                }
-            });
-            $('.js-users').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
+    <script src="{{ Vite::asset('resources/assets/js/pages/bank-account-form.js')}}" type="module">
+  
     </script>
 @endsection
 @section("header")

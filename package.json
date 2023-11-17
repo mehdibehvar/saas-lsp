@@ -25,6 +25,7 @@
         "@vitejs/plugin-vue": "^3.0.1",
         "@vueup/vue-quill": "^1.0.1",
         "apexcharts": "^3.44.0",
+        "bootstrap": "^5.0.2",
         "click-outside-vue3": "^4.0.1",
         "highlight.js": "^11.9.0",
         "jquery": "^3.6.0",
