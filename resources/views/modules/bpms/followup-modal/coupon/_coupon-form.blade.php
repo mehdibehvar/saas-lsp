@@ -85,9 +85,9 @@
     </div>
 
 </form>
-
+@push('scripts')
 <script type="module">
-    $(document).ready(function () {
+    $(function () {
         $('.applicable-products').select2({
             ajax: {
                 url: '{{ route('getAvailableForPurchase') }}',
@@ -112,3 +112,4 @@
         });
     });
 </script>
+@endpush

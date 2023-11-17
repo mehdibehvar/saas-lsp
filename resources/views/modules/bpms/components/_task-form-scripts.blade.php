@@ -1,6 +1,6 @@
 <script type="module">
     $(function () {
-        $('select.user').select2({
+        $('select.crm-user').select2({
             ajax: {
                 url: '/api/v1/users',
                 dataType: 'json',
@@ -78,4 +78,11 @@
         _this.find('#response-message')
             .html('<div class="alert bg-danger" style="line-height:34px">' + response.message + '</div>')
     }
+    $(".datepicker-middle-crm").persianDatepicker({
+            formatDate: "YYYY-0M-0D 12:00:00",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
 </script>

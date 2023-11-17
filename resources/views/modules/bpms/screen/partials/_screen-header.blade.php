@@ -44,7 +44,7 @@
                     <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                     <div class="action-content card md p-4 gap-1">
                         <div class="p-0 gap-1">
-                            <select class="select2-sm related_to">
+                            <select data-json={{@json_encode( route('getAvailableForPurchase') )}} class="select2-sm related_to">
                                 <option value="">انتخاب محصول</option>
                                 @if(!empty($relatedEntity))
                                     <option value="{{ $relatedEntity->id }}" selected
@@ -88,7 +88,7 @@
                 @if($userHaveMinAccessSupervisor)
                     <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                         <input type="hidden" name="showAny" value="1">
-                        <select name="owner" class="owner sm" data-placeholder="پیگیری کننده‌ها">
+                        <select data-json={{@json_encode(route('bpms.workflow.task.available.owners', $workflow->id))}} id="bpms-owners-select2" name="owner" class="owner sm" data-placeholder="پیگیری کننده‌ها">
                             @if(!is_null($owner))
                                 <option value="{{ $owner->id }}" selected>{{ $owner->display_name }}</option>
                             @endisset

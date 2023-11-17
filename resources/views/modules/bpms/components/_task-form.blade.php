@@ -8,7 +8,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>کاربر</label>
-            <select name="user" class="user" data-jsc="ajax-request-onChange"
+            <select id="bpms-users-select2" data-json={{@json_encode('/api/v1/users')}} name="user" class="crm-user" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
@@ -101,7 +101,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>زمان پیگیری</label>
-            <input type="text" name="next_followup_date" class="datepicker-middle ltr" autocomplete="off"
+            <input type="text" name="next_followup_date" class="datepicker-middle-crm ltr" autocomplete="off"
                    value="{{ $taskInfo->next_followup_date ?? '' }}">
         </div>
     </div>

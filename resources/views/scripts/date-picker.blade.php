@@ -5,6 +5,7 @@
 <?php $date_format = $date_format ?? "YYYY-0M-0D" ?>
 
 <script>
+
     $(".datepicker").persianDatepicker({
         formatDate: "<?=$date_format?>",
         cellWidth: 40,
@@ -40,4 +41,6 @@
         fontSize: 16,
         showGregorianDate: 0
     });
+
+
 </script>
