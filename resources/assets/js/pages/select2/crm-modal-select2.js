@@ -1,8 +1,9 @@
  $(function () {
        ///user refer
-       let availableOwnersUrl = JSON.parse($('#users-refer-crm').data('json'));
-       console.log(availableOwnersUrl);
-       $('.users-refer').select2({
+    //    data-json="{{ @json_encode( route('bpms.workflow.task.available.owners', $workflow->id) )}}"
+    //    let availableOwnersUrl = JSON.parse($('#users-refer-crm').data('json'));
+       console.log('availableOwnersUrl');
+       $('select.users-refer').select2({
            ajax: {
                url: availableOwnersUrl,
                dataType: 'json',

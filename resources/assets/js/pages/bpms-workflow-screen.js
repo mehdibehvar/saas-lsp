@@ -13,4 +13,5 @@ $('.collapse-all-tasks').click(function (){
         $(this).attr('data-tooltip','بستن همه تسک‌ها')
     }
 });
+
 })

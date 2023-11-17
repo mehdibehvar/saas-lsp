@@ -12,7 +12,7 @@ function reloadCurrentTask(data) {
     reloadBtn.trigger("click");
 }
 
-$(document).ready(function () {
+$(function () {
     const generateCouponCode = () => {
         let name = '{{ $task->username }}',
             map = {

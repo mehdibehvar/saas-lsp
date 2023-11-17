@@ -109,7 +109,7 @@ export const Utils = {
             if (fnName && window[fnName]) {
                 window[fnName](({"tag": formTag, "response": response.responseJSON ?? null}));
             }
-            if (response.responseJSON && formTag.data('without-toast') != true) {
+            if (response.responseJSON && ajaxForm.form.data('without-toast') != true) {
                 Utils.dumpErrors(response.responseJSON.message)
                 if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                     console.log(response.responseJSON)

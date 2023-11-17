@@ -40,7 +40,7 @@
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
                             <label>همکار</label>
-                            <select data-json={{@json_encode( route('bpms.workflow.task.available.owners', $workflow->id) )}} id="users-refer-crm" name="refer_to_id" class="users-refer"></select>
+                            <select  id="users-refer-crm" name="refer_to_id" class="users-refer"></select>
                         </div>
                     </div>
                     <div class="col-sm-6 col-lg-12">

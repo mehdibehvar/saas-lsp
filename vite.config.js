@@ -36,6 +36,8 @@ export default defineConfig({
                 'resources/assets/js/pages/bpms-workflow-screen.js',
                 'resources/assets/js/pages/bpms-task-modal.js',
                 'resources/assets/js/pages/lms-product-screen.js',
+                'resources/assets/js/pages/select2/bmps-select2.js',
+                'resources/assets/js/pages/select2/crm-modal-select2.js',
                 //charts
                 'resources/assets/js/charts/crm-follow-up-statistics.js',
                 'resources/assets/js/charts/customer-purchase-time.js',
