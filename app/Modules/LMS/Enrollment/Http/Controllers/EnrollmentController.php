@@ -44,10 +44,12 @@ class EnrollmentController extends Controller
 
     public function index(Request $request)
     {
-        $minProgress = intval($request->get('min_progress', 0)) / 100.0;
-
         $enrollmentFilter = new EnrollmentFilter();
-        $enrollments = $enrollmentFilter->initEnrollmentQuery($minProgress)
+        $enrollments = $enrollmentFilter
+            ->with([
+                'user.enrollments.entity',
+                'entity',
+            ])
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->type($request->get('type'))

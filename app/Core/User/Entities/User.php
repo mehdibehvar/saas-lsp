@@ -325,7 +325,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Assessment::class);
     }
 
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
