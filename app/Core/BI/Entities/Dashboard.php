@@ -97,7 +97,7 @@ class Dashboard extends Model
         return $this->belongsToMany(
             Widget::class, 'bi_dashboard_widgets',
             'dashboard_id', 'widget_id'
-        );
+        )->withPivot('order');
     }
 
     public function scopeUserHaveAccess(Builder $query, User $user): Builder

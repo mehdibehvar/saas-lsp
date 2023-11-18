@@ -58,7 +58,7 @@ class FollowupNotification extends Notification implements ShouldQueue
                 return $followup->task->user?->id;
             },
             'user.display_name' => function (Followup $followup) {
-                return $followup->task->full_name;
+                return $followup->task->username;
             },
             'user.email' => function (Followup $followup) {
                 return $followup->task->email;

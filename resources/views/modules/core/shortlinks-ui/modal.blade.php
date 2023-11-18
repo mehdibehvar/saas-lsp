@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'لینک شورتنر')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['لینک شورتنر'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section class="padding">
@@ -11,9 +16,8 @@
     @include('modules.core.shortlinks-ui.partials._modal')
 @endsection
 @section('footer')
-    @include('Script::simplebar')
     @include('Script::apexcharts')
-    <script>
+    <script type="module">
 
         var optionsSmall = {
             series: [{

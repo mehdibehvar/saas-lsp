@@ -2,11 +2,13 @@
     <div class="card-enrollment h-100" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
         <div class="thumbnail mb-2 mb-sm-2 mb-md-0 {{ empty($enrollment->entity->banner_url) ? 'theme' : '' }}">
             <img src="{{ !empty($enrollment->entity->banner_url) ? $enrollment->entity->banner_url : asset('img/thumbnail.png') }}" alt="{{ $enrollment->entity->title }}">
-        </div>
-        <div class="header mt-auto">
-            <div class="text">
-                <span class="title">{{ $enrollment->entity->title }}</span>
-                <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
+            <div class="header">
+                <div class="text">
+                    <span class="title">{{ $enrollment->entity->title }}</span>
+                    @if(!is_null($enrollment->entity->mainTeacher()?->full_name))
+                        <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
+                        @endif
+                </div>
             </div>
         </div>
         <div class="progress-section">

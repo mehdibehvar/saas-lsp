@@ -11,18 +11,13 @@
         <h3 class="card-heading">ورود به وبسایت</h3>
     </div>
 
-    @if(request('callback_url'))
-        <input type="text" name="callback_url" hidden value="{{request('callback_url')}}">
-    @endif
-
     <div class="">
         <div class="inputs">
             <div class="input lg align-items-center">
                 <input type="password" name="password" style="border-left: solid 1px var(--input-group-child-border) !important;"
                        class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}">
                 <label>رمز عبور</label>
-                <a href="{{ route('auth.reset-password.request') }}" class="transparent fs-13 "
-                   style="width: 180px;line-height: 54px;">فراموش کردید؟</a>
+                <a href="{{ route('auth.reset-password.request') }}" class="btn-white sm px-4">فراموش کردید؟</a>
             </div>
         </div>
 

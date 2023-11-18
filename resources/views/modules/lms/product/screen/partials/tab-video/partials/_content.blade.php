@@ -12,7 +12,7 @@
                 @method('put')
 
             </form>
-            <button class="btn-outline-primary sm video-screen-rating-show">
+            <button class="btn-outline-primary sm show-video-screen-side-overlay">
                 تکمیل جلسه
                 <i class="si-check-r d-none d-sm-flex"></i>
             </button>

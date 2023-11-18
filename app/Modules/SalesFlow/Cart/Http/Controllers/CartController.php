@@ -36,7 +36,7 @@ class CartController
             ->orderByDesc('updated_at')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        $carts = CartResourceTransformer::collection($carts);
+        $carts = CartResourceTransformer::collection($request, $carts);
 
         return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }

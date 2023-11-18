@@ -7,7 +7,7 @@ use App\Core\BPMS\DTOs\DateRange;
 enum TaskDateRange: string
 {
     case Today = 'today';
-    case Yesterday = 'yesterday';
+    case Tomorrow = 'tomorrow';
     case CurrentWeek = 'current_week';
     case NextSevenDays = 'next_seven_days';
     case NextThirtyDay = 'next_thirty_day';
@@ -18,7 +18,7 @@ enum TaskDateRange: string
     {
         return match ($this) {
             self::Today => 'تسک‌های امروز',
-            self::Yesterday => 'تسک‌های فردا',
+            self::Tomorrow => 'تسک‌های فردا',
             self::CurrentWeek => 'تسک‌های هفته کنونی',
             self::NextSevenDays => 'تسک‌های هفت روز آینده',
             self::NextThirtyDay => 'تسک‌های سی روز آینده',
@@ -34,7 +34,7 @@ enum TaskDateRange: string
                 now()->subDays(30)->startOfDay()->format('YmdHis'),
                 now()->endOfDay()->format('YmdHis')
             ]),
-            self::Yesterday => implode(DateRange::DATE_SEPARATOR, [
+            self::Tomorrow => implode(DateRange::DATE_SEPARATOR, [
                 now()->subDays(30)->startOfDay()->format('YmdHis'),
                 now()->addDay()->endOfDay()->format('YmdHis')
             ]),

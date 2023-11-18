@@ -1,5 +1,11 @@
 @extends('layouts.base')
+@php($title ='سوالات')
 @section('title', 'پاسخ‌های پرسونای '.$persona->name.' به سوالات')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('core.persona.list') => 'پرسونا', $title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

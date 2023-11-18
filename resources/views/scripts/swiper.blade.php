@@ -1,2 +1,2 @@
-<link  href="<?= asset('js/plugins/swiper/swiper.min.css') ?>" rel="stylesheet">
-<script src="<?= asset('js/plugins/swiper/swiper.min.js') ?>"></script>
+<link rel="stylesheet" href="{{ Vite::asset('node_modules/swiper/swiper.min.css')}}">
+<script src="{{Vite::asset('resources/assets/js/configs/swiper.js')}}" type="module"></script>

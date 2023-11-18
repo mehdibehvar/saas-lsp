@@ -17,7 +17,7 @@
                                  optionValue="id" class="w-full md:w-20rem"/>
                 </div>
                 <div class="editor-box">
-                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                    <QuillEditor v-if="showEditor" :style="{ minHeight: '200px',direction:'ltr' }" theme="snow" v-model:content="fields.description"
                                  contentType="html"/>
                 </div>
             </div>

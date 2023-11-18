@@ -2,7 +2,7 @@
 @section('title', 'افزودن سازمان')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('app.organization.list') => 'آموزش سازمانی', 'افزودن'])
+        @slot('items', [route('app.organization.list') => 'مدیریت سازمان‌ها', 'افزودن سازمان'])
     @endcomponent
 @endsection
 @section('content')
@@ -120,7 +120,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#supervisors').select2({
                 ajax: {

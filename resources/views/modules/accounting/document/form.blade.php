@@ -1,8 +1,9 @@
 @extends('layouts.base')
-@section('title', 'افزودن سند')
+@php($title = isset($accountingDocument) ? 'ویرایش سند' : 'افزودن سند')
+@section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('accounting.document.list') => 'سندهای حسابداری', 'افزودن'])
+        @slot('items', [route('accounting.document.list') => 'سندهای حسابداری', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -31,7 +32,7 @@
             min-width: 100%;
         }
     </style>
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#parent_id').select2({
                 placeholder: "سند مادر",

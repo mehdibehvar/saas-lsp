@@ -1,5 +1,11 @@
 @extends('layouts.base')
-@section('title', 'افزودن محصول')
+@php($title=$product->id ?'ویرایش محصول':'افزودن محصول')
+@section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('lms.product.list')=>'محصولات',$title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -7,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">افزودن محصول</span>
+                        <span class="title">{{$title}}</span>
                     </div>
                 </div>
             </div>
@@ -407,9 +413,7 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
-
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#gift-courses').select2({
                 ajax: {

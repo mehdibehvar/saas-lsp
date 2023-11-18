@@ -24,10 +24,11 @@ class TaskController
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
         $currentUser = UserService::user();
+        $taskPriority = TaskPriority::cases();
         $user = User::query()->find($request->get('user'));
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._task-form',
-            compact('workflow', 'user', 'currentUser')
+            'modules.bpms.components._task-form',
+            compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
 
         return JsonResponse::success('', compact('html'));

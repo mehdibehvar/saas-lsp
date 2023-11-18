@@ -58,9 +58,7 @@
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
-    @include('Script::select2')
-
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#users_list').select2({
                 ajax: {
@@ -96,7 +94,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },
@@ -130,7 +128,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },
@@ -163,7 +161,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },

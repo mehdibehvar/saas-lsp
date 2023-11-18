@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'ویرایش مقاله')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('cms.post.list')=>'مقالات','ویرایش مقاله'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">

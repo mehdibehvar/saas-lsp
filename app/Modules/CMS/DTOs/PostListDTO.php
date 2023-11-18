@@ -22,7 +22,8 @@ class PostListDTO implements RichCollectorDTOs
         $self->params = json_decode($data['params'] ?? '', true) ?? [];
         $self->orderBy = $data['order_by'] ?? null;
         $self->perPage = $data['per_page'] ?? null;
-        $self->columns = $data['columns'] ?? ['*'];
+        $columns = json_decode($data['columns'] ?? '', true) ?? [];
+        $self->columns = !empty($columns) ? $columns : ['*'];
         $self->as = $data['as'] ?? 'list';
 
         return $self;

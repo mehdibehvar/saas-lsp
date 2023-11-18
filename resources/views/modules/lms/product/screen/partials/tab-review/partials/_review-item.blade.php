@@ -16,7 +16,7 @@
         $icon = '<i class="si-emotion-wow fs-30 text-danger-70"></i>';
     }
 ?>
-<div class="col-lg-3">
+<div class="col-lg-3 col-md-4 col-6">
     <div class="list-row mb-0 h-100">
         <div class="content flex-column justify-content-center align-items-center text-center h-100" style="gap: calc(var(--base-gutter) / 2)">
             <img class="avatar lg" src="{{ $review->user->avatar_url }}"

@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('header')
-    <link rel="stylesheet" href="{{ asset('css/custom/hlms/style.min.css') }}">
+    <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
     <style>
         .swiper {
             width: 100%;
@@ -33,13 +33,14 @@
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section class="parent">
 
             <x-dashboard-selector :current="$dashboard->slug"/>
 
             @foreach($widgets as $widget)
-                <x-dynamic-component :component="$widget"/>
+{{--                <x-dynamic-component :component="$widget"/>--}}
+                <v-widget-manager url="{{route('dashboard.widget', ['widget' => $widget])}}"></v-widget-manager>
             @endforeach
         </section>
     </div>
@@ -72,24 +73,7 @@
         </div>
     </div>
     @include('Script::date-picker')
-    @include('Script::apexcharts')
     @include('Script::swiper')
-    <script>
-        var swiper = new Swiper(".mySwiper", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-        });
-    </script>
+    @include("Script::vue-template")
+
 @endsection

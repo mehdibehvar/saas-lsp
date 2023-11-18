@@ -14,9 +14,9 @@
 @else
     <div class="">
         <div id="pie-chart-{{ $question->id }}"></div>
-    </div>
+    </div> 
     @push('scripts')
-        <script>
+        <script type="module">
             $(document).ready(function () {
                 let pie_chart_options = {
                     color: ["#269ffb", "#26e7a5", "#FEB019", "#FF4560"],

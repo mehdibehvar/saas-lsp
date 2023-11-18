@@ -1,4 +1,4 @@
-<script>
+<script type="module">
     $(document).ready(function () {
         $(".{{ $class ?? 'select2_user_info'}}").select2({
             data: [

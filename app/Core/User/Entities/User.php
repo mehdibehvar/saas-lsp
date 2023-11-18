@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -65,7 +66,6 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property string $display_name
  * @property array $roles
  * @property boolean $is_blocked
- * @property FunnelStatus $funnel_status
  * @property FunnelMeta $funnel_meta
  * @property Badge $badges
  * @property UserAnswers $user_answer
@@ -99,7 +99,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 {
     use HasFactory, HasApiTokens, MessengerReacts,
         MessengerReports, Notifiable, HasAttachment,
-        HasHlmsCourse, HasTask, HasCart;
+        HasHlmsCourse, HasTask, HasCart, SoftDeletes;
 
     public const SYSTEM_ID = 7;
 
@@ -267,8 +267,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
-    public function hasPosition($positionName)
+    public function hasPosition($positionName): bool
     {
+        if (is_array($positionName)) {
+            return $this->position && in_array($this->position->name_en, $positionName);
+        }
+
         return $this->position && $this->position->name_en == $positionName;
     }
 

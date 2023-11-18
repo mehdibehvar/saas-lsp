@@ -9,6 +9,30 @@ class WidgetTableSeeder extends Seeder
 {
     public function run()
     {
+        Widget::query()->updateOrCreate(['slug' => 'sales-boxes'], [
+            'title' => 'باکس‌های آمار فروش',
+            'required_modules' => [],
+            'order' => 1,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/sales-boxes.png')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'sales-chart'], [
+            'title' => 'آمار فروش',
+            'required_modules' => [],
+            'order' => 2,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/turnover.png')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'course-sales-chart'], [
+            'title' => 'آمار فروش تفکیکی دوره‌ها',
+            'required_modules' => [],
+            'order' => 3,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/turnover.png')],
+        ]);
+
         Widget::query()->updateOrCreate(['slug' => 'static-banner'], [
             'title' => 'جایگاه بنر اول',
             'required_modules' => ['marketing'],
@@ -23,14 +47,6 @@ class WidgetTableSeeder extends Seeder
             'order' => 0,
             'is_active' => 0,
             'payload' => ['thumbnail' => asset('img/widget-manager/swiper-banner.webp')],
-        ]);
-
-        Widget::query()->updateOrCreate(['slug' => 'business-insight'], [
-            'title' => 'بینش تجاری',
-            'required_modules' => [],
-            'order' => 1,
-            'is_active' => 1,
-            'payload' => ['thumbnail' => asset('img/widget-manager/business-insight.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'user-insight'], [

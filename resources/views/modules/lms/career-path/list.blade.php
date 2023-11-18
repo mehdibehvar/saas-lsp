@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'مسیر شغلی')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['مسیر شغلی'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

@@ -126,8 +126,8 @@
 @endsection
 
 @section('footer')
-    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
-    <script>
+    <script src="{{ Vite::asset('resources/assets/js/configs/just-validate.js')}}" type="module"></script>
+    <script type="module">
         $(document).on('click', '.add-meta', function (e) {
             e.preventDefault();
 

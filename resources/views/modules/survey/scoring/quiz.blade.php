@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'ویرایش نمرات '.$survey->title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['ویرایش نمرات'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -37,7 +42,7 @@
 @endsection
 @section('footer')
     @include('Script::tooltip')
-    <script>
+    <script type="module">
         $(function () {
             $('.item-score').change(function () {
                 let score = $(this).val();

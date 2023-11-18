@@ -197,6 +197,11 @@ class Workflow extends Model
         return $this->hasMany(WorkflowVariable::class, 'workflow_id');
     }
 
+    public function primaryVariable(): HasMany
+    {
+        return $this->variables()->where('is_key', '=', true);
+    }
+
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'workflow_id');

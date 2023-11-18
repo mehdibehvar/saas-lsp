@@ -34,9 +34,8 @@
 @endsection
 @section('footer')
 @include('Script::date-picker')
-@include('Script::apexcharts')
 @include('Script::swiper')
 
-<script src="{{ Vite::asset('resources/js/pages/widgets.js') }}">
+<script src="{{ Vite::asset('resources/assets/js/charts/widgets-charts.js') }}" type="module">
 </script>
 @endsection

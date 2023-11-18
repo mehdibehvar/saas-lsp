@@ -393,7 +393,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
             e.preventDefault();
             let parent = $(this).closest("[data-jsc=tabs-modal]");

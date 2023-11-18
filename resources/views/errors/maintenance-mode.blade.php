@@ -96,7 +96,7 @@
     </style>
 </head>
 <body>
-<img src="{{ asset('img/icons/server.svg') }}" alt="" class="icon">
+<img src="{{ Vite::asset('resources/assets/img/icons/server.svg') }}" alt="" class="icon">
 <span class="title">درحال بروزرسانی زیرساخت هستیم</span>
 <span class="subtitle">لطفا چند دقیقه دیگر مجددا تلاش کنید...</span>
 <script>

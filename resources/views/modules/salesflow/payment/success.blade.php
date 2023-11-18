@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'پرداخت موفق')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('salesflow.payment.list')=>'پرداخت ها','پرداخت موفق'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section class="transparent d-flex align-items-center">

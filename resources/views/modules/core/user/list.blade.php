@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'کاربران')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['کاربران'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -35,7 +40,7 @@
 @endsection
 
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('select[name=position_id], select[name=position], select[name^=other_positions]').select2({
                 ajax: {

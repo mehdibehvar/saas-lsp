@@ -36,7 +36,7 @@ enum SuccessProbability: int
     {
         return match ($this) {
             self::VeryLow => asset('img/face/angry.svg'),
-            self::Low => asset('img/face/frown-slight.svg'),
+            self::Low => asset('img/face/bad.svg'),
             self::Middle => asset('img/face/meh.svg'),
             self::High => asset('img/face/smile.svg'),
             self::VeryHigh => asset('img/face/hearts.svg'),
