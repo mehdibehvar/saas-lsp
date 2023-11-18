@@ -34,6 +34,7 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
@@ -101,26 +102,17 @@ class ProductController extends Controller
     public function addOrEdit(Request $request, Product $product)
     {
         $productSuperTypeSetting = SuperType::lms() ?? [];
-        $productTypes = ProductType::persianList();
-        $accessTypes = ProductAccessType::persianList();
-        $productStatuses = ProductStatus::persianList();
-        $ageRange = ProductAgeRange::persianList();
-        $supportType = ProductSupportType::persianList();
         $categories = Term::where('type', 'category')->where('module', 'lms')->latest()->get();
         $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
-        $productStreamService = ProductStreamService::persianList();
-        $productCycleDays = ProductCycleDays::persianList();
-        $estimatedTime = ProductEstimatedTime::persianList();
-        $isEdit = str_contains($request->getUri(), 'edit');
         $personas = Persona::all();
-        $settingStreamService = config('services.video_streaming.provider');
-
         $product->load('terms');
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
-        $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
-        orWhereJsonContains('permissions', 'lms:read')->get();
+        $interviewers = User::query()
+            ->whereJsonContains('permissions', 'marketing:read')
+            ->orWhereJsonContains('permissions', 'lms:read')
+            ->get();
 
         $teacherPosition = Positions::Teacher->value;
         $teachers = Employee::query()
@@ -131,17 +123,24 @@ class ProductController extends Controller
             })
             ->get();
 
-        $communites = Community::all();
+        $communities = Community::all();
 
-        return WebResponse::view(
-            'modules.lms.product.form-add-edit',
-            compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange',
-                'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags',
-                'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime',
-                'isEdit', 'productCategories', 'productTags', 'personas',
-                'interviewers', 'teachers', 'communites', 'settingStreamService'
-            )
-        );
+        $productTransformer = (new AddAndEditProductFormResourceTransformer(
+            $request,
+            $product,
+            $productSuperTypeSetting,
+            $categories,
+            $tags,
+            $careerPositions,
+            $personas,
+            $productCategories,
+            $productTags,
+            $interviewers,
+            $teachers,
+            $communities
+        ))->transform();
+
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTransformer'));
     }
 
     public function importChapters(Request $request, Product $product)
