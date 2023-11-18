@@ -32,5 +32,6 @@ return [
             'message' => '',
             'value' => 5,
         ],
-    ]
+    ],
+    'default_product_sale_days' => 14
 ];

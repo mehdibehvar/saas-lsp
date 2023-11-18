@@ -184,22 +184,22 @@
                                     </div>
                                 </div>
 
-                                @if($productTransformer['streaming_service_config']['new_product'])
+                                @if($productTransformer['streaming_config']['product']['new'])
                                     @relativeInclude('partials._stream-service', ['title'=> sprintf("سرویس %s", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => ''])
                                 @endif
-                                @if($productTransformer['streaming_service_config']['streaming_created'])
+                                @if($productTransformer['streaming_config']['product']['exists'])
                                     @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", ($productTransformer['product']['stream_service'] ? \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian() : ''), $productTransformer['product']['stream_id']), 'icon' => 'si-checkbox-circle-r'])
-                                @elseif($productTransformer['streaming_service_config']['null_stream_id'])
+                                @elseif($productTransformer['streaming_config']['stream_id'])
                                     @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (بدون فولدر آیدی)", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-alert-triangle'])
                                     <p class="alert bg-danger"><i class="icon si-alert-triangle"></i> {{sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
                                         فرم دوره را مجدد ذخیره کنید.",
                                         \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')))}}</p>
-                                @elseif($productTransformer['streaming_service_config']['null_stream_service'])
+                                @elseif($productTransformer['streaming_config']['stream_service']['null'])
                                     @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (بدون فولدر آیدی)", \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-alert-triangle'])
                                     <p class="alert bg-danger"><i class="icon si-alert-triangle"></i> {{sprintf("فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
                                         فرم دوره را مجدد ذخیره کنید.",
                                         \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider')))}}</p>
-                                @elseif($productTransformer['streaming_service_config']['true_stream_service_false_use_streaming'])
+                                @elseif($productTransformer['streaming_config']['stream_service']['false_use_streaming'])
                                     @relativeInclude('partials._stream-service', ['title' => sprintf("سرویس %s (فولدر: %s)", \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian(), $productTransformer['product']['stream_id']), 'icon' => 'si-checkbox-circle-r'])
                                 @endif
 
@@ -284,14 +284,14 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($productTransformer['teachers'] as $teacher)
                                                 <option
-                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == $productTransformer['product']['teachers']['main_teacher']['id']) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == ($productTransformer['product']['teachers']['main_teacher']['id'] ?? null)) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['main_teacher']['share'] }}" autocomplete="off">
+                                           value="{{ $productTransformer['product']['teachers']['main_teacher']['share'] ?? null }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -308,14 +308,14 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($productTransformer['teachers'] as $teacher)
                                                 <option
-                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == $productTransformer['product']['teachers']['second_teacher']['id']) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == ($productTransformer['product']['teachers']['second_teacher']['id'] ?? null)) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['second_teacher']['share'] }}" autocomplete="off"></div>
+                                           value="{{ $productTransformer['product']['teachers']['second_teacher']['share'] ?? null }}" autocomplete="off"></div>
                                 <div class="col-sm-2 col-1">
                                     <label>
                                         <span class="d-none d-sm-flex">درصد</span>
@@ -331,14 +331,14 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($productTransformer['teachers'] as $teacher)
                                                 <option
-                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == $productTransformer['product']['teachers']['third_teacher']['id']) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                    value="{{ $teacher->user_id }}" {{ ($teacher->user_id == ($productTransformer['product']['teachers']['third_teacher']['id'] ?? null)) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['third_teacher']['share'] }}" autocomplete="off">
+                                           value="{{ $productTransformer['product']['teachers']['third_teacher']['share'] ?? null }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>

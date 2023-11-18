@@ -125,20 +125,19 @@ class ProductController extends Controller
 
         $communities = Community::all();
 
-        $productTransformer = (new AddAndEditProductFormResourceTransformer(
-            $request,
-            $product,
-            $productSuperTypeSetting,
-            $categories,
-            $tags,
-            $careerPositions,
-            $personas,
-            $productCategories,
-            $productTags,
-            $interviewers,
-            $teachers,
-            $communities
-        ))->transform();
+        $productTransformer = new AddAndEditProductFormResourceTransformer($request, $product);
+        $productTransformer->setProductSuperTypeSetting($productSuperTypeSetting);
+        $productTransformer->setCategories($categories);
+        $productTransformer->setTags($tags);
+        $productTransformer->setCareerPositions($careerPositions);
+        $productTransformer->setPersonas($personas);
+        $productTransformer->setProductCategories($productCategories);
+        $productTransformer->setProductTags($productTags);
+        $productTransformer->setInterviewers($interviewers);
+        $productTransformer->setTeachers($teachers);
+        $productTransformer->setCommunities($communities);
+
+        $productTransformer = $productTransformer->transform();
 
         return WebResponse::view('modules.lms.product.form-add-edit', compact('productTransformer'));
     }

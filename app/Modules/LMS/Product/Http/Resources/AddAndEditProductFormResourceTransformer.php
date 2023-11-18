@@ -17,19 +17,20 @@ use Illuminate\Http\Request;
 
 class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
 {
+    private Collection $productSuperTypeSetting;
+    private Collection $categories;
+    private Collection $tags;
+    private Collection $careerPositions;
+    private Collection $personas;
+    private array $productCategories;
+    private array $productTags;
+    private Collection $interviewers;
+    private Collection $teachers;
+    private Collection $communities;
+
     public function __construct(
-        protected Request   $request,
-        private Product     $product,
-        private ?Collection $productSuperTypeSetting,
-        private ?Collection $categories,
-        private ?Collection $tags,
-        private ?Collection $careerPositions,
-        private ?Collection $personas,
-        private ?array      $productCategories,
-        private ?array      $productTags,
-        private ?Collection $interviewers,
-        private ?Collection $teachers,
-        private ?Collection $communities
+        protected Request $request,
+        private Product   $product,
     )
     {
         parent::__construct($request, $product);
@@ -59,53 +60,124 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'interviewers' => $this->interviewers,
             'teachers' => $this->teachers,
             'communities' => $this->communities,
-            'streaming_service_config' => $this->streamingServiceConfig(),
+            'streaming_config' => $this->streamingServiceConfig(),
             'page_title' => $this->product->id ? 'ویرایش محصول' : 'افزودن محصول'
         ];
     }
 
+    public function setProductSuperTypeSetting(Collection $productSuperTypeSetting): void
+    {
+        $this->productSuperTypeSetting = $productSuperTypeSetting;
+    }
+
+    public function setCategories(Collection $categories): void
+    {
+        $this->categories = $categories;
+    }
+
+    public function setTags(Collection $tags): void
+    {
+        $this->tags = $tags;
+    }
+
+    public function setCareerPositions(Collection $careerPositions): void
+    {
+        $this->careerPositions = $careerPositions;
+    }
+
+    public function setPersonas(Collection $personas): void
+    {
+        $this->personas = $personas;
+    }
+
+    public function setProductCategories(array $productCategories): void
+    {
+        $this->productCategories = $productCategories;
+    }
+
+    public function setProductTags(array $productTags): void
+    {
+        $this->productTags = $productTags;
+    }
+
+    public function setInterviewers(Collection $interviewers): void
+    {
+        $this->interviewers = $interviewers;
+    }
+
+    public function setTeachers(Collection $teachers): void
+    {
+        $this->teachers = $teachers;
+    }
+
+    public function setCommunities(Collection $communities): void
+    {
+        $this->communities = $communities;
+    }
+
     private function streamingServiceConfig(): array
     {
-        return [
-            'new_product' => (
-                !$this->product->id
-                && !$this->product->stream_service
-                && !$this->product->use_streaming
-                && config('services.video_streaming.api_key')
-                && config('services.video_streaming.provider')
-            ),
-            'streaming_created' => (
-                $this->product->use_streaming
-                && $this->product->stream_id
-            ),
-            'null_stream_id' => (
-                $this->product->use_streaming
-                && !$this->product->stream_id
-            ),
-            'null_stream_service' => (
-                $this->product->id
-                && !$this->product->use_streaming
-                && !$this->product->stream_id
-                && !$this->product->stream_service
-                && config('services.video_streaming.api_key')
-                && config('services.video_streaming.provider')
-            ),
-            'true_stream_service_false_use_streaming' => (
-                $this->product->id
-                && !$this->product->use_streaming
-                && $this->product->stream_id
-                && $this->product->stream_service
-            ),
-            'true_stream_service' => (
-                $this->product?->use_streaming
-                || config('services.video_streaming.provider')
-            ),
-            'false_stream_service' => (
-                !$this->product?->stream_service
-                && !$this->product?->use_streaming
-                && !config('services.video_streaming.provider')
-            )
+        $streamingService = [
+            'product' => [
+                'new' => false,
+                'exists' => false,
+            ],
+            'stream_id' => false,
+            'stream_service' => [
+                'null' => false,
+                'false_use_streaming' => false,
+                'real_info' => false,
+                'default_info' => false,
+            ],
         ];
+
+        $streamingService['product']['new'] = (
+            !$this->product->id
+            && !$this->product->stream_service
+            && !$this->product->use_streaming
+            && config('services.video_streaming.api_key')
+            && config('services.video_streaming.provider')
+        );
+
+        $streamingService['product']['exists'] = (
+            $this->product->use_streaming
+            && $this->product->stream_id
+        );
+
+        $streamingService['stream_id'] = (
+            $this->product->use_streaming
+            && !$this->product->stream_id
+        );
+
+        $streamingService['stream_service']['null'] = (
+            $this->product->id
+            && !$this->product->use_streaming
+            && !$this->product->stream_id
+            && !$this->product->stream_service
+            && config('services.video_streaming.api_key')
+            && config('services.video_streaming.provider')
+        );
+
+        $streamingService['stream_service']['false_use_streaming'] = (
+            $this->product->id
+            && !$this->product->use_streaming
+            && $this->product->stream_id
+            && $this->product->stream_service
+        );
+
+        $streamingService['stream_service']['real_info'] = (
+            $this->product?->use_streaming
+            || config('services.video_streaming.provider')
+        );
+
+        $streamingService['stream_service']['default_info'] = (
+            !$this->product?->stream_service
+            && !$this->product?->use_streaming
+            && !config('services.video_streaming.provider')
+        );
+
+
+        return $streamingService;
     }
 
     private function product(): array
@@ -141,23 +213,23 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'free_access' => $this->product->free_access ?? [],
             'required_interview' => $this->product->required_interview,
             'use_streaming' => $this->product->use_streaming,
-            'sale_days' => $this->product->sale_days ?? 14,
+            'sale_days' => $this->product->sale_days ?? config('product.default_product_sale_days'),
             'cycle_days' => $this->product->cycle_days,
             'community_id' => $this->product->community_id,
             'creator_id' => $this->product->creator_id,
             'teachers' => [
-                'main_teacher' => [
+                'main_teacher' => isset($this->product->teachers_id[0]) ? [
                     'id' => ($this->product->teachers_id[0] ?? ''),
                     'share' => ($this->product->teachers_share[0] ?? '')
-                ],
-                'second_teacher' => [
+                ] : null,
+                'second_teacher' => isset($this->product->teachers_id[1]) ? [
                     'id' => ($this->product->teachers_id[1] ?? ''),
                     'share' => ($this->product->teachers_share[1] ?? ''),
-                ],
-                'third_teacher' => [
+                ] : null,
+                'third_teacher' => isset($this->product->teachers_id[2]) ? [
                     'id' => ($this->product->teachers_id[2] ?? ''),
                     'share' => ($this->product->teachers_share[2] ?? ''),
-                ],
+                ] : null,
             ],
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
