@@ -2,7 +2,7 @@
 @section('title', 'ویژگی ها')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['ویژگی ها'])
+        @slot('items', [route('shop.product.list')=>'محصولات','ویژگی ها'])
     @endcomponent
 @endsection
 @section('content')
@@ -65,7 +65,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('submit', '.search-js', function (e) {
             e.preventDefault();
         });

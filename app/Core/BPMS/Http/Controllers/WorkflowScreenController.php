@@ -2,22 +2,18 @@
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\BPMS\Entities\Followup;
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskDateRange;
-use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\TaskSeparatorService\TaskSeparator;
-use App\Core\BPMS\TaskSearchService\CRMSearchParams;
-use App\Core\BPMS\TaskSearchService\SearchService;
-use App\Core\BPMS\Validators\TaskGloballySearchValidator;
+use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
+use App\Core\BPMS\Services\TaskSearch\SearchService;
+use App\Core\BPMS\Services\TaskSeparator\TaskSeparator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -26,6 +22,17 @@ class WorkflowScreenController
     public function toScreen(Request $request)
     {
         $type = $request->get('type');
+        /*$user = UserService::user();
+        if (
+            !$user->hasPosition(['platform_owner', 'manager', 'crm_manager', 'marketing_manager']) &&
+            $request->get('mode') != 'columnar'
+        ) {
+            return WebResponse::redirectWithParameter(
+                'bpms.workflow.timeline',
+                ['type' => $type, 'menu' => 'crm']
+            );
+        }*/
+
         $workflowId = $request->get('workflow_id');
         /* @var ?Workflow $workflow */
         $workflow = Workflow::query()
@@ -59,6 +66,7 @@ class WorkflowScreenController
                 ->withErrors($validator->errors());
         }
 
+        $taskPriority = TaskPriority::cases();
         $allDateRanges = TaskDateRange::all();
         $params = (new CRMSearchParams(UserService::user()))
             ->setSearchKey($validator->get('s'))
@@ -68,7 +76,8 @@ class WorkflowScreenController
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
             ->setFromDate($validator->get('from_date'))
             ->setToDate($validator->get('to_date'))
-            ->setFailureReason($validator->get('failureReason'));
+            ->setFailureReason($validator->get('failureReason'))
+            ->setOwner($validator->get('owner'));
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
@@ -84,140 +93,24 @@ class WorkflowScreenController
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')
+            ->orderByDesc('next_followup_date')
             ->limit(1500)
             ->get();
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
 
         return WebResponse::view(
-            'modules.bpms.workflow.screen',
+            'modules.bpms.screen.index',
             array_merge(
-                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks'),
+                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks', 'taskPriority'),
                 [
                     'totalTasks' => $tasks->count(),
                     'currentUser' => $params->currentUser(),
                     'dateRangeParam' => $params->dateRangeParam(),
-                    'relatedEntity' => $params->relatedEntity()
+                    'relatedEntity' => $params->relatedEntity(),
+                    'userHaveMinAccessSupervisor' => has_min_access(RoleLevel::Supervisor, 'bpms'),
+                    'owner' => $request->filled('owner') ? User::query()->find($request->get('owner')) : null,
                 ]
             )
         );
-    }
-
-    public function getModal(Task $task, Request $request)
-    {
-        $currentTab = $request->get('tab');
-        $workflow = $task->workflow;
-        $workflow->load(['states', 'variables']);
-        $task->load(['state', 'user', 'creator', 'owner']);
-        $nextTask = $workflow->tasks()
-            ->where('id', '!=', $task->id)
-            ->when($task->next_followup_date, function (Builder $query) use ($task) {
-                $query->where('next_followup_date', '>', $task->next_followup_date);
-            })
-            ->orderBy('next_followup_date')
-            ->first();
-
-        $followups = Followup::query()
-            ->with(['task', 'task.entity', 'task.user', 'task.owner', 'creator'])
-            ->whereHas('task', function (Builder $query) use ($task) {
-                $query
-                    ->when($task->user_id, function (Builder $query) use ($task) {
-                        $query->where('user_id', '=', $task->user_id);
-                    })
-                    ->when($task->mobile, function (Builder $query) use ($task) {
-                        $query->where('mobile', '=', $task->mobile);
-                    })
-                    ->when($task->email, function (Builder $query) use ($task) {
-                        $query->where('email', '=', $task->email);
-                    });
-            })
-            ->orderByDesc('created_at')
-            ->get();
-
-        $enrollments = Enrollment::query()
-            ->with(['entity', 'user'])
-            ->where(function (Builder $query) use ($task) {
-                $query->where('user_id', '=', $task->user_id)
-                    ->orWhereHas('user', function (Builder $query) use ($task) {
-                        $query
-                            ->where(function (Builder $query) use ($task) {
-                                $query
-                                    ->when(!is_null($task->mobile), function (Builder $query) use ($task) {
-                                        $query->orWhere('mobile', '=', $task->mobile);
-                                    })
-                                    ->when(!is_null($task->email), function (Builder $query) use ($task) {
-                                        $query->orWhere('email', '=', $task->email);
-                                    });
-                            });
-                    });
-            })
-            ->orderByDesc('created_at')
-            ->get();
-
-        $taskEnrollments = $enrollments
-            ->where('entity_type', '=', $task->entity_type)
-            ->where('entity_id', '=', $task->entity_id);
-        $taskFollowups = $followups->where('task_id', '=', $task->id)->toBase()->merge($taskEnrollments);
-
-        $otherEnrollments = $enrollments->whereNotIn('id', $taskEnrollments->pluck('id'));
-        $otherFollowups = $followups->where('task_id', '!=', $task->id)->toBase()->merge($otherEnrollments);
-
-        $notices = Followup::query()
-            ->with('task', 'task.entity', 'task.user', 'task.owner')
-            ->whereHas('task', function (Builder $query) use ($task) {
-                $query
-                    ->when($task->user_id, function (Builder $query) use ($task) {
-                        $query->where('user_id', '=', $task->user_id);
-                    })
-                    ->when($task->mobile, function (Builder $query) use ($task) {
-                        $query->where('mobile', '=', $task->mobile);
-                    })
-                    ->when($task->email, function (Builder $query) use ($task) {
-                        $query->where('email', '=', $task->email);
-                    });
-            })
-            ->where('type', '=', FollowupType::Notice->value)
-            ->orderByDesc('created_at')
-            ->get();
-
-        $taskRelatedCoupons = Coupon::query()
-            ->with('creator')
-            ->where('owner_type', '=', $task->getMorphClass())
-            ->where('owner_id', '=', $task->id)
-            ->latest()
-            ->get();
-
-        $html = WebResponse::viewRender(
-            'modules.bpms.workflow.followup-modal._index',
-            compact('task', 'workflow', 'nextTask',
-                'taskFollowups', 'otherFollowups', 'taskRelatedCoupons',
-                'notices', 'currentTab', 'enrollments')
-        );
-
-        return JsonResponse::success('', compact('html'));
-    }
-
-    public function globallySearch(Request $request, SearchService $searchService)
-    {
-        $validator = TaskGloballySearchValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $searchKey = $validator->get('s');
-        $type = $validator->get('type');
-        $params = (new CRMSearchParams(UserService::user()))
-            ->setSearchKey($searchKey)
-            ->setType(WorkflowType::from($type));
-        $tasksSearchResult = $searchService->execute(Task::query(), $params)
-            ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity', 'state', 'workflow'])
-            ->orderByDesc('next_followup_date')->get();
-
-        $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._globally-search-result',
-            compact('tasksSearchResult', 'searchKey', 'type')
-        );
-
-        return JsonResponse::success('', compact('html'));
     }
 }

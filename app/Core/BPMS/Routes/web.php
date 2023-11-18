@@ -3,14 +3,17 @@
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
+use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
+use App\Core\BPMS\Http\Controllers\TaskModalController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
 use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
-use App\Core\BPMS\Http\Controllers\WorkflowStateActionController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
+use App\Core\BPMS\Http\Controllers\WorkflowTimelineController;
 use App\Core\BPMS\Http\Controllers\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,34 +28,45 @@ Route::prefix('core/bpms/workflow')
             ->can('view', 'workflow')
             ->name('screen');
 
-        Route::post('{task:id}/task-modal', [WorkflowScreenController::class, 'getModal'])
+        Route::post('{task:id}/task-modal', [TaskModalController::class, 'getModal'])
             ->can('view', Task::class . ',task')
             ->name('followup.modal');
 
-        Route::post('globally/search', [WorkflowScreenController::class, 'globallySearch'])
+        Route::post('globally/search', [TaskGloballySearchController::class, 'search'])
             ->can('viewAny', Workflow::class)
             ->name('globallySearch');
     });
 
-// Task routes:
-Route::prefix('core/bpms/workflow/{workflow:id}/task')
+Route::prefix('core/bpms/crm')
     ->name('bpms.workflow.')
     ->group(function () {
-        Route::get('get-available-owners', [TaskController::class, 'getAvailableOwners'])
+        Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
+            ->name('timeline');
+    });
+
+// Task routes:
+Route::prefix('core/bpms/workflow')
+    ->name('bpms.workflow.')
+    ->group(function () {
+        Route::get('{workflow:id}/task/get-available-owners', [TaskController::class, 'getAvailableOwners'])
             ->can('create', Task::class)
             ->name('task.available.owners');
 
-        Route::post('update-form', [TaskController::class, 'updateTaskForm'])
+        Route::post('{workflow:id}/task/update-form', [TaskController::class, 'updateTaskForm'])
             ->can('create', Task::class)
             ->name('task.updateForm');
 
-        Route::post('add', [TaskController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/add', [TaskController::class, 'createOrUpdate'])
             ->can('create', Task::class)
             ->name('task.store');
 
-        Route::post('{task:id}/edit', [TaskController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/{task:id}/edit', [TaskController::class, 'createOrUpdate'])
             ->can('update', Task::class . ',task')
             ->name('task.update');
+
+        Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
+            ->can('delete', Task::class . ',task')
+            ->name('task.delete');
     });
 
 // Followup route
@@ -160,12 +174,11 @@ Route::prefix('core/bpms/distribution/{workflow:id}')
             ->name('store');
     });
 
-// TODO: refactor
 Route::prefix('core/bpms/state/{state:id}')
     ->name('bpms.state.action.')
     ->group(function () {
         Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
-//            ->can('update', Workflow::class . ',workflow')
+            ->can('updateActionForm', WorkflowState::class . ',state')
             ->name('updateForm');
     });
 

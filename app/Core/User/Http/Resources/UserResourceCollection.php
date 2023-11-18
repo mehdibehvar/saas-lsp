@@ -34,7 +34,7 @@ class UserResourceCollection extends JsonResource
             'permissions' => $this->permissions,
             'activation_key' => $this->activation_key,
             'avatar_url' => $this->avatar_url,
-            'avatar_lg_url' => str_replace('s=80', 's=580', $this->avatar_url),
+            'avatar_lg_url' => $this->avatar_lg_url,
             'meta' => $this->meta,
             'payment_count' => $this->payment_count,
             'payment_sum' => $this->payment_sum,

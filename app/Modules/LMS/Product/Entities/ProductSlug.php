@@ -1,6 +1,9 @@
 <?php
 
 namespace App\Modules\LMS\Product\Entities;
+
+use App\Exceptions\LSPInvalidData;
+
 final class ProductSlug
 {
 
@@ -13,7 +16,7 @@ final class ProductSlug
     {
         if(!preg_match("/^[a-zA-Z0-9\-]+$/",$slug))
         {
-            throw new \InvalidArgumentException('The product slug is not valid!');
+            throw new LSPInvalidData('The product slug is not valid!');
         }
     }
 

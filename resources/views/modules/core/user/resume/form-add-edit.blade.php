@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'رزومه')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('core.user.list') => 'کاربران','رزومه'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

@@ -369,7 +369,6 @@ class ProductController extends Controller
         try {
             return DB::transaction(function () use ($productInfo, $request, $productSaveService) {
                 $product = $productSaveService->save();
-
                 $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });

@@ -98,7 +98,7 @@ class PostController extends Controller
             ->between('deadline', $request->get('start'), $request->get('end'))
             ->with([
                 'terms:id,name_fa',
-                'user:id,display_name,email'
+                'user:id,display_name,email,avatar_url'
             ])
             ->orderByDesc('deadline')
             ->latest()

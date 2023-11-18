@@ -6,7 +6,7 @@ use App\Http\Resources\BaseResourceTransformer;
 
 class CartResourceTransformer extends BaseResourceTransformer
 {
-    public function toArray($request): array
+    public function transform(): array
     {
         return [
             'id' => $this->id,
@@ -14,9 +14,9 @@ class CartResourceTransformer extends BaseResourceTransformer
             'final_price' => $this->final_price,
             'status' => $this->status,
             'created_at' => $this->created_at,
-            'items' => CartItemResourceTransformer::collection($this->items),
-            'user' => $this->relationLoaded('user') ? $this->user : null,
-            'payments' => $this->relationLoaded('payments') ? $this->payments : null,
+            'items' => CartItemResourceTransformer::collection($this->request, $this->items),
+            'user' => $this->resource->relationLoaded('user') ? $this->user : null,
+            'payments' => $this->resource->relationLoaded('payments') ? $this->payments : null,
         ];
     }
 }

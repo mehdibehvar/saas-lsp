@@ -37,7 +37,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon $updated_at
  *
  * @property-read  Workflow $workflow
- * @property-read Collection|Task[] $tasks
+ * @property-read Collection<Task> $tasks
+ * @property-read Collection<WorkflowVariable> $variables
  */
 class WorkflowState extends Model
 {
@@ -95,5 +96,10 @@ class WorkflowState extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'state_id');
+    }
+
+    public function variables(): HasMany
+    {
+        return $this->hasMany(WorkflowVariable::class, 'state_id');
     }
 }

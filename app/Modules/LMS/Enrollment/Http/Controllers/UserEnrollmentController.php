@@ -23,6 +23,7 @@ use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserEnrollmentController
 {
@@ -52,9 +53,14 @@ class UserEnrollmentController
         }
 
         $employeeCurrentPositionsName = $employee->allPositions()->pluck('name_en')->toArray();
+
         $freeProductsForCurrentUser = Product::query()
             ->where('is_on_sale', 1)
-            ->whereJsonContains('free_access', $employeeCurrentPositionsName)
+            ->where(function (Builder $query) use ($employeeCurrentPositionsName) {
+                foreach ($employeeCurrentPositionsName as $name) {
+                    $query->orWhereJsonContains('free_access', $name);
+                }
+            })
             ->where(function (Builder $query) {
                 $enrollmentProductsIds = Enrollment::query()
                     ->where('user_id', UserService::userId())
@@ -182,8 +188,12 @@ class UserEnrollmentController
             EnrollmentLogType::Visited,
         );
         $this->enrollmentLogService->log($enrollmentLogDto);
+        $user = UserService::user();
+        $userName = $user->real_name ?? $user->display_name;
+        $FeedbackSuccessMessageRedirect = 'مرسی '.$userName.' عزیز، در حال انتقال به جلسه بعدی';
+        $FeedbackSuccessMessage = 'مرسی '.$userName.' عزیز، دیدگاهت با موفقیت ذخیره شد';
 
-        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount'));
+        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount', 'FeedbackSuccessMessageRedirect','FeedbackSuccessMessage'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -233,6 +243,16 @@ class UserEnrollmentController
     {
         if(Enrollment::exists(UserService::userId(), $product->id, 'lms_products')){
             return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
+        }
+
+        $employee = Employee::findByUserId(UserService::userId());
+        if (!$employee) {
+            return JsonResponse::forbidden('شما کارمند سازمان نیستید');
+        }
+
+        $employeeAllPositions = $employee->allPositions()->pluck('name_en')->toArray();
+        if(empty(array_intersect($employeeAllPositions,($product->free_access ?? [])))) {
+            return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
         }
 
         $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();

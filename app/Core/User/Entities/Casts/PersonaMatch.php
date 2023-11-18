@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities\Casts;
 
+use App\Exceptions\LSPInvalidData;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use App\Core\User\Entities\ValueObjects\PersonaMatch as PersonaMatchValueObjects;
 use http\Exception\InvalidArgumentException;
@@ -24,7 +25,7 @@ class PersonaMatch implements CastsAttributes
     public function set($model, string $key, $value, array $attributes)
     {
         if (! $value instanceof PersonaMatchValueObjects) {
-            throw new InvalidArgumentException('The given value is not an Address instance.');
+            throw new LSPInvalidData('The given value is not an Address instance.');
         }
 
         return json_encode([

@@ -1,4 +1,4 @@
-<form method="post"
+<form id="file-manager-form" method="post"
       action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
       class="list-row-simple collapse collapsed pb-3" data-jsc="ajax-form"
       data-after-success="refresh" enctype="multipart/form-data">
@@ -56,44 +56,6 @@
 
 </style>
 
-@section('footer')
-    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
-    <script>
-        const validation = new window.JustValidate('form[data-jsc=ajax-form]');
-        validation
-            .addField('input[name=title]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام پرسونا را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 250,
-                    errorMessage: 'نام بسیار طولانی است.',
-                },
-            ])
-            .addField('input[name=file]', [
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
-                        },
-                    },
-                    errorMessage: 'فرمت فایل معتبر نمی باشد.',
-                },
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            // Bytes => 1000B == 1KB
-                            maxSize: 1024 * 1000,
-                            minSize: 1 * 1000,
-                        },
-                    },
-                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
-                },
-            ])
-    </script>
-@endsection
+@push('footer')
+    @include('Script::just-validate')
+@endpush

@@ -8,7 +8,7 @@ use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Collection;
-use InvalidArgumentException;
+use App\Exceptions\LSPInvalidData;
 
 class CouponEntities
 {
@@ -23,7 +23,7 @@ class CouponEntities
         foreach ($data as $entity) {
             [$entityType, $entityId] = explode(',', $entity);
             if (!in_array($entityType, self::validEntityTypes())) {
-                throw new InvalidArgumentException('پارامتر ارسال شده معتبر نمی باشد.');
+                throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }
             $result[$entityType][] = $entityId;
         }

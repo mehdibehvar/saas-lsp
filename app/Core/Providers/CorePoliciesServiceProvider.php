@@ -9,7 +9,9 @@ use App\Core\Attachment\Policies\AttachmentPolicy;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Policies\FollowupPolicy;
+use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
 use App\Core\Notification\Entities\LaravelNotification;
@@ -54,6 +56,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Workflow::class => WorkflowPolicy::class,
         Task::class => TaskPolicy::class,
         Followup::class => FollowupPolicy::class,
+        WorkflowState::class => StatePolicy::class,
         ShortLink::class => ShortLinkPolicy::class,
     ];
 

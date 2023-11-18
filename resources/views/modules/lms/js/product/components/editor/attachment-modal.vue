@@ -72,7 +72,7 @@
                                     </span>
                                 </div>
                                 <div>
-                                    <a :href="attach.url" target="_blank"><i class="btn-circle sm si-eye"></i></a>
+                                    <a :href="attach.full_url" target="_blank"><i class="btn-circle sm si-eye"></i></a>
                                     <i @click="removeAttachment(attach,index)" class="btn-circle sm si-trash-2"></i>
                                 </div>
                             </td>

@@ -87,7 +87,8 @@ class FollowupController
             ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
             ->setOwnerType($task->getMorphClass())
-            ->setOwnerId($task->id);
+            ->setOwnerId($task->id)
+            ->setLimitPerUser($validator->get('limit_per_user'));
         $coupon->prepareCoupon($data)->save();
 
         $followupDTO = (new FollowupDTO(FollowupType::Coupon))

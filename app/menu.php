@@ -18,7 +18,7 @@ return [
         ["icon" => "si-layers-r", "title" => "برند ها", "url" => route('core.brand.list'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "نوتیفیکیشن", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-megaphone-r", "title" => "اعلامیه‌ها", "url" => route('core.announcement.list'), 'sub_module' => 'announcement', 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-shuffle-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'sub_module' => 'bpms', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
     ],
@@ -66,7 +66,7 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support', 'menu' => 'support']), 'min_access' => RoleLevel::Manager],
     ],
     "marketing" => [
-        ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing.campaign.list'), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing.campaign.list'), 'min_access' => RoleLevel::Editor],
         ["icon" => "si-image-3-r", "title" => "جایگاه های پروموشن", "url" => route('marketing.promotion-position.list'), 'min_access' => RoleLevel::Editor],
         ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => '#', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-google", "title" => "مدیریت سئو", "url" => route('marketing.seo.dashboard'), 'min_access' => RoleLevel::Supervisor],
@@ -113,8 +113,8 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hr', 'menu' => 'hr']), 'min_access' => RoleLevel::Manager],
     ],
     "crm" => [
-        ["icon" => "si-dollar-circle-r", "title" => "فروش", "url" => route('bpms.workflow.toScreen', ['type' => 'sale']), 'min_access' => RoleLevel::Author],
-        ["icon" => "si-user-arrow-tr-r", "title" => "پیگیری مشتری", "url" => route('bpms.workflow.toScreen', ['type' => 'crm']), 'min_access' => RoleLevel::Author],
+        ["icon" => "si-phone-r", "title" => "فروش", "url" => route('bpms.workflow.toScreen', ['type' => 'sale']), 'min_access' => RoleLevel::Author],
+        ["icon" => "si-heart-r", "title" => "پیگیری مشتری", "url" => route('bpms.workflow.toScreen', ['type' => 'crm']), 'min_access' => RoleLevel::Author],
         ["icon" => "si-receipt-r", "title" => "درخواست‌ها", "url" => route('bpms.workflow.toScreen', ['type' => 'request']), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'crm']), 'min_access' => RoleLevel::Manager],

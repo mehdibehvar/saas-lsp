@@ -1,7 +1,6 @@
 /node_modules
-/public/build
-/public/hot
 /storage/*.key
+/storage/logs/*
 /vendor
 /certificates
 /docker/nginx/conf.d/*server.conf
@@ -19,6 +18,15 @@ yarn-error.log
 yarn.lock
 _ide_helper.php
 .phpstorm.meta.php
-/public/css/*.min.*
-*.map
+
+# statics
+*.map*
+*.min.*
 .sass-cache
+/public/build
+/public/hot
+/public/css
+/public/js
+/public/plugins
+/public/uploaders
+/public/vendor

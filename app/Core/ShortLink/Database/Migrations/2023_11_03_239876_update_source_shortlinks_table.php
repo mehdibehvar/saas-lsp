@@ -1,13 +1,13 @@
 <?php
 
-use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration {
     public function up()
     {
-        ShortLink::query()
+        DB::table('core_shortlinks')
             ->where('source', '=', 'no-utm')
             ->update(['source' => null]);
 
@@ -18,7 +18,7 @@ return new class extends Migration {
 
     public function down()
     {
-        ShortLink::query()
+        DB::table('core_shortlinks')
             ->whereIn('source', [
                 ShortLinkSource::Linkedin->value,
                 ShortLinkSource::Eita->value,

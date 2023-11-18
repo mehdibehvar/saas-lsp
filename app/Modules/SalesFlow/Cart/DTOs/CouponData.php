@@ -11,7 +11,7 @@ class CouponData
     public bool $isGrouped = false;
     public bool $applySeparatelyToAll = false;
     public int $minCartPrice = 0;
-    public int $limitPerUser = 0;
+    public int $limitPerUser = 1;
     public CouponEntities $applicableEntities;
     public CouponEntities $mustHaveEntities;
     public array $applicableUsers = [];

@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'ریویوها')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['ریویوها'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -24,9 +29,7 @@
     @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
-    @include('Script::select2')
-
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#users_list').select2({
                 ajax: {

@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -65,7 +66,6 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property string $display_name
  * @property array $roles
  * @property boolean $is_blocked
- * @property FunnelStatus $funnel_status
  * @property FunnelMeta $funnel_meta
  * @property Badge $badges
  * @property UserAnswers $user_answer
@@ -99,7 +99,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 {
     use HasFactory, HasApiTokens, MessengerReacts,
         MessengerReports, Notifiable, HasAttachment,
-        HasHlmsCourse, HasTask, HasCart;
+        HasHlmsCourse, HasTask, HasCart, SoftDeletes;
 
     public const SYSTEM_ID = 7;
 
@@ -267,8 +267,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
-    public function hasPosition($positionName)
+    public function hasPosition($positionName): bool
     {
+        if (is_array($positionName)) {
+            return $this->position && in_array($this->position->name_en, $positionName);
+        }
+
         return $this->position && $this->position->name_en == $positionName;
     }
 
@@ -321,7 +325,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Assessment::class);
     }
 
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
@@ -541,6 +545,23 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
         return $avatar;
     }*/
+
+    public function getAvatarUrlAttribute()
+    {
+        $hasAvatar = is_valid_url($this->attributes['avatar_url']);
+        $hasEmail = is_valid_email($this->attributes['email']);
+
+        if (!$hasAvatar and !$hasEmail) {
+            return asset('img/gravatar.jpeg');
+        }
+
+        return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);
+    }
+
+    public function getAvatarLgUrlAttribute()
+    {
+        return str_replace('s=80', 's=580', $this->getAvatarUrlAttribute());
+    }
 
     public function setOtpAttribute(int $otp): void
     {

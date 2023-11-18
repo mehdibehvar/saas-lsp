@@ -25,7 +25,7 @@ class CreateShortLinkForLmsProducts
         $defaultDomain = DomainUtility::getDefault();
         $productShortLinks = ShortLink::query()
             ->where('entity_type', '=', (new Product)->getMorphClass())
-            ->where('source', '=', ShortLinkSource::NoUTM)
+            ->whereNull('source')
             ->pluck('entity_id')->toArray();
         $productWithoutShortLinks = Product::query()
             ->whereNotIn('id', $productShortLinks)

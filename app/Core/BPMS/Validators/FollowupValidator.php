@@ -25,7 +25,10 @@ class FollowupValidator extends EntityValidator
             'priority' => 'required|in:'.implode(',', array_column(TaskPriority::cases(), 'value')),
             'next_followup_date' => [
                 'nullable',
-                new RequiredIf(fn() => !in_array($state->position, StatePosition::finalFailed())),
+                new RequiredIf(fn() => !in_array(
+                    $state->position,
+                    array_merge(StatePosition::finalFailed(), [StatePosition::FinalSuccess])
+                )),
                 'date'
             ],
             'failureReason' => [

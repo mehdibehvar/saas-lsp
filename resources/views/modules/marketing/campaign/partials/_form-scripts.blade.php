@@ -1,6 +1,6 @@
 @push('scripts')
     @include('Script::date-picker')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#applicable_products').select2({
                 ajax: {

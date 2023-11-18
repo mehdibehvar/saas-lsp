@@ -1,1 +1,1 @@
-<script src="{{ asset('js/plugins/just-validate/just-validate.min.js') }}"></script>
+<script src="{{ Vite::asset('resources/assets/js/configs/just-validate.js') }}" type="module"></script>

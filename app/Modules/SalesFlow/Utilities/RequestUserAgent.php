@@ -8,6 +8,10 @@ class RequestUserAgent
 {
     public static function isMobile(): bool
     {
+        if (request()->hasHeader('LSPWEB_SDK_VERSION')) {
+            return false;
+        }
+
         $appHeaders = [
             'LSPAPP_DEVICE_NAME',
             'LSPAPP_OS_NAME',

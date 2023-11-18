@@ -35,34 +35,10 @@
                         </a>
                     </p>
                 </video>
+                @include('Script::video-js')
             @endif
             @if(!$item?->log?->completed_at)
-                <form class="overlay" data-jsc="ajax-form" method="post"
-                      action="{{ route('course.complete-item', [$product->slug, $item->id]) }}"
-                      data-after-success="refresh"
-                >
-                    @csrf
-                    @method('PUT')
-                    <span class="title">نظرت در مورد این جلسه چی بود؟</span>
-                    <div class="rates">
-                        <input type="radio" name="rate" value="5" class="hearts" data-tooltip="عالی بود"
-                               data-placeholder="چه نکته ای یادگرفتی که می تونی با بقیه به اشتراک بذاری؟">
-                        <input type="radio" name="rate" value="4" class="smile" data-tooltip="خوب بود"
-                               data-placeholder="یه نکته کوچیک که از این جلسه یاد گرفتی به اشتراک بذار">
-                        <input type="radio" name="rate" value="3" class="meh" data-tooltip="نسبتا خوب بود"
-                               data-placeholder="نظرت رو در مورد این جلسه برامون بنویس ...">
-                        <input type="radio" name="rate" value="2" class="confused" data-tooltip="بد بود"
-                               data-placeholder="چه مواردی در این جلسه خوب نبود که باعث شد خیلی نظرت رو جلب نکنه؟">
-                        <input type="radio" name="rate" value="1" class="frown" data-tooltip="خیلی بد بود"
-                               data-placeholder="دقیقا چه چیزی در این جلسه بد بود؟ به ما بگو که برای رفعش اقدام کنیم">
-                    </div>
-                    <textarea class="d-none sm" name="comment" placeholder="شروع به نوشتن کنید..."></textarea>
-                    <button type="submit" class="btn-primary sm btn-submit d-none">
-                        {{ !is_null($item->next()) ? 'ارسال و رفتن به جلسه بعد' : 'ارسال نظر' }}
-                        <i class="si-arrow-left-r"></i>
-                    </button>
-                </form>
-                <i class="close si-cross-r" data-tooltip="بستن"></i>
+                @relativeInclude('_video-feedback-overlay')
             @endif
         </div>
     @endif

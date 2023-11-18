@@ -17,9 +17,12 @@ class BadgeAssignment implements ShouldQueue
 {
     use Dispatchable, Queueable;
 
-    public function handle(UnitAssignedToTheUser $event)
+    public function handle(UnitAssignedToTheUser $event): void
     {
-        $user = $event->user;
+        $user = BusinessEventUtil::getActor($event);
+        if (is_null($user)) {
+            return;
+        }
         $badges = Badge::query()
             ->where('is_active', '=', 1)
             ->get();

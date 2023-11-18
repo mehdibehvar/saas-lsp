@@ -40,7 +40,7 @@ use Illuminate\Support\Carbon;
  */
 class Followup extends Model
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes;
 
     protected $table = 'bpms_followups';
 
@@ -78,6 +78,10 @@ class Followup extends Model
         $beforeUpdate = $this->payload['changes']['from'];
         $changesLog = '';
         foreach ($this->payload['changes']['to'] as $key => $changed) {
+            if (is_null($changed) && empty($beforeUpdate[$key])) {
+                continue;
+            }
+
             if (isset($beforeUpdate[$key]) && $changed == $beforeUpdate[$key]) {
                 continue;
             }

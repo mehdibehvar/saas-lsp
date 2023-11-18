@@ -6,6 +6,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\TaskValidator;
@@ -23,10 +24,11 @@ class TaskController
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
         $currentUser = UserService::user();
+        $taskPriority = TaskPriority::cases();
         $user = User::query()->find($request->get('user'));
         $html = WebResponse::viewRender(
-            'modules.bpms.workflow.screen-partials._task-form',
-            compact('workflow', 'user', 'currentUser')
+            'modules.bpms.components._task-form',
+            compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
 
         return JsonResponse::success('', compact('html'));
@@ -84,8 +86,17 @@ class TaskController
 
         if ($updating) {
             event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+        }else {
+            event(new CreatedTask($task, $currentUser));
         }
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
+    }
+
+    public function delete(Task $task)
+    {
+        $task->delete();
+
+        return JsonResponse::success('تسک با موفقیت حذف شد.');
     }
 }

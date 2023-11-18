@@ -54,7 +54,7 @@
 
 @section('footer')
     @include('Script::date-picker')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#applicable_products, #must_have_products').select2({
                 ajax: {

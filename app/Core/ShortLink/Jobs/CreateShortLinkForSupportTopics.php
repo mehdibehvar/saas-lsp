@@ -25,7 +25,7 @@ class CreateShortLinkForSupportTopics
         $defaultDomain = DomainUtility::getDefault();
         $topicShortLinks = ShortLink::query()
             ->where('entity_type', '=', (new Topic)->getMorphClass())
-            ->where('source', '=', ShortLinkSource::NoUTM)
+            ->whereNull('source')
             ->pluck('entity_id')->toArray();
         $topicWithoutShortLinks = Topic::query()
             ->whereNotIn('id', $topicShortLinks)

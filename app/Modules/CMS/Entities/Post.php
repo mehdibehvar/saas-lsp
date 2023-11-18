@@ -107,6 +107,13 @@ class Post extends Model
 //            ->orderByDesc('created_at');
     }
 
+    public function approvedComments(): MorphMany
+    {
+        return $this
+            ->morphMany(Comment::class, 'entity')
+            ->where('status', CommentStatus::Approved->value);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id', 'id');

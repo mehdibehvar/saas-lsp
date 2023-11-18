@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Shared\Services;
 
 use App\Core\General\Contracts\Search;
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 
@@ -17,7 +18,7 @@ class LMSSearchService extends Search
     {
         $this->entityName = $entityName;
         if (!isset($this->entities[lcfirst($entityName)])) {
-            throw new \InvalidArgumentException('Entity is invalid');
+            throw new LSPInvalidData('Entity is invalid');
         }
 
         $this->query = $this->entities[$entityName]::query();

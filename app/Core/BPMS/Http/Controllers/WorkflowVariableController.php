@@ -17,7 +17,8 @@ class WorkflowVariableController
         $data = $validator->only([
             'name_fa', 'name_en', 'type', 'direction',
             'validation', 'description', 'payload',
-            'display_in_client_form'
+            'display_in_client_form', 'is_key',
+            'state_id',
         ]);
 
         $choices = null;
@@ -28,6 +29,7 @@ class WorkflowVariableController
         $direction = $data['direction'] ?? 'rtl';
 
         $variable->workflow_id = $workflow->id;
+        $variable->state_id = $data['state_id'];
         $variable->type = $data['type'];
         $variable->name_fa = $data['name_fa'];
         $variable->name_en = $data['name_en'];
@@ -35,9 +37,11 @@ class WorkflowVariableController
         $variable->description = $data['description'] ?? null;
         $variable->payload = compact('choices', 'direction');
         $variable->display_in_client_form = isset($data['display_in_client_form']);
+        $variable->is_key = isset($data['is_key']);
         $variable->save();
 
-        return JsonResponse::success('متغیر فرایند با موفقیت ذخیره شد.',
+        return JsonResponse::success(
+            'متغیر فرایند با موفقیت ذخیره شد.',
             ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'variables'])]
         );
     }
@@ -46,6 +50,9 @@ class WorkflowVariableController
     {
         $variable->delete();
 
-        return JsonResponse::success('متغیر فرایند با موفقیت حذف شد.', ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'variables'])]);
+        return JsonResponse::success(
+            'متغیر فرایند با موفقیت حذف شد.',
+            ['backUrl' => route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'variables'])]
+        );
     }
 }

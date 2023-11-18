@@ -2,12 +2,14 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
-use App\Core\General\Utilities\PercentageCalculation;
+use App\Modules\Marketing\UtmLog\Entities\UtmLog;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;

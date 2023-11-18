@@ -1,5 +1,12 @@
 @extends('layouts.base')
 @section('title', 'پاسخنامه '.$answersheet->user->display_name)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('survey.list')=>'پرسشنامه‌ها',
+        route('survey.answer.list')=>'لیست پاسخنامه',
+        'پاسخنامه '])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -152,8 +159,8 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    <script>
+    {{-- @include('Script::quill-editor-multiple') --}}
+    <script type="module">
         $(function () {
             let score = @json($answersheet->score);
             $('.item-score').change(function () {

@@ -67,8 +67,8 @@ return [
         'provider' => env('SMS_PROVIDER', 'kavenegar'),
         'api_key' => env('SMS_API_KEY'),
         'sender' => env('SMS_SENDER'),
-        'pattern' => env('SMS_VERIFICATION_CODE_PATTERN_KEY'),
-        'verification_code_length' => env('SMS_VERIFICATION_CODE_LENGTH'),
+        'pattern' => env('SMS_VERIFICATION_CODE_PATTERN_KEY', 'verification-code'),
+        'verification_code_length' => env('SMS_VERIFICATION_CODE_LENGTH', 6),
     ],
 
     'shortener' => [

@@ -170,34 +170,8 @@
             content: "\e968";
         }
     </style>
-{{--    <script src="{{ asset('js/nestable.min.js') }}"></script>--}}
-    <script>
-/*        var old = $('#nestable-output').val();
-        let updateOutput = (e) => {
-            let list = e.length ? e : $(e.target),
-                output = list.data('output');
-            if (!output) {
-                return;
-            }
-            if (window.JSON) {
-                let new_value = window.JSON.stringify(list.nestable('serialize'));
 
-                // output.val(new_value);
-                if (old != new_value) {
-                    old = new_value;
-                    output.val(new_value);
-                    $('#nestable-output').trigger('change');
-                }
-            } else {
-                output.val('JSON browser support required for this demo.');
-            }
-        };
-
-        $('#nestable').nestable({maxDepth: 1}).on('change', updateOutput);
-        updateOutput($('#nestable').data('output', $('#nestable-output')));
-
-        $('#nestable2').nestable({maxDepth: 1});*/
-
+    <script type="module">
         $(document).ready(function () {
             $(".select2_template_icon").select2({
                 ajax: {

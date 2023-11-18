@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
+use App\Exceptions\LSPInvalidData;
 
 if (!function_exists('menu')) {
     function menu(): \App\Core\Access\Services\MenuService
@@ -146,16 +147,23 @@ if (!function_exists('has_access')) {
 }
 
 if (!function_exists('is_valid_email')) {
-    function is_valid_email(string $email): bool
+    function is_valid_email(string $email = null): bool
     {
-        return filter_var($email, FILTER_VALIDATE_EMAIL);
+        return !empty($email) and filter_var($email, FILTER_VALIDATE_EMAIL);
     }
 }
 
 if (!function_exists('is_valid_mobile')) {
-    function is_valid_mobile(string $mobile): bool
+    function is_valid_mobile(string $mobile = null): bool
     {
-        return preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
+        return !empty($mobile) and preg_match("/^(\+98|0)?9\d{9}$/", $mobile);
+    }
+}
+
+if (!function_exists('is_valid_url')) {
+    function is_valid_url(string $url = null): bool
+    {
+        return !empty($url) and filter_var($url, FILTER_VALIDATE_URL);
     }
 }
 
@@ -214,7 +222,7 @@ if (!function_exists('can')) {
     function can(string|array $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
-            throw new InvalidArgumentException('User is not login');
+            throw new LSPInvalidData('User is not login');
         }
         if (!is_null($user)) {
             return in_array($permission, $user->permissions);
@@ -958,12 +966,29 @@ if (!function_exists('base_storage_url')) {
 }
 
 if (!function_exists('get_cookie_domain')) {
-    function get_cookie_domain()
+    function get_cookie_domain(): string
     {
-        $host = parse_url(config('app.url'))['host'] ?? null;
-        $array = explode(".", $host);
+        $currentHostUrl = parse_url(request()->url(), PHP_URL_HOST);
+        $foreignHostUrl = null;
+        if (isset($_ENV['CORE_URL'])) {
+            $foreignHostUrl = parse_url($_ENV['CORE_URL'], PHP_URL_HOST);
+        } elseif (!is_null(setting('client_url'))) {
+            $foreignHostUrl = parse_url(setting('client_url'), PHP_URL_HOST);
+        }
 
-        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "") . "." . $array[count($array) - 1];
+        if (is_null($currentHostUrl) || is_null($foreignHostUrl) || $currentHostUrl == $foreignHostUrl) {
+            return '';
+        }
+
+        $urlParts = explode('.', $currentHostUrl);
+        $topLevelDomain = end($urlParts);
+        $secondLevelDomain = $urlParts[count($urlParts) - 2] ?? '';
+        if (empty($secondLevelDomain)) {
+            return '';
+        }
+
+        // Example: .7learn.com
+        return ".$secondLevelDomain.$topLevelDomain";
     }
 }
 
@@ -1059,29 +1084,34 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int $tooman, string $format = '%.1f %s')
+    function nice_price(int $tooman, string $format = '%.1f %s', bool $summary = false)
     {
         if ($tooman >= 1000000000000) {
             $digit = round($tooman / 1000000000000, 1);
             $string = 'هزار میلیارد تومان';
+            $summaryString = 'ه.م.ت';
         } elseif ($tooman >= 1000000000) {
             $digit = round($tooman / 1000000000, 1);
             $string = 'میلیارد تومان';
+            $summaryString = 'مل.ت';
         } elseif ($tooman >= 1000000) {
             $digit = round($tooman / 1000000, 1);
             $string = 'میلیون تومان';
+            $summaryString = 'می.ت';
         } elseif ($tooman >= 1000) {
             $digit = round($tooman / 1000, 1);
             $string = 'هزار تومان';
+            $summaryString = 'ه.ت';
         } else {
             $digit = 0;
             $string = 'تومان';
+            $summaryString = 'ت';
         }
-        if (!is_float($digit)) {
+        if (floor($digit) === $digit || $digit === 0) {
             $format = str_replace('%.1f', '%d', $format);
         }
 
-        return to_persian(sprintf($format, $digit, $string));
+        return to_persian(sprintf($format, $digit, $summary ? $summaryString : $string));
     }
 }
 

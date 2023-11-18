@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Assessment\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 
 enum CertificationAssessmentSteps: int
@@ -40,7 +41,7 @@ enum CertificationAssessmentSteps: int
             return $currentValue->value + 1;
         }
 
-        throw new \InvalidArgumentException('گام بعدی وجود ندارد.');
+        throw new LSPInvalidData('گام بعدی وجود ندارد.');
     }
 
     public static function getEnglishNameOfStep(int $step): string

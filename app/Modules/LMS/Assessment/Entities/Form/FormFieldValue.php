@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
+use App\Exceptions\LSPInvalidData;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Assessment\Enums\FormType;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,7 +30,7 @@ class FormFieldValue extends Model
         $formFieldProperties = $this->formField->properties;
         if ($formFieldProperties->hasEditable()) {
             if (!$formFieldProperties->isEditable()) {
-                throw new \InvalidArgumentException('فیلد ' . $this->formField->title . ' قابل ویرایش نمی باشد');
+                throw new LSPInvalidData('فیلد ' . $this->formField->title . ' قابل ویرایش نمی باشد');
             }
         }
 

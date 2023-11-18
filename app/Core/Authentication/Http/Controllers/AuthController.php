@@ -5,16 +5,18 @@ namespace App\Core\Authentication\Http\Controllers;
 use App\Core\Authentication\AuthService\AuthManager;
 use App\Core\Authentication\AuthService\AuthStore;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
-use App\Core\Authentication\Utilities\AuthUtility;
+use App\Core\Authentication\Utilities\AuthRefererUtility;
 use App\Core\Authentication\Validators\InputValidator;
 use App\Core\Authentication\Validators\LoginOrRegisterValidator;
 use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\URLTools;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class AuthController
 {
@@ -23,7 +25,7 @@ class AuthController
 
     public function screen(Request $request)
     {
-        AuthUtility::setReferer($request);
+        AuthRefererUtility::setReferer($request->header('referer'));
 
         return WebResponse::view('pages.auth.index');
     }
@@ -58,7 +60,7 @@ class AuthController
             'با موفقیت وارد شدید.',
             [
                 'token' => $response->userToken(),
-                'backUrl' => AuthUtility::getBackUrl($request)
+                'backUrl' => AuthRefererUtility::getBackUrl()
             ]
         );
     }
@@ -89,7 +91,7 @@ class AuthController
             'شما با موفقیت ثبت نام شدید.',
             [
                 'token' => $response->userToken(),
-                'backUrl' => AuthUtility::getBackUrl($request)
+                'backUrl' => AuthRefererUtility::getBackUrl()
             ]
         );
     }
@@ -114,7 +116,7 @@ class AuthController
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'backUrl' => AuthUtility::getBackUrl($request),
+                'backUrl' => AuthRefererUtility::getBackUrl(),
                 'token' => $response->userToken(),
                 'is_user_registered' => $response->isRegistered(),
             ]
@@ -134,7 +136,7 @@ class AuthController
             $authStore->forget();
         }
 
-        if (AuthUtility::isExternal($referer)) {
+        if (URLTools::isExternal($backUrl)) {
             return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
         }
 

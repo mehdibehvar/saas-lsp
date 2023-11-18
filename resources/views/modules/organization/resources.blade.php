@@ -2,7 +2,7 @@
 @section('title', 'منابع سازمان '.$organization->name_fa)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('app.organization.list') => 'آموزش سازمانی', 'منابع سازمان'])
+        @slot('items', [route('app.organization.list') => 'مدیریت سازمان‌ها', 'منابع سازمان'])
     @endcomponent
 @endsection
 @section('content')
@@ -44,7 +44,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('change', 'select.type', function (e, m) {
             $('#filter-type').submit();
         });

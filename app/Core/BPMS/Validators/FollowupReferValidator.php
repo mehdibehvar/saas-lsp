@@ -24,7 +24,10 @@ class FollowupReferValidator extends EntityValidator
             'result' => 'required|string',
             'next_followup_date' => [
                 'nullable',
-                new RequiredIf(fn() => !in_array($state->position, StatePosition::finalFailed())),
+                new RequiredIf(fn() => !in_array(
+                    $state->position,
+                    array_merge(StatePosition::finalFailed(), [StatePosition::FinalSuccess])
+                )),
                 'date'
             ],
             'failureReason' => [

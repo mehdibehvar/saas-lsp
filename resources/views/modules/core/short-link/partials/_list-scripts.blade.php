@@ -4,7 +4,7 @@
             padding: 0 var(--input-padding-single) 0 20px !important
         }
     </style>
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $(document).on('change', 'input[name=source]', function (e) {
                 let _this = $(this),

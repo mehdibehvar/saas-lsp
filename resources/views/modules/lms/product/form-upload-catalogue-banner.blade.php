@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'ویرایش اطلاعات محصول')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('lms.product.list')=>'محصولات','ویرایش اطلاعات محصول'])
+    @endcomponent
+@endsection
 @section('content')
 
     <div class="dash-content">

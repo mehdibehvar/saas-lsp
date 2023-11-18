@@ -22,12 +22,19 @@ class ProductSaveService
 
     public function __construct(private ProductDTO $productDTO, private User $creator)
     {
-        $this->videoStreamServiceProviderSetting = !config('services.video_streaming.api_key') ? null : config('services.video_streaming.provider');
+        $this->videoStreamServiceProviderSetting = (
+            !config('services.video_streaming.api_key')
+            || !config('services.video_streaming.provider')
+        ) ? null : config('services.video_streaming.provider');
+
         try {
-            $this->videoStream = new VideoStream();
+            if($this->videoStreamServiceProviderSetting){
+                $this->videoStream = new VideoStream();
+            }else{
+                $this->videoStream = null;
+            }
         } catch (Exception $exception) {
             Log::warning($exception->getMessage());
-            $this->videoStream = null;
         }
     }
 
@@ -43,9 +50,8 @@ class ProductSaveService
     private function createProduct(): Product
     {
         $data = $this->prepareData();
-        $data['stream_service'] = ProductStreamService::OriginalVideo->value;
-        if ($this->videoStream) {
-            $data['use_streaming'] = true;
+
+        if ($this->videoStream && $data['use_streaming']) {
             $createdChannel = $this->videoStream->createChannel($this->productDTO->getTitle());
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
 
@@ -69,10 +75,10 @@ class ProductSaveService
         $product = Product::query()->find($this->productDTO->getProductId());
         $data['stream_service'] = $product->stream_service;
         $data['stream_id'] = $product->stream_id;
-        $data['use_streaming'] = $product->use_streaming;
 
-        if($product->use_streaming && !$product->stream_id){
+        if($this->videoStream && !$product->stream_id && $data['use_streaming']){
             $createdChannel = $this->videoStream->createChannel($data['title']);
+            $data['stream_service'] = (int)ProductStreamService::nameToValue($this->videoStreamServiceProviderSetting);
             $data['stream_id'] = $createdChannel['data']['id'] ?? null;
         }
 
@@ -119,7 +125,7 @@ class ProductSaveService
             'cycle_days' => $this->productDTO->getCycleDays(),
             'persona_ids' => $this->productDTO->getPersonaIds(),
             'community_id' => $this->productDTO->getCommunityId(),
-            'use_streaming' => false,
+            'use_streaming' => $this->productDTO->getUseStreaming(),
         ];
     }
 }
