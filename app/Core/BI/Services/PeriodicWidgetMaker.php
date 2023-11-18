@@ -47,7 +47,7 @@ class PeriodicWidgetMaker
         })->values()->toArray();
     }
 
-    public function makeData(Collection $collection): array
+    public function makeData(Collection $collection): Collection
     {
         $data = $this->periods->map(function ($item) use ($collection) {
             $value = 0;
@@ -67,6 +67,6 @@ class PeriodicWidgetMaker
             })->values();
         }
 
-        return $data->pluck('value')->toArray();
+        return $data->pluck('value');
     }
 }

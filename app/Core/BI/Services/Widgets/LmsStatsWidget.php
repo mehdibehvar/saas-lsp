@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\ChartType;
 use App\Core\BI\Services\Types\StructureType;
 
@@ -29,8 +30,8 @@ class LmsStatsWidget extends BaseWidget implements WidgetTabable
         return (new ChartType)
             ->setTitle('ثبت نام سیستم آموزشی ویدیویی')
             ->setLabels($labels)
-            ->setDataset('فروش', 'line', $data3)
-            ->setDataset('ثبت نام', 'column', $data4);
+            ->setDataset('فروش', 'line', $data3, ColorEnum::Secondary)
+            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Blue);
     }
 
     public function chart1(): ChartType
@@ -47,7 +48,7 @@ class LmsStatsWidget extends BaseWidget implements WidgetTabable
         return (new ChartType)
             ->setTitle('ثبت نام سیستم آموزشی هاروارد')
             ->setLabels($labels)
-            ->setDataset('فروش', 'line', $data3)
-            ->setDataset('ثبت نام', 'column', $data4);
+            ->setDataset('فروش', 'line', $data3, ColorEnum::Orange)
+            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Pink);
     }
 }

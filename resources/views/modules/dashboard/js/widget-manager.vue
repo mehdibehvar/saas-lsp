@@ -14,7 +14,7 @@
           <span class="title">{{ tab.title }}</span>
         </div>
         <div class="tab ps-2 d-none d-md-flex" v-if="tabTitle">
-          <span class="title text-secondary-50 fw-400">{{ tabTitle }}</span>
+          <span class="title text-secondary-50 fw-400 fa-number">{{ tabTitle }}</span>
         </div>
         <FilterBox v-if="hasFilter" @filters="filters"></FilterBox>
       </div>
@@ -62,6 +62,11 @@ export default {
   async mounted() {
     let result = await this.getData(this.url)
     this.render(result)
+  },
+  updated() {
+    $('.fa-number').each(function (index, elm) {
+      $(elm).text(toFaNumber($(elm).text()))
+    });
   },
   methods: {
     async getData(url) {

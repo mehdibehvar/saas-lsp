@@ -12,7 +12,7 @@
           </div>
           <div class="col-6">
             <template v-if="item.type === 'text'">
-              {{ item.value }}
+              <span class="fa-number">{{ item.value }}</span>
             </template>
             <template v-if="item.type === 'rate'">
               <ul class="rating-score" :data-rating="roundRate(item.value)">
@@ -22,7 +22,7 @@
                 <li class="rating-score-item"></li>
                 <li class="rating-score-item"></li>
               </ul>
-              <span>5 / {{ item.value }}</span>
+              <span class="fa-number">5 / {{ item.value }}</span>
             </template>
           </div>
         </div>
@@ -36,6 +36,11 @@ export default {
   props: {
     showModal: Boolean,
     data: Object
+  },
+  updated() {
+    $('.fa-number').each(function (index, elm) {
+      $(elm).text(toFaNumber($(elm).text()))
+    });
   },
   methods: {
     close() {

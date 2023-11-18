@@ -11,7 +11,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
 
-class UserInsightWidget extends BaseWidget implements WidgetTabable
+class UserInsightWidget extends BaseWidget
 {
     public function structure(): StructureType
     {

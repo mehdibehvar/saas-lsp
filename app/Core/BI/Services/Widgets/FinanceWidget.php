@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\ChartType;
 use App\Core\BI\Services\Types\StructureType;
 use App\Core\BI\Services\Types\TableType;
@@ -21,7 +22,7 @@ class FinanceWidget extends BaseWidget implements WidgetTabable
         $data3 = [];
         $data4 = [];
         $labels = [];
-        for ($i = 0; $i < 14; $i++) {
+        for ($i = 0; $i < 8; $i++) {
             $labels[] = 'team'.($i + 1);
             $data3[] = random_int(10000, 100000);
             $data4[] = random_int(10000, 100000);
@@ -39,7 +40,7 @@ class FinanceWidget extends BaseWidget implements WidgetTabable
             ->setTitle('گزارش مالی')
             ->setSubtitle('پول های امده و رفته')
             ->setLabels($labels)
-            ->setDataset('ali', 'pie', $data3);
+            ->setDataset('ali', 'pie', $data3, ColorEnum::Pink);
     }
 
     public function table(): TableType
