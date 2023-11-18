@@ -1084,29 +1084,34 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int $tooman, string $format = '%.1f %s')
+    function nice_price(int $tooman, string $format = '%.1f %s', bool $summary = false)
     {
         if ($tooman >= 1000000000000) {
             $digit = round($tooman / 1000000000000, 1);
             $string = 'هزار میلیارد تومان';
+            $summaryString = 'ه.م.ت';
         } elseif ($tooman >= 1000000000) {
             $digit = round($tooman / 1000000000, 1);
             $string = 'میلیارد تومان';
+            $summaryString = 'مل.ت';
         } elseif ($tooman >= 1000000) {
             $digit = round($tooman / 1000000, 1);
             $string = 'میلیون تومان';
+            $summaryString = 'می.ت';
         } elseif ($tooman >= 1000) {
             $digit = round($tooman / 1000, 1);
             $string = 'هزار تومان';
+            $summaryString = 'ه.ت';
         } else {
             $digit = 0;
             $string = 'تومان';
+            $summaryString = 'ت';
         }
-        if (!is_float($digit)) {
+        if (floor($digit) === $digit || $digit === 0) {
             $format = str_replace('%.1f', '%d', $format);
         }
 
-        return to_persian(sprintf($format, $digit, $string));
+        return to_persian(sprintf($format, $digit, $summary ? $summaryString : $string));
     }
 }
 

@@ -94,7 +94,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },
@@ -128,7 +128,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },
@@ -161,7 +161,7 @@
                         return {
                             product_search_keyword: params.term,
                             product_item_search_keyword: params.term,
-                            productItemType: 1,
+                            product_item_type: 1,
                             per_page: 20,
                         };
                     },

@@ -11,7 +11,7 @@
                 {{ subtitle }} {{ option.subtitles.length - 1 !== index ? ', ' : '' }}
               </span>
             </div>
-            <div class="overlay" v-if="option.overlay">
+            <div class="overlay fa-number" v-if="option.overlay">
               {{ option.overlay }}
             </div>
           </div>

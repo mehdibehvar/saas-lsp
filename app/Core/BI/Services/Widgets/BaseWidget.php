@@ -16,9 +16,7 @@ abstract class BaseWidget
     public function __construct(protected Widget $widget, protected Request $request)
     {
         $this->period = $this->request->get('period', 'day');
-        [$startDate, $endDate] = $this->getDatePeriod();
-        $this->startDate = $this->request->get('start_date', $startDate);
-        $this->endDate = $this->request->get('end_date', $endDate);
+        [$this->startDate, $this->endDate] = $this->getDatePeriod($this->request->get('start_date'), $this->request->get('end_date'));
 
         if (method_exists($this, 'init')) {
             $this->init();
@@ -79,13 +77,13 @@ abstract class BaseWidget
         };
     }
 
-    private function getDatePeriod(): array
+    private function getDatePeriod(string $startDate = null, string $endDate = null): array
     {
         $numberOfDay = $this->getNumberOfScale($this->period);
-        $start = now()->sub('day', $numberOfDay);
-        $end = now();
+        $start = $startDate ? Carbon::parse($startDate) : now()->sub('day', $numberOfDay);
+        $end = $endDate ? Carbon::parse($endDate) : now();
 
-        return [$start, $end];
+        return [$start->startOfDay(), $end->endOfDay()];
     }
 
     private function getNumberOfScale(string $period): int
