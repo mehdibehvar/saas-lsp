@@ -49,7 +49,14 @@ class WorkflowFormController
         $task->prepareTask($workflow, $taskData)->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
+        $task = $task->fresh();
 
-        return JsonResponse::success('درخواست مشاوره شما با موفقیت ثبت شد.');
+        return JsonResponse::success(
+            'درخواست مشاوره شما با موفقیت ثبت شد.',
+            [
+                'next_followup_date' => $task->next_followup_date?->format('Y-m-d H:i:s'),
+                'owner' => $task->owner?->display_name,
+            ]
+        );
     }
 }
