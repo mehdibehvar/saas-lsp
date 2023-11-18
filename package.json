@@ -2,10 +2,9 @@
     "private": true,
     "scripts": {
         "vite-server": "vite",
-        "build": "vite build",
+        "build": "vite build && rollup -c vite.commons.js",
         "preview": "vite preview",
-        "rollup": "rollup -c vite.standardjs.js",
-        "production": "sh ./build-prod.sh"
+        "rollup": "rollup -c vite.commons.js"
     },
     "devDependencies": {
         "@rollup/plugin-inject": "^5.0.5",
