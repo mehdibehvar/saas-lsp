@@ -141,7 +141,7 @@
                                                     multiple="multiple">
                                                 @foreach($productTransformer['personas'] as $persona)
                                                     <option
-                                                        value="{{ $persona->id }}" {{ in_array($persona->id, $productTransformer['product']['persona_ids'] ?? []) ? 'selected' : '' }}>{{ $persona->name }}</option>
+                                                        value="{{ $persona->id }}" {{ in_array($persona->id, $productTransformer['product']['persona_ids']) ? 'selected' : '' }}>{{ $persona->name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -178,7 +178,7 @@
                                         <select name="free_access[]" class="select2" multiple="multiple">
                                             @foreach($productTransformer['careerPositions'] as $position)
                                                 <option
-                                                    value="{{ $position->name_en }}" {{ in_array($position?->name_en, $productTransformer['product']['free_access']  ?? []) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
+                                                    value="{{ $position->name_en }}" {{ in_array($position?->name_en, $productTransformer['product']['free_access']) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
