@@ -6,7 +6,30 @@
     @endcomponent
 @endsection
 @section('header')
-    <link rel="stylesheet" href="{{ asset('css/custom/hlms/style.min.css') }}">
+    <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
+    <style>
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--base-radius);
+        }
+    </style>
 @endsection
 
 @section('content')
@@ -50,25 +73,7 @@
         </div>
     </div>
     @include('Script::date-picker')
-    @include('Script::apexcharts')
     @include('Script::swiper')
-    @include("Script::vitejs")
-    <script>
-        var swiper = new Swiper(".mySwiper", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-        });
-    </script>
+    @include("Script::vue-template")
+
 @endsection

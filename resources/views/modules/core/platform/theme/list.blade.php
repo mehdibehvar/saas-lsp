@@ -26,7 +26,7 @@
     </div>
 @endsection
 @section('footer')
-    <script>
+    <script type="module">
         /*        $(document).on('change', 'input[name=current_dark], input[name=current_light]', function () {
 
                 })*/

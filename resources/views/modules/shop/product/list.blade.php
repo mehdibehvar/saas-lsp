@@ -47,6 +47,4 @@
         </div>
     </div>
 @endsection
-@section('footer')
-    @include('Script::select2')
-@endsection
+

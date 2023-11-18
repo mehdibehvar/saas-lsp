@@ -58,7 +58,7 @@
 </div>
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('change', '.valid_units', function () {
             let _this = $(this);
 

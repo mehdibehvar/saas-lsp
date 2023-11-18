@@ -159,8 +159,8 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    <script>
+    {{-- @include('Script::quill-editor-multiple') --}}
+    <script type="module">
         $(function () {
             let score = @json($answersheet->score);
             $('.item-score').change(function () {

@@ -411,9 +411,8 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::select2')
     @include('Script::chartjs')
-    <script>
+    <script type="module">
         var ctx = $("#canvas");
         var data = {
             labels: ["مدیریت", "مهارت سخت", "مهارت نرم", "شخصیت"],

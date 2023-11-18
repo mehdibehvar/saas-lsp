@@ -64,7 +64,7 @@
         </div>
     </div>
 </form>
-<script>
+<script type="module">
     $(".datepicker").persianDatepicker({
         formatDate: "YYYY-0M-0D",
         cellWidth: 40,

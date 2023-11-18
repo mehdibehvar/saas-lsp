@@ -42,7 +42,7 @@
 @endsection
 @section('footer')
     @include('Script::tooltip')
-    <script>
+    <script type="module">
         $(function () {
             $('.item-score').change(function () {
                 let score = $(this).val();

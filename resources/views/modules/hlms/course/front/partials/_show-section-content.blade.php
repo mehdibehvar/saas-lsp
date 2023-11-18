@@ -86,7 +86,7 @@
         </div>
     </section>
     @push('scripts')
-        <script>
+        <script type="module">
             function loadSection(data) {
                 let _this = data.tag,
                     response = data.response;

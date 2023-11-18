@@ -163,7 +163,7 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    <script>
+    <script type="module">
         var r = document.querySelector(':root'),
             rs = getComputedStyle(r);
 

@@ -1,13 +1,13 @@
 {{--Messages--}}
 @if(session()->has('success'))
-    <script>
+    <script type="module">
         toast('{{ session()->get('success') }}')
     </script>
 @endif
 
 {{--Errors--}}
 @if($errors->any())
-    <script>
+    <script type="module">
         @foreach($errors->all() as $error)
         toast('{!! $error !!}', 'danger')
         @endforeach

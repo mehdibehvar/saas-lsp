@@ -1,7 +1,7 @@
-<link  href="{{ asset('js/plugins/tooltip/tooltip.css') }}"  rel="stylesheet"/>
-<script src="{{ asset('js/plugins/tooltip/tooltip.js') }}"></script>
+<link  href="{{ Vite::asset('resources/assets/js/plugins/tooltip/tooltip.css') }}"  rel="stylesheet"/>
+<script src="{{ Vite::asset('resources/assets/js/plugins/tooltip/tooltip.js') }}" type="module"></script>
 
-<script>
+<script type="module">
 $(document).ready(function(){
     $('[title]').tipTop();
 });

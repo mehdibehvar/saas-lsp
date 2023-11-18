@@ -1,4 +1,4 @@
-<script>
+<script type="module">
     // old version
     $(document).on('click', '.levels .menu .level, .levels .item', function () {
         let _this = $(this),
