@@ -24,9 +24,16 @@ $(function() {
     });
     $('.select2-ajax').each(function () {
         $(this).select2({
-            selectionCssClass: "w-100 " + $(this).data('class') + "",
+            selectionCssClass: function () {
+             return   "w-100 " + $(this).data('class') + "";
+            },
+            placeholder:function () {
+                return $(this).data('placeholder');
+            },
             ajax: {
-                url: $(this).data('ajax'),
+                url: function () {
+                    return $(this).data('ajax');
+                },
                 dataType: 'json',
                 data: function (params) {
                     return {
