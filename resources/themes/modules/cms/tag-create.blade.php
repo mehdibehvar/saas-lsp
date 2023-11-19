@@ -7,7 +7,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Create Tag</title>
-    @vite(['resources/assets/js/configs/bootstrap.js'])
 </head>
 <body>
 
