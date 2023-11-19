@@ -19,7 +19,6 @@ export default defineConfig({
                 'resources/assets/js/plugins/datepicker/datepicker.css',
                 'resources/assets/js/plugins/highlight/highlight.css',
                 'node_modules/video.js/dist/video-js.css',
-                'resources/assets/js/configs/bootstrap.js',
                 // js
                 // ----- app\
                 'resources/assets/js/jquery.js',
