@@ -1093,11 +1093,11 @@ if (!function_exists('nice_price')) {
         } elseif ($tooman >= 1000000000) {
             $digit = round($tooman / 1000000000, 1);
             $string = 'میلیارد تومان';
-            $summaryString = 'مل.ت';
+            $summaryString = 'میلیارد.ت';
         } elseif ($tooman >= 1000000) {
             $digit = round($tooman / 1000000, 1);
             $string = 'میلیون تومان';
-            $summaryString = 'می.ت';
+            $summaryString = 'م.ت';
         } elseif ($tooman >= 1000) {
             $digit = round($tooman / 1000, 1);
             $string = 'هزار تومان';

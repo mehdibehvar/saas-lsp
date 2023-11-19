@@ -3,21 +3,21 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\CardType;
-use App\Core\BI\Services\Types\StructureType;
+use App\Core\BI\Services\Types\Card;
+use App\Core\BI\Services\Types\Structure;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 
 class SalesBoxesWidget extends BaseWidget
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('card', 'card');
     }
 
-    public function card(): CardType
+    public function card(): Card
     {
         $usersCountRegisteredToday = User::query()
             ->whereDate('created_at', '>=', now()->startOfDay())
@@ -68,7 +68,7 @@ class SalesBoxesWidget extends BaseWidget
             ->whereDate('verified_at', '>=', verta()->startYear()->toCarbon())
             ->sum('amount');
 
-        return (new CardType())
+        return (new Card())
             ->addCard(
                 'امروز، '.nice_date(now(), 'l %d %B'),
                 [

@@ -537,7 +537,7 @@ class Product extends Model
 
     public function getTitleShortAttribute(): string
     {
-        return strtok($this->title, '(');
+        return trim(strtok($this->title, '('));
     }
 
     public function getIsProtectedAttribute(): bool

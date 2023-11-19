@@ -7,7 +7,7 @@ use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use Illuminate\Support\Arr;
 
-class StructureType extends BaseType
+class Structure extends BaseType
 {
     public function __construct(private BaseWidget $widget)
     {

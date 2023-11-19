@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services\Types;
 
-class TableType extends BaseType
+class Table extends BaseType
 {
     public function setHead(array $columns): self
     {

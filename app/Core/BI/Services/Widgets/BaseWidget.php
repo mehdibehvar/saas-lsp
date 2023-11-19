@@ -3,7 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Entities\Widget;
-use App\Core\BI\Services\Types\StructureType;
+use App\Core\BI\Services\Types\Structure;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -13,7 +13,7 @@ abstract class BaseWidget
     protected Carbon $startDate;
     protected Carbon $endDate;
 
-    public function __construct(protected Widget $widget, protected Request $request)
+    public function __construct(protected Widget $widget, protected Request $request, protected int $userId)
     {
         $this->period = $this->request->get('period', 'day');
         [$this->startDate, $this->endDate] = $this->getDatePeriod($this->request->get('start_date'), $this->request->get('end_date'));
@@ -23,7 +23,7 @@ abstract class BaseWidget
         }
     }
 
-    abstract protected function structure(): StructureType;
+    abstract protected function structure(): Structure;
 
     public function getStructure(?string $method = null): array
     {

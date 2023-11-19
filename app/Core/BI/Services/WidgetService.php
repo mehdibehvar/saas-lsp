@@ -8,6 +8,7 @@ use App\Core\BI\Services\Types\BaseType;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
+use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,7 @@ class WidgetService
     {
         if (empty(self::$activeModules)) {
             self::$activeModules = Platform::query()
-                ->where('type', '=', PlatformType::Module->value)
+                ->whereIn('type', [PlatformType::Module->value, PlatformType::SubModule->value])
                 ->where('is_active', '=', true)
                 ->select('slug')
                 ->pluck('slug')
@@ -53,10 +54,10 @@ class WidgetService
         $class = __NAMESPACE__.'\Widgets\\'.str($widget->slug)->studly()->value().'Widget';
 
         if (! class_exists($class)) {
-            throw WidgetException::classDoesNotExist();
+            throw WidgetException::classDoesNotExist($class);
         }
 
-        $object = resolve($class, ['widget' => $widget, 'request' => request()]);
+        $object = resolve($class, ['widget' => $widget, 'request' => request(), 'userId' => UserService::userId()]);
 
         if (! $object instanceof BaseWidget) {
             throw WidgetException::widgetDoesntImplementationAbstract(BaseWidget::class);
