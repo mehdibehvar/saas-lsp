@@ -19,7 +19,7 @@ export default defineConfig({
                 'resources/assets/js/plugins/datepicker/datepicker.css',
                 'resources/assets/js/plugins/highlight/highlight.css',
                 'node_modules/video.js/dist/video-js.css',
-                'resources/assets/js/configs/bootstrap.js',
+                'resources/assets/js/plugins/balkan-org-chart/orgchart.js',
                 // js
                 // ----- app\
                 'resources/assets/js/jquery.js',
@@ -65,6 +65,8 @@ export default defineConfig({
                 'resources/assets/js/charts/chartsBlade.js',
                 'resources/assets/js/charts/widgets-charts.js',
                 'resources/assets/js/charts/chart-small.js',
+                'resources/assets/js/charts/hr-employees-chart.js',
+                'resources/assets/js/charts/hr-position-chart.js',
                 // ----- plugins
                 'resources/assets/js/page-editor.js',
                 'node_modules/quill/dist/quill.js',
