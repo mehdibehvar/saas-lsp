@@ -24,7 +24,7 @@ class ProductParamDTO implements RichCollectorDTOs
         $request = Request::capture();
         $self = new self();
         $self->categories = $data['categories'] ?? $request->get('categories', []);
-        $self->perPage = $data['per_page'] ?? $request->get('page', 1);
+        $self->perPage = $data['per_page'] ?? $request->get('page', config('pagination.default_per_page'));
         $self->as = $data['as'] ?? 'param';
         $self->with = $data['with'] ?? $request->get('with', []);
         $self->searchKey = $data['s'] ?? $request->get('s');
