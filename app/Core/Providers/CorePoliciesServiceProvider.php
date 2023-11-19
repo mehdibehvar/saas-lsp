@@ -14,7 +14,9 @@ use App\Core\BPMS\Policies\FollowupPolicy;
 use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
+use App\Core\Notification\Entities\LaravelNotification;
 use App\Core\Notification\Entities\NotificationMessage;
+use App\Core\Notification\Policies\NotificationInstantPolicy;
 use App\Core\Notification\Policies\NotificationMessagePolicy;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Policies\PersonaPolicy;
@@ -43,6 +45,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Attachment::class => AttachmentPolicy::class,
         Event::class => EventPolicy::class,
         NotificationMessage::class => NotificationMessagePolicy::class,
+        LaravelNotification::class => NotificationInstantPolicy::class,
         Announcement::class => AnnouncementPolicy::class,
         Theme::class => ThemePolicy::class,
         Quiz::class => QuizPolicy::class,

@@ -10,7 +10,8 @@ class NotificationIndexResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'message' => $this->data['content'][0] ?? $this->data,
+            'title' => $this->data['title'] ?? '',
+            'message' => $this->data['content'][0] ?? '',
             'is_read' => (bool) $this->read_at,
             'created_at' => $this->created_at
         ];
