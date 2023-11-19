@@ -40,7 +40,7 @@
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
                             <label>همکار</label>
-                            <select  id="users-refer-crm" name="refer_to_id" class="users-refer"></select>
+                            <select   name="refer_to_id" data-ajax="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}" class="users-refer modal-select2-ajax"></select>
                         </div>
                     </div>
                     <div class="col-sm-6 col-lg-12">

@@ -37,8 +37,6 @@ export default defineConfig({
                 'resources/assets/js/pages/bpms-workflow-screen.js',
                 'resources/assets/js/pages/bpms-task-modal.js',
                 'resources/assets/js/pages/lms-product-screen.js',
-                'resources/assets/js/pages/select2/bmps-select2.js',
-                'resources/assets/js/pages/select2/crm-modal-select2.js',
                 'resources/assets/js/pages/select2/users-select2.js',
                 ///pages
                 'resources/assets/js/pages/accounting-script.js',
@@ -79,8 +77,9 @@ export default defineConfig({
                 'resources/assets/js/configs/uikit-just-validate.js',
                 'node_modules/apexcharts/dist/apexcharts.js',
                 'resources/assets/js/configs/videojs.js',
+                ///for clients
                 'resources/assets/js/clients-pageEditor.js',
-
+                'resources/assets/js/clients-base.js',
             ],
             refresh: true,
         }),

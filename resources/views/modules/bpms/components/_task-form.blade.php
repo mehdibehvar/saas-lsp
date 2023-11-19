@@ -8,7 +8,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>کاربر</label>
-            <select id="bpms-users-select2" data-json={{@json_encode('/api/v1/users')}} name="user" class="crm-user" data-jsc="ajax-request-onChange"
+            <select  name="user" class="user" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
@@ -43,7 +43,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>انتخاب محصول</label>
-            <select name="related_to" class="related_to" required>
+            <select name="related_to"  data-ajax="{{ route('getAvailableForPurchase') }}" class="related_to select2-ajax" data-class="sm"  required>
                 @if(isset($taskInfo))
                     <option value="{{ $taskInfo->merged_entity_type_entity_id }}"
                     >{{ $taskInfo->entity_title }}</option>
@@ -57,7 +57,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>مسئول پیگیری</label>
-            <select name="owner" class="owner">
+            <select name="owner" class="owner select2-ajax" data-ajax="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
                 @if(isset($taskInfo) && $taskInfo->owner_display_name)
                     <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
                 @elseif(isset($currentUser))
@@ -126,4 +126,4 @@
 
 </form>
 
-{{-- @relativeInclude('_task-form-scripts') --}}
+@relativeInclude('_task-form-scripts')

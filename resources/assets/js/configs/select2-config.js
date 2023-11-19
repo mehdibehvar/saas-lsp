@@ -1,6 +1,7 @@
 import select2 from 'select2';
 import "../../../../node_modules/select2/dist/css/select2.css";
 select2();
+window.select2 = select2;
 $(function() {
     $('.select2').select2({
         placeholder: 'انتخاب کنید'
@@ -21,4 +22,29 @@ $(function() {
         placeholder: 'تایپ کنید',
         tags: true
     });
+    $('.select2-ajax').each(function () {
+        $(this).select2({
+            selectionCssClass: "w-100 " + $(this).data('class') + "",
+            ajax: {
+                url: $(this).data('ajax'),
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    let results = data.data.data.map(item => {
+                        return {
+                            id: item.id,
+                            text: item.display_name,
+                        };
+                    });
+                    return {
+                        results: results,
+                    };
+                }
+            }
+        });
+    })
 });
