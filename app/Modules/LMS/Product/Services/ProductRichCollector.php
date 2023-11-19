@@ -17,13 +17,13 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
+use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
-use App\Modules\LMS\Product\Http\Resources\DemoVideoResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
 use App\Modules\LMS\QC\Enums\ReviewType;
@@ -31,6 +31,7 @@ use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use ReflectionClass;
 
 class ProductRichCollector extends RichCollector
 {
@@ -76,11 +77,11 @@ class ProductRichCollector extends RichCollector
         $this->data['list'] = ($products?->toArray($request) ?? []);
     }
 
-    public function param(Request $request)
+    public function param(Request $request, ProductParamDTO $productParamDTO)
     {
-        $productParamService = new ProductParamService($request);
+        $productParamService = new ProductParamService($productParamDTO);
 
-        $this->data['param'] = $productParamService->result();
+        $this->data[$productParamDTO->getAs()] = $productParamService->result();
     }
 
     public function find(Request $request, array $data)
@@ -380,6 +381,7 @@ class ProductRichCollector extends RichCollector
     {
         return match ($methodName) {
             'demoVideos' => DemoVideosDTO::arguments($requestData),
+            'param' => ProductParamDTO::arguments($requestData),
             default => null,
         };
     }

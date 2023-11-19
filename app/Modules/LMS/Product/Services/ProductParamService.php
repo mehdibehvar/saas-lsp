@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ProductsResource;
@@ -23,17 +24,22 @@ class ProductParamService
         'super_type',
     ];
 
-    public function __construct(private Request $request)
+    /*   public function __construct(private Request $request)
+       {
+           $this->with = $this->request->get('with') ?? [];
+           $this->searchKey = $this->request->get('s');
+           $this->categories = $this->request->get('categories') ?? [];
+           $this->persona = $this->request->get('persona');
+           $this->productType = $this->request->get('product_type');
+           $this->orderBy = $this->request->get('order-by');
+           $this->dir = $this->request->get('dir') ?? 'asc';
+           $this->perPage = $this->request->get('per_page') ?? config('pagination.default_per_page');
+           $this->page = $this->request->get('page') ?? 1;
+       }*/
+
+    public function __construct(private ProductParamDTO $productParamDTO)
     {
-        $this->with = $this->request->get('with') ?? [];
-        $this->searchKey = $this->request->get('s');
-        $this->categories = $this->request->get('categories') ?? [];
-        $this->persona = $this->request->get('persona');
-        $this->productType = $this->request->get('product_type');
-        $this->orderBy = $this->request->get('order-by');
-        $this->dir = $this->request->get('dir') ?? 'asc';
-        $this->perPage = $this->request->get('per_page') ?? config('pagination.default_per_page');
-        $this->page = $this->request->get('page') ?? 1;
+
     }
 
     public function result(): array
@@ -46,21 +52,22 @@ class ProductParamService
                 },
                 'enrollments'
             ])
-            ->with(array_merge(['terms'], $this->with()))
-            ->search($this->searchKey())
+            ->with(array_merge(['terms'], $this->productParamDTO->getWith()))
+            ->search($this->productParamDTO->getSearchKey())
             ->onSale()
-            ->queryParams($this->queryParams())
-            ->terms($this->terms())
-            ->filter(['persona' => $this->persona(), 'product_type' => $this->productType()]);
+//            ->queryParams($this->queryParams())
+            ->superType($this->productParamDTO->getSuperType())
+            ->terms($this->productParamDTO->getCategories())
+            ->filter(['persona' => $this->productParamDTO->getPersona(), 'product_type' => $this->productParamDTO->getProductType()]);
 
-        if ($this->hasOrderBy()) {
-            $products = $products->orderBy($this->orderBy(), $this->dir());
+        if ($this->productParamDTO->hasOrderBy()) {
+            $products = $products->orderBy($this->productParamDTO->getOrderBy(), $this->productParamDTO->getDir());
         }
 
         $products = $products->cloneQuery()
-            ->paginate($this->perPage(), ['*'], 'page', $this->page());
+            ->paginate($this->productParamDTO->getPerPage(), ['*'], 'page', $this->productParamDTO->getPage());
 
-        $products->each(function ($product){
+        $products->each(function ($product) {
             $product->main_teacher = $product->mainTeacher();
         });
 
@@ -122,5 +129,50 @@ class ProductParamService
     private function page(): int
     {
         return $this->page;
+    }
+
+    public function setWith(array $with): void
+    {
+        $this->with = $with;
+    }
+
+    public function setSearchKey(string $searchKey): void
+    {
+        $this->searchKey = $searchKey;
+    }
+
+    public function setCategories(array $categories): void
+    {
+        $this->categories = $categories;
+    }
+
+    public function setPersona(mixed $persona): void
+    {
+        $this->persona = $persona;
+    }
+
+    public function setProductType(int $productType): void
+    {
+        $this->productType = $productType;
+    }
+
+    public function setOrderBy(string $orderBy): void
+    {
+        $this->orderBy = $orderBy;
+    }
+
+    public function setDir(string $dir): void
+    {
+        $this->dir = $dir;
+    }
+
+    public function setPerPage(int $perPage): void
+    {
+        $this->perPage = $perPage;
+    }
+
+    public function setPage(int $page): void
+    {
+        $this->page = $page;
     }
 }
