@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.notificationMessage.list') => 'ارسال آنی', $title])
+        @slot('items', [route('core.notificationMessage.list') => 'ارسا ل آنی', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -13,11 +13,11 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن ارسال آنی' }}</span>
+                        <span
+                            class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن ارسال آنی' }}</span>
                     </div>
                 </div>
             </div>
-
             @relativeInclude('partials._notification-instant-form')
         </section>
     </div>
@@ -28,6 +28,5 @@
     </style>
 @endsection
 
-@section('modals')
-    @include('Component::action-modal')
-@endsection
+
+

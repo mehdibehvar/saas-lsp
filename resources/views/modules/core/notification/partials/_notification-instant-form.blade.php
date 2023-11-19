@@ -20,27 +20,8 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12 d-flex justify-items-center align-items-center gap-2">
-                    <input class="form-check-input select-type" type="radio" name="type" value="roles">
-                    <div class="input-group">
-                        <label>نقش ها</label>
-                        <select name="role_id" disabled class="select2">
-                            <option value="">انتخاب نقش</option>
-                            @foreach($roles as $role)
-                                <option
-                                    value="{{ $role->id }}" {{ old('role_id') == $role->id  ? 'selected' : '' }}>
-                                    #{{$role->id}} - {{ $role->name_en }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-12 col-12 d-flex justify-items-center align-items-center gap-2">
                     <input class="form-check-input select-type" type="radio" name="type" value="users">
-                    <div class="input-group">
-                        <label>کاربران</label>
-                        <select name="user_id[]" id="users_list" disabled multiple class="select2">
-                            <option value="">انتخاب کاربر</option>
-                        </select>
-                    </div>
+                    @include('Component::user-select')
                 </div>
                 <div class="col-12 mt-4">
                     <div class="input-group">
@@ -56,4 +37,6 @@
         </div>
     </div>
 </form>
-@relativeInclude('_notification-instant-form-script')
+@push('footer')
+    <script src="{{ Vite::asset('resources/assets/js/pages/notification-instant-form.js') }}" type="module">
+@endpush

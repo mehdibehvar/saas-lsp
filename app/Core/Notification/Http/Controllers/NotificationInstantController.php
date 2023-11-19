@@ -27,25 +27,6 @@ class NotificationInstantController extends Controller
     {
         $validator = NotificationInstantValidator::validateOrFail($request->all());
         $type = $request->get('type');
-        $userIds = [];
-        switch ($type) {
-            case 'positions':
-                $position = Position::with('employees')->find($request->get('position_id'));
-                $userIds = $position->employees->pluck('user_id')->toArray();
-                break;
-            case 'roles':
-                $positions = Position::whereJsonContains('roles', (int)$request->get('role_id'))
-                    ->whereJsonLength('roles', '>', 0)
-                    ->get()
-                    ->pluck('id')->toArray();
-                $userIds = Employee::whereIn('position_id', $positions)
-                    ->pluck('user_id')->toArray();
-                break;
-            case 'users':
-                $userIds = $request->get('user_id');
-                break;
-        }
-
         $notificationMessage = $validator->only([
             'title',
             'channels',
@@ -56,10 +37,17 @@ class NotificationInstantController extends Controller
             'payload',
         ]);
 
-        $userIdsChunks = array_chunk($userIds, 100);
-
-        foreach ($userIdsChunks as $chunk) {
-            InstantNotificationJob::dispatch($chunk, $notificationMessage);
+        switch ($type) {
+            case 'positions':
+                Employee::where('position_id', $request->get('position_id'))->chunkById(100, function ($employees) use ($notificationMessage) {
+                    $userIds = $employees->pluck('user_id')->toArray();
+                    InstantNotificationJob::dispatch($userIds, $notificationMessage);
+                });
+                break;
+            case 'users':
+                $userIds = $request->get('user_id');
+                InstantNotificationJob::dispatch($userIds, $notificationMessage);
+                break;
         }
 
         return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');

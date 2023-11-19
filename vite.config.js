@@ -39,6 +39,7 @@ export default defineConfig({
                 'resources/assets/js/pages/lms-product-screen.js',
                 'resources/assets/js/pages/select2/bmps-select2.js',
                 'resources/assets/js/pages/select2/crm-modal-select2.js',
+                'resources/assets/js/pages/select2/users-select2.js',
                 ///pages
                 'resources/assets/js/pages/accounting-script.js',
                 'resources/assets/js/pages/bank-account-form.js',
@@ -46,6 +47,7 @@ export default defineConfig({
                 'resources/assets/js/pages/notif-global-form.js',
                 'resources/assets/js/pages/platform-icon.js',
                 'resources/assets/js/pages/quiz-form.js',
+                'resources/assets/js/pages/notification-instant-form.js',
                 'resources/assets/js/pages/dashboard-manager.js',
                 'resources/assets/js/pages/gamification-unit.js',
                 //charts
@@ -78,7 +80,7 @@ export default defineConfig({
                 'node_modules/apexcharts/dist/apexcharts.js',
                 'resources/assets/js/configs/videojs.js',
                 'resources/assets/js/clients-pageEditor.js',
-                
+
             ],
             refresh: true,
         }),
