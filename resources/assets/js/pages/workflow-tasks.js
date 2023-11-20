@@ -1,5 +1,5 @@
 import {select2Ajax} from '../configs/select2-config';
-
+import { initPd } from '../configs/jalali-pd';
 function reloadCurrentTask(data) {
     let tab = $(data.tag).data('tab'),
         reloadBtn = $('.reload-current-task'),
@@ -49,6 +49,7 @@ function initializeSelect2() {
                 text: item.display_name,
             };
         });
+      
         return {
             results: results,
         };
@@ -95,9 +96,10 @@ function initializeSelect2() {
 
         updateRelatedTo(_this)
     });
+    initPd();
 }
 
-$(document).ready(function () {
+$(function () {
     let collapseAllTasksState = 'add-class';
     $(document).on('click', '.collapse-all-tasks', function () {
         $(this).children().toggleClass('d-none')
