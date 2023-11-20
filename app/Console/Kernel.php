@@ -86,6 +86,11 @@ class Kernel extends ConsoleKernel
             ->name('RegisterTaskPaymentInfo')
             ->withoutOverlapping();
 
+        $schedule->call(fn() => Artisan::call('task:dispatch-abandoned'))
+            ->daily()
+            ->name('DispatchAbandonedTasks')
+            ->withoutOverlapping();
+
         $path = base_path();
         $schedule->call(function () use ($path) {
             if (file_exists($path . '/queue.pid')) {
