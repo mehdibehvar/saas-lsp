@@ -9,8 +9,8 @@
             <div class="row">
                 @relativeInclude('_coupon-form', ['coupon' => null])
 
-                @if($taskRelatedCoupons->count() > 0)
-                    @foreach($taskRelatedCoupons as $coupon)
+                @if(count($followupManager->taskCoupons) > 0)
+                    @foreach($followupManager->taskCoupons as $coupon)
                         @relativeInclude('_coupon-item')
                     @endforeach
                 @else

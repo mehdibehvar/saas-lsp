@@ -12,9 +12,12 @@
                 <div class="col-lg-2 col-sm-2 col-2">
                     <a class="btn-success sm w-100" href="{{ route('core.notificationMessage.add') }}">افزودن</a>
                 </div>
+                <div class="col-lg-2 col-sm-2 col-2">
+                    <a class="btn-success sm w-100" href="{{ route('core.notification-instant.add') }}">ارسال آنی</a>
+                </div>
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
 
-                <div class="col-lg-7 col-sm-2 col-2">
+                <div class="col-lg-5 col-sm-2 col-2">
                     <a class="btn-success sm px-5 d-flex me-auto" href="{{ route('core.notificationMessage.add') }}">قالب‌های آماده</a>
                 </div>
             </div>

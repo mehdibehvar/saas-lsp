@@ -64,7 +64,7 @@
                                 <div class="d-flex justify-content-center align-items-center gap-2 mb-4 mb-sm-0">
                                     @foreach($successProbability as $case)
                                         <input type="radio" name="success_probability" class="radio-image"
-                                               {{ $taskFollowups->first()?->success_probability == $case ? 'checked' : '' }}
+                                               {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
                                                value="{{ $case->value }}" data-tooltip="{{ $case->toPersian() }}"
                                                style="background-image: url({{ $case->toImage() }}) !important;">
                                     @endforeach

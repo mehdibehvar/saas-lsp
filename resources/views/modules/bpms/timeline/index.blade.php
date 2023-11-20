@@ -41,5 +41,5 @@
 
 @push('scripts')
     @include('Script::date-picker')
-    @relativeInclude('partials._timeline-scripts')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/workflow-tasks.js') }}"></script>
 @endpush

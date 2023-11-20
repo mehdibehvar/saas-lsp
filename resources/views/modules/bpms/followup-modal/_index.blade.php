@@ -37,6 +37,9 @@
     </div>
 </div>
 
-@include('Script::date-picker')
-
-@stack('modal-scripts')
+<script src="/datepicker/datepicker.js"></script>
+<script>
+    $(document).ajaxComplete(function () {
+        initDatepicker();
+    })
+</script>

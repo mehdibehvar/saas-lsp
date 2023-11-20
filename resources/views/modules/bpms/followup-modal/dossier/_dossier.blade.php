@@ -13,8 +13,7 @@
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-lg-5 col-md-4 d-flex justify-content-end">
                     <label class="btn sm me-auto ms-2 btn-light-secondary">
-                        <input type="checkbox" class="switch show-all-task"
-                               onclick="toggleClass(this, '.other-task', 'd-none')">
+                        <input type="checkbox" class="switch show-all-task">
                         نمایش همه
                     </label>
                     <button class="btn-primary sm"
@@ -24,12 +23,12 @@
             </div>
         </div>
         @relativeInclude('_followup-form')
-        <div class="pt-4 gap-0">
+        <div class="pt-4 gap-0 tasks">
 
             <div class="list-row-simple m-0 py-4 mb-4">
-                @if(!is_null($task->description))
+                @if(!empty($taskInfo->normalized_description))
                     <p class="t-text text-secondary-70 d-block">
-                        {!! str_replace(PHP_EOL, '<br />', $task->description) !!}
+                        {!! $taskInfo->normalized_description !!}
                     </p>
                 @endif
 
@@ -47,9 +46,9 @@
                 @endif
             </div>
 
-            @if($taskFollowups->count() > 0)
-                @foreach($taskFollowups as $followup)
-                    @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
+            @if(count($followupManager->taskFollowups) > 0)
+                @foreach($followupManager->taskFollowups as $followup)
+                    @if($followup->isEnrollment)
                         @relativeInclude('_followup-enrollment-item', ['enrollment' => $followup])
                     @else
                         @relativeInclude('_followup-item')
@@ -59,8 +58,8 @@
                 <p>هنوز هیچ پیگیری برای این تسک ثبت نشده است.</p>
             @endif
 
-            @foreach($otherFollowups as $followup)
-                @if($followup instanceof \App\Modules\LMS\Enrollment\Entities\Enrollment)
+            @foreach($followupManager->allUserFollowups as $followup)
+                @if($followup->isEnrollment)
                     @relativeInclude('_followup-enrollment-item', ['enrollment' => $followup, 'notRelatedToTheTask' => true])
                 @else
                     @relativeInclude('_followup-item', ['notRelatedToTheTask' => true])

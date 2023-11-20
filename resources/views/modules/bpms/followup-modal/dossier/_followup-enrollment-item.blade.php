@@ -19,8 +19,9 @@
                     محصول {{ $enrollment->entity->title ?? $enrollment->entity->name_fa }} را خرید.</p>
             </div>
         </div>
-        <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($enrollment->created_at) }}">
-            {{ nice_remaining_time($enrollment->created_at) }}
+        <span class="sm list-col" data-tooltip="{{ nice_remaining_time($enrollment->created_at) }}">
+            <p class="subtitle fa-number">{{ nice_date($followup->created_at) }}</p>
+            <p class="subtitle fa-number">ساعت {{ nice_date($followup->created_at, 'h:i') }}</p>
         </span>
         <i class="si-minus-circle text-secondary-15" style="font-size: 36px" data-tooltip="تعیین نشده"></i>
     </div>

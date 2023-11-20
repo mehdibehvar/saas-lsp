@@ -11,8 +11,8 @@
         <div class="list-row-simple bg-white m-0">
             <div class="row">
                 @relativeInclude('_notice-form')
-                @if($notices->count() > 0)
-                    @foreach($notices as $notice)
+                @if(count($followupManager->taskNotices) > 0)
+                    @foreach($followupManager->taskNotices as $notice)
                         @relativeInclude('_notice-item')
                     @endforeach
                 @else

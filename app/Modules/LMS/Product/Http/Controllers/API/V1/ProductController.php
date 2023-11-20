@@ -149,7 +149,7 @@ class ProductController extends Controller
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
         if (!$enrollment) {
-            JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
+            return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
 
         $productItemLockService = new ProductItemLockService();

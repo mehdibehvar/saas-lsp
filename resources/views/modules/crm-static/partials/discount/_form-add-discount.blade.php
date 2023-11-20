@@ -7,7 +7,7 @@
             <div class="input-group">
                 <label for="label" class="w-max-content">کدتخفیف</label>
                 <input type="text" name="label" id="label" class="ltr"
-                       value="{{ $coupon->label ?? \App\Modules\SalesFlow\Cart\Entities\Coupon::newLabel() }}">
+                       value="{{ $coupon->label ?? newLabel() }}">
             </div>
         </div>
 
