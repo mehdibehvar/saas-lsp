@@ -10,6 +10,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\DTOs\ProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -115,7 +116,7 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-        $this->productRichCollector->param($request);
+        $this->productRichCollector->param($request, ProductParamDTO::init($request, []));
 
         return JsonResponse::success('', $this->productRichCollector->result('param'));
     }
