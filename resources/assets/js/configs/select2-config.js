@@ -1,7 +1,6 @@
 import select2 from 'select2';
 import "../../../../node_modules/select2/dist/css/select2.css";
 select2();
-window.select2 = select2;
 
 export const select2Ajax = function (selector, callback) {
     $(selector).each(function () {
