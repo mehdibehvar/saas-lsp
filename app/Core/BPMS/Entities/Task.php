@@ -10,6 +10,7 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 
 /**
  * @property-read integer $id
@@ -111,6 +111,15 @@ class Task extends Model
             $state = WorkflowState::query()->find($taskData->state);
         }
 
+        $changedVariables = $taskData->variableValues ?? [];
+        /*
+         * We need values that are not sent in the request not to be removed
+         *
+         * Otherwise, the items that have not changed will not be found
+         * We need to put the changed variables in the second parameter
+         */
+        $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
+
         $this->workflow_id = $workflow->id;
         $this->created_by = $this->created_by ?? $creator?->id;
         $this->entity_type = $taskData->entityType ?? null;
@@ -124,7 +133,11 @@ class Task extends Model
         $this->email = $taskData->email ?? null;
         $this->description = $taskData->description ?? '';
         $this->priority = $taskData->priority ?? TaskPriority::Medium;
-        $this->variable_values = $taskData->variableValues ?? null;
+        /*
+         * We need to put the changed variables in the second parameter
+         * Otherwise, the previous value of the variable will be stored
+         */
+        $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
         $this->next_followup_date = $taskData->nextFollowupDate;
         $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
         $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
@@ -290,7 +303,7 @@ class Task extends Model
             });
     }
 
-    public function scopeLessThanDate(Builder $query, \Carbon\Carbon $date)
+    public function scopeLessThanDate(Builder $query, Carbon $date)
     {
         return $query
             ->where(function (Builder $query) use ($date) {
@@ -306,7 +319,7 @@ class Task extends Model
             });
     }
 
-    public function scopeMoreThanDate(Builder $query, \Carbon\Carbon $date)
+    public function scopeMoreThanDate(Builder $query, Carbon $date)
     {
         return $query
             ->where(function (Builder $query) use ($date) {

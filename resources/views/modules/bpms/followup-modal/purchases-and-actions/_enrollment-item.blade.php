@@ -10,7 +10,7 @@
             <div class="separator"></div>
             <div class="list-col">
                 <small data-tooltip="{{ nice_remaining_time($enrollment->created_at) }}"
-                       class="title">{{ nice_date($enrollment->created_at) }}</small>
+                       class="title">{{ nice_date($enrollment->created_at, '%d %B Y h:i') }}</small>
                 <span class="subtitle fa-number">{{ number_format($enrollment->pay_amount) }} تومان</span>
             </div>
             {{--                                <div class="list-col">--}}

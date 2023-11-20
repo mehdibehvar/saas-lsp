@@ -23,11 +23,15 @@
         <small class="board-badge md {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
             {{ $task->priority->toPersian() }}
         </small>
-        <span
-            class="board-badge md {{ $task->isDelayed() ? 'bg-danger-7 text-danger-85' : 'bg-primary-7 text-primary-85' }}"
-            data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
-            {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
-        </span>
+        @if($task->next_followup_date)
+            <span class="board-badge md {{ $task->isDelayed() ? 'bg-danger-7 text-danger-85' : 'bg-primary-7 text-primary-85' }}"
+                  data-tooltip="{{ nice_date($task->next_followup_date, '%d %B Y H:i') }}">
+                {{ nice_remaining_time($task->next_followup_date) }}
+            </span>
+        @else
+            <span class="board-badge md bg-danger-7 text-danger-85">بدون تاریخ پیگیری</span>
+        @endif
+
         @if($isMinimal)
             <button class="sm btn-circle si-chevron-down-r btn-light-secondary transition"
                     onclick="event.stopPropagation();$(this).toggleClass('rotate-180');$(this).closest('.board-list-card').toggleClass('collapsed op-70')"></button>
@@ -64,7 +68,7 @@
                     @endif
                     <span style="--theme: var(--secondary-20)">{{ $task->workflow->name_fa }}</span>
                     <span style="--theme: {{ $task->state->payload['color'] ?? 'rgb(233, 233, 233)' }}">
-                        {{ $task->state->position->toPersian() }}
+                        {{ $task->state->name_fa }}
                     </span>
                 </div>
             </div>

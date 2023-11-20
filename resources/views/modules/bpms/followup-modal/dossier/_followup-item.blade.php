@@ -36,9 +36,10 @@
                 @endif
             </div>
         </div>
-        <span class="sm subtitle fa-number" data-tooltip="{{ nice_date($followup->created_at) }}">
-            {{ nice_remaining_time($followup->created_at) }}
-        </span>
+        <div class="sm list-col" data-tooltip="{{ nice_remaining_time($followup->created_at) }}">
+            <p class="subtitle fa-number">{{ nice_date($followup->created_at) }}</p>
+            <p class="subtitle fa-number">ساعت {{ nice_date($followup->created_at, 'h:i') }}</p>
+        </div>
         @if($followup->success_probability)
             <div data-tooltip="{{ $followup->success_probability->toPersian() }}" class="radio-image info"
                  style="background-image: url({{ $followup->success_probability->toImage() }}) !important;opacity: 1 !important;"></div>

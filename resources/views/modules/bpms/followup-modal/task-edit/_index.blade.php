@@ -6,7 +6,7 @@
         </div>
 
         <div class="list-row-simple bg-white m-0">
-            <div class="row">
+            <div class="row task-form-wrapper">
                 @include('modules.bpms.components._task-form',
                     [
                         'afterSuccess' => 'closure',

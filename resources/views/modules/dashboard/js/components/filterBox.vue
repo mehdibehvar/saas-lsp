@@ -43,7 +43,7 @@ export default {
       cellHeight: 40,
       fontSize: 16,
       showGregorianDate: 1
-    });
+    }); 
   },
   methods: {
     showFilterBox() {

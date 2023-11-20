@@ -29,7 +29,8 @@ class TaskGloballySearchController
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
             ->with(['user', 'owner', 'entity', 'state', 'workflow'])
-            ->orderByDesc('next_followup_date')->get();
+            ->orderBy('next_followup_date')
+            ->get();
 
         $html = WebResponse::viewRender(
             'modules.bpms.components._globally-search-result',

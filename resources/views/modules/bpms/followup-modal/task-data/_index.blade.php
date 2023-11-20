@@ -109,15 +109,15 @@
                         </div>
                         <div class="col-lg-3 col-md-4 col-6">
                             <div class="text-secondary-70">کدهای تخفیف</div>
-                            <span>{{ $taskRelatedCoupons->count() }}</span>
+                            <span>{{ count($followupManager->taskCoupons) }}</span>
                         </div>
                         <div class="col-lg-3 col-md-4 col-6">
                             <div class="text-secondary-70">پیام های ارسال شده</div>
-                            <span>{{ $notices->count() }}</span>
+                            <span>{{ count($followupManager->taskNotices) }}</span>
                         </div>
                         <div class="col-lg-3 col-md-4 col-6">
                             <div class="text-secondary-70">خرید ها و اقدامات</div>
-                            <span>{{ $enrollments->count() }}</span>
+                            <span>{{ count($followupManager->enrollments) }}</span>
                         </div>
                     </div>
                 </div>
@@ -149,10 +149,10 @@
                     </div>
                 </div>
 
-                @if(!is_null($task->description))
+                @if(!empty($taskInfo->normalized_description))
                     <div class="col-12">
                         <div class="text-secondary-70">توضیحات</div>
-                        <span>{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</span>
+                        <span>{!! $taskInfo->normalized_description !!}</span>
                     </div>
                 @endif
             </div>

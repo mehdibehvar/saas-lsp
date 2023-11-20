@@ -7,6 +7,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Database\Eloquent\Model;
@@ -33,5 +34,6 @@ class CreateTask implements Action
         $task->prepareTask($actionEntity->workflow, $data)->save();
 
         event(new CreatedTask($task, $actor));
+        AutomaticTaskDispatcher::dispatch($task);
     }
 }

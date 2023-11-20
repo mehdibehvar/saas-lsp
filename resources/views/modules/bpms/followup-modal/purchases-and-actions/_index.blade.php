@@ -7,8 +7,8 @@
         </div>
 
         <div class="p-0 gap-0">
-            @if($enrollments->count() > 0)
-                @foreach($enrollments as $enrollment)
+            @if(count($followupManager->enrollments) > 0)
+                @foreach($followupManager->enrollments as $enrollment)
                     @relativeInclude('_enrollment-item')
                 @endforeach
             @else
