@@ -6,6 +6,7 @@ use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Commands\DispatchAbandonedTasks;
+use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
@@ -67,6 +68,7 @@ class CoreServiceProvider extends ServiceProvider
             UpdateEntityTypeColumns::class,
             RegisterTaskPaymentInfoCommand::class,
             DispatchAbandonedTasks::class,
+            FetchTaskUserId::class,
         ]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
