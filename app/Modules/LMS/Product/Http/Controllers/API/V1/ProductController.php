@@ -116,7 +116,7 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-        $this->productRichCollector->param($request, ProductParamDTO::arguments([]));
+        $this->productRichCollector->param($request, ProductParamDTO::init($request, []));
 
         return JsonResponse::success('', $this->productRichCollector->result('param'));
     }

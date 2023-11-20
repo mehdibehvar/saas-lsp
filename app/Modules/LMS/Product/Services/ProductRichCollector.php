@@ -381,7 +381,7 @@ class ProductRichCollector extends RichCollector
     {
         return match ($methodName) {
             'demoVideos' => DemoVideosDTO::arguments($requestData),
-            'param' => ProductParamDTO::arguments($requestData),
+            'param' => ProductParamDTO::init(Request::capture(),$requestData),
             default => null,
         };
     }
