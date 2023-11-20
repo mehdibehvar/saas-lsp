@@ -30,6 +30,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/pages/workflow-tasks.js?v=1') }}"></script>
     @include('Script::date-picker')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/workflow-tasks.js') }}"></script>
 @endpush

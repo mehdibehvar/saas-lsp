@@ -28,7 +28,7 @@ class TaskModalController
         $followupChannels = FollowupChannel::cases();
         $task->load(['state', 'user', 'creator', 'owner']);
 
-        $followupManager = FollowupManagerTransformer::make(new FollowupManager($task));
+        $followupManager = FollowupManagerTransformer::make($request, new FollowupManager($task));
         $nextTask = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->where('owner_id', '=', $task->owner_id)

@@ -40,7 +40,7 @@
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
                             <label>همکار</label>
-                            <select data-url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                            <select data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                     name="refer_to_id" class="users-refer"></select>
                         </div>
                     </div>

@@ -44,7 +44,7 @@
                     <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                     <div class="action-content card md p-4 gap-1">
                     <div class="p-0 gap-1">
-                    <select data-ajax="{{ route('getAvailableForPurchase') }}" class="related_to select2-ajax" data-class="sm">
+                    <select data-ajax_select="{{ route('getAvailableForPurchase') }}" class="related_to select2-ajax" data-class="sm">
                     <option value="">انتخاب محصول</option>
                     @if (!empty($relatedEntity))
                     <option value="{{ $relatedEntity->id }}" selected
@@ -89,7 +89,7 @@
                 @if ($userHaveMinAccessSupervisor)
                 <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                 <input type="hidden" name="showAny" value="1">
-                <select data-ajax="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}" name="owner"
+                <select data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}" name="owner"
                 class="owner select2-ajax" data-class="sm" data-placeholder="پیگیری کننده‌ها">
                 @if (!is_null($owner))
                 <option value="{{ $owner->id }}" selected>{{ $owner->display_name }}</option>
@@ -139,4 +139,4 @@
             </section>
 
 
-            
+

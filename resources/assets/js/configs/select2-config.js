@@ -2,6 +2,32 @@ import select2 from 'select2';
 import "../../../../node_modules/select2/dist/css/select2.css";
 select2();
 window.select2 = select2;
+
+export const select2Ajax = function (selector, callback) {
+    $(selector).each(function () {
+        $(this).select2({
+            selectionCssClass: "w-100 " + $(this).data('class'),
+            placeholder:function () {
+                return $(this).data('placeholder');
+            },
+            ajax: {
+                url: function () {
+                    return $(this).data('ajax_select');
+                },
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        s: params.term,
+                    };
+                },
+                processResults: function (data) {
+                    return callback(data);
+                }
+            }
+        });
+    });
+}
+
 $(function() {
     $('.select2').select2({
         placeholder: 'انتخاب کنید'
@@ -22,36 +48,17 @@ $(function() {
         placeholder: 'تایپ کنید',
         tags: true
     });
-    $('.select2-ajax').each(function () {
-        $(this).select2({
-            selectionCssClass: function () {
-             return   "w-100 " + $(this).data('class') + "";
-            },
-            placeholder:function () {
-                return $(this).data('placeholder');
-            },
-            ajax: {
-                url: function () {
-                    return $(this).data('ajax');
-                },
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: function (data) {
-                    let results = data.data.data.map(item => {
-                        return {
-                            id: item.id,
-                            text: item.display_name,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
+
+    select2Ajax('.select2-ajax', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.id,
+                text: item.display_name,
+            };
         });
-    })
+        return {
+            results: results,
+        };
+    });
 });
+

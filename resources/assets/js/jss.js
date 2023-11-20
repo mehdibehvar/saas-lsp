@@ -52,8 +52,6 @@ import './app/tabs.js';
 
 import './app/drop-down.js';
 
-import './app/datepicker.js';
-
 import './app/countdown.js';
 
 import './app/fooer.js';
