@@ -8,6 +8,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
+use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\Comment\Events\RateIsGiven;
@@ -28,6 +29,7 @@ use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\Support\Events\TopicCreated;
 use App\Providers\EventServiceProvider;
 
@@ -45,6 +47,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         CourseCreated::class => [CreateShortLink::class],
         CourseUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
         TopicCreated::class => [CreateShortLink::class],
+        SalesFlowCompleted::class => [RegisterTaskPaymentInfo::class],
     ];
 
     protected $observers = [
