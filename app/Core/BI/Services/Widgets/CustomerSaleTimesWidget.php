@@ -4,20 +4,20 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\ChartType;
-use App\Core\BI\Services\Types\StructureType;
-use App\Core\BI\Services\Types\TableType;
+use App\Core\BI\Services\Types\Chart;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Table;
 
 class CustomerSaleTimesWidget extends BaseWidget implements WidgetTabable
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('chart', 'chart', 'زمان خرید مشتری')
             ->make('table', 'table', 'آمار');
     }
 
-    public function chart(): ChartType
+    public function chart(): Chart
     {
         $data1 = [];
         $data2 = [];
@@ -30,7 +30,7 @@ class CustomerSaleTimesWidget extends BaseWidget implements WidgetTabable
             $data3[] = random_int(10000, 100000);
         }
 
-        return (new ChartType)
+        return (new Chart)
             ->setTitle('زمان خرید مشتری')
             ->setLabels($labels)
             ->setDataset('دوره آموزشی ویدیویی', 'scatter', $data1, ColorEnum::Indigo)
@@ -40,9 +40,9 @@ class CustomerSaleTimesWidget extends BaseWidget implements WidgetTabable
             ->isGridY();
     }
 
-    public function table(): TableType
+    public function table(): Table
     {
-        return (new TableType())
+        return (new Table())
             ->setHead([
                 'کاربر',
                 'فروش',

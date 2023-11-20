@@ -6,7 +6,7 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
-class ChartType extends BaseType
+class Chart extends BaseType
 {
     private array $datasets = [];
     private array $yaxis = [];
@@ -192,7 +192,7 @@ class ChartType extends BaseType
         }
     }
 
-    public function setDataset(string $name, string $type, array|Collection $data, ColorEnum $color): self
+    public function setDataset(string $name, string $type, array|Collection $data, ColorEnum $color = ColorEnum::Success): self
     {
         if ($data instanceof Collection) {
             $data = $data->toArray();
@@ -300,6 +300,29 @@ class ChartType extends BaseType
         $this->setOption([
             'xaxis' => [
                 'categories' => $labels,
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function withLabels(): self
+    {
+        $this->setOption([
+            'dataLabels' => [
+                'enabled' => true
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function legendPosition(string $position): self
+    {
+        $this->setOption([
+            'legend' => [
+                'show' => true,
+                'position' => $position,
             ],
         ]);
 

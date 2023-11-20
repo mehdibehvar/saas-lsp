@@ -20,7 +20,7 @@ const app = createApp({
         'v-survey-editor': defineAsyncComponent(() => import('@/modules/survey/js/survey-editor/index.vue')),
         'v-survey-form': defineAsyncComponent(() => import('@/pages/survey/js/form.vue')),
         'v-survey-result': defineAsyncComponent(() => import('@/pages/survey/js/result.vue')),
-        'v-widget-manager': defineAsyncComponent(() => import('@/modules/dashboard/js/widget-manager.vue')),
+        'v-widget-manager': defineAsyncComponent(() => import('@/modules/dashboard/js/WidgetManager.vue')),
     },
 });
 app.use(Toast, {});

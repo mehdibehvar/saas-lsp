@@ -2,20 +2,20 @@
 
 namespace App\Core\BI\Services\Widgets;
 
-use App\Core\BI\Services\Types\BannerType;
-use App\Core\BI\Services\Types\StructureType;
+use App\Core\BI\Services\Types\Banner;
+use App\Core\BI\Services\Types\Structure;
 
 class SwiperBannerWidget extends BaseWidget
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('banner', 'banner');
     }
 
-    public function banner(): BannerType
+    public function banner(): Banner
     {
-        return (new BannerType())
+        return (new Banner())
             ->setDataset(
                 'http://localhost:8080/img/demo/banner-lg-height.png',
                 'http://localhost:8080/dashboard',

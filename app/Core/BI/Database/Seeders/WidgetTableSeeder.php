@@ -11,7 +11,7 @@ class WidgetTableSeeder extends Seeder
     {
         Widget::query()->updateOrCreate(['slug' => 'sales-boxes'], [
             'title' => 'باکس‌های آمار فروش',
-            'required_modules' => [],
+            'required_modules' => ['core', 'user', 'salesflow', 'payment'],
             'order' => 1,
             'is_active' => 1,
             'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/sales-boxes.png'],
@@ -19,7 +19,7 @@ class WidgetTableSeeder extends Seeder
 
         Widget::query()->updateOrCreate(['slug' => 'sales-chart'], [
             'title' => 'آمار فروش',
-            'required_modules' => [],
+            'required_modules' => ['core', 'user', 'lms', 'enrollment', 'accounting'],
             'order' => 2,
             'is_active' => 1,
             'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/turnover.png'],
@@ -27,10 +27,42 @@ class WidgetTableSeeder extends Seeder
 
         Widget::query()->updateOrCreate(['slug' => 'course-sales-chart'], [
             'title' => 'آمار فروش تفکیکی دوره‌ها',
-            'required_modules' => [],
+            'required_modules' => ['lms', 'product', 'enrollment', 'accounting', 'qc'],
             'order' => 3,
             'is_active' => 1,
             'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/turnover.png'],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'teacher-boxes'], [
+            'title' => 'آمار کلی مدرس',
+            'required_modules' => ['lms', 'product', 'enrollment', 'support', 'qc', 'accounting'],
+            'order' => 4,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/turnover.png')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'teacher-sales-chart'], [
+            'title' => 'آمار فروش ماهانه',
+            'required_modules' => ['lms', 'product', 'enrollment', 'accounting'],
+            'order' => 5,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/turnover.png')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'teacher-courses'], [
+            'title' => 'دوره‌های مدرس',
+            'required_modules' => ['lms', 'product'],
+            'order' => 6,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/hlms-stats.webp')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'teacher-course-sales-chart'], [
+            'title' => 'آمار فروش دوره‌های مدرس',
+            'required_modules' => ['lms', 'product', 'enrollment', 'accounting'],
+            'order' => 7,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => asset('img/widget-manager/hlms-stats.webp')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'static-banner'], [
@@ -135,14 +167,6 @@ class WidgetTableSeeder extends Seeder
             'title' => 'داشبورد کاربری (HLMS)',
             'required_modules' => ['hlms'],
             'order' => 10,
-            'is_active' => 0,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
-        ]);
-
-        Widget::query()->updateOrCreate(['slug' => 'teacher-courses'], [
-            'title' => 'دوره‌های مدرس',
-            'required_modules' => [],
-            'order' => 11,
             'is_active' => 0,
             'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
         ]);

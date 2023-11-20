@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services\Types;
 
-class ModalType extends BaseType
+class Modal extends BaseType
 {
     private array $items = [];
 

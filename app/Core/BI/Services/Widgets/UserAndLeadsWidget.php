@@ -4,20 +4,20 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\ChartType;
-use App\Core\BI\Services\Types\StructureType;
-use App\Core\BI\Services\Types\TableType;
+use App\Core\BI\Services\Types\Chart;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Table;
 
 class UserAndLeadsWidget extends BaseWidget implements WidgetTabable
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('chart', 'chart', 'کاربران و لیدها')
             ->make('table', 'table', 'آمار');
     }
 
-    public function chart(): ChartType
+    public function chart(): Chart
     {
         $data3 = [];
         $data4 = [];
@@ -28,16 +28,16 @@ class UserAndLeadsWidget extends BaseWidget implements WidgetTabable
             $data4[] = random_int(10000, 100000);
         }
 
-        return (new ChartType)
+        return (new Chart)
             ->setTitle('کاربران و لیدها')
             ->setLabels($labels)
             ->setDataset('کاربران', 'line', $data3, ColorEnum::Green)
             ->setDataset('لیدها', 'area', $data4, ColorEnum::Red);
     }
 
-    public function table(): TableType
+    public function table(): Table
     {
-        return (new TableType())
+        return (new Table())
             ->setHead([
                 'کاربر',
                 'فروش',

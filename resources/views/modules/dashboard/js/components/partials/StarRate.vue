@@ -1,51 +1,27 @@
 <template>
-  <div class="modal stable" :class="{show: showModal}" v-if="showModal">
-    <div class="card">
-      <div class="header">
-        <span>{{ data.header_title }}</span>
-        <i class="close si-cross-r" @click="close"></i>
-      </div>
-      <div>
-        <div class="row" v-for="item in data.items">
-          <div class="col-6">
-            {{ item.key }}
-          </div>
-          <div class="col-6">
-            <template v-if="item.type === 'text'">
-              <span class="fa-number">{{ item.value }}</span>
-            </template>
-            <template v-if="item.type === 'rate'">
-              <ul class="rating-score" :data-rating="roundRate(item.value)">
-                <li class="rating-score-item"></li>
-                <li class="rating-score-item"></li>
-                <li class="rating-score-item"></li>
-                <li class="rating-score-item"></li>
-                <li class="rating-score-item"></li>
-              </ul>
-              <span class="fa-number">5 / {{ item.value }}</span>
-            </template>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div>
+    <ul class="rating-score" :data-rating="roundRate(rate)">
+      <li class="rating-score-item"></li>
+      <li class="rating-score-item"></li>
+      <li class="rating-score-item"></li>
+      <li class="rating-score-item"></li>
+      <li class="rating-score-item"></li>
+    </ul>
+    <span class="fa-number">{{ totalRate }} / {{ rate }}</span>
   </div>
 </template>
+
 <script>
 export default {
-  name: 'Modal',
+  name: "StarRate",
   props: {
-    showModal: Boolean,
-    data: Object
-  },
-  updated() {
-    $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()))
-    });
+    rate: Number|String,
+    totalRate: {
+      type: Number,
+      default: 5
+    },
   },
   methods: {
-    close() {
-      this.$emit('close', false);
-    },
     roundRate(rating) {
       return (Math.floor(rating * 2) / 2)
     }
@@ -61,7 +37,7 @@ export default {
 .rating-score > .rating-score-item:after {
   font-family: "sl-icon";
   font-size: 1.5em;
-  color: #FFC600;
+  color: #FCA120;
 }
 
 .rating-score[data-rating="1"] > .rating-score-item:nth-child(-n + 1):after,
