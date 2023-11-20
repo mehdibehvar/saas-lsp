@@ -18,8 +18,8 @@
                 <input type="radio" name="period" value="month" v-model="period"> ماهانه
               </label>
             </div>
-            <input  ref="startdatepicker" type="text" name="start_date" class="datepicker-middle-vue sm ltr text-center" placeholder="تاریخ شروع">
-            <input ref="enddatepicker" type="text" name="end_date" class="datepicker-middle-vue sm ltr text-center" placeholder="تاریخ پایان">
+            <input  ref="startdatepicker" type="text" name="start_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ شروع">
+            <input ref="enddatepicker" type="text" name="end_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ پایان">
             <button class="btn-primary sm w-100 mt-3" @click.stop.prevent="applyFilters">نمایش اطلاعات</button>
           </div>
         </form>

@@ -7,14 +7,14 @@ import '../plugins/datepicker/datepicker.css';
 
     function initDatepicker()
     {
-        $(".datepicker-middle-vue").persianDatepicker({
+        $(".datepicker-vue").persianDatepicker({
             formatDate: "YYYY-0M-0D",
             cellWidth: 40,
             cellHeight: 40,
             fontSize: 16,
             showGregorianDate: 1
         });
-        $(".datepicker-middle-modal").persianDatepicker({
+        $(".datepicker-modal").persianDatepicker({
             formatDate: "YYYY-0M-0D",
             cellWidth: 40,
             cellHeight: 40,
