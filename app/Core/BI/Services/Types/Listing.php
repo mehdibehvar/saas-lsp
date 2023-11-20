@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services\Types;
 
-class ListType extends BaseType
+class Listing extends BaseType
 {
     public function makeRow(array ...$columns)
     {

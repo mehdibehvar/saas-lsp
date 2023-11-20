@@ -6,9 +6,9 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class WidgetException extends BusinessException
 {
-    public static function classDoesNotExist(): self
+    public static function classDoesNotExist(string $className): self
     {
-        return new self('کلاس ویجت وجود ندارد');
+        return new self("کلاس $className ویجت وجود ندارد");
     }
 
     public static function widgetDoesntImplementationAbstract(string $className): self

@@ -19,27 +19,29 @@
         <FilterBox v-if="hasFilter" @filters="filters"></FilterBox>
       </div>
       <div class="tab-content" v-for="(tab, index) in result" :class="[index === 0 ? 'active' : '']">
-        <component :is="tab.type" :data="tab.data" :url="url"></component>
+        <component :is="tab.type" :data="tab.data"></component>
       </div>
     </section>
-    <component v-else :is="result.type" :data="result.data" :url="url"></component>
+    <component v-else :is="result.type" :data="result.data"></component>
   </template>
 
 </template>
 
 <script>
-import List from "./components/list.vue";
-import Table from "./components/table.vue";
-import Chart from "./components/chart.vue";
-import Card from "./components/card.vue";
-import Banner from "./components/banner.vue";
-import FilterBox from "./components/filterBox.vue";
+import Course from "./components/Course.vue";
+import List from "./components/List.vue";
+import Table from "./components/Table.vue";
+import Chart from "./components/Chart.vue";
+import Card from "./components/Card.vue";
+import Banner from "./components/Banner.vue";
+import FilterBox from "./components/FilterBox.vue";
 import Loading from "vue-loading-overlay";
 
 export default {
   name: 'WidgetManager',
   components: {
     'v-loading': Loading,
+    Course,
     Chart,
     Table,
     Card,

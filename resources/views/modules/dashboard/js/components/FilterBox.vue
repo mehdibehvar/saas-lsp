@@ -37,13 +37,13 @@ export default {
     }
   },
   mounted() {
-    $(".datepicker").persianDatepicker({
-      formatDate: "YYYY-0M-0D",
-      cellWidth: 40,
-      cellHeight: 40,
-      fontSize: 16,
-      showGregorianDate: 1
-    }); 
+    // $(".datepicker").persianDatepicker({
+    //   formatDate: "YYYY-0M-0D",
+    //   cellWidth: 40,
+    //   cellHeight: 40,
+    //   fontSize: 16,
+    //   showGregorianDate: 1
+    // });
   },
   methods: {
     showFilterBox() {

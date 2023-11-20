@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services\Types;
 
-class BannerType extends BaseType
+class Banner extends BaseType
 {
     public function setDataset(string $src, string $href, string $alt): self
     {

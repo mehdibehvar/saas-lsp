@@ -5,10 +5,11 @@ namespace App\Core\BI\Services\Widgets;
 use App\Core\BI\Services\Contracts\WidgetFilterable;
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\ChartType;
-use App\Core\BI\Services\Types\ModalType;
-use App\Core\BI\Services\Types\StructureType;
-use App\Core\BI\Services\Types\TableType;
+use App\Core\BI\Services\Enums\TableActionEnum;
+use App\Core\BI\Services\Types\Chart;
+use App\Core\BI\Services\Types\Modal;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Table;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
@@ -18,9 +19,9 @@ use Illuminate\Support\Facades\DB;
 
 class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilterable
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('chart', 'chart', 'فروش دوره‌ها')
             ->make('table', 'table', 'جزئیات', false);
     }
@@ -37,16 +38,16 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         $this->titleTab = "$studentSum دانشجو، ".nice_price($saleSum);
     }
 
-    public function chart(): ChartType
+    public function chart(): Chart
     {
-        return (new ChartType)
+        return (new Chart)
             ->setLabels($this->data->pluck('title')->toArray())
             ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Green)
             ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Blue)
             ->withToolbar();
     }
 
-    public function table(): TableType
+    public function table(): Table
     {
         $saleCompany = $this->getSaleCompanyShare();
         $saleTeachers = $this->getSaleTeacherShare();
@@ -62,26 +63,24 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
 
             $teachers = $saleTeachers->where('id', $item['id']);
             foreach ($teachers as $teacher) {
-                $collect[] = [
-                    'value' => nice_price($teacher['teacher_share'], summary: true),
-                    'type' => 'tooltip',
-                    'text' => $teacher['teacher_name']
-                ];
+                $collect[] = TableActionEnum::Tooltip->tooltipColumn(
+                    $teacher['teacher_name'],
+                    nice_price($teacher['teacher_share'], summary: true),
+                );
             }
             for ($i = $teachers->count(); $i < 3; $i++) {
                 $collect[] = '-';
             }
 
-            $collect[] = [
-                'icon' => 'si-chart-column',
-                'type' => 'icon',
-                'id' => $item['id']
-            ];
+            $collect[] = TableActionEnum::Ajax->ajaxColumn(
+                'si-chart-column',
+                route('dashboard.widget', ['widget' => $this->widget, 'method' => 'detail', 'id' => $item['id']])
+            );
 
             $collection[] = $collect;
         }
 
-        return (new TableType())
+        return (new Table())
             ->setHead([
                 'دوره',
                 'دانشجو',
@@ -95,7 +94,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->setBody($collection);
     }
 
-    public function detail(): ModalType
+    public function detail(): Modal
     {
         $id = $this->request->get('id');
 
@@ -141,7 +140,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         $countRate = $query->count();
         $rate = $countRate > 0 ? round($sumRate / $countRate, 1) : 0;
 
-        return (new ModalType())
+        return (new Modal())
             ->setHeaderTitle('آمار فروش دوره '.$course->title)
             ->setItem('text', 'کل دانشجویان', "$allStudents نفر")
             ->setItem('text', 'کل فروش', nice_price($allSales))

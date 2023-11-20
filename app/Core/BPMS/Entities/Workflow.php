@@ -162,18 +162,7 @@ class Workflow extends Model
             ->where('workflow_id', '=', $this->id)
             ->where('entity_type', '=', $taskData->entityType)
             ->where('entity_id', '=', $taskData->entityId)
-            ->where(function (Builder $query) use ($taskData) {
-                $query
-                    ->when(!empty($taskData->userId), function (Builder $query) use ($taskData) {
-                        $query->orWhere('user_id', '=', $taskData->userId);
-                    })
-                    ->when(!empty($taskData->mobile), function (Builder $query) use ($taskData) {
-                        $query->orWhere('mobile', '=', $taskData->mobile);
-                    })
-                    ->when(!empty($taskData->email), function (Builder $query) use ($taskData) {
-                        $query->orWhere('email', '=', $taskData->email);
-                    });
-            })
+            ->relatedTask($taskData->userId, $taskData->mobile, $taskData->email)
             ->first();
     }
 

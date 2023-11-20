@@ -4,20 +4,20 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\ChartType;
-use App\Core\BI\Services\Types\StructureType;
-use App\Core\BI\Services\Types\TableType;
+use App\Core\BI\Services\Types\Chart;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Table;
 
 class FinanceWidget extends BaseWidget implements WidgetTabable
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('chart', 'chart', 'گزارش مالی')
             ->make('table', 'table', 'آمار');
     }
 
-    public function chart(): ChartType
+    public function chart(): Chart
     {
         $data3 = [];
         $data4 = [];
@@ -36,16 +36,16 @@ class FinanceWidget extends BaseWidget implements WidgetTabable
 //            ->setDataset('mohammad', 'line', $data4)
 //            ->getOptions();
 
-        return (new ChartType)
+        return (new Chart)
             ->setTitle('گزارش مالی')
             ->setSubtitle('پول های امده و رفته')
             ->setLabels($labels)
             ->setDataset('ali', 'pie', $data3, ColorEnum::Pink);
     }
 
-    public function table(): TableType
+    public function table(): Table
     {
-        return (new TableType())
+        return (new Table())
             ->setHead([
                 'کاربر',
                 'فروش',

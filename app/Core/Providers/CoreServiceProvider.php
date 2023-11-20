@@ -5,6 +5,9 @@ namespace App\Core\Providers;
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
+use App\Core\BPMS\Commands\DispatchAbandonedTasks;
+use App\Core\BPMS\Commands\FetchTaskUserId;
+use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\Notification\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
@@ -59,7 +62,14 @@ class CoreServiceProvider extends ServiceProvider
         $this->enforceMorphMap();
         $this->LoadMigrations();
         $this->registerTranslations();
-        $this->commands([FetchEvents::class, FetchEntitiesMap::class, UpdateEntityTypeColumns::class]);
+        $this->commands([
+            FetchEvents::class,
+            FetchEntitiesMap::class,
+            UpdateEntityTypeColumns::class,
+            RegisterTaskPaymentInfoCommand::class,
+            DispatchAbandonedTasks::class,
+            FetchTaskUserId::class,
+        ]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
             'theme-changer' => ThemeChanger::class,

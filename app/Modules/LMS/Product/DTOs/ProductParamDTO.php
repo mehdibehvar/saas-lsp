@@ -19,12 +19,11 @@ class ProductParamDTO implements RichCollectorDTOs
     private int $page;
     private ?string $superType;
 
-    public static function arguments(array $data): self
+    public static function init(Request $request, array $data): self
     {
-        $request = Request::capture();
         $self = new self();
         $self->categories = $data['categories'] ?? $request->get('categories', []);
-        $self->perPage = $data['per_page'] ?? $request->get('page', 1);
+        $self->perPage = $data['per_page'] ?? $request->get('per_page', config('pagination.default_per_page'));
         $self->as = $data['as'] ?? 'param';
         $self->with = $data['with'] ?? $request->get('with', []);
         $self->searchKey = $data['s'] ?? $request->get('s');
@@ -43,9 +42,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->categories;
     }
 
-    public function setCategories(array $categories): void
+    public function setCategories(array $categories): self
     {
         $this->categories = $categories;
+
+        return $this;
     }
 
     public function getPerPage(): int
@@ -53,9 +54,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->perPage;
     }
 
-    public function setPerPage(int $perPage): void
+    public function setPerPage(int $perPage): self
     {
         $this->perPage = $perPage;
+
+        return $this;
     }
 
     public function getAs(): string
@@ -63,9 +66,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->as;
     }
 
-    public function setAs(string $as): void
+    public function setAs(string $as): self
     {
         $this->as = $as;
+
+        return $this;
     }
 
     public function getWith(): array
@@ -73,9 +78,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->with;
     }
 
-    public function setWith(array $with): void
+    public function setWith(array $with): self
     {
         $this->with = $with;
+
+        return $this;
     }
 
     public function getSearchKey(): ?string
@@ -83,9 +90,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->searchKey;
     }
 
-    public function setSearchKey(?string $searchKey): void
+    public function setSearchKey(?string $searchKey): self
     {
         $this->searchKey = $searchKey;
+
+        return $this;
     }
 
     public function getPersona()
@@ -93,9 +102,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->persona;
     }
 
-    public function setPersona($persona): void
+    public function setPersona($persona): self
     {
         $this->persona = $persona;
+
+        return $this;
     }
 
     public function getProductType(): ?int
@@ -103,9 +114,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->productType;
     }
 
-    public function setProductType(int $productType): void
+    public function setProductType(int $productType): self
     {
         $this->productType = $productType;
+
+        return $this;
     }
 
     public function getOrderBy(): ?string
@@ -118,9 +131,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return !is_null($this->getOrderBy());
     }
 
-    public function setOrderBy(string $orderBy): void
+    public function setOrderBy(string $orderBy): self
     {
         $this->orderBy = $orderBy;
+
+        return $this;
     }
 
     public function getDir(): string
@@ -128,9 +143,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->dir;
     }
 
-    public function setDir(string $dir): void
+    public function setDir(string $dir): self
     {
         $this->dir = $dir;
+
+        return $this;
     }
 
     public function getPage(): int
@@ -138,9 +155,11 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->page;
     }
 
-    public function setPage(int $page): void
+    public function setPage(int $page): self
     {
         $this->page = $page;
+
+        return $this;
     }
 
     public function getSuperType(): ?string
@@ -148,8 +167,10 @@ class ProductParamDTO implements RichCollectorDTOs
         return $this->superType;
     }
 
-    public function setSuperType(string $superType): void
+    public function setSuperType(string $superType): self
     {
         $this->superType = $superType;
+
+        return $this;
     }
 }
