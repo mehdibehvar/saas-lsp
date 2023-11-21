@@ -27,6 +27,17 @@ $(document).on('click', '.toggle-password', function () {
 });
 
 // Auth
+transformTag('pre-login', 'form');
+transformTag('register-form', 'form');
+
+$('.btn-submit').each(function () {
+    let _this = $(this);
+
+    _this.removeClass('d-none');
+    _this.parent().find('button.gray-hover').remove();
+    _this.parent().find('p.alert-text').remove();
+})
+
 $(document).on('click', '.item.right', function () {
     $('.section-auth').addClass('bg-right').removeClass('bg-left');
 });
@@ -92,6 +103,25 @@ $(document).on('keydown', '.recaptcha-submit', function (e) {
         return false;
     }
 });
+
+function transformTag(tagIdOrElem, tagType) {
+    let elem = (tagIdOrElem instanceof HTMLElement) ? tagIdOrElem : document.getElementById(tagIdOrElem);
+    if (!elem || !(elem instanceof HTMLElement)) {
+        return;
+    }
+    let children = elem.childNodes,
+        parent = elem.parentNode,
+        newNode = document.createElement(tagType || "span");
+
+    for (let a = 0; a < elem.attributes.length; a++) {
+        newNode.setAttribute(elem.attributes[a].nodeName, elem.attributes[a].value);
+    }
+    for (let i = 0, clen = children.length; i < clen; i++) {
+        newNode.appendChild(children[0]); //0...always point to the first non-moved element
+    }
+    newNode.style.cssText = elem.style.cssText;
+    parent.replaceChild(newNode, elem);
+}
 
 function updateInputs(input) {
     $('#verification-user-input').val(input);
@@ -209,13 +239,13 @@ function submitMobileForm() {
     $('#mobile-form').trigger('submit');
 }
 
-function sendVerificationCode(elm){
+function sendVerificationCode(elm) {
     let _this = $(elm),
         siteKey = _this.data('sitekey'),
         data = JSON.parse(_this.attr('data-ajax'))
 
-    grecaptcha.ready(function() {
-        grecaptcha.execute(siteKey, {action: 'submit'}).then(function(token) {
+    grecaptcha.ready(function () {
+        grecaptcha.execute(siteKey, {action: 'submit'}).then(function (token) {
             data['g-recaptcha-response'] = token;
             _this.attr('data-ajax', JSON.stringify(data));
             _this.removeAttr('onclick');
