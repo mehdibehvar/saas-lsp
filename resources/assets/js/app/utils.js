@@ -1,4 +1,5 @@
 import {toast} from './toast.js'
+
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
         if (ajaxForm.form.find('.just-validate-error-field').length > 0) {
@@ -7,7 +8,7 @@ export const Utils = {
         ajaxForm.beforeFilesUpload(function () {
             let closure = ajaxForm.form.data('before-send');
             if (closure && window[closure]) {
-                window[closure]({ tag: ajaxForm.form })
+                window[closure]({tag: ajaxForm.form})
             }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
@@ -15,6 +16,7 @@ export const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
             ajaxForm.form.find('input[type=file]').addClass('is-invalid');
             ajaxForm.form.find('.upload-progress').remove();
+            console.log(error)
             if (JSON.parse(error.response).message) {
                 toast(JSON.parse(error.response).message, 'danger')
             }
@@ -32,7 +34,7 @@ export const Utils = {
                 case 'closure':
                     let fnName = ajaxForm.form.data('fn');
                     if (fnName && window[fnName]) {
-                        window[fnName](({ "tag": ajaxForm.form, "response": response.data }));
+                        window[fnName](({"tag": ajaxForm.form, "response": response.data}));
                     } else {
                         alert('تابع پاس داده شده معتبر نمی باشد.');
                     }
@@ -121,7 +123,7 @@ export const Utils = {
     handleAjaxRequest: function (tag) {
         let closure = tag.data('before-send');
         if (closure && window[closure]) {
-            window[closure]({ tag: tag })
+            window[closure]({tag: tag})
         }
 
         const data = JSON.parse(tag.attr('data-ajax') ?? tag.attr('data-ajax_request')),
@@ -185,7 +187,7 @@ export const Utils = {
                     case 'closure':
                         let fnName = tag.data('fn');
                         if (fnName && window[fnName]) {
-                            window[fnName](({ "tag": tag, "response": response.data }));
+                            window[fnName](({"tag": tag, "response": response.data}));
                         } else {
                             alert('تابع پاس داده شده معتبر نمی باشد.');
                         }
@@ -267,7 +269,7 @@ export const Utils = {
                 }
                 let fnName = tag.data('after-failed');
                 if (fnName && window[fnName]) {
-                    window[fnName](({ "tag": tag, "response": response.responseJSON.data }));
+                    window[fnName](({"tag": tag, "response": response.responseJSON.data}));
                 }
                 if (response.responseJSON.data && response.responseJSON.data.backUrl != undefined) {
                     setTimeout(function () {

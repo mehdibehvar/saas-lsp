@@ -1,4 +1,7 @@
-class Attachment {
+import FileUploader from './uploader.js';
+import {storage_action_url} from './uploader.js';
+
+export default class Attachment {
     constructor(form, fileName) {
         const _this = this;
         this.form = form;
