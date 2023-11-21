@@ -1,10 +1,10 @@
-const storage_action_url = (baseUrl = null) => {
+export const storage_action_url = (baseUrl = null) => {
     baseUrl = baseUrl ?? $('link#storage_url').attr('href');
 
     return baseUrl + '/process.php';
 };
 
-class FileUploader {
+export default class FileUploader {
     constructor() {
         this.formData = new FormData()
         this.progressHandler = null

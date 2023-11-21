@@ -1,4 +1,6 @@
-import {Utils} from './utils.js'
+import {Utils} from './utils.js';
+import Attachment from './attachment.js';
+
 class AjaxForm {
     constructor(form) {
         this.form = form;
@@ -47,10 +49,10 @@ class AjaxForm {
             return new Promise(function (resolve, reject) {
                 const attachment = new Attachment(_this.form, fileName);
                 attachment.onSuccess(function (response) {
-                    resolve({ name: fileName, response: JSON.stringify(response.data.data) });
+                    resolve({name: fileName, response: JSON.stringify(response.data.data)});
                 });
                 attachment.onError(function (response) {
-                    reject({ name: fileName, response: JSON.stringify(response.responseJSON.data) });
+                    reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
                 })
                 attachment.upload(files[fileName]);
             })
@@ -68,7 +70,7 @@ class AjaxForm {
                 formPayload.set(file.name, file.response);
             }
         });
-        let headers = $('meta[name=user_token]').length ? { Authorization: 'Bearer ' + $('meta[name=user_token]').attr('content') } : {};
+        let headers = $('meta[name=user_token]').length ? {Authorization: 'Bearer ' + $('meta[name=user_token]').attr('content')} : {};
         $.ajax({
             url: _this.form.attr('action'),
             method: _this.form.attr('method'),
@@ -102,7 +104,7 @@ class AjaxForm {
     }
 }
 
-$(function() {
+$(function () {
     // Form ajax
     $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
@@ -110,7 +112,7 @@ $(function() {
         if (form.data('after-success') == 'replace') {
             $(form.data('target')).css('opacity', .4);
         }
-        let ajaxForm=new AjaxForm(form);
+        let ajaxForm = new AjaxForm(form);
         Utils.handleAjaxForm(ajaxForm);
     });
 
