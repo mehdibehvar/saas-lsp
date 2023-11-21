@@ -10,6 +10,7 @@ use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
 use App\Modules\Support\Http\Resources\Api\V1\BestUsersResource;
+use App\Modules\Support\Http\Resources\TopicResourceCollection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -117,9 +118,7 @@ class CommunityRichCollector extends RichCollector
                 ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
         }
 
-        $topics->each(function ($topic) {
-            $topic->uri = $topic->uri;
-        });
+        TopicResourceCollection::collection($topics);
 
         $this->data['topics'] = $topics->toArray();
     }
