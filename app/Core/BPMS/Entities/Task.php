@@ -10,6 +10,7 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use InvalidArgumentException;
 
 /**
  * @property-read integer $id
@@ -59,18 +61,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
  *
- * @property-read User $owner
- * @property-read User $creator
- * @property-read User $user
+ * @property-read ?User $owner
+ * @property-read ?User $creator
+ * @property-read ?User $user
  * @property-read Workflow $workflow
- * @property-read WorkflowState $state
- * @property-read Model $entity
- * @property-read FailureReason $failureReason
+ * @property-read ?WorkflowState $state
+ * @property-read ?Model $entity
+ * @property-read ?FailureReason $failureReason
+ * @property-read ?Payment $payment
  *
  * Accessor
  * @property-read string $username
  *
- * @method static Builder relatedTask(self $relatedTask)
+ * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
 class Task extends Model
 {
@@ -270,19 +273,28 @@ class Task extends Model
         return $this->morphMany(Coupon::class, 'owner');
     }
 
-    public function scopeRelatedTask(Builder $query, self $relatedTo): Builder
+    public function payment(): BelongsTo
     {
+        return $this->belongsTo(Payment::class, 'payment_id');
+    }
+
+    public function scopeRelatedTask(Builder $query, ?int $userId, ?string $mobile, ?string $email): Builder
+    {
+        if (is_null($userId) && is_null($mobile) && is_null($email)) {
+            throw new InvalidArgumentException('The parameters are not valid');
+        }
+
         return $query
-            ->where(function (Builder $query) use ($relatedTo) {
+            ->where(function (Builder $query) use ($userId, $mobile, $email) {
                 $query
-                    ->when($relatedTo->user_id, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('user_id', '=', $relatedTo->user_id);
+                    ->when($userId, function (Builder $query) use ($userId) {
+                        $query->orWhere('user_id', '=', $userId);
                     })
-                    ->when($relatedTo->mobile, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('mobile', '=', $relatedTo->mobile);
+                    ->when($mobile, function (Builder $query) use ($mobile) {
+                        $query->orWhere('mobile', '=', $mobile);
                     })
-                    ->when($relatedTo->email, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('email', '=', $relatedTo->email);
+                    ->when($email, function (Builder $query) use ($email) {
+                        $query->orWhere('email', '=', $email);
                     });
             });
     }

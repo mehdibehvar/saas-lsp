@@ -12,8 +12,15 @@
       <tr v-for="tr in data.body">
         <td v-for="(td, index) in tr" :key="index">
           <template v-if="td instanceof Object">
-            <span v-if="td.type === 'tooltip'" :data-tooltip="td.text">{{ td.value }}</span>
-            <i v-if="td.type === 'icon'" class="icon cursor-pointer" :class="td.icon" @click="loadModal(td.id)"></i>
+            <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{ td.text }}</span>
+            <span v-if="td.type === 'ajax'" @click="loadModal(td.url)" class="cursor-pointer">
+              <i v-if="td.icon" :class="td.icon" class="icon"></i>
+              <span v-if="td.text">{{ td.text }}</span>
+            </span>
+            <a v-if="td.type === 'redirect'" :href="td.url" target="_blank" class="btn-light-primary sm">
+              <i v-if="td.icon" :class="td.icon"></i>
+              <span v-if="td.text">{{ td.text }}</span>
+            </a>
           </template>
           <span class="fa-number" v-else>
             {{ td }}
@@ -24,11 +31,11 @@
     </table>
   </div>
 
-  <Modal :show-modal="showModal" :data="modalData" @close="toggleModal" :key="url"></Modal>
+  <Modal :show-modal="showModal" :data="modalData" @close="toggleModal"></Modal>
 </template>
 
 <script>
-import Modal from "./modal.vue";
+import Modal from "./Modal.vue";
 
 export default {
   name: 'Table',
@@ -37,7 +44,6 @@ export default {
   },
   props: {
     data: Object,
-    url: String
   },
   data: function () {
     return {
@@ -51,8 +57,8 @@ export default {
     });
   },
   methods: {
-    async loadModal(id) {
-      this.modalData = await this.getData(this.url + '/detail'+'?id='+id)
+    async loadModal(url) {
+      this.modalData = await this.getData(url)
       this.toggleModal(true)
     },
     async getData(url) {

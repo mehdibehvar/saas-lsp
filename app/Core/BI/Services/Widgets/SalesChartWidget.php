@@ -6,9 +6,9 @@ use App\Core\BI\Services\Contracts\WidgetFilterable;
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\PeriodicWidgetMaker;
-use App\Core\BI\Services\Types\ChartType;
-use App\Core\BI\Services\Types\StructureType;
-use App\Core\BI\Services\Types\TableType;
+use App\Core\BI\Services\Types\Chart;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Table;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -17,9 +17,9 @@ use Illuminate\Support\Collection;
 
 class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilterable
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('chart', 'chart', 'فروش کلی')
             ->make('table', 'table', 'جزئیات');
     }
@@ -40,9 +40,9 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
         $this->titleTab = "$userSum کاربر، $studentSum دانشجو، ".nice_price($saleSum);
     }
 
-    public function chart(): ChartType
+    public function chart(): Chart
     {
-        return (new ChartType)
+        return (new Chart)
             ->setLabels($this->labels)
             ->setDataset('فروش', 'column', $this->sales, ColorEnum::Green)
             ->setDataset('کاربر', 'line', $this->users, ColorEnum::Blue)
@@ -50,7 +50,7 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
             ->withToolbar();
     }
 
-    public function table(): TableType
+    public function table(): Table
     {
         $collection = [];
         $userSum = 0;
@@ -74,7 +74,7 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
             nice_price($saleSum, summary: true)
         ];
 
-        return (new TableType())
+        return (new Table())
             ->setHead([
                 'دوره',
                 'کاربر',

@@ -4,8 +4,8 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
-use App\Core\BI\Services\Types\CardType;
-use App\Core\BI\Services\Types\StructureType;
+use App\Core\BI\Services\Types\Card;
+use App\Core\BI\Services\Types\Structure;
 use App\Core\Comment\Entities\Comment;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -13,13 +13,13 @@ use App\Modules\Support\Entities\Topic;
 
 class UserInsightWidget extends BaseWidget
 {
-    public function structure(): StructureType
+    public function structure(): Structure
     {
-        return (new StructureType($this))
+        return (new Structure($this))
             ->make('card', 'card');
     }
 
-    public function card(): CardType
+    public function card(): Card
     {
         $user = UserService::user();
         $enrollmentCount = Enrollment::query()
@@ -33,7 +33,7 @@ class UserInsightWidget extends BaseWidget
             ->count();
         $joinedDayCount = now()->diffInDays($user->created_at);
 
-        return (new CardType())
+        return (new Card())
             ->addCard(
                 "$enrollmentCount دوره",
                 ['ثبت نام شده'],

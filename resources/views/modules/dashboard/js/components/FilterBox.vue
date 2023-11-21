@@ -38,7 +38,6 @@ export default {
       period: 'day',
     }
   },
-
   methods: {
     showFilterBox() {
       this.$refs.filterBox.classList.toggle('show')

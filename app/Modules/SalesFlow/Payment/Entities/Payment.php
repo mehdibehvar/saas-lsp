@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
+use App\Core\BPMS\Entities\Task;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
@@ -37,7 +38,8 @@ use Illuminate\Support\Collection;
  *
  * @property Cart $cart
  * @property Gateway $gateway
- * @property AccountingDocument[]|Collection $documents
+ * @property Collection<AccountingDocument> $documents
+ * @property Collection<Task> $tasks
  */
 class Payment extends Model
 {
@@ -95,6 +97,11 @@ class Payment extends Model
     public function documents(): HasMany
     {
         return $this->hasMany(AccountingDocument::class, 'payment_id');
+    }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class, 'payment_id');
     }
 
     public function documentRecordCount(): int

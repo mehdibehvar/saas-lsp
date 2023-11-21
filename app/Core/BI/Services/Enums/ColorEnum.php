@@ -38,4 +38,13 @@ enum ColorEnum: string
         }
         return Arr::shuffle(Arr::pluck($cases, 'value'));
     }
+
+    public static function list($withWhiteColor = false): array
+    {
+        $cases = self::cases();
+        if (! $withWhiteColor) {
+            $cases = Arr::where(self::cases(), fn ($case) => $case !== self::White);
+        }
+        return Arr::pluck($cases, 'value');
+    }
 }
