@@ -18,8 +18,8 @@
                 <input type="radio" name="period" value="month" v-model="period"> ماهانه
               </label>
             </div>
-            <input ref="startdatepicker" type="text" name="start_date" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
-            <input ref="enddatepicker" type="text" name="end_date" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
+            <input  ref="startdatepicker" type="text" name="start_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ شروع">
+            <input ref="enddatepicker" type="text" name="end_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ پایان">
             <button class="btn-primary sm w-100 mt-3" @click.stop.prevent="applyFilters">نمایش اطلاعات</button>
           </div>
         </form>
@@ -29,6 +29,8 @@
 </template>
 
 <script>
+import { initPd } from '../../../../../assets/js/configs/jalali-pd'
+
 export default {
   name: 'FilterBox',
   data() {
@@ -36,18 +38,10 @@ export default {
       period: 'day',
     }
   },
-  mounted() {
-    // $(".datepicker").persianDatepicker({
-    //   formatDate: "YYYY-0M-0D",
-    //   cellWidth: 40,
-    //   cellHeight: 40,
-    //   fontSize: 16,
-    //   showGregorianDate: 1
-    // });
-  },
   methods: {
     showFilterBox() {
       this.$refs.filterBox.classList.toggle('show')
+      initPd();
     },
     applyFilters() {
       let filters = {}
@@ -68,6 +62,3 @@ export default {
 }
 </script>
 
-<style scoped>
-
-</style>
