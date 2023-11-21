@@ -193,7 +193,7 @@
         </div>
     </div>
     <div class="classic-card tab-content bg-transparent b-0">
-        <img src="{{ $course->payload['calendar_url'] ?? Vite::asset('resources/assets/img/demo/calendar.png') }}"
+        <img src="{{ $course->payload['calendar_url'] ?? Vite::image('demo/calendar.png') }}"
              alt="calendar" class="w-100 padding-top">
     </div>
 </section>

@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ Vite::asset('resources/assets/img/demo/avatar').'/'.FAKER('avatar') }}" alt="<?=FAKER('full_name') ?>">
+            <img class="avatar lg" src="{{ Vite::image('demo/avatar').'/'.FAKER('avatar') }}" alt="<?=FAKER('full_name') ?>">
             <div class="list-col">
                 <span class="title"><?=FAKER('coupon_code') ?></span>
                 <small class="subtitle">منقضی شده در <?=FAKER('date') ?></small>

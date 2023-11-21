@@ -476,7 +476,7 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{  Vite::asset('resources/assets/img/demo/avatar/4.png') }}"
+                                    <img class="avatar lg" src="{{  Vite::image('demo/avatar/4.png') }}"
                                          alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
@@ -523,7 +523,7 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{  Vite::asset('resources/assets/img/demo/avatar/8.png') }}"
+                                    <img class="avatar lg" src="{{  Vite::image('demo/avatar/8.png') }}"
                                          alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
@@ -586,27 +586,27 @@
                                     </div>
                                     <div class="thumbnails row" style="max-height: 100px;">
                                         <div class="item active col">
-                                            <img src="{{  Vite::asset('resources/assets/img/demo/article/1.png') }}"
+                                            <img src="{{  Vite::image('demo/article/1.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income01.jpg"
                                                  alt="Image 1">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{  Vite::asset('resources/assets/img/demo/article/2.png') }}"
+                                            <img src="{{  Vite::image('demo/article/2.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income02.jpg"
                                                  alt="Image 2">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{  Vite::asset('resources/assets/img/demo/article/3.png') }}"
+                                            <img src="{{  Vite::image('demo/article/3.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income03.jpg"
                                                  alt="Image 3">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{  Vite::asset('resources/assets/img/demo/article/4.png') }}"
+                                            <img src="{{  Vite::image('demo/article/4.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income05.jpg"
                                                  alt="Image 4">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{  Vite::asset('resources/assets/img/demo/article/5.png') }}"
+                                            <img src="{{  Vite::image('demo/article/5.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/09/is-edu-necessary01.jpg"
                                                  alt="Image 5">
                                         </div>
