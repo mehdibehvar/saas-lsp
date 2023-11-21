@@ -114,11 +114,11 @@
     </div>
 </form>
 
-@section("footer")
+{{-- @section("footer")
     <script type="module">
         $('.select-js-category').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
         });
     </script>
-@endsection
+@endsection --}}

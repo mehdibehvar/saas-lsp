@@ -15,14 +15,13 @@
     </div>
 @endsection
 @section('footer')
-    {{-- @include('Script::quill-editor-multiple') --}}
     @include('Script::date-picker')
-    <script type="module">
+    {{-- <script type="module">
 
         $('.select-js-add-voice').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100 sm'
         });
-    </script>
+    </script> --}}
     @include("Script::vue-template")
 @endsection

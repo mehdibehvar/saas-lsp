@@ -30,7 +30,7 @@
                         @foreach($question->answers as $answer)
                             <div data-content="{{ $answer->answer }}" data-star="{{ PERSIAN_NUMBER(rand(1,30)) }}"
                                  data-comment="{{ PERSIAN_NUMBER(rand(1,30)) }}">
-                                <img src="{{ Vite::asset('resources/assets/img/demo/avatar').'/'.rand(1,22).'.png' }}"
+                                <img src="{{ Vite::image('demo/avatar').'/'.rand(1,22).'.png' }}"
                                      alt="{{ $answer->user->display_name }}" class="avatar">
                                 <div class="info">
                                     <span class="subtitle">

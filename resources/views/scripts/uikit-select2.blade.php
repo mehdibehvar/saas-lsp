@@ -152,8 +152,8 @@
                     ?>
             {
                 id: {{ $i+1 }},
-                selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                result: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::image('demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                result: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::image('demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
                 text: '{{ $full_name }}'
             },
             @endfor
@@ -182,8 +182,8 @@
                     ?>
             {
                 id: {{ $i+1 }},
-                selection: '<span class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span>',
-                result: '<span class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr select2-custom-option"><i class="si-email-r icon-fix"></i>{{ $email }}</span><span class="t-subtitle ltr select2-custom-option"><i class="si-smartphone-r icon-fix"></i>{{ $mobile }}</span>',
+                selection: '<span class="select2-custom-option"> <img class="avatar" src="{{ Vite::image('demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span>',
+                result: '<span class="select2-custom-option"> <img class="avatar" src="{{ Vite::image('demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr select2-custom-option"><i class="si-email-r icon-fix"></i>{{ $email }}</span><span class="t-subtitle ltr select2-custom-option"><i class="si-smartphone-r icon-fix"></i>{{ $mobile }}</span>',
                 text: '{{ $full_name.' - '.$mobile.' - '.$email }}'
             },
             @endfor
