@@ -15,12 +15,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    {{-- <script type="module">
-
-        $('.select-js-add-voice').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100 sm'
-        });
-    </script> --}}
     @include("Script::vue-template")
 @endsection
