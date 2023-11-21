@@ -67,7 +67,7 @@ class ProductController extends Controller
                 'items as chapters_count' => function ($query) {
                     $query->where('type', ProductItemType::Chapter);
                 },
-                'items as published_chapters_count' => function($query) {
+                'items as published_chapters_count' => function ($query) {
                     $query->where('type', ProductItemType::Chapter)
                         ->whereNotNull('published_at');
                 },
@@ -490,7 +490,7 @@ class ProductController extends Controller
         $seo = $product->seo;
         $meta['slogan'] = strip_tags($request->get('slogan'));
         $meta['short_description'] = $request->get('short_description');
-        $meta['demo_video_urls'] = explode("\r\n", $request->get('demo_video_urls'));
+        $meta['demo_video_urls'] = array_filter(explode("\r\n", $request->get('demo_video_urls')), 'is_valid_url');
 
         $seo['title'] = $request->get('seo_title');
         $seo['description'] = $request->get('seo_description');
