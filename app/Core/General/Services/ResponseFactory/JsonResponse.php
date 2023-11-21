@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class JsonResponse
 {
-    public static function json(string $msg, int $status, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function json(string $msg, int $status, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         if ($data instanceof ResourceCollection) {
             $additional = array_merge($data->additional,[
@@ -29,47 +29,47 @@ class JsonResponse
         );
     }
 
-    public static function successfullyCreated(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function successfullyCreated(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_CREATED, $data);
     }
 
-    public static function success(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function success(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_OK, $data);
     }
 
-    public static function forbidden(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function forbidden(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_FORBIDDEN, $data);
     }
 
-    public static function notFound(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function notFound(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_NOT_FOUND, $data);
     }
 
-    public static function unprocessableEntity(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function unprocessableEntity(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_UNPROCESSABLE_ENTITY, $data);
     }
 
-    public static function badRequest(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function badRequest(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_BAD_REQUEST, $data);
     }
 
-    public static function notImplemented(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function notImplemented(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_NOT_IMPLEMENTED, $data);
     }
 
-    public static function serviceUnavailable(string $msg, array|Collection|ResourceCollection|JsonResource $data = [], array $headers = []): HttpJsonResponse|ResourceCollection
+    public static function serviceUnavailable(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_SERVICE_UNAVAILABLE, $data);
     }
 
-    public static function error(string $msg, array $data = [], array|Collection|ResourceCollection|JsonResource $headers = []): HttpJsonResponse|ResourceCollection
+    public static function error(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_INTERNAL_SERVER_ERROR, $data);
     }
