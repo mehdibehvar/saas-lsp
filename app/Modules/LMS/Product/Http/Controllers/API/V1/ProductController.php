@@ -14,6 +14,7 @@ use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
@@ -510,5 +511,10 @@ class ProductController extends Controller
         $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
         return JsonResponse::success('', $paginator->toArray());
+    }
+
+    public function types(Request $request)
+    {
+        return JsonResponse::success('', ProductType::casesWithName());
     }
 }

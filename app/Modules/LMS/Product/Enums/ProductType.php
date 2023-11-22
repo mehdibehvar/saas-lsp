@@ -2,11 +2,12 @@
 
 namespace App\Modules\LMS\Product\Enums;
 
+use App\Core\General\Contracts\EnumCasesWithName;
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
 enum ProductType: int
 {
-    use EnumHasPersianListTrait;
+    use EnumHasPersianListTrait, EnumCasesWithName;
 
     case OnlineCourse = 10;
     case OnlineWebinar = 20;
@@ -32,4 +33,5 @@ enum ProductType: int
             self::DigitalProduct => 'محصول دیجیتال - کتاب',
         };
     }
+
 }
