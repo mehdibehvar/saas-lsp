@@ -14,7 +14,7 @@ class TopicListDto implements RichCollectorDTOs
     private ?bool $mine;
     private ?array $filter;
     private ?int $per_page;
-
+    private array $with = [];
     public static function fromRequest(array $data): self
     {
         $self = new self();
@@ -27,48 +27,65 @@ class TopicListDto implements RichCollectorDTOs
         $self->mine = $data['mine'] ?? null;
         $self->filter = json_decode($data['filter'] ?? '', true) ?? [];
         $self->per_page = $data['per_page'] ?? null;
+        $self->with = json_decode($data['with'] ?? '', true) ?? [];
 
         return $self;
     }
 
-    public function setS(string $s): void
+    public function setS(string $s): self
     {
         $this->s = $s;
+
+        return $this;
     }
 
-    public function setEntityType(string $entityType): void
+    public function setEntityType(string $entityType): self
     {
         $this->entityType = $entityType;
+
+        return $this;
     }
 
-    public function setEntityId(int $entityId): void
+    public function setEntityId(int $entityId): self
     {
         $this->entityId = $entityId;
+
+        return $this;
     }
 
-    public function setUserId(int $userId): void
+    public function setUserId(int $userId): self
     {
         $this->userId = $userId;
+
+        return $this;
     }
 
-    public function setStatus(string $status): void
+    public function setStatus(string $status): self
     {
         $this->status = $status;
+
+        return $this;
     }
 
-    public function setMine(bool $mine): void
+    public function setMine(bool $mine): self
     {
         $this->mine = $mine;
+
+        return $this;
     }
 
-    public function setFilter(array $filter): void
+    public function setFilter(array $filter): self
     {
         $this->filter = $filter;
+
+        return $this;
     }
 
-    public function setPerPage(int $per_page): void
+    public function setPerPage(int $per_page): self
     {
         $this->per_page = $per_page;
+
+        return $this;
     }
 
     public function getS(): ?string
@@ -109,5 +126,17 @@ class TopicListDto implements RichCollectorDTOs
     public function getPerPage(): ?int
     {
         return $this->per_page;
+    }
+
+    public function getWith(): array
+    {
+        return $this->with;
+    }
+
+    public function setWith(array $with): self
+    {
+        $this->with = $with;
+
+        return $this;
     }
 }

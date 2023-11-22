@@ -32,6 +32,7 @@ class TopicRichCollector extends RichCollector
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
+            ->with($data->getWith())
             ->search($data->getS())
             ->entityItem($data->getEntityType(), $data->getEntityId())
             ->creator(($data->getUserId() ? User::find($data->getUserId()) : null))
