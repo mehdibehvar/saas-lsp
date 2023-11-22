@@ -14,8 +14,10 @@ use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Http\Filters\ProductTypeFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ChapterWithUserDataResource;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
@@ -510,5 +512,22 @@ class ProductController extends Controller
         $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
         return JsonResponse::success('', $paginator->toArray());
+    }
+
+    public function types(Request $request)
+    {
+        if(!$request->has('on_sale') || !$request->get('on_sale')){
+            return JsonResponse::success('', ProductType::casesWithName());
+        }
+
+        $types = Product::query()
+            ->select('type', \DB::raw('COUNT(*) as count'))
+            ->where('is_on_sale', 1)
+            ->groupBy('type')
+            ->get()
+            ->pluck('type')
+            ->toArray();
+
+        return JsonResponse::success('', ProductType::casesWithName($types));
     }
 }
