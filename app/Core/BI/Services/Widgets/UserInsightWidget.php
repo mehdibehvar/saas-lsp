@@ -7,7 +7,6 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
 use App\Core\Comment\Entities\Comment;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
 
@@ -21,17 +20,16 @@ class UserInsightWidget extends BaseWidget
 
     public function card(): Card
     {
-        $user = UserService::user();
         $enrollmentCount = Enrollment::query()
-            ->where('user_id', '=', $user->id)
+            ->where('user_id', '=', $this->user->id)
             ->count();
         $topicCount = Topic::query()
-            ->where('creator_id', '=', $user->id)
+            ->where('creator_id', '=', $this->user->id)
             ->count();
         $commentCount = Comment::query()
-            ->where('author_id', '=', $user->id)
+            ->where('author_id', '=', $this->user->id)
             ->count();
-        $joinedDayCount = now()->diffInDays($user->created_at);
+        $joinedDayCount = now()->diffInDays($this->user->created_at);
 
         return (new Card())
             ->addCard(

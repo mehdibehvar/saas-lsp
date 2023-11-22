@@ -4,11 +4,14 @@ namespace App\Core\BI\Services\Types;
 
 use App\Core\BI\Services\Contracts\WidgetFilterable;
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use Illuminate\Support\Arr;
 
 class Structure extends BaseType
 {
+    private array $extra = [];
+
     public function __construct(private BaseWidget $widget)
     {
     }
@@ -22,6 +25,22 @@ class Structure extends BaseType
         }
 
         $this->options = compact('type', 'method', 'title', 'load');
+
+        return $this;
+    }
+
+    public function addButton(string $url, ColorEnum $color, string $title = null): self
+    {
+        $color = $color->toCssName();
+
+        $this->extra['button'] = compact('url', 'color', 'title');
+
+        return $this;
+    }
+
+    public function addTitle(string $title): self
+    {
+        $this->extra['title'] = $title;
 
         return $this;
     }
@@ -60,5 +79,10 @@ class Structure extends BaseType
     public function methodExistInStructure(string $method): mixed
     {
         return Arr::first($this->options, fn ($item) => $item['method'] === $method);
+    }
+
+    public function getExtra(): array
+    {
+        return $this->extra;
     }
 }

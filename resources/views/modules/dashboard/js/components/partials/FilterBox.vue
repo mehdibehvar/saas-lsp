@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import { initPd } from '../../../../../assets/js/configs/jalali-pd'
+import { initPd } from '../../../../../../assets/js/configs/jalali-pd.js'
 
 export default {
   name: 'FilterBox',

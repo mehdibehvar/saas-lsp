@@ -7,40 +7,53 @@
              :color="'#1a77f3'"/>
 
   <template v-if="result">
-    <section data-jsc="tabs" v-if="hasTab">
-      <div class="header p-0 card-info sticky-header overflow-inherit">
-        <div class="tab item" v-for="(tab, index) in result" :class="[index === 0 ? 'active' : '']"
-             @click="loadMethodData(index, tab)">
-          <span class="title">{{ tab.title }}</span>
+    <section data-jsc="tabs" v-if="result.has_tab">
+      <div class="header p-0 card-info sticky-header overflow-inherit justify-content-between">
+        <div>
+          <div class="tab item" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']"
+               @click="loadMethodData(index, tab)">
+            <span class="title">{{ tab.title }}</span>
+          </div>
         </div>
-        <div class="tab ps-2 d-none d-md-flex" v-if="tabTitle">
-          <span class="title text-secondary-50 fw-400 fa-number">{{ tabTitle }}</span>
+        <div class="mx-2 d-flex align-items-baseline">
+          <div v-if="result.title">
+            <span class="title text-secondary-50 fw-400 fa-number">{{ result.title }}</span>
+          </div>
+          <div v-if="result.button">
+            <a :href="result.button.url" :class="'btn-'+result.button.color" class="sm px-4">
+              {{ result.button.title }}
+            </a>
+          </div>
+          <FilterBox v-if="result.has_filter" @filters="filters"></FilterBox>
         </div>
-        <FilterBox v-if="hasFilter" @filters="filters"></FilterBox>
       </div>
-      <div class="tab-content" v-for="(tab, index) in result" :class="[index === 0 ? 'active' : '']">
-        <component :is="tab.type" :data="tab.data"></component>
+      <div class="tab-content" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']">
+        <component :is="tab.type" :data="tab.data" :index="index" @update-data="updateData"></component>
       </div>
     </section>
-    <component v-else :is="result.type" :data="result.data"></component>
+    <component v-else :is="options.type" :data="options.data"></component>
   </template>
 
 </template>
 
 <script>
+import Filter from "./components/Filter.vue";
+import Text from "./components/Text.vue";
 import Course from "./components/Course.vue";
 import List from "./components/List.vue";
 import Table from "./components/Table.vue";
 import Chart from "./components/Chart.vue";
 import Card from "./components/Card.vue";
 import Banner from "./components/Banner.vue";
-import FilterBox from "./components/FilterBox.vue";
+import FilterBox from "./components/partials/FilterBox.vue";
 import Loading from "vue-loading-overlay";
 
 export default {
   name: 'WidgetManager',
   components: {
     'v-loading': Loading,
+    Filter,
+    Text,
     Course,
     Chart,
     Table,
@@ -54,16 +67,16 @@ export default {
   },
   data: function () {
     return {
-      hasTab: false,
-      hasFilter: false,
-      tabTitle: null,
       result: null,
+      options: null,
       isLoading: true
     };
   },
   async mounted() {
-    let result = await this.getData(this.url)
-    this.render(result)
+    let result = await this.callAjax(this.url)
+    if (result) {
+      this.render(result)
+    }
   },
   updated() {
     $('.fa-number').each(function (index, elm) {
@@ -71,40 +84,56 @@ export default {
     });
   },
   methods: {
-    async getData(url) {
-      const response = await axios.get(url)
-      if (response.status === 200) {
-        return response.data.data;
-      }
-    },
-    render(result) {
-      this.hasTab = result.has_tab;
-      this.hasFilter = result.has_filter;
-      this.tabTitle = result.title;
-      if (this.hasTab) {
-        this.result = result.tabs;
+    async callAjax(url) {
+      const searchParams = new URLSearchParams(window.location.search).toString();
+      if (url.includes('?')) {
+        url = url + '&' + searchParams
       } else {
-        this.result = result;
+        url = url + '?' + searchParams
       }
-      this.isLoading = false;
+      return await axios.get(url)
+          .then(response => {
+            this.isLoading = false;
+            if (response.status === 200) {
+              return response.data.data
+            }
+          })
+          .catch(error => {
+            this.isLoading = false;
+          })
+    },
+    render(result, index) {
+      this.result = result;
+      if (result.has_tab) {
+        if (index === undefined) {
+          this.options = result.tabs;
+        } else {
+          this.options.splice(index, 1, ...result.tabs)
+        }
+      } else {
+        this.options = result;
+      }
     },
     async loadMethodData(index, tab) {
       if (tab.load) {
         return;
       }
-      let result = await this.getData(this.url + '/' + tab.method)
-      this.result.splice(index, 1, ...result.tabs)
+      await this.updateData(this.url + '/' + tab.method, index)
     },
     async filters(filters) {
-      let methodsLoaded = this.result.filter(d => d.load === true).map(function (el, idx) {
+      let methodsLoaded = this.options.filter(d => d.load === true).map(function (el, idx) {
         return 'methods_loaded[' + idx + ']=' + el.method;
       }).join('&')
 
       let queryParam = Object.keys(filters).map(key => key + '=' + filters[key]).join('&')
       let url = this.url + '?' + queryParam + '&' + methodsLoaded
 
-      let result = await this.getData(url)
+      let result = await this.callAjax(url)
       this.render(result)
+    },
+    async updateData(url, index) {
+      let result = await this.callAjax(url)
+      this.render(result, index)
     }
   },
 }

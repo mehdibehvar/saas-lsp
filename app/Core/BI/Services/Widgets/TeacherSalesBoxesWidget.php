@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Core\BI\Services\Widgets;
+
+use App\Core\BI\Services\Enums\ColorEnum;
+use App\Core\BI\Services\Types\Card;
+use App\Core\BI\Services\Types\Structure;
+use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\LMS\Product\Entities\Product;
+
+class TeacherSalesBoxesWidget extends BaseWidget
+{
+    public function structure(): Structure
+    {
+        return (new Structure($this))
+            ->make('card', 'card');
+    }
+
+    public function card(): Card
+    {
+        $productIds = $this->getProductIds($this->request->course);
+
+        [$accountDocumentCount, $accountProductCount] = $this->getAccountDocumentCount($productIds);
+
+        $saleTotal = $this->getSaleTotal($productIds);
+
+        return (new Card())
+            ->addCard(
+                "$accountDocumentCount سند فروش",
+                [
+                    "برای $accountProductCount دوره"
+                ],
+                ColorEnum::Primary,
+                'si-dollar-circle-r'
+            )
+            ->addCard(
+                nice_price($saleTotal)." فروش",
+                [
+                    '- تومان پرداخت شده'
+                ],
+                ColorEnum::Success,
+                'si-comments-2-r',
+            )
+            ->addCard(
+                '- انصرافی',
+                [
+                    '(نرخ -)'
+                ],
+                ColorEnum::Warning,
+                'si-alert-octagon-r',
+            )
+            ->addCard(
+                '- تومان درآمد کنونی',
+                [
+                    '- تومان قابل برداشت'
+                ],
+                ColorEnum::Danger,
+                'si-user-arrow-bottom-r'
+            );
+    }
+
+    private function getProductIds(int $courseId = null): array
+    {
+        $query = Product::query()
+            ->where(fn ($query) => $query
+                ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
+                ->orWhereJsonContains('teachers', ['id' => $this->user->id])
+            );
+
+        if ($courseId) {
+            $query->where('id', $courseId);
+        }
+
+        return $query->get(['id'])
+            ->pluck('id')
+            ->toArray();
+    }
+
+    private function getAccountDocumentCount(array $productIds): array
+    {
+        $accountDocument = AccountingDocument::query()
+            ->selectRaw('COUNT(id) as value, entity_id')
+            ->where('entity_type', 'lms_products')
+            ->whereIn('entity_id', $productIds)
+            ->groupBy(['entity_id', 'entity_type'])
+            ->get();
+
+        return [$accountDocument->pluck('value')->sum(), $accountDocument->count()];
+    }
+
+    private function getSaleTotal(array $productIds): int
+    {
+        return AccountingDocument::query()
+            ->where('entity_type', 'lms_products')
+            ->whereIn('entity_id', $productIds)
+            ->sum('sum_amount');
+    }
+}

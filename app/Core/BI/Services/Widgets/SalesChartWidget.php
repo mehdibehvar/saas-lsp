@@ -19,9 +19,15 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
 {
     public function structure(): Structure
     {
+        $userSum = $this->users->sum();
+        $studentSum = $this->students->sum();
+        $saleSum = $this->sales->sum();
+        $title = "$userSum کاربر، $studentSum دانشجو، ".nice_price($saleSum);
+
         return (new Structure($this))
             ->make('chart', 'chart', 'فروش کلی')
-            ->make('table', 'table', 'جزئیات');
+            ->make('table', 'table', 'جزئیات')
+            ->addTitle($title);
     }
 
     public function init()
@@ -33,11 +39,6 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
         $this->users = $periodicWidgetMaker->makeData($this->getGroupedData(User::query(), 'COUNT(id)'));
         $this->students = $periodicWidgetMaker->makeData($this->getGroupedData(Enrollment::query(), 'COUNT(id)'));
         $this->sales = $periodicWidgetMaker->makeData($this->getGroupedData(AccountingDocument::query(), 'SUM(sum_amount)'));
-
-        $userSum = $this->users->sum();
-        $studentSum = $this->students->sum();
-        $saleSum = $this->sales->sum();
-        $this->titleTab = "$userSum کاربر، $studentSum دانشجو، ".nice_price($saleSum);
     }
 
     public function chart(): Chart

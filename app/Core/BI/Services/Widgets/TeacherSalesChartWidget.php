@@ -2,12 +2,14 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\PeriodicWidgetMaker;
 use App\Core\BI\Services\Types\Chart;
 use App\Core\BI\Services\Types\Structure;
+use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
@@ -16,17 +18,23 @@ use Illuminate\Support\Collection;
 
 class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
 {
-    public function __construct(Widget $widget, Request $request, int $userId)
+    public function __construct(Dashboard $dashboard, Widget $widget, Request $request, User $user)
     {
-        $this->widget = $widget;
         $this->request = $request->merge(['period' => 'month']);
-        parent::__construct($widget, $request, $userId);
+        parent::__construct($dashboard, $widget, $request, $user);
     }
 
     public function structure(): Structure
     {
+        $dashboard = Dashboard::query()->where('slug', 'teacher-sale')->first();
+
         return (new Structure($this))
-            ->make('chart', 'chart', 'فروش کلی');
+            ->make('chart', 'chart', 'فروش کلی')
+            ->addButton(
+                route('dashboard.screen', compact('dashboard')),
+                ColorEnum::Primary,
+                'جزئیات فروش'
+            );
     }
 
     public function init()
@@ -36,8 +44,8 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
         $this->labels = $periodicWidgetMaker->makeLabels($this->getDisplayFormat());
 
         $productIds = Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->userId])
-            ->orWhereJsonContains('teachers', ['id' => $this->userId])
+            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
+            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
             ->get(['id'])->pluck('id')->toArray();
 
         $this->sales = $periodicWidgetMaker->makeData($this->getSaleData($productIds));

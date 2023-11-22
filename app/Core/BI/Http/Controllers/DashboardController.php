@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Http\Controllers;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\BI\Services\WidgetService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -26,12 +27,14 @@ class DashboardController extends Controller
                 ->userHaveAccess($user)
                 ->where('slug', '=', $pinedDashboard)
                 ->where('is_active', '=', true)
+                ->where('show_in_menu', true)
                 ->first();
         }
         if (! isset($defaultDashboard) || ! $defaultDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
                 ->where('is_active', '=', true)
+                ->where('show_in_menu', true)
                 ->orderBy('order')
                 ->first();
         }
@@ -50,16 +53,31 @@ class DashboardController extends Controller
 
     public function screen(Dashboard $dashboard)
     {
+        $user = UserService::user();
+        $userIsManager = has_min_access(RoleLevel::Manager, 'dashboard', $user);
+        $currentDashboard = $dashboard;
+        $dashboards = collect([$dashboard]);
+
+        if ($dashboard->show_in_menu) {
+            $dashboards = Dashboard::query()
+                ->userHaveAccess($user)
+                ->where('is_active', '=', true)
+                ->where('show_in_menu', true)
+                ->orderBy('order')
+                ->get();
+        }
+
         $widgets = WidgetService::checkRequiredModules($dashboard)->pluck('slug');
+
         return WebResponse::view(
             'modules.dashboard.screen',
-            compact('dashboard', 'widgets')
+            compact('currentDashboard', 'widgets', 'userIsManager', 'dashboards')
         );
     }
 
-    public function widget(Widget $widget, ?string $method = null)
+    public function widget(Dashboard $dashboard, Widget $widget, ?string $method = null)
     {
-        $data = (new WidgetService())->widgetRender($widget, $method);
+        $data = (new WidgetService())->widgetRender($dashboard, $widget, $method);
 
         return JsonResponse::success('success', $data);
     }

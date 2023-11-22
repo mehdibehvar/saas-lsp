@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Core\BI\Services\Widgets;
+
+use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Types\Listing;
+use App\Core\BI\Services\Types\Structure;
+use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\LMS\Product\Entities\Product;
+use Carbon\Carbon;
+
+class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
+{
+    public function structure(): Structure
+    {
+        return (new Structure($this))
+            ->make('list', 'list', 'جزئیات فروش مدرس');
+    }
+
+    public function list(): Listing
+    {
+        $productIds = $this->getProductIds($this->request->course);
+
+        $search = $this->request->search;
+
+        $accounting = AccountingDocument::query()
+            ->select(['id', 'sum_amount', 'entity_type', 'entity_id', 'user_id'])
+            ->where('entity_type', 'lms_products')
+            ->whereIn('entity_id', $productIds)
+            ->with('entity:id,title,meta', 'user:id,real_name,display_name')
+            ->whereHas('user', fn ($query) => $query
+                ->when($search, fn ($query) => $query
+                    ->where('real_name', 'like', "%{$search}%")
+                    ->orWhere('display_name', 'like', "%{$search}%")
+                ))
+            ->orderByDesc('id')
+            ->simplePaginate(10);
+
+        $list = (new Listing());
+
+        foreach ($accounting as $account) {
+            $list->makeRow(
+                $list->makeImageColumn($account->entity->icon_multi_color, $account->entity->title_short),
+                $list->makeTitleSubtitleColumn($account->user->real_name ?? $account->user->display_name, $account->entity->title_short),
+                $list->makeTextColumn(nice_price($account->sum_amount)),
+                $list->makeTitleSubtitleColumn(nice_date($account->created_at), Carbon::parse($account->created_at)->format('H:i')),
+            );
+        }
+
+        $url = route('dashboard.widget', [
+            'dashboard' => $this->dashboard, 'widget' => $this->widget, 'method' => 'list',
+        ]);
+
+        $list->paginate($accounting, $url);
+
+        return $list;
+    }
+
+    private function getProductIds(int $courseId = null): array
+    {
+        $query = Product::query()
+            ->where(fn ($query) => $query
+                ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
+                ->orWhereJsonContains('teachers', ['id' => $this->user->id])
+            );
+
+        if ($courseId) {
+            $query->where('id', $courseId);
+        }
+
+        return $query->get(['id'])
+            ->pluck('id')
+            ->toArray();
+    }
+}

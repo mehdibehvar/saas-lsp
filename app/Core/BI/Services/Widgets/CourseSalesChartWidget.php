@@ -21,9 +21,14 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
 {
     public function structure(): Structure
     {
+        $studentSum = $this->data->sum('student');
+        $saleSum = $this->data->sum('sale');
+        $title = "$studentSum دانشجو، ".nice_price($saleSum);
+
         return (new Structure($this))
             ->make('chart', 'chart', 'فروش دوره‌ها')
-            ->make('table', 'table', 'جزئیات', false);
+            ->make('table', 'table', 'جزئیات', false)
+            ->addTitle($title);
     }
 
     public function init()
@@ -32,10 +37,6 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         $saleCollection = $this->getSaleData();
 
         $this->data = $this->makeLabelData($saleCollection, $studentCollection);
-
-        $studentSum = $this->data->sum('student');
-        $saleSum = $this->data->sum('sale');
-        $this->titleTab = "$studentSum دانشجو، ".nice_price($saleSum);
     }
 
     public function chart(): Chart
@@ -74,7 +75,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
 
             $collect[] = TableActionEnum::Ajax->ajaxColumn(
                 'si-chart-column',
-                route('dashboard.widget', ['widget' => $this->widget, 'method' => 'detail', 'id' => $item['id']])
+                route('dashboard.widget', ['dashboard' => $this->dashboard, 'widget' => $this->widget, 'method' => 'detail', 'id' => $item['id']])
             );
 
             $collection[] = $collect;
