@@ -546,6 +546,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $avatar;
     }*/
 
+    public function getFullNameAttribute(): ?string
+    {
+        return $this->display_name ?? $this->real_name;
+    }
+
     public function getAvatarUrlAttribute()
     {
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);

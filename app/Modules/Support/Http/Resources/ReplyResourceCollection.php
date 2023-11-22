@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Http\Resources;
 
+use App\Core\User\Http\Resources\UserBaseResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ReplyResourceCollection extends JsonResource
@@ -27,7 +28,7 @@ class ReplyResourceCollection extends JsonResource
             'deleted_at' => $this->deleted_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'replier' => $reply['replier'] ?? null,
+            'replier' => isset($reply['replier']) ? new UserBaseResourceCollection($this->replier) : null,
         ];
     }
 }
