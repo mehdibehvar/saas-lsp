@@ -80,7 +80,8 @@ class Handler extends ExceptionHandler
                 sprintf(
                     config('app.default_message_error', '%s'),
                     Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
-                )
+                ),
+                (config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []),
             );
         }
 

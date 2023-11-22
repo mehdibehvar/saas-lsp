@@ -6,11 +6,17 @@ use Illuminate\Support\Str;
 
 trait EnumCasesWithName
 {
-    public static function casesWithName(): array
+    public static function casesWithName(array $cases = []): array
     {
         $casesWithName = [];
-        foreach (self::cases() as $case){
-            $casesWithName[Str::snake($case->name)] = $case->value;
+        if (empty($cases)) {
+            foreach (self::cases() as $case) {
+                $casesWithName[Str::snake($case->name)] = $case->value;
+            }
+        }else{
+            foreach ($cases as $case) {
+                $casesWithName[Str::snake($case->name)] = $case->value;
+            }
         }
 
         return $casesWithName;
