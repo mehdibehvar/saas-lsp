@@ -48,6 +48,7 @@ class CampaignController
             $validator->get('slug'),
             $validator->get('title'),
             $validator->get('landing_url'),
+            $validator->get('description'),
             Carbon::parse($validator->get('starts_at')),
             Carbon::parse($validator->get('ends_at')),
         );
