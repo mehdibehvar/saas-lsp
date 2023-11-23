@@ -11,10 +11,11 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
-use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use App\Modules\SalesFlow\Cart\Validators\CartValidator;
 use Illuminate\Http\Request;
@@ -65,6 +66,15 @@ class CartController extends Controller
                 'data' => $request->get('additive')
             ]);
         }
+
+        if ($request->filled('coupon')) {
+            try {
+                (new CouponApplier($cart, $request->get('coupon'), UserService::user()))->apply();
+            }catch (CouponApplierException $e) {
+                return JsonResponse::unprocessableEntity($e->getMessage());
+            }
+        }
+
         event(new AddedItemToCart($cart, $cartItem, $user));
 
         return JsonResponse::success(

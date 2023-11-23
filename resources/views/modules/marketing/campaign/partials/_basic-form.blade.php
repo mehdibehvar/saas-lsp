@@ -41,6 +41,10 @@
         </div>
 
         <div class="col-12">
+            <textarea name="description" placeholder="توضیحات" rows="3">{{ $campaign->description ?? '' }}</textarea>
+        </div>
+
+        <div class="col-12">
             <div class="row align-items-center">
                 <div class="col-sm-8">
                     <label>

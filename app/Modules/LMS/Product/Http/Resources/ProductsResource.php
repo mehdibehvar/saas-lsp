@@ -17,7 +17,7 @@ class ProductsResource extends JsonResource
         $campaignData = [];
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
-            $campaignData = Campaign::getEntityCampaignData(
+            $campaignData = Campaign::getPrimaryCampaign(
                 $this->resource->getTable(),
                 $this->resource->id
             );
