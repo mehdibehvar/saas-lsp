@@ -2,12 +2,34 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @property-read Product $resource
+ */
 class ProductsResource extends JsonResource
 {
     public function toArray($request)
     {
+        $campaignData = [];
+        $finalPrice = $this->resource->price;
+        if ($request->routeIs('api.lms.product.find')) {
+            $campaignData = Campaign::getEntityCampaignData(
+                $this->resource->getTable(),
+                $this->resource->id
+            );
+            if (!empty($campaignData)) {
+                $finalPrice = CouponUtility::applyCouponOnPrice(
+                    $this->resource->price,
+                    $campaignData['coupon_type'],
+                    $campaignData['coupon_value'],
+                );
+            }
+        }
+
         return [
             'id' => $this->id,
             'type' => $this->type,
@@ -31,6 +53,7 @@ class ProductsResource extends JsonResource
             'estimated_time' => $this->estimated_time,
             'faculty' => $this->faculty,
             'price' => $this->price,
+            'final_price' => $finalPrice,
             'max_discount_percent' => $this->max_discount_percent,
             'status' => $this->status,
             'is_on_sale' => $this->is_on_sale,
@@ -56,11 +79,12 @@ class ProductsResource extends JsonResource
             'terms' => $this->terms,
             'screen_url' => $this->screen_url,
             'chapters_url' => $this->chapters_url,
-            'color' => $this->color ,
+            'color' => $this->color,
             'icon_multi_color' => $this->icon_multi_color,
             'icon_single_color' => $this->icon_single_color,
             'main_teacher' => $this->main_teacher ?? [],
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
+            'campaign_data' => $campaignData,
         ];
     }
 
