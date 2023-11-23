@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read integer $id
  * @property string $title
  * @property string $slug
+ * @property string $description
  * @property string $landing_url
  * @property boolean $is_active
  *
@@ -45,7 +46,7 @@ class Campaign extends Model
         'ends_at',
     ];
 
-    public static function getEntityCampaignData(string $entityType, int $entityId): array
+    public static function getPrimaryCampaign(?string $entityType = null, ?int $entityId = null): array
     {
         $couponTable = (new Coupon)->getTable();
         $campaignTable = (new self)->getTable();
@@ -56,6 +57,8 @@ class Campaign extends Model
                 "$campaignTable.id",
                 "$campaignTable.title",
                 "$campaignTable.slug",
+                "$campaignTable.landing_url",
+                "$campaignTable.description",
                 "$campaignTable.starts_at",
                 "$campaignTable.ends_at",
                 "$couponTable.id as coupon_id",
@@ -68,8 +71,15 @@ class Campaign extends Model
                     ->where("$couponTable.owner_type", '=', $campaignTable)
                     ->where("$couponTable.available_count", '>', 0)
                     ->where(function ($query) use ($couponTable, $entityType, $entityId) {
-                        $query->whereNull("$couponTable.applicable_entities")
-                            ->orWhereJsonContains("$couponTable.applicable_entities->$entityType", (string) $entityId);
+                        $query
+                            ->whereNull("$couponTable.applicable_entities")
+                            ->orWhereJsonLength("$couponTable.applicable_entities", 0)
+                            ->when(
+                                !is_null($entityType) && !is_null($entityId),
+                                function ($query) use ($couponTable, $entityType, $entityId) {
+                                    $query->orWhereJsonContains("$couponTable.applicable_entities->$entityType", (string)$entityId);
+                                }
+                            );
                     });
             })
             ->where("$campaignTable.is_active", '=', true)
@@ -84,10 +94,11 @@ class Campaign extends Model
     {
         $this->title = $campaignData->title;
         $this->slug = $campaignData->slug;
+        $this->description = $campaignData->description;
         $this->landing_url = $campaignData->landingUrl;
         $this->is_active = $campaignData->isActive();
-        $this->starts_at = $campaignData->startsAt;
-        $this->ends_at = $campaignData->endsAt;
+        $this->starts_at = $campaignData->startsAt->startOfDay();
+        $this->ends_at = $campaignData->endsAt->endOfDay();
 
         return $this;
     }

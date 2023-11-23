@@ -12,6 +12,7 @@ class CampaignData
         public string $slug,
         public string $title,
         public string $landingUrl,
+        public string $description,
         public Carbon $startsAt,
         public Carbon $endsAt,
     )
