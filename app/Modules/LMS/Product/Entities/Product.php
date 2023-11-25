@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -73,7 +74,7 @@ use function PHPUnit\Framework\isEmpty;
  */
 class Product extends Model
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, SoftDeletes;
 
     public $table = 'lms_products';
     public $perPage = 100;
