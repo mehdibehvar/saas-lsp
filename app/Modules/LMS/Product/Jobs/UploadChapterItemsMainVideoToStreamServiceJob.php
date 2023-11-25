@@ -53,7 +53,7 @@ class UploadChapterItemsMainVideoToStreamServiceJob implements ShouldQueue
                 foreach ($attachments as $attachment) {
                     $this->createVideoInStreamService($attachment);
                 }
-            }, 'core_entity_has_attachment.attachment_id');
+            }, 'attachment_id');
 
         return true;
     }
