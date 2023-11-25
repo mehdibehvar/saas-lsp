@@ -26,33 +26,33 @@
 @endsection
 
 @section('footer')
-{{--    <div class="sticky-action">--}}
-{{--        <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>--}}
-{{--        <div class="action-content card">--}}
-{{--            <div class="card-info">--}}
-{{--                <div class="tab active">--}}
-{{--                    <span class="title">فیلتر کردن نمودارها</span>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--            <div>--}}
-{{--                <div class="d-flex flex-column gap-1">--}}
-{{--                    <div class="input-group sm">--}}
-{{--                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">--}}
-{{--                            <input type="radio" name="order" value="day" checked> روزانه--}}
-{{--                        </label>--}}
-{{--                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">--}}
-{{--                            <input type="radio" name="order" value="day"> ماهانه--}}
-{{--                        </label>--}}
-{{--                    </div>--}}
-{{--                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">--}}
-{{--                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">--}}
-{{--                    <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-    @include('Script::date-picker')
+   <div class="sticky-action d-none">
+        <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>
+        <div class="action-content card">
+            <div class="card-info">
+                <div class="tab active">
+                    <span class="title">فیلتر کردن نمودارها</span>
+                </div>
+            </div>
+            <div>
+                <div class="d-flex flex-column gap-1">
+                    <div class="input-group sm">
+                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                            <input type="radio" name="order" value="day" checked> روزانه
+                        </label>
+                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+                            <input type="radio" name="order" value="day"> ماهانه
+                        </label>
+                    </div>
+                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
+                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
+                    <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
     @include('Script::swiper')
     @include("Script::vue-template")
-
+    @include('Script::date-picker')
 @endsection
