@@ -19,7 +19,8 @@ Route::prefix('dashboard')
             ->can('pin', 'dashboard')
             ->name('dashboard.pin');
 
-        Route::get('widget/{widget:slug}/data/{method?}', [DashboardController::class, 'widget'])
+        Route::get('{dashboard:slug}/{widget:slug}/data/{method?}', [DashboardController::class, 'widget'])
+            ->can('widget', 'dashboard')
             ->name('dashboard.widget');
     });
 

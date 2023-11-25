@@ -1,22 +1,41 @@
 <template>
-  <div class="list-row" v-for="(items, index) in data">
-    <div class="content">
-      <template v-for="(item,index) in items">
-        <img class="avatar lg" v-if="item.type === 'image'" :src="item.src" :alt="item.alt">
+  <div>
+    <div class="list-row" v-for="(items, index) in data.list" :key="index">
+      <div class="content">
+        <template v-for="(item,i) in items" :key="i">
+          <template v-if="item.type === 'image'">
+            <img class="avatar lg" :src="item.src" :alt="item.alt">
+            <div class="separator"></div>
+          </template>
 
-        <div class="list-col" v-if="item.type === 'text'">
-          <span class="title">{{ item.text }}</span>
-        </div>
+          <template v-if="item.type === 'text'">
+            <div class="list-col">
+              <span class="title fa-number">{{ item.text }}</span>
+            </div>
+            <div class="separator"></div>
+          </template>
 
-        <div class="list-col" v-if="item.type === 'title-subtitle'">
-          <span class="title">{{ item.title }}</span>
-          <small class="subtitle">{{ item.subtitle }}</small>
-        </div>
+          <template v-if="item.type === 'title-subtitle'">
+            <div class="list-col">
+              <span class="title fa-number">{{ item.title }}</span>
+              <small class="subtitle fa-number">{{ item.subtitle }}</small>
+            </div>
+            <div class="separator"></div>
+          </template>
 
-        <i v-if="item.type === 'icon'" class="icon fs-30" :class="item.icon"></i>
-      </template>
-      <!--      <div class="scrollable"></div>-->
+          <i v-if="item.type === 'icon'" class="icon fs-30" :class="item.icon"
+             :style="'color: var(--'+item.color+');'"></i>
+        </template>
+      </div>
+    </div>
 
+    <div id="container-pagination">
+      <div id="pagination">
+        <span @click="getData(data.prev_page)" :class="{'disabled': !data.prev_page}"
+              class="blocks cursor-pointer" data-tooltip="قبلی">&laquo;</span>
+        <span @click="getData(data.next_page)" :class="{'disabled': !data.next_page}"
+              class="blocks cursor-pointer" data-tooltip="بعدی">&raquo;</span>
+      </div>
     </div>
   </div>
 </template>
@@ -25,11 +44,50 @@
 export default {
   name: 'List',
   props: {
-    data: Array
+    data: Object,
+    index: Number
   },
+  updated() {
+    $('.fa-number').each(function (index, elm) {
+      $(elm).text(toFaNumber($(elm).text()))
+    });
+  },
+  methods: {
+    async getData(url) {
+      if (!url) {
+        return
+      }
+      this.$emit('update-data', url, this.index)
+    },
+  }
 }
 </script>
 
 <style scoped>
+#container-pagination {
+  padding: 20px 0;
+}
 
+#pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.blocks {
+  width: 40px;
+  line-height: 40px;
+  text-align: center;
+  border: 1px solid #DDDDDD;
+  display: inline-block;
+  text-decoration: none;
+  color: black;
+}
+
+.blocks:hover {
+  background-color: #DDDDDD;
+}
+
+.blocks.disabled {
+  cursor: not-allowed !important;
+}
 </style>

@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string $name_fa
  * @property int $order
  * @property boolean $is_active
+ * @property boolean $show_in_menu
  * @property array $allowed_roles
  * @property array $allowed_users
  *
@@ -39,6 +40,7 @@ class Dashboard extends Model
         'allowed_users' => 'array',
         'allowed_roles' => 'array',
         'is_active' => 'boolean',
+        'show_in_menu' => 'boolean',
     ];
 
     public static function newFactory()

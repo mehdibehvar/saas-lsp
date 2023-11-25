@@ -8,6 +8,7 @@ use App\Core\BI\Services\Types\BaseType;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +31,7 @@ class WidgetService
 
         return $dashboard->widgets->sortBy('pivot.order')->filter(function (Widget $widget) use ($activeModules) {
             $requiredModules = $widget->required_modules;
-            if (!$requiredModules || count($requiredModules) <= 0) {
+            if (! $requiredModules || count($requiredModules) <= 0) {
                 return true;
             }
             $requiredModulesActive = true;
@@ -46,7 +47,7 @@ class WidgetService
         });
     }
 
-    public function widgetRender(Widget $widget, ?string $method = null): array
+    public function widgetRender(Dashboard $dashboard, Widget $widget, ?string $method = null): array
     {
         config()->set('database.connections.mysql.strict', false);
         DB::reconnect();
@@ -57,7 +58,12 @@ class WidgetService
             throw WidgetException::classDoesNotExist($class);
         }
 
-        $object = resolve($class, ['widget' => $widget, 'request' => request(), 'userId' => UserService::userId()]);
+        $object = resolve($class, [
+            'dashboard' => $dashboard,
+            'widget' => $widget,
+            'request' => request(),
+            'user' => UserService::user()
+        ]);
 
         if (! $object instanceof BaseWidget) {
             throw WidgetException::widgetDoesntImplementationAbstract(BaseWidget::class);

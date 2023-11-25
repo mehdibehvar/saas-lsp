@@ -3,7 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
-use App\Core\BI\Services\Types\CourseType;
+use App\Core\BI\Services\Types\Course;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
@@ -16,19 +16,19 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
             ->make('course', 'course', 'دوره‌های من');
     }
 
-    public function course(): CourseType
+    public function course(): Course
     {
         $enrollments = Enrollment::query()
             ->select(['id', 'entity_type', 'entity_id', 'progress_percent'])
             ->where('type', '=', EnrollmentType::Product->value)
-            ->where('user_id', '=', $this->userId)
+            ->where('user_id', '=', $this->user->id)
             ->where('is_active', '=', true)
             ->with(['entity:id,slug,title,meta,teachers'])
             ->orderByDesc('last_log_date')
             ->limit(2)
             ->get();
 
-        $course = (new CourseType());
+        $course = (new Course());
 
         foreach ($enrollments as $enrollment) {
             $course->addCourse(
@@ -37,7 +37,7 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
                 (int) $enrollment->progress_percent,
                 $enrollment->entity->chapters_url,
                 $enrollment->entity->screen_url,
-                ! empty($enrollment->entity->icon_single_color) ? $enrollment->entity->icon_single_color : null,
+                ! empty($enrollment->entity->banner_url) ? $enrollment->entity->banner_url : asset('img/thumbnail.png'),
                 $enrollment->entity->mainTeacher()?->full_name,
             );
         }

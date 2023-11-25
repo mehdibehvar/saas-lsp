@@ -2,8 +2,10 @@
 
 namespace App\Core\BI\Services\Widgets;
 
+use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Services\Types\Structure;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -13,7 +15,12 @@ abstract class BaseWidget
     protected Carbon $startDate;
     protected Carbon $endDate;
 
-    public function __construct(protected Widget $widget, protected Request $request, protected int $userId)
+    public function __construct(
+        protected Dashboard $dashboard,
+        protected Widget $widget,
+        protected Request $request,
+        protected User $user,
+    )
     {
         $this->period = $this->request->get('period', 'day');
         [$this->startDate, $this->endDate] = $this->getDatePeriod($this->request->get('start_date'), $this->request->get('end_date'));
@@ -54,8 +61,8 @@ abstract class BaseWidget
             $transform['has_filter'] = true;
         }
 
-        if (property_exists($this, 'titleTab')) {
-            $transform['title'] = $this->titleTab;
+        if ($structure->getExtra()) {
+            $transform = array_merge($transform, $structure->getExtra());
         }
 
         return $transform;

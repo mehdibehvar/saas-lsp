@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', $dashboard->title)
+@section('title', $currentDashboard->title)
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard'=>true])
-        @slot('items', [$dashboard->title])
+        @slot('items', [$currentDashboard->title])
     @endcomponent
 @endsection
 @section('header')
@@ -13,42 +13,44 @@
     <div class="dash-content p-stable" id="app">
         <section class="parent">
 
-            <x-dashboard-selector :current="$dashboard->slug"/>
+            @include('modules.dashboard.components.selector')
+{{--            <x-dashboard-selector :current="$currentDashboard->slug"/>--}}
 
             @foreach($widgets as $widget)
 {{--                <x-dynamic-component :component="$widget"/>--}}
-                <v-widget-manager url="{{route('dashboard.widget', ['widget' => $widget])}}"></v-widget-manager>
+                <v-widget-manager url="{{route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget])}}">
+                </v-widget-manager>
             @endforeach
         </section>
     </div>
 @endsection
 
 @section('footer')
-    <div class="sticky-action">
-        <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>
-        <div class="action-content card">
-            <div class="card-info">
-                <div class="tab active">
-                    <span class="title">فیلتر کردن نمودارها</span>
-                </div>
-            </div>
-            <div>
-                <div class="d-flex flex-column gap-1">
-                    <div class="input-group sm">
-                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                            <input type="radio" name="order" value="day" checked> روزانه
-                        </label>
-                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                            <input type="radio" name="order" value="day"> ماهانه
-                        </label>
-                    </div>
-                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">
-                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">
-                    <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>
-                </div>
-            </div>
-        </div>
-    </div>
+{{--    <div class="sticky-action">--}}
+{{--        <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>--}}
+{{--        <div class="action-content card">--}}
+{{--            <div class="card-info">--}}
+{{--                <div class="tab active">--}}
+{{--                    <span class="title">فیلتر کردن نمودارها</span>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--            <div>--}}
+{{--                <div class="d-flex flex-column gap-1">--}}
+{{--                    <div class="input-group sm">--}}
+{{--                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">--}}
+{{--                            <input type="radio" name="order" value="day" checked> روزانه--}}
+{{--                        </label>--}}
+{{--                        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">--}}
+{{--                            <input type="radio" name="order" value="day"> ماهانه--}}
+{{--                        </label>--}}
+{{--                    </div>--}}
+{{--                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ شروع">--}}
+{{--                    <input type="text" name="" class="datepicker sm ltr text-center" placeholder="تاریخ پایان">--}}
+{{--                    <button class="btn-primary sm w-100 mt-3">نمایش اطلاعات</button>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
     @include('Script::date-picker')
     @include('Script::swiper')
     @include("Script::vue-template")

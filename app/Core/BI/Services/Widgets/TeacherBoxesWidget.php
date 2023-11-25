@@ -7,6 +7,7 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Entities\Product;
@@ -37,7 +38,7 @@ class TeacherBoxesWidget extends BaseWidget
 
         [$reviewCount, $rate] = $this->getReviewCountAndSum($productIds, $productItemIds);
 
-        $saleTotal = $this->getSaleTotal($productIds);
+        $incomeTotal = $this->getIncomeTotal();
 
         return (new Card())
             ->addCard(
@@ -55,7 +56,6 @@ class TeacherBoxesWidget extends BaseWidget
                 ],
                 ColorEnum::Success,
                 'si-record',
-
             )
             ->addCard(
                 "$reviewCount فیدبک، $topicCount تاپیک",
@@ -67,7 +67,7 @@ class TeacherBoxesWidget extends BaseWidget
                 CardTypeEnum::Rate
             )
             ->addCard(
-                nice_price($saleTotal).' درآمد',
+                nice_price($incomeTotal).' درآمد',
                 [
                     'در حال محاسبه'
                 ],
@@ -79,8 +79,8 @@ class TeacherBoxesWidget extends BaseWidget
     private function getProductIds(): array
     {
         return Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->userId])
-            ->orWhereJsonContains('teachers', ['id' => $this->userId])
+            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
+            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
             ->get(['id'])
             ->pluck('id')
             ->toArray();
@@ -140,11 +140,12 @@ class TeacherBoxesWidget extends BaseWidget
         return [$reviewCount, $rate];
     }
 
-    private function getSaleTotal(array $productIds): int
+    private function getIncomeTotal(): int
     {
-        return AccountingDocument::query()
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_id', $productIds)
-            ->sum('sum_amount');
+        return AccountingRecord::query()
+            ->where('entity_type', 'users')
+            ->where('entity_id', $this->user->id)
+            ->where('account_id', 30)
+            ->sum('creditor_amount');
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Core\BI\Services\Types;
 
-class CourseType extends BaseType
+class Course extends BaseType
 {
     private array $courses = [];
 
@@ -12,17 +12,17 @@ class CourseType extends BaseType
         string $progress_percent,
         string $chapter_url,
         string $continue_url,
-        string $icon = null,
+        string $banner_url,
         string $teacher_name = null,
     ): self {
         $this->courses[] = compact(
             'title',
             'color',
-            'icon',
-            'teacher_name',
             'progress_percent',
             'chapter_url',
-            'continue_url'
+            'continue_url',
+            'banner_url',
+            'teacher_name',
         );
 
         $this->setOption(['courses' => $this->courses]);

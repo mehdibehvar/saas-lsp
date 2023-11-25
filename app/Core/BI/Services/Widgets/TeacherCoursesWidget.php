@@ -19,8 +19,8 @@ class TeacherCoursesWidget extends BaseWidget implements WidgetTabable
     public function table(): Table
     {
         $products = Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->userId])
-            ->orWhereJsonContains('teachers', ['id' => $this->userId])
+            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
+            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
             ->get(['id', 'title', 'slug', 'meta']);
 
         $collection = [];

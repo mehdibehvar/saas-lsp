@@ -14,6 +14,7 @@ class DashboardTableSeeder extends Seeder
         $this->userDashboard();
         $this->managementDashboard();
         $this->teacherDashboard();
+        $this->teacherSaleDashboard();
     }
 
     private function userDashboard()
@@ -75,6 +76,31 @@ class DashboardTableSeeder extends Seeder
         $widgetSecondId = Widget::query()->where('slug', 'teacher-sales-chart')->first('id')->id;
         $widgetThirdId = Widget::query()->where('slug', 'teacher-courses')->first('id')->id;
         $widgetFourthId = Widget::query()->where('slug', 'teacher-course-sales-chart')->first('id')->id;
+        $dashboard->widgets()->sync([
+            $widgetFirstId => ['order' => 1],
+            $widgetSecondId => ['order' => 2],
+            $widgetThirdId => ['order' => 3],
+            $widgetFourthId => ['order' => 4],
+        ], false);
+    }
+
+    private function teacherSaleDashboard()
+    {
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'teacher-sale'], [
+            'name_fa' => 'داشبورد جزئیات فروش مدرس',
+            'name_en' => 'teacher sale dashboard',
+            'order' => 1,
+            'is_active' => 1,
+            'show_in_menu' => 0,
+            'allowed_roles' => ['teacher'],
+            'allowed_users' => [],
+        ]);
+
+        $widgetFirstId = Widget::query()->where('slug', 'teacher-filter')->first('id')->id;
+        $widgetSecondId = Widget::query()->where('slug', 'teacher-sales-boxes')->first('id')->id;
+        $widgetThirdId = Widget::query()->where('slug', 'teacher-static-text')->first('id')->id;
+        $widgetFourthId = Widget::query()->where('slug', 'teacher-sales-lists')->first('id')->id;
         $dashboard->widgets()->sync([
             $widgetFirstId => ['order' => 1],
             $widgetSecondId => ['order' => 2],
