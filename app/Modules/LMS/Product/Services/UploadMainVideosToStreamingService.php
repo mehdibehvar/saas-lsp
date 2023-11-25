@@ -26,9 +26,7 @@ class UploadMainVideosToStreamingService
             throw ProductApplicationException::productMustHaveStreamIdAndService();
         }
 
-        $this->uploadToStreamService();
-
-        return true;
+        return $this->uploadToStreamService();
     }
 
     private function uploadToStreamService(): bool
@@ -48,7 +46,7 @@ class UploadMainVideosToStreamingService
                 }
             }, 'attachment_id');
 
-        return false;
+        return true;
     }
 
     private function createVideoInStreamService(HasAttachment $attachment): bool
