@@ -220,17 +220,19 @@
                             <h4 class="mt-4">
                                 انتقال جلسات ویدیویی به
                                 <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
-                                (۵۳ از ۷۴ جلسه در کاویمو آپلود شده‌اند)
+                                ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه در کاویمو آپلود شده‌اند)
                             </h4>
-                            <form action="#" method="post"
+
+                            <form action="{{ route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
                                   class="mt-4"
                                   data-jsc="ajax-form"
-                                  data-after-success="refresh">
+                                  data-after-success="refresh"
+                                  >
                                 @csrf
                                 <div class="row align-items-center">
                                     <div class="col-12">
                                         <label>
-                                            <input type="checkbox" name="confirm" placeholder="انتقال به سرویس استریم"
+                                            <input type="checkbox" name="confirm" placeholder="انتقال به سرویس استریم" value="true"
                                                    required="required"/>
                                             از انتقال همه ویدیوها به {{ config('services.video_streaming.provider') }}
                                             مطمئن هستم.
