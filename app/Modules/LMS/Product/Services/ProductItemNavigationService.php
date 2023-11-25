@@ -173,7 +173,7 @@ class ProductItemNavigationService
 
         $item->locked = false;
         if ($user && ($enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id))) {
-            $item->locked = (new ProductItemLockService())->isLock($enrollment, $item);
+            $item->locked = (new ProductItemLockService($enrollment))->isLock($item);
         }
 
         return $item;

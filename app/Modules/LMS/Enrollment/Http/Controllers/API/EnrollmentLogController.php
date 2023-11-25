@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
@@ -12,7 +11,6 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -31,8 +29,6 @@ class EnrollmentLogController extends Controller
 
     public function logs(Request $request, Enrollment $enrollment)
     {
-        $productItemLockService = new ProductItemLockService();
-
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
@@ -48,10 +44,11 @@ class EnrollmentLogController extends Controller
             ->orderBy('order')
             ->get()
             ->keyBy('id');
-//            ->toArray();
+
+        $productItemLockService = new ProductItemLockService($enrollment);
 
         $items->each(function ($item) use ($enrollment, $productItemLockService) {
-            $item->locked = $productItemLockService->isLock($enrollment, $item);
+            $item->locked = $productItemLockService->isLock($item);
         });
 
         $data = [
