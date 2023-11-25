@@ -5,11 +5,13 @@ namespace App\Transformers;
 use App\Core\Attachment\Entities\Attachment;
 use Carbon\Carbon;
 use DateTime;
+use Exception;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 use League\Fractal\Manager;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection;
@@ -22,6 +24,8 @@ class BaseTransformer extends TransformerAbstract
     private Manager $manager;
     protected array $excludes         = [];
     protected array $fieldSets        = [];
+    protected array $blackListFields  = [];
+    protected array $additionalFields = [];
     private array $defaultTransformer = [
         'created_at'   => DateTimeTransformer::class,
         'updated_at'   => DateTimeTransformer::class,
@@ -44,7 +48,7 @@ class BaseTransformer extends TransformerAbstract
         'carbon'           => DateTimeTransformer::class,
         Attachment::class  => ImageTransformer::class,
         'core_attachments' => ImageTransformer::class,
-    ];  
+    ];
 
     protected array $fieldsTransformer = [];
 
@@ -88,6 +92,11 @@ class BaseTransformer extends TransformerAbstract
             // single model without relations
             $data = $model->attributesToArray();
             foreach ($data as $name => $value) {
+                if (in_array($name, $this->blackListFields)) {
+                    unset($data[$name]);
+                    continue;
+                }
+
                 if (isset($this->fieldsTransformer[$name])) {
                     $fieldData = $model->{$name};
 
@@ -114,9 +123,19 @@ class BaseTransformer extends TransformerAbstract
         if (!is_array($data)) {
             $data = [$data];
         }
+
+        foreach ($this->additionalFields as $name) {
+            $mehtodName = 'add'.Str::studly($name);
+            if(!method_exists($this, $mehtodName)) {
+                throw new Exception('Method `'.$mehtodName.'` not found!');
+            }
+
+            $data[$name] = $this->$mehtodName($model);
+        }
+
         return $data;
     }
-
+    
     protected function getResourceKey($model, ?string $resourceKey = null): ?string
     {
         // if($model instanceof Collect)
