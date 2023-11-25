@@ -6,7 +6,7 @@ use App\Core\General\Contracts\RichCollectorDTOs;
 
 class TopicListDto implements RichCollectorDTOs
 {
-    private ?string $s;
+    private ?string $searchKeyword;
     private ?string $entityType;
     private ?int $entityId;
     private ?int $userId;
@@ -14,12 +14,12 @@ class TopicListDto implements RichCollectorDTOs
     private ?bool $mine;
     private ?array $filter;
     private ?int $per_page;
-
-    public static function fromRequest(array $data): self
+    private array $with = [];
+    public static function argument(array $data): self
     {
         $self = new self();
 
-        $self->s = $data['s'] ?? null;
+        $self->searchKeyword = $data['s'] ?? null;
         $self->entityType = $data['entity_type'] ?? null;
         $self->entityId = $data['entity_id'] ?? null;
         $self->userId = $data['user_id'] ?? null;
@@ -27,53 +27,70 @@ class TopicListDto implements RichCollectorDTOs
         $self->mine = $data['mine'] ?? null;
         $self->filter = json_decode($data['filter'] ?? '', true) ?? [];
         $self->per_page = $data['per_page'] ?? null;
+        $self->with = json_decode($data['with'] ?? '', true) ?? [];
 
         return $self;
     }
 
-    public function setS(string $s): void
+    public function setSearchKey(string $keyword): self
     {
-        $this->s = $s;
+        $this->searchKeyword = $keyword;
+
+        return $this;
     }
 
-    public function setEntityType(string $entityType): void
+    public function setEntityType(string $entityType): self
     {
         $this->entityType = $entityType;
+
+        return $this;
     }
 
-    public function setEntityId(int $entityId): void
+    public function setEntityId(int $entityId): self
     {
         $this->entityId = $entityId;
+
+        return $this;
     }
 
-    public function setUserId(int $userId): void
+    public function setUserId(int $userId): self
     {
         $this->userId = $userId;
+
+        return $this;
     }
 
-    public function setStatus(string $status): void
+    public function setStatus(string $status): self
     {
         $this->status = $status;
+
+        return $this;
     }
 
-    public function setMine(bool $mine): void
+    public function setMyTopics(bool $mine): self
     {
         $this->mine = $mine;
+
+        return $this;
     }
 
-    public function setFilter(array $filter): void
+    public function setFilter(array $filter): self
     {
         $this->filter = $filter;
+
+        return $this;
     }
 
-    public function setPerPage(int $per_page): void
+    public function setPerPage(int $per_page): self
     {
         $this->per_page = $per_page;
+
+        return $this;
     }
 
-    public function getS(): ?string
+    public function getSearchKeyword(): ?string
     {
-        return $this->s;
+        return $this->searchKeyword;
     }
 
     public function getEntityType(): ?string
@@ -96,7 +113,7 @@ class TopicListDto implements RichCollectorDTOs
         return $this->status;
     }
 
-    public function getMine(): ?bool
+    public function getMyTopics(): ?bool
     {
         return $this->mine;
     }
@@ -109,5 +126,17 @@ class TopicListDto implements RichCollectorDTOs
     public function getPerPage(): ?int
     {
         return $this->per_page;
+    }
+
+    public function getWith(): array
+    {
+        return $this->with;
+    }
+
+    public function setWith(array $with): self
+    {
+        $this->with = $with;
+
+        return $this;
     }
 }
