@@ -19,6 +19,7 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
     Route::put('{product:id}/color', [ProductController::class, 'setColor'])->name('set-color.upload');
     Route::put('{product:id}/metadata', [ProductController::class, 'metadata'])->name('metadata');
     Route::post('{product:id}/delete', [ProductController::class, 'delete'])->name('delete');
+    Route::post('{product:id}/upload-to-stream-service', [ProductController::class, 'uploadToStreamService'])->name('upload-to-stream-service');
 });
 
 
