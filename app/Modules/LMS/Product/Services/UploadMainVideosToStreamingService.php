@@ -7,8 +7,10 @@ use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Product\Jobs\UploadChapterItemsMainVideoToStreamServiceJob;
 use Illuminate\Support\Facades\Storage;
 
 class UploadMainVideosToStreamingService
@@ -31,33 +33,15 @@ class UploadMainVideosToStreamingService
 
     private function uploadToStreamService(): bool
     {
-        HasAttachment::query()
-            ->join('lms_product_items', 'core_entity_has_attachment.entity_id', '=', 'lms_product_items.id')
-            ->join('core_attachments', 'core_attachments.id', '=', 'core_entity_has_attachment.attachment_id')
-            ->where('core_entity_has_attachment.entity_type', 'lms_product_items')
-            ->where('lms_product_items.product_id', $this->product->id)
-            ->where('lms_product_items.type', ProductItemType::Video)
-            ->where('core_attachments.type', AttachmentType::MAIN_VIDEO)
-            ->whereNull('core_attachments.stream_id')
-            ->whereNotNull('core_attachments.url')
-            ->chunkById(10, function ($attachments) {
-                foreach ($attachments as $attachment) {
-                    $this->createVideoInStreamService($attachment);
+        $this->product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->chunkById(10, function ($chapters) {
+                foreach ($chapters as $chapter) {
+                    UploadChapterItemsMainVideoToStreamServiceJob::dispatch($chapter, $this->videoStream);
                 }
-            }, 'attachment_id');
+            });
 
         return true;
-    }
-
-    private function createVideoInStreamService(HasAttachment $attachment): bool
-    {
-        $attachment = Attachment::query()->find($attachment->attachment_id);
-
-        $response = $this->videoStream->createVideo($this->product->stream_id, $attachment->title, Storage::url($attachment->url));
-
-        return $attachment->update([
-            'stream_id' => ($response['response']['media_id'] ?? null),
-            'stream_service' => $this->product->stream_service,
-        ]);
     }
 }
