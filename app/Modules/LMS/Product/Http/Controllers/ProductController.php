@@ -30,7 +30,7 @@ use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
-use App\Modules\LMS\Product\Jobs\UploadMainVideoToStreamServiceJob;
+use App\Modules\LMS\Product\Jobs\UploadChapterItemsMainVideoToStreamServiceJob;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Services\UploadMainVideosToStreamingService;
@@ -340,14 +340,17 @@ class ProductController extends Controller
 
     public function uploadToStreamService(Request $request, Product $product)
     {
-        if($request->get('confirm') != 'true'){
+        if ($request->get('confirm') != 'true') {
             return JsonResponse::unprocessableEntity('لطفا تیک اطمینان انتقال را بزنید');
         }
 
         try {
-            UploadMainVideoToStreamServiceJob::dispatch($product);
+            $uploadMainVideosToStreamService = new UploadMainVideosToStreamingService($product);
+            $uploadMainVideosToStreamService->upload();
         } catch (BusinessException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage(), $exception->getTrace());
         }
 
         return JsonResponse::success(sprintf("در حال انتقال جلسات به سرویس %s", config('services.video_streaming.provider')));
