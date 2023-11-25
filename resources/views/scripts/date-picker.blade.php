@@ -1,8 +1,6 @@
 <script src="/datepicker/jquery-1.10.1-min.js"></script>
 <script src="/datepicker/datepicker.js"></script>
-{{-- <script src="{{ Vite::asset('resources/assets/js/plugins/datepicker/jquery-1.10.1-min.js')}}"></script>
-<script src="{{ Vite::asset('resources/assets/js/plugins/datepicker/datepicker.js')}}"></script> --}}
-<link rel="stylesheet" href="{{ Vite::asset('resources/assets/js/plugins/datepicker/datepicker.css') }}">
+<link rel="stylesheet" href="/datepicker/datepicker.css">
 
 <?php $date_format = $date_format ?? 'YYYY-0M-0D'; ?>
 
@@ -44,7 +42,13 @@
             fontSize: 16,
             showGregorianDate: 0
         });
-
+        $(".datepicker-vue").persianDatepicker({
+            formatDate: "YYYY-0M-0D",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
         $('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
             .each(function () {
                 $(this).attr('autocomplete', 'off')
