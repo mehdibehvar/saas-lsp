@@ -25,7 +25,7 @@ class TopicController extends Controller
 
     public function list(Request $request)
     {
-        $this->topicRichCollector->list($request, TopicListDto::fromRequest($request->all()));
+        $this->topicRichCollector->list($request, TopicListDto::argument($request->all()));
 
         return JsonResponse::success('', $this->topicRichCollector->result('list'));
     }

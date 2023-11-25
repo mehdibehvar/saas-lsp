@@ -6,7 +6,7 @@ use App\Core\General\Contracts\RichCollectorDTOs;
 
 class TopicListDto implements RichCollectorDTOs
 {
-    private ?string $s;
+    private ?string $searchKeyword;
     private ?string $entityType;
     private ?int $entityId;
     private ?int $userId;
@@ -15,11 +15,11 @@ class TopicListDto implements RichCollectorDTOs
     private ?array $filter;
     private ?int $per_page;
     private array $with = [];
-    public static function fromRequest(array $data): self
+    public static function argument(array $data): self
     {
         $self = new self();
 
-        $self->s = $data['s'] ?? null;
+        $self->searchKeyword = $data['s'] ?? null;
         $self->entityType = $data['entity_type'] ?? null;
         $self->entityId = $data['entity_id'] ?? null;
         $self->userId = $data['user_id'] ?? null;
@@ -32,9 +32,9 @@ class TopicListDto implements RichCollectorDTOs
         return $self;
     }
 
-    public function setS(string $s): self
+    public function setSearchKey(string $keyword): self
     {
-        $this->s = $s;
+        $this->searchKeyword = $keyword;
 
         return $this;
     }
@@ -67,7 +67,7 @@ class TopicListDto implements RichCollectorDTOs
         return $this;
     }
 
-    public function setMine(bool $mine): self
+    public function setMyTopics(bool $mine): self
     {
         $this->mine = $mine;
 
@@ -88,9 +88,9 @@ class TopicListDto implements RichCollectorDTOs
         return $this;
     }
 
-    public function getS(): ?string
+    public function getSearchKeyword(): ?string
     {
-        return $this->s;
+        return $this->searchKeyword;
     }
 
     public function getEntityType(): ?string
@@ -113,7 +113,7 @@ class TopicListDto implements RichCollectorDTOs
         return $this->status;
     }
 
-    public function getMine(): ?bool
+    public function getMyTopics(): ?bool
     {
         return $this->mine;
     }

@@ -21,7 +21,7 @@ class TopicRichCollector extends RichCollector
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
         return match ($methodName) {
-            'list' => TopicListDto::fromRequest($requestData),
+            'list' => TopicListDto::argument($requestData),
             default => null,
         };
     }
@@ -33,13 +33,13 @@ class TopicRichCollector extends RichCollector
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter
             ->with($data->getWith())
-            ->search($data->getS())
+            ->search($data->getSearchKeyword())
             ->entityItem($data->getEntityType(), $data->getEntityId())
             ->creator(($data->getUserId() ? User::find($data->getUserId()) : null))
             ->orderBy('created_at', 'DESC')
             ->status($data->getStatus());
 
-        if (!is_null($data->getMine())) {
+        if (!is_null($data->getMyTopics())) {
             $topics = $topics->creator($user);
         }
 
