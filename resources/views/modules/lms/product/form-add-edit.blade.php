@@ -23,7 +23,6 @@
                   enctype="multipart/form-data"
             >
                 @csrf
-                <input type="hidden" name="backurl" value="{{ route('lms.product.list') }}">
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
                 <input type="hidden" name="lms_product_id" value="{{ $productTransformer['product']['id'] }}">

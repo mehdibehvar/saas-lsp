@@ -33,5 +33,8 @@ return [
             'value' => 5,
         ],
     ],
-    'default_product_sale_days' => 14
+    'default_product_sale_days' => 14,
+    'default_product_color' => 'var(--primary)',
+    'default_product_banner_url' => asset('img/thumbnail.png'),
+    'default_product_banner_url_class' => 'theme',
 ];
