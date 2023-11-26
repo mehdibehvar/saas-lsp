@@ -30,12 +30,12 @@
                                 <span class="title">حذف دوره</span>
                             </div>
                         </a>
-                        @if(empty($product->stream_id) and !empty(config('services.video_streaming.api_key')))
+                        @if(!empty(config('services.video_streaming.api_key')))
                             <a class="item">
-                                <i class="icon si-import-3"></i>
+                                <i class="icon si-arrow-swap-r"></i>
                                 <div class="text">
                                 <span
-                                    class="title">ایمپورت جلسات از سرویس {{ config('services.video_streaming.provider') }}</span>
+                                    class="title">{{ config('services.video_streaming.provider') }}</span>
                                 </div>
                             </a>
                         @endif
@@ -180,38 +180,67 @@
                             </div>
                         </form>
                     </div>
-                    @if(empty($product->stream_id) and !empty(config('services.video_streaming.api_key')))
+                    @if(!empty(config('services.video_streaming.api_key')))
                         <div class="content tab-content padding-x col-12">
-                            <h4 class="mt-4">
-                                ایمپورتر جلسات از سرویس استریم:
-                                <span class="text-primary">
-                            {{ config('services.video_streaming.provider') }}
-                        </span>
-                            </h4>
-                            <form action="{{ route('lms.product.import-items', $product->id) }}" method="post"
-                                  class="mt-4"
-                                  data-jsc="ajax-form"
-                                  data-after-success="refresh">
-                                @csrf
-                                <div class="row align-items-center">
-                                    <div class="col-6">
-                                        <div class="input-group">
-                                            <select name="channel_id" class="select2 w-100"
-                                                    data-placeholder="انتخاب چنل/فولدر" required="required">
-                                                <option></option>
-                                                @foreach($channels as $channel)
-                                                    <option
-                                                        value="{{ $channel['id'] }}">{{ $channel['title'] }}
-                                                        - ({{ $channel['videos_count'] }} ویدیو)
-                                                    </option>
-                                                @endforeach
-                                            </select>
+                            @if(empty($product->stream_id))
+                                <h4 class="mt-4">
+                                    درون‌ریزی جلسات از
+                                    <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
+                                </h4>
+                                <form action="{{ route('lms.product.import-items', $product->id) }}" method="post"
+                                      class="mt-4"
+                                      data-jsc="ajax-form"
+                                      data-after-success="refresh">
+                                    @csrf
+                                    <div class="row align-items-center">
+                                        <div class="col-6">
+                                            <div class="input-group">
+                                                <select name="channel_id" class="select2 w-100"
+                                                        data-placeholder="انتخاب چنل/فولدر" required="required">
+                                                    <option></option>
+                                                    @foreach($channels as $channel)
+                                                        <option
+                                                            value="{{ $channel['id'] }}">{{ $channel['title'] }}
+                                                            - ({{ $channel['videos_count'] }} ویدیو)
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <button type="submit" class="btn-success px-5"><i
+                                                    class="icon si-import-3-r"></i>ایمپورت
+                                                جلسات
+                                            </button>
                                         </div>
                                     </div>
-                                    <div class="col-2">
+                                </form>
+                                <div class="line-separator mt-0"></div>
+                            @endif
+                            <h4 class="mt-4">
+                                انتقال جلسات ویدیویی به
+                                <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
+                                ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه در کاویمو آپلود شده‌اند)
+                            </h4>
+
+                            <form action="{{ route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
+                                  class="mt-4"
+                                  data-jsc="ajax-form"
+                                  data-after-success="refresh"
+                                  >
+                                @csrf
+                                <div class="row align-items-center">
+                                    <div class="col-12">
+                                        <label>
+                                            <input type="checkbox" name="confirm" placeholder="انتقال به سرویس استریم" value="true"
+                                                   required="required"/>
+                                            از انتقال همه ویدیوها به {{ config('services.video_streaming.provider') }}
+                                            مطمئن هستم.
+                                        </label>
+                                    </div>
+                                    <div class="col-3">
                                         <button type="submit" class="btn-success px-5"><i
-                                                class="icon si-import-3-r"></i>ایمپورت
-                                            جلسات
+                                                class="icon si-export-3-r"></i>انتقال جلسات
                                         </button>
                                     </div>
                                 </div>
