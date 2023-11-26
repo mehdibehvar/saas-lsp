@@ -31,7 +31,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
-use App\Modules\LMS\Product\Jobs\UploadChapterItemsMainVideoToStreamServiceJob;
+use App\Modules\LMS\Product\Jobs\ChaptersVideosToStreamJob;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Services\UploadMainVideosToStreamingService;
@@ -347,8 +347,6 @@ class ProductController extends Controller
             $uploadMainVideosToStreamService->upload();
         } catch (BusinessException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
-        } catch (Exception $exception) {
-            Log::error($exception->getMessage(), $exception->getTrace());
         }
 
         return JsonResponse::success(sprintf("در حال انتقال جلسات به سرویس %s", config('services.video_streaming.provider')));

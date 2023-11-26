@@ -10,7 +10,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Modules\LMS\Product\Jobs\UploadChapterItemsMainVideoToStreamServiceJob;
+use App\Modules\LMS\Product\Jobs\ChaptersVideosToStreamJob;
 use Illuminate\Support\Facades\Storage;
 
 class UploadMainVideosToStreamingService
@@ -38,7 +38,7 @@ class UploadMainVideosToStreamingService
             ->where('type', ProductItemType::Chapter)
             ->chunkById(10, function ($chapters) {
                 foreach ($chapters as $chapter) {
-                    UploadChapterItemsMainVideoToStreamServiceJob::dispatch($chapter, $this->videoStream);
+                    ChaptersVideosToStreamJob::dispatch($chapter, $this->videoStream);
                 }
             });
 
