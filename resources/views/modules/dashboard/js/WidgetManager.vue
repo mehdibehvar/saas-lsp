@@ -1,39 +1,40 @@
 <template>
-  <v-loading v-if="isLoading" v-model:active="isLoading"
-             :class="'text-center'"
-             :can-cancel="false"
-             :is-full-page="true"
-             :background-color="'#fff'"
-             :color="'#1a77f3'"/>
+    <div>
+      <v-loading v-if="isLoading" v-model:active="isLoading"
+                 :class="'text-center'"
+                 :can-cancel="false"
+                 :is-full-page="true"
+                 :background-color="'#fff'"
+                 :color="'#1a77f3'"/>
 
-  <template v-if="result">
-    <section data-jsc="tabs" v-if="result.has_tab">
-      <div class="header p-0 card-info sticky-header overflow-inherit justify-content-between">
-        <div>
-          <div class="tab item" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']"
-               @click="loadMethodData(index, tab)">
-            <span class="title">{{ tab.title }}</span>
+      <template v-if="result">
+        <section data-jsc="tabs" v-if="result.has_tab">
+          <div class="header p-0 card-info sticky-header overflow-inherit justify-content-between">
+            <div>
+              <div class="tab item" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']"
+                   @click="loadMethodData(index, tab)">
+                <span class="title">{{ tab.title }}</span>
+              </div>
+            </div>
+            <div class="mx-2 d-flex align-items-baseline">
+              <div v-if="result.title">
+                <span class="title text-secondary-50 fw-400 fa-number">{{ result.title }}</span>
+              </div>
+              <div v-if="result.button">
+                <a :href="result.button.url" :class="'btn-'+result.button.color" class="sm px-4">
+                  {{ result.button.title }}
+                </a>
+              </div>
+              <FilterBox v-if="result.has_filter" @filters="filters"></FilterBox>
+            </div>
           </div>
-        </div>
-        <div class="mx-2 d-flex align-items-baseline">
-          <div v-if="result.title">
-            <span class="title text-secondary-50 fw-400 fa-number">{{ result.title }}</span>
+          <div class="tab-content" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']">
+            <component :is="tab.type" :data="tab.data" :index="index" @update-data="updateData"></component>
           </div>
-          <div v-if="result.button">
-            <a :href="result.button.url" :class="'btn-'+result.button.color" class="sm px-4">
-              {{ result.button.title }}
-            </a>
-          </div>
-          <FilterBox v-if="result.has_filter" @filters="filters"></FilterBox>
-        </div>
-      </div>
-      <div class="tab-content" v-for="(tab, index) in options" :class="[index === 0 ? 'active' : '']">
-        <component :is="tab.type" :data="tab.data" :index="index" @update-data="updateData"></component>
-      </div>
-    </section>
-    <component v-else :is="options.type" :data="options.data"></component>
-  </template>
-
+        </section>
+        <component v-else :is="options.type" :data="options.data"></component>
+      </template>
+    </div>
 </template>
 
 <script>

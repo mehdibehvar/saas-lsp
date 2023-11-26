@@ -5,7 +5,7 @@
         <select class="sm"
                 :name="item.name"
                 onchange="this.form.submit()">
-          <option>{{ item.placeholder }}</option>
+          <option value="">{{ item.placeholder }}</option>
           <option v-for="(value, key) in item.options" :value="key" :selected="key === getDefault(item.name)">{{
               value
             }}
