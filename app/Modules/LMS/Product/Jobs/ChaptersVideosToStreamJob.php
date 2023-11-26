@@ -2,10 +2,10 @@
 
 namespace App\Modules\LMS\Product\Jobs;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\VideoStream\VideoStream;
+use App\Modules\LMS\Product\DTOs\VideoToStreamDTO;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
@@ -15,7 +15,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 
-class UploadChapterItemsMainVideoToStreamServiceJob implements ShouldQueue
+class ChaptersVideosToStreamJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -51,20 +51,17 @@ class UploadChapterItemsMainVideoToStreamServiceJob implements ShouldQueue
             ->whereNotNull('core_attachments.url')
             ->chunkById(10, function ($attachments) {
                 foreach ($attachments as $attachment) {
-                    $this->createVideoInStreamService($attachment);
+                    $createVideoInStreamServiceDto = new VideoToStreamDTO(
+                        $this->chapter->product,
+                        $this->videoStream,
+                        $attachment->attachment_id,
+                        $attachment->title,
+                        Storage::url($attachment->url)
+                    );
+                    VideoToStreamJob::dispatch($createVideoInStreamServiceDto);
                 }
             }, 'attachment_id');
 
         return true;
-    }
-
-    private function createVideoInStreamService(HasAttachment $attachment): bool
-    {
-        $response = $this->videoStream->createVideo($this->chapter->product->stream_id, $attachment->title, Storage::url($attachment->url));
-
-        return Attachment::query()->where('id', $attachment->attachment_id)->update([
-            'stream_id' => ($response['response']['media_id'] ?? null),
-            'stream_service' => $this->chapter->product->stream_service,
-        ]);
     }
 }
