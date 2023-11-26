@@ -5,8 +5,6 @@ namespace App\Modules\LMS\Product\Jobs;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\General\Services\VideoStream\VideoStream;
-use App\Modules\LMS\Product\DTOs\VideoToStreamDTO;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
@@ -14,7 +12,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Storage;
 
 class ChapterToStreamJob implements ShouldQueue
 {
