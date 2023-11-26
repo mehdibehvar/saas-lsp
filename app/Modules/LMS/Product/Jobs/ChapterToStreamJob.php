@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Jobs;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\VideoStream\VideoStream;
@@ -15,11 +16,11 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 
-class ChaptersVideosToStreamJob implements ShouldQueue
+class ChapterToStreamJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(private readonly ProductItem $chapter, private readonly VideoStream $videoStream)
+    public function __construct(private readonly ProductItem $chapter)
     {
         if ($this->chapter->type != ProductItemType::Chapter) {
             throw new \InvalidArgumentException('Product item must be chapter');
@@ -51,14 +52,10 @@ class ChaptersVideosToStreamJob implements ShouldQueue
             ->whereNotNull('core_attachments.url')
             ->chunkById(10, function ($attachments) {
                 foreach ($attachments as $attachment) {
-                    $createVideoInStreamServiceDto = new VideoToStreamDTO(
-                        $this->chapter->product,
-                        $this->videoStream,
-                        $attachment->attachment_id,
-                        $attachment->title,
-                        Storage::url($attachment->url)
+                    VideoToStreamJob::dispatch(
+                        Attachment::find($attachment->attachment_id),
+                        $this->chapter->product
                     );
-                    VideoToStreamJob::dispatch($createVideoInStreamServiceDto);
                 }
             }, 'attachment_id');
 
