@@ -191,6 +191,6 @@
     @relativeInclude('partials._modal-form-add-text')
 @endsection
 @section('footer')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

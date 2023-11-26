@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -557,7 +558,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $hasEmail = is_valid_email($this->attributes['email']);
 
         if (!$hasAvatar and !$hasEmail) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);

@@ -8,7 +8,7 @@
 <meta name="attachment_storage_url" content="{{ url('api/v1/core/file-manager/storeCKEditorFiles') }}">
 <meta name="user_token" content="{{ \Illuminate\Support\Facades\Cookie::get('token') }}">
 
-<script src="{{ Vite::asset('resources/assets/js/plugins/ckeditor/ckeditor.js?v=5') }}" type="module"></script>
+<link rel="stylesheet" href="{{ Vite::asset('resources/assets/js/plugins/ckeditor/ckeditor.css') }}">
 <script src="{{ Vite::asset('resources/assets/js/page-editor.js') }}" type="module"></script>
 
 <div class="modal" id="modal-editor"></div>

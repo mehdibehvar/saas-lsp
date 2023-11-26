@@ -2,8 +2,13 @@ import {defineConfig} from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
+import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
+
 export default defineConfig({
     plugins: [
+        ckeditor5({
+            theme: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
+        }),
         vue(),
         laravel({
             input: [
@@ -66,8 +71,6 @@ export default defineConfig({
                 'resources/assets/js/page-editor.js',
                 'node_modules/quill/dist/quill.js',
                 'resources/assets/js/plugins/highlight/highlight.js',
-                'resources/assets/js/configs/ckeditor-mini.js',
-                'resources/assets/js/configs/ckeditor.js',
                 'node_modules/highlight.js/es/common.js',
                 'node_modules/just-validate/dist/just-validate.es.js',
                 'resources/assets/js/plugins/tooltip/tooltip.js',
@@ -79,6 +82,7 @@ export default defineConfig({
                 'resources/assets/js/configs/jalali-pd.js',
                 'resources/assets/js/plugins/datepicker/jquery-1.10.1-min.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
+                'resources/assets/js/plugins/ckeditor/ckeditor.js',
 
                 ///for clients
                 'resources/assets/js/clients-pageEditor.js',
@@ -101,6 +105,9 @@ export default defineConfig({
         }
     },
     optimizeDeps: {
+        esbuildOptions: {
+            legalComments: 'none'
+        },
         include: [
             'vue',
             'axios',

@@ -5,7 +5,7 @@
             <span class="menu xl">
             @foreach($timelineStats->successfulTasks() as $task)
                 <span>
-                    <img class="avatar xl" src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="">
+                    <img class="avatar xl" src="{{ $task->user->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}" alt="">
                     <span class="d-flex flex-column align-items-start">
                         <span class="title fw-600">{{ $task->full_name }} <span
                             class="text-secondary-60">({{ $task->getEntityTitle() }})</span></span>

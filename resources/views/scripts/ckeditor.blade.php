@@ -1,14 +1,10 @@
-@php
-$initItems=[
-   'item1'=> base_storage_url(),
-   'item2'=> generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()),
-   'item3'=> route('api.storeCKEditorFiles'),
-   'item4'=> \Illuminate\Support\Facades\Cookie::get('token') ];
-@endphp
+@php($initItems = [
+   'storage_url' => base_storage_url(),
+   'storage_jwt_token' => generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()),
+   'endpoint_store' => route('api.storeCKEditorFiles'),
+   'token' => \Illuminate\Support\Facades\Cookie::get('token')
+])
 <script id="initCkeditor_script" data-json="{{ @json_encode($initItems)}}"></script>
-<script src="{{ Vite::asset('resources/assets/js/configs/ckeditor.js') }}"  type="module"></script>
-<style>
-    .ck-editor__editable {
-        min-height: 350px;
-    }
-</style>
+
+<script src="{{ Vite::asset('resources/assets/js/plugins/ckeditor/ckeditor.js') }}" type="module"></script>
+<link rel="stylesheet" href="{{ Vite::asset('resources/assets/js/plugins/ckeditor/ckeditor.css') }}">

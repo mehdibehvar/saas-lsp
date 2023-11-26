@@ -137,7 +137,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
     @include('Script::date-picker')
     <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
 @endsection
