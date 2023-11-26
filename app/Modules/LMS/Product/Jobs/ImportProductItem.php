@@ -23,12 +23,13 @@ class ImportProductItem implements ShouldQueue
      * @return void
      */
     public function __construct(
-        private readonly array $video,
-        private readonly Product $product,
+        private readonly array       $video,
+        private readonly Product     $product,
         private readonly ProductItem $parent,
-        private readonly int $creator_id,
-        private readonly int $order = 0,
-    ) {
+        private readonly int         $creator_id,
+        private readonly int         $order = 0,
+    )
+    {
         //
     }
 
@@ -66,5 +67,7 @@ class ImportProductItem implements ShouldQueue
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        VideoTimeInPayloadJob::dispatch($this->productItem);
     }
 }
