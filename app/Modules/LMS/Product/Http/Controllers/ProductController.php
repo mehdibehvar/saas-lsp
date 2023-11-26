@@ -31,7 +31,8 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
-use App\Modules\LMS\Product\Jobs\ChaptersVideosToStreamJob;
+use App\Modules\LMS\Product\Jobs\ChapterToStreamJob;
+use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Services\UploadMainVideosToStreamingService;
@@ -343,8 +344,7 @@ class ProductController extends Controller
         }
 
         try {
-            $uploadMainVideosToStreamService = new UploadMainVideosToStreamingService($product);
-            $uploadMainVideosToStreamService->upload();
+            ProductToStreamJob::dispatch($product);
         } catch (BusinessException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
