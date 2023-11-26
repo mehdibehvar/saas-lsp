@@ -3,8 +3,6 @@
 namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Entities\HasAttachment;
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -31,11 +29,9 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
-use App\Modules\LMS\Product\Jobs\ChapterToStreamJob;
 use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
-use App\Modules\LMS\Product\Services\UploadMainVideosToStreamingService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
@@ -45,7 +41,6 @@ use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
