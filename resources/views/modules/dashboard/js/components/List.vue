@@ -23,8 +23,8 @@
             <div class="separator"></div>
           </template>
 
-          <i v-if="item.type === 'icon'" class="icon fs-30" :class="item.icon"
-             :style="'color: var(--'+item.color+');'"></i>
+          <i v-if="item.type === 'icon'" class="icon fs-24" :class="item.icon"
+             :style="'color: '+item.color"></i>
         </template>
       </div>
     </div>

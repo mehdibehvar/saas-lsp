@@ -6,7 +6,6 @@ use App\Core\BI\Services\Enums\CardTypeEnum;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
-use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -67,9 +66,9 @@ class TeacherBoxesWidget extends BaseWidget
                 CardTypeEnum::Rate
             )
             ->addCard(
-                nice_price($incomeTotal).' درآمد',
+                nice_price($incomeTotal, summary: true).' درآمد کل',
                 [
-                    'در حال محاسبه'
+                    'پرداختی‌ها کسر نشده است'
                 ],
                 ColorEnum::Danger,
                 'si-cash-r'

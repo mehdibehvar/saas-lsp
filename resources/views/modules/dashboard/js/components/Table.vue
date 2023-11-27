@@ -3,7 +3,7 @@
     <table class="text-center hover-focus header-sm">
       <thead>
       <tr>
-        <th v-for="(th, index) in data.head" :key="index">
+        <th v-for="(th, index) in data.head" :key="index" :class="{'text-end': index === 0}">
           {{ th }}
         </th>
       </tr>
@@ -22,7 +22,7 @@
               <span v-if="td.text">{{ td.text }}</span>
             </a>
           </template>
-          <span class="fa-number" v-else>
+          <span class="fa-number d-block" :class="{'text-end': index === 0}" v-else>
             {{ td }}
           </span>
         </td>
