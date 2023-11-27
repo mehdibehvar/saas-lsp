@@ -9,7 +9,6 @@ use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
 use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
-use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -322,12 +321,10 @@ class ProductItem extends Model
             return 0;
         }
         return EnrollmentLog::query()
-            ->whereIn('product_item_id',
-                ProductItem::query()
-                    ->where('parent_id', $this->id)
-                    ->whereNotNull('published_at')
-                    ->pluck('id')
-                    ->toArray()
+            ->join('lms_product_items', fn ($join) => $join
+                ->on('lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
+                ->where('lms_product_items.parent_id', $this->id)
+                ->whereNotNull('lms_product_items.published_at')
             )
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('completed_at')

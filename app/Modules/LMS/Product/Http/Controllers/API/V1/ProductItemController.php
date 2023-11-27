@@ -5,7 +5,6 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\UserProductService;
@@ -187,10 +186,10 @@ class ProductItemController extends Controller
             return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
         }
 
-        $productItemLockService = new ProductItemLockService();
+        $productItemLockService = new ProductItemLockService($enrollment);
 
         return JsonResponse::success('', [
-            'locked' => $productItemLockService->isLock($enrollment, $productItem),
+            'locked' => $productItemLockService->isLock($productItem),
         ]);
     }
 }
