@@ -1,5 +1,3 @@
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-
 class CKEditorUploadAdapter {
     constructor(loader, options) {
         // The file loader instance to use during the upload.
@@ -24,7 +22,7 @@ class CKEditorUploadAdapter {
                     reject('اطلاعات فایل ذخیره نشد!')
                 });
 
-                resolve({ default: response.data.data.url });
+                resolve({default: response.data.data.url});
             }));
     }
 
@@ -100,7 +98,7 @@ class CKEditorUploadAdapter {
     }
 }
 
-function CKEditorUploadAdapterPlugin(editor) {
+export function CKEditorUploadAdapterPlugin(editor) {
     editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
         let options = editor.config.get('fileUploadAdapter');
 
@@ -108,47 +106,3 @@ function CKEditorUploadAdapterPlugin(editor) {
         return new CKEditorUploadAdapter(loader, options);
     };
 }
-
- const initCkeditorMini = (uploaderUrl, uploaderApiKey, attachmentStoreUrl, BearerToken) => {
-    document.querySelectorAll('.mini-editor').forEach(function (elm) {
-        ClassicEditor
-            .create(elm, {
-                extraPlugins: [CKEditorUploadAdapterPlugin],
-                image: {
-                    upload: {
-                        types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
-                    }
-                },
-                fileUploadAdapter: {
-                    uploaderUrl: uploaderUrl,
-                    uploaderApiKey: uploaderApiKey,
-                    storeAttachmentUrl: attachmentStoreUrl,
-                    bearer_token: BearerToken,
-                    entity_type: $(elm).data('et'),
-                    entity_id: $(elm).data('ei'),
-                },
-                alignment: {
-                    options: [
-                        { name: 'left', className: 'ltr' },
-                        { name: 'right', className: 'rtl' },
-                        { name: 'center', className: 'text-center' },
-                        { name: 'justify', className: 'text-justify' },
-                    ]
-                },
-            })
-            .then(editor => {
-                window.editor = editor;
-            })
-            .catch(error => {
-                console.error(error.stack);
-            });
-    });
-};
-
-$(function () {
-if (document.getElementById('initCkeditorMini_script')) {
-    const initItems = JSON.parse(document.getElementById('initCkeditorMini_script')
-    .dataset.json);
-    initCkeditorMini(initItems.item1,initItems.item2,initItems.item3,initItems.item4);
-}
-})

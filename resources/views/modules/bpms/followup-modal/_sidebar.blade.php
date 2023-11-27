@@ -15,7 +15,7 @@
     <li class="header py-4">
         <div class="avatar-info xxl">
             <img class="avatar ms-2" alt="{{ $task->username }}"
-                 src="{{ $task->user ? $task->user->avatar_url : ($task->email ? \Creativeorange\Gravatar\Facades\Gravatar::get(trim($task->email)) : asset('img/gravatar.jpeg')) }}">
+                 src="{{ $task?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
             @if($task->current_success_probability)
                 <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>

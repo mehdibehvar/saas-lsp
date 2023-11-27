@@ -121,7 +121,7 @@
 @endsection
 
 @section('footer')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
     <script src="{{ Vite::asset('resources/assets/js/pages/dashboard-manager.js')}}" type="module" id="dashboard-manager-form" data-json="{{ @json_encode(route('hr.position.getForSelect'))}}">
 
     </script>

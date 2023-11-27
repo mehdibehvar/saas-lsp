@@ -51,13 +51,13 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <div class="text-secondary-70">کاربر مربوطه</div>
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->full_name ?? $task->user->display_name }}"
-                         src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}">
+                         src="{{ $task->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->full_name ?? $task->user->display_name }}</span>
                 </div>
                 <div class="col-lg-3 col-md-4 col-6">
                     <div class="text-secondary-70">پیگیری کننده</div>
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
-                         src="{{ $task->owner->avatar_url ?? asset('img/gravatar.jpeg') }}">
+                         src="{{ $task->owner?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                 </div>
                 <div class="col-lg-3 col-md-4 col-6">

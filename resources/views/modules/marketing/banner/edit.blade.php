@@ -111,6 +111,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

@@ -24,13 +24,13 @@ $inEditMode = request('mode') == 'edit';
     'resources/assets/js/app.js'])
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}"/>
     <link rel="preconnect" href="{{ base_storage_url() }}"/>
-    <link rel="stylesheet" href="{{ asset('css/page-editor.css') }}"/>
+    <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/client-common-components.scss') }}"/>
 
 </head>
 <body>
 @if(! $inEditMode)
     <a href="{{ route(Route::current()->getName(), ['mode' => 'edit']) }}"
-       class="page-editor-btn-icon page-editor-btn-edit-mode"></a>
+       class="page-editor-btn-icon page-editor-btn-edit-mode si-edit"></a>
 @endif
 <section class="pt-5" id="portfolios">
     <div class="container">

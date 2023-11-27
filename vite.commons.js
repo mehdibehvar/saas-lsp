@@ -1,5 +1,6 @@
 import { terser } from 'rollup-plugin-terser';
 import postcss from 'rollup-plugin-postcss';
+
 // rollup.config.js (building more than one bundle)
 // Rollup will only resolve relative module IDs by default.
 
@@ -22,7 +23,7 @@ export default [
 			format: 'iife'
 		},
 		plugins: [
-			terser(), 
+			terser(),
 		],
 	},
 	{
@@ -32,7 +33,7 @@ export default [
 			format: 'iife'
 		},
 		plugins: [
-			terser(), 
+			terser(),
 		],
 	},
 	{
@@ -42,34 +43,10 @@ export default [
 			format: 'iife'
 		},
 		plugins: [
-			terser(), 
-		],
-	},
-	{
-		input: 'resources/assets/js/configs/ckeditor-mini.js',
-		output: {
-			file: 'public/js/plugins/ckeditor/ckeditor-mini.js',
-			format: 'iife',
-			name: 'ckeditor-mini',
-			extend: true,
-		},
-		plugins: [
 			terser(),
 		],
 	},
-	{
-		input: 'resources/assets/js/configs/ckeditor.js',
-		output: {
-			file: 'public/js/plugins/ckeditor/ckeditor.js',
-			format: 'iife',
-			name: 'ckeditor',
-			extend: true,
-		},
-		plugins: [
-			terser(), 
-		],
-	},
-    //css
+    // css
 	{
 		input: 'resources/assets/css/client-common-components.scss',
 		output: [

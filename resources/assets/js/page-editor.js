@@ -1,5 +1,6 @@
-import {Utils} from "./app/utils.js";
-import { initCkeditor } from "./configs/ckeditor.js";
+import { Utils } from "./app/utils.js";
+import { initCkeditor } from "./plugins/ckeditor/ckeditor";
+
 $(document).ready(function () {
     jQuery('[data-e]').each(function (index, elm) {
         let _elm = jQuery(elm),
@@ -18,6 +19,7 @@ $(document).ready(function () {
         }
     });
 });
+
 $(document).on('click', '.data-e', function (e) {
     e.preventDefault();
     e.stopPropagation();

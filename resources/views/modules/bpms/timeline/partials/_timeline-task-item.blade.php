@@ -6,10 +6,10 @@
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
         <div class="avatar-info xl">
             <img class="avatar"
-                 src="{{ $task?->user?->avatar_url ?? asset('img/gravatar.jpeg') }}"
+                 src="{{ $task?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
-                <img src="{{ asset('img/icons/verify.svg') }}" class="info bg-transparent">
+                <img src="{{ Vite::asset('resources/assets/img/icons/verify.svg') }}" class="info bg-transparent">
             @endif
         </div>
         <div class="d-flex flex-column gap-3 py-2">
