@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Exceptions\Business;
 
 
-
 use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class ProductApplicationException extends BusinessException
@@ -23,6 +22,7 @@ class ProductApplicationException extends BusinessException
     private const TEACHER_ALREADY_EXISTS = 'مدرس از قبل در دوره ثبت شده است';
     public const MENTOR_ALREADY_EXISTS = 'منتور از قبل در دوره دارد';
     private const MENTOR_DOES_NOT_EXISTS = 'منتور در این دوره وجود ندارد';
+    private const PRODUCT_MUST_HAVE_STREAM_ID_AND_SERVICE = 'محصول باید stream id و stream service داشته باشد';
 
     public static function couldNotAddProduct(): self
     {
@@ -97,5 +97,10 @@ class ProductApplicationException extends BusinessException
     public static function mentorDoesNotExists(): self
     {
         return new self(self::MENTOR_DOES_NOT_EXISTS);
+    }
+
+    public static function productMustHaveStreamIdAndService(): self
+    {
+        return new self(self::PRODUCT_MUST_HAVE_STREAM_ID_AND_SERVICE);
     }
 }

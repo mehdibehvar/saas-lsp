@@ -8,6 +8,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
@@ -229,10 +230,10 @@ class Cart extends Model
             return $finalItemsPrice;
         }
 
-        if ($this->coupon->type == CouponType::PERCENT) {
-            return max(floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100)), 0);
-        }
-
-        return max($finalItemsPrice - $this->coupon->value, 0);
+        return CouponUtility::applyCouponOnPrice(
+            $finalItemsPrice,
+            $this->coupon->type,
+            $this->coupon->value
+        );
     }
 }

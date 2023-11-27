@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read integer $id
  * @property string $title
  * @property string $slug
+ * @property string $description
  * @property string $landing_url
  * @property boolean $is_active
  *
@@ -45,14 +46,59 @@ class Campaign extends Model
         'ends_at',
     ];
 
+    public static function getPrimaryCampaign(?string $entityType = null, ?int $entityId = null): array
+    {
+        $couponTable = (new Coupon)->getTable();
+        $campaignTable = (new self)->getTable();
+        $now = now();
+
+        return self::query()
+            ->select([
+                "$campaignTable.id",
+                "$campaignTable.title",
+                "$campaignTable.slug",
+                "$campaignTable.landing_url",
+                "$campaignTable.description",
+                "$campaignTable.starts_at",
+                "$campaignTable.ends_at",
+                "$couponTable.id as coupon_id",
+                "$couponTable.label as coupon_label",
+                "$couponTable.type as coupon_type",
+                "$couponTable.value as coupon_value",
+            ])
+            ->join($couponTable, function ($join) use ($couponTable, $campaignTable, $entityType, $entityId) {
+                $join->on("$couponTable.owner_id", '=', "$campaignTable.id")
+                    ->where("$couponTable.owner_type", '=', $campaignTable)
+                    ->where("$couponTable.available_count", '>', 0)
+                    ->where(function ($query) use ($couponTable, $entityType, $entityId) {
+                        $query
+                            ->whereNull("$couponTable.applicable_entities")
+                            ->orWhereJsonLength("$couponTable.applicable_entities", 0)
+                            ->when(
+                                !is_null($entityType) && !is_null($entityId),
+                                function ($query) use ($couponTable, $entityType, $entityId) {
+                                    $query->orWhereJsonContains("$couponTable.applicable_entities->$entityType", (string)$entityId);
+                                }
+                            );
+                    });
+            })
+            ->where("$campaignTable.is_active", '=', true)
+            ->whereDate("$campaignTable.starts_at", '<=', $now)
+            ->whereDate("$campaignTable.ends_at", '>=', $now)
+            ->orderByDesc("$couponTable.value")
+            ->first()
+            ?->toArray() ?? [];
+    }
+
     public function prepareCampaign(CampaignData $campaignData): self
     {
         $this->title = $campaignData->title;
         $this->slug = $campaignData->slug;
+        $this->description = $campaignData->description;
         $this->landing_url = $campaignData->landingUrl;
         $this->is_active = $campaignData->isActive();
-        $this->starts_at = $campaignData->startsAt;
-        $this->ends_at = $campaignData->endsAt;
+        $this->starts_at = $campaignData->startsAt->startOfDay();
+        $this->ends_at = $campaignData->endsAt->endOfDay();
 
         return $this;
     }

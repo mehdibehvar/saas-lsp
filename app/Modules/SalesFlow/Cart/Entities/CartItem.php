@@ -5,6 +5,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -111,11 +112,11 @@ class CartItem extends Model
             return $this->price;
         }
 
-        if ($this->coupon->type == CouponType::PERCENT) {
-            return max(floor($this->price - (($this->price * $this->coupon->value) / 100)), 0);
-        }
-
-        return max($this->price - $this->coupon->value, 0);
+        return CouponUtility::applyCouponOnPrice(
+            $this->price,
+            $this->coupon->type,
+            $this->coupon->value
+        );
     }
 
     public function amountPaidForThisItem()

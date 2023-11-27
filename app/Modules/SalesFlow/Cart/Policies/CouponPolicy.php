@@ -31,9 +31,9 @@ class CouponPolicy extends Policy
             return AccessResponse::deny('شما نمی توانید برروی این سبد کدتخفیف اعمال کنید.');
         }
 
-        if ($cart->hasCoupon()) {
-            return AccessResponse::deny('شما مجاز به استفاده از تنها یک کدتخفیف هستید.');
-        }
+//        if ($cart->hasCoupon()) {
+//            return AccessResponse::deny('شما مجاز به استفاده از تنها یک کدتخفیف هستید.');
+//        }
 
         if (!$coupon->isActive()) {
             return AccessResponse::deny('کدتخفیف شما منقضی شده است.');

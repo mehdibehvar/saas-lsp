@@ -2,25 +2,18 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers;
 
-use App\Core\Access\AccessService;
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\General\Services\Darbaan\DarbaanService;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Services\VideoStream\VideoStream;
-use App\Core\General\Utilities\Ip;
 use App\Core\Persona\Entities\Persona;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\Positions;
-use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -36,7 +29,9 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
+use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
 use App\Modules\LMS\Product\Services\ProductSearchService;
+use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
@@ -46,7 +41,6 @@ use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\LMS\Shared\Services\EnrollmentWizard;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -142,45 +136,6 @@ class ProductController extends Controller
         return WebResponse::view('modules.lms.product.form-add-edit', compact('productTransformer'));
     }
 
-    public function importChapters(Request $request, Product $product)
-    {
-        $chapterIds = $request->get('chapters');
-        $chapters = ProductItem::whereIn('id', $chapterIds)->get();
-
-        foreach ($chapters as $sourceChapter) {
-            $params = [
-                'root_item' => $sourceChapter->id,
-                'type' => $sourceChapter->type,
-                'title' => $sourceChapter->title,
-                'order' => $product->items->max('order') + 1,
-                'created_by' => $sourceChapter->created_by,
-                'description' => $sourceChapter->description
-            ];
-            $newChapter = $product->items()->create($params);
-
-            $itemOrder = 1;
-            foreach ($sourceChapter->items as $sourceItem) {
-                $params = [
-                    'root_item' => $sourceItem->id,
-                    'parent_id' => $newChapter->id,
-                    'type' => $sourceItem->type,
-                    'title' => $sourceItem->title,
-                    'order' => $product->items->max('order') + ($itemOrder++),
-                    'created_by' => $sourceItem->created_by,
-                    'description' => $sourceItem->description
-                ];
-                $newItem = $product->items()->create($params);
-
-                foreach ($sourceItem->attachments as $attachment) {
-                    $newItem->attachments()->save($attachment);
-                }
-
-            }
-        }
-
-        return JsonResponse::success('سرفصل ها اضافه شدند');
-    }
-
     public function productItemsEditor(Request $request, $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
@@ -202,15 +157,6 @@ class ProductController extends Controller
         return JsonResponse::success('محصول مورد نظر با موفقیت حذف شد');
     }
 
-    public function showProduct(Request $request, string $slug, ProductItem $productItem = null)
-    {
-        if (is_null($productItem)) {
-            return $this->showVideoItem($request, $slug, $productItem);
-        }
-
-        return $this->showVideoItem($request, $slug, $productItem);
-    }
-
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
         $deleteCode = Str::random(10);
@@ -222,9 +168,13 @@ class ProductController extends Controller
         $meta = $product->meta;
         $seo = $product->seo;
 
+        $productStatService = new ProductStatService($product);
+        $uploadedVideosCountToStreamService = $productStatService->uploadedMainVideosToStreamServiceCount();
+        $mainVideosCount = $productStatService->productItemsThatHaveMainVideoCount();
+
         return WebResponse::view(
             'modules.lms.product.form-upload-catalogue-banner',
-            compact('seo', 'meta', 'product', 'deleteCode', 'channels')
+            compact('seo', 'meta', 'product', 'deleteCode', 'channels', 'uploadedVideosCountToStreamService', 'mainVideosCount')
         );
     }
 
@@ -325,126 +275,6 @@ class ProductController extends Controller
         return JsonResponse::success('ذخیره شد');
     }
 
-    private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)
-    {
-        $isIndexProduct = is_null($productItem);
-        $user = UserService::user();
-        $darbaan = new DarbaanService();
-
-        try {
-            $data = $this->checkVideoScreenConditions($slug, $request->getClientIp(), $productItem);
-            $darbaan->verify($user->id, $productItem->id);
-            $productItemId = is_null($productItem->equal_to) ? $productItem->id : $productItem->equal_to;
-            $userItem = UserItem::findByItemAndUser($user->id, $productItemId);
-            $userTokenForFileUpload = generateStorageJWTToken($user->id);
-
-            if ($user->can('manage_options')) {
-                $wizard = EnrollmentWizard::fromUserAndProduct($user->id, $data['product']);
-            } else {
-                $wizard = EnrollmentWizard::fromEnrollment($data['enrollment']);
-            }
-
-            $chapters = $wizard->getChaptersWithLogs();
-            $stats = $wizard->getStats();
-
-            $productScreenDTO = ProductScreenDTO::fromController([
-                'user' => $user,
-                'product' => $data['product'],
-                'productItem' => $productItem,
-                'chapters' => $chapters,
-                'stats' => $stats,
-                'userItem' => $userItem,
-                'userToken' => $userTokenForFileUpload,
-                'enrollment' => $data['enrollment'],
-                'isIndexProduct' => $isIndexProduct,
-            ]);
-
-            return WebResponse::view('modules.lms.product.screen.course.index', compact('productScreenDTO'));
-        } catch (Exception $exception) {
-            return WebResponse::view('modules.lms.errors.access', ['errorMessage' => $exception->getMessage()]);
-        }
-    }
-
-    private function showKataItem(Request $request, ProductItem $productItem)
-    {
-        /** @var Question $kata */
-        $kata = Question::query()->where('product_item_id', $productItem->id)->first();
-        if ($request->get('start') && is_null($kata->answerForUser(UserService::user()))) {
-            $kata->answer(UserService::user())->save();
-        }
-        $answer = $kata->answerForUser(UserService::userId());
-        return WebResponse::view('modules.lms.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
-    }
-
-    private function checkVideoScreenConditions(string $slug, string $clientIp, ProductItem $productItem = null): array
-    {
-        $user = UserService::user();
-
-        /** @var Product $product */
-        $product = Product::query()
-            ->with([
-                'items' => function ($query) {
-                    $query->whereNotNull('published_at');
-                }
-            ])
-            ->where('slug', $slug)->first();
-
-        if (!$product) {
-            throw ProductApplicationException::couldNotFindProductItem();
-        }
-        if (!$product->hasNonChapterPublishedItems()) {
-            throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
-        }
-
-        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
-
-        if (is_null($productItem)) {
-            $productItem = $product->firstItem()->id;
-        }
-
-        if (!$enrollment && !AccessService::isAdmin()) {
-            if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
-                WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
-            }
-            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
-        }
-
-        if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {
-            throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
-        }
-
-        if ($productItem) {
-            UserItem::visited($user, $productItem, Ip::fromString($clientIp));
-        }
-
-        return [
-            'product' => $product,
-            'enrollment' => $enrollment,
-        ];
-    }
-
-    private function addDefaultItemsIfItIsAssessment(Request $request, Product $product, ProductItem $chapter, $type)
-    {
-        $certificationItems = ProductItemType::certificationDefaultItems();
-
-        if (in_array($type, [ProductItemType::Assessment, ProductItemType::Contest])) {
-            $request->add(['course_id' => $product->id]);
-            foreach ($certificationItems as $order => $item) {
-                if ($item['type'] == 'quiz') {
-                    if (in_array($item['type'] . $order, $request->get('certificationItems'))) {
-                        $request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
-                        $this->addItem($request);
-                    }
-                } else {
-                    if (in_array($item['type'], $request->get('certificationItems'))) {
-                        $request->request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
-                        $this->addItem($request);
-                    }
-                }
-            }
-        }
-    }
-
     public function delete(Request $request, Product $product)
     {
         $DeleteProductValidator = DeleteProductValidator::validateOrFail($request->all());
@@ -483,7 +313,6 @@ class ProductController extends Controller
         ]);
     }
 
-
     public function metadata(Request $request, Product $product)
     {
         $meta = $product->meta;
@@ -501,5 +330,20 @@ class ProductController extends Controller
         $product->save();
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+    }
+
+    public function uploadToStreamService(Request $request, Product $product)
+    {
+        if ($request->get('confirm') != 'true') {
+            return JsonResponse::unprocessableEntity('لطفا تیک اطمینان انتقال را بزنید');
+        }
+
+        try {
+            ProductToStreamJob::dispatch($product);
+        } catch (BusinessException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success(sprintf("در حال انتقال جلسات به سرویس %s", config('services.video_streaming.provider')));
     }
 }
