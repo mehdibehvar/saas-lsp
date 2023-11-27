@@ -10,7 +10,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class VideoTimeInPayloadJob implements ShouldQueue
+class UpdateVideoDurationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -27,6 +27,6 @@ class VideoTimeInPayloadJob implements ShouldQueue
             'payload' => json_encode($payload),
         ]);
 
-        ChapterTimeInPayloadJob::dispatch($this->productItem->parent);
+        UpdateChapterDurationJob::dispatch($this->productItem->parent);
     }
 }

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class ChapterTimeInPayloadJob implements ShouldQueue
+class UpdateChapterDurationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -41,6 +41,6 @@ class ChapterTimeInPayloadJob implements ShouldQueue
             'payload' => json_encode($parentPayload),
         ]);
 
-        ProductTimeInMetaJob::dispatch($this->chapter->product);
+        UpdateProductDurationJob::dispatch($this->chapter->product);
     }
 }

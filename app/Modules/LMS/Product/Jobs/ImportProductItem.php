@@ -68,6 +68,6 @@ class ImportProductItem implements ShouldQueue
             'updated_at' => now(),
         ]);
 
-        VideoTimeInPayloadJob::dispatch($this->productItem);
+        UpdateVideoDurationJob::dispatch($this->productItem);
     }
 }
