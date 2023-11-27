@@ -15,7 +15,7 @@
 export default {
   name: "StarRate",
   props: {
-    rate: Number|String,
+    rate: Number | String,
     totalRate: {
       type: Number,
       default: 5
@@ -23,7 +23,7 @@ export default {
   },
   methods: {
     roundRate(rating) {
-      return (Math.floor(rating * 2) / 2)
+      return (Math.floor(rating) + Math.ceil(rating)) / 2
     }
   },
 }

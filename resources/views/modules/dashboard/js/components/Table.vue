@@ -42,8 +42,10 @@ export default {
   components: {
     Modal
   },
+  emits: ['update-data'],
   props: {
     data: Object,
+    index: Number
   },
   data: function () {
     return {

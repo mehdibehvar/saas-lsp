@@ -121,6 +121,7 @@ class WidgetTableSeeder extends Seeder
             'payload' => ['thumbnail' => 'widget-manager/user-dashboard.png'],
         ]);
 
+        Widget::query()->where('slug', '=', 'business-insight')->delete();
         Widget::query()->where('slug', '=', 'hlms-user-courses')->delete();
 
         Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [

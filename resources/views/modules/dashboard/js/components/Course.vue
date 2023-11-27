@@ -32,7 +32,7 @@
       </div>
     </div>
 
-    <div class="col-xxl-4 col-sm-6" v-if="data.courses.length">
+    <div class="col-xxl-4 col-sm-6" v-if="data.courses && data.courses.length">
       <a :href="data.more_course_url"
          class="card-add-section secondary flex-xxl-column justify-content-center">
         <i class="si-playlist-play"></i>
