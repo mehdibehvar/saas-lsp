@@ -1,4 +1,4 @@
-<form method="post" action="{{ route('auth.pre.login') }}" id="pre-login" data-jsc="ajax-form" data-stable="true"
+<div method="post" action="{{ route('auth.pre.login') }}" id="pre-login" data-jsc="ajax-form" data-stable="true"
       data-after-success="wizard" data-wizard=".card-login" class="card card-auth wizard-item active">
     @csrf
 
@@ -28,4 +28,4 @@
         @endif
 
     </div>
-</form>
+</div>

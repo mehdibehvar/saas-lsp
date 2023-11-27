@@ -1,4 +1,4 @@
-<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
+<div class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
@@ -48,4 +48,4 @@
     @endif
 
     @relativeInclude('_submit-btn', ['content' => '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm'])
-</form>
+</div>
