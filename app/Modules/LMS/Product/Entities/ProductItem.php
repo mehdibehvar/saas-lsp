@@ -6,9 +6,6 @@ use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
-use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
-use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
-use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -17,7 +14,6 @@ use App\Modules\LMS\QC\Entities\Note;
 use App\Core\User\Facades\UserService;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -87,19 +83,6 @@ class ProductItem extends Model
     }
 
     /*Functions*/
-
-    public function addAttachment(Attachment $attachment)
-    {
-        if ($this->hasMainVideo() && $attachment->isMainVideo()) {
-            throw ProductItemApplicationException::duplicateVideo();
-        }
-        $this->attachments()->save($attachment);
-
-        UpdateProductItemAttachmentDurationSum::dispatch($this);
-        UpdateChapterAttachmentDurationSum::dispatch(ProductItem::find($this->parent_id));
-        UpdateProductAttachmentDurationSum::dispatch(Product::find($this->product_id));
-    }
-
     public function hasMainVideo(): bool
     {
         return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;

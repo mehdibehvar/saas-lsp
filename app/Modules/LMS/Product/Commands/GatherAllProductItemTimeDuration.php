@@ -5,9 +5,9 @@ namespace App\Modules\LMS\Product\Commands;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Events\UpdateChapterAttachmentDurationSum;
-use App\Modules\LMS\Product\Events\UpdateProductAttachmentDurationSum;
-use App\Modules\LMS\Product\Events\UpdateProductItemAttachmentDurationSum;
+use App\Modules\LMS\Product\Jobs\UpdateChapterDurationJob;
+use App\Modules\LMS\Product\Jobs\UpdateProductDurationJob;
+use App\Modules\LMS\Product\Jobs\UpdateVideoDurationJob;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -57,7 +57,7 @@ class GatherAllProductItemTimeDuration extends Command
             ->orderBy('order')
             ->chunk(100, function ($items) {
                 foreach ($items as $item) {
-                    UpdateProductItemAttachmentDurationSum::dispatch($item);
+                    UpdateVideoDurationJob::dispatch($item);
                 }
             });
 
@@ -69,10 +69,10 @@ class GatherAllProductItemTimeDuration extends Command
             ->get();
 
         foreach ($chapters as $chapter) {
-            UpdateChapterAttachmentDurationSum::dispatch($chapter);
+            UpdateChapterDurationJob::dispatch($chapter);
         }
 
 
-        UpdateProductAttachmentDurationSum::dispatch(Product::find($product->id));
+        UpdateProductDurationJob::dispatch(Product::find($product->id));
     }
 }

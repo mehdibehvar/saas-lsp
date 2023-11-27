@@ -1,19 +1,20 @@
 <?php
 
-namespace App\Modules\LMS\Product\Events;
+namespace App\Modules\LMS\Product\Jobs;
 
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class UpdateProductItemAttachmentDurationSum implements ShouldQueue
+class UpdateVideoDurationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(private ProductItem $productItem)
+    public function __construct(private readonly ProductItem $productItem)
     {
     }
 
@@ -25,5 +26,7 @@ class UpdateProductItemAttachmentDurationSum implements ShouldQueue
         $this->productItem->update([
             'payload' => json_encode($payload),
         ]);
+
+        UpdateChapterDurationJob::dispatch($this->productItem->parent);
     }
 }

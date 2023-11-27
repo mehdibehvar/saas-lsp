@@ -1,21 +1,21 @@
 <?php
 
-namespace App\Modules\LMS\Product\Events;
+namespace App\Modules\LMS\Product\Jobs;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Entities\HasAttachment;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use App\Core\Attachment\Entities\HasAttachment;
 
-class UpdateProductAttachmentDurationSum implements ShouldQueue
+class UpdateProductDurationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(private Product $product)
+    public function __construct(private readonly Product $product)
     {
     }
 
@@ -29,11 +29,12 @@ class UpdateProductAttachmentDurationSum implements ShouldQueue
             ->pluck('attachment_id')
             ->toArray();
 
-        $meta['attachment_duration_sum'] = Attachment::findMany($attachmentsIds)->sum('duration');
+        $meta['attachment_duration_sum'] = Attachment::query()
+            ->whereIn('id', $attachmentsIds)
+            ->sum('duration');
 
         $this->product->update([
             'meta' => $meta,
         ]);
     }
-
 }
