@@ -230,7 +230,7 @@ class Cart extends Model
             return $finalItemsPrice;
         }
 
-        return CouponUtility::applyCouponOnPrice(
+        return CouponUtility::applyOnPrice(
             $finalItemsPrice,
             $this->coupon->type,
             $this->coupon->value

@@ -14,6 +14,7 @@ class ProductsResource extends JsonResource
 {
     public function toArray($request)
     {
+        // TODO: refactor and moved campaign data
         $campaignData = [];
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
@@ -22,7 +23,7 @@ class ProductsResource extends JsonResource
                 $this->resource->id
             );
             if (!empty($campaignData)) {
-                $finalPrice = CouponUtility::applyCouponOnPrice(
+                $finalPrice = CouponUtility::applyOnPrice(
                     $this->resource->price,
                     $campaignData['coupon_type'],
                     $campaignData['coupon_value'],

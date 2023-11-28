@@ -6,7 +6,7 @@ use App\Modules\SalesFlow\Cart\Enums\CouponType;
 
 class CouponUtility
 {
-    public static function applyCouponOnPrice(int|float $price, string|CouponType $couponType, int $couponValue)
+    public static function applyOnPrice(int|float $price, string|CouponType $couponType, int $couponValue)
     {
         if (is_string($couponType)) {
             $couponType = CouponType::from($couponType);
