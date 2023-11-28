@@ -531,13 +531,13 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
 
         if (is_null($this->email)) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         try {
             $avatar = Gravatar::get($this->email);
         } catch (\Exception $e) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         $this->meta = array_merge($this->meta ?? [], compact('avatar'));
@@ -664,7 +664,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                 try {
                     $avatar = Gravatar::get($this->attributes['email']);
                 } catch (\Exception $e) {
-                    return asset('img/gravatar.jpeg');
+                    return Vite::asset('resources/assets/img/gravatar.jpeg');
                 }
 
                 $this->avatar_url = $avatar;
@@ -672,7 +672,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
                 return $avatar;
             } else {
-                return asset('img/gravatar.jpeg');
+                return Vite::asset('resources/assets/img/gravatar.jpeg');
             }
         }
 

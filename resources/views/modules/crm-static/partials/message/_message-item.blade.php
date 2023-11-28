@@ -17,7 +17,7 @@ $array_icon_rand = $array_icon[rand(0,3)];
             <div class="list-col md">
                 <span class="title">{{ FAKER('date') .' ساعت: ۱۳:۵۴' }}</span>
                 <small class="subtitle">
-                    <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}"
+                    <img src="{{ Vite::asset('resources/assets/img/demo/avatar').'/'.rand(1,22).'.png' }}"
                          alt="{{ FAKER('full_name') }}" class="avatar sm">
                     {{ 'توسط: '.FAKER('full_name') }}
                 </small>

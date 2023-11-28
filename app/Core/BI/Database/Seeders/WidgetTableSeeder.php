@@ -38,7 +38,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product', 'enrollment', 'support', 'qc', 'accounting'],
             'order' => 4,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/turnover.png']
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/turnover.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-sales-chart'], [
@@ -46,7 +46,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product', 'enrollment', 'accounting'],
             'order' => 5,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/turnover.png']
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/turnover.png')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-courses'], [
@@ -54,7 +54,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product'],
             'order' => 6,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-course-sales-chart'], [
