@@ -1,1 +1,1 @@
-<script src="<?=asset('js/dashboard.js') ?>"></script>
+<script src="<?=Vite::asset('resources/assets/js/dashboard.js') ?>"></script>

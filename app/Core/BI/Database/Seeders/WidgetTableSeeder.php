@@ -63,7 +63,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product', 'enrollment', 'accounting'],
             'order' => 7,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-sales-boxes'], [
@@ -71,7 +71,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product', 'accounting'],
             'order' => 8,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-sales-lists'], [
@@ -79,7 +79,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => ['lms', 'product', 'accounting'],
             'order' => 9,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/hlms-stats.webp'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-static-text'], [
@@ -87,7 +87,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 10,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/static-banner.jpg'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'teacher-filter'], [
@@ -95,7 +95,7 @@ class WidgetTableSeeder extends Seeder
             'required_modules' => [],
             'order' => 11,
             'is_active' => 1,
-            'payload' => ['thumbnail' => 'resources/assets/img/widget-manager/static-banner.jpg'],
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'static-banner'], [
