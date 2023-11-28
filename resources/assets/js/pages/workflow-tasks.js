@@ -1,5 +1,6 @@
 import {select2Ajax} from '../configs/select2-config';
-import { initPd } from '../configs/jalali-pd';
+import {generateCouponCode} from '../app/randoms';
+
 function reloadCurrentTask(data) {
     let tab = $(data.tag).data('tab'),
         reloadBtn = $('.reload-current-task'),
@@ -49,7 +50,7 @@ function initializeSelect2() {
                 text: item.display_name,
             };
         });
-      
+
         return {
             results: results,
         };
@@ -96,11 +97,11 @@ function initializeSelect2() {
 
         updateRelatedTo(_this)
     });
-    initPd();
 }
 
 $(function () {
     let collapseAllTasksState = 'add-class';
+
     $(document).on('click', '.collapse-all-tasks', function () {
         $(this).children().toggleClass('d-none')
 
@@ -121,76 +122,13 @@ $(function () {
         $(target).addClass('show').show();
     });
 
-    const generateCouponCode = (name) => {
-        let map = {
-                'ا': 'a',
-                'آ': 'a',
-                'ب': 'b',
-                'پ': 'p',
-                'ت': 't',
-                'ث': 's',
-                'ج': 'j',
-                'چ': 'ch',
-                'ح': 'h',
-                'خ': 'kh',
-                'د': 'd',
-                'ذ': 'z',
-                'ر': 'r',
-                'ز': 'z',
-                'ژ': 'zh',
-                'س': 's',
-                'ش': 'sh',
-                'ص': 's',
-                'ض': 'z',
-                'ط': 't',
-                'ظ': 'z',
-                'ع': 'a',
-                'غ': 'gh',
-                'ف': 'f',
-                'ق': 'gh',
-                'ک': 'k',
-                'گ': 'g',
-                'ل': 'l',
-                'م': 'm',
-                'ن': 'n',
-                'و': 'v',
-                'ه': 'h',
-                'ی': 'i',
-                'ي': 'i',
-            },
-            i = 0,
-            fName = '';
-
-        // dash, underline, space, half space, ـ
-        name = name.split(/[-_ ‌,ـ]/)[0]
-        // name = name.replace(' ', '')
-        for (i; i < name.length; i++) {
-            if (i !== 0 && name[i] === 'و') {
-                fName += 'o';
-                continue;
-            }
-
-            if (name[i] !== undefined) {
-                if (map[name[i]] === undefined) {
-                    fName += name[i];
-                    continue;
-                }
-                fName += map[name[i]];
-            }
-        }
-
-        return fName + generateRandomNumber(10, 99) + generateRandomString(4, true);
-    };
-
-    $('form.coupon-form.new input[name=label]').each(function (index, elm) {
-        $(elm).val(generateCouponCode($(elm).data('name')));
-    });
-
     $(document).on('click', '.coupon-form .reload-coupon-code', function (e) {
         e.preventDefault();
         e.stopPropagation();
 
-        $(this).parent().parent().find('input[name=label]').val(generateCouponCode())
+        let _label = $(this).parent().parent().find('input[name=label]');
+
+        _label.val(generateCouponCode(_label.data('name')))
     });
 
     $('.fa-number').each(function (index, elm) {
@@ -259,5 +197,9 @@ $(function () {
         }
 
         initializeSelect2();
+
+        $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+            $(elm).val(generateCouponCode($(elm).data('name')));
+        });
     });
 });

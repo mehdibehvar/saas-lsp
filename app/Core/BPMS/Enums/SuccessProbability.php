@@ -2,6 +2,8 @@
 
 namespace App\Core\BPMS\Enums;
 
+use Illuminate\Support\Facades\Vite;
+
 enum SuccessProbability: int
 {
     case VeryLow = 1;
@@ -35,11 +37,11 @@ enum SuccessProbability: int
     public function toImage()
     {
         return match ($this) {
-            self::VeryLow => asset('img/face/angry.svg'),
-            self::Low => asset('img/face/bad.svg'),
-            self::Middle => asset('img/face/meh.svg'),
-            self::High => asset('img/face/smile.svg'),
-            self::VeryHigh => asset('img/face/hearts.svg'),
+            self::VeryLow => Vite::asset('resources/assets/img/face/angry.svg'),
+            self::Low => Vite::asset('resources/assets/img/face/bad.svg'),
+            self::Middle => Vite::asset('resources/assets/img/face/meh.svg'),
+            self::High => Vite::asset('resources/assets/img/face/smile.svg'),
+            self::VeryHigh => Vite::asset('resources/assets/img/face/hearts.svg'),
         };
     }
 }
