@@ -49,6 +49,7 @@ class UserMeResourceCollection extends JsonResource
             'cart_items_count' => $this->cart_items_count,
             'employee' => isset($this->resource->toArray()['employee']) ? new EmployeeResourceCollection($this->employee) : null,
             'positions_name_en' => $this->positions_name_en ?? [],
+            'permissions' => $this->permissions,
         ];
     }
 }
