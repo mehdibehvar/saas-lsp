@@ -18,12 +18,12 @@ class WorkflowVariableValidator extends EntityValidator
             'name_en' => 'required|string|max:256',
             'type' => 'required|in:' . implode(',', array_column(WorkflowVariablesType::cases(), 'value')),
             'state_id' => 'nullable|in:' . implode(',', $workflow->states->pluck('id')->toArray()),
-            'validation' => 'required|string|max:256',
             'description' => 'nullable|string',
             'payload' => 'nullable|array',
             'direction' => 'nullable|in:ltr,rtl',
             'display_in_client_form' => 'nullable|in:on',
             'is_key' => 'nullable|in:on',
+            'is_required' => 'nullable|in:on',
         ];
     }
 }
