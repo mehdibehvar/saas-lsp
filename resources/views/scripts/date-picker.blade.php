@@ -1,12 +1,11 @@
-<script src="/datepicker/jquery-1.10.1-min.js"></script>
-<script src="/datepicker/datepicker.js"></script>
-<link rel="stylesheet" href="/datepicker/datepicker.css">
+<script src="{{ asset('datepicker/jquery-1.10.1-min.js') }}"></script>
+<script src="{{ asset('datepicker/datepicker.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('datepicker/datepicker.css') }}">
 
 <?php $date_format = $date_format ?? 'YYYY-0M-0D'; ?>
 
 <script>
-    function initDatepicker()
-    {
+    function initDatepicker() {
         $(".datepicker").persianDatepicker({
             formatDate: "<?= $date_format ?>",
             cellWidth: 40,

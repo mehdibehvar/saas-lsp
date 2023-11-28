@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar xxl ms-2" data-tooltip="{{ $notice->creator->display_name ?? 'سیستم' }}"
-                     src="{{ $notice->creator->avatar_url ?? asset('img/7l-robot-light.png') }}">
+                     src="{{ $notice->creator->avatar_url ?? Vite::asset('resources/assets/img/7l-robot-light.png') }}">
             </div>
             <div class="list-col">
                 <div class="title">توسط: {{ $notice->creator->display_name }}</div>

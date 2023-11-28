@@ -16,5 +16,5 @@
         @endif
     </div>
 @else
-    <img class="w-50 m-auto" src="{{  asset('img/icons/board-card.svg') }}" alt="">
+    <img class="w-50 m-auto" src="{{  Vite::asset('resources/assets/img/icons/board-card.svg') }}" alt="">
 @endisset

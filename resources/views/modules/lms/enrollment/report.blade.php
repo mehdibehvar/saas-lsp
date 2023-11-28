@@ -444,7 +444,7 @@
                                 <div class="list-col full">
                                     <span class="title md">چگونه خط به خط کدها را تست کنم تا به ایراد برسم؟</span>
                                     <small class="subtitle">
-                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('demo/avatar/10.png') }}">
+                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('resources/assets/img/demo/avatar/10.png') }}">
                                         هاني روحانی
                                     </small>
                                 </div>
@@ -469,7 +469,7 @@
                                 <div class="list-col full">
                                     <span class="title md">ناموفق بودن در پیاده سازی</span>
                                     <small class="subtitle">
-                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('demo/avatar/10.png') }}">
+                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('resources/assets/img/demo/avatar/10.png') }}">
                                         هاني روحانی
                                     </small>
                                 </div>
@@ -494,7 +494,7 @@
                                 <div class="list-col full">
                                     <span class="title md">نکته اموزشی - خلاصه درس نصب وردپرس در لوکال  و ایجاد دیتابیس قبل از نصب</span>
                                     <small class="subtitle">
-                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('demo/avatar/10.png') }}">
+                                        <img class="avatar sm d-none d-sm-inline" title="هاني روحانی" src="{{ Vite::image('resources/assets/img/demo/avatar/10.png') }}">
                                         هاني روحانی
                                     </small>
                                 </div>

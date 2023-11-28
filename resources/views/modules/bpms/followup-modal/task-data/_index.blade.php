@@ -69,7 +69,7 @@
                     @else
                         <span>
                             <img class="avatar lg ms-2" data-tooltip="سیستم"
-                                 src="{{ asset('img/7l-robot-light.png') }}">
+                                 src="{{ Vite::asset('resources/assets/img/7l-robot-light.png') }}">
                             سیستم
                         </span>
                     @endif

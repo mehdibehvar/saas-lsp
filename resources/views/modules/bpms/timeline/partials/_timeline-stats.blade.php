@@ -25,7 +25,7 @@
         </button>
     @endif
     @if($timelineStats->noSale())
-        <img style="width:32px" src="{{ asset('img/face/bad.svg') }}" alt="sad">
+        <img style="width:32px" src="{{ Vite::asset('resources/assets/img/face/bad.svg') }}" alt="sad">
         <span class="t-title">امروز فروشی نداشتی!</span>
     @else
         <span class="t-title fa-number">{{ $timelineStats->successfulTasksCount() }} فروش موفق در امروز</span>
