@@ -29,8 +29,8 @@
 
         @font-face {
             font-family: 'iransansxv';
-            src: url('{{ asset('css/fonts/iransans/iransansxv.woff') }}') format('woff-variations'),
-            url('{{ asset('css/fonts/iransans/iransansxv.woff') }}') format('woff');
+            src: url('{{ Vite::asset('resources/assets/css/fonts/iransans/iransansxv.woff') }}') format('woff-variations'),
+            url('{{ Vite::asset('resources/assets/css/fonts/iransans/iransansxv.woff') }}') format('woff');
             font-weight: 100 900;
             font-display: fallback;
         }

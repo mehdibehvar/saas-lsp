@@ -425,7 +425,7 @@ class Product extends Model
 
     public function getIconAttribute()
     {
-        return $this->payload['icon_single_color'] ?? asset('img/lms/default-icon.svg');
+        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/lms/default-icon.svg');
     }
 
     public function setIconSingleColorAttribute($value)

@@ -5,7 +5,7 @@
                 <div class="col-xxl-9 col-xl-8 col-lg-7 col-md-8 d-flex align-items-center gap-2">
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
                          style="border-radius: 7px;"
-                         src="{{ $task->owner->avatar_url ?? asset('img/gravatar.jpeg') }}">
+                         src="{{ $task->owner->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span

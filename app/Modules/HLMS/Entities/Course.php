@@ -89,7 +89,7 @@ class Course extends Model
 
     public function getIconAttribute()
     {
-        return $this->payload['icon_single_color'] ?? asset('img/hlms/default-icon.svg');
+        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/hlms/default-icon.svg');
     }
 
     public function getTotalSectionsCount()

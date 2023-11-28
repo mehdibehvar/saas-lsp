@@ -40,7 +40,7 @@ $inEditMode = request('mode') == 'edit';
                 <div class="page-editor-card h-100 b-0 justify-content-center d-flex">
                     <img
                         {{ $inEditMode ? 'data-e=image:top_image' : '' }} data-mode="just-for-route" class="{{ $pageMeta['top_image']['classes'] ?? 'card-img-top' }}"
-                        src="{{ isset($pageMeta['top_image']['image']) ? storage_url($pageMeta['top_image']['image']) : asset('img/logo.svg') }}"
+                        src="{{ isset($pageMeta['top_image']['image']) ? storage_url($pageMeta['top_image']['image']) : Vite::asset('resources/assets/img/logo.svg') }}"
                         alt="{{ $pageMeta['top_image']['alt'] ?? 'Card image cap' }}">
                 </div>
             </div>
@@ -51,7 +51,7 @@ $inEditMode = request('mode') == 'edit';
                            width="{{ $pageMeta['top_video']['width'] ?? '100%' }}"
                            height="{{ $pageMeta['top_video']['height'] ?? '100%' }}">
                         <source
-                            src="{{ isset($pageMeta['top_video']['video']) ? storage_url($pageMeta['top_video']['video']) : asset('img/demo/test.mp4') }}"
+                            src="{{ isset($pageMeta['top_video']['video']) ? storage_url($pageMeta['top_video']['video']) : Vite::asset('resources/assets/img/demo/test.mp4') }}"
                             type="{{ $pageMeta['top_video']['type'] ?? 'video/mp4' }}">
                         Your browser does not support the video tag.
                     </video>

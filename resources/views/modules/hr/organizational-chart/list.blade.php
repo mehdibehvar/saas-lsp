@@ -376,7 +376,7 @@
 
 
             chart.on('exportstart', function (sender, args) {
-                args.styles += '<link href="{{ asset('css/fonts.css') }}" rel="stylesheet">';
+                args.styles += '<link href="{{ Vite::asset('resources/assets/css/fonts.css') }}" rel="stylesheet">';
                 args.styles += document.getElementById('balkan-org-chart-export-style').outerHTML;
             });
             chart.load(nodes);
