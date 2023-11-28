@@ -21,7 +21,7 @@
                             <div class="content">
                                 <div class="scrollable">
                                     <img class="avatar sm d-none d-sm-inline" title="MGazori"
-                                         src="{{asset('img/demo/avatar/'.FAKER('avatar'))}}">
+                                         src="{{ Vite::asset('resources/assets/img/demo/avatar/'.FAKER('avatar'))}}">
                                     <div class="list-col full">
                                         <span class="title md">سوال تستی است</span>
                                         <small class="subtitle">
@@ -49,7 +49,7 @@
                         <div class="content">
                             <div class="scrollable">
                                 <img class="avatar sm d-none d-sm-inline" title="MGazori"
-                                     src="{{asset('img/demo/avatar/'.FAKER('avatar'))}}">
+                                     src="{{ Vite::asset('resources/assets/img/demo/avatar/'.FAKER('avatar'))}}">
 
                                 <div class="list-col full">
                                     <span class="title md">اموزش نصب پایتون را داریم؟</span>
@@ -79,7 +79,7 @@
                         <a href="#" class="list-row">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar sm d-none d-sm-inline" title="MGazori" src="{{asset('img/demo/avatar/'.FAKER('avatar'))}}">
+                                    <img class="avatar sm d-none d-sm-inline" title="MGazori" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.FAKER('avatar'))}}">
                                     <div class="list-col full">
                                         <span class="title md">اموزش نصب پایتون را داریم؟</span>
                                         <small class="subtitle">
@@ -112,7 +112,7 @@
                                 <div class="scrollable">
 
                                     <img class="avatar sm d-none d-sm-inline" title="MGazori"
-                                         src="{{asset('img/demo/avatar/'.FAKER('avatar'))}}">
+                                         src="{{ Vite::asset('resources/assets/img/demo/avatar/'.FAKER('avatar'))}}">
 
                                     <div class="list-col full">
                                         <span class="title md">سوال تستی است</span>
