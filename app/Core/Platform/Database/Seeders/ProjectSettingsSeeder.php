@@ -8,6 +8,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Vite;
 
 class ProjectSettingsSeeder extends Seeder
 {

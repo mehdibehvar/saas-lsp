@@ -4,6 +4,7 @@ namespace App\Core\BI\Database\Seeders;
 
 use App\Core\BI\Entities\Widget;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Vite;
 
 class WidgetTableSeeder extends Seeder
 {
