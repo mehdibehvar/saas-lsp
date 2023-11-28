@@ -4,6 +4,7 @@ namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowVariable;
+use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Validators\WorkflowVariableValidator;
 use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -16,9 +17,8 @@ class WorkflowVariableController
         $validator = WorkflowVariableValidator::validateOrFail($request->all());
         $data = $validator->only([
             'name_fa', 'name_en', 'type', 'direction',
-            'validation', 'description', 'payload',
-            'display_in_client_form', 'is_key',
-            'state_id',
+            'description', 'payload', 'display_in_client_form',
+            'is_key', 'state_id', 'is_required',
         ]);
 
         $choices = null;
@@ -27,13 +27,20 @@ class WorkflowVariableController
             $choices = array_filter($choices);
         }
         $direction = $data['direction'] ?? 'rtl';
+        $validation = isset($data['is_required']) ? 'required|' : 'nullable|';
+        $variableType = WorkflowVariablesType::from($data['type']);
+        if ($variableType->isSelect()) {
+            $validation .= 'in:' . implode(',', $choices);
+        }else {
+            $validation .= $variableType->getValidationRules();
+        }
 
         $variable->workflow_id = $workflow->id;
         $variable->state_id = $data['state_id'];
         $variable->type = $data['type'];
         $variable->name_fa = $data['name_fa'];
         $variable->name_en = $data['name_en'];
-        $variable->validation = $data['validation'];
+        $variable->validation = $validation;
         $variable->description = $data['description'] ?? null;
         $variable->payload = compact('choices', 'direction');
         $variable->display_in_client_form = isset($data['display_in_client_form']);

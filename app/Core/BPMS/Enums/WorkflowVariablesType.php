@@ -12,11 +12,9 @@ enum WorkflowVariablesType: string
     case Textarea = 'textarea';
     case File = 'file';
     case Datetime = 'datetime';
-
-    // new
-//    case Email = 'email';
-//    case Mobile = 'mobile';
-//    case Url = 'url';
+    case Email = 'email';
+    case Mobile = 'mobile';
+    case Url = 'url';
 
     public function isSelect()
     {
@@ -33,7 +31,25 @@ enum WorkflowVariablesType: string
             self::Float => 'عدد اعشاری',
             self::Boolean => 'بولین',
             self::Datetime => 'تاریخ',
-            self::File => 'فایل'
+            self::File => 'فایل',
+            self::Email => 'ایمیل',
+            self::Mobile => 'موبایل',
+            self::Url => 'Url',
+        };
+    }
+
+    public function getValidationRules()
+    {
+        return match ($this) {
+            self::Select => 'custom',
+            self::String, self::Textarea => 'string',
+            self::Integer, self::Float => 'numeric',
+            self::Boolean => 'in:0,1',
+            self::Datetime => 'date',
+            self::File => 'file|max:1024',
+            self::Email => 'email',
+            self::Mobile => 'mobile',
+            self::Url => 'url',
         };
     }
 }
