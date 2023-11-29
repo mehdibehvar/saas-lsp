@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Services;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -144,22 +145,28 @@ class ProductItemNavigationService
         return $this->addIsLocked($item, $user);
     }
 
-    public function resumeCourse(Enrollment $enrollment, User $user): ?ProductItem
+    public function resumeCourse(Enrollment $enrollment, User $user, EnrollmentLogType $type = EnrollmentLogType::Completed): ?ProductItem
     {
         $course = $enrollment->entity->items()
+            ->select('lms_product_items.*')
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->whereHas('enrollmentLog',
-                fn ($query) => $query->where('user_id', $user->id)
-                    ->where('enrollment_id', $enrollment->id)
-                    ->whereNotNull('completed_at')
+            ->join('lms_enrollment_logs', fn ($join) => $join
+                ->on('lms_enrollment_logs.product_item_id', '=', 'lms_product_items.id')
+                ->where('user_id', $user->id)
+                ->where('enrollment_id', $enrollment->id)
+                ->whereNotNull($type->resumeConditionField())
             )
-            ->orderByDesc('order')
+            ->orderByDesc($type->resumeOrderField())
             ->first();
 
         if (! $course) {
             $chapter = $this->firstChapterOfProduct($enrollment->entity);
             return $this->firstCourseOfChapter($chapter, $user);
+        }
+
+        if ($type === EnrollmentLogType::Visited) {
+            return $course;
         }
 
         return $this->nextCourse($course, $user, true);
