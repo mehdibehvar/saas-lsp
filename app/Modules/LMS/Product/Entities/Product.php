@@ -30,6 +30,7 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Support\Facades\Vite;
 use function PHPUnit\Framework\isEmpty;
 
 /**
