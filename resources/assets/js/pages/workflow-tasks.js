@@ -187,6 +187,13 @@ $(function () {
         $('.all-progress .' + target).removeClass('d-none')
     });
 
+    $(document).on('change', 'select.users-refer', function () {
+        let _this = $(this),
+            name = _this.find('option:selected').text()
+
+        _this.closest('form').find('textarea[name=result]').val('انتقال به ' + name)
+    });
+
     initializeSelect2();
     updateRelatedTo($('.related_to'));
 
