@@ -3,9 +3,14 @@ import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
 import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
+import postcss from 'rollup-plugin-postcss';
 
 export default defineConfig({
     plugins: [
+        postcss({
+            extract: true, // Use 'true' to enable automatic extraction
+            minimize: true, // Minimize the CSS
+        }),
         ckeditor5({
             theme: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
         }),
