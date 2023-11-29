@@ -10251,16 +10251,16 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.311",
+            "version": "v1.0.310",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "161f0c9868c85a6d2c702bb0d498fbb2b157d47b"
+                "reference": "2f3d64b051d3929ff00f0f62ddd7b2f2f4bab35c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/161f0c9868c85a6d2c702bb0d498fbb2b157d47b",
-                "reference": "161f0c9868c85a6d2c702bb0d498fbb2b157d47b",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/2f3d64b051d3929ff00f0f62ddd7b2f2f4bab35c",
+                "reference": "2f3d64b051d3929ff00f0f62ddd7b2f2f4bab35c",
                 "shasum": ""
             },
             "require": {
@@ -10268,7 +10268,7 @@
                 "imanghafoori/composer-json": "^1.0.10",
                 "imanghafoori/php-abstract-filesystem": "^0.1.4",
                 "imanghafoori/php-search-replace": "^1.1.11",
-                "imanghafoori/php-token-analyzer": ">=0.1.54",
+                "imanghafoori/php-token-analyzer": ">=0.1.51",
                 "imanghafoori/smart-realtime-facades": "^1.1.7",
                 "jetbrains/phpstorm-attributes": "1.*",
                 "laravel/framework": "5.*|6.*|7.*|8.*|9.*|10.*|11.*",
@@ -10316,9 +10316,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.311"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.310"
             },
-            "time": "2023-11-26T22:09:04+00:00"
+            "time": "2023-11-23T22:18:01+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",
@@ -10421,16 +10421,16 @@
         },
         {
             "name": "imanghafoori/php-token-analyzer",
-            "version": "v0.1.54",
+            "version": "v0.1.53",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/php_token_analyzer.git",
-                "reference": "e1398fc6927ecbdf1a17e9fc89aab40a7de3c111"
+                "reference": "8224ddfee1ee36e47eb1aa858180fe4b056891c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/php_token_analyzer/zipball/e1398fc6927ecbdf1a17e9fc89aab40a7de3c111",
-                "reference": "e1398fc6927ecbdf1a17e9fc89aab40a7de3c111",
+                "url": "https://api.github.com/repos/imanghafoori1/php_token_analyzer/zipball/8224ddfee1ee36e47eb1aa858180fe4b056891c2",
+                "reference": "8224ddfee1ee36e47eb1aa858180fe4b056891c2",
                 "shasum": ""
             },
             "require": {
@@ -10465,9 +10465,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/php_token_analyzer/issues",
-                "source": "https://github.com/imanghafoori1/php_token_analyzer/tree/v0.1.54"
+                "source": "https://github.com/imanghafoori1/php_token_analyzer/tree/v0.1.53"
             },
-            "time": "2023-11-26T20:12:33+00:00"
+            "time": "2023-11-23T21:03:18+00:00"
         },
         {
             "name": "imanghafoori/smart-realtime-facades",
@@ -11218,16 +11218,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "1.24.4",
+            "version": "1.24.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "6bd0c26f3786cd9b7c359675cb789e35a8e07496"
+                "reference": "12f01d214f1c73b9c91fdb3b1c415e4c70652083"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/6bd0c26f3786cd9b7c359675cb789e35a8e07496",
-                "reference": "6bd0c26f3786cd9b7c359675cb789e35a8e07496",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/12f01d214f1c73b9c91fdb3b1c415e4c70652083",
+                "reference": "12f01d214f1c73b9c91fdb3b1c415e4c70652083",
                 "shasum": ""
             },
             "require": {
@@ -11259,9 +11259,9 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/1.24.4"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/1.24.3"
             },
-            "time": "2023-11-26T18:29:22+00:00"
+            "time": "2023-11-18T20:15:32+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -13014,5 +13014,5 @@
         "php": "^8.1.0"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.6.0"
 }

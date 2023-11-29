@@ -115,6 +115,11 @@ class Kernel extends ConsoleKernel
         })
             ->name('monitor_queue_listener')
             ->everyFiveMinutes();
+
+        $schedule->call(fn() => Artisan::call('topics:set-community'))
+            ->days(2)
+            ->name('set community id for topics')
+            ->withoutOverlapping();
     }
 
     /**

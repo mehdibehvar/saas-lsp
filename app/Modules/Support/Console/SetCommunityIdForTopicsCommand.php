@@ -18,7 +18,15 @@ class SetCommunityIdForTopicsCommand extends Command
         $this->info("Started process\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $topicsCount = Topic::query()->whereNull('community_id')->count();
+        $topicsCount = Topic::query()
+            ->selectRaw('count(support_topics.id) as topics_count')
+            ->join('lms_product_items', 'lms_product_items.id', '=', 'support_topics.entity_id')
+            ->join('lms_products', 'lms_products.id', '=', 'lms_product_items.product_id')
+            ->where('support_topics.entity_type', 'lms_product_items')
+            ->whereNull('support_topics.community_id')
+            ->whereNotNull('lms_products.community_id')
+            ->first()
+            ?->topics_count ?? 0;
         $progressBar->start($topicsCount);
         $this->info("\n");
 
@@ -32,14 +40,16 @@ class SetCommunityIdForTopicsCommand extends Command
     public function start(&$progressBar)
     {
         Topic::query()
-            ->with(['entity.product'])
-            ->whereNull('community_id')
-            ->where('entity_type', 'lms_product_items')
-            ->chunkById(100, function ($topics) use ($progressBar){
+            ->selectRaw('support_topics.id as support_topics_id, lms_products.community_id')
+            ->join('lms_product_items', 'lms_product_items.id', '=', 'support_topics.entity_id')
+            ->join('lms_products', 'lms_products.id', '=', 'lms_product_items.product_id')
+            ->where('support_topics.entity_type', 'lms_product_items')
+            ->whereNull('support_topics.community_id')
+            ->whereNotNull('lms_products.community_id')
+            ->chunk(100, function ($topics) use ($progressBar){
                 foreach ($topics as $topic) {
-                    $communityId = $topic->entity?->product?->community_id;
-                    $topic->update([
-                        'community_id' => $communityId,
+                    Topic::query()->where('id', $topic->support_topics_id)->update([
+                        'community_id' => $topic->community_id,
                     ]);
 
                     $progressBar->advance();
