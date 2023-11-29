@@ -27,6 +27,7 @@ use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBabakPostDataMigrator;
+use App\Modules\Support\Console\SetCommunityIdForTopicsCommand;
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -59,6 +60,7 @@ class Kernel extends ConsoleKernel
         UpdateCommentsStarts::class,
         UpdateFacultyMembersUsername::class,
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
+        SetCommunityIdForTopicsCommand::class,
     ];
 
     /**
