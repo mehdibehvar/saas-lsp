@@ -46,7 +46,7 @@ enum WorkflowVariablesType: string
             self::Integer, self::Float => 'numeric',
             self::Boolean => 'in:0,1',
             self::Datetime => 'date',
-            self::File => 'file|max:1024',
+            self::File => 'file|max:204800',
             self::Email => 'email',
             self::Mobile => 'mobile',
             self::Url => 'url',
