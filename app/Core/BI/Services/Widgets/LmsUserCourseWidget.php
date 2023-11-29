@@ -7,6 +7,7 @@ use App\Core\BI\Services\Types\Course;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use Illuminate\Support\Facades\Vite;
 
 class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
 {
