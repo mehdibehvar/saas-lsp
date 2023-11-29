@@ -4,6 +4,7 @@ import { toFaNumber as toFaNumberI, toEnNumber as toEnNumberI } from './app/numb
 import {Utils as UtilsI} from './app/utils.js';
 import { GalleryUtils } from './app/gallery-utils.js';
 import { toggleClass } from './app/class-helpers.js';
+import { setQueryParam } from "./app/utilities/query-params";
 
 import './app/randoms.js';
 
@@ -33,7 +34,6 @@ import './app/slug.js';
 
 import './app/otp.js';
 
-
 import './app/gallery-utils.js';
 
 import './app/ajaxt-requests.js';
@@ -60,11 +60,10 @@ import './app/text-copy.js';
 
 import './app/custom-nestable.js';
 
-
-
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;
 window.Utils = UtilsI;
 window.GalleryUtils = GalleryUtils;
 window.toggleClass = toggleClass;
+window.setQueryParam = setQueryParam;
