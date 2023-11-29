@@ -95,7 +95,6 @@
 </form>
 
 @if(($form === 'callback' && $device === $webDevice) || $form === 'redirect')
-    @include('Script::jquery')
     <script>
         function submitForm() {
             document.getElementById('redirect-form').submit()
