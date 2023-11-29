@@ -32,7 +32,17 @@ export const initCkeditor = (uploaderUrl, uploaderApiKey, attachmentStoreUrl, Be
                         {name: 'justify', className: 'text-justify'},
                     ]
                 },
-
+                heading: {
+                    options: [
+                        { model: 'paragraph', title: 'Paragraph' },
+                        { model: 'heading1', view: 'h1', title: 'Heading 1' },
+                        { model: 'heading2', view: 'h2', title: 'Heading 2' },
+                        { model: 'heading3', view: 'h3', title: 'Heading 3' },
+                        { model: 'heading4', view: 'h4', title: 'Heading 4' },
+                        { model: 'heading5', view: 'h5', title: 'Heading 5' },
+                        { model: 'heading6', view: 'h6', title: 'Heading 6' },
+                    ]
+                },
             })
             .then(editor => {
                 editor.editing.view.change(writer => {
@@ -83,6 +93,17 @@ export const initCkeditorMini = (uploaderUrl, uploaderApiKey, attachmentStoreUrl
                         '|',
                         'undo',
                         'redo'
+                    ]
+                },
+                heading: {
+                    options: [
+                        { model: 'paragraph', title: 'Paragraph' },
+                        { model: 'heading1', view: 'h1', title: 'Heading 1' },
+                        { model: 'heading2', view: 'h2', title: 'Heading 2' },
+                        { model: 'heading3', view: 'h3', title: 'Heading 3' },
+                        { model: 'heading4', view: 'h4', title: 'Heading 4' },
+                        { model: 'heading5', view: 'h5', title: 'Heading 5' },
+                        { model: 'heading6', view: 'h6', title: 'Heading 6' },
                     ]
                 },
                 removePlugins: ['BlockQuote', 'Highlight', 'HtmlEmbed', 'SourceEditing', 'VideoUploader', 'VideoUploaderProgress'],
