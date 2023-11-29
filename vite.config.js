@@ -1,24 +1,15 @@
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
 import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
-import postcss from 'rollup-plugin-postcss';
-import postcssNesting from 'postcss-nesting';
 
 export default defineConfig({
     plugins: [
-        vue(),
-        postcss({
-            extract: true, // Use 'true' to enable automatic extraction
-            minimize: true, // Minimize the CSS
-            plugins: [
-                postcssNesting
-            ],
-        }),
         ckeditor5({
-            theme: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
+            theme: require.resolve('@ckeditor/ckeditor5-theme-lark')
         }),
+        vue(),
         laravel({
             input: [
                 // css
@@ -103,14 +94,14 @@ export default defineConfig({
             ext: '.gz', // Set the extension for compressed files
             algorithm: 'gzip',
             threshold: 307200, // Only compress files larger than 300kb
-            filter:'/\.(js|mjs|json|css|html|png)$/i'
-          }),
+            filter: '/\.(js|mjs|json|css|html|png)$/i'
+        }),
     ],
     resolve: {
         alias: {
             '@': '/resources/views/',
             vue: 'vue/dist/vue.esm-bundler.js',
-            '$':  'jQuery',
+            '$': 'jQuery',
         }
     },
     optimizeDeps: {
