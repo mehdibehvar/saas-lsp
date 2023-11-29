@@ -4,17 +4,21 @@ import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
 import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
 import postcss from 'rollup-plugin-postcss';
+import postcssNesting from 'postcss-nesting';
 
 export default defineConfig({
     plugins: [
+        vue(),
         postcss({
             extract: true, // Use 'true' to enable automatic extraction
             minimize: true, // Minimize the CSS
+            plugins: [
+                postcssNesting
+            ],
         }),
         ckeditor5({
             theme: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
         }),
-        vue(),
         laravel({
             input: [
                 // css

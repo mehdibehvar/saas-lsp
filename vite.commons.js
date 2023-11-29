@@ -1,5 +1,6 @@
 import { terser } from 'rollup-plugin-terser';
 import postcss from 'rollup-plugin-postcss';
+import scss from 'rollup-plugin-scss'
 
 // rollup.config.js (building more than one bundle)
 // Rollup will only resolve relative module IDs by default.
@@ -24,6 +25,7 @@ export default [
 		},
 		plugins: [
 			terser(),
+			scss(),
 		],
 	},
 	{
