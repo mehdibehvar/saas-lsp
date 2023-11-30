@@ -15,6 +15,11 @@
     &-enrollment{
         padding: var(--base-gutter);
         gap: var(--base-gutter);
+        .thumbnail{
+            .header{
+                padding: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 2);
+            }
+        }
         > .header{
             .icon{
                 width: 44px;

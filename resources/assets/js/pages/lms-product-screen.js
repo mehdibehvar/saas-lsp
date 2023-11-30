@@ -1,9 +1,10 @@
-$(document).ready(function ($) {
+import "../configs/videojs"
+import {circleCountDown} from "../app/circle-countdown"
+$(function () {
     videoFeedback()
 })
 function videoFeedback(){
 
-    let videoScreen = $('.video-screen')
     let videoScreenVideo = $('.video-screen video')
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')

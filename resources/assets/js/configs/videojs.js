@@ -1,7 +1,7 @@
 import videojs from "video.js";
 import "videojs-hotkeys";
 
-let player = videojs('video-js', {
+let player = videojs(document.querySelector('.video-js'), {
     playbackRates: [0.5, 1, 1.25, 1.5, 2, 2.5, 3]
 });
 player.hotkeys({
