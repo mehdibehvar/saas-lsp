@@ -1,6 +1,100 @@
 .select2-container {
-   .select2-dropdown {
-      z-index: 2222;
-   }
+    .select2-selection,.select2-dropdown .select2-search__field {
+        width: 100% !important;
+        border: solid 1px var(--input-border) !important;
+        border-radius: var(--input-radius) !important;
+        height: 46px !important;
+        background-color: var(--input-bg) !important;
+        color: var(--base-color) !important;
+    }
+    .select2-dropdown .select2-search__field {
+        height: 40px !important;
+        font-size: 14px !important;
+        line-height: 40px !important;
+        padding: 0 calc(var(--input-padding-single) / 2) !important;
+    }
+    &[dir="rtl"] .select2-selection .select2-selection__rendered {
+        padding: var(--input-padding) !important;
+    }
+    .select2-dropdown {
+        z-index: 2222;
+        border: solid 1px var(--input-border) !important;
+        border-top: none !important;
+        border-radius: 0 0 var(--input-radius) var(--input-radius) !important;
+    }
+    &--default .select2-selection {
+        .select2-selection__rendered {
+            color: #444;
+            line-height: 46px !important;
+        }
+        .select2-selection__arrow {
+            height: 44px !important;
+            width: 40px !important;
+        }
+        .select2-selection__arrow b {
+            border-color: var(--secondary) transparent transparent transparent !important;
+            border-width: 7px 6px 0 6px !important;
+        }
+    }
+    &r--open.select2-container--below{
+        .select2-selection--single,.select2-selection--multiple{
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+    }
+    .select2-search--inline .select2-search__field {
+        height: 34px;
+        line-height: 34px;
+    }
 }
-
+.input-group{
+    .select2-selection{
+        border: none !important;
+        height: 100% !important;
+    }
+}
+.select2-container--default{
+    .select2-selection--multiple {
+        .select2-selection__choice {
+            background-color: var(--primary-3) !important;
+            border: 1px solid var(--primary-15) !important;
+            border-radius: 4px !important;
+            padding: 0 !important;
+            padding-left: 20px !important;
+            position: relative !important;
+            font-size: 14px !important;
+            line-height: normal !important;
+        }
+        .select2-selection__choice__remove {
+            color: var(--primary-50) !important;
+            line-height: normal !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            border: none !important;
+            span{
+                position: relative;
+                top: 2px;
+                left: 0;
+            }
+        }
+        .select2-selection__choice__remove:hover, .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:focus {
+            background-color: var(--primary-15) !important;
+            color: var(--primary) !important;
+        }
+        .select2-selection__rendered {
+            height: 100% !important;
+            line-height: 34px !important;
+        }
+    }
+}
+.select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: var(--primary) !important;
+}
+.select2-results__option--selected {
+    background-color: var(--secondary-5) !important;
+}
+.select2-container .select2-search--inline .select2-search__field {
+    height: 34px !important;
+    line-height: 34px !important;
+    vertical-align: center !important;
+}
