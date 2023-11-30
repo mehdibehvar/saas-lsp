@@ -1,4 +1,4 @@
-export  function circleCountDown() {
+export function circleCountDown() {
     $(".countdown-circle").each(function () {
         if (!$(this).hasClass('d-none')) {
             let element = $(this);
