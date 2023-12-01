@@ -109,7 +109,7 @@ export const Utils = {
             }
             let fnName = ajaxForm.form.data('after-failed');
             if (fnName && window[fnName]) {
-                window[fnName](({"tag": formTag, "response": response.responseJSON ?? null}));
+                window[fnName](({"tag": ajaxForm.form, "response": response.responseJSON ?? null}));
             }
             if (response.responseJSON && ajaxForm.form.data('without-toast') != true) {
                 Utils.dumpErrors(response.responseJSON.message)

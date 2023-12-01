@@ -7,6 +7,7 @@ use Carbon\Carbon;
 
 class TaskDTO
 {
+    public ?string $creatorId = null;
     public ?string $email = null;
     public ?int $userId = null;
     public ?string $entityType = null;
@@ -99,6 +100,13 @@ class TaskDTO
     public function setNextFollowupDate(?Carbon $nextFollowupDate): self
     {
         $this->nextFollowupDate = $nextFollowupDate;
+
+        return $this;
+    }
+
+    public function setCreatorId(?int $creator)
+    {
+        $this->creatorId = $creator;
 
         return $this;
     }

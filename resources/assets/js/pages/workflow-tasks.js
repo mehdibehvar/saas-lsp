@@ -1,28 +1,6 @@
 import {select2Ajax} from '../configs/select2-config';
 import {generateCouponCode} from '../app/randoms';
 
-function reloadCurrentTask(data) {
-    let tab = $(data.tag).data('tab'),
-        reloadBtn = $('.reload-current-task'),
-        ajaxData = reloadBtn.data('ajax'),
-        route = ajaxData.route
-
-    if (tab) {
-        route = route + '?tab=' + tab;
-        ajaxData.route = route;
-        reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
-    }
-    reloadBtn.trigger("click");
-}
-
-function taskAfterFailedAction(data) {
-    let _this = data.tag,
-        response = data.response;
-
-    _this.find('#response-message')
-        .html('<div class="alert bg-danger" style="line-height:34px">' + response.message + '</div>')
-}
-
 function updateRelatedTo(_this) {
     let value = _this.val(),
         values = value.split('-');
@@ -210,3 +188,28 @@ $(function () {
         });
     });
 });
+
+function reloadCurrentTask(data) {
+    let tab = $(data.tag).data('tab'),
+        reloadBtn = $('.reload-current-task'),
+        ajaxData = reloadBtn.data('ajax'),
+        route = ajaxData.route
+
+    if (tab) {
+        route = route + '?tab=' + tab;
+        ajaxData.route = route;
+        reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
+    }
+    reloadBtn.trigger("click");
+}
+
+function taskAfterFailedAction(data) {
+    let _this = data.tag,
+        response = data.response;
+
+    _this.find('#response-message')
+        .html('<div class="alert bg-danger" style="line-height:34px">' + response.message + '</div>')
+}
+
+window.reloadCurrentTask = reloadCurrentTask;
+window.taskAfterFailedAction = taskAfterFailedAction;

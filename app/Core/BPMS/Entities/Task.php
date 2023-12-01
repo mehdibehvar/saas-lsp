@@ -99,14 +99,9 @@ class Task extends Model
     /**
      * @param Workflow $workflow
      * @param TaskDTO $taskData
-     * @param User|null $creator
      * @return Task
      */
-    public function prepareTask(
-        Workflow $workflow,
-        TaskDTO  $taskData,
-        ?User    $creator = null,
-    ): Task
+    public function prepareTask(Workflow $workflow, TaskDTO $taskData): Task
     {
         $state = null;
         if (!is_null($taskData->state)) {
@@ -124,16 +119,16 @@ class Task extends Model
         $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
 
         $this->workflow_id = $workflow->id;
-        $this->created_by = $this->created_by ?? $creator?->id;
-        $this->entity_type = $taskData->entityType ?? null;
+        $this->created_by = $taskData->creatorId;
+        $this->entity_type = $taskData->entityType;
         $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
-        $this->owner_id = $taskData->owner ?? $creator?->id;
+        $this->owner_id = $taskData->owner;
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
         $this->user_id = $taskData->userId;
         $this->full_name = $taskData->fullName;
         $this->mobile = $taskData->mobile;
-        $this->email = $taskData->email ?? null;
+        $this->email = $taskData->email;
         $this->description = $taskData->description ?? '';
         $this->priority = $taskData->priority ?? TaskPriority::Medium;
         /*

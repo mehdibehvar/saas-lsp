@@ -88,7 +88,7 @@ class WorkflowController
             'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
         ]);
 
-        $workflow->created_by = UserService::userId();
+        $workflow->created_by = $workflow->created_by ?? UserService::userId();
         $workflow->type = $data['type'];
         $workflow->name_fa = $data['name_fa'];
         $workflow->name_en = $data['name_en'];
