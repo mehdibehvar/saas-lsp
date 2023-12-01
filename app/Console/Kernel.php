@@ -73,11 +73,13 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
+
         $schedule
             ->call(fn() => CreateShortLinkForEntities::dispatch())
             ->everyTwoMinutes()
             ->name('create-short-link-for-entities')
             ->withoutOverlapping();
+
         $schedule->call(fn() => CloseOldTopics::dispatch())
             ->daily()
             ->name('CloseOldTopics')
@@ -96,6 +98,11 @@ class Kernel extends ConsoleKernel
         $schedule->call(fn() => Artisan::call('task:fetch-user-id'))
             ->daily()
             ->name('FetchTaskUserId')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('payment:register-document'))
+            ->daily()
+            ->name('RegisterDocumentForPayments')
             ->withoutOverlapping();
 
         $path = base_path();

@@ -9,10 +9,12 @@
 @foreach($items as $item)
     <div class="list-row">
         <div class="content">
-            <div class="scrollable">{{ $item->entity_title }}</div>
+            <div class="scrollable">
+                {{ $item->entity->title ?? ($item->entity->name_fa ?? ($item->entity->title_fa ?? 'نامشخص')) }}
+            </div>
             <div class="list-col sm">{{ $item->coupon->label ?? '_' }}</div>
-            <div class="list-col sm">{{ $item->quantity }}</div>
-            <div class="list-col md">{{ number_format($item->price) }} تومان</div>
+            <div class="list-col sm fa-number">{{ $item->quantity }}</div>
+            <div class="list-col md fa-number">{{ number_format($item->final_price) }} تومان</div>
         </div>
     </div>
 @endforeach

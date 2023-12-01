@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
-use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Model;

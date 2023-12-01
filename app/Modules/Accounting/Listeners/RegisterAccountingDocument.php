@@ -35,10 +35,20 @@ class RegisterAccountingDocument implements ShouldQueue
             return;
         }
 
+        self::registerDocuments(
+            $cart->items()->with(['cart', 'entity', 'cart.payments', 'cart.payments.gateway'])->get(),
+            $user
+        );
+
+    }
+
+    public static function registerDocuments($items, $user): void
+    {
         DB::beginTransaction();
+
         try {
             /* @var CartItem $item */
-            foreach ($cart->items()->with(['cart', 'entity', 'cart.payments', 'cart.payments.gateway'])->get() as $item) {
+            foreach ($items as $item) {
                 $entity = $item->entity;
 
                 if (get_class($entity) == LMSProduct::class) {
@@ -53,11 +63,11 @@ class RegisterAccountingDocument implements ShouldQueue
                     RegisterAccountingDocumentForShop::dispatch($item, $user);
                 }
             }
-        }catch (Exception $e) {
+        } catch (Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         }
-        DB::commit();
 
+        DB::commit();
     }
 }
