@@ -11,14 +11,6 @@ class DashboardTableSeeder extends Seeder
 {
     public function run()
     {
-        $this->userDashboard();
-        $this->managementDashboard();
-        $this->teacherDashboard();
-        $this->teacherSaleDashboard();
-    }
-
-    private function userDashboard()
-    {
         $roles = Position::all()->pluck('name_en')->toArray();
         /* @var Dashboard $userDashboard */
         $userDashboard = Dashboard::query()->updateOrCreate(['slug' => 'user'], [
@@ -29,83 +21,7 @@ class DashboardTableSeeder extends Seeder
             'allowed_roles' => $roles,
             'allowed_users' => [],
         ]);
-
-        $widgetFirstId = Widget::query()->where('slug', 'user-insight')->first(['id'])->id;
-        $widgetSecondId = Widget::query()->where('slug', 'lms-user-course')->first(['id'])->id;
-        $userDashboard->widgets()->sync([
-            $widgetFirstId => ['order' => 1],
-            $widgetSecondId => ['order' => 2],
-        ], false);
-    }
-
-    private function managementDashboard()
-    {
-        /** @var Dashboard $dashboard */
-        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'management'], [
-            'name_fa' => 'داشبورد مدیریت',
-            'name_en' => 'management dashboard',
-            'order' => 1,
-            'is_active' => 1,
-            'allowed_roles' => ['manager', 'marketing_manager', 'platform_owner'],
-            'allowed_users' => [],
-        ]);
-
-        $widgetFirstId = Widget::query()->where('slug', 'sales-boxes')->first('id')->id;
-        $widgetSecondId = Widget::query()->where('slug', 'sales-chart')->first('id')->id;
-        $widgetThirdId = Widget::query()->where('slug', 'course-sales-chart')->first('id')->id;
-        $dashboard->widgets()->sync([
-            $widgetFirstId => ['order' => 1],
-            $widgetSecondId => ['order' => 2],
-            $widgetThirdId => ['order' => 3]
-        ], false);
-    }
-
-    private function teacherDashboard()
-    {
-        /** @var Dashboard $dashboard */
-        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'teacher'], [
-            'name_fa' => 'داشبورد مدرس',
-            'name_en' => 'teacher dashboard',
-            'order' => 1,
-            'is_active' => 1,
-            'allowed_roles' => ['teacher', 'platform_owner'],
-            'allowed_users' => [],
-        ]);
-
-        $widgetFirstId = Widget::query()->where('slug', 'teacher-boxes')->first('id')->id;
-        $widgetSecondId = Widget::query()->where('slug', 'teacher-sales-chart')->first('id')->id;
-        $widgetThirdId = Widget::query()->where('slug', 'teacher-courses')->first('id')->id;
-        $widgetFourthId = Widget::query()->where('slug', 'teacher-course-sales-chart')->first('id')->id;
-        $dashboard->widgets()->sync([
-            $widgetFirstId => ['order' => 1],
-            $widgetSecondId => ['order' => 2],
-            $widgetThirdId => ['order' => 3],
-            $widgetFourthId => ['order' => 4],
-        ], false);
-    }
-
-    private function teacherSaleDashboard()
-    {
-        /** @var Dashboard $dashboard */
-        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'teacher-sale'], [
-            'name_fa' => 'داشبورد جزئیات فروش مدرس',
-            'name_en' => 'teacher sale dashboard',
-            'order' => 1,
-            'is_active' => 1,
-            'show_in_menu' => 0,
-            'allowed_roles' => ['teacher', 'platform_owner'],
-            'allowed_users' => [],
-        ]);
-
-        $widgetFirstId = Widget::query()->where('slug', 'teacher-filter')->first('id')->id;
-        $widgetSecondId = Widget::query()->where('slug', 'teacher-sales-boxes')->first('id')->id;
-        $widgetThirdId = Widget::query()->where('slug', 'teacher-static-text')->first('id')->id;
-        $widgetFourthId = Widget::query()->where('slug', 'teacher-sales-lists')->first('id')->id;
-        $dashboard->widgets()->sync([
-            $widgetFirstId => ['order' => 1],
-            $widgetSecondId => ['order' => 2],
-            $widgetThirdId => ['order' => 3],
-            $widgetFourthId => ['order' => 4],
-        ], false);
+        $userWidgets = Widget::query()->whereIn('slug', ['user-insight', 'lms-user-course'])->get(['id']);
+        $userDashboard->widgets()->sync($userWidgets->pluck('id')->toArray());
     }
 }
