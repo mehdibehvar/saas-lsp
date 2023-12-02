@@ -1,15 +1,15 @@
 <div class="footer collapse-content-role">
+{{--    action="{{ route('core.user.update-position') }}"--}}
     <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-position') }}" data-jsc="ajax-form">
+          action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
         @csrf
-        @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
-
+        <input type="hidden" name="full_name" value="{{ $user->full_name }}">
         <p>صرفا برای کارمندان سازمان نقشی غیر از نقش کاربر عادی را تعریف میکنید</p>
         <div class="col-12">
             <div class="input-group">
                 <label>نقش فعلی</label>
-                <select name="position" class="select2">
+                <select name="position_id" class="select2">
                     @if(!is_null($user->employee?->position))
                         <option selected value="{{ $user->employee->position->id }}">{{ $user->employee->position->name_fa }}</option>
                     @endif

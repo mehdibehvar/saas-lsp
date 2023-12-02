@@ -16,7 +16,7 @@ class CreateUserValidator extends EntityValidator
             'mobile_verified' => 'nullable|in:on',
             'send_login_info' => 'nullable|in:on',
             'password' => 'nullable|min:8',
-            'position' => 'required|exists:hr_positions,id',
+            'position_id' => 'required|exists:hr_positions,id',
             'other_positions' => 'nullable|array',
             'other_positions.*' => 'exists:hr_positions,id',
             'got_acceptance_to_create_user' => 'required|in:on',
