@@ -31,6 +31,6 @@ class UpdateUserPermissionsJob implements ShouldQueue
 
     public function handle()
     {
-        $this->employeeService->assignUserPermissions($this->rolesIds);
+        $this->employeeService->assignPermissions($this->rolesIds);
     }
 }

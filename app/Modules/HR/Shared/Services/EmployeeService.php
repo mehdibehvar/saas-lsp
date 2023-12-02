@@ -29,7 +29,7 @@ class EmployeeService
         return $this->updateEmployee($employee, $mainPositionRoles, $otherPositionsRoles);
     }
 
-    public function assignUserPermissions(array $rolesIDs): bool
+    public function assignPermissions(array $rolesIDs): bool
     {
         $roles = Role::query()->findMany($rolesIDs);
         $permissions = [];
@@ -72,7 +72,7 @@ class EmployeeService
             throw new \RuntimeException('Employee not created');
         }
 
-        return $this->assignUserPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
+        return $this->assignPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
     }
 
     private function updateEmployee(Employee $employee, array $mainPositionRoles, array $otherPositionsRoles): bool
@@ -81,7 +81,7 @@ class EmployeeService
 
         $employee->update($data);
 
-        return $this->assignUserPermissions($mainPositionRoles, $otherPositionsRoles);
+        return $this->assignPermissions($mainPositionRoles, $otherPositionsRoles);
     }
 
     private function getMainPositionRoles(): array
