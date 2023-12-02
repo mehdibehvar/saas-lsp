@@ -31,7 +31,7 @@
     </form>
 </div>
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
         //User template
         var data_template_users = [
@@ -42,8 +42,8 @@
                     ?>
             {
                 id: {{ $i+1 }},
-                selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                result: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
+                result: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
                 title: '{{ $full_name }}'
             },
             @endfor

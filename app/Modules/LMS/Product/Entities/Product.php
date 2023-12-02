@@ -30,6 +30,7 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Support\Facades\Vite;
 use function PHPUnit\Framework\isEmpty;
 
 /**
@@ -170,39 +171,18 @@ class Product extends Model
 
     public function allFacultyMembersExceptsMainTeacher(): array
     {
-        $teachers = $this->teachers;
-        $mentors = $this->mentors;
+        $teachers = $this->teachers ?? [];
+        $mentors = $this->mentors ?? [];
 
         if (isset($teachers[array_key_first($teachers)])) {
             unset($teachers[array_key_first($teachers)]);
         }
 
-        $faculty = [];
-        foreach ($teachers as $teacher) {
-            if (is_null($teacher) or empty($teacher)) {
-                continue;
-            }
-            $teacher = Faculty::with(['user.resume'])->where('user_id', $teacher['id'])->first();
-            if (is_null($teacher) or empty($teacher)) {
-                continue;
-            }
-            $faculty[] = $teacher;
-        }
+        $teachers = array_filter(array_column($teachers, 'id'));
+        $mentors = array_filter($mentors);
+        $faculties = array_merge($teachers, $mentors);
 
-        foreach ($mentors as $mentor) {
-            if (is_null($mentor) or empty($mentor)) {
-                continue;
-            }
-
-            $mentor = Faculty::with(['user.resume'])->where('user_id', $mentor)->first();
-            if (is_null($mentor) or empty($mentor)) {
-                continue;
-            }
-
-            $faculty[] = $mentor;
-        }
-
-        return $faculty;
+        return Faculty::with(['user.resume'])->whereIn('user_id', $faculties)->get()->toArray();
     }
 
     public function remove()
@@ -446,7 +426,7 @@ class Product extends Model
 
     public function getIconAttribute()
     {
-        return $this->payload['icon_single_color'] ?? asset('img/lms/default-icon.svg');
+        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/lms/default-icon.svg');
     }
 
     public function setIconSingleColorAttribute($value)
@@ -538,7 +518,7 @@ class Product extends Model
 
     public function getTitleShortAttribute(): string
     {
-        return strtok($this->title, '(');
+        return trim(strtok($this->title, '('));
     }
 
     public function getIsProtectedAttribute(): bool

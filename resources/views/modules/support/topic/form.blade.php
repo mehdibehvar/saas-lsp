@@ -89,5 +89,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::ckeditor-mini')
+    @include('Script::ckeditor')
 @endsection

@@ -37,13 +37,3 @@
         </button>
     </div>
 </form>
-
-@section("footer")
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-category').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
-@endsection

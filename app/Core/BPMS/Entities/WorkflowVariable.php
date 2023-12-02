@@ -48,6 +48,11 @@ class WorkflowVariable extends Model
         return WorkflowVariableFactory::new();
     }
 
+    public function isRequired()
+    {
+        return str_contains($this->validation, 'required');
+    }
+
     public function normalizedName()
     {
         return strtolower(str_replace(' ', '_', $this->name_en));

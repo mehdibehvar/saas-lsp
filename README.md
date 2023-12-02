@@ -515,6 +515,24 @@ echo  UrlParser::parse($post, $url);
 
 ```
 
+### CKEditor
+
+The rich text editor for every use case.<br />
+For example see /ckeditor page.
+
+```html
+
+<!--Main CKEditor-->
+<textarea name="content" class="editor"></textarea>
+
+<!--Mini CKEditor-->
+<textarea name="content" class="mini-editor"></textarea>
+
+<!--Include dependencies-->
+@include('Script::ckeditor')
+
+```
+
 ## CTO-laws - قوانین دادخواه 
 
  1. تنها جایی که اجازه دارید از متدهای استاتیک استفاده کنید:

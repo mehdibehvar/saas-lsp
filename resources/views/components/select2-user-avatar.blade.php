@@ -1,5 +1,5 @@
 @php($class = $class ?? 'select2_user_avatar')
-<script>
+<script type="module">
     $(document).ready(function () {
         $(".{{ $class }}").select2({
             data: [

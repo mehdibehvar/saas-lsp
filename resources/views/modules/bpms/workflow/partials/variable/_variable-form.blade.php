@@ -63,14 +63,6 @@
         </div>
 
         <div class="col-md-6 col-12">
-            <p>اعتبار سنجی</p>
-            <div class="textarea">
-                <textarea name="validation" rows="2" class="ltr">{!! $variable->validation ?? '' !!}</textarea>
-            </div>
-            <div class="fs-12 text-warning">required|fullname|numeric|in:1,2|email|mobile|string|datetime</div>
-        </div>
-
-        <div class="col-md-6 col-12">
             <p>توضیحات</p>
             <div class="textarea">
                 <textarea name="description" rows="2">{!! $variable->description ?? '' !!}</textarea>
@@ -80,11 +72,11 @@
         <div class="col-12 ">
             <div class="row align-items-center">
                 <div class="col-lg-8 d-flex gap-4">
-{{--                    <label data-tooltip="ورود مقدار این متغیر در فرم الزامی می باشد.">
-                        <input class="switch" type="checkbox"
-                               name="validation[required]" {{ isset($variable->validation['required']) && $variable->validation['required'] ? 'checked' : ''  }}>
+                    <label data-tooltip="ورود مقدار این متغیر در فرم الزامی می باشد.">
+                        <input class="switch" type="checkbox" name="is_required"
+                               {{ isset($variable) && $variable->isRequired() ? 'checked' : ''  }}>
                         <span>فیلد الزامی</span>
-                    </label>--}}
+                    </label>
 
                     <label data-tooltip="با فعال سازی این گزینه این متغیر در فرم هایی که به کاربر نشان داده می‌شود وجود خواهد داشت.">
                         <input class="switch" type="checkbox"
@@ -107,7 +99,7 @@
 </form>
 
 @push('scripts')
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('.workflow-variable-type').each(function (index, elm) {
                 if($(elm).val() == 'select') {

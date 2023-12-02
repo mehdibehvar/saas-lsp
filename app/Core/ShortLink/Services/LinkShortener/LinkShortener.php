@@ -91,7 +91,7 @@ class LinkShortener
     private function isUtmCampaignBeQuantified(LinkData $linkData): bool
     {
         return !URLTools::checkQueryParamExists($linkData->url, 'utm_campaign') &&
-            URLTools::checkQueryParamExists($linkData->url, 'utm_source');
+            ($linkData->withUtmCampaign || URLTools::checkQueryParamExists($linkData->url, 'utm_source'));
     }
 
     /*

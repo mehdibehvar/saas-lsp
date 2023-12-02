@@ -5,7 +5,7 @@
             <span class="menu xl">
             @foreach($timelineStats->successfulTasks() as $task)
                 <span>
-                    <img class="avatar xl" src="{{ $task->user->avatar_url ?? asset('img/gravatar.jpeg') }}" alt="">
+                    <img class="avatar xl" src="{{ $task->user->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}" alt="">
                     <span class="d-flex flex-column align-items-start">
                         <span class="title fw-600">{{ $task->full_name }} <span
                             class="text-secondary-60">({{ $task->getEntityTitle() }})</span></span>
@@ -25,7 +25,7 @@
         </button>
     @endif
     @if($timelineStats->noSale())
-        <img style="width:32px" src="{{ asset('img/face/bad.svg') }}" alt="sad">
+        <img style="width:32px" src="{{ Vite::asset('resources/assets/img/face/bad.svg') }}" alt="sad">
         <span class="t-title">امروز فروشی نداشتی!</span>
     @else
         <span class="t-title fa-number">{{ $timelineStats->successfulTasksCount() }} فروش موفق در امروز</span>

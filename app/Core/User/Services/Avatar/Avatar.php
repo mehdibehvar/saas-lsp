@@ -4,6 +4,7 @@ namespace App\Core\User\Services\Avatar;
 
 use App\Core\User\Entities\User;
 use Creativeorange\Gravatar\Gravatar;
+use Illuminate\Support\Facades\Vite;
 
 class Avatar
 {
@@ -18,7 +19,7 @@ class Avatar
         }
         $this->setAfterResponse($user);
 
-        return asset('img/gravatar.jpeg');
+        return Vite::asset('resources/assets/img/gravatar.jpeg');
     }
 
     public function setAfterResponse(User $user)

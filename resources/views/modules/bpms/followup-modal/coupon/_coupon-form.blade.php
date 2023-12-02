@@ -16,8 +16,8 @@
                 <span>کدتخفیف</span>
                 <i class="si-refresh-cw-r me-auto reload-coupon-code" style="cursor: pointer"></i>
             </label>
-            <input type="text" name="label" class="ltr"
-                   value="{{ $coupon->label ?? \App\Modules\SalesFlow\Cart\Entities\Coupon::newLabel() }}">
+            <input type="text" name="label" class="ltr" data-name="{{ $task->username }}"
+                   value="{{ $coupon->label ?? newLabel() }}">
         </div>
     </div>
 
@@ -44,7 +44,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[]" multiple class="applicable-products">
+                <select name="applicable_entities[]" multiple class="applicable-products"
+                        data-ajax_select="{{ route('getAvailableForPurchase') }}">
                     @if($task->entity)
                         <option selected
                                 value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->getEntityTitle() }}</option>
@@ -85,30 +86,3 @@
     </div>
 
 </form>
-
-<script>
-    $(document).ready(function () {
-        $('.applicable-products').select2({
-            ajax: {
-                url: '{{ route('getAvailableForPurchase') }}',
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: function (data) {
-                    let results = data.data.data.map(item => {
-                        return {
-                            id: item.table + ',' + item.id,
-                            text: item.table_fa + ' > ' + item.title,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-    });
-</script>

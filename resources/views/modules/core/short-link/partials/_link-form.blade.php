@@ -11,7 +11,7 @@
     <div class="col-12">
         <div class="input-group">
             <label data-tooltip="لینک کوتاه ایجاد شده برای استفاده در کجاست؟">UTM Source</label>
-            <div class="card-checked no-after" data-tooltip="No-utm">
+            <div class="card-checked no-after" data-tooltip="No utm source">
                 <i class="icon si-minus-circle-r"></i>
                 <input class="hide" type="radio" {{ !isset($shortLink) || !$shortLink->source ? 'checked' : '' }}
                        name="source" value="">

@@ -82,7 +82,11 @@ class TaskController
             ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
             ->setPriority(TaskPriority::from($validator->get('priority')));
 
-        $task->prepareTask($workflow, $taskData, $currentUser)->save();
+        if (!$updating) {
+            $taskData->setCreatorId($currentUser->id);
+        }
+
+        $task->prepareTask($workflow, $taskData)->save();
 
         if ($updating) {
             event(new TaskUpdated($beforeUpdate, $task, $currentUser));

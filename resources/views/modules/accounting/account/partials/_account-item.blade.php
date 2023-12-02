@@ -4,7 +4,7 @@
             <div class="scrollable">
                 <div class="list-col lg">
                     <div class="title fw-700">
-                        <span class="badge-message after-none ms-2">{{ $account->code }}</span>
+                        <span class="badge-message after-none ms-2" data-tooltip="UniqueId: {{ $account->id }}">{{ $account->code }}</span>
                         <span>{{ $account->title }}</span>
                     </div>
                 </div>

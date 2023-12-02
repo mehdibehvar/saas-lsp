@@ -1,0 +1,215 @@
+import {select2Ajax} from '../configs/select2-config';
+import {generateCouponCode} from '../app/randoms';
+
+function updateRelatedTo(_this) {
+    let value = _this.val(),
+        values = value.split('-');
+    _this.parent().find('input[name=entity_type]').val(values[0]);
+    _this.parent().find('input[name=entity_id]').val(values[1]);
+}
+
+function initializeSelect2() {
+    select2Ajax('.applicable-products', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.table + ',' + item.id,
+                text: item.table_fa + ' > ' + item.title,
+            };
+        });
+        return {
+            results: results,
+        };
+    });
+
+    select2Ajax('select.user', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.id,
+                text: item.display_name,
+            };
+        });
+
+        return {
+            results: results,
+        };
+    });
+
+    select2Ajax('select.owner', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.id,
+                text: item.display_name,
+            };
+        });
+        return {
+            results: results,
+        };
+    });
+
+    select2Ajax('select.related_to', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.table + '-' + item.id,
+                text: item.table_fa + ' > ' + item.title,
+            };
+        });
+        return {
+            results: results,
+        };
+    });
+
+    select2Ajax('.users-refer', function (data) {
+        let results = data.data.data.map(item => {
+            return {
+                id: item.id,
+                text: item.display_name,
+            };
+        });
+        return {
+            results: results,
+        };
+    });
+
+    $(document).on('change', '.related_to', function () {
+        let _this = $(this);
+
+        updateRelatedTo(_this)
+    });
+}
+
+$(function () {
+    let collapseAllTasksState = 'add-class';
+
+    $(document).on('click', '.collapse-all-tasks', function () {
+        $(this).children().toggleClass('d-none')
+
+        if (collapseAllTasksState === 'add-class') {
+            $('.board-list-card').addClass('collapsed')
+            collapseAllTasksState = 'remove-class'
+            $(this).attr('data-tooltip', 'نمایش همه تسک‌ها')
+        } else {
+            $('.board-list-card').removeClass('collapsed')
+            collapseAllTasksState = 'add-class'
+            $(this).attr('data-tooltip', 'بستن همه تسک‌ها')
+        }
+    });
+
+    $(document).on('click', '.task-item', function () {
+        let target = $(this).data('target');
+
+        $(target).addClass('show').show();
+    });
+
+    $(document).on('click', '.coupon-form .reload-coupon-code', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        let _label = $(this).parent().parent().find('input[name=label]');
+
+        _label.val(generateCouponCode(_label.data('name')))
+    });
+
+    $('.fa-number').each(function (index, elm) {
+        $(elm).text(toFaNumber($(elm).text()))
+    });
+
+    $(document).on('change', 'select[name=state], input[name=state]', function () {
+        let _this = $(this),
+            value = _this.val(),
+            isNeedToHiddenFollowupDate = _this.find('option[value=' + value + ']').hasClass('hidden-followup-date') ||
+                _this.hasClass('hidden-followup-date'),
+            isNeedToReplaceFollowupDate = _this.find('option[value=' + value + ']').hasClass('replace-followup-date') ||
+                _this.hasClass('replace-followup-date'),
+            form = _this.closest('form');
+
+        if (isNeedToHiddenFollowupDate) {
+            form.find('input[name=next_followup_date]').addClass('d-none');
+            form.find('select[name=failureReason]').addClass('d-none');
+        } else {
+            form.find('input[name=next_followup_date]').removeClass('d-none');
+        }
+
+        if (isNeedToReplaceFollowupDate) {
+            form.find('input[name=next_followup_date]').addClass('d-none');
+            form.find('select[name=failureReason]').removeClass('d-none');
+        } else if (!isNeedToHiddenFollowupDate) {
+            form.find('input[name=next_followup_date]').removeClass('d-none');
+            form.find('select[name=failureReason]').addClass('d-none');
+        }
+    });
+
+    $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
+        e.preventDefault();
+        let parent = $(this).closest("[data-jsc=tabs-modal]");
+        parent.find('.board-tabs-vertical .item').removeClass('active');
+        $(this).addClass('active');
+        parent.find(".tab-contents > .tab-content").removeClass('active');
+        parent.find(".tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
+    });
+
+    $(document).on('change', '.show-all-task', function () {
+        if (this.checked === true) {
+            $('.tasks > div:not(:first-child)').addClass('d-none');
+            $('.tasks > div.other-task').removeClass('d-none');
+        } else {
+            $('.tasks > div.other-task').addClass('d-none');
+            $('.tasks > div:not(:first-child):not(.other-task)').removeClass('d-none');
+        }
+    });
+
+    $(document).on('click', '.levels .menu .level, .levels .item', function () {
+        let _this = $(this),
+            target = _this.data('target')
+
+        $('.all-progress .progress-level').addClass('d-none');
+        $('.all-progress .' + target).removeClass('d-none')
+    });
+
+    $(document).on('change', 'select.users-refer', function () {
+        let _this = $(this),
+            name = _this.find('option:selected').text()
+
+        _this.closest('form').find('textarea[name=result]').val('انتقال به ' + name)
+    });
+
+    initializeSelect2();
+    updateRelatedTo($('.related_to'));
+
+    // Rerun scripts after ajax response.
+    $(document).ajaxComplete(function (event, xhr, settings) {
+        if (xhr.responseJSON === undefined || xhr.responseJSON.data.html === undefined) {
+            return;
+        }
+
+        initializeSelect2();
+
+        $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+            $(elm).val(generateCouponCode($(elm).data('name')));
+        });
+    });
+});
+
+function reloadCurrentTask(data) {
+    let tab = $(data.tag).data('tab'),
+        reloadBtn = $('.reload-current-task'),
+        ajaxData = reloadBtn.data('ajax'),
+        route = ajaxData.route
+
+    if (tab) {
+        route = route + '?tab=' + tab;
+        ajaxData.route = route;
+        reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
+    }
+    reloadBtn.trigger("click");
+}
+
+function taskAfterFailedAction(data) {
+    let _this = data.tag,
+        response = data.response;
+
+    _this.find('#response-message')
+        .html('<div class="alert bg-danger" style="line-height:34px">' + response.message + '</div>')
+}
+
+window.reloadCurrentTask = reloadCurrentTask;
+window.taskAfterFailedAction = taskAfterFailedAction;

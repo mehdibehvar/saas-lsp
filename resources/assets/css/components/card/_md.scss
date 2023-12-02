@@ -1,0 +1,121 @@
+.card {
+    > .header, .footer {
+        font-size: 15px;
+        font-weight: 600;
+
+        .icon {
+            font-size: 20px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            line-height: 28px;
+        }
+    }
+    &-enrollment{
+        padding: var(--base-gutter);
+        gap: var(--base-gutter);
+        .thumbnail{
+            .header{
+                padding: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 2);
+            }
+        }
+        > .header{
+            .icon{
+                width: 44px;
+                height: 44px;
+                img{
+                    width: 24px;
+                }
+                i{
+                    font-size: 20px;
+                }
+            }
+            .text{
+                gap: 0;
+                .title{
+                    font-size: 16px;
+                }
+                .subtitle{
+                    font-size: 13px;
+                }
+            }
+        }
+        > .progress-section{
+            .subtitle{
+                font-size: 13px;
+            }
+        }
+    }
+}
+.list-row {
+    > .content {
+        .separator {
+            font-size: 16px;
+            border-left-width: 2px;
+            height: 16px;
+        }
+        > .icon, .scrollable > .icon {
+            font-size: 24px;
+
+            &.sm {
+                font-size: 18px;
+            }
+        }
+        .row-icon {
+            margin: 0;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+
+            .badge {
+                right: 0;
+                bottom: -2px;
+                width: 16px;
+                height: 16px;
+            }
+        }
+        > .list-col {
+            &.md-fit {
+                width: fit-content;
+            }
+        }
+        //.scrollable{
+        //    &:after{
+        //        width: 50px;
+        //    }
+        //}
+    }
+    &.timeline {
+        &:after {
+            width: 22px;
+            height: 22px;
+            font-size: 23px;
+            outline-width: 1px;
+        }
+
+        &:before {
+            right: 35px;
+        }
+    }
+    &.sticky-note.timeline:after {
+        right: -31px;
+    }
+}
+.card-grid-activable{
+    --item-w: 160px;
+    > * {
+        padding: 34px 20px 30px;
+        gap: 8px;
+        i{
+            font-size: 34px;
+        }
+        img{
+            width: 40px;
+            height: 40px;
+        }
+        .toggle-input {
+            --size: 34px;
+        }
+    }
+}

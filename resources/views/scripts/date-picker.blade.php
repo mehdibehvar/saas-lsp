@@ -1,42 +1,58 @@
-<link  href="<?= asset('js/plugins/datepicker/datepicker.css') ?>"  rel="stylesheet"/>
-<script src="<?= asset('js/plugins/datepicker/datepicker.js') ?>"></script>
-<?php $date_format = $date_format ?? "YYYY-0M-0D" ?>
+<script src="{{ asset('datepicker/jquery-1.10.1-min.js') }}"></script>
+<script src="{{ asset('datepicker/datepicker.js') }}"></script>
+<link rel="stylesheet" href="{{ asset('datepicker/datepicker.css') }}">
+
+<?php $date_format = $date_format ?? 'YYYY-0M-0D'; ?>
 
 <script>
-    var pd = new persianDate();
-    $(".datepicker").persianDatepicker({
-        formatDate: "<?=$date_format?>",
-        cellWidth: 40,
-        cellHeight: 40,
-        fontSize: 16,
-        showGregorianDate: 1
-    });
-    $(".datepicker-start").persianDatepicker({
-        formatDate: "YYYY-0M-0D 00:00:00",
-        cellWidth: 40,
-        cellHeight: 40,
-        fontSize: 16,
-        showGregorianDate: 1
-    });
-    $(".datepicker-end").persianDatepicker({
-        formatDate: "YYYY-0M-0D 23:59:59",
-        cellWidth: 40,
-        cellHeight: 40,
-        fontSize: 16,
-        showGregorianDate: 1
-    });
-    $(".datepicker-middle").persianDatepicker({
-        formatDate: "YYYY-0M-0D 12:00:00",
-        cellWidth: 40,
-        cellHeight: 40,
-        fontSize: 16,
-        showGregorianDate: 1
-    });
-    $(".datepicker-fa").persianDatepicker({
-        formatDate: "<?=$date_format?>",
-        cellWidth: 40,
-        cellHeight: 40,
-        fontSize: 16,
-        showGregorianDate: 0
-    });
+    function initDatepicker() {
+        $(".datepicker").persianDatepicker({
+            formatDate: "<?= $date_format ?>",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
+        $(".datepicker-start").persianDatepicker({
+            formatDate: "YYYY-0M-0D 00:00:00",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
+        $(".datepicker-end").persianDatepicker({
+            formatDate: "YYYY-0M-0D 23:59:59",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
+        $(".datepicker-middle").persianDatepicker({
+            formatDate: "YYYY-0M-0D 12:00:00",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
+        $(".datepicker-fa").persianDatepicker({
+            formatDate: "<?= $date_format ?>",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 0
+        });
+        $(".datepicker-vue").persianDatepicker({
+            formatDate: "YYYY-0M-0D",
+            cellWidth: 40,
+            cellHeight: 40,
+            fontSize: 16,
+            showGregorianDate: 1
+        });
+        $('.datepicker, .datepicker-start, .datepicker-end, .datepicker-middle, .datepicker-fa')
+            .each(function () {
+                $(this).attr('autocomplete', 'off')
+            });
+    }
+
+    initDatepicker();
 </script>

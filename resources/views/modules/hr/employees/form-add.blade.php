@@ -396,12 +396,11 @@
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-sm-8">
-                                        <canvas class="sticky-top" id="canvas"
-                                                style="height: 400px; top: 170px"></canvas>
+
+                                                <div id="canvas"></div>
                                     </div>
                                 </div>
                             </div>
-
 
                         </div>
                     </div>
@@ -411,127 +410,56 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::select2')
-    @include('Script::chartjs')
-    <script>
-        var ctx = $("#canvas");
-        var data = {
-            labels: ["مدیریت", "مهارت سخت", "مهارت نرم", "شخصیت"],
-            datasets: [
-                {
-                    label: "شایستگی کارمند",
-                    backgroundColor: "rgba(252,161,32,.5)",
-                    pointBackgroundColor: "#FCA120",
-                    data: [66, 90, 100, 79],
-                },
-                {
-                    label: "مدل شایستگی",
-                    backgroundColor: "rgba(18,115,235,.5)",
-                    pointBackgroundColor: "#1273EB",
-                    data: [95, 77, 89, 100]
-                }
-            ]
-        };
-        var options = {
-            responsive: true,
-            title: {
-                display: true,
-                fontColor: '#999',
-                fontStyle: 'regular',
-                fullWidth: false,
-                text: 'CHART TITLE'
+<script src={{ Vite::asset('resources/assets/js/charts/hr-employees-chart.js')}} type="module"></script>
+<script type="module">
+    $(document).ready(function () {
+    $('#users_list').select2({
+        ajax: {
+            url: '<?= route('api.users.list') ?>',
+            dataType: 'json',
+            data: function (params) {
+                return {
+                    s: params.term,
+                    with_chapter: true,
+                };
             },
-            scales: {
-                r: {
-                    pointLabels: {
-                        font: {
-                            family: "'iransansxv', tahoma",
-                            size: 16,
-                            weight: 600
-                        },
-                        padding: 10
-                    }
-                },
-                ticks: {
-                    min: 0,
-                    max: 100,
-                    stepSize: 10,
-                    display: false,
-                    font: {
-                        family: "'iransansxv', tahoma",
-                        size: 14,
-                        weight: 600
-                    },
-                }
-            },
-            plugins: {
-                legend: {
-                    labels: {
-                        font: {
-                            family: "'iransansxv', tahoma",
-                            size: 14
-                        },
-                        boxHeight: 25,
-                        boxWidth: 25,
-                        padding: 20,
-                    }
-                }
+            processResults: function (data) {
+                let results = data.data.data.map(item => {
+                    return {
+                        id: item.id,
+                        text: item.real_name + " - " + item.email,
+                    };
+                });
+                return {
+                    results: results,
+                };
             }
-        };
-        var myRadarChart = new Chart($("#canvas"), {
-            type: 'radar',
-            data: data,
-            options: options
-        });
+        }
+    });
 
-        $(document).ready(function () {
-            $('#users_list').select2({
-                ajax: {
-                    url: '<?= route('api.users.list') ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                            with_chapter: true,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.real_name + " - " + item.email,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('#employees_list').select2({
-                ajax: {
-                    url: '<?= route('hr.employees.getForSelect') ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.full_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
+    $('#employees_list').select2({
+        ajax: {
+            url: '<?= route('hr.employees.getForSelect') ?>',
+            dataType: 'json',
+            data: function (params) {
+                return {
+                    s: params.term,
+                };
+            },
+            processResults: function (data) {
+                let results = data.data.data.data.map(item => {
+                    return {
+                        id: item.id,
+                        text: item.full_name,
+                    };
+                });
+                return {
+                    results: results,
+                };
+            }
+        }
+    });
+});
+</script>
     @include('Script::date-picker')
 @endsection

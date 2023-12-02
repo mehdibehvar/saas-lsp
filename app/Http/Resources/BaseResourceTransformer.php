@@ -52,7 +52,7 @@ abstract class BaseResourceTransformer
             : $transformed;
     }
 
-    public static function make(Request $request, Model $data): object
+    public static function make(Request $request, object $data): object
     {
         return (new static($request, $data))->resolve();
     }

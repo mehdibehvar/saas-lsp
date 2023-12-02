@@ -46,6 +46,7 @@ class Campaign extends Model
         'ends_at',
     ];
 
+    // TODO: move getPrimaryCampaign method to repository.
     public static function getPrimaryCampaign(?string $entityType = null, ?int $entityId = null): array
     {
         $couponTable = (new Coupon)->getTable();

@@ -11,6 +11,7 @@ use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Http\Resources\FreeProductForEmployeeResourceTransformer;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -61,16 +62,16 @@ class UserEnrollmentController
                     $query->orWhereJsonContains('free_access', $name);
                 }
             })
-            ->where(function (Builder $query) {
-                $enrollmentProductsIds = Enrollment::query()
-                    ->where('user_id', UserService::userId())
-                    ->where('entity_type', 'lms_products')
-                    ->pluck('entity_id')
-                    ->toArray();
-
-                $query->whereNotIn('id', $enrollmentProductsIds);
+            ->where(function (Builder $query) use ($enrollments){
+                $query->whereNotIn('id', $enrollments->pluck('entity_id')->toArray());
             })
             ->get();
+
+        $freeProductsForCurrentUser->each(function ($product){
+            $product->main_teacher = $product->mainTeacher();
+        });
+
+        $freeProductsForCurrentUser = FreeProductForEmployeeResourceTransformer::collection($request, $freeProductsForCurrentUser);
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
     }

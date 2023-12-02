@@ -27,7 +27,10 @@ class PostCommentService
             ->comments()
             ->with([
                 'user.employee',
-                'children.children' => function($query){
+                'children' => function ($query) {
+                    $query->where('status', CommentStatus::Approved->value);
+                },
+                'children.children' => function ($query) {
                     $query->where('status', CommentStatus::Approved->value);
                 }
             ])

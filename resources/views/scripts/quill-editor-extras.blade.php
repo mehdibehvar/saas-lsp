@@ -1,4 +1,4 @@
-<script>
+<script type="module">
 $(document).ready(function(){
     $('.ql-embed').html('شورتکد');
     $('.ql-embed').click(function(){

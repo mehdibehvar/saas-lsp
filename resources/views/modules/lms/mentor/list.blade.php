@@ -42,9 +42,7 @@
     @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
-    @include('Script::select2')
-
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#users_list').select2({
                 ajax: {

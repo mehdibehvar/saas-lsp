@@ -16,9 +16,8 @@
     @include('modules.core.shortlinks-ui.partials._modal')
 @endsection
 @section('footer')
-    @include('Script::simplebar')
     @include('Script::apexcharts')
-    <script>
+    <script type="module">
 
         var optionsSmall = {
             series: [{

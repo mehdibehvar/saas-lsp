@@ -99,7 +99,9 @@
                         <div class="row">
                             <div class="col-lg-8">
                                 <div class="video-rating show">
-                                    <video class="video-js" controls preload="auto">
+                                    <video id="video-js" class="video-js" controls
+                                           preload="auto"
+                                           data-setup='{}'>
                                         <source
                                             src="https://up.7learn.com/expertvid/php-intro.mp4"
                                             type="video/mp4"/>
@@ -316,7 +318,7 @@
                                 onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></button>
                     </div>
                     <div class="content collapse-content">
-                        <form class="content ajax-form" enctype="multipart/form-data" method="post"
+                        <form class="content ajax-form" enctype="multipart/form-data" method="post" id="persona-form"
                               data-after-success="refresh"
                               action="http://7learn.localhost/app/core/persona/9/edit"
                               novalidate="novalidate">
@@ -386,7 +388,7 @@
                     </div>
 
                     <div class="content">
-                        <form method="post" action="response.php" data-jsc="ajax-form"
+                        <form id="dadsadadsadas" method="post" action="response.php" data-jsc="ajax-form"
                               class="list-row-simple collapse collapsed pb-3"
                               data-after-success="refresh" enctype="multipart/form-data"
                               novalidate="novalidate">
@@ -474,7 +476,7 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/4.png') }}"
+                                    <img class="avatar lg" src="{{  Vite::image('demo/avatar/4.png') }}"
                                          alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
@@ -521,7 +523,7 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/8.png') }}"
+                                    <img class="avatar lg" src="{{  Vite::image('demo/avatar/8.png') }}"
                                          alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
@@ -579,32 +581,32 @@
                                             <i class="si-arrow-right-r next"></i>
                                             <i class="si-arrow-left-r prev"></i>
                                         </div>
-                                        <img src="https://s.7learn.com/uploads/2022/10/iran-income01.jpg" class=""
-                                             onload="GalleryUtils.changedGalleryScreen(this)" alt="">
+                                        <img id="lazyImage"  src="https://s.7learn.com/uploads/2022/10/iran-income01.jpg"
+                                             alt="">
                                     </div>
                                     <div class="thumbnails row" style="max-height: 100px;">
                                         <div class="item active col">
-                                            <img src="{{ asset('app/default/img/demo/article/1.png') }}"
+                                            <img src="{{  Vite::image('demo/article/1.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income01.jpg"
                                                  alt="Image 1">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{ asset('app/default/img/demo/article/2.png') }}"
+                                            <img src="{{  Vite::image('demo/article/2.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income02.jpg"
                                                  alt="Image 2">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{ asset('app/default/img/demo/article/3.png') }}"
+                                            <img src="{{  Vite::image('demo/article/3.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income03.jpg"
                                                  alt="Image 3">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{ asset('app/default/img/demo/article/4.png') }}"
+                                            <img src="{{  Vite::image('demo/article/4.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/10/iran-income05.jpg"
                                                  alt="Image 4">
                                         </div>
                                         <div class="item col">
-                                            <img src="{{ asset('app/default/img/demo/article/5.png') }}"
+                                            <img src="{{  Vite::image('demo/article/5.png') }}"
                                                  data-img="https://s.7learn.com/uploads/2022/09/is-edu-necessary01.jpg"
                                                  alt="Image 5">
                                         </div>
@@ -1084,255 +1086,8 @@ $(<span style="background-color: #fff0f0">&quot;.select2_template_icon&quot;</sp
         </div>
     </div>
 @endsection
+
 @section('footer')
-    @include('Script::dashboard')
-    @include('Script::just-validate')
-    <script>
-        const validation = new window.JustValidate('[data-jsc=ajax-form]');
-        validation
-            .addField('input[name=title]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام پرسونا را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 250,
-                    errorMessage: 'نام بسیار طولانی است.',
-                },
-            ])
-            .addField('input[name=file]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'test',
-                },
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
-                        },
-                    },
-                    errorMessage: 'فرمت فایل معتبر نمی باشد.',
-                },
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            // Bytes => 1000B == 1KB
-                            maxSize: 1024 * 1000,
-                            minSize: 1 * 1000,
-                        },
-                    },
-                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
-                },
-            ])
-    </script>
-
-{{--    select2 js--}}
-    <script>
-        $(document).ready(function () {
-
-            //data from array
-            var data = [
-                {
-                    id: 0,
-                    text: 'میلاد بسحاق'
-                },
-                {
-                    id: 1,
-                    text: 'لقمان آوند'
-                },
-                {
-                    id: 2,
-                    text: 'محمد گازری',
-                    "disabled": true
-                },
-                {
-                    id: 3,
-                    text: 'امیر صالحی'
-                }
-            ];
-            $(".js-example-data-array").select2({
-                data: data
-            });
-
-            //data from ajax
-            $('.js-example-data-ajax').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            //template
-            var data_template = [{
-                id: 0,
-                html: '<div style="color:var(--primary)">میلاد بسحاق</div><div>طراح رابط کاربری در مجموعه سون‌لرن</div>',
-                text: 'میلاد بسحاق'
-            }, {
-                id: 1,
-                html: '<div style="color:var(--primary)">لقمان آوند</div><div><small>مدیرعامل مجموعه سون‌لرن</small></div>',
-                text: 'لقمان آوند'
-            }];
-            $(".select2_template").select2({
-                data: data_template,
-                escapeMarkup: function(markup) {
-                    return markup;
-                },
-                templateResult: function(data) {
-                    return data.html;
-                },
-                templateSelection: function(data) {
-                    return data.text;
-                }
-            });
-
-            //Color template
-            var data_template_color = [{
-                id: 1,
-                selection: '<div class="select2-custom-option"><small class="color" style="background: #2679d5"></small> آبی</div>',
-                result: '<div class="select2-custom-option"><small class="color" style="background: #2679d5"></small> آبی</div>',
-                text: 'آبی'
-            },{
-                id: 2,
-                selection: '<div class="select2-custom-option"><small class="color" style="background: #ff5971"></small> قرمز</div>',
-                result: '<div class="select2-custom-option"><small class="color" style="background: #ff5971"></small> قرمز</div>',
-                text: 'قرمز'
-            },{
-                id: 3,
-                selection: '<div class="select2-custom-option"><small class="color" style="background: #05e293"></small> سبز</div>',
-                result: '<div class="select2-custom-option"><small class="color" style="background: #05e293"></small> سبز</div>',
-                text: 'سبز'
-            },{
-                id: 4,
-                selection: '<div class="select2-custom-option"><small class="color" style="background: #d9b42d"></small> زرد</div>',
-                result: '<div class="select2-custom-option"><small class="color" style="background: #d9b42d"></small> زرد</div>',
-                text: 'زرد'
-            },{
-                id: 5,
-                selection: '<div class="select2-custom-option"><small class="color" style="background: #a492e0"></small> بنفش</div>',
-                result: '<div class="select2-custom-option"><small class="color" style="background: #a492e0"></small> بنفش</div>',
-                text: 'بنفش'
-            }];
-            $(".select2_template_color").select2({
-                data: data_template_color,
-                escapeMarkup: function(markup) {
-                    return markup;
-                },
-                templateResult: function(data) {
-                    return data.result;
-                },
-                templateSelection: function(data) {
-                    return data.selection;
-                }
-            })
-
-            //Color template
-            var data_template_icon = [{
-                id: 1,
-                selection: '<div class="select2-custom-option"><i class="icon si-play-circle"></i> si-play-circle</div>',
-                result: '<div class="select2-custom-option"><i class="icon si-play-circle"></i> si-play-circle</div>',
-                text: 'si-play-circle'
-            },{
-                id: 2,
-                selection: '<div class="select2-custom-option"><i class="icon si-box"></i> si-box</div>',
-                result: '<div class="select2-custom-option"><i class="icon si-box"></i> si-box</div>',
-                text: 'si-box'
-            },{
-                id: 3,
-                selection: '<div class="select2-custom-option"><i class="icon si-user"></i> si-user</div>',
-                result: '<div class="select2-custom-option"><i class="icon si-user"></i> si-user</div>',
-                text: 'si-user'
-            },
-            ];
-            $(".select2_template_icon").select2({
-                data: data_template_icon,
-                escapeMarkup: function(markup) {
-                    return markup;
-                },
-                templateResult: function(data) {
-                    return data.result;
-                },
-                templateSelection: function(data) {
-                    return data.selection;
-                }
-            })
-
-            //User template
-            var data_template_avatar = [
-                @for($i=0;$i<=20;$i++)
-                    <?php
-                        $full_name = FAKER('full_name');
-                        $avatar = $i+1;
-                        ?>
-                {
-                    id: {{ $i+1 }},
-                    selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                    result: '<div class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                    text: '{{ $full_name }}'
-                },
-                @endfor
-            ];
-            $(".select2_template_avatar").select2({
-                data: data_template_avatar,
-                escapeMarkup: function(markup) {
-                    return markup;
-                },
-                templateResult: function(data) {
-                    return data.result;
-                },
-                templateSelection: function(data) {
-                    return data.selection;
-                }
-            })
-
-            //user info template
-            var data_template_user_info = [
-                @for($i=0;$i<=20;$i++)
-                    <?php
-                        $avatar = $i+1;
-                        $full_name = FAKER('full_name');
-                        $mobile = FAKER('mobile');
-                        $email = FAKER('email');
-                        ?>
-                {
-                    id: {{ $i+1 }},
-                    selection: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span>',
-                    result: '<span class="select2-custom-option"> <img class="avatar" src="{{ asset('img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</span><span class="pt-2 t-subtitle ltr select2-custom-option"><i class="si-email-r icon-fix"></i>{{ $email }}</span><span class="t-subtitle ltr select2-custom-option"><i class="si-smartphone-r icon-fix"></i>{{ $mobile }}</span>',
-                    text: '{{ $full_name.' - '.$mobile.' - '.$email }}'
-                },
-                @endfor
-            ];
-            $(".select2_template_user_info").select2({
-                data: data_template_user_info,
-                escapeMarkup: function(markup) {
-                    return markup;
-                },
-                templateResult: function(data) {
-                    return data.result;
-                },
-                templateSelection: function(data) {
-                    return data.selection;
-                }
-            })
-        })
-    </script>
+    @include('Script::uikit-just-validate')
+    @include('Script::uikit-select2')
 @endsection

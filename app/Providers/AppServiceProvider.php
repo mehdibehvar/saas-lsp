@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Vite;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +39,16 @@ class AppServiceProvider extends ServiceProvider
 //            'lms_products' => Product::class,
 //            'lms_product_items' => ProductItem::class,
 //        ]);
+Vite::macro('image', function (string $asset) {
+    // Get the full path of the image file
+    $imagePath = base_path("resources/assets/img/{$asset}");
+    if (file_exists($imagePath)) {
+        return Vite::asset("resources/assets/img/{$asset}");
+    } else {
+        // Return a default value
+        return 'Image not found';
+    }
+});
 
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
@@ -91,4 +102,6 @@ class AppServiceProvider extends ServiceProvider
             }
         }
     }
+
+    
 }

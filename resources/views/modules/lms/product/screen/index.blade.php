@@ -52,6 +52,6 @@
     </div>
 @endsection
 @section('footer')
-    <script src="{{ asset('js/pages/lms-product-screen.js') }}"></script>
-    @include('Script::ckeditor-mini')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/lms-product-screen.js') }}"></script>
+    @include('Script::ckeditor')
 @endsection

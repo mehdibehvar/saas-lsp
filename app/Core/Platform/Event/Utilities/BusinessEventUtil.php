@@ -154,7 +154,7 @@ class BusinessEventUtil
             Log::error(
                 "The business events handler tried to handle event but failed because the varName is invalid. \n
                 varName value is:$entityVarName on Event $gamificationEventClass",
-                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15)
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
             );
 
             return false;

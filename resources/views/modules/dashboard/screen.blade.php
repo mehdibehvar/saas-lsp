@@ -1,52 +1,32 @@
 @extends('layouts.base')
-@section('title', $dashboard->title)
+@section('title', $currentDashboard->title)
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard'=>true])
-        @slot('items', [$dashboard->title])
+        @slot('items', [$currentDashboard->title])
     @endcomponent
 @endsection
 @section('header')
-    <link rel="stylesheet" href="{{ asset('css/custom/hlms/style.min.css') }}">
-    <style>
-        .swiper {
-            width: 100%;
-            height: 100%;
-        }
-
-        .swiper-slide {
-            text-align: center;
-            font-size: 18px;
-            background: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .swiper-slide img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: var(--base-radius);
-        }
-    </style>
+    <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
 @endsection
 
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section class="parent">
 
-            <x-dashboard-selector :current="$dashboard->slug"/>
+            @include('modules.dashboard.components.selector')
+{{--            <x-dashboard-selector :current="$currentDashboard->slug"/>--}}
 
             @foreach($widgets as $widget)
-                <x-dynamic-component :component="$widget"/>
+{{--                <x-dynamic-component :component="$widget"/>--}}
+                <v-widget-manager url="{{route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget])}}">
+                </v-widget-manager>
             @endforeach
         </section>
     </div>
 @endsection
 
 @section('footer')
-    <div class="sticky-action">
+   <div class="sticky-action d-none">
         <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>
         <div class="action-content card">
             <div class="card-info">
@@ -71,25 +51,8 @@
             </div>
         </div>
     </div>
-    @include('Script::date-picker')
-    @include('Script::apexcharts')
+   
     @include('Script::swiper')
-    <script>
-        var swiper = new Swiper(".mySwiper", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-        });
-    </script>
+    @include("Script::vue-template")
+    @include('Script::date-picker')
 @endsection

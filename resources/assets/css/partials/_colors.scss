@@ -1,0 +1,41 @@
+$primary-colors: (
+    "primary": #1273EB,
+    "secondary": #08192B,
+    "success": #2bc48a,
+    "warning": #FCA120,
+    "danger": #FB5252,
+    "white": #FFFFFF,
+) !default;
+
+//:root{
+//    --primary-color: 213, 86%;
+//    --primary:  	hsl(var(--primary-color), calc(50% + (50% * .15)));
+//}
+
+$light-colors: (
+    "primary": var(--primary-15),
+    "secondary": var(--secondary-15),
+) !default;
+
+$secondary-colors: (
+    "primary-70": var(--primary-70),
+    "secondary-70": var(--secondary-70),
+    "success-70": var(--success-70),
+    "warning-70": var(--warning-70),
+    "danger-70": var(--danger-70)
+) !default;
+
+$color_levels: 1, 2, 3, 5, 7, 10, 13, 15, 20, 30, 40, 50, 60, 70, 85, 90;
+
+
+@mixin colors {
+    @each $name, $code in $primary-colors {
+        --#{$name}: #{$code};
+        @if $name != 'white' {
+            @each $level in $color_levels {
+                --#{$name}-#{$level}: #{mix($code, white, percentage($level*.01))};
+            }
+        }
+    }
+    --primary-dark: #0073aa;
+}

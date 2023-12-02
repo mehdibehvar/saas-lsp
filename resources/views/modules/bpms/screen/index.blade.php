@@ -31,6 +31,5 @@
 
 @push('scripts')
     @include('Script::date-picker')
-    @relativeInclude('partials._screen-scripts')
-    <script src="{{ asset('js/pages/bpms-workflow-screen.js') }}"></script>
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/workflow-tasks.js') }}"></script>
 @endpush

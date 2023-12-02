@@ -41,7 +41,7 @@
                                         <tr class="bt-0">
                                             <td class="text-end fw-600">
                                                 <div class="d-flex align-items-center justify-content-start gap-2">
-                                                    <img class="avatar border-radius-0 ms-1" src="{{ asset('/img/demo/language').'/'.rand(1,5).'.svg' }}" alt="">
+                                                    <img class="avatar border-radius-0 ms-1" src="{{ Vite::asset('resources/assets/img/demo/language').'/'.rand(1,5).'.svg' }}" alt="">
                                                     <span class="t-text fw-700">{{ FAKER('course') }}</span>
                                                 </div>
                                             </td>
@@ -88,7 +88,7 @@
                                         <tr class="bt-0">
                                             <td class="text-end fw-600">
                                                 <div class="d-flex align-items-center justify-content-start gap-2">
-                                                    <img class="avatar ms-1" src="{{ asset('/img/icons/flags/').'/'.$country['flag'] }}" alt="">
+                                                    <img class="avatar ms-1" src="{{ Vite::asset('resources/assets/img/icons/flags/').'/'.$country['flag'] }}" alt="">
                                                     <span class="t-text fw-700">{{ $country['name_fa'] }}</span>
                                                 </div>
                                             </td>
@@ -135,7 +135,7 @@
                                         <tr class="bt-0">
                                             <td class="text-end fw-600">
                                                 <div class="d-flex align-items-center justify-content-start gap-2">
-                                                    <img class="avatar border-radius-0 ms-1" src="{{ asset('/img/icons/browsers/').'/'.$browser['flag'] }}" alt="">
+                                                    <img class="avatar border-radius-0 ms-1" src="{{ Vite::asset('resources/assets/img/icons/browsers/').'/'.$browser['flag'] }}" alt="">
                                                     <span class="t-text fw-700">{{ $browser['name_fa'] }}</span>
                                                 </div>
                                             </td>
@@ -182,7 +182,7 @@
                                         <tr class="bt-0">
                                             <td class="text-end fw-600">
                                                 <div class="d-flex align-items-center justify-content-start gap-2">
-                                                    <img class="avatar border-radius-0 ms-1" src="{{ asset('/img/icons/devices/').'/'.$device['flag'] }}" alt="">
+                                                    <img class="avatar border-radius-0 ms-1" src="{{ Vite::asset('resources/assets/img/icons/devices/').'/'.$device['flag'] }}" alt="">
                                                     <span class="t-text fw-700">{{ $device['name_fa'] }}</span>
                                                 </div>
                                             </td>

@@ -75,7 +75,7 @@
                         @for($i=0;$i<=1000;$i++)
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -88,7 +88,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -108,7 +108,7 @@
                             </div>
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -121,7 +121,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -141,7 +141,7 @@
                             </div>
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -154,7 +154,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -174,7 +174,7 @@
                             </div>
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -187,7 +187,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -207,7 +207,7 @@
                             </div>
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -220,7 +220,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -240,7 +240,7 @@
                             </div>
                             <div class="board-list-card">
                                 <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                 <div class="content">
@@ -253,7 +253,7 @@
                                     </small>
                                 </div>
                                 <small class="subtitle">
-                                    <img class="avatar xs" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                    <img class="avatar xs" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                     {{ FAKER('full_name') }}
                                     <small class="subtitle sm me-auto">{{ PERSIAN_NUMBER(rand(1,59)).' دقیقه دیگر' }}</small>
                                 </small>
@@ -314,7 +314,7 @@
                                         <span class="board-alert-badge bg-success"></span>
                                     @endif
                                     <span class="title">
-                                        <img class="avatar" src="{{ asset('img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
+                                        <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png') }}" alt="{{ FAKER('full_name') }}">
                                         {{ FAKER('full_name') }}
                                     </span>
                                     <small class="subtitle">{{ FAKER('course') }}</small>
@@ -393,7 +393,7 @@
 @endsection
 
 @section('footer')
-    <script>
+    <script type="module">
         $(document).on('click', '[data-jsc=tabs-modal] .board-tabs-vertical .item', function (e) {
             e.preventDefault();
             let parent = $(this).closest("[data-jsc=tabs-modal]");

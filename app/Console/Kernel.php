@@ -27,10 +27,11 @@ use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBabakPostDataMigrator;
+use App\Modules\Support\Console\SetCommunityIdForTopicsCommand;
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Artisan;
 
 class Kernel extends ConsoleKernel
 {
@@ -59,6 +60,7 @@ class Kernel extends ConsoleKernel
         UpdateCommentsStarts::class,
         UpdateFacultyMembersUsername::class,
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
+        SetCommunityIdForTopicsCommand::class,
     ];
 
     /**
@@ -71,14 +73,36 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
+
         $schedule
             ->call(fn() => CreateShortLinkForEntities::dispatch())
             ->everyTwoMinutes()
             ->name('create-short-link-for-entities')
             ->withoutOverlapping();
+
         $schedule->call(fn() => CloseOldTopics::dispatch())
             ->daily()
             ->name('CloseOldTopics')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('task:register-payment-info'))
+            ->daily()
+            ->name('RegisterTaskPaymentInfo')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('task:dispatch-abandoned'))
+            ->daily()
+            ->name('DispatchAbandonedTasks')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('task:fetch-user-id'))
+            ->daily()
+            ->name('FetchTaskUserId')
+            ->withoutOverlapping();
+
+        $schedule->call(fn() => Artisan::call('payment:register-document'))
+            ->daily()
+            ->name('RegisterDocumentForPayments')
             ->withoutOverlapping();
 
         $path = base_path();
@@ -98,6 +122,11 @@ class Kernel extends ConsoleKernel
         })
             ->name('monitor_queue_listener')
             ->everyFiveMinutes();
+
+        $schedule->call(fn() => Artisan::call('topics:set-community'))
+            ->days(2)
+            ->name('set community id for topics')
+            ->withoutOverlapping();
     }
 
     /**

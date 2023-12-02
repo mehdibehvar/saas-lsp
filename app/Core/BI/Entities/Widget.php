@@ -2,8 +2,6 @@
 
 namespace App\Core\BI\Entities;
 
-use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Enums\PlatformType;
 use App\Core\BI\Database\factories\WidgetFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,8 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $slug
  * @property string $title
  *
- * @property array $allowed_roles
- * @property array $allowed_users
  * @property array $required_modules
  *
  * @property integer $order
@@ -33,8 +29,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Widget extends Model
 {
     use HasFactory, SoftDeletes;
-
-    protected static array $activeModules = [];
 
     protected $table = 'bi_widgets';
 
@@ -51,39 +45,11 @@ class Widget extends Model
         return WidgetFactory::new();
     }
 
-    public static function checkRequiredModules(Collection $widgets): Collection
-    {
-        if (empty(self::$activeModules)) {
-            self::$activeModules = Platform::query()
-                ->where('type', '=', PlatformType::Module->value)
-                ->where('is_active', '=', true)
-                ->select('slug')->pluck('slug')->toArray();
-        }
-        $activeModules = self::$activeModules;
-
-        return $widgets->filter(function (self $widget) use ($activeModules) {
-            $requiredModules = $widget->required_modules;
-            if (!$requiredModules || count($requiredModules) <= 0) {
-                return true;
-            }
-            $requiredModulesActive = true;
-            foreach ($requiredModules as $requiredModule) {
-                $moduleActive = false;
-                foreach (explode('|', $requiredModule) as $module) {
-                    $moduleActive = in_array($module, $activeModules) || $moduleActive;
-                }
-                $requiredModulesActive = $moduleActive && $requiredModulesActive;
-            }
-
-            return $requiredModulesActive;
-        });
-    }
-
     public function dashboards(): BelongsToMany
     {
         return $this->belongsToMany(
             Dashboard::class, 'bi_dashboard_widgets',
             'widget_id', 'dashboard_id'
-        );
+        )->withPivot('order');
     }
 }

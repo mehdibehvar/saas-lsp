@@ -3,6 +3,7 @@
 namespace App\Core\User\Utilities;
 
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\Vite;
 
 class AvatarUtility
 {
@@ -10,6 +11,6 @@ class AvatarUtility
     {
         return !is_null($user->avatar_url)
             ? $user->avatar_url
-            : asset('img/gravatar.jpeg');
+            : Vite::asset('resources/assets/img/gravatar.jpeg');
     }
 }

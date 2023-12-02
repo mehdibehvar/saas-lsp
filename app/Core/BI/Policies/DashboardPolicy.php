@@ -25,6 +25,11 @@ class DashboardPolicy extends Policy
         return $this->screen($user, $dashboard);
     }
 
+    public function widget(User $user, Dashboard $dashboard)
+    {
+        return $this->screen($user, $dashboard);
+    }
+
     private function doseUserHaveAccess(User $user, Dashboard $dashboard): bool
     {
         if (empty($dashboard->allowed_roles) || in_array($user->position?->name_en, $dashboard->allowed_roles)) {

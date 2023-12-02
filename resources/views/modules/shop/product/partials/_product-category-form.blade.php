@@ -13,7 +13,7 @@
 </div>
 
 @section("footer")
-    <script>
+    <script type="module">
         $(document).ready(function () {
             $('#category_id').select2({
                 ajax: {

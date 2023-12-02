@@ -183,7 +183,7 @@ export default defineComponent({
     }
 })
 </script>
-<style>
+<style lang="css">
 .result-quiz:checked {
     background-color: var(--input-theme-focus) !important;
     border-color: var(--input-theme-focus) !important;

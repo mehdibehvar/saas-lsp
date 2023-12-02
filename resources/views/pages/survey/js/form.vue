@@ -314,7 +314,7 @@ import StarRating from 'vue-star-rating'
 import FileUpload from 'primevue/fileupload';
 import Accordion from 'primevue/accordion';
 import AccordionTab from 'primevue/accordiontab';
-import {number_format} from "../../../../js/helpers";
+import {number_format} from "../../../../assets/js/helpers";
 
 export default {
     props: {
@@ -660,7 +660,7 @@ export default {
     }
 }
 </script>
-<style>
+<style lang="css">
 .result-quiz:checked {
     background-color: var(--input-theme-focus) !important;
     border-color: var(--input-theme-focus) !important;

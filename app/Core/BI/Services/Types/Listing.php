@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Core\BI\Services\Types;
+
+use App\Core\BI\Services\Enums\ColorEnum;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Contracts\Pagination\Paginator;
+
+class Listing extends BaseType
+{
+    public function makeRow(array ...$columns)
+    {
+        $this->options['list'][] = $columns;
+        return $this;
+    }
+
+    public function makeImageColumn(string $src, string $alt): array
+    {
+        $type = 'image';
+        return compact('type', 'src', 'alt');
+    }
+
+    public function makeTextColumn(string $text): array
+    {
+        $type = 'text';
+        return compact('type', 'text');
+    }
+
+    public function makeTitleSubtitleColumn(string $title, string $subtitle): array
+    {
+        $type = 'title-subtitle';
+        return compact('type', 'title', 'subtitle');
+    }
+
+    public function makeIconColumn(string $icon, ColorEnum $color): array
+    {
+        $type = 'icon';
+        $color = $color->toCssName();
+        return compact('type', 'icon', 'color');
+    }
+
+    public function paginate(LengthAwarePaginator|Paginator $model, string $url)
+    {
+        $currentPage = $model->currentPage();
+
+        $this->nextPage($model->hasMorePages() ? $url.'?page='.($currentPage + 1) : null);
+        $this->prevPage($currentPage > 1 ? $url.'?page='.($currentPage - 1) : null);
+    }
+
+    public function nextPage(string $url = null): self
+    {
+        $this->options['next_page'] = $url;
+
+        return $this;
+    }
+
+    public function prevPage(string $url = null): self
+    {
+        $this->options['prev_page'] = $url;
+
+        return $this;
+    }
+}

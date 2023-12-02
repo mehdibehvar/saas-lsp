@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Core\BI\Services\Types;
+
+class Table extends BaseType
+{
+    public function setHead(array $columns): self
+    {
+        $this->setOption([
+            'head' => $columns
+        ]);
+
+        return $this;
+    }
+
+    public function setBody(array $rows): self
+    {
+        $this->setOption([
+            'body' => $rows
+        ]);
+
+        return $this;
+    }
+}

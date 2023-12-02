@@ -10,6 +10,8 @@ use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
+use InvalidArgumentException;
 
 /**
  * @property-read integer $id
@@ -59,18 +61,19 @@ use Illuminate\Support\Carbon;
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
  *
- * @property-read User $owner
- * @property-read User $creator
- * @property-read User $user
+ * @property-read ?User $owner
+ * @property-read ?User $creator
+ * @property-read ?User $user
  * @property-read Workflow $workflow
- * @property-read WorkflowState $state
- * @property-read Model $entity
- * @property-read FailureReason $failureReason
+ * @property-read ?WorkflowState $state
+ * @property-read ?Model $entity
+ * @property-read ?FailureReason $failureReason
+ * @property-read ?Payment $payment
  *
  * Accessor
  * @property-read string $username
  *
- * @method static Builder relatedTask(self $relatedTask)
+ * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
 class Task extends Model
 {
@@ -96,14 +99,9 @@ class Task extends Model
     /**
      * @param Workflow $workflow
      * @param TaskDTO $taskData
-     * @param User|null $creator
      * @return Task
      */
-    public function prepareTask(
-        Workflow $workflow,
-        TaskDTO  $taskData,
-        ?User    $creator = null,
-    ): Task
+    public function prepareTask(Workflow $workflow, TaskDTO $taskData): Task
     {
         $state = null;
         if (!is_null($taskData->state)) {
@@ -111,20 +109,33 @@ class Task extends Model
             $state = WorkflowState::query()->find($taskData->state);
         }
 
+        $changedVariables = $taskData->variableValues ?? [];
+        /*
+         * We need values that are not sent in the request not to be removed
+         *
+         * Otherwise, the items that have not changed will not be found
+         * We need to put the changed variables in the second parameter
+         */
+        $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
+
         $this->workflow_id = $workflow->id;
-        $this->created_by = $this->created_by ?? $creator?->id;
-        $this->entity_type = $taskData->entityType ?? null;
+        $this->created_by = $taskData->creatorId;
+        $this->entity_type = $taskData->entityType;
         $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
-        $this->owner_id = $taskData->owner ?? $creator?->id;
+        $this->owner_id = $taskData->owner;
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
         $this->user_id = $taskData->userId;
         $this->full_name = $taskData->fullName;
         $this->mobile = $taskData->mobile;
-        $this->email = $taskData->email ?? null;
+        $this->email = $taskData->email;
         $this->description = $taskData->description ?? '';
         $this->priority = $taskData->priority ?? TaskPriority::Medium;
-        $this->variable_values = $taskData->variableValues ?? null;
+        /*
+         * We need to put the changed variables in the second parameter
+         * Otherwise, the previous value of the variable will be stored
+         */
+        $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
         $this->next_followup_date = $taskData->nextFollowupDate;
         $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
         $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
@@ -257,19 +268,28 @@ class Task extends Model
         return $this->morphMany(Coupon::class, 'owner');
     }
 
-    public function scopeRelatedTask(Builder $query, self $relatedTo): Builder
+    public function payment(): BelongsTo
     {
+        return $this->belongsTo(Payment::class, 'payment_id');
+    }
+
+    public function scopeRelatedTask(Builder $query, ?int $userId, ?string $mobile, ?string $email): Builder
+    {
+        if (is_null($userId) && is_null($mobile) && is_null($email)) {
+            throw new InvalidArgumentException('The parameters are not valid');
+        }
+
         return $query
-            ->where(function (Builder $query) use ($relatedTo) {
+            ->where(function (Builder $query) use ($userId, $mobile, $email) {
                 $query
-                    ->when($relatedTo->user_id, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('user_id', '=', $relatedTo->user_id);
+                    ->when($userId, function (Builder $query) use ($userId) {
+                        $query->orWhere('user_id', '=', $userId);
                     })
-                    ->when($relatedTo->mobile, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('mobile', '=', $relatedTo->mobile);
+                    ->when($mobile, function (Builder $query) use ($mobile) {
+                        $query->orWhere('mobile', '=', $mobile);
                     })
-                    ->when($relatedTo->email, function (Builder $query) use ($relatedTo) {
-                        $query->orWhere('email', '=', $relatedTo->email);
+                    ->when($email, function (Builder $query) use ($email) {
+                        $query->orWhere('email', '=', $email);
                     });
             });
     }
@@ -290,7 +310,7 @@ class Task extends Model
             });
     }
 
-    public function scopeLessThanDate(Builder $query, \Carbon\Carbon $date)
+    public function scopeLessThanDate(Builder $query, Carbon $date)
     {
         return $query
             ->where(function (Builder $query) use ($date) {
@@ -306,7 +326,7 @@ class Task extends Model
             });
     }
 
-    public function scopeMoreThanDate(Builder $query, \Carbon\Carbon $date)
+    public function scopeMoreThanDate(Builder $query, Carbon $date)
     {
         return $query
             ->where(function (Builder $query) use ($date) {

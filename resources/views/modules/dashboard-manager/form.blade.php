@@ -86,7 +86,7 @@
                                             <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
                                                    class="switch cursor-pointer"
                                                 {{ isset($dashboard) && in_array($widget->id, $dashboard->widgets->pluck('id')->toArray()) ? 'checked' : '' }}>
-                                            <img src="{{ $widget->payload['thumbnail'] }}" alt="">
+                                            <img src="{{ Vite::image($widget->payload['thumbnail']) }}" alt="">
                                             <span class="title">{{ $widget->title }}</span>
                                             <div class="shape"></div>
                                             <div class="toggle-input"></div>
@@ -121,54 +121,8 @@
 @endsection
 
 @section('footer')
-    @include('Script::ckeditor-mini')
-    <script>
-        $(document).ready(function () {
-            $('#allowed_roles').select2({
-                ajax: {
-                    url: '{{ route('hr.position.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.name_en,
-                                text: item.name_fa,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
+    @include('Script::ckeditor')
+    <script src="{{ Vite::asset('resources/assets/js/pages/dashboard-manager.js')}}" type="module" id="dashboard-manager-form" data-json="{{ @json_encode(route('hr.position.getForSelect'))}}">
 
-            $('#allowed_users').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name + ' - ' + item.email,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
     </script>
 @endsection

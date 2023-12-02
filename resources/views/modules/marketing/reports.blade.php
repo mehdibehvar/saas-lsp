@@ -221,7 +221,7 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <canvas id="myChart" style="height: 400px"></canvas>
+                        <div id="marketing-report-chart"></div>
                     </div>
                 </div>
             </div>
@@ -230,100 +230,5 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::chartjs')
-    <script>
-        var delayed;
-        new Chart(document.getElementById("myChart"), {
-            type: 'bar',
-            data: {
-                labels: ["مرداد", "شهریور", "مهر", "آبان", "آذر", "دی"],
-                datasets: [
-                    {
-                        label: "تعداد فروش",
-                        backgroundColor: "#1273EB",
-                        data: [133, 221, 783, 2478, 554, 578]
-                        //borderSkipped: false,
-                        //if enable top comment give you 4 corners border radius,
-
-                    }, {
-                        label: "مبلغ فروش",
-                        backgroundColor: "#838C95",
-                        data: [408, 547, 675, 734, 211, 2456]
-                        //borderSkipped: false,
-                        //if enable top comment give you 4 corners border radius
-                    },
-                ]
-            },
-            options: {
-                animation: {
-                    onComplete: () => {
-                        delayed = true;
-                    },
-                    delay: (context) => {
-                        let delay = 0;
-                        if (context.type === 'data' && context.mode === 'default' && !delayed) {
-                            delay = context.dataIndex * 300 + context.datasetIndex * 100;
-                        }
-                        return delay;
-                    }
-                },
-                plugins: {
-                    legend: {
-                        labels: {
-                            font: {
-                                family: "'iransansxv', tahoma",
-                                size: 16
-                            },
-                            boxHeight: 25,
-                            boxWidth: 25,
-                            padding: 40
-                        },
-                        position: 'bottom'
-                    },
-                    tooltip: {
-                        pointStyle: "circle",
-                        borderRadius: 20,
-                        caretSize: 0,
-                        cornerRadius: 12,
-                        padding: {
-                            top: 15,
-                            bottom: 15,
-                            left: 20,
-                            right: 20,
-                        },
-                        rtl: true,
-                        titleFont: {
-                            family: "'iransansxv', tahoma",
-                            size: 17
-                        },
-                        bodyFont: {
-                            family: "'iransansxv', tahoma",
-                            size: 15
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        ticks: {
-                            font: {
-                                size: 13,
-                                weight: 500
-                            }
-                        }
-                    },
-                    x: {
-                        ticks: {
-                            font: {
-                                size: 16,
-                                family: "'iransansxv', tahoma",
-                                lineHeight: 3
-                            }
-                        }
-                    },
-                },
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        });
-    </script>
+  <script src="{{ Vite::asset('resources/assets/js/charts/marketing-report-chart.js')}}" type="module"></script>
 @endsection

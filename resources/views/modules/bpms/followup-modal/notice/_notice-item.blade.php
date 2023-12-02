@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar xxl ms-2" data-tooltip="{{ $notice->creator->display_name ?? 'سیستم' }}"
-                     src="{{ $notice->creator->avatar_url ?? asset('img/7l-robot-light.png') }}">
+                     src="{{ $notice->creator->avatar_url ?? Vite::asset('resources/assets/img/7l-robot-light.png') }}">
             </div>
             <div class="list-col">
                 <div class="title">توسط: {{ $notice->creator->display_name }}</div>
@@ -28,7 +28,7 @@
                 <p class="subtitle">{{ $notice->payload['content'] ?? null }}</p>
             </div>
             <div data-tooltip="{{ nice_remaining_time($notice->created_at) }}"
-                 class="list-col sm subtitle">{{ nice_date($notice->created_at) }}</div>
+                 class="list-col sm subtitle">{{ nice_date($notice->created_at, '%d %B Y h:i') }}</div>
         </div>
     </div>
 </div>

@@ -3,6 +3,7 @@
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
+Route::view('ckeditor', 'ckeditor');
 Route::view('uikit', 'uikit');
 Route::view('charts', 'charts');
 

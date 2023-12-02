@@ -29,8 +29,8 @@
 
         @font-face {
             font-family: 'iransansxv';
-            src: url('{{ asset('css/fonts/iransans/iransansxv.woff') }}') format('woff-variations'),
-            url('{{ asset('css/fonts/iransans/iransansxv.woff') }}') format('woff');
+            src: url('{{ Vite::asset('resources/assets/fonts/iransans/iransansxv.woff') }}') format('woff-variations'),
+            url('{{ Vite::asset('resources/assets/fonts/iransans/iransansxv.woff') }}') format('woff');
             font-weight: 100 900;
             font-display: fallback;
         }
@@ -96,7 +96,7 @@
     </style>
 </head>
 <body>
-<img src="{{ asset('img/icons/server.svg') }}" alt="" class="icon">
+<img src="{{ Vite::image('icons/server.svg') }}" alt="" class="icon">
 <span class="title">درحال بروزرسانی زیرساخت هستیم</span>
 <span class="subtitle">لطفا چند دقیقه دیگر مجددا تلاش کنید...</span>
 <script>

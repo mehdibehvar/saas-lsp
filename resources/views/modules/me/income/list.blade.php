@@ -12,7 +12,7 @@
                 <div class="list-row active">
                     <div class="content">
                         <div class="scrollable">
-                            <img class="lg" src="<?=asset('img/demo/course/1.png') ?>" alt="">
+                            <img class="lg" src="<?=Vite::asset('resources/assets/img/demo/course/1.png') ?>" alt="">
                             <div class="list-col lg">
                                 <small class="subtitle">پرداخت کامل</small>
                                 <span class="title"><?= FAKER('course') ?></span>

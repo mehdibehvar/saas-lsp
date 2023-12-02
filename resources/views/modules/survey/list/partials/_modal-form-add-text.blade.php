@@ -332,7 +332,7 @@
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="card-checked grid">
-                                        <img src="{{ asset('img/demo/telegram.png') }}" alt="">
+                                        <img src="{{ Vite::image('demo/telegram.png') }}" alt="">
                                         <div class="header">
                                             <span class="title"><button class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">۱</button>{{ FAKER('full_name') }}</span>
                                         </div>
@@ -341,7 +341,7 @@
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="card-checked grid">
-                                        <img src="{{ asset('img/demo/linkedin.png') }}" alt="">
+                                        <img src="{{ Vite::image('demo/linkedin.png') }}" alt="">
                                         <div class="header">
                                             <span class="title"><button class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">۲</button>{{ FAKER('full_name') }}</span>
                                         </div>

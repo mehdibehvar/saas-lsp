@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Http\Resources;
 
+use App\Core\User\Http\Resources\UserBaseResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class TopicResourceCollection extends JsonResource
@@ -47,11 +48,11 @@ class TopicResourceCollection extends JsonResource
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'replies' => isset($topic['replies']) ? ReplyResourceCollection::collection($this->replies) : null,
-            'creator' => $topic['creator'] ?? null,
+            'creator' => isset($topic['creator']) ? (new UserBaseResourceCollection($this->creator)) : null,
             'community' => $topic['community'] ?? null,
             'entity' => $topic['entity'] ?? null,
-            'lastReplier' => $topic['lastReplier'] ?? null,
-            'resolver' => $topic['resolver'] ?? null,
+            'lastReplier' => isset($topic['lastReplier']) ? (new UserBaseResourceCollection($this->lastReplier)) : null,
+            'resolver' => isset($topic['resolver']) ? (new UserBaseResourceCollection($this->resolver)) : null,
             'attachments' => $topic['attachments'] ?? null,
         ];
     }

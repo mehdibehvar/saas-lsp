@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -325,7 +326,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Assessment::class);
     }
 
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
@@ -530,13 +531,13 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         }
 
         if (is_null($this->email)) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         try {
             $avatar = Gravatar::get($this->email);
         } catch (\Exception $e) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         $this->meta = array_merge($this->meta ?? [], compact('avatar'));
@@ -546,13 +547,18 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $avatar;
     }*/
 
+    public function getFullNameAttribute(): ?string
+    {
+        return $this->display_name ?? $this->real_name;
+    }
+
     public function getAvatarUrlAttribute()
     {
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);
         $hasEmail = is_valid_email($this->attributes['email']);
 
         if (!$hasAvatar and !$hasEmail) {
-            return asset('img/gravatar.jpeg');
+            return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
         return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);
@@ -658,7 +664,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
                 try {
                     $avatar = Gravatar::get($this->attributes['email']);
                 } catch (\Exception $e) {
-                    return asset('img/gravatar.jpeg');
+                    return Vite::asset('resources/assets/img/gravatar.jpeg');
                 }
 
                 $this->avatar_url = $avatar;
@@ -666,7 +672,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
                 return $avatar;
             } else {
-                return asset('img/gravatar.jpeg');
+                return Vite::asset('resources/assets/img/gravatar.jpeg');
             }
         }
 

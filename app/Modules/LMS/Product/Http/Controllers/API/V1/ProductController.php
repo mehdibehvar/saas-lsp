@@ -9,10 +9,11 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
-use App\Modules\LMS\Product\DTOs\ProductDTO;
+use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
@@ -32,13 +33,11 @@ class ProductController extends Controller
 {
     private array $terms = [];
     private ProductRichCollector $productRichCollector;
-    private ProductItemLockService $productItemLockService;
     private UserProductService $userProductService;
 
     public function __construct()
     {
         $this->productRichCollector = new ProductRichCollector();
-        $this->productItemLockService = new ProductItemLockService();
         $this->userProductService = new UserProductService();
     }
 
@@ -115,7 +114,7 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-        $this->productRichCollector->param($request);
+        $this->productRichCollector->param($request, ProductParamDTO::init($request, []));
 
         return JsonResponse::success('', $this->productRichCollector->result('param'));
     }
@@ -147,35 +146,34 @@ class ProductController extends Controller
     public function chaptersWithUserData(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (!$enrollment) {
+        if (! $enrollment) {
             return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
 
-        $productItemLockService = new ProductItemLockService();
-
         $chapters = ProductItem::query()
+            ->has('publishedChildren')
             ->with([
-                'publishedChildren.enrollmentLog' => fn($query) => $query->where('user_id', UserService::userId())
+                'publishedChildren.enrollmentLog' => fn ($query) => $query
+                    ->where('user_id', UserService::userId())
+                    ->where('enrollment_id', $enrollment->id),
+                'enrollmentLog' => fn ($query) => $query
+                    ->where('user_id', UserService::userId())
                     ->where('enrollment_id', $enrollment->id)
             ])
-            ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
             ->orderBy('order')
             ->get();
 
-        foreach ($chapters as $key => $chapter) {
-            if ($chapter->type == ProductItemType::Chapter and $chapter->published_children_count == 0) {
-                $chapters->forget($key);
-            }
+        $productItemLockService = new ProductItemLockService($enrollment);
 
-            $chapter->progress_percent = $chapter->userChapterProgressPercent($enrollment->id);
+        foreach ($chapters as $chapter) {
             $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
-            $chapter->locked = $productItemLockService->isLock($enrollment, $chapter);
+            $chapter->locked = $productItemLockService->isLock($chapter);
 
             $chapter->publishedChildren->each(function ($item) use ($enrollment, $productItemLockService) {
-                $item->locked = $productItemLockService->isLock($enrollment, $item);
+                $item->locked = $productItemLockService->isLock($item);
             });
         }
 
@@ -194,7 +192,7 @@ class ProductController extends Controller
         $with = array_unique(array_merge(['publishedChildren', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
 
         $chapter = ProductItem::query()->with($with)->find($chapterId);
-        if (!$chapter) {
+        if (! $chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
@@ -207,8 +205,10 @@ class ProductController extends Controller
             return JsonResponse::forbidden('دسترسی ندارید');
         }
 
-        $chapter->publishedChildren->each(function ($item) use ($enrollment) {
-            $item->locked = $this->productItemLockService->isLock($enrollment, $item);
+        $productItemLockService = new ProductItemLockService($enrollment);
+
+        $chapter->publishedChildren->each(function ($item) use ($productItemLockService) {
+            $item->locked = $productItemLockService->isLock($item);
         });
 
         return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
@@ -509,5 +509,22 @@ class ProductController extends Controller
         $paginator = Paginator::paginate($productsByBestSellOrder, $perPage);
 
         return JsonResponse::success('', $paginator->toArray());
+    }
+
+    public function types(Request $request)
+    {
+        if (! $request->has('on_sale') || ! $request->get('on_sale')) {
+            return JsonResponse::success('', ProductType::casesWithName());
+        }
+
+        $types = Product::query()
+            ->select('type', \DB::raw('COUNT(*) as count'))
+            ->where('is_on_sale', 1)
+            ->groupBy('type')
+            ->get()
+            ->pluck('type')
+            ->toArray();
+
+        return JsonResponse::success('', ProductType::casesWithName($types));
     }
 }
