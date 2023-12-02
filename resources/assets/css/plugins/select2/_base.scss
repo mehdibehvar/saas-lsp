@@ -1,9 +1,11 @@
+:root{
+
+}
 .select2-container {
     .select2-selection,.select2-dropdown .select2-search__field {
         width: 100% !important;
         border: solid 1px var(--input-border) !important;
         border-radius: var(--input-radius) !important;
-        height: 46px !important;
         background-color: var(--input-bg) !important;
         color: var(--base-color) !important;
     }
@@ -12,9 +14,6 @@
         font-size: 14px !important;
         line-height: 40px !important;
         padding: 0 calc(var(--input-padding-single) / 2) !important;
-    }
-    &[dir="rtl"] .select2-selection .select2-selection__rendered {
-        padding: var(--input-padding) !important;
     }
     .select2-dropdown {
         z-index: 2222;
@@ -25,7 +24,7 @@
     &--default .select2-selection {
         .select2-selection__rendered {
             color: #444;
-            line-height: 46px !important;
+            line-height: 44px !important;
         }
         .select2-selection__arrow {
             height: 44px !important;
@@ -41,10 +40,6 @@
             border-bottom-left-radius: 0 !important;
             border-bottom-right-radius: 0 !important;
         }
-    }
-    .select2-search--inline .select2-search__field {
-        height: 34px;
-        line-height: 34px;
     }
 }
 .input-group{
@@ -97,4 +92,29 @@
     height: 34px !important;
     line-height: 34px !important;
     vertical-align: center !important;
+    font-family: var(--base-font-family);
+}
+.select2-container .select2-selection--multiple .select2-selection__rendered {
+    position: relative;
+    top: -6px;
+}
+.select2-container[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+    padding-right: var(--input-padding-single) !important;
+    padding-left: 40px !important;
+}
+.select2-container--default .select2-selection--multiple {
+    padding-right: var(--input-padding-single) !important;
+}
+.select2-results__option {
+    padding: calc(var(--input-padding-single) / 1.5) var(--input-padding-single) !important;
+}
+.input-group{
+    &.sm{
+        .select2-container--default .select2-selection .select2-selection__rendered {
+            line-height: 40px !important;
+        }
+        .select2-container--default .select2-selection .select2-selection__arrow {
+            height: 37px !important;
+        }
+    }
 }

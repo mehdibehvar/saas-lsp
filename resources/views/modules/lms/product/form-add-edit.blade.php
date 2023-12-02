@@ -32,7 +32,7 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
-                            <div class="row align-items-center">
+                            <div class="row">
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="title" value="{{ $productTransformer['product']['title']  }}">
@@ -353,7 +353,7 @@
                             قیمت و مدل پرداخت
                         </div>
 
-                        <div class="row align-items-center">
+                        <div class="row">
                             <div class="col-md-4">
                                 <div class="input-group">
                                     <label for="price_model">مدل پرداخت</label>
@@ -379,7 +379,7 @@
                                 وضعیت محصول
                             </div>
                         </div>
-                        <div class="mt-4 row align-items-center">
+                        <div class="mt-4 row">
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">وضعیت محصول</label>

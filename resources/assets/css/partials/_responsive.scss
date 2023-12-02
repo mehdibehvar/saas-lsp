@@ -1,38 +1,40 @@
 @media (max-width: 1599.98px) {
     //components
-    @import "../components/base/xs";
-    @import "../components/accordion/xs";
-    @import "../components/alert/xs";
-    @import "../components/badge/xs";
-    @import "../components/board/xs";
-    @import "../components/breadcrumb/xs";
-    @import "../components/button/xs";
-    @import "../components/card/xs";
-    @import "../components/countdown/xs";
-    @import "../components/dropdown/xs";
-    @import "../components/form/xs";
-    @import "../components/funnel/xs";
-    @import "../components/list/xs";
-    @import "../components/media-gallery/xs";
-    @import "../components/modal/xs";
-    @import "../components/other/xs";
-    @import "../components/pagination/xs";
-    @import "../components/progress/xs";
-    @import "../components/replay/xs";
-    @import "../components/separator/xs";
-    @import "../components/spinner/xs";
-    @import "../components/table/xs";
-    @import "../components/toast/xs";
-    @import "../components/tooltip/xs";
-    @import "../components/typography/xs";
-    @import "../components/video/xs";
-    @import "../components/vue/xs";
+    @import "../components/base/xxxl";
+    @import "../components/accordion/xxxl";
+    @import "../components/alert/xxxl";
+    @import "../components/badge/xxxl";
+    @import "../components/board/xxxl";
+    @import "../components/breadcrumb/xxxl";
+    @import "../components/button/xxxl";
+    @import "../components/card/xxxl";
+    @import "../components/countdown/xxxl";
+    @import "../components/dropdown/xxxl";
+    @import "../components/form/xxxl";
+    @import "../components/funnel/xxxl";
+    @import "../components/list/xxxl";
+    @import "../components/media-gallery/xxxl";
+    @import "../components/modal/xxxl";
+    @import "../components/other/xxxl";
+    @import "../components/pagination/xxxl";
+    @import "../components/progress/xxxl";
+    @import "../components/replay/xxxl";
+    @import "../components/separator/xxxl";
+    @import "../components/spinner/xxxl";
+    @import "../components/table/xxxl";
+    @import "../components/toast/xxxl";
+    @import "../components/tooltip/xxxl";
+    @import "../components/typography/xxxl";
+    @import "../components/video/xxxl";
+    @import "../components/vue/xxxl";
     //custom
     @import "../custom/enrollment-screen/xxxl";
     @import "../custom/enrollment-chapters/xxxl";
     @import "../custom/auth/xxxl";
     @import "../custom/survey-modal/xxxl";
-    @import "../custom/page-survey/lg";
+    @import "../custom/page-survey/xxxl";
+    //plugins
+    @import "../plugins/select2/xxxl";
 }
 
 @media (max-width: 1399.98px) {
@@ -70,6 +72,8 @@
     @import "../custom/auth/xxl";
     @import "../custom/survey-modal/xxl";
     @import "../custom/page-survey/xxl";
+    //plugins
+    @import "../plugins/select2/xxl";
 }
 
 @media (max-width: 1199.98px) {
@@ -107,6 +111,8 @@
     @import "../custom/auth/xl";
     @import "../custom/survey-modal/xl";
     @import "../custom/page-survey/xl";
+    //plugins
+    @import "../plugins/select2/xl";
 }
 
 @media (max-width: 991.98px) {
@@ -146,6 +152,8 @@
     @import "../custom/auth/lg";
     @import "../custom/survey-modal/lg";
     @import "../custom/page-survey/lg";
+    //plugins
+    @import "../plugins/select2/lg";
 }
 
 @media (max-width: 767.98px) {
@@ -185,6 +193,8 @@
     @import "../custom/auth/md";
     @import "../custom/survey-modal/md";
     @import "../custom/page-survey/md";
+    //plugins
+    @import "../plugins/select2/md";
 }
 
 @media (max-width: 575.98px) {
@@ -225,43 +235,47 @@
     @import "../custom/auth/sm";
     @import "../custom/survey-modal/sm";
     @import "../custom/page-survey/sm";
+    //plugins
+    @import "../plugins/select2/sm";
 }
 
 @media (max-width: 399.98px) {
     //components
-    @import "../components/base/xxxl";
-    @import "../components/accordion/xxxl";
-    @import "../components/alert/xxxl";
-    @import "../components/badge/xxxl";
-    @import "../components/board/xxxl";
-    @import "../components/breadcrumb/xxxl";
-    @import "../components/button/xxxl";
-    @import "../components/card/xxxl";
-    @import "../components/countdown/xxxl";
-    @import "../components/dropdown/xxxl";
-    @import "../components/form/xxxl";
-    @import "../components/funnel/xxxl";
-    @import "../components/list/xxxl";
-    @import "../components/media-gallery/xxxl";
-    @import "../components/modal/xxxl";
-    @import "../components/other/xxxl";
-    @import "../components/pagination/xxxl";
-    @import "../components/progress/xxxl";
-    @import "../components/replay/xxxl";
-    @import "../components/separator/xxxl";
-    @import "../components/spinner/xxxl";
-    @import "../components/table/xxxl";
-    @import "../components/toast/xxxl";
-    @import "../components/tooltip/xxxl";
-    @import "../components/typography/xxxl";
-    @import "../components/video/xxxl";
-    @import "../components/vue/xxxl";
+    @import "../components/base/xs";
+    @import "../components/accordion/xs";
+    @import "../components/alert/xs";
+    @import "../components/badge/xs";
+    @import "../components/board/xs";
+    @import "../components/breadcrumb/xs";
+    @import "../components/button/xs";
+    @import "../components/card/xs";
+    @import "../components/countdown/xs";
+    @import "../components/dropdown/xs";
+    @import "../components/form/xs";
+    @import "../components/funnel/xs";
+    @import "../components/list/xs";
+    @import "../components/media-gallery/xs";
+    @import "../components/modal/xs";
+    @import "../components/other/xs";
+    @import "../components/pagination/xs";
+    @import "../components/progress/xs";
+    @import "../components/replay/xs";
+    @import "../components/separator/xs";
+    @import "../components/spinner/xs";
+    @import "../components/table/xs";
+    @import "../components/toast/xs";
+    @import "../components/tooltip/xs";
+    @import "../components/typography/xs";
+    @import "../components/video/xs";
+    @import "../components/vue/xs";
     //custom
     @import "../custom/enrollment-screen/xs";
     @import "../custom/enrollment-chapters/xs";
     @import "../custom/auth/xs";
     @import "../custom/survey-modal/xs";
     @import "../custom/page-survey/xs";
+    //plugins
+    @import "../plugins/select2/xs";
 }
 
 
