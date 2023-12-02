@@ -29,6 +29,39 @@ class EmployeeService
         return $this->updateEmployee($employee, $mainPositionRoles, $otherPositionsRoles);
     }
 
+    public function assignUserPermissions(array $rolesIDs): bool
+    {
+        $roles = Role::query()->findMany($rolesIDs);
+        $permissions = [];
+
+        foreach ($roles as $role) {
+            if (!$role->module_id) {
+                continue;
+            }
+            $subModules = Platform::query()
+                ->where('parent_id', Platform::find($role->module_id)->id)
+                ->where('type', PlatformType::SubModule)
+                ->get();
+
+            //Giving module permission to the user
+            foreach ($role->permissions as $permission) {
+                $moduleName = strtolower(explode('_', $role->name_en)[0]);
+                $permissions[] = "$moduleName:$permission";
+            }
+
+            //Giving submodule permissions of the above module to the user
+            foreach ($subModules as $subModule) {
+                foreach ($role->permissions as $permission) {
+                    $permissions[] = "$subModule->slug:$permission";
+                }
+            }
+        }
+
+        return User::query()->find($this->user->id)->update([
+            'permissions' => array_values(array_unique($permissions)),
+        ]);
+    }
+
     private function createEmployee(array $mainPositionRoles, array $otherPositionsRoles): bool
     {
         $data = $this->prepareEmployeeData();
@@ -39,7 +72,7 @@ class EmployeeService
             throw new \RuntimeException('Employee not created');
         }
 
-        return $this->assignEmployeePermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
+        return $this->assignUserPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
     }
 
     private function updateEmployee(Employee $employee, array $mainPositionRoles, array $otherPositionsRoles): bool
@@ -48,7 +81,7 @@ class EmployeeService
 
         $employee->update($data);
 
-        return $this->assignEmployeePermissions($mainPositionRoles, $otherPositionsRoles);
+        return $this->assignUserPermissions($mainPositionRoles, $otherPositionsRoles);
     }
 
     private function getMainPositionRoles(): array
@@ -82,38 +115,5 @@ class EmployeeService
             'ends_at' => $this->employeeDTO->getEndsAt(),
             'status' => $this->employeeDTO->getStatus()
         ];
-    }
-
-    private function assignEmployeePermissions(array $rolesIDs): bool
-    {
-        $roles = Role::query()->findMany($rolesIDs);
-        $permissions = [];
-
-        foreach ($roles as $role) {
-            if (!$role->module_id) {
-                continue;
-            }
-            $subModules = Platform::query()
-                ->where('parent_id', Platform::find($role->module_id)->id)
-                ->where('type', PlatformType::SubModule)
-                ->get();
-
-            //Giving module permission to the user
-            foreach ($role->permissions as $permission) {
-                $moduleName = strtolower(explode('_', $role->name_en)[0]);
-                $permissions[] = "$moduleName:$permission";
-            }
-
-            //Giving submodule permissions of the above module to the user
-            foreach ($subModules as $subModule) {
-                foreach ($role->permissions as $permission) {
-                    $permissions[] = "$subModule->slug:$permission";
-                }
-            }
-        }
-
-        return User::query()->find($this->user->id)->update([
-            'permissions' => array_values(array_unique($permissions)),
-        ]);
     }
 }
