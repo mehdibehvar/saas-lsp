@@ -12,10 +12,8 @@ use App\Modules\Accounting\Http\Filters\DocumentFilter;
 use App\Modules\Accounting\Listeners\RegisterAccountingDocument;
 use App\Modules\Accounting\Validators\DocumentValidator;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use Exception;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class DocumentController
 {
@@ -129,17 +127,10 @@ class DocumentController
 
     public function manualRegistration(Payment $payment)
     {
-        $event = new \stdClass();
-        $event->cart = $payment->cart;
-        $event->user = $payment->cart->user;
-
-        try {
-            (new RegisterAccountingDocument())->handle($event);
-        } catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-
-            return JsonResponse::unprocessableEntity('مشکلی رخ داده است');
-        }
+        RegisterAccountingDocument::registerDocuments(
+            $payment->cart->items()->with(['cart', 'entity', 'cart.payments', 'cart.payments.gateway'])->get(),
+            $payment->cart->user
+        );
 
         return JsonResponse::success('سند پرداخت با موفقیت ثبت شد.');
     }
