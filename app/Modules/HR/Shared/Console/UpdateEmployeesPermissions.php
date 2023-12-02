@@ -2,12 +2,10 @@
 
 namespace App\Modules\HR\Shared\Console;
 
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Request;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -32,7 +30,7 @@ class UpdateEmployeesPermissions extends Command
 
     public function updatePermissions(&$progressBar)
     {
-        Employee::query()->with(['user'])->orderBy('id')->chunk(100, function ($employees) use ($progressBar) {
+        Employee::query()->orderBy('id')->chunk(100, function ($employees) use ($progressBar) {
             foreach ($employees as $employee) {
                 $progressBar->advance();
 
@@ -47,13 +45,12 @@ class UpdateEmployeesPermissions extends Command
                     return $value !== null;
                 });
 
-                $employeeService = new EmployeeService($employee->user, EmployeeDTO::fromRequest(Request::capture()));
                 if (!empty($mainPositionRoles) && empty($otherPositionsRoles)) {
-                    $employeeService->assignPermissions($mainPositionRoles);
+                    UserPositionUpdated::dispatch($employee->user_id, $mainPositionRoles);
                 } elseif (empty($mainPositionRoles) && empty($otherPositionsRoles)) {
                     continue;
                 } elseif (!empty($mainPositionRoles) && !empty($otherPositionsRoles)) {
-                    $employeeService->assignPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
+                    UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
                 }
             }
         });

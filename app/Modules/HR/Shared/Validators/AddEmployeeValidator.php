@@ -11,41 +11,40 @@ class AddEmployeeValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'user_id' => 'required|exists:users,id',
-            'full_name' => 'nullable|string',
-            'mobile' => 'nullable|mobile',
-            'gender' => 'nullable',
-            'salary' => 'nullable|numeric',
-            'contract_type' => 'nullable',
-            'position_id' => 'required|exists:hr_positions,id',
             'employee_id' => 'nullable|exists:hr_employees,id',
+            'full_name' => 'required|string',
+            'user_id' => 'required|exists:users,id',
+            'mobile' => 'required|mobile',
+            'gender' => 'required',
             'address' => 'nullable|string',
             'team' => 'nullable|exists:hr_teams,id',
+            'position_id' => 'required|exists:hr_positions,id',
+            'other_positions' => 'nullable|array',
+            'salary' => 'required|numeric',
+            'contract_type' => 'required',
             'supervisor' => 'nullable|exists:hr_employees,id',
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date',
-            'status' => 'nullable|string',
-            'other_positions' => 'nullable|array',
-            'other_positions.*' => 'exists:hr_positions,id',
+            'status' => 'nullable|string'
         ];
     }
 
     public function hasCustomError(): bool
     {
-        if (isset($this->requestData['contract_type']) && !EmployeeContractType::tryFrom($this->requestData['contract_type'])) {
+        if (!EmployeeContractType::tryFrom($this->requestData['contract_type'])) {
             $this->setError('نوع قرار داد نادرست است');
 
             return true;
         }
 
-        if (isset($this->requestData['status']) && !EmployeeStatus::tryFrom($this->requestData['status'])) {
+        if (!EmployeeStatus::tryFrom($this->requestData['status'])) {
             $this->setError('وضعیت نادرست است');
 
             return true;
         }
 
 
-        if (isset($this->requestData['gender']) && !in_array($this->requestData['gender'], ['male', 'female'])) {
+        if (!in_array($this->requestData['gender'], ['male', 'female'])) {
             $this->setError('جنسیب انتخاب شده نادرست است');
 
             return true;

@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities;
 
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
@@ -12,12 +13,10 @@ use App\Core\User\Services\UserSlugService;
 use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\CMS\Jobs\UpdateUserPostComments;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Services\EmployeeService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
@@ -34,7 +33,6 @@ use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
@@ -218,8 +216,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $employees = Employee::with('user')->where('position_id', $position->id)->get();
 
         foreach ($employees as $employee) {
-            (new EmployeeService($employee->user, EmployeeDTO::fromRequest(Request::capture())))
-                ->assignPermissions($roles);
+            UserPositionUpdated::dispatch($employee->user->id, $roles);
         }
     }
 

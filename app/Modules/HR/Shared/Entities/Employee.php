@@ -3,6 +3,7 @@
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\Access\Entities\Role;
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
@@ -73,6 +74,32 @@ class Employee extends Model
                         }
                     });
             })->first();
+    }
+
+    public function userEmployed(User $user, Position $position, array $otherPositions = []): self
+    {
+        $userEmployee = self::query()
+            ->updateOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'full_name' => $user->real_name,
+                    'salary' => 0,
+                    'contract_type' => 'full_time',
+                    'status' => 'hired',
+                    'position_id' => $position->id,
+                    'other_positions' => $otherPositions
+                ]
+            );
+        $mainPositionsRoles = $position->roles ?? [];
+        $otherPositions = Position::query()
+            ->whereIn('id', $otherPositions)
+            ->select('roles')
+            ->pluck('roles')
+            ->toArray();
+
+        UserPositionUpdated::dispatch($user->id, array_merge($mainPositionsRoles, ...$otherPositions));
+
+        return $userEmployee;
     }
 
     public function scopeActive(Builder $query)
