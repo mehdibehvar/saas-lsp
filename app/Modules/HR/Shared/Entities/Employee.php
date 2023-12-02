@@ -77,32 +77,6 @@ class Employee extends Model
             })->first();
     }
 
-    public function userEmployed(User $user, Position $position, array $otherPositions = []): self
-    {
-        $userEmployee = self::query()
-            ->updateOrCreate(
-                ['user_id' => $user->id],
-                [
-                    'full_name' => $user->real_name,
-                    'salary' => 0,
-                    'contract_type' => 'full_time',
-                    'status' => 'hired',
-                    'position_id' => $position->id,
-                    'other_positions' => $otherPositions
-                ]
-            );
-        $mainPositionsRoles = $position->roles ?? [];
-        $otherPositions = Position::query()
-            ->whereIn('id', $otherPositions)
-            ->select('roles')
-            ->pluck('roles')
-            ->toArray();
-
-        UserPositionUpdated::dispatch($user->id, array_merge($mainPositionsRoles, ...$otherPositions));
-
-        return $userEmployee;
-    }
-
     public function scopeActive(Builder $query)
     {
         return $query->where('status', '=', EmployeeStatus::Hired->value)
