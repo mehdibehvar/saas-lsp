@@ -20,7 +20,6 @@ input:not(
     width: 100%;
     border: solid 1px var(--input-border);
     border-radius: var(--input-radius);
-    height: 46px;
     background-color: var(--input-bg);
     color: var(--base-color);
     &.sm {
@@ -181,7 +180,6 @@ textarea:not(.select2-search__field),
     @include typography("lh", "46px");
     @include typography("fw", "");
     padding: var(--input-padding);
-    height: 100%;
     position: relative;
     z-index: 2;
 }
@@ -356,6 +354,7 @@ textarea:not(.select2-search__field, .editable),
         cursor: initial;
         min-width: 130px;
         background: var(--input-group-label-bg);
+
     }
     [class^="btn-"],
     [class*=" btn-"],

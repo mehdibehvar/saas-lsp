@@ -54,6 +54,8 @@ import './app/drop-down.js';
 
 import './app/countdown.js';
 
+import './app/circle-countdown.js';
+
 import './app/fooer.js';
 
 import './app/text-copy.js';

@@ -21,7 +21,7 @@
                 @endif
             @else
                 <video id="video-js"
-                    class="video-js w-100"
+                    class="video-js w-100 vjs-16-9"
                     controls
                     preload="auto"
                     data-setup='{}'>
