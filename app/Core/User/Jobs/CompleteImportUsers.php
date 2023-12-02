@@ -2,11 +2,10 @@
 
 namespace App\Core\User\Jobs;
 
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -14,7 +13,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Request;
 use function PHPUnit\Framework\isFalse;
 
 class CompleteImportUsers implements ShouldQueue
@@ -54,8 +52,7 @@ class CompleteImportUsers implements ShouldQueue
             'position_id' => $positionId
         ]);
 
-        (new EmployeeService($user, EmployeeDTO::fromRequest(Request::capture())))
-            ->assignPermissions(Position::find($positionId)->roles);
+        UserPositionUpdated::dispatch($user->id, Position::find($positionId)->roles);
     }
 
     private function isUserExist(array $userData): bool
@@ -66,7 +63,7 @@ class CompleteImportUsers implements ShouldQueue
         if (!empty($userData['email'])) $query->orWhere('email', $userData['email']);
         if (!empty($userData['username'])) $query->orWhere('username', $userData['username']);
         if (!empty($userData['national_code'])) $query->orWhere('national_code', $userData['national_code']);
-
+        
         return !is_null($query->first());
     }
 }
