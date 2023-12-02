@@ -15,7 +15,6 @@ use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
 use App\Modules\HR\Shared\Http\Resources\EmployeeEditFormResourceCollection;
-use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
 use App\Modules\HR\Shared\Services\EmployeeService;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
 use Illuminate\Database\Eloquent\Builder;

@@ -67,10 +67,7 @@ class EmployeeService
         $data = $this->prepareEmployeeData();
         $data['user_id'] = $this->user->id;
 
-        $createdEmployee = Employee::query()->create($data);
-        if (!$createdEmployee) {
-            throw new \RuntimeException('Employee not created');
-        }
+        Employee::query()->create($data);
 
         return $this->assignPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
     }

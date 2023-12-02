@@ -14,17 +14,19 @@ use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
-use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Request;
 
 class ProductionSeeder extends Seeder
 {
@@ -74,7 +76,8 @@ class ProductionSeeder extends Seeder
             'position_id' => $position->id,
         ]);
 
-        UpdateUserPermissionsJob::dispatch($god->id, Position::find($position->id)->roles);
+        $employeeService = new EmployeeService($god, EmployeeDTO::fromRequest(Request::capture()));
+        $employeeService->assignPermissions(Position::find($position->id)->roles);
 
         $this->call([
             SettingSeeder::class,
