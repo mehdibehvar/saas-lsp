@@ -54,7 +54,7 @@ class EmployeeController extends Controller
         $addEmployeeValidator = AddEmployeeValidator::validateOrFail($request->all());
         $employeeDto = EmployeeDTO::fromRequest($request);
 
-        $user = User::query()->find($employeeDto->getUserId());
+        $user = User::query()->find($request->get('user_id'));
 
         $employeeService = new EmployeeService($user, $employeeDto);
         $employeeService->save();

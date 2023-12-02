@@ -33,7 +33,7 @@ class EmployeeDTO
         $self->address = $request->get('address');
         $self->teamId = !empty($request->get('team_id')) ? $request->get('team_id') : null;
         $self->positionId = $request->get('position_id');
-        $self->otherPositions = $request->get('other_positions');
+        $self->otherPositions = $request->get('other_positions', []);
         $self->contractType = $request->get('contract_type', EmployeeContractType::Freelancing->value);
         $self->supervisorEmployeeId = $request->get('supervisor');
         $self->description = $request->get('description');
