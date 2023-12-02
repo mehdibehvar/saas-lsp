@@ -2,8 +2,6 @@
 
 namespace App\Core\Providers;
 
-use App\Core\Access\Events\UserPositionUpdated;
-use App\Core\Access\Listeners\UpdateUserPermissions;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\TaskUpdated;
@@ -36,7 +34,6 @@ use App\Providers\EventServiceProvider;
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        UserPositionUpdated::class => [UpdateUserPermissions::class],
         AnswerCorrected::class => [UpdateAnswersheet::class],
         RateIsGiven::class => [ApplyRateToEntityType::class],
         TaskUpdated::class => [RegisterChangesTaskFollowup::class],

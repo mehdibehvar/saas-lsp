@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
-use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
 use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
@@ -19,6 +18,7 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
 use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
@@ -74,7 +74,7 @@ class ProductionSeeder extends Seeder
             'position_id' => $position->id,
         ]);
 
-        UserPositionUpdated::dispatch($god->id, Position::find($position->id)->roles);
+        UpdateUserPermissionsJob::dispatch($god->id, Position::find($position->id)->roles);
 
         $this->call([
             SettingSeeder::class,

@@ -3,11 +3,9 @@
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\Access\Entities\Role;
-use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use App\Modules\HR\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Carbon\Carbon;

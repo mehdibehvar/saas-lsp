@@ -2,7 +2,6 @@
 
 namespace App\Core\User\Entities;
 
-use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
@@ -17,6 +16,7 @@ use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
@@ -216,7 +216,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $employees = Employee::with('user')->where('position_id', $position->id)->get();
 
         foreach ($employees as $employee) {
-            UserPositionUpdated::dispatch($employee->user->id, $roles);
+            UpdateUserPermissionsJob::dispatch($employee->user->id, $roles);
         }
     }
 

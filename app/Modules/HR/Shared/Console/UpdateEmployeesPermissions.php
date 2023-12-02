@@ -2,9 +2,9 @@
 
 namespace App\Modules\HR\Shared\Console;
 
-use App\Core\Access\Events\UserPositionUpdated;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -46,11 +46,11 @@ class UpdateEmployeesPermissions extends Command
                 });
 
                 if (!empty($mainPositionRoles) && empty($otherPositionsRoles)) {
-                    UserPositionUpdated::dispatch($employee->user_id, $mainPositionRoles);
+                    UpdateUserPermissionsJob::dispatch($employee->user_id, $mainPositionRoles);
                 } elseif (empty($mainPositionRoles) && empty($otherPositionsRoles)) {
                     continue;
                 } elseif (!empty($mainPositionRoles) && !empty($otherPositionsRoles)) {
-                    UserPositionUpdated::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
+                    UpdateUserPermissionsJob::dispatch($employee->user_id, array_merge($mainPositionRoles, ...$otherPositionsRoles));
                 }
             }
         });
