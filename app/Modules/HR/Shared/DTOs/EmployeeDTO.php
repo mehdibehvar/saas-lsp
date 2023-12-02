@@ -14,7 +14,7 @@ class EmployeeDTO
     private ?string $gender;
     private ?string $address;
     private ?int $teamId;
-    private int $positionId;
+    private ?int $positionId;
     private array $otherPositions;
     private ?string $contractType;
     private ?int $supervisorEmployeeId;
@@ -105,7 +105,7 @@ class EmployeeDTO
         return $this;
     }
 
-    public function getPositionId(): int
+    public function getPositionId(): ?int
     {
         return $this->positionId;
     }
