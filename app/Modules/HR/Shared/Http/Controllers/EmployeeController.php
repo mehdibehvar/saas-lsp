@@ -2,10 +2,11 @@
 
 namespace App\Modules\HR\Shared\Http\Controllers;
 
-use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -14,6 +15,8 @@ use App\Modules\HR\Shared\Entities\Team;
 use App\Modules\HR\Shared\Enums\Positions;
 use App\Modules\HR\Shared\Http\Filters\EmployeeFilter;
 use App\Modules\HR\Shared\Http\Resources\EmployeeEditFormResourceCollection;
+use App\Modules\HR\Shared\Jobs\UpdateUserPermissionsJob;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use App\Modules\HR\Shared\Validators\AddEmployeeValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -32,7 +35,7 @@ class EmployeeController extends Controller
 
     public function addOrEditForm(Request $request, Employee $employee)
     {
-        if(in_array($employee->position_id, [Positions::User->value, Positions::Employee->value])){
+        if (in_array($employee->position_id, [Positions::User->value, Positions::Employee->value])) {
             return redirect()->route('hr.employees.list');
         }
 
@@ -49,46 +52,14 @@ class EmployeeController extends Controller
     public function createOrUpdate(Request $request)
     {
         $addEmployeeValidator = AddEmployeeValidator::validateOrFail($request->all());
+        $employeeDto = EmployeeDTO::fromRequest($request);
 
-        try {
-            $data = [
-                'user_id' => $addEmployeeValidator->get('user_id'),
-                'full_name' => $addEmployeeValidator->get('full_name'),
-                'infos' => [
-                    'mobile' => $addEmployeeValidator->get('mobile'),
-                    'gender' => $addEmployeeValidator->get('gender'),
-                    'address' => $addEmployeeValidator->get('address'),
-                ],
-                'team_id' => $addEmployeeValidator->get('team_id'),
-                'position_id' => $addEmployeeValidator->get('position_id'),
-                'other_positions' => $addEmployeeValidator->get('other_positions'),
-                'contract_type' => $addEmployeeValidator->get('contract_type'),
-                'supervisor_employee_id' => $addEmployeeValidator->get('supervisor'),
-                'description' => $addEmployeeValidator->get('description'),
-                'salary' => $addEmployeeValidator->get('salary'),
-                'starts_at' => $addEmployeeValidator->get('starts_at'),
-                'ends_at' => $addEmployeeValidator->get('ends_at'),
-                'status' => $addEmployeeValidator->get('status')
-            ];
+        $user = User::query()->find($employeeDto->getUserId());
 
-            if ($addEmployeeValidator->get('employee_id')) {
-                Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
-                $mainPositionRoles = Position::find($addEmployeeValidator->get('position_id'))->roles ?? [];
-                $otherPositionsRoles = Position::findMany($addEmployeeValidator->get('other_positions'))->pluck('roles')->toArray();
+        $employeeService = new EmployeeService($user, $employeeDto);
+        $employeeService->save();
 
-                UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), array_merge($mainPositionRoles, ...$otherPositionsRoles));
-
-                return JsonResponse::success('کارمند بروزرسانی شد');
-            }
-
-            Employee::firstOrCreate(['user_id' => $data['user_id']], $data);
-
-            UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id'), Position::find($addEmployeeValidator->get('position_id'))->roles);
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-
-        return JsonResponse::successfullyCreated('کارمند ایجاد شد');
+        return JsonResponse::success('کارمند ذخیره شد');
     }
 
     public function getForSelect(Request $request)
