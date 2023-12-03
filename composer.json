@@ -63,6 +63,10 @@
         }
     },
     "scripts": {
+        "pre-install-cmd": [
+            "echo $(pwd)/public/build/manifest.json",
+            "ls -a \"/var/www/public/build/manifest.json\" && echo 'hello' || (npm install && npm run build)"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
