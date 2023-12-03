@@ -22,31 +22,32 @@ use League\Fractal\TransformerAbstract;
 class BaseTransformer extends TransformerAbstract
 {
     private Manager $manager;
-    protected array $excludes         = [];
-    protected array $fieldSets        = [];
-    protected array $blackListFields  = [];
+    protected array $excludes = [];
+    protected array $fieldSets = [];
+    protected array $blackListFields = [];
     protected array $additionalFields = [];
     private array $defaultTransformer = [
-        'created_at'   => DateTimeTransformer::class,
-        'updated_at'   => DateTimeTransformer::class,
-        'deleted_at'   => DateTimeTransformer::class,
+        'created_at' => DateTimeTransformer::class,
+        'updated_at' => DateTimeTransformer::class,
+        'deleted_at' => DateTimeTransformer::class,
         'completed_at' => DateTimeTransformer::class,
-        'visited_at'   => DateTimeTransformer::class,
-        'profile'      => ImageTransformer::class,
-        'avatar'       => ImageTransformer::class,
-        'img'          => ImageTransformer::class,
-        'image'        => ImageTransformer::class,
-        'banner'       => ImageTransformer::class,
+        'visited_at' => DateTimeTransformer::class,
+        'profile' => ImageTransformer::class,
+        'avatar' => ImageTransformer::class,
+        'img' => ImageTransformer::class,
+        'image' => ImageTransformer::class,
+        'banner' => ImageTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [
-        Date::class        => DateTimeTransformer::class,
-        'date'             => DateTimeTransformer::class,
-        DateTime::class    => DateTimeTransformer::class,
-        'datetime'         => DateTimeTransformer::class,
-        Carbon::class      => DateTimeTransformer::class,
-        'carbon'           => DateTimeTransformer::class,
-        Attachment::class  => ImageTransformer::class,
+        Date::class => DateTimeTransformer::class,
+        'date' => DateTimeTransformer::class,
+        DateTime::class => DateTimeTransformer::class,
+        'datetime' => DateTimeTransformer::class,
+        Carbon::class => DateTimeTransformer::class,
+        'carbon' => DateTimeTransformer::class,
+        \Illuminate\Support\Carbon::class => DateTimeTransformer::class,
+        Attachment::class => ImageTransformer::class,
         'core_attachments' => ImageTransformer::class,
     ];
 
@@ -67,7 +68,7 @@ class BaseTransformer extends TransformerAbstract
     public function __construct(protected Request $request)
     {
         $this->manager = new Manager();
-        $this->manager->setSerializer(new ArraySerializer());
+        $this->manager->setSerializer(new CustomDataArraySerializer());
 
         $this->manager->parseExcludes($request->get('excludes', $this->excludes));
 
@@ -85,7 +86,7 @@ class BaseTransformer extends TransformerAbstract
      *
      * @return array
      */
-    public function transform($model): array | Collection
+    public function transform($model): array | Collection | null
     {
         $data = $model;
         if ($model instanceof Model) {
@@ -96,47 +97,44 @@ class BaseTransformer extends TransformerAbstract
                     unset($data[$name]);
                     continue;
                 }
-
+                if (is_null($value)) {
+                    continue;
+                }
+                $fieldData = $model->{$name};
                 if (isset($this->fieldsTransformer[$name])) {
-                    $fieldData = $model->{$name};
 
                     $data[$name] = (new $this->fieldsTransformer[$name]($this->request))->transformOne($fieldData);
                 } else if (isset($this->defaultTransformer[$name])) {
-                    $fieldData = $model->{$name};
 
                     $data[$name] = (new $this->defaultTransformer[$name]($this->request))->transformOne($fieldData);
-                } else if (
-                    isset($this->defaultTypeTransformer[gettype($model->{$name})])
-                    ||
-                    (
-                        is_object($model->{$name}) &&
-                        isset($this->defaultTypeTransformer[get_class($model->{$name})])
-                    )
-                ) {
-                    $fieldData = $model->{$name};
-
-                    $data[$name] = (new $this->defaultTransformer[$name]($this->request))->transformOne($fieldData);
+                }
+                else if (isset($this->defaultTypeTransformer[gettype($model->{$name})])){
+                    $data[$name] = (new $this->defaultTypeTransformer[gettype($model->{$name})]($this->request))->transformOne($fieldData);
+                }
+                else if (is_object($model->{$name}) && isset($this->defaultTypeTransformer[get_class($model->{$name})])) {
+                    $data[$name] = (new $this->defaultTypeTransformer[get_class($model->{$name})]($this->request))->transformOne($fieldData);
+                } else if ($model->hasCast($name) && str_contains($model->getCasts()[$name], "Enum")) {
+                    $data[$name] = (new EnumTransformer($this->request))->transformOne($fieldData);
                 }
             }
         }
 
-        if (!is_array($data)) {
+        if (!is_array($data) && !is_null($data)) {
             $data = [$data];
         }
 
         foreach ($this->additionalFields as $name) {
-            $mehtodName = 'add'.Str::studly($name);
-            if(!method_exists($this, $mehtodName)) {
-                throw new Exception('Method `'.$mehtodName.'` not found!');
+            $methodName = 'add' . Str::studly($name);
+            if (!method_exists($this, $methodName)) {
+                throw new Exception('Method `' . $methodName . '` not found!');
             }
-
-            $data[$name] = $this->$mehtodName($model);
+            $data[$name] = $this->$methodName($model);
         }
 
         return $data;
     }
-    
-    protected function getResourceKey($model, ?string $resourceKey = null): ?string
+
+    public function getResourceKey($model, ?string $resourceKey = null): ?string
     {
         // if($model instanceof Collect)
         if (is_object($model) && is_null($resourceKey)) {
@@ -178,4 +176,16 @@ class BaseTransformer extends TransformerAbstract
 
         return parent::collection($data, $transformer, $resourceKey);
     }
+
+    /**
+     * @return array
+     */
+    public function getDefaultIncludes(): array
+    {
+        return $this->defaultIncludes;
+    }
+
+
+
+
 }
