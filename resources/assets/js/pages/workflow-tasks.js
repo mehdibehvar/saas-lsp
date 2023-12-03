@@ -1,5 +1,6 @@
-import {select2Ajax} from '../configs/select2-config';
-import {generateCouponCode} from '../app/randoms';
+import { select2Ajax } from '../configs/select2-config';
+import { generateCouponCode } from '../app/randoms';
+import { initDatepicker } from '../plugins/datepicker/datepicker';
 
 function updateRelatedTo(_this) {
     let value = _this.val(),
@@ -180,6 +181,8 @@ $(function () {
         if (xhr.responseJSON === undefined || xhr.responseJSON.data.html === undefined) {
             return;
         }
+
+        initDatepicker();
 
         initializeSelect2();
 
