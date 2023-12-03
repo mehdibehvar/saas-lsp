@@ -160,6 +160,7 @@ class ProductController extends Controller
                     ->where('user_id', UserService::userId())
                     ->where('enrollment_id', $enrollment->id)
             ])
+            ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
             ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
