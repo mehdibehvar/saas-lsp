@@ -36,6 +36,7 @@ class Post extends Model
         'seo' => 'array',
         'type' => PostType::class,
         'status' => PostStatus::class,
+        'published_at' => 'datetime',
         'meta' => 'array',
     ];
 
@@ -93,9 +94,19 @@ class Post extends Model
         return $this->terms()->where('type', '=', TermType::Category);
     }
 
+    public function tags(): MorphToMany
+    {
+        return $this->terms()->where('type', '=', TermType::Tag);
+    }
+
     public function mainCategories(): MorphToMany
     {
         return $this->categories()->wherePivot('is_main', '=', true);
+    }
+
+    public function mainCategory()
+    {
+        return $this->mainCategories()->limit(1);
     }
 
     public function comments(): MorphMany
