@@ -38,7 +38,7 @@ class UpdateEnrollments extends Seeder
             }
             $enrollment->timestamps = false;
             $enrollment->cart_id = $item->cart_id;
-            $enrollment->pay_amount = $item->amountPaidForThisItem();
+            $enrollment->pay_amount = $item->final_price;
             $enrollment->save();
         }
 

@@ -57,7 +57,7 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->amountPaidForThisItem())->save();
+        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->final_price)->save();
     }
 
     /**
@@ -65,7 +65,7 @@ class EnrolledCartItemsAfterCartPaid
      */
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->amountPaidForThisItem())->save();
+        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->final_price)->save();
     }
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user, Payment $payment)

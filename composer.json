@@ -33,6 +33,7 @@
         "predis/predis": "^2.0",
         "sentry/sentry-laravel": "^3.4",
         "shetabit/payment": "^5.2",
+        "timokoerber/laravel-one-time-operations": "dev-main",
         "tousanco/laravel-zaya": "^1.1",
         "whichbrowser/parser": "^2.1"
     },
@@ -94,5 +95,11 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": {
+        "timokoerber/laravel-one-time-operations": {
+            "type": "vcs",
+            "url": "https://github.com/alikhosravidev/laravel-one-time-operations"
+        }
+    }
 }
