@@ -2,7 +2,9 @@
 
 namespace App\Modules\SalesFlow\Providers;
 
+use App\Modules\SalesFlow\Cart\Commands\UpdateFinalPriceOfCartItems;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class SalesFlowServiceProvider extends ServiceProvider
 {
@@ -16,6 +18,12 @@ class SalesFlowServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Payment/Database/Migrations'));
 
         $this->mergeConfigFrom(module_path($this->moduleName, 'Payment/Config/config.php'), 'payment');
+
+        $this->commands([
+            UpdateFinalPriceOfCartItems::class
+        ]);
+
+        OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Cart/OneTimeOperations'));
     }
 
     public function register()
