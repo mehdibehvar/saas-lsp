@@ -126,6 +126,75 @@
             "time": "2023-01-15T23:15:59+00:00"
         },
         {
+            "name": "carbonphp/carbon-doctrine-types",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/CarbonPHP/carbon-doctrine-types.git",
+                "reference": "67a77972b9f398ae7068dabacc39c08aeee170d5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon-doctrine-types/zipball/67a77972b9f398ae7068dabacc39c08aeee170d5",
+                "reference": "67a77972b9f398ae7068dabacc39c08aeee170d5",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4 || ^8.0"
+            },
+            "conflict": {
+                "doctrine/dbal": "<3.7.0 || >=4.0.0"
+            },
+            "require-dev": {
+                "doctrine/dbal": "^3.7.0",
+                "nesbot/carbon": "^2.71.0 || ^3.0.0",
+                "phpunit/phpunit": "^10.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Carbon\\Doctrine\\": "src/Carbon/Doctrine/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "KyleKatarn",
+                    "email": "kylekatarnls@gmail.com"
+                }
+            ],
+            "description": "Types to use Carbon in Doctrine",
+            "keywords": [
+                "carbon",
+                "date",
+                "datetime",
+                "doctrine",
+                "time"
+            ],
+            "support": {
+                "issues": "https://github.com/CarbonPHP/carbon-doctrine-types/issues",
+                "source": "https://github.com/CarbonPHP/carbon-doctrine-types/tree/2.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/kylekatarnls",
+                    "type": "github"
+                },
+                {
+                    "url": "https://opencollective.com/Carbon",
+                    "type": "open_collective"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/nesbot/carbon",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2023-10-01T14:29:01+00:00"
+        },
+        {
             "name": "clue/stream-filter",
             "version": "v1.6.0",
             "source": {
@@ -2115,16 +2184,16 @@
         },
         {
             "name": "imanghafoori/composer-json",
-            "version": "v1.0.11",
+            "version": "v1.0.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/composer-json.git",
-                "reference": "69a549c1d884b01128078abf9b1501775b6d8ac6"
+                "reference": "399e0479839c135615968093b3ac455570d833e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/69a549c1d884b01128078abf9b1501775b6d8ac6",
-                "reference": "69a549c1d884b01128078abf9b1501775b6d8ac6",
+                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/399e0479839c135615968093b3ac455570d833e7",
+                "reference": "399e0479839c135615968093b3ac455570d833e7",
                 "shasum": ""
             },
             "require": {
@@ -2160,7 +2229,7 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/composer-json/issues",
-                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.11"
+                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.13"
             },
             "funding": [
                 {
@@ -2168,7 +2237,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-07-08T16:56:59+00:00"
+            "time": "2023-12-03T17:24:26+00:00"
         },
         {
             "name": "james-heinrich/getid3",
@@ -3809,19 +3878,20 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "2.71.0",
+            "version": "2.72.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/briannesbitt/Carbon.git",
-                "reference": "98276233188583f2ff845a0f992a235472d9466a"
+                "reference": "a6885fcbad2ec4360b0e200ee0da7d9b7c90786b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/98276233188583f2ff845a0f992a235472d9466a",
-                "reference": "98276233188583f2ff845a0f992a235472d9466a",
+                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/a6885fcbad2ec4360b0e200ee0da7d9b7c90786b",
+                "reference": "a6885fcbad2ec4360b0e200ee0da7d9b7c90786b",
                 "shasum": ""
             },
             "require": {
+                "carbonphp/carbon-doctrine-types": "*",
                 "ext-json": "*",
                 "php": "^7.1.8 || ^8.0",
                 "psr/clock": "^1.0",
@@ -3833,8 +3903,8 @@
                 "psr/clock-implementation": "1.0"
             },
             "require-dev": {
-                "doctrine/dbal": "^2.0 || ^3.1.4",
-                "doctrine/orm": "^2.7",
+                "doctrine/dbal": "^2.0 || ^3.1.4 || ^4.0",
+                "doctrine/orm": "^2.7 || ^3.0",
                 "friendsofphp/php-cs-fixer": "^3.0",
                 "kylekatarnls/multi-tester": "^2.0",
                 "ondrejmirtes/better-reflection": "*",
@@ -3911,7 +3981,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2023-09-25T11:31:05+00:00"
+            "time": "2023-11-28T10:13:25+00:00"
         },
         {
             "name": "nette/schema",
@@ -9159,12 +9229,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/alikhosravidev/laravel-one-time-operations.git",
-                "reference": "015adf549024e3782b6ba36b186348c26d204f48"
+                "reference": "89f4d1d67e606919b62543f0bf8072560ccaedc4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/alikhosravidev/laravel-one-time-operations/zipball/015adf549024e3782b6ba36b186348c26d204f48",
-                "reference": "015adf549024e3782b6ba36b186348c26d204f48",
+                "url": "https://api.github.com/repos/alikhosravidev/laravel-one-time-operations/zipball/89f4d1d67e606919b62543f0bf8072560ccaedc4",
+                "reference": "89f4d1d67e606919b62543f0bf8072560ccaedc4",
                 "shasum": ""
             },
             "require": {
@@ -9231,7 +9301,7 @@
             "support": {
                 "source": "https://github.com/alikhosravidev/laravel-one-time-operations/tree/main"
             },
-            "time": "2023-12-02T15:21:11+00:00"
+            "time": "2023-12-02T15:59:44+00:00"
         },
         {
             "name": "tousanco/laravel-zaya",
@@ -10339,25 +10409,25 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.313",
+            "version": "v1.0.315",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "fa692913649b2f83517f7ebd4d3ad3f1008acd23"
+                "reference": "beaf2ce339c59a23641118c09a02618539850f6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/fa692913649b2f83517f7ebd4d3ad3f1008acd23",
-                "reference": "fa692913649b2f83517f7ebd4d3ad3f1008acd23",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/beaf2ce339c59a23641118c09a02618539850f6d",
+                "reference": "beaf2ce339c59a23641118c09a02618539850f6d",
                 "shasum": ""
             },
             "require": {
                 "composer/class-map-generator": "^1.0.0",
-                "imanghafoori/composer-json": "^1.0.10",
+                "imanghafoori/composer-json": "^1.0.12",
                 "imanghafoori/php-abstract-filesystem": "^0.1.4",
-                "imanghafoori/php-search-replace": "^1.1.11",
+                "imanghafoori/php-search-replace": "^1.1.12",
                 "imanghafoori/php-token-analyzer": ">=0.1.55",
-                "imanghafoori/smart-realtime-facades": "^1.1.7",
+                "imanghafoori/smart-realtime-facades": "^1.1.8",
                 "jetbrains/phpstorm-attributes": "1.*",
                 "laravel/framework": "5.*|6.*|7.*|8.*|9.*|10.*|11.*",
                 "php": "^7.1.3|8.0.*|8.1.*|8.2.*|8.3.*"
@@ -10404,9 +10474,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.313"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.315"
             },
-            "time": "2023-12-01T22:12:55+00:00"
+            "time": "2023-12-02T23:41:03+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",
