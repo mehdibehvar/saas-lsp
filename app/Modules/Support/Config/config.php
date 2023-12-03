@@ -14,4 +14,5 @@ return [
             'property' => 'title',
         ],
     ],
+    'default_community_users_count' => 5,
 ];
