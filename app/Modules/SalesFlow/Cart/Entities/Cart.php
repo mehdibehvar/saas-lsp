@@ -222,16 +222,14 @@ class Cart extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        $finalItemsPrice = $this->items->sum(function ($item) {
-            return $item->quantity * $item->final_price;
-        });
-
         if (!$this->coupon) {
-            return $finalItemsPrice;
+            return $this->items->sum(function ($item) {
+                return $item->quantity * $item->final_price;
+            });
         }
 
         return CouponUtility::applyOnPrice(
-            $finalItemsPrice,
+            $this->calculateTotalPrice(),
             $this->coupon->type,
             $this->coupon->value
         );
