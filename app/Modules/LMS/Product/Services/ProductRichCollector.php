@@ -323,7 +323,7 @@ class ProductRichCollector extends RichCollector
         }
 
         if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
-            $this->data['demo_videos'] = array_filter($product->meta['demo_video_urls'], 'is_valid_url');
+            $this->data['demo_videos'] = array_values(array_filter($product->meta['demo_video_urls'], 'is_valid_url'));
             return;
         }
 
