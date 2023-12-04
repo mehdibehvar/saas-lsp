@@ -2,11 +2,6 @@
 
 namespace App\Modules\Shop\DTOs;
 
-use App\Modules\Survey\Enums\SurveyShowType;
-use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
-use Illuminate\Support\Carbon;
-
 class CreateOrUpdateProductDTO
 {
     private string $title_fa;

@@ -33,7 +33,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;

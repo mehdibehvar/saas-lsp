@@ -5,8 +5,6 @@ namespace App\Core\BI\View\Widgets;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Entities\Course;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\Component;
 
 class HlmsUserCourses extends Component

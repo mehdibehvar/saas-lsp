@@ -2,9 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class ProductItemWithoutAttachmentsResourceCollection extends JsonResource
 {

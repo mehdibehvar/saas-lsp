@@ -8,10 +8,8 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\Banner\Entities\Banner;
 use App\Modules\Marketing\Banner\Validators\CreateBannerValidator;
 use App\Modules\Marketing\Banner\Validators\UpdateBannerValidator;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class BannerController extends Controller

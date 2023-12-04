@@ -2,9 +2,7 @@
 
 namespace App\Modules\Calendar\Http\Resources\Api\V1;
 
-use App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute;
-use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
-use App\Core\User\Facades\UserService;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class OccasionResource extends JsonResource
@@ -12,8 +10,8 @@ class OccasionResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

@@ -2,10 +2,8 @@
 
 namespace App\Modules\Calendar\Http\Filters;
 
-use App\Core\Attribute\Entities\Attribute;
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\Calendar\Entities\Occasion;
-use App\Modules\Shop\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;
 
 class OccasionFilter extends EntityFilter

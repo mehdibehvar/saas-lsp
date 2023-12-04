@@ -5,7 +5,6 @@ namespace App\Core\General\Services\User;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use Illuminate\Contracts\Auth\Authenticatable;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 //TODO refactor this

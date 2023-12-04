@@ -4,7 +4,6 @@ namespace App\Modules\SalesFlow\Payment\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;

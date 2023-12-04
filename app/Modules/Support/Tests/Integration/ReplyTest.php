@@ -8,7 +8,6 @@ use App\Core\Access\Entities\Role;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
 

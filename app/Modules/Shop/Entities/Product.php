@@ -8,7 +8,6 @@ use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Product extends Model
 {

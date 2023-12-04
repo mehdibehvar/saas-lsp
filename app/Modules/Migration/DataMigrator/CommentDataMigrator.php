@@ -3,7 +3,6 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\Comment\Enums\CommentStatus;
-use App\Modules\CMS\Entities\Post;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;

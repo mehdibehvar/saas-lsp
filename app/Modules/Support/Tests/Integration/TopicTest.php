@@ -6,10 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Enums\TopicStatus;
-use App\Core\User\Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use App\Modules\Support\Database\Factories\TopicFactory;
-use App\Modules\Support\Database\Factories\ReplyFactory;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase;
 
 class TopicTest extends TestCase

@@ -2,13 +2,11 @@
 
 namespace App\Modules\LMS\Product\Database\Factories;
 
-use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
-use App\Utilities\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductFactory extends Factory

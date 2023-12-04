@@ -2,6 +2,7 @@
 
 namespace App\Modules\Organization\Entities;
 
+use Illuminate\Support\Carbon;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;

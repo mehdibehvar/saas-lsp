@@ -3,6 +3,7 @@
 namespace App\Core\Bank\Http\Resources\API\V1;
 
 use App\Core\Location\Http\Resources\API\V1\CountryResource;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BankAccountResource extends JsonResource
@@ -10,8 +11,8 @@ class BankAccountResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

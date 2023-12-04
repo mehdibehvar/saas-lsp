@@ -5,7 +5,6 @@ namespace App\Modules\CMS\Database\Seeders;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
-use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;

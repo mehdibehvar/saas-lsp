@@ -10,8 +10,6 @@ use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
-use App\Core\Platform\Entities\Setting;
-use App\Core\Platform\Enums\SettingType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;

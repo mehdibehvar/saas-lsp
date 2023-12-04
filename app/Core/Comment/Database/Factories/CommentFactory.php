@@ -5,7 +5,6 @@ namespace App\Core\Comment\Database\Factories;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Modules\CMS\Entities\Post;
 
 class CommentFactory extends Factory
 {

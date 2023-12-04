@@ -3,7 +3,6 @@
 namespace App\Core\SuperType\Database\Factories;
 
 use App\Core\SuperType\Entities\SuperType;
-use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SuperTypeFactory extends Factory

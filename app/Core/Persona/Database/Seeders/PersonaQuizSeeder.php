@@ -2,8 +2,6 @@
 
 namespace App\Core\Persona\Database\Seeders;
 
-use App\Core\Persona\Entities\Persona;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuestionType;

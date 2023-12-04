@@ -2,7 +2,6 @@
 
 namespace App\Core\CustomStatus\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

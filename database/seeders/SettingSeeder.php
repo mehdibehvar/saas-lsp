@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder

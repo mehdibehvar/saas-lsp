@@ -3,7 +3,6 @@
 namespace App\Core\Bookmark\Database\Factories;
 
 use App\Core\Bookmark\Entities\Bookmark;
-use App\Core\Bookmark\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class BookmarkFactory extends Factory

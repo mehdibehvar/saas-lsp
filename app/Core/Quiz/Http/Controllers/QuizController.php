@@ -11,7 +11,6 @@ use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 

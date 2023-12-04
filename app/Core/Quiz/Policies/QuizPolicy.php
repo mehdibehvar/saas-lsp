@@ -5,7 +5,6 @@ namespace App\Core\Quiz\Policies;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 // TODO: develop QuizPolicy.
 class QuizPolicy

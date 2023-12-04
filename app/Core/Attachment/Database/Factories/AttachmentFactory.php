@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Core\Attachment\Database\Factories;
-use Carbon\Carbon;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\Factories\Factory;

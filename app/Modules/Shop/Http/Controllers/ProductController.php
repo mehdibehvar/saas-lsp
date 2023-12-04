@@ -16,7 +16,6 @@ use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Validators\CreateOrUpdateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
