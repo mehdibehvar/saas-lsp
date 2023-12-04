@@ -26,7 +26,7 @@
             </div>
             <div class="input-group">
                 <label>نقش کاربر</label>
-                <select name="position" class="select2"></select>
+                <select name="position_id" class="select2"></select>
             </div>
             <div class="input-group">
                 <label>نقش های جایگزین</label>
