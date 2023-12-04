@@ -52,7 +52,8 @@ class EnrollmentController extends Controller
             ])
             ->search($request->get('s'))
             ->product($request->get('product'))
-            ->type($request->get('type'))
+//            ->type($request->get('type'))
+            ->where('entity_type', '=', 'lms_products')
             ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 

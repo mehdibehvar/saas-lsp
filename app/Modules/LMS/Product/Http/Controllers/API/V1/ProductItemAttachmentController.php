@@ -94,7 +94,7 @@ class ProductItemAttachmentController extends Controller
     {
         $createAttachmentValidator = CreateOrUpdateAttachmentValidator::fromRequest($request->all());
         if ($createAttachmentValidator->hasErrors() or $createAttachmentValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errors());
+            return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errorsForApi());
         }
 
         $productItemAttachmentService = new ProductItemAttachmentService(
