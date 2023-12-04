@@ -271,7 +271,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
-    public function hasPosition($positionName): bool
+    public function hasPosition(array|string $positionName): bool
     {
         if (is_array($positionName)) {
             $positionIds = Position::query()->whereIn('name_en', $positionName)->pluck('id')->toArray();
