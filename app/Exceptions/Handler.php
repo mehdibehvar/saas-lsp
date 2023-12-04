@@ -52,9 +52,13 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            dispatch(function () use ($e) {
+            if (app()->runningInConsole()) {
                 Integration::captureUnhandledException($e);
-            })->afterResponse();
+            } else {
+                dispatch(function () use ($e) {
+                    Integration::captureUnhandledException($e);
+                })->afterResponse();
+            }
         });
     }
 

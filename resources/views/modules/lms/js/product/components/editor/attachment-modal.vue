@@ -182,7 +182,12 @@ export default {
             formData.append("api_key", parentData.fields.storage_api_key);
             axios.post(storage_action_url(), formData, {
                 transformRequest: (data, headers) => {
-                    delete headers.common['X-Requested-With'];
+                    if (headers.common != undefined) {
+                        delete headers.common['X-Requested-With'];
+                    } else {
+                        delete headers['X-Requested-With']
+                    }
+
                     return data;
                 },
                 headers: {
@@ -216,6 +221,7 @@ export default {
                     }
                 });
             }, res => {
+                console.log(res)
                 self.uploadPercent = 0;
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;

@@ -93,7 +93,7 @@ class TopicAndReplyDataMigrator extends Command
             'deleted_by' => $topic->deleted_by,
             'deleted_at' => $topic->deleted_at,
             'created_at' => $topic->opened_at,
-            'updated_at' => $topic->updated_at,
+            'updated_at' => $topic->updated_at ?? $topic->opened_at ?? now(),
         ];
     }
 
