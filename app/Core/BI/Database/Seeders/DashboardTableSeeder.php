@@ -11,7 +11,12 @@ class DashboardTableSeeder extends Seeder
 {
     public function run()
     {
-        Dashboard::query()->where('slug', '=', 'mm')->delete();
+        $mm = Dashboard::query()->where('slug', '=', 'mm')->first();
+        if ($mm) {
+            $mm->widgets()->detach();
+            $mm->delete();
+        }
+
         $this->userDashboard();
         $this->managementDashboard();
         $this->teacherDashboard();
