@@ -10,8 +10,8 @@ return new class extends Migration {
         Schema::table('core_shortlinks', function (Blueprint $table) {
             $table->dropColumn('clicks');
 
-            $table->dropUnique('core_shortlinks_provider_id_unique');
-            $table->renameColumn('provider_id', 'provider_id');
+            $table->dropUnique('core_shortlinks_zaya_id_unique');
+            $table->renameColumn('zaya_id', 'provider_id');
             $table->unique('provider_id', 'core_shortlinks_provider_id_unique');
         });
     }
@@ -23,8 +23,8 @@ return new class extends Migration {
                 ->after('entity_id');
 
             $table->dropUnique('core_shortlinks_provider_id_unique');
-            $table->renameColumn('provider_id', 'provider_id');
-            $table->unique('provider_id', 'core_shortlinks_provider_id_unique');
+            $table->renameColumn('provider_id', 'zaya_id');
+            $table->unique('zaya_id', 'core_shortlinks_zaya_id_unique');
         });
     }
 };
