@@ -37,9 +37,3 @@
     </div>
 </div>
 
-<script src="/datepicker/datepicker.js"></script>
-<script>
-    $(document).ajaxComplete(function () {
-        initDatepicker();
-    })
-</script>

@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import { initPd } from '../../../../../../assets/js/configs/jalali-pd.js'
+import { initDatepicker } from '../../../../../../assets/js/plugins/datepicker/datepicker';
 
 export default {
   name: 'FilterBox',
@@ -41,7 +41,7 @@ export default {
   methods: {
     showFilterBox() {
       this.$refs.filterBox.classList.toggle('show')
-      initPd();
+        initDatepicker();
     },
     applyFilters() {
       let filters = {}

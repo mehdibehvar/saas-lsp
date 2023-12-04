@@ -79,7 +79,6 @@ export default defineConfig({
                 'resources/assets/js/configs/uikit-just-validate.js',
                 'node_modules/apexcharts/dist/apexcharts.js',
                 'resources/assets/js/configs/videojs.js',
-                'resources/assets/js/configs/jalali-pd.js',
                 'resources/assets/js/plugins/datepicker/jquery-1.10.1-min.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
                 'resources/assets/js/plugins/ckeditor/ckeditor.js',
