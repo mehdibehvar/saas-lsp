@@ -7,6 +7,7 @@ export const select2Ajax = function (selector, callback) {
     $(selector).each(function () {
         $(this).select2({
             selectionCssClass: "w-100 " + $(this).data('class'),
+            dropdownCssClass: $(this).data('dropdown-class'),
             placeholder:function () {
                 return $(this).data('placeholder');
             },
@@ -38,11 +39,13 @@ $(function() {
     });
     $('.select2-solid').select2({
         placeholder: 'انتخاب کنید',
-        selectionCssClass: "b-0"
+        selectionCssClass: "b-0",
+        dropdownCssClass: "b-0"
     });
     $('.select2-sm-solid').select2({
         placeholder: 'انتخاب کنید',
-        selectionCssClass: "sm b-0"
+        selectionCssClass: "sm b-0",
+        dropdownCssClass: "b-0"
     });
     $(".select2-tags").select2({
         placeholder: 'تایپ کنید',
