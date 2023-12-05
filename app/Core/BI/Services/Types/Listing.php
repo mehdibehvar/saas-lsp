@@ -35,7 +35,7 @@ class Listing extends BaseType
     public function makeIconColumn(string $icon, ColorEnum $color): array
     {
         $type = 'icon';
-        $color = $color->toCssName();
+        $color = $color->toVarName();
         return compact('type', 'icon', 'color');
     }
 

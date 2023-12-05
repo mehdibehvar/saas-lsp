@@ -3,7 +3,6 @@
 namespace App\Core\BI\Services\Types;
 
 use App\Core\BI\Services\Enums\ColorEnum;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class Chart extends BaseType
@@ -13,7 +12,6 @@ class Chart extends BaseType
 
     public function __construct()
     {
-        $colors = ColorEnum::shuffle();
         $this->options = [
             'chart' => [
                 'type' => 'line',
@@ -37,8 +35,6 @@ class Chart extends BaseType
                     'horizontal' => false,
                 ],
             ],
-
-            'colors' => $colors,
 
             'series' => [],
 
@@ -94,10 +90,9 @@ class Chart extends BaseType
             ],
 
             'stroke' => [
-                'curve' => 'smooth',
                 'show' => true,
+                'curve' => 'smooth',
                 'width' => 4,
-//                'colors' => []
             ],
 
             'legend' => [
@@ -185,6 +180,7 @@ class Chart extends BaseType
         $this->setOption([
             'series' => $series,
         ]);
+
         if ($this->yaxis) {
             $this->setOption([
                 'yaxis' => $this->yaxis,
@@ -205,7 +201,7 @@ class Chart extends BaseType
         }
 
         $this->yaxis($name, $color);
-        $color = $color->value;
+        $color = $color->toVarName();
         $dataset = compact('name', 'type', 'data', 'color');
 
         $this->datasets[] = $dataset;
@@ -268,24 +264,20 @@ class Chart extends BaseType
     public function yaxis(string $name, ColorEnum $color): self
     {
         $this->yaxis[] = [
+            'show' => false,
             'seriesName' => $name,
             'axisTicks' => [
                 'show' => true,
             ],
             'axisBorder' => [
                 'show' => true,
-                'color' => $color->value
+                'color' => $color->toVarName()
             ],
             'labels' => [
                 'style' => [
-                    'colors' => $color->value,
-                ]
-            ],
-            'title' => [
-                'text' => $name,
-                'style' => [
-                    'color' => $color->value,
-                ]
+                    'colors' => $color->toVarName(),
+                ],
+                'rotate' => -90
             ],
             'tooltip' => [
                 'enabled' => true
@@ -325,6 +317,34 @@ class Chart extends BaseType
                 'position' => $position,
             ],
         ]);
+
+        return $this;
+    }
+
+    public function trimLabel(): self
+    {
+        $this->setOption([
+            'xaxis' => [
+                'labels' => [
+                    'trim' => true
+                ],
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function showYaxis(): self
+    {
+        foreach ($this->yaxis as $key => $yaxi) {
+            $this->yaxis[$key]['show'] = true;
+        }
+
+        if ($this->yaxis) {
+            $this->setOption([
+                'yaxis' => $this->yaxis,
+            ]);
+        }
 
         return $this;
     }

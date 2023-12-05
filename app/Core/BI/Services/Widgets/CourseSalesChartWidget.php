@@ -43,9 +43,10 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
     {
         return (new Chart)
             ->setLabels($this->data->pluck('title')->toArray())
-            ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Green)
-            ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Blue)
-            ->withToolbar();
+            ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Success)
+            ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Primary)
+            ->withToolbar()
+            ->trimLabel();
     }
 
     public function table(): Table

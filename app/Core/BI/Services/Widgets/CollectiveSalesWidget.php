@@ -34,8 +34,8 @@ class CollectiveSalesWidget extends BaseWidget implements WidgetTabable
             ->setTitle('فروش تجمیعی')
             ->setLabels($labels)
             ->setDataset('فروشگاه', 'bar', $data1, ColorEnum::Danger)
-            ->setDataset('دوره‌های اموزش', 'bar', $data2, ColorEnum::Cyan)
-            ->setDataset('دوره‌های هاروارد', 'bar', $data3, ColorEnum::Info)
+            ->setDataset('دوره‌های اموزش', 'bar', $data2, ColorEnum::Primary)
+            ->setDataset('دوره‌های هاروارد', 'bar', $data3, ColorEnum::Warning)
             ->isStacked()
             ->withToolbar();
     }
