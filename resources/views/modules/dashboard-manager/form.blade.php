@@ -86,7 +86,7 @@
                                             <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
                                                    class="switch cursor-pointer"
                                                 {{ isset($dashboard) && in_array($widget->id, $dashboard->widgets->pluck('id')->toArray()) ? 'checked' : '' }}>
-                                            <img src="{{ Vite::image($widget->payload['thumbnail']) }}" alt="">
+                                            <img src="{{ $widget->payload['thumbnail'] }}" alt="">
                                             <span class="title">{{ $widget->title }}</span>
                                             <div class="shape"></div>
                                             <div class="toggle-input"></div>
