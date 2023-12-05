@@ -2,7 +2,7 @@
   <section class="transparent">
     <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
       <div v-for="(option, index) in data" :class="['col-xl-'+option.size.small, 'col-'+option.size.large]">
-        <div class="item active" :style="'--color-active: var(--'+option.color+');'">
+        <div class="item active" :style="'--color-active: '+option.color">
           <i class="icon" :class="[option.icon.size, option.icon.name]"></i>
           <div class="text">
             <span class="title fa-number">{{ option.title }}</span>

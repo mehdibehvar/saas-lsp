@@ -23,7 +23,7 @@ class Card extends BaseType
             'type' => $type,
             'title' => $title,
             'subtitles' => $subtitles,
-            'color' => $color->toCssName(),
+            'color' => $color->toVarName(),
             'icon' => [
                 'name' => $iconName,
                 'size' => $iconSize->value

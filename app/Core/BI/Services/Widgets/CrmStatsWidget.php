@@ -31,8 +31,8 @@ class CrmStatsWidget extends BaseWidget implements WidgetTabable
         return (new Chart)
             ->setTitle('پیگیری‌های crm')
             ->setLabels($labels)
-            ->setDataset('کاربران', 'area', $data3, ColorEnum::Yellow)
-            ->setDataset('لیدها', 'area', $data4, ColorEnum::Red);
+            ->setDataset('کاربران', 'area', $data3, ColorEnum::Warning)
+            ->setDataset('لیدها', 'area', $data4, ColorEnum::Danger);
     }
 
     public function table(): Table

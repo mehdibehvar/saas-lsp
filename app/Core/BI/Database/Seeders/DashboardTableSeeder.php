@@ -43,6 +43,7 @@ class DashboardTableSeeder extends Seeder
             $widgetSecondId => ['order' => 2],
         ], false);
     }
+
     private function managementDashboard()
     {
         /** @var Dashboard $dashboard */

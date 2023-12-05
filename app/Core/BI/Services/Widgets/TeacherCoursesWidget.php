@@ -30,11 +30,12 @@ class TeacherCoursesWidget extends BaseWidget implements WidgetTabable
                 TableActionEnum::Redirect->redirectColumn(
                     'si-edit-3-r',
                     route('lms.product.editor', $product->slug),
+                    'ویرایش دوره'
                 ),
                 TableActionEnum::Redirect->redirectColumn(
                     'si-play',
                     $product->chapters_url,
-                    'مدیریت جلسات'
+                    'مشاهده دوره'
                 )
             ];
         }

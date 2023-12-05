@@ -8,7 +8,7 @@ class Text extends BaseType
 {
     public function add(string $icon, ColorEnum $color, string $title): self
     {
-        $color = $color->toCssName();
+        $color = $color->toVarName();
 
         $this->options = compact('icon', 'color', 'title');
 

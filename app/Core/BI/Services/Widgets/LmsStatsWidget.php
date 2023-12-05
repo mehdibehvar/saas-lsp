@@ -31,7 +31,7 @@ class LmsStatsWidget extends BaseWidget implements WidgetTabable
             ->setTitle('ثبت نام سیستم آموزشی ویدیویی')
             ->setLabels($labels)
             ->setDataset('فروش', 'line', $data3, ColorEnum::Secondary)
-            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Blue);
+            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Primary);
     }
 
     public function chart1(): Chart
@@ -48,7 +48,7 @@ class LmsStatsWidget extends BaseWidget implements WidgetTabable
         return (new Chart)
             ->setTitle('ثبت نام سیستم آموزشی هاروارد')
             ->setLabels($labels)
-            ->setDataset('فروش', 'line', $data3, ColorEnum::Orange)
-            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Pink);
+            ->setDataset('فروش', 'line', $data3, ColorEnum::Warning)
+            ->setDataset('ثبت نام', 'column', $data4, ColorEnum::Danger);
     }
 }
