@@ -125,10 +125,11 @@ function transformTag(tagIdOrElem, tagType) {
 
 function updateInputs(input) {
     $('#verification-user-input').val(input);
+    $('#reset-verification-input').val(input);
     $('#login-user-input').val(input);
     $('.user-login').text(input);
 
-    $('button.send-code').each(function (i, elm) {
+    $('button.send-code, #reset-btn').each(function (i, elm) {
         let _verificationBtn = $(elm),
             dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
 
@@ -136,15 +137,6 @@ function updateInputs(input) {
         _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
     });
 }
-
-// function addInputValue(data) {
-//     let _this = data.tag,
-//         dataTag = JSON.parse(_this.attr('data-ajax')),
-//         input = $('input[name=input]').val();
-
-//     dataTag.input = input;
-//     _this.attr('data-ajax', JSON.stringify(dataTag));
-// }
 
 function onChangeInputUpdate(_this) {
     _this.parent().parent().parent().find('input[type=hidden][name=input]').val(_this.val())
@@ -215,7 +207,7 @@ function submitRegisterForm() {
 }
 
 function submitVerificationForm() {
-    $('#verification-form').trigger('submit');
+    $('#verification-form, #reset-verification-form').trigger('submit');
 }
 
 function submitResetForm() {
@@ -253,3 +245,18 @@ function sendVerificationCode(elm) {
         });
     });
 }
+
+window.addInputValue = addInputValue;
+window.inputUpdate = inputUpdate;
+window.afterSentToken = afterSentToken;
+window.failedSentToken = failedSentToken;
+window.verifyAction = verifyAction;
+window.resendVerificationCode = resendVerificationCode;
+window.submitLoginForm = submitLoginForm;
+window.submitPreLoginForm = submitPreLoginForm;
+window.submitRegisterForm = submitRegisterForm;
+window.submitVerificationForm = submitVerificationForm;
+window.submitResetForm = submitResetForm;
+window.submitEmailForm = submitEmailForm;
+window.submitMobileForm = submitMobileForm;
+window.sendVerificationCode = sendVerificationCode;
