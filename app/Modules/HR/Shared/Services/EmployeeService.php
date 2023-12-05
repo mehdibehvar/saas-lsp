@@ -69,7 +69,7 @@ class EmployeeService
 
         Employee::query()->create($data);
 
-        return $this->assignPermissions(array_merge($mainPositionRoles, ...$otherPositionsRoles));
+        return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
 
     private function updateEmployee(Employee $employee, array $mainPositionRoles, array $otherPositionsRoles): bool
@@ -78,7 +78,7 @@ class EmployeeService
 
         $employee->update($data);
 
-        return $this->assignPermissions($mainPositionRoles, $otherPositionsRoles);
+        return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
 
     private function getMainPositionRoles(): array
@@ -112,5 +112,10 @@ class EmployeeService
             'ends_at' => $this->employeeDTO->getEndsAt(),
             'status' => $this->employeeDTO->getStatus()
         ];
+    }
+
+    private function mergeMainPositionAndOtherPositionsRoles(array $mainPositionRoles, array $otherPositionsRoles): array
+    {
+        return array_values(array_unique(array_merge($mainPositionRoles, ...$otherPositionsRoles)));
     }
 }
