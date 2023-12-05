@@ -5,11 +5,6 @@ namespace App\Modules\Support\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
-use App\Modules\Support\DTOs\CommunityBestUsersDto;
-use App\Modules\Support\DTOs\CommunityFindDto;
-use App\Modules\Support\DTOs\CommunityListDto;
-use App\Modules\Support\DTOs\CommunityRandomUsersDto;
-use App\Modules\Support\DTOs\CommunityTopicsDto;
 use App\Modules\Support\Services\CommunityRichCollector;
 use Illuminate\Http\Request;
 
@@ -29,23 +24,14 @@ class CommunityController extends Controller
 
     public function list(Request $request)
     {
-        $communityListDto = new CommunityListDto();
-        $communityListDto->setWith($request->get('with', []));
-        $communityListDto->setWithCount($request->get('withCount', []));
-        if ($request->get('s')) {
-            $communityListDto->setSearchKey($request->get('s'));
-        }
-        $this->communityRichCollector->list($request, $communityListDto);
+        $this->communityRichCollector->list($request);
 
         return JsonResponse::success('', $this->communityRichCollector->result('list'));
     }
 
     public function find(Request $request, $id)
     {
-        $communityFindDto = new CommunityFindDto();
-        $communityFindDto->setId($id);
-
-        $this->communityRichCollector->find($request, $communityFindDto);
+        $this->communityRichCollector->find($request, ['id' => $id]);
 
         return JsonResponse::success('', $this->communityRichCollector->result('find'));
     }
@@ -65,22 +51,14 @@ class CommunityController extends Controller
 
     public function topics(Request $request, $id)
     {
-        $communityTopicsDto = new CommunityTopicsDto();
-        $communityTopicsDto->setId($id);
-        $communityTopicsDto->setPage($request->get('page', 1));
-        $communityTopicsDto->setPerPage($request->get('per_page', config('pagination.default_per_page')));
-        $communityTopicsDto->setFilterBy($request->get('filter_by'));
-
-        $this->communityRichCollector->topics($request, $communityTopicsDto);
+        $this->communityRichCollector->topics($request, ['id' => $id]);
 
         return JsonResponse::success('', $this->communityRichCollector->result('topics'));
     }
 
     public function bestUsers(Request $request, $id)
     {
-        $communityBestUsersDto = new CommunityBestUsersDto();
-        $communityBestUsersDto->setId($id);
-        $this->communityRichCollector->bestUsers($request, $communityBestUsersDto);
+        $this->communityRichCollector->bestUsers($request, ['id' => $id]);
 
         return JsonResponse::success('', $this->communityRichCollector->result('best_users'));
     }
@@ -96,9 +74,7 @@ class CommunityController extends Controller
 
     public function randomUsers(Request $request)
     {
-        $this->communityRichCollector->randomUsers($request, CommunityRandomUsersDto::arguments([
-            'users_count' => $request->get('users_count'),
-        ]));
+        $this->communityRichCollector->randomUsers($request);
 
         return JsonResponse::success('', $this->communityRichCollector->result('random_users'));
     }
