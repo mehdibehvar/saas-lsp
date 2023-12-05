@@ -4,6 +4,7 @@ namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
+use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -19,6 +20,8 @@ class CommunityRichCollector extends RichCollector
     public function find(Request $request, array $data)
     {
         $community = Community::query()
+            ->withCount('topics')
+            ->with(['children'])
             ->where('id', $data['id'])
             ->orWhere('slug', $data['id'])
             ->first();
@@ -28,17 +31,10 @@ class CommunityRichCollector extends RichCollector
             return;
         }
 
-        $community = Community::query()
-            ->withCount('topics')
-            ->with(['children'])
-            ->where('id', $data['id'])
-            ->orWhere('slug', $data['id'])
-            ->first();
-
         $this->data['find'] = $community?->toArray() ?? [];
     }
 
-    public function activeStudentsCount(Request $request, array $data): void
+    public function activeStudentsCount(Request $request): void
     {
         $this->data['active_students_count'] = DB::table('support_topics')
             ->join('support_communities', 'support_topics.community_id', '=', 'support_communities.id')
@@ -47,27 +43,27 @@ class CommunityRichCollector extends RichCollector
             ->count('support_replies.replier_id');
     }
 
-    public function topicsCount(Request $request, array $data): void
+    public function topicsCount(Request $request): void
     {
         $this->data['topics_count'] = Topic::count();
     }
 
-    public function communitiesCount(Request $request, array $data): void
+    public function communitiesCount(Request $request): void
     {
         $this->data['communities_count'] = Community::count();
     }
 
-    public function list(Request $request, array $data): void
+    public function list(Request $request): void
     {
-        $withCount = $args['withCount'] ?? [];
+        $withCount = $request->get('withCount', []);
         if (!in_array('children', $withCount)) {
             $withCount[] = 'children';
         }
 
         $this->data['list'] = (new CommunitiesFilter)
-            ->with($args['with'] ?? [])
+            ->with($request->get('with', []))
             ->withCount($withCount)
-            ->search($args['s'] ?? null)
+            ->search($request->get('s'))
             ->cloneQuery()
             ->orderByDesc('children_count')
             ->get()
@@ -95,28 +91,23 @@ class CommunityRichCollector extends RichCollector
         $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
             ->whereIn('community_id', $communitiesId);
 
-        if (CommunityTopicOrder::Newest->value == $data['filter_by']) {
-            $topics = $topics
-                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
-                ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
-        } elseif (CommunityTopicOrder::MostControversial->value == $data['filter_by']) {
-
-            $topics = $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
+        $topics = match ($request->get('filter_by')) {
+            CommunityTopicOrder::MostControversial->value => $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
                 ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
                 ->orderByDesc('topic_replies_count')
-                ->groupBy('support_topics.id')
-                ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
-
-        } elseif (CommunityTopicOrder::NoReplies->value == $data['filter_by']) {
-            $topics = $topics
+                ->groupBy('support_topics.id'),
+            CommunityTopicOrder::NoReplies->value => $topics
                 ->where('reply_count', 0)
-                ->orderByDesc('created_at')
-                ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
-        } else {
-            $topics = $topics
-                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC')
-                ->paginate(($data['per_page'] ?? config('pagination.default_per_page')), ['*'], 'page', $data['page']);
-        }
+                ->orderByDesc('created_at'),
+            default => $topics
+                ->orderByRaw('GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC'),
+        };
+
+        $topics = $topics->paginate(
+            $request->get('per_page', config('pagination.default_per_page')),
+            ['*'],
+            'page',
+            $request->get('page', 1));
 
         TopicResourceCollection::collection($topics);
 
@@ -149,11 +140,11 @@ class CommunityRichCollector extends RichCollector
         $this->data['best_users'] = BestUsersResource::collection($bestParticipants)->toArray($request);
     }
 
-    public function bestTopics(Request $request, array $data)
+    public function bestTopics(Request $request, CommunityBestTopicsDto $communityBestTopicsDto)
     {
         $community = Community::query()
-            ->where('id', $data['id'])
-            ->orWhere('slug', $data['id'])
+            ->where('id', $communityBestTopicsDto->getId())
+            ->orWhere('slug', $communityBestTopicsDto->getId())
             ->first();
         if (!$community) {
             $this->data['best_topics'] = [];
@@ -174,7 +165,7 @@ class CommunityRichCollector extends RichCollector
         $this->data['best_topics'] = $topics->toArray();
     }
 
-    public function randomUsers(Request $request, array $data): void
+    public function randomUsers(Request $request): void
     {
         $this->data['random_users'] = Reply::query()
             ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
@@ -183,7 +174,7 @@ class CommunityRichCollector extends RichCollector
             ->whereNotNull('support_topics.community_id')
             ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
-            ->take(($args['users_count'] ?? 5))
+            ->take($request->get('users_count', config('support.default_community_users_count')))
             ->groupBy('users.id')
             ->get()
             ->toArray();
@@ -208,6 +199,9 @@ class CommunityRichCollector extends RichCollector
 
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
-        return null;
+        return match ($methodName) {
+            'bestTopics' => CommunityBestTopicsDto::arguments($requestData),
+            default => null,
+        };
     }
 }

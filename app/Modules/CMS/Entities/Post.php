@@ -225,10 +225,7 @@ class Post extends Model
                     $query->where('id', '=', $searchKey);
                 })
                 ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('note', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%")
-                ->orWhere('meta', 'LIKE', "%$searchKey%");
+                ->orWhere('slug', 'LIKE', "%$searchKey%");
         });
     }
 }
