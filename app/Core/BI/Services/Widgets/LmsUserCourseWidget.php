@@ -40,7 +40,6 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
                 $enrollment->entity->chapters_url,
                 $enrollment->entity->screen_url,
                 ! empty($enrollment->entity->banner_url) ? $enrollment->entity->banner_url : Vite::asset('resources/assets/img/thumbnail.png'),
-                $enrollment->entity->mainTeacher()?->full_name,
             );
         }
 
