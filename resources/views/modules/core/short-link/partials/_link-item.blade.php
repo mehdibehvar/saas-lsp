@@ -27,7 +27,7 @@
         </div>
         <div class="list-col sm align-items-center">
             <div class="subtitle">Clicks</div>
-            <div class="title">{{ $shortLink->clicks }}</div>
+            <div class="title">{{ $clicks[$shortLink->provider_id] ?? 0 }}</div>
         </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
