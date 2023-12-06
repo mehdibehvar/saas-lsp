@@ -19,8 +19,10 @@ use App\Core\User\Validators\UpdatePasswordDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordValidator;
 use App\Core\User\Validators\UpdatePositionValidator;
 use App\Core\User\Validators\UpdateUserInfoValidator;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -63,11 +65,9 @@ class UserController extends Controller
         $validator = CreateUserValidator::validateOrFail($request->all());
         $data = $validator->only([
             'real_name', 'real_name', 'mobile',
-            'email', 'position', 'other_positions'
+            'email', 'position_id', 'other_positions'
         ]);
         $password = $validator->get('password', User::generateRandomPassword());
-        /* @var Position $position */
-        $position = Position::query()->find($data['position']);
         /* @var User $user */
         $createdUser = User::new($data);
 
@@ -79,7 +79,8 @@ class UserController extends Controller
         }
         $createdUser->save();
 
-        $employee->userEmployed($createdUser, $position, $data['other_positions'] ?? []);
+        $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
+        $employeeService->save();
         if ($validator->get('send_login_info')) {
             $createdUser->notify(new UserRegistrationSMSNotification($validator->get('mobile'), $password));
         }
@@ -149,23 +150,6 @@ class UserController extends Controller
         }
 
         return JsonResponse::success('ذخیره شد');
-    }
-
-    public function updatePosition(Request $request, Employee $employee)
-    {
-        $validator = UpdatePositionValidator::validateOrFail($request->all());
-        /* @var User $user */
-        $user = User::query()->find($validator->get('user_id'));
-        /* @var Position $position */
-        $position = Position::query()->find($validator->get('position'));
-
-        if ($user->hasPosition('platform_owner')) {
-            return JsonResponse::badRequest('امکان تغییر نقش کاربری این کاربر وجود ندارد');
-        }
-
-        $employee->userEmployed($user, $position, $validator->get('other_positions', []));
-
-        return JsonResponse::success('نقش کاربری تغییر یافت');
     }
 
     public function updateMobileDirectly(Request $request)
