@@ -2,38 +2,18 @@
   <div>
     <div class="list-row" v-for="(items, index) in data.list" :key="index">
       <div class="content">
-        <template v-for="(item,i) in items" :key="i">
-          <template v-if="item.type === 'image'">
-            <img class="avatar lg" :src="item.src" :alt="item.alt">
-            <div class="separator"></div>
-          </template>
-
-          <template v-if="item.type === 'text'">
-            <div class="list-col">
-              <span class="title fa-number">{{ item.text }}</span>
-            </div>
-            <div class="separator"></div>
-          </template>
-
-          <template v-if="item.type === 'title-subtitle'">
-            <div class="list-col">
-              <span class="title fa-number">{{ item.title }}</span>
-              <small class="subtitle fa-number">{{ item.subtitle }}</small>
-            </div>
-            <div class="separator"></div>
-          </template>
-
-          <i v-if="item.type === 'icon'" class="icon fs-24" :class="item.icon"
-             :style="'color: '+item.color"></i>
+        <template v-for="(item,i) in items">
+          <component :is="item.type" :item="item" :length="items.length"></component>
+          <div v-show="i + 1 !== items.length" class="separator"></div>
         </template>
       </div>
     </div>
 
     <div id="container-pagination">
       <div id="pagination">
-        <span @click="getData(data.prev_page)" :class="{'disabled': !data.prev_page}"
+        <span @click="getData(data.prev_page)" v-if="data.prev_page"
               class="blocks cursor-pointer" data-tooltip="قبلی">&laquo;</span>
-        <span @click="getData(data.next_page)" :class="{'disabled': !data.next_page}"
+        <span @click="getData(data.next_page)" v-if="data.next_page"
               class="blocks cursor-pointer" data-tooltip="بعدی">&raquo;</span>
       </div>
     </div>
@@ -41,8 +21,23 @@
 </template>
 
 <script>
+import Image from './lists/ListImage.vue'
+import Text from './lists/ListText.vue'
+import TitleSubtitle from './lists/ListTitleSubtitle.vue'
+import Button from './lists/ListButton.vue'
+import Score from './lists/ListScore.vue'
+import Icon from './lists/ListIcon.vue'
+
 export default {
   name: 'List',
+  components: {
+    Image,
+    Text,
+    TitleSubtitle,
+    Button,
+    Score,
+    Icon,
+  },
   props: {
     data: Object,
     index: Number
@@ -85,9 +80,5 @@ export default {
 
 .blocks:hover {
   background-color: #DDDDDD;
-}
-
-.blocks.disabled {
-  cursor: not-allowed !important;
 }
 </style>

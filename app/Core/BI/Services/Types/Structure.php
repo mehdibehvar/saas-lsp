@@ -33,7 +33,7 @@ class Structure extends BaseType
     {
         $color = $color->toCssName();
 
-        $this->extra['button'] = compact('url', 'color', 'title');
+        $this->extra['buttons'][] = compact('url', 'color', 'title');
 
         return $this;
     }

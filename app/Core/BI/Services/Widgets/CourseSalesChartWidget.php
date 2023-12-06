@@ -41,10 +41,12 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
 
     public function chart(): Chart
     {
+        $data = $this->data->filter(fn ($item) => $item['sale'] > 500000);
+
         return (new Chart)
-            ->setLabels($this->data->pluck('title')->toArray())
-            ->setDataset('فروش', 'column', $this->data->pluck('sale')->toArray(), ColorEnum::Success)
-            ->setDataset('دانشجو', 'line', $this->data->pluck('student')->toArray(), ColorEnum::Primary)
+            ->setLabels($data->pluck('title')->toArray())
+            ->setDataset('فروش', 'column', $data->pluck('sale')->toArray(), ColorEnum::Success)
+            ->setDataset('دانشجو', 'line', $data->pluck('student')->toArray(), ColorEnum::Primary)
             ->withToolbar()
             ->trimLabel();
     }

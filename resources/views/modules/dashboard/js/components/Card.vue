@@ -5,7 +5,7 @@
         <div class="item active" :style="'--color-active: '+option.color">
           <i class="icon" :class="[option.icon.size, option.icon.name]"></i>
           <div class="text">
-            <span class="title fa-number">{{ option.title }}</span>
+            <span class="title fa-number" v-if="option.title">{{ option.title }}</span>
             <component :is="option.type" :subtitles="option.subtitles" :key="index"></component>
             <div class="overlay fa-number" v-if="option.overlay">
               {{ option.overlay }}
@@ -20,6 +20,7 @@
 <script>
 import Text from "./cards/CardText.vue"
 import Rate from "./cards/CardRate.vue"
+import Score from "./cards/CardScore.vue"
 
 export default {
   name: 'Card',
@@ -29,6 +30,7 @@ export default {
   components: {
     Text,
     Rate,
+    Score,
   },
 }
 </script>

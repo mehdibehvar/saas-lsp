@@ -13,7 +13,7 @@ class TeacherCoursesWidget extends BaseWidget implements WidgetTabable
     public function structure(): Structure
     {
         return (new Structure($this))
-            ->make('table', 'table', 'دوره‌های مدرس');
+            ->make('table', 'table', 'مدیریت دوره‌های من');
     }
 
     public function table(): Table

@@ -20,9 +20,9 @@
               <div v-if="result.title">
                 <span class="title text-secondary-50 fw-400 fa-number">{{ result.title }}</span>
               </div>
-              <div v-if="result.button">
-                <a :href="result.button.url" :class="'btn-'+result.button.color" class="sm px-4">
-                  {{ result.button.title }}
+              <div v-for="button in result.buttons">
+                <a :href="button.url" :class="'btn-'+button.color" class="sm px-4 mx-1 fa-number">
+                  {{ button.title }}
                 </a>
               </div>
               <FilterBox v-if="result.has_filter" @filters="filters"></FilterBox>
