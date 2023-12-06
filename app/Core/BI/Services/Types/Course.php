@@ -13,7 +13,6 @@ class Course extends BaseType
         string $chapter_url,
         string $continue_url,
         string $banner_url,
-        string $teacher_name = null,
     ): self {
         $this->courses[] = compact(
             'title',
@@ -22,7 +21,6 @@ class Course extends BaseType
             'chapter_url',
             'continue_url',
             'banner_url',
-            'teacher_name',
         );
 
         $this->setOption(['courses' => $this->courses]);
