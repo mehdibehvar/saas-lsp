@@ -58,6 +58,7 @@ class ProductItemNavigationService
     public function nextChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
         $item = $chapter->product->items()
+            ->has('publishedItems')
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $chapter->order)
@@ -70,6 +71,7 @@ class ProductItemNavigationService
     public function prevChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
         $item = $chapter->product->items()
+            ->has('publishedItems')
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $chapter->order)

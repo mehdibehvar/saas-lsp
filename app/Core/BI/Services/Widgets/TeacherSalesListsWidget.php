@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Listing;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\Accounting\Entities\AccountingDocument;
@@ -24,7 +25,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
         $search = $this->request->search;
 
         $accounting = AccountingDocument::query()
-            ->select(['id', 'sum_amount', 'entity_type', 'entity_id', 'user_id'])
+            ->select(['id', 'sum_amount', 'entity_type', 'entity_id', 'user_id', 'created_at'])
             ->where('entity_type', 'lms_products')
             ->whereIn('entity_id', $productIds)
             ->with('entity:id,title,meta', 'user:id,real_name,display_name')
@@ -33,7 +34,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
                     ->where('real_name', 'like', "%{$search}%")
                     ->orWhere('display_name', 'like', "%{$search}%")
                 ))
-            ->orderByDesc('id')
+            ->orderByDesc('created_at')
             ->simplePaginate(10);
 
         $list = (new Listing());
@@ -42,8 +43,9 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
             $list->makeRow(
                 $list->makeImageColumn($account->entity->icon_multi_color, $account->entity->title_short),
                 $list->makeTitleSubtitleColumn($account->user->real_name ?? $account->user->display_name, $account->entity->title_short),
-                $list->makeTextColumn(nice_price($account->sum_amount)),
+                $list->makeTextColumn(nice_price($account->sum_amount, summary: true)),
                 $list->makeTitleSubtitleColumn(nice_date($account->created_at), Carbon::parse($account->created_at)->format('H:i')),
+                $list->makeIconColumn('si-alert-circle', ColorEnum::Warning)
             );
         }
 

@@ -45,8 +45,8 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
     {
         return (new Chart)
             ->setLabels($this->labels)
-            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Green)
-            ->setDataset('کاربر', 'line', $this->users, ColorEnum::Blue)
+            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Success)
+            ->setDataset('کاربر', 'line', $this->users, ColorEnum::Primary)
             ->setDataset('دانشجو', 'line', $this->students, ColorEnum::Secondary)
             ->withToolbar();
     }

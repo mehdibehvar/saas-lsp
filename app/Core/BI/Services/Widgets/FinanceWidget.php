@@ -40,7 +40,7 @@ class FinanceWidget extends BaseWidget implements WidgetTabable
             ->setTitle('گزارش مالی')
             ->setSubtitle('پول های امده و رفته')
             ->setLabels($labels)
-            ->setDataset('ali', 'pie', $data3, ColorEnum::Pink);
+            ->setDataset('ali', 'pie', $data3, ColorEnum::Danger);
     }
 
     public function table(): Table

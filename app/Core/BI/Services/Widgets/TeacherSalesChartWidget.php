@@ -10,7 +10,7 @@ use App\Core\BI\Services\PeriodicWidgetMaker;
 use App\Core\BI\Services\Types\Chart;
 use App\Core\BI\Services\Types\Structure;
 use App\Core\User\Entities\User;
-use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
@@ -48,7 +48,7 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
             ->orWhereJsonContains('teachers', ['id' => $this->user->id])
             ->get(['id'])->pluck('id')->toArray();
 
-        $this->sales = $periodicWidgetMaker->makeData($this->getSaleData($productIds));
+        $this->sales = $periodicWidgetMaker->makeData($this->getSaleData());
         $this->students = $periodicWidgetMaker->makeData($this->getStudentData($productIds));
     }
 
@@ -56,19 +56,20 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
     {
         return (new Chart)
             ->setLabels($this->labels)
-            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Green)
+            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Success)
             ->setDataset('دانشجو', 'line', $this->students, ColorEnum::Secondary)
             ->withToolbar();
     }
 
-    public function getSaleData(array $productIds): Collection
+    public function getSaleData(): Collection
     {
-        return AccountingDocument::query()
-            ->selectRaw("SUM(sum_amount) as value, {$this->getPeriodDateFormat()} as date")
+        return AccountingRecord::query()
+            ->selectRaw("SUM(creditor_amount) as value, {$this->getPeriodDateFormat()} as date")
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_id', $productIds)
+            ->where('entity_type', 'users')
+            ->where('entity_id', $this->user->id)
+            ->where('account_id', 30)
             ->groupBy('date')
             ->orderBy('date')
             ->get();

@@ -33,9 +33,9 @@ class CustomerSaleTimesWidget extends BaseWidget implements WidgetTabable
         return (new Chart)
             ->setTitle('زمان خرید مشتری')
             ->setLabels($labels)
-            ->setDataset('دوره آموزشی ویدیویی', 'scatter', $data1, ColorEnum::Indigo)
-            ->setDataset('دوره آموزشی هاروارد', 'scatter', $data2, ColorEnum::Orange)
-            ->setDataset('محصول فروشگاهی', 'scatter', $data3, ColorEnum::Teal)
+            ->setDataset('دوره آموزشی ویدیویی', 'scatter', $data1, ColorEnum::Danger)
+            ->setDataset('دوره آموزشی هاروارد', 'scatter', $data2, ColorEnum::Primary)
+            ->setDataset('محصول فروشگاهی', 'scatter', $data3, ColorEnum::Secondary)
             ->isGridX()
             ->isGridY();
     }

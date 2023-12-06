@@ -31,8 +31,8 @@ class UserAndLeadsWidget extends BaseWidget implements WidgetTabable
         return (new Chart)
             ->setTitle('کاربران و لیدها')
             ->setLabels($labels)
-            ->setDataset('کاربران', 'line', $data3, ColorEnum::Green)
-            ->setDataset('لیدها', 'area', $data4, ColorEnum::Red);
+            ->setDataset('کاربران', 'line', $data3, ColorEnum::Success)
+            ->setDataset('لیدها', 'area', $data4, ColorEnum::Danger);
     }
 
     public function table(): Table

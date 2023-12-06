@@ -3,6 +3,7 @@
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Course;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -34,7 +35,7 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
         foreach ($enrollments as $enrollment) {
             $course->addCourse(
                 $enrollment->entity->title,
-                ! empty($enrollment->entity->color) ? $enrollment->entity->color : 'var(--primary)',
+                ! empty($enrollment->entity->color) ? $enrollment->entity->color : ColorEnum::Primary->toVarName(),
                 (int) $enrollment->progress_percent,
                 $enrollment->entity->chapters_url,
                 $enrollment->entity->screen_url,
