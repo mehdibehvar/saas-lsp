@@ -7,14 +7,13 @@
           <div class="header">
             <div class="text">
               <span class="title">{{ course.title }}</span>
-              <small class="subtitle" v-show="course.teacher_name">{{ course.teacher_name }}</small>
             </div>
           </div>
         </div>
         <div class="progress-section">
-          <small class="subtitle">{{ course.progress_percent }}٪</small>
+          <small class="subtitle fa-number">{{ course.progress_percent }}٪</small>
           <div class="progress sm">
-            <div :style="'width:'+course.progress_percent+'%'"></div>
+            <div class="fa-number" :style="'width:'+course.progress_percent+'%'"></div>
           </div>
         </div>
         <div class="footer">
@@ -32,7 +31,7 @@
       </div>
     </div>
 
-    <div class="col-xxl-4 col-sm-6" v-if="data.courses && data.courses.length">
+    <div class="col-xxl-4 col-sm-12" v-if="data.courses && data.courses.length">
       <a :href="data.more_course_url"
          class="card-add-section secondary flex-xxl-column justify-content-center">
         <i class="si-playlist-play"></i>
@@ -53,7 +52,5 @@ export default {
 </script>
 
 <style scoped>
-.card-enrollment .header {
-  position: inherit !important;
-}
+
 </style>
