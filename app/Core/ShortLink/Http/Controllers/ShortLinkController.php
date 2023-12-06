@@ -19,7 +19,7 @@ use Illuminate\Http\Request;
 
 class ShortLinkController
 {
-    public function list(Request $request)
+    public function list(Request $request, LinkShortenerManager $manager)
     {
         $pageSize = $request->get('p', config('pagination.default_per_page'));
         $shortLinks = (new ShortLinkFilter)
@@ -31,9 +31,14 @@ class ShortLinkController
         /* @var array<ShortLinkSource> $sources */
         $sources = ShortLinkSource::cases();
 
+        $clicks = $manager->getClicks(
+            $shortLinks->pluck('provider_id')->toArray(),
+            config('shortLink.timeout_for_click_statistics')
+        );
+
         return WebResponse::view(
             'modules.core.short-link.list',
-            compact('shortLinks', 'defaultDomain', 'sources')
+            compact('shortLinks', 'defaultDomain', 'sources', 'clicks')
         );
     }
 
