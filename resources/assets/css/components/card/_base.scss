@@ -895,6 +895,107 @@
             }
         }
     }
+    &-table{
+        background: var(--input-border);
+        border: solid 1px var(--input-border);
+        border-radius: calc(var(--base-radius) / 2);
+        width: 100%;
+        display: -webkit-flex;
+        display: flex;
+        align-items: stretch;
+        //gap: calc(var(--base-gutter) * 1.5);
+        flex-wrap: wrap;
+        overflow: hidden;
+        gap: 1px 0;
+        .scroll{
+            display: -webkit-flex;
+            display: flex;
+            gap: 1px;
+            padding-right: 1px;
+            width: calc(100% - 350px);
+            //padding: calc(var(--base-gutter) / 2);
+            overflow-x: auto;
+            .item{
+                min-width: calc(50% - .5px);
+            }
+        }
+        .item, .footer{
+            background: white;
+            display: -webkit-flex;
+            display: flex;
+            padding: var(--base-gutter);
+            position: relative;
+        }
+        .item .header, .item .header label, .footer {
+            font-size: 17px;
+            font-weight: 600;
+            i{
+                font-size: 24px;
+            }
+            &.lg{
+                font-size: 20px;
+                font-weight: 700;
+                i{
+                    font-size: 30px;
+                }
+            }
+        }
+        .item{
+            flex-direction: column;
+            gap: var(--base-gutter);
+            &.fix{
+                width:350px;
+                box-shadow: 0 0 10px rgba(0,0,0,.1);
+                z-index: 1;
+                padding: calc(var(--base-gutter) * 1.5);
+            }
+            > * {
+                width: 100%;
+            }
+            label{
+                cursor: pointer;
+                input{
+                    pointer-events: none;
+                }
+            }
+            .header{
+                display: -webkit-flex;
+                display: flex;
+                align-items: center;
+                gap: calc(var(--base-gutter) * .75);
+                .badge{
+                    transition: .3s;
+                }
+            }
+            .content{
+                display: -webkit-flex;
+                display: flex;
+                flex-direction: column;
+                gap: calc(var(--base-gutter) / 2);
+            }
+            &.disable{
+                .header{
+                    color: var(--secondary-60);
+                }
+                textarea{
+                    opacity: .3;
+                    pointer-events: none;
+                }
+            }
+            &:not(.disable){
+                .header{
+                    .badge{
+                        visibility: hidden;
+                        opacity: 0;
+                    }
+                }
+            }
+        }
+        .footer{
+            flex-grow: 1;
+            gap: calc(var(--base-gutter) / 2);
+        }
+    }
 }
 .tab-content {
     &:not(.active) {
