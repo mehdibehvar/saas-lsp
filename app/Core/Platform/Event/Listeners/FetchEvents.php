@@ -125,7 +125,7 @@ class FetchEvents
             'workflow_state_id ', 'workflow_final_status', 'priority',
             'value', 'size', 'duration', 'type', 'status', 'seconds_to_done',
             'count', 'unit_id', 'badge_id', 'unlock_condition_id', 'resource_id',
-            'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id', 'entity_id',
+            'likes', 'views', 'tokenable_id', 'topic_id', 'provider_id', 'entity_id',
             'income', 'timeout', 'parent_id', 'order_in_group', 'organization_id',
             'must_paid', 'current_paid', 'cart_id', 'access_percent', 'visited_count',
             'destination_id', 'chapter_id', 'category_id', 'product_id', 'company_id',

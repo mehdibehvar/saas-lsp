@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('core_shortlinks', function (Blueprint $table) {
             $table->string('id', 32)->primary();
-            $table->unsignedBigInteger('zaya_id')->unique();
+            $table->unsignedBigInteger('provider_id')->unique();
             $table->string('url', 512);
             $table->string('short_url', 255);
             $table->unsignedInteger('domain_id')->nullable();
