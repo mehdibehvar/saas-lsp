@@ -10,14 +10,24 @@ enum TopicStatus: int
     case CLOSED = 4;
     case RESOLVED = 5;
 
-    public function isResolved()
+    public function isResolved(): bool
     {
         return $this == self::RESOLVED;
     }
 
-    public function isClosed()
+    public function isClosed(): bool
     {
         return $this == self::CLOSED;
+    }
+
+    public function isOwnerReplied(): bool
+    {
+        return $this == self::OWNER_REPLIED;
+    }
+
+    public function isOtherReplied(): bool
+    {
+        return $this == self::OTHERS_REPLIED;
     }
 
     public function toPersian(): string

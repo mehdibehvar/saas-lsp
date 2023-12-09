@@ -158,7 +158,7 @@ class Product extends Model
     }
 
     /*Functions*/
-    public function mainTeacher(): ?User
+    public function mainTeacher(bool $withoutRelations = false): ?User
     {
         $teachers = $this->teachers;
 
@@ -166,7 +166,13 @@ class Product extends Model
             return null;
         }
 
-        return User::with(['employee.position', 'resume'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
+        $mainTeacherId = $teachers[array_key_first($teachers)]['id'] ?? null;
+
+        if ($withoutRelations) {
+            return User::query()->find($mainTeacherId);
+        }
+
+        return User::with(['employee.position', 'resume'])->find($mainTeacherId);
     }
 
     public function allFacultyMembersExceptsMainTeacher(): array

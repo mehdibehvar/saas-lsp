@@ -14,5 +14,6 @@ return [
             'property' => 'title',
         ],
     ],
+    'notification_delay' => env('SUPPORT_NOTIFICATION_DELAY', 1),
     'default_community_users_count' => 5,
 ];

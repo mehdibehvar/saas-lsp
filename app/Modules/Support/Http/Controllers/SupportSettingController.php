@@ -15,11 +15,11 @@ class SupportSettingController
             ->where('hidden', '=', false)
             ->where('module', $module)->get();
         $settings = $settings->groupBy('sub_module');
-        $supportNotificationsSettings = json_decode(\setting('support_notifications', "[]"), true);
+        $supportNotificationsOptions = json_decode(setting('support_notifications', "[]"), true);
 
         return WebResponse::view(
             'modules.support.setting',
-            compact('settings', 'module', 'supportNotificationsSettings')
+            compact('settings', 'module', 'supportNotificationsOptions')
         );
     }
 }

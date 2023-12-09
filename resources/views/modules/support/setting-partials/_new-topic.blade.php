@@ -6,35 +6,38 @@
             <div class="form-group d-flex align-items-center gap-2 mb-3">
                 <input type="checkbox" name="support_notifications[topics][send_to_teachers]"
                        id="topics_send_to_teachers"
-                    {{ !empty($supportNotificationsSettings['topics']['send_to_teachers']) ? 'checked' : '' }}>
-                <label for="topics_send_to_teachers">ارسال به مدرسین</label>
+                        {{ !empty($supportNotificationsOptions['topics']['send_to_teachers']) ? 'checked' : '' }}>
+                <label for="topics_send_to_teachers">ارسال به مدرس اصلی</label>
             </div>
             <div class="form-group d-flex align-items-center gap-2">
                 <input type="checkbox" name="support_notifications[topics][send_to_mentors]"
-                    {{ !empty($supportNotificationsSettings['topics']['send_to_mentors']) ? 'checked' : '' }}>
+                        {{ !empty($supportNotificationsOptions['topics']['send_to_mentors']) ? 'checked' : '' }}>
                 <span class="d-inline-flex align-items-center gap-2">ارسال به
                     <input type="number" name="support_notifications[topics][mentor_count]"
-                           value="{{ $supportNotificationsSettings['topics']['mentor_count'] ?? '' }}"
+                           value="{{ $supportNotificationsOptions['topics']['mentor_count'] ?? '' }}"
                            style="width:80px">منتور فعال</span>
             </div>
         </div>
         <div class="col-md-4 col-12" style="border-left: 1px solid var(--secondary-50)">
             <h4 class="d-flex align-items-center gap-2 py-2" style="border-bottom: 1px solid var(--secondary-50)">
                 <input type="checkbox" name="support_notifications[topics][sms]" id="topics_sms"
-                    {{ !empty($supportNotificationsSettings['topics']['sms']) ? 'checked' : '' }}>
+                        {{ !empty($supportNotificationsOptions['topics']['sms']) ? 'checked' : '' }}>
                 <label for="topics_sms">پیامک</label>
             </h4>
             <textarea name="support_notifications[topics][sms_content]" class="my-2" rows="3"
-            >{{ $supportNotificationsSettings['topics']['sms_content'] ?? '' }}</textarea>
+                      placeholder="محتوای پیامک">{{ $supportNotificationsOptions['topics']['sms_content'] ?? '' }}</textarea>
         </div>
         <div class="col-md-4 col-12">
             <h4 class="d-flex align-items-center gap-2 py-2" style="border-bottom: 1px solid var(--secondary-50)">
                 <input type="checkbox" name="support_notifications[topics][email]" id="topics_email"
-                    {{ !empty($supportNotificationsSettings['topics']['email']) ? 'checked' : '' }}>
+                        {{ !empty($supportNotificationsOptions['topics']['email']) ? 'checked' : '' }}>
                 <label for="topics_email">ایمیل</label>
             </h4>
-            <textarea name="support_notifications[topics][email_content]" class="my-2" rows="3"
-            >{{ $supportNotificationsSettings['topics']['email_content'] ?? '' }}</textarea>
+            <input type="text" name="support_notifications[topics][email_title]"
+                   value="{{ $supportNotificationsOptions['topics']['email_title'] ?? '' }}"
+                   class="mt-2" placeholder="عنوان ایمیل">
+            <textarea name="support_notifications[topics][email_content]" placeholder="محتوای ایمیل" class="my-2"
+                      rows="3">{{ $supportNotificationsOptions['topics']['email_content'] ?? '' }}</textarea>
         </div>
         <div class="col-12 ltr px-3 py-2" style="border-top: 1px solid var(--secondary)">
             <span>Vars:</span>

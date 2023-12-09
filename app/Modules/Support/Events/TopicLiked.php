@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
@@ -56,6 +57,9 @@ class TopicLiked extends BaseBusinessEvent
             },
             'topic.creator.display_name' => function (self $event) {
                 return $event->topic->creator->display_name;
+            },
+            'topic.url' => function (self $event) {
+                return UrlParser::parse($event->topic, setting('support_topic_url_variabled'));
             }
         ];
     }
