@@ -2,18 +2,14 @@
 
 namespace App\Modules\LMS\Product\Database\Seeders;
 
-use App\Core\Platform\Entities\Setting;
 use App\Core\Term\Entities\Term;
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Arr;
 
 class ProductSeeder extends Seeder
 {

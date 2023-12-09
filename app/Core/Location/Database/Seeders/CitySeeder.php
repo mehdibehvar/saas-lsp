@@ -2,11 +2,6 @@
 
 namespace App\Core\Location\Database\Seeders;
 
-use App\Modules\Survey\Entities\Candidate;
-use App\Modules\Survey\Entities\Survey;
-use App\Modules\Survey\Enums\SurveyShowType;
-use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Seeder;
 
 class CitySeeder extends Seeder

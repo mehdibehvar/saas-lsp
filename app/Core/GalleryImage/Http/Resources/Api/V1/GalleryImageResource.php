@@ -3,6 +3,7 @@
 namespace App\Core\GalleryImage\Http\Resources\Api\V1;
 
 use App\Core\Attachment\Http\Resources\API\V1\AttachmentResource;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class GalleryImageResource extends JsonResource
@@ -10,8 +11,8 @@ class GalleryImageResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

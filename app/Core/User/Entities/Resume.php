@@ -2,7 +2,6 @@
 
 namespace App\Core\User\Entities;
 
-use App\Core\User\DTOs\ResumeDTO;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
 use Illuminate\Database\Eloquent\Model;

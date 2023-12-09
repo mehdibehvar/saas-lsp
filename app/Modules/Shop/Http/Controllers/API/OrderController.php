@@ -7,11 +7,8 @@ use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Core\General\DTOs\APIDTO;
 use App\Http\Controllers\Controller;
-use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\OrderFilter;
-use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Http\Resources\Api\V1\OrderResource;
-use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
 use App\Modules\Shop\Validators\API\V1\CreateOrderValidator;
 use Illuminate\Http\Request;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -26,7 +23,7 @@ class OrderController extends Controller
         $ordersFilter->byPaymentStatus($request);
         $orders = $apiDTO->filterInstance($ordersFilter);
         $orders->orderBy('id', $request->get('order_by','desc'));
-        
+
         return JsonResponse::success('', OrderResource::collection($orders->get()));
     }
 

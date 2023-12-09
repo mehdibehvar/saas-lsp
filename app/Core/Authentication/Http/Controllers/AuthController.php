@@ -16,7 +16,6 @@ use App\Core\General\Utilities\URLTools;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class AuthController
 {

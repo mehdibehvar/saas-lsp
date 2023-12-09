@@ -5,7 +5,6 @@ namespace App\Core\User\Services;
 use App\Core\General\Utilities\StringConversion;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Str;
 
 class UserSlugService
 {

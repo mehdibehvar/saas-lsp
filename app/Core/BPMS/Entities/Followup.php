@@ -6,7 +6,6 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;

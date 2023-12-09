@@ -4,12 +4,10 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 

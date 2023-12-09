@@ -2,8 +2,6 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
-use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Validators\CreateOrUpdateCustomStatusValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;

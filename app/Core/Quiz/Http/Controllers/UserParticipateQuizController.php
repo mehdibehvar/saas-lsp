@@ -9,7 +9,6 @@ use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswerStatus;
-use App\Core\Quiz\Enums\QuestionType;
 use App\Core\Quiz\Validators\UserParticipateQuizValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;

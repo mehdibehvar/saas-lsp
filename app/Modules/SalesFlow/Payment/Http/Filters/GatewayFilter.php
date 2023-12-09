@@ -4,7 +4,6 @@ namespace App\Modules\SalesFlow\Payment\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
-use Illuminate\Database\Eloquent\Builder;
 
 class GatewayFilter extends EntityFilter
 {

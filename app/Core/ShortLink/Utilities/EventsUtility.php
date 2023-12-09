@@ -10,7 +10,6 @@ use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use App\Modules\Support\Events\TopicCreated;
-use Illuminate\Database\Eloquent\Model;
 
 class EventsUtility
 {

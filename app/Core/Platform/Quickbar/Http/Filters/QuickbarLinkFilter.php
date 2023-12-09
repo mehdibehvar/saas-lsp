@@ -3,7 +3,6 @@
 namespace App\Core\Platform\Quickbar\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use Illuminate\Database\Eloquent\Builder;
 

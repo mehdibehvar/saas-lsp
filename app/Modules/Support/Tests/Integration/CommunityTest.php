@@ -7,7 +7,6 @@ use Tests\TestCase;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Entities\Community;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase;
 

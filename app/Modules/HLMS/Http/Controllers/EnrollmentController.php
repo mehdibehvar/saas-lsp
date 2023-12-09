@@ -6,7 +6,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Filters\EnrollmentFilter;
 use App\Modules\HLMS\Validators\EnrollmentValidator;

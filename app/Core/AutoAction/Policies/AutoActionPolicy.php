@@ -3,7 +3,6 @@
 namespace App\Core\AutoAction\Policies;
 
 use App\Core\AutoAction\Entities\AutoAction;
-use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;

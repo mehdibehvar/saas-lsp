@@ -2,10 +2,7 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
 
 class ProductDTO
 {

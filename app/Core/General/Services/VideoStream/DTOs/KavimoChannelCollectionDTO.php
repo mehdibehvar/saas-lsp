@@ -2,8 +2,6 @@
 
 namespace App\Core\General\Services\VideoStream\DTOs;
 
-use App\Core\User\Entities\User;
-
 class KavimoChannelCollectionDTO
 {
     private array $data;

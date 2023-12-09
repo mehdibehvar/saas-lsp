@@ -3,7 +3,6 @@
 namespace App\Core\CustomStatus\Http\Filters;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 

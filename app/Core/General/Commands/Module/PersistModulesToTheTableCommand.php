@@ -3,7 +3,6 @@
 namespace App\Core\General\Commands\Module;
 
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Support\Facades\DB;
 
 class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 {

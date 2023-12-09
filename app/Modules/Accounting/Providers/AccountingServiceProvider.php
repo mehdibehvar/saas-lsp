@@ -4,7 +4,6 @@ namespace App\Modules\Accounting\Providers;
 
 use App\Modules\Accounting\Commands\RegisterDocumentForPayments;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class AccountingServiceProvider extends ServiceProvider
 {

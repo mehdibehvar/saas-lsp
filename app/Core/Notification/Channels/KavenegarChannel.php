@@ -2,7 +2,6 @@
 
 namespace App\Core\Notification\Channels;
 
-use App\Core\Notification\Exceptions\SmsChannelExceptions;
 use Exception;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;

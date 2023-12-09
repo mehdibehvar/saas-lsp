@@ -1,7 +1,5 @@
 <?php
 
-use App\Modules\Marketing\Banner\Http\Controllers\BannerController;
-use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionContainer;
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\BannerContentController;
 use App\Modules\Marketing\PromotionPosition\Http\Controllers\PromotionPositionController;
 use Illuminate\Support\Facades\Route;

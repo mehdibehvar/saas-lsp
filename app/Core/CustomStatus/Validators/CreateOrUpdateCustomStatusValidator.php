@@ -2,8 +2,6 @@
 
 namespace App\Core\CustomStatus\Validators;
 
-use App\Core\Bank\Enums\BankAccountIban;
-use App\Core\Bank\Enums\BankAccountStatus;
 use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Core\General\Contracts\EntityValidator;

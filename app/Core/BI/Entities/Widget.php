@@ -2,6 +2,7 @@
 
 namespace App\Core\BI\Entities;
 
+use Illuminate\Support\Carbon;
 use App\Core\BI\Database\factories\WidgetFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

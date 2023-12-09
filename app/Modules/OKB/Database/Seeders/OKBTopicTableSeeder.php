@@ -4,7 +4,6 @@ namespace App\Modules\OKB\Database\Seeders;
 
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
-use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;

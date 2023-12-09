@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Http\Resources\API\V1;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AppInitResource extends JsonResource
@@ -9,8 +10,8 @@ class AppInitResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

@@ -1,11 +1,9 @@
 <?php
 
 use App\Core\CustomStatus\Enums\CustomStatusPosition;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use \App\Core\Location\Database\Seeders\CountrySeeder;
 
 return new class extends Migration {
     /**
