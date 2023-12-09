@@ -11,8 +11,8 @@ class TeachersFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Faculty::query();
-        $this->query->with('user');
-        $this->query->whereIn('type', [Type::Teacher]);
+        $this->query->join('users', 'lms_faculty.user_id', '=', 'users.id');
+        $this->query->whereIn('lms_faculty.type', [Type::Teacher]);
     }
 
     public function search(?string $keyword): self
@@ -21,13 +21,14 @@ class TeachersFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->orWhere('id', 'like', "%{$keyword}%")
-            ->orWhere('mobile', 'like', "%{$keyword}%")
-            ->orWhere('email', 'like', "%{$keyword}%")
-            ->orWhere('display_name', 'like', "%{$keyword}%")
-            ->orWhere('real_name', 'like', "%{$keyword}%")
-            ->orWhere('slug', 'like', "%{$keyword}%")
-            ->orWhere('city', 'like', "%{$keyword}%");
+        $this->query
+            ->where('users.id', 'like', "%{$keyword}%")
+            ->orWhere('users.mobile', 'like', "%{$keyword}%")
+            ->orWhere('users.email', 'like', "%{$keyword}%")
+            ->orWhere('users.display_name', 'like', "%{$keyword}%")
+            ->orWhere('users.real_name', 'like', "%{$keyword}%")
+            ->orWhere('users.slug', 'like', "%{$keyword}%")
+            ->orWhere('users.city', 'like', "%{$keyword}%");
 
         return $this;
     }
