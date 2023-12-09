@@ -9,6 +9,12 @@ use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\Positions;
+use App\Modules\LMS\Faculty\Entities\Faculty;
+use App\Modules\LMS\Faculty\Enums\Level;
+use App\Modules\LMS\Faculty\Enums\Status;
+use App\Modules\LMS\Faculty\Enums\Type;
+use App\Modules\LMS\Product\Entities\Product;
 
 class EmployeeService
 {
@@ -67,7 +73,9 @@ class EmployeeService
         $data = $this->prepareEmployeeData();
         $data['user_id'] = $this->user->id;
 
-        Employee::query()->create($data);
+        $employee = Employee::query()->create($data);
+
+        $this->facultyForTeacherEmployee($employee);
 
         return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
@@ -77,6 +85,8 @@ class EmployeeService
         $data = $this->prepareEmployeeData();
 
         $employee->update($data);
+
+        $this->facultyForTeacherEmployee(Employee::find($employee->id));
 
         return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
@@ -112,6 +122,30 @@ class EmployeeService
             'ends_at' => $this->employeeDTO->getEndsAt(),
             'status' => $this->employeeDTO->getStatus()
         ];
+    }
+
+    private function facultyForTeacherEmployee(Employee $employee): bool
+    {
+        if (
+            $employee->position_id == Positions::Teacher->value
+            || in_array(Positions::Teacher->value, $employee->other_positions)
+        ) {
+
+            Faculty::query()->firstOrCreate(['user_id' => $employee->user_id], [
+                'type' => Type::Teacher,
+                'level' => Level::SENIOR,
+                'status' => Status::Active,
+            ]);
+
+            return true;
+        }
+
+        Faculty::query()
+            ->where('user_id', $employee->user_id)
+            ->where('type', Type::Teacher)
+            ->delete();
+
+        return true;
     }
 
     private function mergeMainPositionAndOtherPositionsRoles(array $mainPositionRoles, array $otherPositionsRoles): array
