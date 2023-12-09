@@ -39,6 +39,18 @@ class Listing extends BaseType
         return compact('type', 'icon', 'color');
     }
 
+    public function makeButtonColumn(string $title, string $icon, string $color, string $url): array
+    {
+        $type = 'button';
+        return compact('type', 'title', 'icon', 'color', 'url');
+    }
+
+    public function makeScoreColumn(string $score): array
+    {
+        $type = 'score';
+        return compact('type', 'score');
+    }
+
     public function paginate(LengthAwarePaginator|Paginator $model, string $url)
     {
         $currentPage = $model->currentPage();

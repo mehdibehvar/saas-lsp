@@ -33,6 +33,11 @@ class PeriodicWidgetMaker
         }
     }
 
+    public function getPeriods(): Collection
+    {
+        return $this->periods;
+    }
+
     public function makeLabels(string $displayFormat): array
     {
         $data = $this->periods;

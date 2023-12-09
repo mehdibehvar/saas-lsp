@@ -7,7 +7,7 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Chart;
 use App\Core\BI\Services\Types\Structure;
 use App\Core\BI\Services\Types\Table;
-use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Support\Collection;
@@ -17,7 +17,7 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
     public function structure(): Structure
     {
         return (new Structure($this))
-            ->make('chart', 'chart', 'فروش دوره‌ها')
+            ->make('chart', 'chart', 'پرفروش‌ترین دوره‌های من')
             ->make('table', 'table', 'لیست');
     }
 
@@ -39,7 +39,7 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
     {
         return (new Chart)
             ->setLabels($this->data->pluck('title')->toArray())
-            ->setDataset('فروش دوره‌ها', 'pie', $this->data->pluck('salePercent')->toArray())
+            ->setDataset('پرفروش‌ترین دوره‌های من', 'pie', $this->data->pluck('salePercent')->toArray())
             ->setColors(ColorEnum::list())
             ->withLabels()
             ->legendPosition('right');
@@ -80,24 +80,33 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
 
     public function getSaleData(array $productIds): Collection
     {
-        return AccountingDocument::selectRaw("id, entity_type, entity_id, SUM(sum_amount) as value")
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_Id', $productIds)
-            ->with('entity:id,title')
-            ->groupBy('entity_id')
-            ->orderBy('entity_id')
+        return AccountingRecord::selectRaw("lms_products.id, lms_products.title, SUM(creditor_amount) as value")
+            ->join('accounting_documents', 'accounting_documents.id', '=', 'accounting_records.document_id')
+            ->join('lms_products', 'lms_products.id', '=', 'accounting_documents.entity_id')
+            ->where('accounting_records.entity_type', 'users')
+            ->where('accounting_records.entity_Id', $this->user->id)
+            ->where('accounting_documents.entity_type', 'lms_products')
+            ->whereIn('accounting_documents.entity_id', $productIds)
+            ->where('account_id', 30)
+            ->groupBy('accounting_documents.entity_id')
+            ->orderBy('accounting_documents.entity_id')
             ->get();
     }
 
     public function getSaleLastMonthData(array $productIds): Collection
     {
-        return AccountingDocument::selectRaw("id, entity_type, entity_id, SUM(sum_amount) as value")
-            ->where('created_at', '>=', now()->subMonth()->startOfDay())
-            ->where('created_at', '<', now()->endOfDay())
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_id', $productIds)
-            ->groupBy('entity_id')
-            ->orderBy('entity_id')
+        return AccountingRecord::selectRaw("lms_products.id, lms_products.title, SUM(creditor_amount) as value")
+            ->join('accounting_documents', 'accounting_documents.id', '=', 'accounting_records.document_id')
+            ->join('lms_products', 'lms_products.id', '=', 'accounting_documents.entity_id')
+            ->where('accounting_records.entity_type', 'users')
+            ->where('accounting_records.entity_Id', $this->user->id)
+            ->where('accounting_documents.entity_type', 'lms_products')
+            ->whereIn('accounting_documents.entity_id', $productIds)
+            ->where('account_id', 30)
+            ->where('accounting_records.created_at', '>=', now()->subMonth()->startOfDay())
+            ->where('accounting_records.created_at', '<', now()->endOfDay())
+            ->groupBy('accounting_documents.entity_id')
+            ->orderBy('accounting_documents.entity_id')
             ->get();
     }
 
@@ -108,15 +117,15 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
         $sumSaleTotal = $saleCollection->sum('value');
         foreach ($saleCollection->sortByDesc('value') as $sale) {
             $saleValue = $sale->value;
-            if (($student = $studentCollection->where('entity_id', $sale->entity_id)->first())) {
+            if (($student = $studentCollection->where('id', $sale->id)->first())) {
                 $studentValue = $student->value;
             }
-            if (($saleLastMonth = $saleLastMonthCollection->where('entity_id', $sale->entity_id)->first())) {
+            if (($saleLastMonth = $saleLastMonthCollection->where('id', $sale->id)->first())) {
                 $sailLastMonthValue = $saleLastMonth->value;
             }
             $data->push([
-                'id' => $sale->entity->id,
-                'title' => $sale->entity->title_short,
+                'id' => $sale->id,
+                'title' => trim(strtok($sale->title, '(')),
                 'student' => $studentValue ?? 0,
                 'sailLastMonth' => $sailLastMonthValue ?? 0,
                 'sale' => $saleValue,

@@ -83,6 +83,11 @@ class TeacherSalesBoxesWidget extends BaseWidget
             ->selectRaw('COUNT(id) as value, entity_id')
             ->where('entity_type', 'lms_products')
             ->whereIn('entity_id', $productIds)
+            ->whereHas('records', fn ($query) => $query
+                ->where('account_id', 30)
+                ->where('entity_type', 'users')
+                ->where('entity_id', $this->user->id)
+            )
             ->groupBy(['entity_id', 'entity_type'])
             ->get();
 

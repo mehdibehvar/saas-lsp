@@ -26,14 +26,12 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
 
     public function structure(): Structure
     {
-        $dashboard = Dashboard::query()->where('slug', 'teacher-sale')->first();
-
         return (new Structure($this))
-            ->make('chart', 'chart', 'فروش کلی')
+            ->make('chart', 'chart', 'درآمد ماهانه دوره‌های من')
             ->addButton(
-                route('dashboard.screen', compact('dashboard')),
+                route('dashboard.screen', ['dashboard' => 'teacher-sale']),
                 ColorEnum::Primary,
-                'جزئیات فروش'
+                'جزئیات درآمد'
             );
     }
 
@@ -56,7 +54,7 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
     {
         return (new Chart)
             ->setLabels($this->labels)
-            ->setDataset('فروش', 'column', $this->sales, ColorEnum::Success)
+            ->setDataset('درآمد', 'column', $this->sales, ColorEnum::Success)
             ->setDataset('دانشجو', 'line', $this->students, ColorEnum::Secondary)
             ->withToolbar();
     }

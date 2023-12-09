@@ -98,6 +98,30 @@ class WidgetTableSeeder extends Seeder
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
         ]);
 
+        Widget::query()->updateOrCreate(['slug' => 'mentor-boxes'], [
+            'title' => 'آمار کلی منتور',
+            'required_modules' => [],
+            'order' => 12,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'mentor-topic-lists'], [
+            'title' => 'لیست تاپیک‌های منتور',
+            'required_modules' => [],
+            'order' => 13,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'mentor-activities-chart'], [
+            'title' => 'فعالیت زمانی منتور',
+            'required_modules' => [],
+            'order' => 14,
+            'is_active' => 1,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/static-banner.jpg')],
+        ]);
+
         Widget::query()->updateOrCreate(['slug' => 'static-banner'], [
             'title' => 'جایگاه بنر اول',
             'required_modules' => ['marketing'],
