@@ -1,13 +1,13 @@
 <template>
-  <div>
-    <ul class="rating-score" :data-rating="roundRate(rate)">
+  <div class="d-flex align-items-center gap-2">
+      <span class="fa-number title text-secondary">{{ totalRate }} / {{ rate }}</span>
+    <ul class="rating-score ltr" :data-rating="roundRate(rate)">
       <li class="rating-score-item"></li>
       <li class="rating-score-item"></li>
       <li class="rating-score-item"></li>
       <li class="rating-score-item"></li>
       <li class="rating-score-item"></li>
     </ul>
-    <span class="fa-number">{{ totalRate }} / {{ rate }}</span>
   </div>
 </template>
 
