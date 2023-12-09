@@ -6,12 +6,12 @@ use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -76,14 +76,22 @@ class AccountingDocument extends Model
         $document->paid_at = $payment->verified_at;
         $document->description1 = $description1;
         $document->description2 = $description2;
-        $document->created_at = $payment->updated_at;
-        $document->updated_at = $payment->updated_at;
+        $document->created_at = $payment->verified_at;
+        $document->updated_at = $payment->verified_at;
         $document->save();
 
         return $document;
     }
 
-    public function newRecord(int $accountId, int $creditorAmount, int $debtorAmount, string $entityType = null, int $entityId = null, ?string $description = null)
+    public function newRecord(
+        int $accountId,
+        int $creditorAmount,
+        int $debtorAmount,
+        ?Carbon $paymentAt = null,
+        ?string $entityType = null,
+        ?int $entityId = null,
+        ?string $description = null,
+    )
     {
         $record = new AccountingRecord();
         $record->document_id = $this->id;
@@ -94,6 +102,8 @@ class AccountingDocument extends Model
         $record->creditor_amount = $creditorAmount;
         $record->debtor_amount = $debtorAmount;
         $record->description = $description;
+        $record->created_at = $paymentAt ?? now();
+        $record->updated_at = $paymentAt ?? now();
         $record->save();
 
         $this->relations['documentOrder'] = isset($this->relations['documentOrder'])

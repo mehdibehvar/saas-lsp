@@ -29,6 +29,7 @@ class RegisterAccountingDocumentForLmsEnrollment
 
     public function issuePayDocument(int|float $amount)
     {
+        $paymentAt = $this->item->cart->successPayment()->verified_at;
         $document = AccountingDocument::new(
             $this->item, $this->user, DocumentType::Sale, $amount,
             "سند پرداخت {$this->item->entity->title}"
@@ -53,17 +54,17 @@ class RegisterAccountingDocumentForLmsEnrollment
         $userMorphClass = $this->user->getMorphClass();
         $document
             // The payment gateway is debited.
-            ->newRecord(6, 0, $amount, $gateway?->getMorphClass(), $gateway?->getKey())
+            ->newRecord(6, 0, $amount, $paymentAt, $gateway?->getMorphClass(), $gateway?->getKey())
             // The user's account is credited.
-            ->newRecord(9, $amount, 0, $userMorphClass, $this->user->getKey());
+            ->newRecord(9, $amount, 0, $paymentAt, $userMorphClass, $this->user->getKey());
 
         $document
             // The user's account is debited.
-            ->newRecord(9, 0, $amount, $userMorphClass, $this->user->getKey())
+            ->newRecord(9, 0, $amount, $paymentAt, $userMorphClass, $this->user->getKey())
             // Real price are credited.
-            ->newRecord(61, $price, 0, $this->item->entity->getMorphClass(), $this->item->entity_id)
+            ->newRecord(61, $price, 0, $paymentAt, $this->item->entity->getMorphClass(), $this->item->entity_id)
             // Tax is credited.
-            ->newRecord(42, $amountVat, 0);
+            ->newRecord(42, $amountVat, 0, $paymentAt);
 
         /* @var LMSProduct $lmsProduct */
         $lmsProduct = $this->item->entity;
@@ -75,9 +76,9 @@ class RegisterAccountingDocumentForLmsEnrollment
                 }
                 $teacherShare = round($price * (intval($teacher['share']) / 100));
                 // Operating costs -> Course production cost -> teacher cost is debited.
-                $document->newRecord(88, 0, $teacherShare, $userMorphClass, $teacher['id']);
+                $document->newRecord(88, 0, $teacherShare, $paymentAt, $userMorphClass, $teacher['id']);
                 // The teacher share is credited.
-                $document->newRecord(30, $teacherShare, 0, $userMorphClass, $teacher['id']);
+                $document->newRecord(30, $teacherShare, 0, $paymentAt, $userMorphClass, $teacher['id']);
             }
         }
     }
