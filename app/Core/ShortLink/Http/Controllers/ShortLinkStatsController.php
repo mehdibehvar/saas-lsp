@@ -18,7 +18,7 @@ class ShortLinkStatsController
     {
         try {
             $stats = $this->shortenerService->getStatistics(
-                $shortLink->zaya_id, new StatisticsParams(now()->subDays(30), now())
+                $shortLink->provider_id, new StatisticsParams(now()->subDays(30), now())
             );
         } catch (ShortenerExceptions $e) {
             abort(Response::HTTP_FORBIDDEN, $e->getMessage());
