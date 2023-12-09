@@ -47,8 +47,8 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
             'reviewsCount' => $this->reviewsCount,
             'user' => $this->user,
             'product' => $this->product,
-            'FeedbackSuccessMessageRedirect' => sprintf("مرسی %s عزیز، در حال انتقال به جلسه بعدی", $this->user->full_name),
-            'FeedbackSuccessMessage' => sprintf("مرسی %s عزیز، دیدگاهت با موفقیت ذخیره شد", $this->user->full_name),
+            'feedbackSuccessMessageRedirect' => sprintf("مرسی %s عزیز، در حال انتقال به جلسه بعدی", $this->user->full_name),
+            'feedbackSuccessMessage' => sprintf("مرسی %s عزیز، دیدگاهت با موفقیت ذخیره شد", $this->user->full_name),
         ];
     }
 
