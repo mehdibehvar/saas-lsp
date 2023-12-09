@@ -21,7 +21,7 @@ class CommunityRichCollector extends RichCollector
     {
         $community = Community::query()
             ->withCount('topics')
-            ->with(['children'])
+            ->with(['children', 'parent.parent'])
             ->where('id', $data['id'])
             ->orWhere('slug', $data['id'])
             ->first();
