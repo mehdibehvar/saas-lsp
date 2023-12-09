@@ -1,4 +1,4 @@
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
@@ -7,7 +7,7 @@ import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
 export default defineConfig({
     plugins: [
         ckeditor5({
-            theme: require.resolve( '@ckeditor/ckeditor5-theme-lark' )
+            theme: require.resolve('@ckeditor/ckeditor5-theme-lark')
         }),
         vue(),
         laravel({
@@ -79,7 +79,6 @@ export default defineConfig({
                 'resources/assets/js/configs/uikit-just-validate.js',
                 'node_modules/apexcharts/dist/apexcharts.js',
                 'resources/assets/js/configs/videojs.js',
-                'resources/assets/js/configs/jalali-pd.js',
                 'resources/assets/js/plugins/datepicker/jquery-1.10.1-min.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
                 'resources/assets/js/plugins/ckeditor/ckeditor.js',
@@ -94,14 +93,14 @@ export default defineConfig({
             ext: '.gz', // Set the extension for compressed files
             algorithm: 'gzip',
             threshold: 307200, // Only compress files larger than 300kb
-            filter:'/\.(js|mjs|json|css|html|png)$/i'
-          }),
+            filter: '/\.(js|mjs|json|css|html|png)$/i'
+        }),
     ],
     resolve: {
         alias: {
             '@': '/resources/views/',
             vue: 'vue/dist/vue.esm-bundler.js',
-            '$':  'jQuery',
+            '$': 'jQuery',
         }
     },
     optimizeDeps: {

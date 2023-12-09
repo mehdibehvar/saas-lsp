@@ -1,9 +1,10 @@
-$(document).ready(function ($) {
+import { player } from "../configs/videojs"
+import {circleCountDown} from "../app/circle-countdown"
+$(function () {
     videoFeedback()
 })
 function videoFeedback(){
 
-    let videoScreen = $('.video-screen')
     let videoScreenVideo = $('.video-screen video')
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
@@ -46,7 +47,7 @@ function videoFeedback(){
         videoScreenCircleCountDown.addClass('finished')
     });
 }
-function videoFeedbackSave(data) {
+export function videoFeedbackSave(data) {
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
     if (typeof videoScreenSideOverlay.data('redirect') !== 'undefined') {

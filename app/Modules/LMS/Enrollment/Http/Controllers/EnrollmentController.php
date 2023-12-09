@@ -25,7 +25,6 @@ use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\UserProductService;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -52,7 +51,8 @@ class EnrollmentController extends Controller
             ])
             ->search($request->get('s'))
             ->product($request->get('product'))
-            ->type($request->get('type'))
+//            ->type($request->get('type'))
+            ->where('entity_type', '=', 'lms_products')
             ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 

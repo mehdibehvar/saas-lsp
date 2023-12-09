@@ -5,7 +5,6 @@ namespace App\Modules\OKB\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\SuperType\Entities\SuperType;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use Illuminate\Http\Request;

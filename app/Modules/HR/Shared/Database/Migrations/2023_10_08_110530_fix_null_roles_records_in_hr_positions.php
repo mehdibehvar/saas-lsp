@@ -3,8 +3,6 @@
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     /**

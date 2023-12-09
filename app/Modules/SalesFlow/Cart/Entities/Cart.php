@@ -6,7 +6,6 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -222,16 +221,14 @@ class Cart extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        $finalItemsPrice = $this->items->sum(function ($item) {
-            return $item->quantity * $item->final_price;
-        });
-
         if (!$this->coupon) {
-            return $finalItemsPrice;
+            return $this->items->sum(function ($item) {
+                return $item->quantity * $item->final_price;
+            });
         }
 
         return CouponUtility::applyOnPrice(
-            $finalItemsPrice,
+            $this->calculateTotalPrice(),
             $this->coupon->type,
             $this->coupon->value
         );

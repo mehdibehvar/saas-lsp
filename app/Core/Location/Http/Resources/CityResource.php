@@ -2,7 +2,6 @@
 
 namespace App\Core\Location\Http\Resources;
 
-use App\Core\Location\Http\Resources\API\V1\ProvinceResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CityResource extends JsonResource
@@ -10,8 +9,8 @@ class CityResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

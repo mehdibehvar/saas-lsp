@@ -3,11 +3,8 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\Platform\Entities\Setting;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
 use App\Modules\LMS\Product\Entities\CareerPathItem;

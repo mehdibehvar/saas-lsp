@@ -2,6 +2,7 @@
 
 namespace App\Modules\OKB\Entities;
 
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Entities\Attachment;

@@ -17,7 +17,9 @@
             <div class="content tab-content active">
                 <div class="row row-fix-m">
                     @foreach($enrollments as $enrollment)
-                        @relativeInclude('partials._enrollment-item-with-thumbnail')
+                        <div class="col-xl-4 col-sm-6">
+                            @include('modules._partials._enrollment-item-with-thumbnail')
+                        </div>
                     @endforeach
                 </div>
 

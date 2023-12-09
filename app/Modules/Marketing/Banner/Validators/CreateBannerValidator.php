@@ -3,7 +3,6 @@
 namespace App\Modules\Marketing\Banner\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use Illuminate\Validation\Rule;
 
 class CreateBannerValidator extends EntityValidator
 {

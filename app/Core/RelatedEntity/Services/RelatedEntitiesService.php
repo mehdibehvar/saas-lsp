@@ -9,7 +9,6 @@ use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 
 class RelatedEntitiesService
 {

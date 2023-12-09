@@ -5,7 +5,6 @@ namespace App\Core\User\Services;
 use App\Core\General\Utilities\DateTime;
 use App\Core\Location\Entities\City;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Hash;
 use League\Csv\Exception;
 use League\Csv\Reader;
 use League\Csv\UnavailableStream;

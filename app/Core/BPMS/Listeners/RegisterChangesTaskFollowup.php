@@ -9,9 +9,12 @@ use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 
 class RegisterChangesTaskFollowup
 {
-    public function handle(TaskUpdated $event)
+    public function handle(TaskUpdated $event): void
     {
         $actor = BusinessEventUtil::getActor($event);
+        if ($event->beforeUpdate->toArray() == $event->task->toArray()) {
+            return;
+        }
         $followupDTO = (new FollowupDTO(FollowupType::TaskChanges))
             ->setCreatorId($actor?->id)
             ->setResult(sprintf("این تسک توسط %s در تاریخ %s بروزرسانی شد.", $actor?->display_name, nice_date(now())))

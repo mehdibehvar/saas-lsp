@@ -16,6 +16,7 @@ class MinimumUserResource extends JsonResource
             'avatar_url' => $this->resource->avatar_url,
             'display_name' => $this->resource->display_name,
             'real_name' => $this->resource->real_name,
+            'full_name' => $this->resource->full_name,
         ];
     }
 }

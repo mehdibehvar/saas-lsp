@@ -2,11 +2,9 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
-use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
-use App\Modules\LMS\Enrollment\Jobs\UpdateChapterProgressPercentJob;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;

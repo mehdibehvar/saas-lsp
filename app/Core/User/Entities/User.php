@@ -33,7 +33,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
@@ -271,13 +270,15 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         ]);
     }
 
-    public function hasPosition($positionName): bool
+    public function hasPosition(array|string $positionName): bool
     {
         if (is_array($positionName)) {
-            return $this->position && in_array($this->position->name_en, $positionName);
+            $positionIds = Position::query()->whereIn('name_en', $positionName)->pluck('id')->toArray();
+            return !is_null(Employee::findByUserAndPosition($this->id, $positionIds));
         }
 
-        return $this->position && $this->position->name_en == $positionName;
+        $positionId = Position::query()->where('name_en', $positionName)->first()->id;
+        return !is_null(Employee::findByUserAndPosition($this->id, [$positionId]));
     }
 
     public function updateDescription($description)

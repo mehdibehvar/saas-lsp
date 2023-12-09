@@ -3,7 +3,6 @@
 namespace App\Core\ShortLink\Services\LinkShortener\DTOs;
 
 use App\Exceptions\LSPInvalidData;
-use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Support\Arrayable;
 
 class DomainParams implements Arrayable

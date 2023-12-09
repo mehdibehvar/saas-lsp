@@ -8,7 +8,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
@@ -20,18 +19,7 @@ use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
-use App\Modules\CMS\DTOs\CreatePostDTO;
-use App\Modules\CMS\DTOs\UpdatePostDTO;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
-use App\Modules\CMS\Enums\PostType;
-use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Validators\CreatePostValidator;
-use App\Modules\CMS\Validators\UpdatePostValidator;
-use App\Modules\CMS\Validators\PartialUpdatePostValidator;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class HookController extends Controller

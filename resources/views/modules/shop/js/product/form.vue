@@ -406,7 +406,12 @@ export default {
             formData.append("api_key", this.$props.storageApiKey);
             axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
-                    delete headers.common['X-Requested-With'];
+                    if (headers.common != undefined) {
+                        delete headers.common['X-Requested-With'];
+                    } else {
+                        delete headers['X-Requested-With']
+                    }
+
                     return data;
                 },
                 headers: {

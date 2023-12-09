@@ -3,6 +3,7 @@
 namespace App\Core\Comment\Http\Resources;
 
 use App\Core\User\Utilities\AvatarUtility;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Vite;
 
@@ -11,7 +12,7 @@ class CommentResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request
+     * @param Request $request
      * @return array
      */
     public function toArray($request)

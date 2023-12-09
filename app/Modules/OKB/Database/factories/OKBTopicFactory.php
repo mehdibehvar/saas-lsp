@@ -2,8 +2,6 @@
 
 namespace App\Modules\OKB\Database\factories;
 
-use App\Core\SuperType\Entities\SuperType;
-use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

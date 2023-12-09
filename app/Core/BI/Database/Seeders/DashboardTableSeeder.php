@@ -11,6 +11,12 @@ class DashboardTableSeeder extends Seeder
 {
     public function run()
     {
+        $mm = Dashboard::query()->where('slug', '=', 'mm')->first();
+        if ($mm) {
+            $mm->widgets()->detach();
+            $mm->delete();
+        }
+
         $this->userDashboard();
         $this->managementDashboard();
         $this->teacherDashboard();
@@ -46,7 +52,7 @@ class DashboardTableSeeder extends Seeder
             'name_en' => 'management dashboard',
             'order' => 1,
             'is_active' => 1,
-            'allowed_roles' => ['manager', 'marketing_manager'],
+            'allowed_roles' => ['manager', 'marketing_manager', 'platform_owner'],
             'allowed_users' => [],
         ]);
 
@@ -68,7 +74,7 @@ class DashboardTableSeeder extends Seeder
             'name_en' => 'teacher dashboard',
             'order' => 1,
             'is_active' => 1,
-            'allowed_roles' => ['teacher'],
+            'allowed_roles' => ['teacher', 'platform_owner'],
             'allowed_users' => [],
         ]);
 
@@ -93,7 +99,7 @@ class DashboardTableSeeder extends Seeder
             'order' => 1,
             'is_active' => 1,
             'show_in_menu' => 0,
-            'allowed_roles' => ['teacher'],
+            'allowed_roles' => ['teacher', 'platform_owner'],
             'allowed_users' => [],
         ]);
 

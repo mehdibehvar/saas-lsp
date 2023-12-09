@@ -3,8 +3,6 @@
 namespace App\Core\User\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\User\Facades\UserService;
-use Illuminate\Support\Facades\Hash;
 
 class UpdatePasswordValidator extends EntityValidator
 {

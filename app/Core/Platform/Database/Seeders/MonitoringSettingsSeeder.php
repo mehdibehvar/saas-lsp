@@ -4,11 +4,9 @@ namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 
 class MonitoringSettingsSeeder extends Seeder
 {

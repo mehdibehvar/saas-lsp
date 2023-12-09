@@ -5,7 +5,6 @@ namespace App\Modules\Marketing\Banner\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
 

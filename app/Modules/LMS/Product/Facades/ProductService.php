@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Facades;
 
-use App\Modules\LMS\Product\Services\ProductRichCollector;
 use Illuminate\Support\Facades\Facade;
 
 /**

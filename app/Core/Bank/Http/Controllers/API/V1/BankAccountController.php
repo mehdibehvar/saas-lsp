@@ -9,7 +9,6 @@ use App\Core\Bank\Validators\API\V1\UpdateBankAccountValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class BankAccountController extends Controller
 {

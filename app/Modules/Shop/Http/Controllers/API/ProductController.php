@@ -2,19 +2,16 @@
 
 namespace App\Modules\Shop\Http\Controllers\API;
 
-use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
 use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Entities\Term;
-use App\Core\Term\Http\Resources\API\V1\TermResource;
 use App\Http\Controllers\Controller;
 use App\Modules\Shop\Entities\Variant;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Http\Resources\Api\V1\FilterResource;
 use App\Modules\Shop\Http\Resources\Api\V1\ProductResource;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller

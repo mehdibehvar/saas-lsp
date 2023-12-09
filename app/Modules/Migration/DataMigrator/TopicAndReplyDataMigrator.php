@@ -4,12 +4,10 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -93,7 +91,7 @@ class TopicAndReplyDataMigrator extends Command
             'deleted_by' => $topic->deleted_by,
             'deleted_at' => $topic->deleted_at,
             'created_at' => $topic->opened_at,
-            'updated_at' => $topic->updated_at,
+            'updated_at' => $topic->updated_at ?? $topic->opened_at ?? now(),
         ];
     }
 

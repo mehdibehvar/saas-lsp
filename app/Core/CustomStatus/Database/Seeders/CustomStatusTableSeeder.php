@@ -5,8 +5,6 @@ namespace App\Core\CustomStatus\Database\Seeders;
 use App\Core\CustomStatus\Entities\CustomStatus;
 use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use App\Core\CustomStatus\Enums\CustomStatusPosition;
-use App\Core\Term\Entities\Term;
-use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Seeder;
 
 class CustomStatusTableSeeder extends Seeder

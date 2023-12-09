@@ -116,7 +116,12 @@ export default {
                     };
                     const res = await axios.post(storage_action_url(), formData, {
                         transformRequest: (data, headers) => {
-                            delete headers.common['X-Requested-With'];
+                            if (headers.common != undefined) {
+                                delete headers.common['X-Requested-With'];
+                            } else {
+                                delete headers['X-Requested-With']
+                            }
+
                             return data;
                         },
                         headers: {

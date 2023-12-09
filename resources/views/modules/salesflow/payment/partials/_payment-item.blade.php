@@ -4,10 +4,10 @@
             <x-user-info :user="$payment->cart->user"></x-user-info>
         </div>
         <div class="list-col sm fs-14">{{ $payment->gateway->name_fa ?? '_' }}</div>
-        <div class="list-col sm fs-14">{{ $payment->ref_id ?? '_' }}</div>
-        <div class="list-col sm fs-13">{{ number_format($payment->amount) }} تومان</div>
+        <div class="list-col sm fs-14 fa-number">{{ $payment->ref_id ?? '_' }}</div>
+        <div class="list-col sm fs-13 fa-number">{{ number_format($payment->amount) }} تومان</div>
         <div class="list-col sm fs-13 {{ $payment->status->toClass() }}">{{ $payment->status->toPersian() }}</div>
-        <div class="list-col sm fs-14">{{ $payment->ip }}</div>
+        <div class="list-col sm fs-14 fa-number">{{ $payment->ip }}</div>
         <div class="d-flex align-items-center">
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         </div>
@@ -20,7 +20,7 @@
                     شده
                     است.
                 </div>
-            @else
+            @elseif($payment->amount > 0 && $payment->status->isPaid())
                 <div class="alert bg-warning mt-3 d-flex">
                     <span>سندی برای این پرداخت ثبت نشده است.</span>
                     <form action="{{ route('accounting.document.manualRegistration', $payment->id) }}"

@@ -7,8 +7,8 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Services\EnrollmentRichCollector;
 use App\Modules\LMS\Product\Entities\Product;
@@ -140,8 +140,13 @@ class EnrollmentController extends Controller
             ->where('user_id', UserService::userId())
             ->firstOrFail();
 
+        $type = EnrollmentLogType::Completed;
+        if ($enrollment->progress_percent === 100) {
+            $type = EnrollmentLogType::Visited;
+        }
+
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->resumeCourse($enrollment, UserService::user());
+        $course = $chapterService->resumeCourse($enrollment, UserService::user(), $type);
 
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }

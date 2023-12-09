@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Enums\ProductItemType;

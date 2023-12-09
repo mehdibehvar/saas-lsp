@@ -81,7 +81,7 @@ class LinkShortener
     public function update(ShortLink $shortLink, LinkData $linkData): ShortLink
     {
         $linkData = $this->setUtmCampaignParam($linkData);
-        $responseData = $this->manager->update($shortLink->zaya_id, $linkData);
+        $responseData = $this->manager->update($shortLink->provider_id, $linkData);
         $shortLink = $this->prepareShortLink($shortLink, $linkData, $responseData);
         $shortLink->save();
 
@@ -119,7 +119,7 @@ class LinkShortener
         if (is_int($shortLink)) {
             $shortLink = $this->getShortLink($shortLink);
         }
-        $this->manager->delete($shortLink->zaya_id);
+        $this->manager->delete($shortLink->provider_id);
 
         return $shortLink->delete();
     }
@@ -130,7 +130,7 @@ class LinkShortener
         $shortLink->entity_type = $linkData->entityType;
         $shortLink->entity_id = $linkData->entityId;
         $shortLink->source = $linkData->source?->value;
-        $shortLink->zaya_id = $responseData['id'];
+        $shortLink->provider_id = $responseData['id'];
         $shortLink->slug = $responseData['alias'];
         $shortLink->url = $responseData['url'];
         $shortLink->short_url = $responseData['short_url'];

@@ -2,10 +2,7 @@
 
 namespace App\Core\Notification\Channels;
 
-use App\Core\Notification\Exceptions\SmsChannelExceptions;
-use Exception;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Http;
 
 /* TODO: Implement sms service to be able to use different providers
  * Use strategy design pattern

@@ -2,9 +2,7 @@
 
 namespace App\Core\Calendar\Providers;
 
-use App\Core\Calendar\Providers\RouteServiceProvider;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class CalendarServiceProvider extends ServiceProvider
 {

@@ -2,7 +2,6 @@
 
 namespace App\Core\Platform\Quickbar\Database\Seeders;
 
-use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use Illuminate\Database\Seeder;
 

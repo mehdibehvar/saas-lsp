@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\Term\Entities\Term;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;

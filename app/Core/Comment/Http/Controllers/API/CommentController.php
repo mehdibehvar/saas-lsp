@@ -9,11 +9,9 @@ use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class CommentController extends Controller
 {

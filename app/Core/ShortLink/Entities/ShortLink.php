@@ -4,7 +4,6 @@ namespace App\Core\ShortLink\Entities;
 
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\User\Entities\User;
-use App\Core\ShortLink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +12,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
- * @property int $zaya_id
+ * @property int $provider_id
  * @property string $slug
  * @property string $url
  * @property string $short_url
@@ -21,8 +20,6 @@ use Illuminate\Support\Carbon;
  * @property string $entity_type
  * @property int $entity_id
  * @property int $created_by
- * TODO: Update clicks
- * @property int $clicks
  * @property ShortLinkSource $source
  *
  * @property Carbon $created_at

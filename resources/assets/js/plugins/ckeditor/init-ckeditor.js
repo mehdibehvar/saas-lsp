@@ -32,6 +32,8 @@ import WordCount from '@ckeditor/ckeditor5-word-count/src/wordcount';
 import VideoUploader from "ckeditor5-video-uploader/src/videouploader";
 import VideoUploaderProgress from "ckeditor5-video-uploader/src/ui/progressbar/videouploaderprogress";
 
+import "./content-styles.css";
+
 class Editor extends ClassicEditor {}
 
 // Plugins to include in the build.

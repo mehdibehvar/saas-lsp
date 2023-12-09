@@ -5,7 +5,6 @@ namespace App\Modules\CMS\Entities;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Enums\CommentStatus;
-use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
@@ -13,7 +12,6 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
-use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
@@ -225,10 +223,7 @@ class Post extends Model
                     $query->where('id', '=', $searchKey);
                 })
                 ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('note', 'LIKE', "%$searchKey%")
-                ->orWhere('content', 'LIKE', "%$searchKey%")
-                ->orWhere('meta', 'LIKE', "%$searchKey%");
+                ->orWhere('slug', 'LIKE', "%$searchKey%");
         });
     }
 }

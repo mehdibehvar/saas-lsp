@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
-use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
+use RuntimeException;
 
 /**
  * @property-read int $id
@@ -52,7 +52,7 @@ class CartItem extends Model
             ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->id)
             ->when($variant,
-                fn ($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
+                fn($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
             )
             ->first();
         if ($item) {
@@ -108,38 +108,32 @@ class CartItem extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        if (! $this->coupon) {
-            return $this->price;
-        }
-
-        return CouponUtility::applyOnPrice(
-            $this->price,
-            $this->coupon->type,
-            $this->coupon->value
-        );
-    }
-
-    public function amountPaidForThisItem()
-    {
-        // When have special coupon for this item.
         if ($this->coupon) {
-            return $this->final_price;
+            return CouponUtility::applyOnPrice(
+                $this->price,
+                $this->coupon->type,
+                $this->coupon->value
+            );
         }
 
         $cart = $this->cart;
+        if (!$cart) {
+            throw new RuntimeException("The cart item with id '$this->id' is not connected to any cart!");
+        }
         $cartCoupon = $cart->coupon;
-        if (! $cartCoupon) {
-            return $this->final_price;
+        if (!$cartCoupon) {
+            return $this->price;
         }
 
         // When have coupon for cart.
         if ($cartCoupon->type->isPercent()) {
             // When coupon type is percent.
-            return max(floor($this->final_price - (($this->final_price * $cartCoupon->value) / 100)), 0);
+            return max(floor($this->price - (($this->price * $cartCoupon->value) / 100)), 0);
         }
 
         // When coupon type is amount.
         $percent = ($cart->coupon->value * 100) / $cart->total_price;
-        return max(floor($this->final_price - (($this->final_price * $percent) / 100)), 0);
+
+        return max(floor($this->price - (($this->price * $percent) / 100)), 0);
     }
 }

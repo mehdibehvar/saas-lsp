@@ -6,6 +6,7 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Product\Entities\Product;
 
 class TeacherSalesBoxesWidget extends BaseWidget
@@ -22,11 +23,11 @@ class TeacherSalesBoxesWidget extends BaseWidget
 
         [$accountDocumentCount, $accountProductCount] = $this->getAccountDocumentCount($productIds);
 
-        $saleTotal = $this->getSaleTotal($productIds);
+        $saleTotal = $this->getSaleTotal();
 
         return (new Card())
             ->addCard(
-                "$accountDocumentCount سند فروش",
+                "$accountDocumentCount سند درآمد",
                 [
                     "برای $accountProductCount دوره"
                 ],
@@ -34,7 +35,7 @@ class TeacherSalesBoxesWidget extends BaseWidget
                 'si-dollar-circle-r'
             )
             ->addCard(
-                nice_price($saleTotal)." فروش",
+                nice_price($saleTotal, summary: true)." درآمد کل",
                 [
                     '- تومان پرداخت شده'
                 ],
@@ -88,11 +89,12 @@ class TeacherSalesBoxesWidget extends BaseWidget
         return [$accountDocument->pluck('value')->sum(), $accountDocument->count()];
     }
 
-    private function getSaleTotal(array $productIds): int
+    private function getSaleTotal(): int
     {
-        return AccountingDocument::query()
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_id', $productIds)
-            ->sum('sum_amount');
+        return AccountingRecord::query()
+            ->where('entity_type', 'users')
+            ->where('entity_id', $this->user->id)
+            ->where('account_id', 30)
+            ->sum('creditor_amount');
     }
 }

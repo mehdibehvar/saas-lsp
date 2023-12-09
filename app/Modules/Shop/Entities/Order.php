@@ -2,25 +2,14 @@
 
 namespace App\Modules\Shop\Entities;
 
-use App\Core\Attribute\Entities\Attribute;
 use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use App\Core\CustomStatus\Enums\CustomStatusPosition;
-use App\Core\GalleryImage\Entities\GalleryImage;
-use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use App\Modules\Organization\Entities\Organization;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Shop\Enums\OrderShipmentMethod;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Str;
 
 class Order extends Model
 {

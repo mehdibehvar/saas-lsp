@@ -31,7 +31,6 @@ use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use ReflectionClass;
 
 class ProductRichCollector extends RichCollector
 {
@@ -323,7 +322,7 @@ class ProductRichCollector extends RichCollector
         }
 
         if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
-            $this->data['demo_videos'] = array_filter($product->meta['demo_video_urls'], 'is_valid_url');
+            $this->data['demo_videos'] = array_values(array_filter($product->meta['demo_video_urls'], 'is_valid_url'));
             return;
         }
 

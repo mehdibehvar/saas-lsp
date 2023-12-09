@@ -41,7 +41,7 @@ class DispatchAbandonedTasks extends Command
 
         $total = $baseQuery->count();
         if ($total == 0) {
-            $this->info('There is no abandoned task.');
+            $this->warn('There is no abandoned task.');
             return;
         }
 

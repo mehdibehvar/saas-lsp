@@ -11,6 +11,22 @@ $primary-colors: (
 //    --primary-color: 213, 86%;
 //    --primary:  	hsl(var(--primary-color), calc(50% + (50% * .15)));
 //}
+$true-colors: (
+        "pink": #ED5AB3,
+        "green": #00DFA2,
+        "purple": #7B66FF,
+        "blue": #0079FF,
+        "orange": #FFC436,
+        "red": #EB455F,
+        "peach": #FF6969,
+        "yellow": #FFCD4B,
+        "teal": #176B87,
+        "mint": #64CCC5,
+        "navy": #0C356A,
+        "gray": #7B8FA1,
+        "brown": #B99470,
+        "sage": #A9B388,
+) !default;
 
 $light-colors: (
     "primary": var(--primary-15),
@@ -36,6 +52,9 @@ $color_levels: 1, 2, 3, 5, 7, 10, 13, 15, 20, 30, 40, 50, 60, 70, 85, 90;
                 --#{$name}-#{$level}: #{mix($code, white, percentage($level*.01))};
             }
         }
+    }
+    @each $name, $code in $true-colors {
+        --#{$name}: #{$code};
     }
     --primary-dark: #0073aa;
 }

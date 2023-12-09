@@ -2,7 +2,6 @@
 
 namespace App\Core\Attachment\Entities;
 
-use App\Core\General\Services\Kavimo\KavimoService;
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;

@@ -2,10 +2,7 @@
 
 namespace App\Core\User\DTOs;
 
-use App\Core\User\Entities\User;
 use App\Core\User\Enums\ResumeStatus;
-use App\Core\User\Enums\ResumeType;
-use App\Modules\HR\Shared\Enums\Positions;
 
 class ResumeDTO
 {

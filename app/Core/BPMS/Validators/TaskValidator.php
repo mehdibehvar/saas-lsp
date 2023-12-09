@@ -41,7 +41,13 @@ class TaskValidator extends EntityValidator
         /* @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
-        return $workflow->errorMessagesVariablesValidation('variable_values.');
+        return array_merge(
+            $workflow->errorMessagesVariablesValidation('variable_values.'),
+            [
+                'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
+                'entity_id.required' => 'انتخاب محصول الزامی می باشد.',
+            ]
+        );
     }
 
     public function hasCustomError(): bool
