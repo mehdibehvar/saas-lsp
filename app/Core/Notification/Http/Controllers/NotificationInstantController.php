@@ -7,7 +7,6 @@ use App\Core\Notification\Jobs\InstantNotificationJob;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notification\Validators\NotificationInstantValidator;
-use App\Core\Notification\Validators\NotificationMessageValidator;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;

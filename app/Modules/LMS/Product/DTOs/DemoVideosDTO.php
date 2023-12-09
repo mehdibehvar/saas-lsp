@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\DTOs;
 
 use App\Core\General\Contracts\RichCollectorDTOs;
-use Illuminate\Http\Request;
 
 class DemoVideosDTO implements RichCollectorDTOs
 {

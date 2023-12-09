@@ -9,7 +9,7 @@ use function fake;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Modules\User\Models\User>
+ * @extends Factory<User>
  */
 class ConversationFactory extends Factory
 {

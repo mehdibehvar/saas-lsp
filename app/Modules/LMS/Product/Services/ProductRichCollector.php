@@ -31,7 +31,6 @@ use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use ReflectionClass;
 
 class ProductRichCollector extends RichCollector
 {

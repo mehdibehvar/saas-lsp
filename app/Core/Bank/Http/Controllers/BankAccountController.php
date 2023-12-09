@@ -6,16 +6,11 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\Bank\Enums\BankAccountIban;
 use App\Core\Bank\Enums\BankAccountStatus;
 use App\Core\Bank\Http\Filters\BankAccountFilter;
-use App\Core\Bank\Http\Resources\API\V1\BankAccountResource;
-use App\Core\Bank\Validators\API\V1\CreateBankAccountValidator;
-use App\Core\Bank\Validators\API\V1\UpdateBankAccountValidator;
 use App\Core\Bank\Validators\CreateOrUpdateBankAccountValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Location\Validators\CreateOrUpdateAddressValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class BankAccountController extends Controller
 {

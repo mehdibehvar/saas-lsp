@@ -3,7 +3,6 @@
 namespace App\Core\BI\Providers;
 
 use App\Core\BI\View\DashboardSelector;
-use App\Core\BI\View\WidgetManager;
 use App\Core\BI\View\Widgets\BusinessInsight;
 use App\Core\BI\View\Widgets\CollectiveSales;
 use App\Core\BI\View\Widgets\CrmStats;

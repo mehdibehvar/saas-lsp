@@ -4,6 +4,7 @@ namespace App\Modules\Shop\Http\Resources\Api\V1;
 
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class VariantResource extends JsonResource
@@ -11,8 +12,8 @@ class VariantResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

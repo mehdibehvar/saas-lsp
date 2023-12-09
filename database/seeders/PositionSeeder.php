@@ -7,7 +7,6 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Artisan;
 
 class PositionSeeder extends Seeder
 {

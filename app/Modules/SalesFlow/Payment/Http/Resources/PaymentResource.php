@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Payment\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Http\Request;
 
 class PaymentResource extends JsonResource
 {

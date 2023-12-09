@@ -3,7 +3,6 @@
 namespace App\Core\ShortLink\DTOs;
 
 use App\Exceptions\LSPInvalidData;
-use http\Exception\InvalidArgumentException;
 
 class ShortLinkDomain
 {

@@ -4,7 +4,6 @@ namespace App\Core\Notification\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notification\Enums\NotificationChannels;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Validation\Rule;
 
 class NotificationInstantValidator extends EntityValidator

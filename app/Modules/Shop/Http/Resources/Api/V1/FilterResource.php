@@ -3,10 +3,7 @@
 namespace App\Modules\Shop\Http\Resources\Api\V1;
 
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
-use App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute;
-use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
 use App\Core\Term\Http\Resources\API\V1\TermResource;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,8 +12,8 @@ class FilterResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

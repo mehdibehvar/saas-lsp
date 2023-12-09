@@ -5,7 +5,6 @@ namespace App\Core\User\Entities\Casts;
 use App\Exceptions\LSPInvalidData;
 use App\Core\Persona\Entities\UserQuestion;
 use App\Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
-use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 final class UserAnswers implements CastsAttributes

@@ -3,16 +3,6 @@
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use App\Core\CustomStatus\Enums\CustomStatusPosition;
-use App\Core\CustomStatus\Http\Filters\CustomStatusFilter;
-use App\Core\CustomStatus\Validators\CreateOrUpdateCustomStatusValidator;
-use App\Core\Platform\Icon\Entities\Icon;
-use App\Core\SuperType\Entities\SuperType;
-use App\Core\SuperType\Http\Filters\SuperTypeFilter;
-use App\Core\SuperType\Validator\SuperTypeValidator;
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;

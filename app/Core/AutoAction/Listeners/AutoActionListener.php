@@ -5,7 +5,6 @@ namespace App\Core\AutoAction\Listeners;
 use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class AutoActionListener

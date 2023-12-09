@@ -3,7 +3,6 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;

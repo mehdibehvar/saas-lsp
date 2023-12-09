@@ -3,8 +3,6 @@
 namespace App\Core\Comment\Events;
 
 use App\Core\Comment\Enums\CommentStatus;
-use App\Core\Term\Enums\TermType;
-use App\Core\User\Facades\UserService;
 
 trait CommentCustomVariables
 {

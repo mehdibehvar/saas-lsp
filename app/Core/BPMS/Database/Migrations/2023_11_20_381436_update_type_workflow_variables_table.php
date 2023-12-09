@@ -2,8 +2,6 @@
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\FollowupType;
-use App\Core\BPMS\Enums\WorkflowVariablesType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 

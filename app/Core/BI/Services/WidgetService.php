@@ -8,7 +8,6 @@ use App\Core\BI\Services\Types\BaseType;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;

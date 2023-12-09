@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Faculty\Database\Factories;
 
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;

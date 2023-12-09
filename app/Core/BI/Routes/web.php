@@ -1,7 +1,6 @@
 <?php
 
 use App\Core\BI\Entities\Dashboard;
-use App\Core\BI\Entities\Widget;
 use App\Core\BI\Http\Controllers\DashboardController;
 use App\Core\BI\Http\Controllers\DashboardManagerController;
 use Illuminate\Support\Facades\Route;

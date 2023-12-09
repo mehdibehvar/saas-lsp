@@ -3,17 +3,8 @@
 namespace App\Modules\LMS\Enrollment\Listeners;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
-use App\Modules\SalesFlow\Cart\Events\CartCreated;
-use App\Modules\SalesFlow\Cart\Events\CartPaid;
-use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+
 
 class HandleCartAfterEnrollmentRegistration
 {

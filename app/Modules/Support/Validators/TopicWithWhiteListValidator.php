@@ -3,7 +3,6 @@
 namespace App\Modules\Support\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\General\Utilities\Json;
 
 class TopicWithWhiteListValidator extends EntityValidator
 {

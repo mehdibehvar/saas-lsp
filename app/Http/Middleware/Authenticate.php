@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use App\Core\Authentication\Http\Controllers\AuthController;
-use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;

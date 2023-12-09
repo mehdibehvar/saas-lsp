@@ -5,7 +5,6 @@ namespace App\Modules\Organization\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Entities\User;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Organization\Http\Filters\OrganizationFilter;

@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Shared\Transformers\Product\API;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductItemsResource extends JsonResource
@@ -9,7 +10,7 @@ class ProductItemsResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request
+     * @param Request $request
      * @return array
      */
     public function toArray($request)

@@ -2,7 +2,6 @@
 
 namespace App\Modules\Survey\Http\Controllers\Admin;
 
-use App\Core\Access\Facades\AccessService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\HR\Shared\Entities\Position;

@@ -3,7 +3,6 @@
 namespace App\Modules\CMS\Tests\Unit;
 use Tests\TestCase;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Enums\PostSignal;
 use Illuminate\Foundation\Testing\WithFaker;
 
 class PostTest extends TestCase

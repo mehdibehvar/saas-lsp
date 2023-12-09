@@ -4,9 +4,7 @@ namespace App\Modules\Marketing\PromotionPosition\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
-use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 

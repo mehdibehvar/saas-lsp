@@ -2,14 +2,8 @@
 
 namespace App\Core\Platform\Database\Seeders;
 
-use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
-use App\Core\Platform\Enums\PlatformType;
-use App\Core\Platform\Enums\SettingType;
-use Faker\Factory;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Artisan;
 
 class SettingsTableSeeder extends Seeder
 {

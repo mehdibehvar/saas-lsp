@@ -19,7 +19,6 @@ use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Survey\Entities\SurveyItem;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Log;
 
 class CouponPolicy extends Policy
 {

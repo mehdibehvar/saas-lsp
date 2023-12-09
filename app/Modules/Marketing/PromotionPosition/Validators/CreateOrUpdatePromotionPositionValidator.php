@@ -2,10 +2,6 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Validators;
 
-use App\Core\Bank\Enums\BankAccountIban;
-use App\Core\Bank\Enums\BankAccountStatus;
-use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Core\General\Contracts\EntityValidator;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionContainer;

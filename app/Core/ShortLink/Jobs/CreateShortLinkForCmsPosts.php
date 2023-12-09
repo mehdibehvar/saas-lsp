@@ -4,7 +4,6 @@ namespace App\Core\ShortLink\Jobs;
 
 use App\Core\General\Utilities\UrlParser;
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
