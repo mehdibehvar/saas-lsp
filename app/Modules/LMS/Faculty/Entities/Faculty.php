@@ -14,10 +14,11 @@ use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Faculty extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public $table = 'lms_faculty';
 
