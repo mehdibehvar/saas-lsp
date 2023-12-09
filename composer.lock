@@ -2951,32 +2951,32 @@
         },
         {
             "name": "laravel/socialite",
-            "version": "v5.11.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/socialite.git",
-                "reference": "4f6a8af6f3f7c18da03d19842dd0514315501c10"
+                "reference": "f376b6eda9084899e37ac08bafd64a95edf9c6c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/socialite/zipball/4f6a8af6f3f7c18da03d19842dd0514315501c10",
-                "reference": "4f6a8af6f3f7c18da03d19842dd0514315501c10",
+                "url": "https://api.github.com/repos/laravel/socialite/zipball/f376b6eda9084899e37ac08bafd64a95edf9c6c0",
+                "reference": "f376b6eda9084899e37ac08bafd64a95edf9c6c0",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/guzzle": "^6.0|^7.0",
-                "illuminate/contracts": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
-                "illuminate/http": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
-                "illuminate/support": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
+                "illuminate/contracts": "^6.0|^7.0|^8.0|^9.0|^10.0",
+                "illuminate/http": "^6.0|^7.0|^8.0|^9.0|^10.0",
+                "illuminate/support": "^6.0|^7.0|^8.0|^9.0|^10.0",
                 "league/oauth1-client": "^1.10.1",
                 "php": "^7.2|^8.0"
             },
             "require-dev": {
                 "mockery/mockery": "^1.0",
-                "orchestra/testbench": "^4.0|^5.0|^6.0|^7.0|^8.0|^9.0",
+                "orchestra/testbench": "^4.0|^5.0|^6.0|^7.0|^8.0",
                 "phpstan/phpstan": "^1.10",
-                "phpunit/phpunit": "^8.0|^9.3|^10.4"
+                "phpunit/phpunit": "^8.0|^9.3"
             },
             "type": "library",
             "extra": {
@@ -3017,7 +3017,7 @@
                 "issues": "https://github.com/laravel/socialite/issues",
                 "source": "https://github.com/laravel/socialite"
             },
-            "time": "2023-12-02T18:22:36+00:00"
+            "time": "2023-10-30T22:09:58+00:00"
         },
         {
             "name": "laravel/telescope",
@@ -3438,16 +3438,16 @@
         },
         {
             "name": "league/flysystem",
-            "version": "3.23.0",
+            "version": "3.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/flysystem.git",
-                "reference": "d4ad81e2b67396e33dc9d7e54ec74ccf73151dcc"
+                "reference": "d18526ee587f265f091f47bb83f1d9a001ef6f36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/d4ad81e2b67396e33dc9d7e54ec74ccf73151dcc",
-                "reference": "d4ad81e2b67396e33dc9d7e54ec74ccf73151dcc",
+                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/d18526ee587f265f091f47bb83f1d9a001ef6f36",
+                "reference": "d18526ee587f265f091f47bb83f1d9a001ef6f36",
                 "shasum": ""
             },
             "require": {
@@ -3512,7 +3512,7 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/flysystem/issues",
-                "source": "https://github.com/thephpleague/flysystem/tree/3.23.0"
+                "source": "https://github.com/thephpleague/flysystem/tree/3.22.0"
             },
             "funding": [
                 {
@@ -3524,20 +3524,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-04T10:16:17+00:00"
+            "time": "2023-12-03T18:35:53+00:00"
         },
         {
             "name": "league/flysystem-local",
-            "version": "3.23.0",
+            "version": "3.22.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/flysystem-local.git",
-                "reference": "5cf046ba5f059460e86a997c504dd781a39a109b"
+                "reference": "42dfb4eaafc4accd248180f0dd66f17073b40c4c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem-local/zipball/5cf046ba5f059460e86a997c504dd781a39a109b",
-                "reference": "5cf046ba5f059460e86a997c504dd781a39a109b",
+                "url": "https://api.github.com/repos/thephpleague/flysystem-local/zipball/42dfb4eaafc4accd248180f0dd66f17073b40c4c",
+                "reference": "42dfb4eaafc4accd248180f0dd66f17073b40c4c",
                 "shasum": ""
             },
             "require": {
@@ -3572,7 +3572,7 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/flysystem-local/issues",
-                "source": "https://github.com/thephpleague/flysystem-local/tree/3.23.0"
+                "source": "https://github.com/thephpleague/flysystem-local/tree/3.22.0"
             },
             "funding": [
                 {
@@ -3584,7 +3584,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-04T10:14:46+00:00"
+            "time": "2023-11-18T20:52:53+00:00"
         },
         {
             "name": "league/mime-type-detection",
@@ -5956,22 +5956,22 @@
         },
         {
             "name": "sentry/sdk",
-            "version": "3.6.0",
+            "version": "3.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/getsentry/sentry-php-sdk.git",
-                "reference": "24c235ff2027401cbea099bf88689e1a1f197c7a"
+                "reference": "cd91b752f07c4bab9fb3b173f81af68a78a78d6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/getsentry/sentry-php-sdk/zipball/24c235ff2027401cbea099bf88689e1a1f197c7a",
-                "reference": "24c235ff2027401cbea099bf88689e1a1f197c7a",
+                "url": "https://api.github.com/repos/getsentry/sentry-php-sdk/zipball/cd91b752f07c4bab9fb3b173f81af68a78a78d6d",
+                "reference": "cd91b752f07c4bab9fb3b173f81af68a78a78d6d",
                 "shasum": ""
             },
             "require": {
                 "http-interop/http-factory-guzzle": "^1.0",
-                "sentry/sentry": "^3.22",
-                "symfony/http-client": "^4.3|^5.0|^6.0|^7.0"
+                "sentry/sentry": "^3.19",
+                "symfony/http-client": "^4.3|^5.0|^6.0"
             },
             "type": "metapackage",
             "notification-url": "https://packagist.org/downloads/",
@@ -5997,7 +5997,7 @@
             ],
             "support": {
                 "issues": "https://github.com/getsentry/sentry-php-sdk/issues",
-                "source": "https://github.com/getsentry/sentry-php-sdk/tree/3.6.0"
+                "source": "https://github.com/getsentry/sentry-php-sdk/tree/3.5.0"
             },
             "funding": [
                 {
@@ -6009,7 +6009,7 @@
                     "type": "custom"
                 }
             ],
-            "time": "2023-12-04T10:49:33+00:00"
+            "time": "2023-06-12T17:50:36+00:00"
         },
         {
             "name": "sentry/sentry",
@@ -6205,16 +6205,16 @@
         },
         {
             "name": "shetabit/multipay",
-            "version": "v1.37.01",
+            "version": "v1.36.01",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shetabit/multipay.git",
-                "reference": "0f88e05f34f2680861dbade51d6bab568fa956b4"
+                "reference": "5d904741fa0abfdbe2178ff00ea155f4bde7a6ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shetabit/multipay/zipball/0f88e05f34f2680861dbade51d6bab568fa956b4",
-                "reference": "0f88e05f34f2680861dbade51d6bab568fa956b4",
+                "url": "https://api.github.com/repos/shetabit/multipay/zipball/5d904741fa0abfdbe2178ff00ea155f4bde7a6ba",
+                "reference": "5d904741fa0abfdbe2178ff00ea155f4bde7a6ba",
                 "shasum": ""
             },
             "require": {
@@ -6320,22 +6320,22 @@
             ],
             "support": {
                 "issues": "https://github.com/shetabit/multipay/issues",
-                "source": "https://github.com/shetabit/multipay/tree/v1.37.01"
+                "source": "https://github.com/shetabit/multipay/tree/v1.36.01"
             },
-            "time": "2023-12-05T15:48:57+00:00"
+            "time": "2023-09-18T08:57:03+00:00"
         },
         {
             "name": "shetabit/payment",
-            "version": "v5.4.01",
+            "version": "v5.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shetabit/payment.git",
-                "reference": "0c47925b493c518f2e7a72709b2e4b2b38346f2b"
+                "reference": "e436c6ce9c12a3689b3623cae58f960a005ff121"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shetabit/payment/zipball/0c47925b493c518f2e7a72709b2e4b2b38346f2b",
-                "reference": "0c47925b493c518f2e7a72709b2e4b2b38346f2b",
+                "url": "https://api.github.com/repos/shetabit/payment/zipball/e436c6ce9c12a3689b3623cae58f960a005ff121",
+                "reference": "e436c6ce9c12a3689b3623cae58f960a005ff121",
                 "shasum": ""
             },
             "require": {
@@ -6455,9 +6455,9 @@
             ],
             "support": {
                 "issues": "https://github.com/shetabit/payment/issues",
-                "source": "https://github.com/shetabit/payment/tree/v5.4.01"
+                "source": "https://github.com/shetabit/payment/tree/v5.4.0"
             },
-            "time": "2023-12-06T15:40:29+00:00"
+            "time": "2023-07-08T09:08:17+00:00"
         },
         {
             "name": "swagger-api/swagger-ui",
@@ -9178,23 +9178,23 @@
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
-            "version": "v2.2.7",
+            "version": "2.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tijsverkoyen/CssToInlineStyles.git",
-                "reference": "83ee6f38df0a63106a9e4536e3060458b74ccedb"
+                "reference": "c42125b83a4fa63b187fdf29f9c93cb7733da30c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tijsverkoyen/CssToInlineStyles/zipball/83ee6f38df0a63106a9e4536e3060458b74ccedb",
-                "reference": "83ee6f38df0a63106a9e4536e3060458b74ccedb",
+                "url": "https://api.github.com/repos/tijsverkoyen/CssToInlineStyles/zipball/c42125b83a4fa63b187fdf29f9c93cb7733da30c",
+                "reference": "c42125b83a4fa63b187fdf29f9c93cb7733da30c",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-libxml": "*",
                 "php": "^5.5 || ^7.0 || ^8.0",
-                "symfony/css-selector": "^2.7 || ^3.0 || ^4.0 || ^5.0 || ^6.0 || ^7.0"
+                "symfony/css-selector": "^2.7 || ^3.0 || ^4.0 || ^5.0 || ^6.0"
             },
             "require-dev": {
                 "phpunit/phpunit": "^4.8.35 || ^5.7 || ^6.0 || ^7.5 || ^8.5.21 || ^9.5.10"
@@ -9225,9 +9225,9 @@
             "homepage": "https://github.com/tijsverkoyen/CssToInlineStyles",
             "support": {
                 "issues": "https://github.com/tijsverkoyen/CssToInlineStyles/issues",
-                "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/v2.2.7"
+                "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.6"
             },
-            "time": "2023-12-08T13:03:43+00:00"
+            "time": "2023-01-03T09:29:04+00:00"
         },
         {
             "name": "timokoerber/laravel-one-time-operations",
@@ -9311,16 +9311,16 @@
         },
         {
             "name": "tousanco/laravel-zaya",
-            "version": "v1.1.23",
+            "version": "v1.1.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tousanco/laravel-zaya.git",
-                "reference": "7be7234be37ac938cd9bebb4f1a3c58636deb8af"
+                "reference": "cf26085dda0af757a5a234a33c1b83592c37f681"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tousanco/laravel-zaya/zipball/7be7234be37ac938cd9bebb4f1a3c58636deb8af",
-                "reference": "7be7234be37ac938cd9bebb4f1a3c58636deb8af",
+                "url": "https://api.github.com/repos/tousanco/laravel-zaya/zipball/cf26085dda0af757a5a234a33c1b83592c37f681",
+                "reference": "cf26085dda0af757a5a234a33c1b83592c37f681",
                 "shasum": ""
             },
             "require": {
@@ -9364,22 +9364,22 @@
             ],
             "support": {
                 "issues": "https://github.com/tousanco/laravel-zaya/issues",
-                "source": "https://github.com/tousanco/laravel-zaya/tree/v1.1.23"
+                "source": "https://github.com/tousanco/laravel-zaya/tree/v1.1.21"
             },
-            "time": "2023-12-04T07:50:38+00:00"
+            "time": "2023-12-04T03:52:10+00:00"
         },
         {
             "name": "tousanco/php-zaya",
-            "version": "v1.1.23",
+            "version": "v1.1.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tousanco/php-zaya.git",
-                "reference": "bb8da8983053e78661961f1b28d39cbf215c4ccf"
+                "reference": "effca844836c5f69198ee1b475ea07991ea3dd81"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tousanco/php-zaya/zipball/bb8da8983053e78661961f1b28d39cbf215c4ccf",
-                "reference": "bb8da8983053e78661961f1b28d39cbf215c4ccf",
+                "url": "https://api.github.com/repos/tousanco/php-zaya/zipball/effca844836c5f69198ee1b475ea07991ea3dd81",
+                "reference": "effca844836c5f69198ee1b475ea07991ea3dd81",
                 "shasum": ""
             },
             "require": {
@@ -9415,9 +9415,9 @@
             ],
             "support": {
                 "issues": "https://github.com/tousanco/php-zaya/issues",
-                "source": "https://github.com/tousanco/php-zaya/tree/v1.1.23"
+                "source": "https://github.com/tousanco/php-zaya/tree/v1.1.21"
             },
-            "time": "2023-12-04T07:44:12+00:00"
+            "time": "2023-12-04T03:51:44+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
@@ -10585,20 +10585,20 @@
         },
         {
             "name": "imanghafoori/php-token-analyzer",
-            "version": "v1.0.56",
+            "version": "v0.1.55",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/php_token_analyzer.git",
-                "reference": "68d14102248907f5122b3d7988ab47822f035c75"
+                "reference": "850efcdc85c0830c0d14a3f72bbe2c852804d931"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/php_token_analyzer/zipball/68d14102248907f5122b3d7988ab47822f035c75",
-                "reference": "68d14102248907f5122b3d7988ab47822f035c75",
+                "url": "https://api.github.com/repos/imanghafoori1/php_token_analyzer/zipball/850efcdc85c0830c0d14a3f72bbe2c852804d931",
+                "reference": "850efcdc85c0830c0d14a3f72bbe2c852804d931",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1.3|8.0.*|8.1.*|8.2.*|8.3.*",
+                "php": "^7.1|8.0.*|8.1.*|8.2.*|8.3.*",
                 "phpdocumentor/reflection-docblock": "4.*|5.*"
             },
             "require-dev": {
@@ -10629,9 +10629,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/php_token_analyzer/issues",
-                "source": "https://github.com/imanghafoori1/php_token_analyzer/tree/v1.0.56"
+                "source": "https://github.com/imanghafoori1/php_token_analyzer/tree/v0.1.55"
             },
-            "time": "2023-12-08T23:31:25+00:00"
+            "time": "2023-12-01T15:00:09+00:00"
         },
         {
             "name": "imanghafoori/smart-realtime-facades",
@@ -10739,16 +10739,16 @@
         },
         {
             "name": "laravel/pint",
-            "version": "v1.13.7",
+            "version": "v1.13.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pint.git",
-                "reference": "4157768980dbd977f1c4b4cc94997416d8b30ece"
+                "reference": "3e3d2ab01c7d8b484c18e6100ecf53639c744fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/4157768980dbd977f1c4b4cc94997416d8b30ece",
-                "reference": "4157768980dbd977f1c4b4cc94997416d8b30ece",
+                "url": "https://api.github.com/repos/laravel/pint/zipball/3e3d2ab01c7d8b484c18e6100ecf53639c744fa7",
+                "reference": "3e3d2ab01c7d8b484c18e6100ecf53639c744fa7",
                 "shasum": ""
             },
             "require": {
@@ -10801,7 +10801,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2023-12-05T19:43:12+00:00"
+            "time": "2023-11-07T17:59:57+00:00"
         },
         {
             "name": "maximebf/debugbar",
@@ -13180,5 +13180,5 @@
         "php": "^8.1.0"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.2.0"
 }
