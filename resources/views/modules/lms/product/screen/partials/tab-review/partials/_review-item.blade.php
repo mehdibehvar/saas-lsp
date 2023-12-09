@@ -20,8 +20,8 @@
     <div class="list-row mb-0 h-100">
         <div class="content flex-column justify-content-center align-items-center text-center h-100" style="gap: calc(var(--base-gutter) / 2)">
             <img class="avatar lg" src="{{ $review->user->avatar_url }}"
-                 alt="{{ $review->user->display_name != null ? $review->user->display_name : $review->user->real_name }}">
-            <span class="t-title">{{ $review->user->display_name != null ? $review->user->display_name : $review->user->real_name }}</span>
+                 alt="{{ $review->user->full_name }}">
+            <span class="t-title">{{ $review->user->full_name }}</span>
             <small class="t-subtitle">{{ \App\Core\General\Utilities\DateTime::toJalaliWithPersianNumber($review->created_at) }}</small>
             <div class="actions">{!! $icon !!}</div>
         </div>

@@ -33,7 +33,7 @@
                 @relativeInclude('partials.tab-review.index')
             </section>
             @relativeInclude('partials.sidebar.index')
-        @elseif(sizeof($startItemTransformer['chapters']) > 0)
+        @elseif(count($startItemTransformer['chapters']) > 0)
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
