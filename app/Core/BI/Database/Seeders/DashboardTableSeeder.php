@@ -21,6 +21,7 @@ class DashboardTableSeeder extends Seeder
         $this->managementDashboard();
         $this->teacherDashboard();
         $this->teacherSaleDashboard();
+        $this->mentorDashboard();
     }
 
     private function userDashboard()
@@ -94,7 +95,7 @@ class DashboardTableSeeder extends Seeder
     {
         /** @var Dashboard $dashboard */
         $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'teacher-sale'], [
-            'name_fa' => 'داشبورد جزئیات فروش مدرس',
+            'name_fa' => 'داشبورد جزئیات درآمد مدرس',
             'name_en' => 'teacher sale dashboard',
             'order' => 1,
             'is_active' => 1,
@@ -112,6 +113,28 @@ class DashboardTableSeeder extends Seeder
             $widgetSecondId => ['order' => 2],
             $widgetThirdId => ['order' => 3],
             $widgetFourthId => ['order' => 4],
+        ], false);
+    }
+
+    private function mentorDashboard()
+    {
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'mentor'], [
+            'name_fa' => 'داشبورد منتور',
+            'name_en' => 'mentor dashboard',
+            'order' => 1,
+            'is_active' => 1,
+            'allowed_roles' => ['teacher', 'senior_lms_support','lms_support', 'platform_owner'],
+            'allowed_users' => [],
+        ]);
+
+        $widgetFirstId = Widget::query()->where('slug', 'mentor-boxes')->first('id')->id;
+        $widgetSecondId = Widget::query()->where('slug', 'mentor-topic-lists')->first('id')->id;
+        $widgetThirdId = Widget::query()->where('slug', 'mentor-activities-chart')->first('id')->id;
+        $dashboard->widgets()->sync([
+            $widgetFirstId => ['order' => 1],
+            $widgetSecondId => ['order' => 2],
+            $widgetThirdId => ['order' => 3],
         ], false);
     }
 }

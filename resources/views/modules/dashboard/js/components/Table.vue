@@ -1,5 +1,5 @@
 <template>
-  <div class="table-responsive">
+  <div class="table-responsive pb-3">
     <table class="text-center hover-focus header-sm">
       <thead>
       <tr>
