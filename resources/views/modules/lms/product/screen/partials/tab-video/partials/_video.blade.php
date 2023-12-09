@@ -1,4 +1,4 @@
-@foreach($item->attachments as $attachment)
+@foreach($startItemTransformer['item']->attachments as $attachment)
     @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
         <div class="video-screen">
             <!-- video player -->
@@ -37,7 +37,7 @@
                 </video>
                 @include('Script::video-js')
             @endif
-            @if(!$item?->log?->completed_at)
+            @if(!$startItemTransformer['item']?->log?->completed_at)
                 @relativeInclude('_video-feedback-overlay')
             @endif
         </div>

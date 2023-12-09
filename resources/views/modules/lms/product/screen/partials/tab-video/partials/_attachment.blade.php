@@ -1,5 +1,5 @@
 <h4 class="t-title md padding-x mt-5 mb-2">پیوست‌ها</h4>
-@foreach($item->attachments as $attachment)
+@foreach($startItemTransformer['item']->attachments as $attachment)
     @if($attachment->type != \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
         <a href="{{ storage_url($attachment->url) }}" class="list-row" target="_blank">
             <div class="content">

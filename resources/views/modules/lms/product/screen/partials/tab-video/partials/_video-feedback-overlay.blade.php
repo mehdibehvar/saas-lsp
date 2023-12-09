@@ -16,7 +16,7 @@
             </li>
         @endforeach
     </ul>
-    @if(!is_null($nextItem))
+    @if(!is_null($nextItem) && !$nextItem->is_lock)
         <a class="card-info next-item disable" data-redirect="{{ route('course.item',[$product->slug,$chapter->id,$nextItem->id]) }}">
             <div class="text truncate">
                 <small class="subtitle op-50 truncate">جلسه بعدی<span class="d-none--sm">:</span></small>

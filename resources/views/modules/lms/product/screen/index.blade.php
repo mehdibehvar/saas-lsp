@@ -7,13 +7,13 @@
 @endsection
 @section('content')
     <div class="dash-content p-stable section-enrollment-screen position-relative">
-        @if(isset($chapter))
+        @if(isset($startItemTransformer['chapter']))
             <section class="gap-0" data-jsc="tabs">
                 <div class="header p-0 card-info" id="header">
                     <div class="item tab active">
                         <span class="title">ویدیو</span>
                     </div>
-                    @if($product->support_type != 'no-support')
+                    @if($startItemTransformer['product']->support_type != 'no-support')
                         <div class="item tab">
                             <span class="title">سوالات</span>
                         </div>
@@ -27,17 +27,17 @@
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')
-                @if($product->support_type != 'no-support')
+                @if($startItemTransformer['product']->support_type != 'no-support')
                     @relativeInclude('partials.tab-topic.index')
                 @endif
                 @relativeInclude('partials.tab-review.index')
             </section>
             @relativeInclude('partials.sidebar.index')
-        @elseif(sizeof($chapters) > 0)
+        @elseif(sizeof($startItemTransformer['chapters']) > 0)
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
-                    <p class="text">{{ 'برای دوره '.$enrollment->entity->title.' محتوا یافت نشد' }}</p>
+                    <p class="text">{{ 'برای دوره '.$startItemTransformer['enrollment']->entity->title.' محتوا یافت نشد' }}</p>
                 </div>
             </section>
             @relativeInclude('partials.sidebar.index')
@@ -45,7 +45,7 @@
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
-                    <p class="text">{{ 'برای دوره '.$enrollment->entity->title.' محتوا یافت نشد' }}</p>
+                    <p class="text">{{ 'برای دوره '.$startItemTransformer['enrollment']->entity->title.' محتوا یافت نشد' }}</p>
                 </div>
             </section>
         @endif
