@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Collection;
 class StartItemTransformerResourceCollection extends BaseResourceTransformer
 {
     private Enrollment $enrollment;
-    private EnrollmentLog $userChapterLog;
+    private ?EnrollmentLog $userChapterLog = null;
     private Collection $chapterItems;
     private Collection $topics;
     private Collection $reviews;
