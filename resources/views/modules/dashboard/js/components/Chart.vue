@@ -1,19 +1,21 @@
 <template>
-  <div id="chart"></div>
+  <apexchart :height="data.chart.height"
+             :options="data"
+             :series="data.series"
+             v-if="data.chart && data.chart.height"></apexchart>
 </template>
 
 <script>
-import ApexCharts from "apexcharts";
+import VueApexCharts from "vue3-apexcharts";
 
 export default {
   name: 'Chart',
+  components: {
+    "apexchart": VueApexCharts
+  },
   props: {
     data: Object
   },
-  mounted() {
-    let chartMentorTimeActivity = new ApexCharts(document.querySelector("#chart"), this.data);
-    chartMentorTimeActivity.render();
-  }
 }
 </script>
 
