@@ -91,7 +91,7 @@ class CommunityRichCollector extends RichCollector
         $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
             ->whereIn('community_id', $communitiesId);
 
-        $topics = match ($request->get('filter_by')) {
+        $topics = match (($data['filter_by'] ?? null)) {
             CommunityTopicOrder::MostControversial->value => $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
                 ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
                 ->orderByDesc('topic_replies_count')
@@ -104,10 +104,10 @@ class CommunityRichCollector extends RichCollector
         };
 
         $topics = $topics->paginate(
-            $request->get('per_page', config('pagination.default_per_page')),
+           ($data['per_page'] ?? config('pagination.default_per_page')),
             ['*'],
             'page',
-            $request->get('page', 1));
+            ($data['page'] ?? 1));
 
         TopicResourceCollection::collection($topics);
 
