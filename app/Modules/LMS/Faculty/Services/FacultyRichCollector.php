@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Faculty\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;

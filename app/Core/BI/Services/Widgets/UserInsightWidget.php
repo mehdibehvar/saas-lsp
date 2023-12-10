@@ -2,7 +2,6 @@
 
 namespace App\Core\BI\Services\Widgets;
 
-use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;

@@ -4,7 +4,6 @@ namespace App\Core\Comment\Listeners;
 
 
 use App\Core\Comment\Entities\Comment;
-use App\Core\Platform\Entities\Platform;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Support\Str;
 

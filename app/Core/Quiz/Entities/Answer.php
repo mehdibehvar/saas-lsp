@@ -4,7 +4,6 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswerFactory;
 use App\Core\Quiz\Enums\AnswerStatus;
-use App\Core\Quiz\Enums\QuestionType;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

@@ -2,7 +2,6 @@
 
 namespace App\Core\Persona\Utilities;
 
-use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
 use App\Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;

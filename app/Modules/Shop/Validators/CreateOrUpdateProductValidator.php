@@ -2,8 +2,6 @@
 
 namespace App\Modules\Shop\Validators;
 
-use App\Core\Attribute\Enums\AttributeEntity;
-use App\Core\Attribute\Enums\AttributeType;
 use App\Core\General\Contracts\EntityValidator;
 use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Validation\Rule;

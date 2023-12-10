@@ -3,8 +3,6 @@
 namespace App\Modules\HR\Shared\Database\Seeders;
 
 use App\Core\Access\Commands\InitRolesCommand;
-use App\Core\Access\Entities\Role;
-use App\Core\Access\Enums\RoleLevel;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;

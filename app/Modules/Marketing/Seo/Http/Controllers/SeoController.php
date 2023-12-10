@@ -7,8 +7,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class SeoController extends Controller
 {

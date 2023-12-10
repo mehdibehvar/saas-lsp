@@ -2,6 +2,7 @@
 
 namespace App\Modules\Organization\Entities;
 
+use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Traits\HasAttachment;

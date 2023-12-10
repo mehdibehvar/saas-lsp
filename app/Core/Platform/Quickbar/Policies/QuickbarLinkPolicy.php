@@ -3,7 +3,6 @@
 namespace App\Core\Platform\Quickbar\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\User\Entities\User;
 

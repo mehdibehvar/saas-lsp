@@ -4,7 +4,6 @@ namespace App\Modules\LMS\QC\Validators\Review;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Services\UserProductService;
 

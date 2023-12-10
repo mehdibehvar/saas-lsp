@@ -4,7 +4,6 @@ namespace App\Core\ShortLink\Entities;
 
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\User\Entities\User;
-use App\Core\ShortLink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

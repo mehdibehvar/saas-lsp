@@ -4,6 +4,7 @@ namespace App\Modules\Messenger\Conversation\Http\Resources\Api\Microservice;
 
 use App\Modules\Messenger\Conversation\Enums\ConversationType;
 use App\Modules\User\Resources\Api\Microservice\UserResource;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ConversationResource extends JsonResource
@@ -11,8 +12,8 @@ class ConversationResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param \Illuminate\Http\Request $request
-     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     * @param Request $request
+     * @return array
      */
     public function toArray($request)
     {

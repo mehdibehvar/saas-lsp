@@ -3,7 +3,6 @@
 namespace App\Modules\HLMS\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Eloquent\Builder;
 

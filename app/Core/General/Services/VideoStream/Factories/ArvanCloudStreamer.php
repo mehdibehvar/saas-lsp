@@ -5,7 +5,6 @@ namespace App\Core\General\Services\VideoStream\Factories;
 use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface;
 use App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO;
-use App\Core\General\Services\VideoStream\Resources\ArvanCloudStreamerResource;
 use Illuminate\Support\Facades\Http;
 
 class ArvanCloudStreamer implements VideoStreamProviderInterface

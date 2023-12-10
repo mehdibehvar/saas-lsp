@@ -4,7 +4,7 @@ namespace App\Modules\Accounting\Providers;
 
 use App\Modules\Accounting\Commands\RegisterDocumentForPayments;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class AccountingServiceProvider extends ServiceProvider
 {
@@ -15,6 +15,8 @@ class AccountingServiceProvider extends ServiceProvider
         $this->commands([
             RegisterDocumentForPayments::class
         ]);
+
+        OneTimeOperationManager::loadOperationsFrom(module_path('Accounting', 'OneTimeOperations'));
     }
 
     public function register()

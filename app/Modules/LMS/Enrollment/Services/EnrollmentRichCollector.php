@@ -4,8 +4,6 @@ namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
-use App\Core\General\DTOs\APIDTO;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -14,7 +12,6 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
-use function PHPUnit\Framework\at;
 
 class EnrollmentRichCollector extends RichCollector
 {

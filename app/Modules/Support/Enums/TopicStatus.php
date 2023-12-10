@@ -44,13 +44,7 @@ enum TopicStatus: int
 
     public function toClass(): string
     {
-        return match ($this) {
-            self::OPENED => 'badge-secondary-light',
-            self::OWNER_REPLIED => 'badge-warning-light',
-            self::OTHERS_REPLIED => 'badge-primary-light',
-            self::CLOSED => 'badge-danger-light',
-            self::RESOLVED => 'badge-success-light',
-        };
+        return 'badge-'.$this->color().'-light';
     }
 
     public function background()
@@ -61,6 +55,17 @@ enum TopicStatus: int
             self::OTHERS_REPLIED => 'rgba(231, 241, 253, 1)',
             self::CLOSED => 'rgba(255, 238, 238, 1)',
             self::RESOLVED => 'rgba(234, 249, 243, 1)',
+        };
+    }
+
+    public function color(): string
+    {
+        return match ($this) {
+            self::OPENED => 'secondary',
+            self::OWNER_REPLIED => 'warning',
+            self::OTHERS_REPLIED => 'primary',
+            self::CLOSED => 'danger',
+            self::RESOLVED => 'success',
         };
     }
 }

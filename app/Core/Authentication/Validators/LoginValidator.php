@@ -4,7 +4,6 @@ namespace App\Core\Authentication\Validators;
 
 use App\Core\Authentication\Enums\AuthProviders;
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\User\Entities\User;
 use Illuminate\Validation\Rule;
 
 class LoginValidator extends EntityValidator

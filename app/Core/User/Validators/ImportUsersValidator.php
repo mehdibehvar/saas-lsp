@@ -3,12 +3,6 @@
 namespace App\Core\User\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\General\Utilities\DateTime;
-use App\Core\Location\Entities\City;
-use JetBrains\PhpStorm\NoReturn;
-use League\Csv\Exception;
-use League\Csv\Reader;
-use League\Csv\UnavailableStream;
 
 class ImportUsersValidator extends EntityValidator
 {

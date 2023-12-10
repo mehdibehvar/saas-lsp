@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Validators\ProductItem;
 
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\EntityValidator;
 
 class CreateOrUpdateAttachmentValidator extends EntityValidator

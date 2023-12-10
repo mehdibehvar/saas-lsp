@@ -4,7 +4,6 @@ namespace App\Core\BPMS\Services\FollowupManager;
 
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;

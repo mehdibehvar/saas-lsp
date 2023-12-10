@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChapterWithUserDataResource extends JsonResource

@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -15,10 +14,11 @@ use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Faculty extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public $table = 'lms_faculty';
 

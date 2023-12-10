@@ -14,7 +14,6 @@ class Chart extends BaseType
     {
         $this->options = [
             'chart' => [
-                'type' => 'line',
                 'height' => 380,
                 'width' => '100%',
                 'toolbar' => [
@@ -71,6 +70,11 @@ class Chart extends BaseType
                         'show' => false,
                     ],
                 ],
+            ],
+
+            'tooltip' => [
+                'show' => true,
+                'shared' => false
             ],
 
             'markers' => [
@@ -238,11 +242,13 @@ class Chart extends BaseType
     public function isGridX(): self
     {
         $this->setOption([
-            'xaxis' => [
-                'lines' => [
-                    'show' => true
-                ]
-            ],
+            'grid' => [
+                'xaxis' => [
+                    'lines' => [
+                        'show' => true,
+                    ],
+                ],
+            ]
         ]);
 
         return $this;
@@ -251,11 +257,13 @@ class Chart extends BaseType
     public function isGridY(): self
     {
         $this->setOption([
-            'yaxis' => [
-                'lines' => [
-                    'show' => true,
+            'grid' => [
+                'yaxis' => [
+                    'lines' => [
+                        'show' => true,
+                    ],
                 ],
-            ],
+            ]
         ]);
 
         return $this;
@@ -269,19 +277,6 @@ class Chart extends BaseType
             'axisTicks' => [
                 'show' => true,
             ],
-            'axisBorder' => [
-                'show' => true,
-                'color' => $color->toVarName()
-            ],
-            'labels' => [
-                'style' => [
-                    'colors' => $color->toVarName(),
-                ],
-                'rotate' => -90
-            ],
-            'tooltip' => [
-                'enabled' => true
-            ]
         ];
 
         return $this;
@@ -336,15 +331,23 @@ class Chart extends BaseType
 
     public function showYaxis(): self
     {
-        foreach ($this->yaxis as $key => $yaxi) {
-            $this->yaxis[$key]['show'] = true;
-        }
+        $this->setOption([
+            'yaxis' => [
+                'show' => true
+            ],
+        ]);
 
-        if ($this->yaxis) {
-            $this->setOption([
-                'yaxis' => $this->yaxis,
-            ]);
-        }
+        return $this;
+    }
+
+    public function yaxisMinMax(int $min, int $max): self
+    {
+        $this->setOption([
+            'yaxis' => [
+                'min' => $min,
+                'max' => $max,
+            ],
+        ]);
 
         return $this;
     }

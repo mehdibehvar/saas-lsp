@@ -4,8 +4,6 @@ namespace App\Modules\LMS\Enrollment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;

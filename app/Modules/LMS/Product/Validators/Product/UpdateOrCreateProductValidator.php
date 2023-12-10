@@ -3,14 +3,10 @@
 namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductCycleDays;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
-use Carbon\Carbon;
 use App\Modules\LMS\Product\DTOs\ProductDTO;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 
