@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
@@ -121,8 +122,10 @@ class EnrollmentController extends Controller
 
         $user = User::find($enrollFreelyValidator->get('user_id'));
 
-        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, ($enrollFreelyValidator->get('pay_amount') ?? 0));
-        $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
+        $description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
+        $enrollmentService = new EnrollmentService($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType);
+        $enrollmentService->setPayAmount($enrollFreelyValidator->get('pay_amount', 0));
+        $enrollmentService->setDescription($description);
         $subscription->save();
 
         event(new EnrollmentRegistered(
@@ -178,8 +181,8 @@ class EnrollmentController extends Controller
                 continue;
             }
 
-            $chapterEnrollment = Enrollment::direct($chapter, $user, EnrollmentType::Chapter);
-            $chapterEnrollment->save();
+            $enrollmentService = new EnrollmentService($chapter, $user, EnrollmentType::Chapter);
+            $enrollmentService->save();
 
             $enrolledChapterCount++;
         }

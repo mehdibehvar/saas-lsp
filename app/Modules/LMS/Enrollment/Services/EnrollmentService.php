@@ -4,8 +4,11 @@ namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 
 class EnrollmentService
@@ -14,6 +17,7 @@ class EnrollmentService
     private bool $forceFree = false;
     private ?Carbon $createdAt = null;
     private ?int $cartId = null;
+    private ?string $description = null;
 
     public function __construct(
         private Product|ProductItem|HlmsCourse $entity,
@@ -23,13 +27,13 @@ class EnrollmentService
 
     }
 
-    public function save(): Enrollment
+    public function save(): bool
     {
-        $enrollment = $this->enroll($this->entity, $this->enrollmentType);
+        $enrolled = $this->enroll($this->entity, $this->enrollmentType);
 
         $this->enrollGiftsOfEntity();
 
-        return $enrollment;
+        return $enrolled;
     }
 
     public function setPayAmount(int $payAmount): self
@@ -88,7 +92,19 @@ class EnrollmentService
         return $this->cartId;
     }
 
-    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): Enrollment
+    public function setDescription(string $description): self
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): bool
     {
         if (Enrollment::haveAlreadyEnrolled($entity, $this->user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -96,20 +112,19 @@ class EnrollmentService
 
         $enrollment = new Enrollment();
         $enrollment->type = $enrollmentType;
-        $enrollment->pay_amount = $this->payAmount;
+        $enrollment->pay_amount = $this->getPayAmount();
         $enrollment->user()->associate($this->user);
-        $enrollment->entity_type = $this->entity->getMorphClass();
-        $enrollment->entity_id = $this->entity->id;
+        $enrollment->entity_type = $entity->getMorphClass();
+        $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
-        $enrollment->cart_id = $this->cartId;
+        $enrollment->cart_id = $this->getCartId();
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
+        $enrollment->description = $this->getDescription();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->created_at = $created_at ?? Carbon::now();
+        $enrollment->created_at = $this->getCreatedAt() ?? Carbon::now();
 
-        $enrollment->save();
-
-        return $enrollment;
+        return $enrollment->save();
     }
 
     private function enrollGiftsOfEntity(): bool
@@ -118,18 +133,21 @@ class EnrollmentService
             return false;
         }
 
-        $products = $entity->gift_products['products'] ?? [];
-        $productItems = $entity->gift_products['product_item'] ?? [];
+        $products = $this->entity->gift_products['products'] ?? [];
+        $productItems = $this->entity->gift_products['product_items'] ?? [];
 
         foreach ($products as $productId) {
             $product = Product::find($productId);
             $this->setPayAmount(0);
-            $this->enroll($product, $this->user, EnrollmentType::Product);
+            $this->enroll($product, EnrollmentType::Product);
         }
 
         foreach ($productItems as $itemId) {
             $productItem = ProductItem::find($itemId);
-            $this->enroll($productItem, $this->user, EnrollmentType::Chapter);
+            $this->setPayAmount(0);
+            $this->enroll($productItem, EnrollmentType::Chapter);
         }
+
+        return true;
     }
 }
