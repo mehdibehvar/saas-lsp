@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Enrollment\Services;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 
 class EnrollmentService
@@ -29,51 +30,6 @@ class EnrollmentService
         $this->enrollGiftsOfEntity();
 
         return $enrollment;
-    }
-
-    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): Enrollment
-    {
-        if (self::haveAlreadyEnrolled($entity, $this->user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
-        }
-
-        $enrollment = new Enrollment();
-        $enrollment->type = $enrollmentType;
-        $enrollment->pay_amount = $this->payAmount;
-        $enrollment->user()->associate($this->user);
-        $enrollment->entity_type = $this->entity->getMorphClass();
-        $enrollment->entity_id = $this->entity->id;
-        $enrollment->access_percent = 100;
-        $enrollment->cart_id = $this->cartId;
-        $enrollment->is_active = true;
-        $enrollment->hash = EnrollmentHashGenerator::generate();
-        $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->created_at = $created_at ?? Carbon::now();
-
-        $enrollment->save();
-
-        return $enrollment;
-    }
-
-    public function enrollGiftsOfEntity(): bool
-    {
-        if (empty($this->entity->gift_products)) {
-            return false;
-        }
-
-        $products = $entity->gift_products['products'] ?? [];
-        $productItems = $entity->gift_products['product_item'] ?? [];
-
-        foreach ($products as $productId) {
-            $product = Product::find($productId);
-            $this->setPayAmount(0);
-            $this->enroll($product, $this->user, EnrollmentType::Product);
-        }
-
-        foreach ($productItems as $itemId) {
-            $productItem = ProductItem::find($itemId);
-            $this->enroll($productItem, $this->user, EnrollmentType::Chapter);
-        }
     }
 
     public function setPayAmount(int $payAmount): self
@@ -130,5 +86,50 @@ class EnrollmentService
     public function getCartId(): ?int
     {
         return $this->cartId;
+    }
+
+    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): Enrollment
+    {
+        if (Enrollment::haveAlreadyEnrolled($entity, $this->user)) {
+            throw EnrollmentApplicationException::alreadyEnrolled();
+        }
+
+        $enrollment = new Enrollment();
+        $enrollment->type = $enrollmentType;
+        $enrollment->pay_amount = $this->payAmount;
+        $enrollment->user()->associate($this->user);
+        $enrollment->entity_type = $this->entity->getMorphClass();
+        $enrollment->entity_id = $this->entity->id;
+        $enrollment->access_percent = 100;
+        $enrollment->cart_id = $this->cartId;
+        $enrollment->is_active = true;
+        $enrollment->hash = EnrollmentHashGenerator::generate();
+        $enrollment->support_expiration_date = Carbon::now()->addYear();
+        $enrollment->created_at = $created_at ?? Carbon::now();
+
+        $enrollment->save();
+
+        return $enrollment;
+    }
+
+    private function enrollGiftsOfEntity(): bool
+    {
+        if (empty($this->entity->gift_products)) {
+            return false;
+        }
+
+        $products = $entity->gift_products['products'] ?? [];
+        $productItems = $entity->gift_products['product_item'] ?? [];
+
+        foreach ($products as $productId) {
+            $product = Product::find($productId);
+            $this->setPayAmount(0);
+            $this->enroll($product, $this->user, EnrollmentType::Product);
+        }
+
+        foreach ($productItems as $itemId) {
+            $productItem = ProductItem::find($itemId);
+            $this->enroll($productItem, $this->user, EnrollmentType::Chapter);
+        }
     }
 }

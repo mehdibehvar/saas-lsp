@@ -3,6 +3,15 @@
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
+Route::get('a', function (){
+    $product = \App\Modules\LMS\Product\Entities\Product::find(115);
+    $user = \App\Core\User\Entities\User::find(124354);
+    $enrollmentService = new \App\Modules\LMS\Enrollment\Services\EnrollmentService($product, $user, \App\Modules\LMS\Enrollment\Enums\EnrollmentType::Product);
+
+
+    $enrollmentService->save();
+})->withoutMiddleware('dash.auth');
+
 Route::view('ckeditor', 'ckeditor');
 Route::view('uikit', 'uikit');
 Route::view('charts', 'charts');
