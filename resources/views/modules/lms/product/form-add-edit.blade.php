@@ -48,7 +48,7 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label for="ms-categories">دسته بندی</label>
-                                        <select class="select2" name="categories">
+                                        <select class="select2" name="categories" data-dropdown-css-class="md">
                                             <option></option>
                                             @foreach($productTransformer['categories'] as $category)
                                                 <option
@@ -74,7 +74,7 @@
                                 <div class="col-6 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="select-course-list" class="select2" name="pre_reqs[]"
+                                        <select id="select-course-list" class="select2" data-dropdown-css-class="lg" name="pre_reqs[]"
                                                 multiple></select>
                                     </div>
                                 </div>
