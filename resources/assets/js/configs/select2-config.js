@@ -7,7 +7,6 @@ export const select2Ajax = function (selector, callback) {
     $(selector).each(function () {
         $(this).select2({
             selectionCssClass: "w-100 " + $(this).data('class'),
-            dropdownCssClass: $(this).data('dropdown-class'),
             placeholder:function () {
                 return $(this).data('placeholder');
             },
@@ -26,17 +25,6 @@ export const select2Ajax = function (selector, callback) {
                 }
             }
         });
-    });
-}
-export const select2DropdownRtl = function (){
-    let $eventSelect = $(".select2");
-    $eventSelect.select2();
-    $eventSelect.on("select2:select", function (e) {
-        let select2Dropdown = $('.select2-dropdown')
-        let select2DropdownRightPosition = ($(window).width() - (select2Dropdown.offset().left + select2Dropdown.outerWidth()));
-        select2Dropdown.css('right', select2DropdownRightPosition).css('left', 'inherit !important')
-        let dropdownSize = $(this).closest('select').data('dropdown-class')
-        console.log(dropdownSize)
     });
 }
 
@@ -84,10 +72,13 @@ $(function() {
             results: results,
         };
     });
+
+
+    //Select2 rtl
     let $eventSelect = $(".select2");
     $eventSelect.select2();
-    $eventSelect.on("select2:closing", function (e) {
-        $eventSelect.select2("destroy").select2();
+    $eventSelect.on("select2:opening", function (e) {
+        $('.select2-dropdown').parent().remove()
     });
     $eventSelect.on("select2:open", function (e) {
         let select2Dropdown = $('.select2-dropdown')

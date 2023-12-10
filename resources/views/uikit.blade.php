@@ -717,6 +717,44 @@
                             </span>
                         </div>
                         <div class="row padding">
+                            <div class="col-lg-9">
+                                <label class="fw-600">استفاده از <span class="text-primary">select2</span> عرض <span class="text-primary">md</span> - برابر <span class="text-primary">25vw</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2" data-dropdown-css-class="md">
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <span class="col-12">
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span> <span style="color: #0000CC">data-dropdown-css-class=</span><span style="background-color: #fff0f0">&quot;md&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
+                            <div class="col-lg-9">
+                                <label class="fw-600">استفاده از <span class="text-primary">select2</span> عرض <span class="text-primary">lg</span> - برابر <span class="text-primary">50vw</span></label>
+                            </div>
+                            <div class="col-lg-3">
+                                <select name="" class="select2" data-dropdown-css-class="lg">
+                                    @for($i=0;$i<=10;$i++)
+                                        <option value="{{ $i }}">{{ FAKER('full_name') }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <span class="col-12">
+                                <!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;select</span> <span style="color: #0000CC">name=</span><span style="background-color: #fff0f0">&quot;&quot;</span> <span style="color: #0000CC">class=</span><span style="background-color: #fff0f0">&quot;select2&quot;</span> <span style="color: #0000CC">data-dropdown-css-class=</span><span style="background-color: #fff0f0">&quot;lg&quot;</span><span style="color: #007700">&gt;</span>
+<span style="color: #007700">&lt;option</span> <span style="color: #0000CC">value=</span><span style="background-color: #fff0f0">&quot;1&quot;</span><span style="color: #007700">&gt;&lt;/option&gt;</span>
+<span style="color: #007700">&lt;/select&gt;</span>
+</pre></div>
+
+                            </span>
+                        </div>
+                        <div class="row padding">
                             <div class="col-lg-9 d-flex flex-column">
                                 <label class="fw-600"><span class="text-primary">placeholder</span> با استفاده از <span class="text-primary">data attribute</span></label>
                                 <span class="text-danger mt-2">برای استفاده از این خصوصیت حتما یک مقدار آپشن بدون value را قرار دهید</span>
