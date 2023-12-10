@@ -26,6 +26,7 @@
                                     @relativeInclude('partials._login-form')
                                 @endif
                                 @relativeInclude('partials._verification-form')
+                                @relativeInclude('partials._reset-verification-form')
                             </div>
                         </div>
 

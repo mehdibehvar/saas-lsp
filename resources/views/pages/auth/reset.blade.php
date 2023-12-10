@@ -16,8 +16,7 @@
 
                         <div class="content tab-content active">
                             <div class="card-wizard">
-                                @relativeInclude('partials._reset-form')
-                                @relativeInclude('partials._verification-form', ['reset' => true])
+                                @relativeInclude('partials._verification-form', ['reset' => true, 'class' => 'active'])
                             </div>
                         </div>
 
