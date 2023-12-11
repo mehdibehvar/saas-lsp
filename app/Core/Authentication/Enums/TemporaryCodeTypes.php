@@ -2,7 +2,7 @@
 
 namespace App\Core\Authentication\Enums;
 
-use App\Core\Notification\Channels\KavenegarChannel;
+use App\Core\Notify\Channels\KavenegarChannel;
 
 enum TemporaryCodeTypes: string
 {

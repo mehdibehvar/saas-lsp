@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Entities;
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\Notification\Traits\HasNotificationMessage;
+use App\Core\Notify\Traits\HasNotificationMessage;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
