@@ -122,6 +122,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
         'last_active_at' => 'datetime',
+        'created_at' => 'datetime',
         'meta' => 'array',
     ];
 
