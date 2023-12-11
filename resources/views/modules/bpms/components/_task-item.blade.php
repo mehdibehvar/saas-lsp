@@ -1,4 +1,4 @@
-<div class="board-list-card task-item {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
+<div class="board-list-card task-item h-100 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
      data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
      data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header">

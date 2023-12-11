@@ -5,15 +5,17 @@
     <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
 
     @if(count($workflow->states) < 7)
-        <div class="workflow-states without-icon">
-            @foreach($workflow->states as $state)
-                <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
-                    <span class="label-text">{{ $state->name_fa }}</span>
-                    <input type="radio" name="state"
-                           class="{{ $state->position->getJSActionClass() }}"
-                           value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }}>
-                </label>
-            @endforeach
+        <div class="col-12">
+            <div class="workflow-states without-icon responsive">
+                @foreach($workflow->states as $state)
+                    <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
+                        <span class="label-text">{{ $state->name_fa }}</span>
+                        <input type="radio" name="state"
+                               class="{{ $state->position->getJSActionClass() }}"
+                               value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }}>
+                    </label>
+                @endforeach
+            </div>
         </div>
     @else
         <div class="col-lg-4 col-12">
@@ -59,7 +61,7 @@
                     <div class="col-12 pb-2">
                         <div class="input-group">
                             <label class="fw-500">احتمال موفقیت</label>
-                            <div class="d-flex justify-content-center align-items-center gap-2 mb-4 mb-sm-0">
+                            <div class="d-flex justify-content-center align-items-center gap-2">
                                 @foreach($successProbability as $case)
                                     <input type="radio" name="success_probability" class="radio-image"
                                            {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}

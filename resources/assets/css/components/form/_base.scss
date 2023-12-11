@@ -475,7 +475,10 @@ textarea:not(.select2-search__field, .editable),
         }
     }
     .icon{
-        font-size:24px;
+        --size: 24px;
+        font-size:var(--size);
+        width:var(--size);
+        height:var(--size);
         text-align: center;
     }
     .title {

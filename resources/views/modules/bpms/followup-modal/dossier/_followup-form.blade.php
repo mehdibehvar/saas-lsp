@@ -6,7 +6,7 @@
 
     <div class="row">
         @if(count($workflow->states) < 7)
-            <div class="workflow-states without-icon">
+            <div class="workflow-states without-icon responsive">
             @foreach($workflow->states as $state)
                 <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
                     <span class="label-text">{{ $state->name_fa }}</span>
@@ -61,7 +61,7 @@
                         <div class="col-12 pb-2">
                             <div class="input-group">
                                 <label class="fw-500">احتمال موفقیت</label>
-                                <div class="d-flex justify-content-center align-items-center gap-2 mb-4 mb-sm-0">
+                                <div class="d-flex justify-content-center align-items-center gap-2">
                                     @foreach($successProbability as $case)
                                         <input type="radio" name="success_probability" class="radio-image"
                                                {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}
