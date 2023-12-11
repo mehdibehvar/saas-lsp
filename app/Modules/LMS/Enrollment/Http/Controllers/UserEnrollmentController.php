@@ -12,12 +12,14 @@ use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Http\Resources\FreeProductForEmployeeResourceTransformer;
+use App\Modules\LMS\Enrollment\Http\Resources\StartItemTransformerResourceCollection;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\Support\Entities\Topic;
@@ -61,12 +63,12 @@ class UserEnrollmentController
                     $query->orWhereJsonContains('free_access', $name);
                 }
             })
-            ->where(function (Builder $query) use ($enrollments){
+            ->where(function (Builder $query) use ($enrollments) {
                 $query->whereNotIn('id', $enrollments->pluck('entity_id')->toArray());
             })
             ->get();
 
-        $freeProductsForCurrentUser->each(function ($product){
+        $freeProductsForCurrentUser->each(function ($product) {
             $product->main_teacher = $product->mainTeacher();
         });
 
@@ -78,11 +80,11 @@ class UserEnrollmentController
     public function start(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if(!$enrollment){
+        if (!$enrollment) {
             return redirect()->route('me.enrollment.list');
         }
         $item = $this->getLastVisitedItem($enrollment);
-        if(is_null($item['item_id']) && is_null($item['chapter_id'])){
+        if (is_null($item['item_id']) && is_null($item['chapter_id'])) {
             return redirect()->route('me.enrollment.list');
         }
 
@@ -110,7 +112,7 @@ class UserEnrollmentController
             ->get();
 
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if(!$enrollment){
+        if (!$enrollment) {
             return redirect()->route('me.enrollment.list');
         }
 
@@ -138,7 +140,7 @@ class UserEnrollmentController
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
-        if(!$enrollment){
+        if (!$enrollment) {
             abort(403);
         }
 
@@ -164,11 +166,15 @@ class UserEnrollmentController
             ->first();
 
         $nextChapter = $chapter->next();
+        $prevChapter = $chapter->prev();
 
         $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
         $nextItem = $item->next();
         $prevItem = $item->prev();
 
+        if ($nextItem) {
+            $nextItem->is_lock = (new ProductItemLockService($enrollment))->isLock($nextItem);
+        }
 
         $topics = Topic::query()
             ->with(['lastReplier', 'resolver', 'creator'])
@@ -189,11 +195,38 @@ class UserEnrollmentController
         );
         $this->enrollmentLogService->log($enrollmentLogDto);
         $user = UserService::user();
-        $userName = $user->real_name ?? $user->display_name;
-        $FeedbackSuccessMessageRedirect = 'مرسی '.$userName.' عزیز، در حال انتقال به جلسه بعدی';
-        $FeedbackSuccessMessage = 'مرسی '.$userName.' عزیز، دیدگاهت با موفقیت ذخیره شد';
 
-        return WebResponse::view('modules.lms.product.screen.index', compact('product', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'userChapterLog', 'chapterItemsLogCount', 'nextChapter', 'nextItem', 'prevItem', 'reviewsCount', 'FeedbackSuccessMessageRedirect','FeedbackSuccessMessage'));
+        $startItemTransformer = new StartItemTransformerResourceCollection($request, $item);
+        $startItemTransformer
+            ->setEnrollment($enrollment)
+            ->setProduct($product)
+            ->setChapterItems($chapterItems)
+            ->setChapterItemsLogCount($chapterItemsLogCount)
+            ->setChapter($chapter)
+            ->setTopics($topics)
+            ->setReviews($reviews)
+            ->setReviewsCount($reviewsCount)
+            ->setUser($user);
+
+        if ($nextChapter) {
+            $startItemTransformer->setNextChapter($nextChapter);
+        }
+        if ($prevChapter) {
+            $startItemTransformer->setPrevChapter($prevChapter);
+        }
+        if ($nextItem) {
+            $startItemTransformer->setNextItem($nextItem);
+        }
+        if ($prevItem) {
+            $startItemTransformer->setPrevItem($prevItem);
+        }
+        if($userChapterLog){
+            $startItemTransformer->setUserChapterLog($userChapterLog);
+        }
+
+        $startItemTransformer = $startItemTransformer->transform();
+
+        return WebResponse::view('modules.lms.product.screen.index', compact('startItemTransformer'));
     }
 
     public function completeItem(Request $request, Product $product, $itemId)
@@ -241,7 +274,7 @@ class UserEnrollmentController
 
     public function enrollFreely(Request $request, Product $product)
     {
-        if(Enrollment::exists(UserService::userId(), $product->id, 'lms_products')){
+        if (Enrollment::exists(UserService::userId(), $product->id, 'lms_products')) {
             return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
         }
 
@@ -251,13 +284,13 @@ class UserEnrollmentController
         }
 
         $employeeAllPositions = $employee->allPositions()->pluck('name_en')->toArray();
-        if(empty(array_intersect($employeeAllPositions,($product->free_access ?? [])))) {
+        if (empty(array_intersect($employeeAllPositions, ($product->free_access ?? [])))) {
             return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
         }
 
         $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();
 
-        if(!$enrolled){
+        if (!$enrolled) {
             return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
         }
 
@@ -267,7 +300,7 @@ class UserEnrollmentController
             ->whereNotNull('published_at')
             ->count();
 
-        if($productPublishedChaptersCount == 1){
+        if ($productPublishedChaptersCount == 1) {
             return JsonResponse::success('ثبت نام انجام شد', [
                 'backUrl' => route('course.start', $product->slug)
             ]);

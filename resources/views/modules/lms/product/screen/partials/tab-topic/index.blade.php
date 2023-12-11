@@ -3,7 +3,7 @@
         @relativeInclude('partials._header')
         @relativeInclude('partials._form-add')
     </div>
-    @foreach($topics as $topic)
+    @foreach($startItemTransformer['topics'] as $topic)
         @relativeInclude('partials._topic-item')
     @endforeach
 </div>
