@@ -20,6 +20,7 @@ class UserResourceCollection extends JsonResource
             'code' => $this->code,
             'real_name' => $this->real_name,
             'display_name' => $this->display_name,
+            'full_name' => $this->full_name,
             'roles' => $this->roles,
             'is_blocked' => $this->is_blocked,
             'funnel_status' => $this->funnel_status,
