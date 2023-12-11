@@ -5,6 +5,7 @@ namespace App\Core\Term\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
+use App\Core\Term\Http\Resources\API\V1\TermShopProductTransformer;
 use App\Core\Term\Utilities\TermUtility;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Enums\PostStatus;
@@ -27,19 +28,12 @@ class TermController extends Controller
         }
 
         $terms = $terms->get($apiDto->getColumns())->toArray();
-
-
+        
         if ($request->filled('options') && $request->get('options') == 'flat_shop_products') {
-            foreach ($terms as &$term){
-                    $products = $term['on_sale_shop_products_with_limit'];
-                    $flatten = TermUtility::flatDescendants($term, "on_sale_shop_products_with_limit","children_nodes");
-                    $mergedItem = array_merge($products, $flatten);
-                    $term['on_sale_shop_products_with_limit'] = array_filter($mergedItem);
-                    unset($term['children_nodes']);
-                }
+            $terms = TermShopProductTransformer::collection($request,$terms);
         }
 
-        return JsonResponse::success('',$terms);
+        return JsonResponse::success('', $terms);
     }
 
     public function find(Request $request, $id)
