@@ -16,7 +16,6 @@ use League\Fractal\Manager;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Scope;
-use League\Fractal\Serializer\ArraySerializer;
 use League\Fractal\TransformerAbstract;
 
 class BaseTransformer extends TransformerAbstract
@@ -184,8 +183,4 @@ class BaseTransformer extends TransformerAbstract
     {
         return $this->defaultIncludes;
     }
-
-
-
-
 }

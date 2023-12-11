@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Criteria\RequestCriteria;
 use App\Helpers\ResponseBuilder;
 use App\Transformers\BaseTransformer;
+use App\Transformers\KeyValTransformer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -30,6 +31,13 @@ class APIBaseController extends Controller
         $collection = $this->repository->paginate($request->get('per_page'));
 
         return $this->response->success($this->transformer->transformMany($collection)->toArray());
+    }
+
+    public function keyValList(string $field, Request $request): JsonResponse
+    {
+        $collection = $this->repository->simplePaginate($request->get('per_page'), ['id', $field]);
+
+        return $this->response->success((new KeyValTransformer($request, $field))->transform($collection));
     }
 
     public function show(int $id, Request $request): JsonResponse
