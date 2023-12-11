@@ -4,9 +4,6 @@
         <div class="header">
             <div class="text">
                 <span class="title">{{ $enrollment->entity->title }}</span>
-                @if(!is_null($enrollment->entity->mainTeacher()?->full_name))
-                    <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
-                @endif
             </div>
         </div>
     </div>
