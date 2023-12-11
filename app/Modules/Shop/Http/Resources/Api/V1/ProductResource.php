@@ -4,6 +4,7 @@ namespace App\Modules\Shop\Http\Resources\Api\V1;
 
 use App\Core\Attribute\Http\Resources\Api\V1\ProductPropertyAttribute;
 use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -12,8 +13,8 @@ class ProductResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param Request $request
-     * @return array
+     * @param \Illuminate\Http\Request $request
+     * @return array|Arrayable|\JsonSerializable
      */
     public function toArray($request)
     {
@@ -26,6 +27,7 @@ class ProductResource extends JsonResource
             'short_description' => $this->short_description,
             'long_description' => $this->long_description,
             'recommended_products' => self::collection($this->recommended_products),
+            'main_image' => $this->main_image,
             'images' => GalleryImageResource::collection($this->whenLoaded('images')),
             'variants' => VariantResource::collection($this->whenLoaded('variants')),
             'attributes' => ProductPropertyAttribute::collection($this->whenLoaded('attributes')),
@@ -39,7 +41,7 @@ class ProductResource extends JsonResource
         // TODO:Ask about a dedicated key for each project
         $appName = $request->header('APP-NAME');
         if (!is_null($appName)) {
-            if ($appName === 'lux_cake') {
+            if ($appName === 'ye_jabe') {
                 return [
                     [
                         'id' => 1,

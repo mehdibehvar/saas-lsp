@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\Shop\Entities\Product;
 use Illuminate\Http\Request;
 
 class TermController extends Controller
@@ -24,13 +25,20 @@ class TermController extends Controller
             $terms = $terms->orderBy('id', $request->get('order_by'));
         }
 
-        $terms = $terms->get($apiDto->getColumns());
+        $terms = $terms->get($apiDto->getColumns())->toArray();
 
-        $terms->each(function ($term){
-            $term->posts_count = $term->posts()->where('status', PostStatus::Published)->count();
-        });
 
-        return JsonResponse::success('', $terms->toArray());
+        if ($request->filled('options') && $request->get('options') == 'flat_shop_products') {
+            foreach ($terms as &$term){
+                    $products = $term['on_sale_shop_products_with_limit'];
+                    $flatten = flat_descendants($term, "on_sale_shop_products_with_limit","children_nodes");
+                    $mergedItem = array_merge($products, $flatten);
+                    $term['on_sale_shop_products_with_limit'] = array_filter($mergedItem);
+                    unset($term['children_nodes']);
+                }
+        }
+
+        return JsonResponse::success('',$terms );
     }
 
     public function find(Request $request, $id)
@@ -46,4 +54,6 @@ class TermController extends Controller
 
         return JsonResponse::success('', $term->toArray());
     }
+
+
 }

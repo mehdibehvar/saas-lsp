@@ -1187,3 +1187,16 @@ if (!function_exists('newLabel')) {
         return Coupon::newLabel();
     }
 }
+if (!function_exists('flat_descendants')) {
+    function flat_descendants($model, $key = null, $descendName = "children_nodes")
+    {
+        $result = [];
+        foreach ($model[$descendName] as $child) {
+            $result[] = is_null($key) ? $child : $child[$key];
+            if ($child[$descendName]) {
+                $result = array_merge($result, flat_descendants($child, $key, $descendName));
+            }
+        }
+        return $result;
+    }
+}
