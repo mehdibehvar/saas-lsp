@@ -5,29 +5,29 @@
 
     <div class="col-12 mt-2 mb-4">
         <div class="row">
-            <div class="col-6 col-lg-3 col-sm-4">
-                <div class="card-checked channel flex-row gap-2">
-                    <i class="si-email-r icon"></i>
+            <div class="col-xxl-2-5 col-sm-4 col-6">
+                <div class="card-checked channel flex-row justify-content-start gap-2">
+                    <i class="si-smartphone-r icon"></i>
                     <p class="text">پیامک</p>
                     <input class="hide" type="radio" name="channel" value="sms" data-text_btn="ارسال پیامک">
                 </div>
             </div>
-            <div class="col-6 col-lg-3 col-sm-4">
-                <div class="card-checked channel flex-row gap-2">
+            <div class="col-xxl-2-5 col-sm-4 col-6">
+                <div class="card-checked channel flex-row justify-content-start gap-2">
                     <i class="si-email-r icon"></i>
                     <p class="text">ایمیل</p>
                     <input class="hide" type="radio" name="channel" value="email" data-text_btn="ارسال ایمیل">
                 </div>
             </div>
-            <div class="col-6 col-lg-3 col-sm-4">
-                <div class="card-checked channel flex-row gap-2">
+            <div class="col-xxl-2-5 col-sm-4 col-6">
+                <div class="card-checked channel flex-row justify-content-start gap-2">
                     <i class="si-telegram icon"></i>
                     <p class="text">تلگرام</p>
                     <input class="hide" type="radio" name="channel" value="telegram" data-text_btn="ارسال پیام در تلگرام">
                 </div>
             </div>
-            <div class="col-6 col-lg-3 col-sm-4">
-                <div class="card-checked channel flex-row gap-2">
+            <div class="col-xxl-2-5 col-sm-4 col-6">
+                <div class="card-checked channel flex-row justify-content-start gap-2">
                     <i class="si-whatsapp icon"></i>
                     <p class="text">واتساپ</p>
                     <input class="hide" type="radio" name="channel" value="whatsapp" data-text_btn="ارسال پیام در واتساپ">
@@ -67,7 +67,7 @@
     @php($customVariableKeys = ['user.id', 'user.display_name', 'user.email', 'user.mobile'])
     @isset($customVariableKeys)
         <div class="col-12">
-            <p class="fw-700">شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
+            <p class="fw-700 mb-2 mt-4">شما می توانید از متغیرهای زیر در محتوای نوتیفیکیشن و یا عنوان ایمیل استفاده کنید:</p>
         </div>
         <div class="col-12 vars ltr">
             @foreach($customVariableKeys as $keys)

@@ -397,6 +397,9 @@ textarea:not(.select2-search__field, .editable),
             border-left-color: var(--primary-5) !important;
         }
     }
+    select{
+        height: 100%;
+    }
 }
 .card-checked {
     padding: 16px 24px;

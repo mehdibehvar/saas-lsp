@@ -32,10 +32,10 @@
 
         <div class="col-12">
             <div class="row">
-                <div class="col-xxl-7 col-lg-6">
+                <div class="col-xxl-7 col-xl-5 col-lg-4">
                     <textarea name="result" placeholder="نتیجه پیگیری ..."></textarea>
                 </div>
-                <div class="col-xxl-5 col-lg-6">
+                <div class="col-xxl-5 col-xl-7 col-lg-8">
                     <div class="row">
                         <div class="col-sm-6 col-lg-12">
                             <div class="input-group">
