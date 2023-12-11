@@ -10,6 +10,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use App\Modules\HLMS\Entities\Course as HlmsCourse;
 
 class EnrollmentService
 {
@@ -27,7 +28,7 @@ class EnrollmentService
 
     }
 
-    public function save(): bool
+    public function save(): Enrollment
     {
         $enrolled = $this->enroll($this->entity, $this->enrollmentType);
 
@@ -78,7 +79,7 @@ class EnrollmentService
 
     public function setCartId(int $cartId): self
     {
-        if ($payAmount <= 0) {
+        if ($cartId <= 0) {
             throw new \InvalidArgumentException('Cart id can not be under 0');
         }
 
@@ -104,27 +105,26 @@ class EnrollmentService
         return $this->description;
     }
 
-    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): bool
+    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): Enrollment
     {
         if (Enrollment::haveAlreadyEnrolled($entity, $this->user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
-        $enrollment = new Enrollment();
-        $enrollment->type = $enrollmentType;
-        $enrollment->pay_amount = $this->getPayAmount();
-        $enrollment->user()->associate($this->user);
-        $enrollment->entity_type = $entity->getMorphClass();
-        $enrollment->entity_id = $entity->id;
-        $enrollment->access_percent = 100;
-        $enrollment->cart_id = $this->getCartId();
-        $enrollment->is_active = true;
-        $enrollment->hash = EnrollmentHashGenerator::generate();
-        $enrollment->description = $this->getDescription();
-        $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->created_at = $this->getCreatedAt() ?? Carbon::now();
-
-        return $enrollment->save();
+        return Enrollment::query()->create([
+            'type' => $enrollmentType,
+            'pay_amount' => $this->getPayAmount(),
+            'user_id' => $this->user->id,
+            'entity_type' => $entity->getMorphClass(),
+            'entity_id' => $entity->id,
+            'access_percent' => 100,
+            'cart_id' => $this->getCartId(),
+            'is_active' => true,
+            'hash' => EnrollmentHashGenerator::generate(),
+            'description' => $this->getDescription(),
+            'support_expiration_date' => Carbon::now()->addYear(),
+            'created_at' => $this->getCreatedAt() ?? Carbon::now(),
+        ]);
     }
 
     private function enrollGiftsOfEntity(): bool

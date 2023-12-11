@@ -126,10 +126,10 @@ class EnrollmentController extends Controller
         $enrollmentService = new EnrollmentService($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType);
         $enrollmentService->setPayAmount($enrollFreelyValidator->get('pay_amount', 0));
         $enrollmentService->setDescription($description);
-        $subscription->save();
+        $enrollment = $enrollmentService->save();
 
         event(new EnrollmentRegistered(
-            Enrollment::find($subscription->id),
+            Enrollment::find($enrollment->id),
             $user,
             $request->ip()
         ));
@@ -249,7 +249,12 @@ class EnrollmentController extends Controller
         $enrollments = $enrollmentService->getCreationData();
         foreach ($enrollments as $enr)
             try {
-                $newEnrollments[] = Enrollment::direct($enr['entity'], $enr['user'], $enr['type'], $enr['price'], $enr['isFree'], $enr['paidAt'])->save();
+                $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
+                ->setPayAmount($enr['price'])
+                ->setForceFree($enr['isFree'])
+                ->setCreatedAt($enr['paidAt'])
+                ->save();
+
             } catch (EnrollmentApplicationException $e) {
                 $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
             }

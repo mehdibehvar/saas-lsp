@@ -98,32 +98,6 @@ class Enrollment extends Model
         });
     }
 
-    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false, $created_at = null, ?int $cartId = null): Enrollment
-    {
-        if (self::haveAlreadyEnrolled($entity, $user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
-        }
-
-        /*if ($product->isNotFree() && !$forceFree) {
-            throw EnrollmentApplicationException::productIsNotFree();
-        }*/
-
-        $enrollment = new self();
-        $enrollment->type = $enrollmentType;
-        $enrollment->pay_amount = $payAmount;
-        $enrollment->user()->associate($user);
-        $enrollment->entity_type = $entity->getMorphClass();
-        $enrollment->entity_id = $entity->id;
-        $enrollment->access_percent = 100;
-        $enrollment->cart_id = $cartId;
-        $enrollment->is_active = true;
-        $enrollment->hash = EnrollmentHashGenerator::generate();
-        $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->created_at = $created_at ?? Carbon::now();
-
-        return $enrollment;
-    }
-
     public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
