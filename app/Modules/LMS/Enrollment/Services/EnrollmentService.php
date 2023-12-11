@@ -32,7 +32,7 @@ class EnrollmentService
     {
         $enrolled = $this->enroll($this->entity, $this->enrollmentType);
 
-        $this->enrollGiftsOfEntity();
+        $this->enrollGiftsOfEntity($enrolled);
 
         return $enrolled;
     }
@@ -105,13 +105,13 @@ class EnrollmentService
         return $this->description;
     }
 
-    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): Enrollment
+    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType, Enrollment $giftSource = null): Enrollment
     {
         if (Enrollment::haveAlreadyEnrolled($entity, $this->user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
-        return Enrollment::query()->create([
+        $data = [
             'type' => $enrollmentType,
             'pay_amount' => $this->getPayAmount(),
             'user_id' => $this->user->id,
@@ -124,10 +124,19 @@ class EnrollmentService
             'description' => $this->getDescription(),
             'support_expiration_date' => Carbon::now()->addYear(),
             'created_at' => $this->getPaidAt() ?? Carbon::now(),
-        ]);
+        ];
+
+        if($giftSource){
+            $data['payload'] = json_encode([
+                'gift_because_of' => $giftSource->id,
+                'gift_source' => $entity->getMorphClass(),
+            ]);
+        }
+
+        return Enrollment::query()->create($data);
     }
 
-    private function enrollGiftsOfEntity(): bool
+    private function enrollGiftsOfEntity(Enrollment $mainEnrollment): bool
     {
         if (empty($this->entity->gift_products)) {
             return false;
@@ -139,13 +148,13 @@ class EnrollmentService
         foreach ($products as $productId) {
             $product = Product::find($productId);
             $this->setPayAmount(0);
-            $this->enroll($product, EnrollmentType::Product);
+            $this->enroll($product, EnrollmentType::Product, $mainEnrollment);
         }
 
         foreach ($productItems as $itemId) {
             $productItem = ProductItem::find($itemId);
             $this->setPayAmount(0);
-            $this->enroll($productItem, EnrollmentType::Chapter);
+            $this->enroll($productItem, EnrollmentType::Chapter, $mainEnrollment);
         }
 
         return true;
