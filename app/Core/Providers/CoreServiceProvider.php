@@ -8,14 +8,15 @@ use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Commands\DispatchAbandonedTasks;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
-use App\Core\Notification\Channels\KavenegarChannel;
+use App\Core\Language\Providers\LanguageServiceProvider;
+use App\Core\Notify\Channels\KavenegarChannel;
+use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
-use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
@@ -38,11 +39,12 @@ class CoreServiceProvider extends ServiceProvider
 
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
-        $this->app->register(NotificationEventServiceProvider::class);
+        $this->app->register(NotifyServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
         $this->app->register(AutoActionEventServiceProvider::class);
         $this->app->register(AutoActionPoliciesServiceProvider::class);
         $this->app->register(BIServiceProvider::class);
+        $this->app->register(LanguageServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
@@ -108,7 +110,6 @@ class CoreServiceProvider extends ServiceProvider
             'Authentication/Database/Migrations',
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
-            'NotificationTemplate/Database/Migrations',
             'Persona/Database/Migrations',
             'ShortLink/Database/Migrations',
             'Term/Database/Migrations',
@@ -119,7 +120,7 @@ class CoreServiceProvider extends ServiceProvider
             'Platform/EntitiesMap/Database/Migrations',
             'Platform/Icon/Database/Migrations',
             'Platform/Quickbar/Database/Migrations',
-            'Notification/Database/Migrations',
+            'Notify/Database/Migrations',
             'Announcement/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',

@@ -5,6 +5,7 @@ namespace App\Modules\Messenger\Conversation\Database\factories;
 use App\Modules\Messenger\Conversation\Enums\ConversationType;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use Exception;
+use App\Core\User\Entities\User;
 use function fake;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
