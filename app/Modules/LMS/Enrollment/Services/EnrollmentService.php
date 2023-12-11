@@ -16,7 +16,7 @@ class EnrollmentService
 {
     private int $payAmount = 0;
     private bool $forceFree = false;
-    private ?Carbon $createdAt = null;
+    private ?Carbon $paidAt = null;
     private ?int $cartId = null;
     private ?string $description = null;
 
@@ -65,16 +65,16 @@ class EnrollmentService
         return $this->forceFree;
     }
 
-    public function setCreatedAt(Carbon $createdAt): self
+    public function setPaidAt(Carbon $paidAt): self
     {
-        $this->createdAt = $createdAt;
+        $this->paidAt = $paidAt;
 
         return $this;
     }
 
-    public function getCreatedAt(): ?Carbon
+    public function getPaidAt(): ?Carbon
     {
-        return $this->createdAt;
+        return $this->paidAt;
     }
 
     public function setCartId(int $cartId): self
@@ -123,7 +123,7 @@ class EnrollmentService
             'hash' => EnrollmentHashGenerator::generate(),
             'description' => $this->getDescription(),
             'support_expiration_date' => Carbon::now()->addYear(),
-            'created_at' => $this->getCreatedAt() ?? Carbon::now(),
+            'created_at' => $this->getPaidAt() ?? Carbon::now(),
         ]);
     }
 

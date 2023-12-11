@@ -252,7 +252,7 @@ class EnrollmentController extends Controller
                 $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
                 ->setPayAmount($enr['price'])
                 ->setForceFree($enr['isFree'])
-                ->setCreatedAt($enr['paidAt'])
+                ->setPaidAt($enr['paidAt'])
                 ->save();
 
             } catch (EnrollmentApplicationException $e) {
