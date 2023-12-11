@@ -558,20 +558,17 @@
                 display: flex;
                 flex-direction: column;
                 gap: 4px;
-                @include truncate;
                 .title{
                     font-size: 18px;
                     font-weight: 700;
                     line-height: 30px;
                     font-variation-settings: "dots"4;
-                    @include truncate;
                 }
                 .subtitle{
                     font-size: 16px;
                     font-weight: 340;
                     line-height: 24px;
                     color: var(--secondary-60);
-                    @include truncate;
                 }
             }
         }
