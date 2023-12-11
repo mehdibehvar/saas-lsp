@@ -246,7 +246,7 @@ input {
 .show-after-check {
     display: none;
 }
-label {
+label, .t-label {
     @include typography("fs", "");
     @include typography("lh", "30px");
     @include typography("fw", "");

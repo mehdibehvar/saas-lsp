@@ -24,6 +24,20 @@
       }
     }
   }
+    &-table {
+        .scroll .item {
+            min-width: 85%;
+        }
+        .item .header, .item .header label, .footer {
+            &.lg{
+                font-size: 16px;
+                font-weight: 700;
+                i{
+                    font-size: 24px;
+                }
+            }
+        }
+    }
 }
 .list-row {
   > .content .list-col {

@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="footer">
-            <span class="ms-auto fs-14">متغیرهای قابل استفاده در متن:</span>
+            <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
             <div data-jsc="copy" data-value="#topic.creator.display_name#" data-tooltip="برای کپی کلیک کنید"
                  class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
                 #topic.creator.display_name#
