@@ -4,7 +4,8 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
-return new class extends OneTimeOperation {
+return new class extends OneTimeOperation
+{
     /**
      * Determine if the operation is being processed asyncronously.
      */
@@ -56,7 +57,7 @@ return new class extends OneTimeOperation {
         $newGiftStructure = [];
         foreach ($gifts as $giftId) {
             $product = Product::find($giftId);
-            $productItem = ProductItem::find($giftId);
+            $productItem = ProductItem::query()->where('id', $giftId)->first();
 
             if($product && $productItem->type != \App\Modules\LMS\Product\Enums\ProductItemType::Chapter){
                 $newGiftStructure['products'][] = "$product->id";
