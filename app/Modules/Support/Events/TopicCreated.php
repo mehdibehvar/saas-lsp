@@ -3,10 +3,11 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicCreated extends BaseBusinessEvent
+class TopicCreated extends SupportEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -20,17 +21,5 @@ class TopicCreated extends BaseBusinessEvent
     public static function entityVarName(): string
     {
         return 'topic';
-    }
-
-    public static function customVariables(): array
-    {
-        return [
-            'topic.title' => function(self $event) {
-                return $event->topic->title;
-            },
-            'topic.creator.display_name' => function (self $event) {
-                return $event->topic->creator->display_name;
-            }
-        ];
     }
 }

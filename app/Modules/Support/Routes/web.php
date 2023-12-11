@@ -3,6 +3,7 @@
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Http\Controllers\CommunityController;
 use App\Modules\Support\Http\Controllers\SupportReportController;
+use App\Modules\Support\Http\Controllers\SupportSettingController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -46,25 +47,25 @@ Route::prefix('support/topic')
     });
 
 Route::prefix('support')
+    ->name('support.')
     ->group(function () {
     Route::get('reports', [SupportReportController::class, 'screen'])
-        ->name('support.reports');
+        ->name('reports');
 
         Route::post('reports/filter-most-active-users', [SupportReportController::class, 'filterMostActiveUsers'])
-            ->name('support.reports.filterMostActiveUsers');
+            ->name('reports.filterMostActiveUsers');
 
         Route::post('reports/filter-most-liked-topics', [SupportReportController::class, 'filterMostLikedTopics'])
-            ->name('support.reports.filterMostLikedTopics');
+            ->name('reports.filterMostLikedTopics');
 
         Route::post('reports/filter-most-replies-topics', [SupportReportController::class, 'filterMostRepliesTopics'])
-            ->name('support.reports.filterMostRepliesTopics');
+            ->name('reports.filterMostRepliesTopics');
 
         Route::post('reports/filter-most-visited-topics', [SupportReportController::class, 'filterMostVisitedTopics'])
-            ->name('support.reports.filterMostVisitedTopics');
+            ->name('reports.filterMostVisitedTopics');
 
-    Route::get('setting', function () {
-        return view('modules.support.setting');
-    })->name('support.setting');
+    Route::get('setting', [SupportSettingController::class, 'screen'])
+        ->name('setting');
 });
 
 // Replies routes

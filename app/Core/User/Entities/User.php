@@ -26,6 +26,7 @@ use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use App\Modules\SalesFlow\Cart\Traits\HasCart;
 use App\Modules\Shop\Entities\Order as ShopOrder;
+use App\Modules\Support\Entities\Reply;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
@@ -730,5 +731,10 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             ->first();
 
         return $setting?->meta_value;
+    }
+
+    public function replies(): HasMany
+    {
+        return $this->hasMany(Reply::class, 'replier_id');
     }
 }
