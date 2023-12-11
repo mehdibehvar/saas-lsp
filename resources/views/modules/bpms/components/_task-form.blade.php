@@ -5,7 +5,7 @@
     @csrf
     <div id="response-message"></div>
 
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>کاربر</label>
             <select name="user" class="user" data-ajax_select="/api/v1/users"
@@ -19,13 +19,13 @@
             </select>
         </div>
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>نام</label>
             <input type="text" name="full_name" value="{{ $user->display_name ?? ($taskInfo->username ?? '') }}">
         </div>
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>موبایل</label>
             <input type="text" class="ltr" name="mobile" value="{{ $user->mobile ?? ($taskInfo->mobile ?? '') }}">
@@ -40,7 +40,7 @@
         </div>
     @endif
 
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>انتخاب محصول</label>
             <select name="related_to" class="related_to" required="required"
@@ -55,7 +55,7 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="owner"
@@ -77,7 +77,7 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>وضعیت</label>
             <select name="state" class="select2">
@@ -88,7 +88,7 @@
             </select>
         </div>
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>اولویت</label>
             <select name="priority" class="select2">
@@ -100,7 +100,7 @@
             </select>
         </div>
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>زمان پیگیری</label>
             <input type="text" name="next_followup_date" autocomplete="off"

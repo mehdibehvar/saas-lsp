@@ -11,20 +11,20 @@
                     <div class="col-12">
                         <div class="row">
                             @foreach($workflow->variables as $variable)
-                                <div class="col-lg-3 col-md-4 col-6">
-                                    <div class="text-secondary-70">{{ $variable->name_fa }}</div>
+                                <div class="col-xxl-3 col-xl-4 col-6">
+                                    <div class="text-secondary-70 fw-700">{{ $variable->name_fa }}</div>
                                     <span>{{ $task->getVariableValue($variable) }}</span>
                                 </div>
                             @endforeach
                         </div>
                     </div>
                     <div class="col-12">
-                        <div class="line-separator first p-0 mt-0"></div>
+                        <div class="line-separator first empty"></div>
                     </div>
                 @endif
 
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">شناسه</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">شناسه</div>
                     <span class="d-flex align-items-center gap-2 cursor-pointer" data-jsc="copy"
                           data-value="{{ $task->id }}">
                         <i class="si-copy-r"></i>
@@ -32,8 +32,8 @@
                     </span>
                 </div>
                 @if($task->mobile)
-                    <div class="col-lg-3 col-md-4 col-6">
-                        <div class="text-secondary-70">اطلاعات تماس</div>
+                    <div class="col-xxl-3 col-xl-4 col-6">
+                        <div class="text-secondary-70 fw-700">اطلاعات تماس</div>
                         <span class="d-flex align-items-center gap-2 cursor-pointer" data-jsc="copy"
                               data-value="{{ $task->mobile }}">
                             <i class="si-copy-r"></i>
@@ -48,51 +48,51 @@
                         @endif
                     </div>
                 @endif
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">کاربر مربوطه</div>
-                    <img class="avatar lg ms-2" data-tooltip="{{ $task->full_name ?? $task->user->display_name }}"
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">کاربر مربوطه</div>
+                    <img class="avatar ms-2" data-tooltip="{{ $task->full_name ?? $task->user->display_name }}"
                          src="{{ $task->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->full_name ?? $task->user->display_name }}</span>
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">پیگیری کننده</div>
-                    <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">پیگیری کننده</div>
+                    <img class="avatar ms-2" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
                          src="{{ $task->owner?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">ایجاد کننده</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">ایجاد کننده</div>
                     @if(!is_null($task->creator))
-                        <img class="avatar lg ms-2" data-tooltip="{{ $task->creator->display_name }}"
+                        <img class="avatar ms-2" data-tooltip="{{ $task->creator->display_name }}"
                              src="{{ $task->creator->avatar_url }}">
                         <span>{{ $task->creator->display_name }}</span>
                     @else
                         <span>
-                            <img class="avatar lg ms-2" data-tooltip="سیستم"
+                            <img class="avatar ms-2" data-tooltip="سیستم"
                                  src="{{ Vite::asset('resources/assets/img/7l-robot-light.png') }}">
                             سیستم
                         </span>
                     @endif
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">محصول</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">محصول</div>
                     <span class="fs-13">{{ $task->getEntityTitle() }}</span>
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">قیف مربوطه</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">قیف مربوطه</div>
                     <span>{{ $task->workflow->name_fa }}</span>
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">وضعیت</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">وضعیت</div>
                     <span class="{{ $task->state->position->textColor() }}">{{ $task->state->name_fa }}</span>
                 </div>
-                <div class="col-lg-3 col-md-4 col-6">
-                    <div class="text-secondary-70">اولویت</div>
+                <div class="col-xxl-3 col-xl-4 col-6">
+                    <div class="text-secondary-70 fw-700">اولویت</div>
                     <span class="{{ $task->priority->textColor() }}">{{ $task->priority->toPersian() }}</span>
                 </div>
                 @if($task->current_success_probability)
-                    <div class="col-lg-3 col-md-4 col-6">
-                        <div class="text-secondary-70">احتمال موفقیت</div>
+                    <div class="col-xxl-3 col-xl-4 col-6">
+                        <div class="text-secondary-70 fw-700">احتمال موفقیت</div>
                         <div class="d-flex align-items-center gap-2">
                         <span class="radio-image info"
                               style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></span>
@@ -103,20 +103,20 @@
 
                 <div class="col-12">
                     <div class="row">
-                        <div class="col-lg-3 col-md-4 col-6">
-                            <div class="text-secondary-70">کل پیگیری ها</div>
+                        <div class="col-xxl-3 col-xl-4 col-6">
+                            <div class="text-secondary-70 fw-700">کل پیگیری ها</div>
                             <span>{{ $task->followup_count }}</span>
                         </div>
-                        <div class="col-lg-3 col-md-4 col-6">
-                            <div class="text-secondary-70">کدهای تخفیف</div>
+                        <div class="col-xxl-3 col-xl-4 col-6">
+                            <div class="text-secondary-70 fw-700">کدهای تخفیف</div>
                             <span>{{ count($followupManager->taskCoupons) }}</span>
                         </div>
-                        <div class="col-lg-3 col-md-4 col-6">
-                            <div class="text-secondary-70">پیام های ارسال شده</div>
+                        <div class="col-xxl-3 col-xl-4 col-6">
+                            <div class="text-secondary-70 fw-700">پیام های ارسال شده</div>
                             <span>{{ count($followupManager->taskNotices) }}</span>
                         </div>
-                        <div class="col-lg-3 col-md-4 col-6">
-                            <div class="text-secondary-70">خرید ها و اقدامات</div>
+                        <div class="col-xxl-3 col-xl-4 col-6">
+                            <div class="text-secondary-70 fw-700">خرید ها و اقدامات</div>
                             <span>{{ count($followupManager->enrollments) }}</span>
                         </div>
                     </div>
@@ -125,25 +125,25 @@
                 <div class="col-12">
                     <div class="row">
                         @if($task->last_followup_date)
-                            <div class="col-lg-3 col-md-4 col-6">
-                                <div class="text-secondary-70">تاریخ آخرین پیگیری</div>
+                            <div class="col-xxl-3 col-xl-4 col-6">
+                                <div class="text-secondary-70 fw-700">تاریخ آخرین پیگیری</div>
                                 <span>{{ nice_date($task->last_followup_date, '%d %B Y H:i') }}</span>
                             </div>
                         @endif
                         @if($task->next_followup_date)
-                            <div class="col-lg-3 col-md-4 col-6">
-                                <div class="text-secondary-70">تاریخ پیگیری بعدی</div>
+                            <div class="col-xxl-3 col-xl-4 col-6">
+                                <div class="text-secondary-70 fw-700">تاریخ پیگیری بعدی</div>
                                 <span>{{ nice_date($task->next_followup_date, '%d %B Y H:i') }}</span>
                             </div>
                         @endif
                         @if($task->must_done_at)
-                            <div class="col-lg-3 col-md-4 col-6">
-                                <div class="text-secondary-70">تاریخ پایان مهلت انجام تسک</div>
+                            <div class="col-xxl-3 col-xl-4 col-6">
+                                <div class="text-secondary-70 fw-700">تاریخ پایان مهلت انجام تسک</div>
                                 <span>{{ nice_date($task->must_done_at, '%d %B Y H:i') }}</span>
                             </div>
                         @endif
-                        <div class="col-lg-3 col-md-4 col-6">
-                            <div class="text-secondary-70">تاریخ ایجاد</div>
+                        <div class="col-xxl-3 col-xl-4 col-6">
+                            <div class="text-secondary-70 fw-700">تاریخ ایجاد</div>
                             <span>{{ nice_date($task->must_done_at, '%d %B Y H:i') }}</span>
                         </div>
                     </div>
@@ -151,8 +151,10 @@
 
                 @if(!empty($taskInfo->normalized_description))
                     <div class="col-12">
-                        <div class="text-secondary-70">توضیحات</div>
-                        <span>{!! $taskInfo->normalized_description !!}</span>
+                        <div class="list-row-simple mx-0 mt-4">
+                            <div class="text-secondary-70 fw-700">توضیحات</div>
+                            <span>{!! $taskInfo->normalized_description !!}</span>
+                        </div>
                     </div>
                 @endif
             </div>

@@ -10,7 +10,7 @@
     @endif
     <input type="hidden" name="source" value="task:{{ $task->id }}">
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xxxl-4">
         <div class="input-group">
             <label class="d-flex">
                 <span>کدتخفیف</span>
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xxxl-4 col-xl-6 col-lg-12 col-md-6">
         <div class="input-group">
             <label for="type">نوع</label>
             <select name="type" class="select2">
@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xxxl-4 col-xl-6 col-lg-12 col-md-6">
         <div class="input-group">
             <label for="value">درصد یا مبلغ</label>
             <input type="number" name="value" class="ltr" value="{{ $coupon->value ?? '' }}">
@@ -55,21 +55,21 @@
         </div>
     @endif
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xl-4 col-md-6">
         <div class="input-group">
             <label for="capacity">تعداد قابل استفاده</label>
             <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? 1 }}">
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xl-4 col-md-6">
         <div class="input-group">
             <label for="min_cart_price">حداقل مبلغ سفارش</label>
             <input type="number" name="min_cart_price" value="{{ $coupon->min_cart_price ?? 0 }}">
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-12">
+    <div class="col-xl-4 col-md-6">
         <div class="input-group">
             <label for="expires_at">انقضا</label>
             <input type="text" name="expires_at" class="datepicker-end ltr"
