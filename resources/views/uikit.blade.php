@@ -27,10 +27,10 @@
                                                 <input type="checkbox">
                                                 ارسال به مدرس
                                             </label>
-                                            <label>
+                                            <span class="t-label">
                                                 <input type="checkbox">
                                                 ارسال به <input class="sm" type="number" style="width: 70px"> منتور فعال
-                                            </label>
+                                            </span>
                                         </div>
                                     </div>
                                     <div class="scroll">
@@ -56,7 +56,7 @@
                                         </div>
                                     </div>
                                     <div class="footer">
-                                        <span class="ms-auto">متغیرهای قابل استفاده در متن:</span>
+                                        <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
                                         <div class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast" data-jsc="copy" data-value="{{ rand(1,100) }}">#topic</div>
                                         <div class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast" data-jsc="copy" data-value="{{ rand(1,100) }}">#topic</div>
                                         <div class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast" data-jsc="copy" data-value="{{ rand(1,100) }}">#topic</div>
