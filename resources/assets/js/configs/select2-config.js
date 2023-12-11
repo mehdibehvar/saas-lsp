@@ -7,7 +7,6 @@ export const select2Ajax = function (selector, callback) {
     $(selector).each(function () {
         $(this).select2({
             selectionCssClass: "w-100 " + $(this).data('class'),
-            dropdownCssClass: $(this).data('dropdown-class'),
             placeholder:function () {
                 return $(this).data('placeholder');
             },
@@ -31,25 +30,35 @@ export const select2Ajax = function (selector, callback) {
 
 $(function() {
     $('.select2').select2({
-        placeholder: 'انتخاب کنید'
+        placeholder: 'انتخاب کنید',
+        width: 'resolve',
+
     });
     $('.select2-sm').select2({
         placeholder: 'انتخاب کنید',
-        selectionCssClass: "sm"
+        selectionCssClass: "sm",
+        width: 'resolve',
+
     });
     $('.select2-solid').select2({
         placeholder: 'انتخاب کنید',
         selectionCssClass: "b-0",
-        dropdownCssClass: "b-0"
+        dropdownCssClass: "b-0",
+        width: 'resolve',
+
     });
     $('.select2-sm-solid').select2({
         placeholder: 'انتخاب کنید',
         selectionCssClass: "sm b-0",
-        dropdownCssClass: "b-0"
+        dropdownCssClass: "b-0",
+        width: 'resolve',
+
     });
     $(".select2-tags").select2({
         placeholder: 'تایپ کنید',
-        tags: true
+        tags: true,
+        width: 'resolve',
+
     });
 
     select2Ajax('.select2-ajax', function (data) {
@@ -62,6 +71,23 @@ $(function() {
         return {
             results: results,
         };
+    });
+
+
+    //Select2 rtl
+    let $eventSelect = $(".select2");
+    $eventSelect.select2();
+    $eventSelect.on("select2:opening", function (e) {
+        $('.select2-dropdown').parent().remove()
+    });
+    $eventSelect.on("select2:open", function (e) {
+        let select2Dropdown = $('.select2-dropdown')
+        select2Dropdown.removeClass('lg md')
+        let select2DropdownRightPosition = 0;
+        select2DropdownRightPosition = ($(window).width() - (select2Dropdown.offset().left + select2Dropdown.outerWidth()));
+        select2Dropdown.removeProp('right')
+        select2Dropdown.css('right', select2DropdownRightPosition).css('left', 'inherit !important')
+        select2Dropdown.addClass($(this).data('dropdown-css-class'))
     });
 });
 
