@@ -47,22 +47,6 @@
         </div>
         <div class="footer">
             <span class="ms-auto fs-14">متغیرهای قابل استفاده در متن:</span>
-            <div data-jsc="copy" data-value="#actor.id#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #actor.id#
-            </div>
-            <div data-jsc="copy" data-value="#actor.display_name#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #actor.display_name#
-            </div>
-            <div data-jsc="copy" data-value="#actor.email#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #actor.email#
-            </div>
-            <div data-jsc="copy" data-value="#actor.mobile#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #actor.mobile#
-            </div>
             <div data-jsc="copy" data-value="#topic.creator.display_name#" data-tooltip="برای کپی کلیک کنید"
                  class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
                 #topic.creator.display_name#

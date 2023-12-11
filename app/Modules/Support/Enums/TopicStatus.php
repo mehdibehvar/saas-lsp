@@ -15,6 +15,11 @@ enum TopicStatus: int
         return $this == self::RESOLVED;
     }
 
+    public function isOpened(): bool
+    {
+        return $this == self::OPENED;
+    }
+
     public function isClosed(): bool
     {
         return $this == self::CLOSED;

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Modules\Support\Notifications;
+namespace App\Modules\Support\Services\Notification;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Utilities\UrlParser;
+use App\Modules\Support\Entities\Topic;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -14,18 +14,18 @@ class SupportNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(private BusinessEvent $notificationEvent, private readonly array $options)
+    public function __construct(private readonly Topic $topic, private readonly NotificationOptions $options)
     {
     }
 
     public function via($notifiable)
     {
         $channels = [];
-        if (!empty($this->options['sms'])) {
+        if (!$this->options->empty('sms')) {
             $channels[] = 'sms';
         }
 
-        if (!empty($this->options['email'])) {
+        if (!$this->options->empty('email')) {
             $channels[] = 'mail';
         }
 
@@ -34,15 +34,15 @@ class SupportNotification extends Notification implements ShouldQueue
 
     public function toMail($notifiable)
     {
-        if (empty($this->options['email_content'])) {
+        if ($this->options->empty('email_content')) {
             throw new RuntimeException('The content message is empty!');
         }
-        $content = $this->compileMessage($this->options['email_content']);
+        $content = $this->compileMessage($this->options->get('email_content'));
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return (new MailMessage)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject($this->options['email_title'] ?? 'اطلاع رسانی')
+            ->subject($this->options->get('email_title', 'اطلاع رسانی'))
             ->markdown('vendor.notifications.email', [
                 'level' => null,
                 'introLines' => $lines,
@@ -52,11 +52,11 @@ class SupportNotification extends Notification implements ShouldQueue
 
     public function toSms($notifiable)
     {
-        if (empty($this->options['sms_content'])) {
+        if ($this->options->empty('sms_content')) {
             throw new RuntimeException('The content message is empty!');
         }
 
-        $message = $this->compileMessage($this->options['sms_content']);
+        $message = $this->compileMessage($this->options->get('sms_content'));
 
         return [
             'type' => 'message',
@@ -67,14 +67,28 @@ class SupportNotification extends Notification implements ShouldQueue
 
     private function compileMessage($message)
     {
-        $customVariables = BusinessEventUtil::getCustomVariables($this->notificationEvent);
-        foreach ($customVariables as $key => $callback) {
-            if (! is_callable($callback)) {
+        foreach ($this->customVariables() as $key => $callback) {
+            if (!is_callable($callback)) {
                 continue;
             }
-            $message = str_replace("#$key#", $callback($this->notificationEvent), $message);
+            $message = str_replace("#$key#", $callback($this->topic), $message);
         }
 
         return $message;
+    }
+
+    private function customVariables(): array
+    {
+        return [
+            'topic.title' => function (Topic $topic) {
+                return $topic->title;
+            },
+            'topic.creator.display_name' => function (Topic $topic) {
+                return $topic->creator->display_name;
+            },
+            'topic.url' => function (Topic $topic) {
+                return UrlParser::parse($topic, setting('support_topic_url_variabled'));
+            }
+        ];
     }
 }

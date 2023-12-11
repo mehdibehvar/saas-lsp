@@ -7,7 +7,7 @@ use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDisliked extends BaseBusinessEvent
+class TopicDisliked extends SupportEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -28,21 +28,6 @@ class TopicDisliked extends BaseBusinessEvent
         return [
             'antiAction' => TopicLiked::class,
             'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
-        ];
-    }
-
-    public static function customVariables(): array
-    {
-        return [
-            'topic.title' => function(self $event) {
-                return $event->topic->title;
-            },
-            'topic.creator.display_name' => function (self $event) {
-                return $event->topic->creator->display_name;
-            },
-            'topic.url' => function (self $event) {
-                return UrlParser::parse($event->topic, setting('support_topic_url_variabled'));
-            }
         ];
     }
 }

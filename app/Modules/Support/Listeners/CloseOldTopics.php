@@ -26,13 +26,9 @@ class CloseOldTopics
             return;
         }
 
-        $html = '<ul class="my-2">';
         foreach ($topics as $topic) {
             $topic->close()->save();
-            $html .= "<li><a href='$topic->url'>$topic->title</a></li>";
         }
-        $html .= "</ul>";
         // TODO: send email.
-        // MailService::send( 'avand.loghman+cron@gmail.com', $topics->count() . ' تاپیک بسته شد', 'support.cron-close-topics', ['html'=> $html] );
     }
 }
