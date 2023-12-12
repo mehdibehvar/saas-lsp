@@ -13,8 +13,9 @@ class TermShopProductTransformer extends BaseResourceTransformer
         $term = (array)$this->resource;
         $products = $term['on_sale_shop_products_with_limit'];
         $flatten = TermUtility::flatDescendants($term, "on_sale_shop_products_with_limit", "children_nodes");
-        $mergedItem = array_merge($products, $flatten);
-        $term['on_sale_shop_products_with_limit'] = array_filter($mergedItem);
+        $flatten = collect(array_filter($flatten))->collapse()->toArray();
+        $mergedItem = collect(array_merge($products, $flatten))->unique('id')->toArray();
+        $term['on_sale_shop_products_with_limit'] =$mergedItem;
         unset($term['children_nodes']);
         return $term;
     }
