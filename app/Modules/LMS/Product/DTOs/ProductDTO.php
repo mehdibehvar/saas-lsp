@@ -140,7 +140,7 @@ class ProductDTO
             if ($type == 'product') {
                 $items['products'][] = $id;
             } elseif ($type == 'product_item') {
-                $items['product_item'][] = $id;
+                $items['product_items'][] = $id;
             }
         }
 

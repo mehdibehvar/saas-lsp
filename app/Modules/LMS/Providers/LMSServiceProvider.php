@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class LMSServiceProvider extends ServiceProvider
 {
@@ -27,6 +28,8 @@ class LMSServiceProvider extends ServiceProvider
         $this->registerConfig();
 //        $this->registerViews();
         $this->loadMigrations();
+
+        OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Product/OneTimeOperations'));
     }
 
     /**
