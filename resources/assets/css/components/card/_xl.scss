@@ -20,4 +20,9 @@
       line-height: 35px;
     }
   }
+    &-table {
+        .item.fix {
+            padding: calc(var(--base-gutter) * 2.5);
+        }
+    }
 }

@@ -4,11 +4,12 @@ namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyCreated extends BaseBusinessEvent
+class ReplyCreated extends SupportEvent
 {
     public function __construct(public Topic $topic, public Reply $reply, public User $user)
     {
@@ -45,18 +46,6 @@ class ReplyCreated extends BaseBusinessEvent
                     return $event->user->hasRole($conditions['user_role']);
                 }
             ]
-        ];
-    }
-
-    public static function customVariables(): array
-    {
-        return [
-            'topic.title' => function (self $event) {
-                return $event->topic->title;
-            },
-            'topic.creator.display_name' => function (self $event) {
-                return $event->topic->creator->display_name;
-            }
         ];
     }
 }

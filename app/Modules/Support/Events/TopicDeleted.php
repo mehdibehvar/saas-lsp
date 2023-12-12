@@ -3,10 +3,11 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDeleted extends BaseBusinessEvent
+class TopicDeleted extends SupportEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -27,18 +28,6 @@ class TopicDeleted extends BaseBusinessEvent
         return [
             'antiAction' => TopicCreated::class,
             'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
-        ];
-    }
-
-    public static function customVariables(): array
-    {
-        return [
-            'topic.title' => function(self $event) {
-                return $event->topic->title;
-            },
-            'topic.creator.display_name' => function (self $event) {
-                return $event->topic->creator->display_name;
-            }
         ];
     }
 }

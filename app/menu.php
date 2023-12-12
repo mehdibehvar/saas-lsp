@@ -63,7 +63,7 @@ return [
         ["icon" => "si-modules-r", "title" => "جامعه ها", "url" => route('support.community.list'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'support', 'et' => 'support_topics']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('support.reports'), 'min_access' => RoleLevel::Supervisor],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support', 'menu' => 'support']), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support.setting'), 'min_access' => RoleLevel::Manager],
     ],
     "marketing" => [
         ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing.campaign.list'), 'min_access' => RoleLevel::Editor],
