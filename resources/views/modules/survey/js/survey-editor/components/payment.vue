@@ -62,12 +62,15 @@
 </template>
 
 <script>
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
 import {component as VueNumber} from '@coders-tm/vue-number-format'
 
 export default {
     components: {
+        QuillEditor,
         VueNumber,
         'Dialog': Dialog,
         'Button': Button,

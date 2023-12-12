@@ -16,6 +16,7 @@
     </div>
 @endsection
 @section('footer')
+    {{-- @include('Script::quill-editor-multiple') --}}
     @include('Script::date-picker')
     @include("Script::vue-template")
 @endsection

@@ -24,9 +24,8 @@
                     <input type="text" v-model="fields.title" name="title">
                 </div>
                 <div class="editor-box">
-                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                                 contentType="html"/>
                 </div>
             </div>
             <div class="footer">
@@ -37,15 +36,19 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
 export default {
+    components: {
+        QuillEditor,
+    },
     data() {
         return this.initialState();
     },
     methods: {
         initialState() {
             return {
-                editor: ClassicEditor,
                 actionForm: 'create',
                 showEditor: false,
                 wrapperIndex: 0,

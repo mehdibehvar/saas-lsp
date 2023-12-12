@@ -50,9 +50,7 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <ckeditor dir="rtl" :editor="editor"
-                                      v-model="fields.content"
-                                      :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                            <QuillEditor theme="snow" v-model:content="fields.content" contentType="html"/>
                         </div>
                         <div class="row align-items-center">
                             <div class="col-12">
@@ -112,7 +110,8 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import AutoComplete from "primevue/autocomplete";
@@ -120,6 +119,7 @@ import AutoComplete from "primevue/autocomplete";
 export default {
     components: {
         AutoComplete,
+        QuillEditor,
         'v-loading': Loading,
     },
     props: {
@@ -131,7 +131,6 @@ export default {
     },
     data() {
         return {
-            editor: ClassicEditor,
             hideAddVoice: true,
             isLoading: false,
             voice_url: '',

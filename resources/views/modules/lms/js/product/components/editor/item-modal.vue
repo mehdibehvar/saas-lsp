@@ -15,9 +15,8 @@
                     <input type="text" name="title" v-model="fields.title">
                 </div>
                 <div class="editor-box">
-                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                    <QuillEditor v-if="showEditor" theme="snow" :style="{ minHeight: '200px' }" v-model:content="fields.description"
+                                 contentType="html"/>
                 </div>
                 <label>
                     <input :true-value="1" :false-value="0" type="checkbox" class="switch" v-model="fields.is_demo">
@@ -33,16 +32,19 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
 export default {
+    components: {
+        QuillEditor,
+    },
     data() {
         return this.initialState();
     },
     methods: {
         initialState() {
             return {
-                editor: ClassicEditor,
                 showEditor: false,
                 actionForm: 'create',
                 wrapperIndex: 0,
@@ -107,11 +109,8 @@ export default {
 }
 </script>
 
-<style scoped >
+<style scoped>
 .editor-box{
     direction: ltr;
-}
-:deep(.ck-editor__editable_inline) {
-    min-height: 200px;
 }
 </style>
