@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class SupportServiceProvider extends ServiceProvider
 {
@@ -27,6 +28,8 @@ class SupportServiceProvider extends ServiceProvider
         $this->registerConfig();
 //        $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+
+        OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'OneTimeOperations'));
     }
 
     /**
