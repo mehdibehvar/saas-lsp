@@ -34,7 +34,7 @@ class WorkflowScreenController
         }*/
 
         $workflowId = $request->get('workflow_id');
-        /* @var ?Workflow $workflow */
+        /** @var null|Workflow $workflow */
         $workflow = Workflow::query()
             ->when(
                 $workflowId,

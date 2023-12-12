@@ -13,7 +13,7 @@ class FollowupReferValidator extends EntityValidator
 {
     public function rules(): array
     {
-        /* @var WorkflowState $state */
+        /** @var WorkflowState $state */
         $state = WorkflowState::query()->find($this->get('state'));
 
         return [

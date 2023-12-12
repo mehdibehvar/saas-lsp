@@ -17,13 +17,13 @@ class SectionQuizSeeder extends Seeder
 {
     public function run()
     {
-        /* @var Section $section */
+        /** @var Section $section */
         $section = Section::query()->orderBy('id')->first();
 
         $course = $section->lesson->module->course;
         $enrollment = $course->enrollments->first();
 
-        /* @var Quiz $quiz */
+        /** @var Quiz $quiz */
         $quiz = Quiz::query()
             ->firstOrCreate(['entity_type' => 'hlms_sections'], [
                 'created_by' => $section->created_by,

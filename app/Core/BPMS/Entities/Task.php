@@ -105,7 +105,7 @@ class Task extends Model
     {
         $state = null;
         if (!is_null($taskData->state)) {
-            /* @var ?WorkflowState $state */
+            /** @var null|WorkflowState $state */
             $state = WorkflowState::query()->find($taskData->state);
         }
 

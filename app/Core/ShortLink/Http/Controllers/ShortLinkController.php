@@ -28,7 +28,7 @@ class ShortLinkController
             ->paginate($pageSize);
 
         $defaultDomain = DomainUtility::getDefault();
-        /* @var array<ShortLinkSource> $sources */
+        /** @var array<ShortLinkSource> $sources */
         $sources = ShortLinkSource::cases();
 
         $clicks = $manager->getClicks(

@@ -66,7 +66,7 @@ class RegisterAccountingDocumentForLmsEnrollment
             // Tax is credited.
             ->newRecord(42, $amountVat, 0, $paymentAt);
 
-        /* @var LMSProduct $lmsProduct */
+        /** @var LMSProduct $lmsProduct */
         $lmsProduct = $this->item->entity;
         $teachers = $lmsProduct->teachers;
         if ($teachers) {

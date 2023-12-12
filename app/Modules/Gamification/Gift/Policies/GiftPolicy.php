@@ -13,7 +13,7 @@ class GiftPolicy extends Policy
 
     protected function isOwner(User $user, Model $entity): bool
     {
-        /* @var Gift $entity */
+        /** @var Gift $entity */
         return $entity->creator_id == $user->id;
     }
 }

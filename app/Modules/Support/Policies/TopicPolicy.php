@@ -15,7 +15,7 @@ class TopicPolicy extends Policy
 
     public function isOwner(User $user, Model $entity): bool
     {
-        /* @var Topic $entity */
+        /** @var Topic $entity */
         return $entity->creator_id == $user->id;
     }
 

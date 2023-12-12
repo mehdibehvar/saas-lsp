@@ -134,7 +134,7 @@ class Cart extends Model
         $this->loadMissing(['items', 'items.coupon']);
         $coupons = [$this->coupon];
         foreach ($this->items as $item) {
-            /* @var CartItem $item */
+            /** @var CartItem $item */
             $coupons[] = $item->coupon;
         }
 
@@ -143,7 +143,7 @@ class Cart extends Model
 
     public function hasInactiveCoupon(): bool
     {
-        /* @var Coupon[] $coupons */
+        /** @var Coupon[] $coupons */
         $coupons = $this->getAllCoupons();
         foreach ($coupons as $coupon) {
             if (!$coupon->isActive()) {

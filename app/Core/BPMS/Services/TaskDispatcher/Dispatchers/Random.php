@@ -10,7 +10,7 @@ class Random extends Dispatcher
 {
     public function dispatch(): bool
     {
-        /* @var User $employee */
+        /** @var User $employee */
         $employee = User::query()
             ->select(['id', 'display_name'])
             ->where('id', Arr::random($this->distributionPlan['owner_candidates']))

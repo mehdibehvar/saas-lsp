@@ -118,7 +118,7 @@ class Workflow extends Model
                 return $query->where('display_in_client_form', '=', $isClientSide);
             })
             ->map(function ($item) use ($prefixKeys) {
-                /* @var WorkflowVariable $item */
+                /** @var WorkflowVariable $item */
                 return ["$prefixKeys{$item->normalizedName()}" => $item->validation];
             })->collapse()->toArray();
     }
@@ -130,7 +130,7 @@ class Workflow extends Model
                 return $query->where('display_in_client_form', '=', $isClientSide);
             })
             ->map(function ($item) use ($prefixKeys) {
-                /* @var WorkflowVariable $item */
+                /** @var WorkflowVariable $item */
                 return ["$prefixKeys{$item->normalizedName()}" => sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa)];
             })->collapse()->toArray();
     }

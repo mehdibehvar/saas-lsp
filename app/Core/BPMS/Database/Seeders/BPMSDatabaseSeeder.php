@@ -24,7 +24,7 @@ class BPMSDatabaseSeeder extends Seeder
         $owner_id = SevenGuysSeeder::getOwner()->id;
         $positions = Position::query()->limit(10)->pluck('name_en')->toArray();
 
-        /* @var Workflow $leaveRequest */
+        /** @var Workflow $leaveRequest */
         $leaveRequest = Workflow::query()->firstOrCreate(
             ['name_en' => 'leave request'],
             [
@@ -99,7 +99,7 @@ class BPMSDatabaseSeeder extends Seeder
             'description' => 'مدت زمان مرخصی بر حسب ساعت'
         ]);
 
-        /* @var Workflow $sale */
+        /** @var Workflow $sale */
         $sale = Workflow::query()->firstOrCreate(
             ['name_en' => 'sale'],
             [

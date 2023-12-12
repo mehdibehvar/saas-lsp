@@ -90,9 +90,9 @@ class RegisterTaskPaymentInfoCommand extends Command
             ->chunkById(50, function ($results) {
 
                 foreach ($results as $item) {
-                    /* @var Task $task */
+                    /** @var Task $task */
                     $task = Task::query()->find($item->task_id);
-                    /* @var WorkflowState $stateSuccess */
+                    /** @var WorkflowState $stateSuccess */
                     $stateSuccess = WorkflowState::query()
                         ->where('workflow_id', '=', $task->workflow_id)
                         ->where('position', '=', StatePosition::FinalSuccess)

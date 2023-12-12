@@ -20,11 +20,11 @@ class RegisterTaskPaymentInfo implements ShouldQueue
 {
     public function handle($event)
     {
-        /* @var Cart $cart */
+        /** @var Cart $cart */
         $cart = $event->cart;
-        /* @var User $user */
+        /** @var User $user */
         $user = $event->user;
-        /* @var Payment $payment */
+        /** @var Payment $payment */
         $payment = $cart->payments()
             ->where('status', '=', PaymentStatus::PAID)
             ->first();
@@ -36,9 +36,9 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         DB::beginTransaction();
         try {
 
-            /* @var CartItem $item */
+            /** @var CartItem $item */
             foreach ($cart->items()->get() as $item) {
-                /* @var Task $task */
+                /** @var Task $task */
                 $task = Task::relatedTask($user->id, $user->mobile, $user->email)
                     ->where('entity_type', '=', $item->entity_type)
                     ->where('entity_id', '=', $item->entity_id)
@@ -46,7 +46,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
                 if (is_null($task)) {
                     continue;
                 }
-                /* @var WorkflowState $stateSuccess */
+                /** @var WorkflowState $stateSuccess */
                 $stateSuccess = WorkflowState::query()
                     ->where('workflow_id', '=', $task->workflow_id)
                     ->where('position', '=', StatePosition::FinalSuccess)

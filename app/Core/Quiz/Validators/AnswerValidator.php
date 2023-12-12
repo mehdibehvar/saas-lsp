@@ -9,7 +9,7 @@ class AnswerValidator extends EntityValidator
 {
     public function rules(): array
     {
-        /* @var ?Answer $answer*/
+        /** @var Answer|null $answer*/
         $answer = request()->route('answer');
 
         return [

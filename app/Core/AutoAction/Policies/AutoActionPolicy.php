@@ -67,7 +67,7 @@ class AutoActionPolicy
             return false;
         }
 
-        /* @var WorkflowState $state */
+        /** @var WorkflowState $state */
         $state = $entity ?? WorkflowState::query()->find(request()->get('entity_id'));
 
         return !is_null($state) && $user->id == $state->workflow?->workflow_manager;
