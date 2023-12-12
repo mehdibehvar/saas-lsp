@@ -5,8 +5,11 @@ namespace App\Core\Term\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Http\Filters\TermFilter;
+use App\Core\Term\Http\Resources\API\V1\TermShopProductTransformer;
+use App\Core\Term\Utilities\TermUtility;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\Shop\Entities\Product;
 use Illuminate\Http\Request;
 
 class TermController extends Controller
@@ -24,13 +27,13 @@ class TermController extends Controller
             $terms = $terms->orderBy('id', $request->get('order_by'));
         }
 
-        $terms = $terms->get($apiDto->getColumns());
+        $terms = $terms->get($apiDto->getColumns())->toArray();
+        
+        if ($request->filled('options') && $request->get('options') == 'flat_shop_products') {
+            $terms = TermShopProductTransformer::collection($request,$terms);
+        }
 
-        $terms->each(function ($term){
-            $term->posts_count = $term->posts()->where('status', PostStatus::Published)->count();
-        });
-
-        return JsonResponse::success('', $terms->toArray());
+        return JsonResponse::success('', $terms);
     }
 
     public function find(Request $request, $id)
@@ -46,4 +49,6 @@ class TermController extends Controller
 
         return JsonResponse::success('', $term->toArray());
     }
+
+
 }
