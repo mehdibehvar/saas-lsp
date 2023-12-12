@@ -22,3 +22,12 @@ GitHub link:
 [https://github.com/thephpleague/fractal](https://github.com/thephpleague/fractal)  
 Website link:  
 [http://fractal.thephpleague.com/](http://fractal.thephpleague.com/)
+
+
+---
+
+### APIBaseController
+
+All api controller must extend this `APIBaseController` class. Conventional crud methods are implemented in this class.
+
+One of these methods is the `keyValList` method, which is used for select2 plugin js.

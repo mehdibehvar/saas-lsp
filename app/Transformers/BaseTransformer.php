@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use League\Fractal\Manager;
 use League\Fractal\Pagination\IlluminatePaginatorAdapter;
 use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
 use League\Fractal\Scope;
 use League\Fractal\TransformerAbstract;
 
@@ -64,6 +65,9 @@ class BaseTransformer extends TransformerAbstract
      */
     protected array $defaultIncludes = [];
 
+    protected array $hiddenFieldsInTransformMany = [];
+    protected array $hiddenFieldsInTransformOne = [];
+
     public function __construct(protected Request $request)
     {
         $this->manager = new Manager();
@@ -74,6 +78,8 @@ class BaseTransformer extends TransformerAbstract
         $this->manager->parseIncludes($request->get('includes', $this->defaultIncludes));
 
         if ($request->filled('field_sets')) {
+            $this->hiddenFieldsInTransformOne = [];
+            $this->hiddenFieldsInTransformMany = [];
             $this->manager->parseFieldsets(json_decode($request->get('field_sets'), true));
         } else if (!empty($this->fieldSets)) {
             $this->manager->parseFieldsets($this->fieldSets);
@@ -153,7 +159,6 @@ class BaseTransformer extends TransformerAbstract
 
     public function transformOne($model, ?string $resourceKey = null): Scope
     {
-
         $resource = $this->item($model, $this, $this->getResourceKey($model, $resourceKey));
 
         return $this->manager->createData($resource);
@@ -166,11 +171,24 @@ class BaseTransformer extends TransformerAbstract
         return $this->manager->createData($resource);
     }
 
+    protected function item($data, $transformer, ?string $resourceKey = null): Item
+    {
+        if (! empty($transformer->hiddenFieldsInTransformOne) && $data instanceof Model) {
+            $data->setHidden($transformer->hiddenFieldsInTransformOne);
+        }
+
+        return parent::item($data, $transformer, $resourceKey);
+    }
+
     protected function collection($data, $transformer, ?string $resourceKey = null): Collection
     {
         if ($data instanceof Paginator) {
             $resource = $this->collection($data->getCollection(), $transformer, $resourceKey);
             return $resource->setPaginator(new IlluminatePaginatorAdapter($data));
+        }
+
+        if (! empty($transformer->hiddenFieldsInTransformMany) && $data instanceof \Illuminate\Database\Eloquent\Collection) {
+            $data = $data->setHidden($transformer->hiddenFieldsInTransformMany);
         }
 
         return parent::collection($data, $transformer, $resourceKey);
