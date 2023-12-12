@@ -1,12 +1,12 @@
-a {
+.ck-editor .ck-content a {
     color: #1273EB;
 }
 
-h1 {
+.ck-editor .ck-content h1 {
     font-size: 24px;
 }
 
-h2 {
+.ck-editor .ck-content h2 {
     font-size: 19px;
 }
 
