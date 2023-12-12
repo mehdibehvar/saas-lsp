@@ -11,7 +11,7 @@ class ModuleSeeder extends Seeder
 {
     public function run()
     {
-        /* @var Course $course */
+        /** @var Course $course */
         $course = Course::query()->select(['id', 'created_by'])->first();
         $creator = SevenGuysSeeder::getRandomUserId();
         Module::query()->firstOrCreate(['name_en' => 'Base strategy'], [

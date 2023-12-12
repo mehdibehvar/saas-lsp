@@ -16,7 +16,7 @@ class DocumentPolicy extends Policy
 
     protected function isOwner(User $user, Model $entity): bool
     {
-        /* @var AccountingDocument $entity */
+        /** @var AccountingDocument $entity */
         return $user->id == $entity->created_by;
     }
 

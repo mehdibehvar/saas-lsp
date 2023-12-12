@@ -23,7 +23,7 @@ class CouponApplier
      */
     public function apply(): bool
     {
-        /* @var Coupon $coupon */
+        /** @var Coupon $coupon */
         $coupon = Coupon::query()
             ->where('label', '=', $this->couponLabel)
             ->first();

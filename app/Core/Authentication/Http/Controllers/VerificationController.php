@@ -38,7 +38,7 @@ class VerificationController
 
     public function form()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $verificationFields = get_verification_fields();
         if (
@@ -58,7 +58,7 @@ class VerificationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /* @var User $user*/
+        /** @var User $user*/
         $user = UserService::user();
         $data = $validator->only(['input', 'otp']);
         try {

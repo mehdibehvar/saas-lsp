@@ -11,7 +11,7 @@ class WorkflowValidator extends EntityValidator
 {
     public function rules(): array
     {
-        /** @var ?Workflow $workflow */
+        /** @var Workflow|null $workflow */
         $workflow = request()->route('workflow');
 
         return [

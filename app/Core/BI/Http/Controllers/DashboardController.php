@@ -18,10 +18,10 @@ class DashboardController extends Controller
 {
     public function redirectToDefault()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $pinedDashboard = $user->getSetting('pined_dashboard');
-        /* @var Dashboard $defaultDashboard */
+        /** @var Dashboard $defaultDashboard */
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
@@ -84,7 +84,7 @@ class DashboardController extends Controller
 
     public function pin(Dashboard $dashboard)
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
 
         try {

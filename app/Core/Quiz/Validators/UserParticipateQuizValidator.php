@@ -16,7 +16,7 @@ class UserParticipateQuizValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        /* @var Quiz $quiz */
+        /** @var Quiz $quiz */
         $quiz = request()->route('quiz');
         $questions = $quiz->questions;
         $answers = $this->get('answers');

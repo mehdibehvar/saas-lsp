@@ -10,7 +10,7 @@ class DashboardValidator extends EntityValidator
 {
     public function rules(): array
     {
-        /* @var ?Dashboard $dashboard */
+        /** @var Dashboard|null $dashboard */
         $dashboard = request()->route('dashboard');
 
         return [

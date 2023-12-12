@@ -17,16 +17,16 @@ class InterviewStepsProcessor implements StepsInterface
     use WelcomeTrait;
     use Giftable;
 
-    /**@var Request $request */
+    /** @var Request $request */
     private $request;
 
-    /**@var AssessmentDTO $userAssessmentDTO */
+    /** @var AssessmentDTO $userAssessmentDTO */
     private $userAssessmentDTO;
 
-    /**@var int $currentStep */
+    /** @var int $currentStep */
     private $currentStep;
 
-    /**@var int $currentStepStatus */
+    /** @var int $currentStepStatus */
     private $currentStepStatus;
 
     private $certificationItem;

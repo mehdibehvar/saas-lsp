@@ -57,7 +57,7 @@ class EntitiesMap extends Model
             self::$entitiesMap = EntitiesMap::allCached();
         }
 
-        /* @var self $item */
+        /** @var self $item */
         $item = self::$entitiesMap->where('table_name', '=', $tableName)->first();
 
         return $item->payload['toPersian'] ?? '';

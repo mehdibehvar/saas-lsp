@@ -9,9 +9,9 @@ class UpdateAnswersheet
 {
     public function handle($event)
     {
-        /* @var Answer $answer */
+        /** @var Answer $answer */
         $answer = $event->answer;
-        /* @var User $corrector */
+        /** @var User $corrector */
         $corrector = $event->user;
 
         $answersheet = $answer->answersheet;

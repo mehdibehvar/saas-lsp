@@ -40,7 +40,7 @@ class PasswordResetController
 
     public function resetForm()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         if (!$user->canResetPassword()) {
             return WebResponse::redirect('dashboard');
@@ -51,7 +51,7 @@ class PasswordResetController
 
     public function reset(Request $request)
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         if (!$user->canResetPassword()) {
             return JsonResponse::unprocessableEntity('شما دسترسی لازم را ندارید.');

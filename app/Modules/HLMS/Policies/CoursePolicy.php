@@ -52,7 +52,7 @@ class CoursePolicy
             $course->loadActiveRelations();
             $logs = $course->logs;
             $currentModule = $lesson->module;
-            /* @var ?Lesson $previousLesson */
+            /** @var null|Lesson $previousLesson */
             $previousLesson = $currentModule->previousLesson($lesson);
             if (!$previousLesson) {
                 $previousModule = $course->previousModule($lesson->module);

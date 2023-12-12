@@ -13,7 +13,7 @@ class LmsUserCourse extends Component
 {
     public function render()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $query = Enrollment::query()
             ->where('type', '=', EnrollmentType::Product->value)

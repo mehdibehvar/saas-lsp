@@ -12,7 +12,7 @@ class WorkflowFormValidator extends EntityValidator
     {
         $entity_type = $this->get('entity_type');
         $emailRule = setting('crm_has_email_field', false) ? 'required' : 'nullable';
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
         $exists = $entity_type ? "exists:$entity_type,id" : '';
 
@@ -35,7 +35,7 @@ class WorkflowFormValidator extends EntityValidator
 
     public function messages(): array
     {
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
         return array_merge(
@@ -46,7 +46,7 @@ class WorkflowFormValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
         if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {

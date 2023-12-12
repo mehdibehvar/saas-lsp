@@ -33,7 +33,7 @@ class DoShortcode
             if (!$match || !is_array($match) || !isset($match[2]) || !in_array($match[2], array_keys(static::$shortcodesMap))) {
                 continue;
             }
-            /* @var BaseShortcode $shortcode */
+            /** @var BaseShortcode $shortcode */
             $shortcode = new static::$shortcodesMap[$match[2]]($match);
             $shortcodeRendered = $shortcode->toHml();
 

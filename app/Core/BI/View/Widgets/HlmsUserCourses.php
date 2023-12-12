@@ -17,7 +17,7 @@ class HlmsUserCourses extends Component
             return self::$cacheResult;
         }
 
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $courses = $user->hlmsCourses();
 

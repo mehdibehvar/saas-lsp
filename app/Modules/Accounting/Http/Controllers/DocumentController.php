@@ -112,7 +112,7 @@ class DocumentController
 
     public function getRelatedEntities(Request $request)
     {
-        /* @var AccountingAccount $account */
+        /** @var AccountingAccount $account */
         $account = AccountingAccount::query()->find($request->get('account'));
         if (!$account) {
             return JsonResponse::error('حساب انتخاب شده نامعتبر است.');

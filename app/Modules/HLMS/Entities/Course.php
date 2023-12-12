@@ -120,7 +120,7 @@ class Course extends Model
 
     public function firstLesson(): ?Lesson
     {
-        /* @var ?Module $module */
+        /** @var null|Module $module */
         $module = $this->modules()->first();
 
         return $module?->lessons()->first();
