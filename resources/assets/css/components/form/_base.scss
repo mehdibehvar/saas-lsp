@@ -397,6 +397,9 @@ textarea:not(.select2-search__field, .editable),
             border-left-color: var(--primary-5) !important;
         }
     }
+    select{
+        height: 100%;
+    }
 }
 .card-checked {
     padding: 16px 24px;
@@ -475,7 +478,10 @@ textarea:not(.select2-search__field, .editable),
         }
     }
     .icon{
-        font-size:24px;
+        --size: 24px;
+        font-size:var(--size);
+        width:var(--size);
+        height:var(--size);
         text-align: center;
     }
     .title {
