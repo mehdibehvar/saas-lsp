@@ -20,7 +20,9 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <QuillEditor theme="snow" v-model:content="fields.description" contentType="html"/>
+                                <ckeditor dir="rtl" :editor="editor"
+                                          v-model="fields.description"
+                                          :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">متن دکمه</label>
@@ -55,14 +57,12 @@
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
 
 export default {
     components: {
-        QuillEditor,
         'Dialog': Dialog,
         'Button': Button,
     },
@@ -72,6 +72,7 @@ export default {
     methods: {
         initialState() {
             return {
+                editor: ClassicEditor,
                 listIndex: null,
                 actionForm: 'create',
                 itemsCount: 0,
@@ -82,7 +83,7 @@ export default {
                     description: "",
                     video: "",
                     validation_rules: {
-                        is_required : false,
+                        is_required: false,
                     },
                     payload: {
                         cta_btn_text: 'مرحله بعد'
