@@ -24,7 +24,7 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $user->mobile = $validator->get('input');
         $user->unVerifyMobile()->save();
@@ -39,7 +39,7 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $user->email = $validator->get('input');
         $user->unVerifyEmail()->save();

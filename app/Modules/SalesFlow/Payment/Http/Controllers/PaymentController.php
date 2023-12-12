@@ -65,7 +65,7 @@ class PaymentController
         $cart->pending()->save();
 
         $gateway = Gateway::getCurrent($request->get('gateway'));
-        /* @var PaymentModel $payment */
+        /** @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
 
         if (0 === $payment->amount) {

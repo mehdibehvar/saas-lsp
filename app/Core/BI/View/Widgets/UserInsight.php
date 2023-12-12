@@ -14,7 +14,7 @@ class UserInsight extends Component
 {
     public function render()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $data = [
             'coursesCount' => Enrollment::query()

@@ -10,7 +10,7 @@ class LessonSeeder extends Seeder
 {
     public function run()
     {
-        /* @var Module $module */
+        /** @var Module $module */
         $module = Module::query()->select(['id', 'created_by'])->first();
         Lesson::query()->firstOrCreate(['name_en' => 'Strategy definition'], [
             'module_id' => $module->id,

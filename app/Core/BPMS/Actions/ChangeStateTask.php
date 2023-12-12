@@ -20,7 +20,7 @@ class ChangeStateTask implements Action
 
         $eventEntity = BusinessEventUtil::getEntity($event);
         $actor = BusinessEventUtil::getActor($event);
-        /* @var ?Task $task */
+        /** @var null|Task $task */
         $task = Task::query()
             ->where('workflow_id', '=', $actionEntity->workflow_id)
             ->where('user_id', '=', $actor?->id)

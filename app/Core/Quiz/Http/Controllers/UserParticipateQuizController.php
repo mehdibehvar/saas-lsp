@@ -23,7 +23,7 @@ class UserParticipateQuizController
         $answers = $validator->get('answers');
         $questions = $quiz->questions;
 
-        /* @var Question $question */
+        /** @var Question $question */
         foreach ($questions as $question) {
             $userAnswer = $answers[$question->id] ?? null;
             if (!$userAnswer) {

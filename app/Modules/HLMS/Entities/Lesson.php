@@ -52,7 +52,7 @@ class Lesson extends Model
 
     public static function getNextOrder($moduleId): int
     {
-        /* @var self $lastItem */
+        /** @var self $lastItem */
         $lastItem = self::query()
             ->where('module_id', '=', $moduleId)
             ->orderByDesc('order')

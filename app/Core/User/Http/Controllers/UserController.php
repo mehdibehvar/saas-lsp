@@ -17,7 +17,6 @@ use App\Core\User\Validators\UpdateEmailDirectlyValidator;
 use App\Core\User\Validators\UpdateMobileDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordDirectlyValidator;
 use App\Core\User\Validators\UpdatePasswordValidator;
-use App\Core\User\Validators\UpdatePositionValidator;
 use App\Core\User\Validators\UpdateUserInfoValidator;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -68,7 +67,7 @@ class UserController extends Controller
             'email', 'position_id', 'other_positions'
         ]);
         $password = $validator->get('password', User::generateRandomPassword());
-        /* @var User $user */
+        /** @var User $user */
         $createdUser = User::new($data);
 
         if ($validator->get('mobile_verified')) {

@@ -17,7 +17,7 @@ class UpdateCampaignShortLinks
 
     public function handle($event)
     {
-        /* @var Campaign $campaign */
+        /** @var Campaign $campaign */
         $campaign = $event->campaign;
         if ($campaign->landing_url == $event->beforeUpdate->landing_url) {
             return;

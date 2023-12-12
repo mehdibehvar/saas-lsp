@@ -724,7 +724,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function getSetting(string $key): ?string
     {
-        /* @var ?UserSetting $setting */
+        /** @var null|UserSetting $setting */
         $setting = $this->userSettings()
             ->where('meta_key', '=', $key)
             ->first();

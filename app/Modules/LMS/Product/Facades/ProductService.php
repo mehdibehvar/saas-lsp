@@ -2,12 +2,12 @@
 
 namespace App\Modules\LMS\Product\Facades;
 
+use App\Modules\LMS\Product\Services\ProductRichCollector;
 use Illuminate\Support\Facades\Facade;
 
 /**
- *
- * @see App\Core\General\Services\Product\ProductRichCollector
- * */
+ * @see ProductRichCollector
+ */
 class ProductService extends Facade
 {
     /**

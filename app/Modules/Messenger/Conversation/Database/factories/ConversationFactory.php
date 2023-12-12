@@ -4,7 +4,7 @@ namespace App\Modules\Messenger\Conversation\Database\factories;
 
 use App\Modules\Messenger\Conversation\Enums\ConversationType;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
-use App\Modules\User\Models\User;
+use Exception;
 use function fake;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -16,7 +16,7 @@ class ConversationFactory extends Factory
     protected $model = Conversation::class;
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function definition()
     {

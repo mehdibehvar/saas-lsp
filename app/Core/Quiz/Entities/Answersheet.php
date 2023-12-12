@@ -88,7 +88,7 @@ class Answersheet extends Model
 
         $passingPercent = $this->quiz->passing_percent;
         $sumEarnPercent = 0;
-        /* @var Answer $answer */
+        /** @var Answer $answer */
         foreach ($answers as $answer) {
             $sumEarnPercent += $answer->getEarnPercent();
         }

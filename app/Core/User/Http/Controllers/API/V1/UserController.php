@@ -233,7 +233,7 @@ class UserController extends Controller
         }
 
         try {
-            /* @var User $user */
+            /** @var User $user */
             $user = UserService::user();
             $data = $validator->only(['input', 'otp']);
             try {

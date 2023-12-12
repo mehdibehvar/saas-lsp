@@ -14,7 +14,7 @@ class UpdateEnrollments extends Seeder
 {
     public function run()
     {
-        /* @var Collection|Cart[] $carts */
+        /** @var Collection|Cart[] $carts */
         $carts = Cart::query()
             ->where('status', '=', CartStatus::PAID)
             ->get();
@@ -22,9 +22,9 @@ class UpdateEnrollments extends Seeder
             ->whereIn('user_id', $carts->pluck('user_id')->toArray())
             ->get();
 
-        /* @var Enrollment $enrollment */
+        /** @var Enrollment $enrollment */
         foreach ($enrollments as $enrollment) {
-            /* @var ?CartItem $item */
+            /** @var ?CartItem $item */
             $item = CartItem::query()
                 ->with(['cart', 'cart.coupon', 'coupon'])
                 ->whereHas('cart', function (Builder $query) use ($enrollment) {

@@ -43,7 +43,7 @@ class UpdateFinalPriceOfCartItems extends Command
                 35,
                 function ($results) {
 
-                    /* @var CartItem $item */
+                    /** @var CartItem $item */
                     foreach ($results as $item) {
                         $item->final_price = $item->calculateFinalPrice();
                         $item->save();

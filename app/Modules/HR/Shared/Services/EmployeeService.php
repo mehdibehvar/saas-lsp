@@ -14,7 +14,6 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Faculty\Enums\Type;
-use App\Modules\LMS\Product\Entities\Product;
 
 class EmployeeService
 {

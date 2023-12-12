@@ -11,7 +11,7 @@ class PersonaUtility
 {
     public static function getPersonaQuestions()
     {
-        /* @var Quiz $quiz */
+        /** @var Quiz $quiz */
         $quiz = Quiz::query()->where('entity_type', '=', 'core_personas')->first();
 
         return $quiz->questions;

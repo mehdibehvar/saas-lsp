@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Icon\Entities;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -11,8 +12,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property array $keywords
  * @property integer $use_count
  *
- * @property Illuminate\Support\Carbon $created_at
- * @property Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class Icon extends Model
 {

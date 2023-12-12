@@ -116,7 +116,7 @@ abstract class Dispatcher
      */
     protected function followerTasksMap(int $followerId, DateRange $dateRange, string $groupBy): array
     {
-        /* @var Collection<Task> $followerTasks */
+        /** @var Collection<Task> $followerTasks */
         $followerTasks = Task::query()
             ->where('owner_id', '=', $followerId)
             ->whereHas('workflow', function (Builder $query) {
@@ -275,7 +275,7 @@ abstract class Dispatcher
 
     public function findLastFollower(DateRange $dateRange): ?User
     {
-        /* @var Followup $followup */
+        /** @var Followup $followup */
         $followup = Followup::query()
             ->where('type', '=', [FollowupType::Followup->value])
             ->whereIn('created_by', $this->distributionPlan['owner_candidates'])

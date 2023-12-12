@@ -14,7 +14,7 @@ class AccountPolicy extends Policy
 
     protected function isOwner(User $user, Model $entity): bool
     {
-        /* @var AccountingAccount $entity*/
+        /** @var AccountingAccount $entity*/
         return $user->id == $entity->created_by;
     }
 

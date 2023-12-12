@@ -33,7 +33,7 @@ class EnrolledCartItemsAfterCartPaid
             CartException::cartCannotBePaid();
         }
 
-        /* @var CartItem $item */
+        /** @var CartItem $item */
         foreach ($cart->items()->with('cart', 'cart.coupon')->get() as $item) {
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {

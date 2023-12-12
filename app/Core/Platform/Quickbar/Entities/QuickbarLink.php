@@ -4,6 +4,7 @@ namespace App\Core\Platform\Quickbar\Entities;
 
 use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\User\Entities\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,8 +20,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property boolean $is_external
  * @property boolean $is_custom_link
  *
- * @property Illuminate\Support\Carbon $created_at
- * @property Illuminate\Support\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property User $user
  * @property Icon $icon

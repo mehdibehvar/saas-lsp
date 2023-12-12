@@ -55,7 +55,7 @@ class CouponEntities
     {
         $data = [];
         foreach ($this->entities() as $entityType => $entityIds) {
-            /* @var Collection $entities */
+            /** @var Collection $entities */
             $entities = match ($entityType) {
                 (new LmsProduct)->getMorphClass() => LmsProduct::query()->select(['id', 'title'])
                     ->whereIn('id', $entityIds)->get(['title', 'id']),

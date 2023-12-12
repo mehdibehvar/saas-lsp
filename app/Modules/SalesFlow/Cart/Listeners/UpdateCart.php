@@ -9,7 +9,7 @@ class UpdateCart
 {
     public function handle($event)
     {
-        /* @var Cart $cart */
+        /** @var Cart $cart */
         $cart = $event->cart;
         $itemCount = $cart->items->count();
         if ($itemCount <= 0) {
@@ -18,7 +18,7 @@ class UpdateCart
             return;
         }
 
-        /* @var CartItem $item */
+        /** @var CartItem $item */
         foreach ($cart->items as $item) {
             $item->final_price = $item->calculateFinalPrice();
             $item->save();

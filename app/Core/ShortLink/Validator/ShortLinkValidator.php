@@ -11,7 +11,7 @@ class ShortLinkValidator extends EntityValidator
 {
     public function rules(): array
     {
-        /* @var ShortLink $shortLink */
+        /** @var ShortLink $shortLink */
         $shortLink = request()->route('shortLink');
 
         return [

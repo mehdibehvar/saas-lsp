@@ -51,7 +51,7 @@ class Section extends Model
 
     public static function getNextOrder($lessonId): int
     {
-        /* @var self $lastItem */
+        /** @var self $lastItem */
         $lastItem = self::query()
             ->where('lesson_id', '=', $lessonId)
             ->orderByDesc('order')
@@ -62,7 +62,7 @@ class Section extends Model
 
     public function isCompleted($logs): bool
     {
-        /* @var UserSection $sectionLog*/
+        /** @var UserSection $sectionLog*/
         $sectionLog = $logs->where('section_id', '=', $this->id)->first();
 
         return $sectionLog && $sectionLog->completed_at;

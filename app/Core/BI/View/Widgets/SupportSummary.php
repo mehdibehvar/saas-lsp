@@ -16,7 +16,7 @@ class SupportSummary extends Component
 {
     public function render()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $userLastTopics = Topic::query()
             ->withCount('replies')

@@ -298,7 +298,7 @@ class ProductRichCollector extends RichCollector
 
     public function faculty(Request $request, array $data)
     {
-        /* @var ?Product $product */
+        /** @var null|Product $product */
         if ($data['product_id'] instanceof Product) {
             $product = $data['product_id'];
         } else {
@@ -313,7 +313,7 @@ class ProductRichCollector extends RichCollector
 
     public function demoVideos(Request $request, DemoVideosDTO $demoVideosDTO)
     {
-        /* @var ?Product $product */
+        /** @var null|Product $product */
         $product = Product::query()->find($demoVideosDTO->getProductId());
 
         if (!$product) {
