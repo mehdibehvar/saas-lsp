@@ -8,7 +8,7 @@ use App\Modules\Support\Entities\Reply;
 
 class ReplyDeleted extends BaseBusinessEvent
 {
-    public function __construct(public Reply $topic, public User $user)
+    public function __construct(public Reply $reply, public User $user)
     {
     }
 

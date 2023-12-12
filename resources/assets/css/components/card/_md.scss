@@ -47,6 +47,9 @@
             }
         }
     }
+    &-table .scroll .item {
+        min-width: 70%;
+    }
 }
 .list-row {
     > .content {

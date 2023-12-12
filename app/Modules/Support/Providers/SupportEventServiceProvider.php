@@ -7,7 +7,7 @@ use App\Modules\Support\Events\ReplyCreated;
 use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Listeners\MarkTopicAsReplied;
 use App\Modules\Support\Listeners\MarkTopicAsResolved;
-use App\Modules\Support\Listeners\SendReplyNotifications;
+use App\Modules\Support\Listeners\SendReplyCreationNotifications;
 use App\Modules\Support\Listeners\SendTopicNotifications;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 
@@ -15,7 +15,7 @@ class SupportEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
         TopicCreated::class => [SendTopicNotifications::class],
-        ReplyCreated::class => [MarkTopicAsReplied::class, SendReplyNotifications::class],
+        ReplyCreated::class => [MarkTopicAsReplied::class, SendTopicNotifications::class],
         TopicVerified::class => [MarkTopicAsResolved::class],
     ];
 }

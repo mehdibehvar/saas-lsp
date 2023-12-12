@@ -4,6 +4,7 @@ namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Utilities\UrlParser;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
@@ -56,6 +57,9 @@ class TopicVerified extends BaseBusinessEvent
             'reply.replier.display_name' => function (self $event) {
                 return $event->user->display_name;
             },
+            'topic.url' => function (self $event) {
+                return UrlParser::parse($event->reply->topic, setting('support_topic_url_variabled'));
+            }
         ];
     }
 }

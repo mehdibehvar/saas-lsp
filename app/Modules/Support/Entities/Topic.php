@@ -165,8 +165,6 @@ class Topic extends Model implements HasAttachmentContract
         return Reply::new($this, $replier, $content, $attachment);
     }
 
-    /*Scopes*/
-
     /*Relations*/
     public function replies(): HasMany
     {
@@ -198,6 +196,7 @@ class Topic extends Model implements HasAttachmentContract
         return $this->belongsTo(User::class, 'resolved_by');
     }
 
+    /*Scopes*/
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
         if (!$searchKey) {
