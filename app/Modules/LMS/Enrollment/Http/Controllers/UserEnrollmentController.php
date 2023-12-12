@@ -203,7 +203,6 @@ class UserEnrollmentController
             ->setChapterItems($chapterItems)
             ->setChapterItemsLogCount($chapterItemsLogCount)
             ->setChapter($chapter)
-            ->setUserChapterLog($userChapterLog)
             ->setTopics($topics)
             ->setReviews($reviews)
             ->setReviewsCount($reviewsCount)
@@ -220,6 +219,9 @@ class UserEnrollmentController
         }
         if ($prevItem) {
             $startItemTransformer->setPrevItem($prevItem);
+        }
+        if($userChapterLog){
+            $startItemTransformer->setUserChapterLog($userChapterLog);
         }
 
         $startItemTransformer = $startItemTransformer->transform();
