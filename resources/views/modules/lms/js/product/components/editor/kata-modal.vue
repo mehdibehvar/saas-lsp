@@ -13,12 +13,14 @@
                 </div>
                 <div class="input-group">
                     <label>آیتم های آزمون</label>
-                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="persian_label"
+                    <MultiSelect v-model="fields.certification_items" :options="assessment_types"
+                                 optionLabel="persian_label"
                                  optionValue="id" class="w-full md:w-20rem"/>
                 </div>
                 <div class="editor-box">
-                    <QuillEditor v-if="showEditor" :style="{ minHeight: '200px',direction:'ltr' }" theme="snow" v-model:content="fields.description"
-                                 contentType="html"/>
+                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
+                              v-model="fields.description"
+                              :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
                 </div>
             </div>
             <div class="footer">
@@ -30,13 +32,11 @@
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import MultiSelect from 'primevue/multiselect';
 
 export default {
     components: {
-        QuillEditor,
         MultiSelect,
     },
     data() {
@@ -45,6 +45,7 @@ export default {
     methods: {
         initialState() {
             return {
+                editor: ClassicEditor,
                 actionForm: 'create',
                 showEditor: false,
                 assessment_types: [],
@@ -104,5 +105,10 @@ export default {
 <style>
 .p-multiselect-panel.p-component {
     z-index: 10000000000000 !important;
+}
+</style>
+<style scoped>
+:deep(.ck-editor__editable_inline) {
+    min-height: 200px;
 }
 </style>
