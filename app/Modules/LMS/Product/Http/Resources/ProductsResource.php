@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
+use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
@@ -83,7 +84,7 @@ class ProductsResource extends JsonResource
             'color' => $this->color,
             'icon_multi_color' => $this->icon_multi_color,
             'icon_single_color' => $this->icon_single_color,
-            'main_teacher' => $this->main_teacher ?? [],
+            'main_teacher' => !is_null($this->main_teacher) ? (new UserResourceCollection($this->main_teacher)) : [],
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
             'campaign_data' => $campaignData,
         ];

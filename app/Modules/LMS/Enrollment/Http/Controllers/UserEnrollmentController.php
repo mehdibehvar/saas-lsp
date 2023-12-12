@@ -14,6 +14,7 @@ use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Http\Resources\FreeProductForEmployeeResourceTransformer;
 use App\Modules\LMS\Enrollment\Http\Resources\StartItemTransformerResourceCollection;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
+use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -288,7 +289,8 @@ class UserEnrollmentController
             return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
         }
 
-        $enrolled = Enrollment::direct($product, UserService::user(), EnrollmentType::Product)->save();
+        $enrollmentService = new EnrollmentService($product, UserService::user(), EnrollmentType::Product);
+        $enrolled = $enrollmentService->save();
 
         if (!$enrolled) {
             return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
