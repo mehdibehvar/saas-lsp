@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<ruleset name="AcmeProject">
+	<config name="installed_paths" value="../../slevomat/coding-standard"/><!-- relative path from PHPCS source location -->
+	<rule ref="SlevomatCodingStandard.Arrays.TrailingArrayComma"/>
+	<rule ref="SlevomatCodingStandard.Commenting.AnnotationName"/>
+	<rule ref="SlevomatCodingStandard.ControlStructures.DisallowNullSafeObjectOperator"/>
+	<rule ref="SlevomatCodingStandard.Exceptions.DeadCatch"/>
+	<rule ref="SlevomatCodingStandard.Files.FileLength">
+        <properties>
+            <property name="maxLinesLength" value="1000"></property>
+        </properties>
+    </rule>
+	<rule ref="SlevomatCodingStandard.Functions.FunctionLength">
+        <properties>
+            <property name="maxLinesLength" value="50"></property>
+        </properties>
+    </rule>
+
+    <!-- include all sniffs in the PSR1 PSR2 standard -->
+    <rule ref="PSR1"/>
+    <rule ref="PSR2"/>
+
+	<!-- other sniffs to include -->
+</ruleset>
