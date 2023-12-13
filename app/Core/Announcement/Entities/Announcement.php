@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property ?Model $entity
+ * @property null|Model $entity
  */
 class Announcement extends Model
 {

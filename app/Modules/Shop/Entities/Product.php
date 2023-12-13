@@ -8,6 +8,7 @@ use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Product extends Model
 {
@@ -17,10 +18,13 @@ class Product extends Model
     protected $casts = [
         'recommended_products' => 'array'
     ];
+    protected $appends = [
+        'main_image',
+    ];
 
     public function scopeOnSale($query)
     {
-        return $query->where('status',ProductStatus::OnSale->value);
+        return $query->where('status', ProductStatus::OnSale->value);
     }
 
     public function galleryImages()
@@ -31,6 +35,16 @@ class Product extends Model
     public function images()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
+    }
+
+    public function getMainImageAttribute()
+    {
+        return $this->images()->where('is_main', true)->first();
+    }
+
+    public function otherImages()
+    {
+        return $this->images()->where('is_main', false);
     }
 
     public function category()

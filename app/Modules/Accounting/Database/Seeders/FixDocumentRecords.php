@@ -16,7 +16,7 @@ class FixDocumentRecords extends Seeder
         AccountingRecord::query()->forceDelete();
         AccountingDocument::query()->forceDelete();
 
-        /* @var Cart[] $carts */
+        /** @var Cart[] $carts */
         $carts = Cart::query()
             ->with('user')
             ->where('status', '=', CartStatus::PAID)

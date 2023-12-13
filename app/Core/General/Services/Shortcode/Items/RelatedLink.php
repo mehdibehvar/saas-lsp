@@ -18,7 +18,7 @@ class RelatedLink extends BaseShortcode
             return '';
         }
 
-        /* @var ?Post $post */
+        /** @var null|Post $post */
         $post = Post::query()
             ->select('id', 'title', 'slug', 'wp_slug')
             ->find($postId);

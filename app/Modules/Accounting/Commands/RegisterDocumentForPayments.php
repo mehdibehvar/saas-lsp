@@ -67,7 +67,7 @@ class RegisterDocumentForPayments extends Command
                 10,
                 function ($results) {
 
-                    /* @var Cart $cart */
+                    /** @var Cart $cart */
                     foreach ($results as $cart) {
                         RegisterAccountingDocument::registerDocuments(
                             $cart->items,

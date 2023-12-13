@@ -30,6 +30,18 @@ class Term extends Model
         return TermFactory::new();
     }
 
+
+    public function children()
+    {
+        return $this->hasMany(self::class, 'parent_id', 'id');
+    }
+
+    public function childrenNodes()
+    {
+        return $this->children()->with('childrenNodes');
+    }
+
+
     public function posts()
     {
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
@@ -50,10 +62,16 @@ class Term extends Model
         return $this->hasMany(ShopProduct::class, 'category_id');
     }
 
+
     public function onSaleShopProducts()
     {
         return $this->hasMany(ShopProduct::class, 'category_id')
             ->where('status', ProductStatus::OnSale->value);
+    }
+
+    public function onSaleShopProductsWithLimit()
+    {
+        return $this->onSaleShopProducts()->limit(config('pagination.default_per_page'));
     }
 
     public function attributes()

@@ -91,7 +91,7 @@ class QuizStepsProcessor implements StepsInterface, HasActionInterface, HasWaiti
     public function getStatusWaitingData(): StepsDTOInterface
     {
         $data = $this->getQuizProductItemAndQuestions();
-        /**@var \App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet $answerSheet */
+        /** @var \App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet $answerSheet */
         $answerSheet = QuizService::findAnswerSheet($data['questions'], $data['currentQuizProductItem'], UserService::user());
         if ($answerSheet->status == QuizAnswerSheetStatus::Pending and is_null($answerSheet->answers)) {
             $answerSheet->status = QuizAnswerSheetStatus::Failed;
@@ -199,7 +199,7 @@ class QuizStepsProcessor implements StepsInterface, HasActionInterface, HasWaiti
             ->where('status', CertificationAssessmentStepStatus::Result->value);
 
         $currentQuizProductItem = ProductItem::where('parent_id', $this->certificationItem->id)->where('type', ProductItemType::Quiz)->orderBy('order')->get()[$assessmentStepQuizzes->count()];
-        /**@var Question $currentQuestions */
+        /** @var Question $currentQuestions */
         $questions = $this->certificationItem->quizQuestions()->where('product_item_id', $currentQuizProductItem->id)->get();
 
         return [

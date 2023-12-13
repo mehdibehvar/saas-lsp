@@ -22,7 +22,7 @@ class RegisterAccountingDocument implements ShouldQueue
 
     public function handle($event)
     {
-        /* @var Cart $cart */
+        /** @var Cart $cart */
         $cart = $event->cart;
         $user = $event->user;
 
@@ -47,7 +47,7 @@ class RegisterAccountingDocument implements ShouldQueue
         DB::beginTransaction();
 
         try {
-            /* @var CartItem $item */
+            /** @var CartItem $item */
             foreach ($items as $item) {
                 $entity = $item->entity;
 

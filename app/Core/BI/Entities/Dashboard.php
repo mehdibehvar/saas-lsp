@@ -52,7 +52,7 @@ class Dashboard extends Model
     {
         $rolesNames = array_merge(...array_column($entities, 'allowed_roles'));
         $roles = Position::query()->whereIn('name_en', $rolesNames)->get(['name_en', 'name_fa']);
-        /* @var self $entity */
+        /** @var self $entity */
         foreach ($entities as $entity) {
             $entity->setRelation('allowedRoles', $roles->whereIn('name_en', $entity->allowed_roles));
         }
@@ -62,7 +62,7 @@ class Dashboard extends Model
     {
         $userIds = array_merge(...array_column($entities, 'allowed_users'));
         $users = User::query()->whereIn('id', $userIds)->get(['id', 'email', 'display_name']);
-        /* @var self $entity */
+        /** @var self $entity */
         foreach ($entities as $entity) {
             $entity->setRelation('allowedUsers', $users->whereIn('id', $entity->allowed_users));
         }

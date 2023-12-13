@@ -8,7 +8,7 @@
         <div class="list-row-simple bg-primary-15 m-0">
             <div class="row align-content-stretch">
                 @foreach($userOpenTasks as $task)
-                    <div class="col-lg-4 col-md-6 col-12 h-100">
+                    <div class="col-xxl-4 col-sm-6">
                         @include('modules.bpms.components._task-item', ['isSearchResult' => true])
                     </div>
                 @endforeach
@@ -21,7 +21,7 @@
                 </div>
 
                 @foreach($userFinalTasks as $task)
-                    <div class="col-lg-4 col-md-6 col-12 h-100">
+                    <div class="col-xxl-4 col-sm-6">
                         @include('modules.bpms.components._task-item', ['isSearchResult' => true])
                     </div>
                 @endforeach

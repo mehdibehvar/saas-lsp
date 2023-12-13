@@ -318,12 +318,8 @@ export default {
                 }
             }).catch((res) => {
                 this.isLoading = false;
-                this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 if (res.response.status === 422) {
-                    let messages = res.response.data.message;
-                    for (const index in messages) {
-                        this.toast.error(messages[index][0]);
-                    }
+                    this.toast.error(res.response.data.message);
                 } else {
                     this.toast.error('خطایی رخ داده است');
                 }

@@ -14,7 +14,11 @@ class CreateOrUpdateProductValidator extends EntityValidator
         return [
             'title_fa' => 'required|string|max:100',
             'title_en' => 'nullable|string|max:100',
-            'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/',
+            'slug' => [
+                'required',
+                'regex:/^[A-Za-z0-9.-]+$/',
+                $this->get('product_id') !== null ? Rule::unique('shop_products')->ignore($this->get('product_id')) : Rule::unique('shop_products'),
+            ],
             'status' => ['required', Rule::in($validProductStatus)],
             'brand' => 'nullable',
             'brand.id' => 'nullable|exists:org_organizations,id',

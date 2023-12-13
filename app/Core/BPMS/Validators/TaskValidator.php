@@ -14,7 +14,7 @@ class TaskValidator extends EntityValidator
     public function rules(): array
     {
         $entityType = $this->get('entity_type');
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
         return array_merge(
@@ -38,7 +38,7 @@ class TaskValidator extends EntityValidator
 
     public function messages(): array
     {
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
         return array_merge(
@@ -52,9 +52,9 @@ class TaskValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        /* @var Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
-        /* @var Task $task */
+        /** @var Task $task */
         $task = request()->route('task');
 
         $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))

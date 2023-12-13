@@ -5,15 +5,17 @@
     <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
 
     @if(count($workflow->states) < 7)
-        <div class="workflow-states without-icon">
-            @foreach($workflow->states as $state)
-                <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
-                    <span class="label-text">{{ $state->name_fa }}</span>
-                    <input type="radio" name="state"
-                           class="{{ $state->position->getJSActionClass() }}"
-                           value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }}>
-                </label>
-            @endforeach
+        <div class="col-12">
+            <div class="workflow-states without-icon responsive">
+                @foreach($workflow->states as $state)
+                    <label style="--theme: {{ $state->payload['color'] ?? '#eaeaea' }}" class="overflow-hidden">
+                        <span class="label-text">{{ $state->name_fa }}</span>
+                        <input type="radio" name="state"
+                               class="{{ $state->position->getJSActionClass() }}"
+                               value="{{ $state->id }}" {{ $task->state_id == $state->id ? 'checked' : '' }}>
+                    </label>
+                @endforeach
+            </div>
         </div>
     @else
         <div class="col-lg-4 col-12">
@@ -32,10 +34,10 @@
 
     <div class="col-12">
         <div class="row">
-            <div class="col-xxl-7 col-lg-6">
-                <textarea name="result" rows="2" placeholder="توضیح ..."></textarea>
+            <div class="col-xxl-7 col-xl-5 col-lg-4">
+                <textarea name="result" rows="2" placeholder="نتیجه پیگیری ..."></textarea>
             </div>
-            <div class="col-xxl-5 col-lg-6">
+            <div class="col-xxl-5 col-xl-7 col-lg-8">
                 <div class="row">
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
@@ -59,7 +61,7 @@
                     <div class="col-12 pb-2">
                         <div class="input-group">
                             <label class="fw-500">احتمال موفقیت</label>
-                            <div class="d-flex justify-content-center align-items-center gap-2 mb-4 mb-sm-0">
+                            <div class="d-flex justify-content-center align-items-center gap-2">
                                 @foreach($successProbability as $case)
                                     <input type="radio" name="success_probability" class="radio-image"
                                            {{ $followupManager->lastFollowupTask?->success_probability == $case ? 'checked' : '' }}

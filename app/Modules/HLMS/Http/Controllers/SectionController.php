@@ -19,7 +19,7 @@ class SectionController
         $module = $section->lesson->module;
         $course = $section->lesson->module->course;
 
-        /* @var Quiz $quiz */
+        /** @var Quiz $quiz */
         $quiz = Quiz::query()->where('entity_type', '=', 'hlms_sections')
             ->where('entity_id', '=', $section->id)->first();
         $questions = $quiz?->questions->sortByDesc('created_at');

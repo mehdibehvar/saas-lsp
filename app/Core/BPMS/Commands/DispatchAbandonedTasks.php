@@ -49,7 +49,7 @@ class DispatchAbandonedTasks extends Command
         $baseQuery
             ->chunkById(15, function ($results, $page) {
 
-                /* @var Task $task */
+                /** @var Task $task */
                 foreach ($results as $task) {
                     AutomaticTaskDispatcher::dispatch($task);
                     $this->progressBar->advance();

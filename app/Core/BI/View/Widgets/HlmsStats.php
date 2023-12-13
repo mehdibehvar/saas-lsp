@@ -13,7 +13,7 @@ class HlmsStats extends Component
 {
     public function render()
     {
-        /* @var User $user */
+        /** @var User $user */
         $user = UserService::user();
         $courses = $user->hlmsCourses();
         $courses->load('modules');

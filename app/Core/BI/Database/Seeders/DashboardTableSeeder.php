@@ -27,7 +27,7 @@ class DashboardTableSeeder extends Seeder
     private function userDashboard()
     {
         $roles = Position::all()->pluck('name_en')->toArray();
-        /* @var Dashboard $userDashboard */
+        /** @var Dashboard $userDashboard */
         $userDashboard = Dashboard::query()->updateOrCreate(['slug' => 'user'], [
             'name_fa' => 'داشبورد کاربری',
             'name_en' => 'User',

@@ -23,9 +23,9 @@ class CourseController
 
         // If the user has visited for the first time
         if ($logs->whereNotNull('completed_at')->isEmpty()) {
-            /* @var ?Module $module */
+            /** @var null|Module $module */
             $module = $course->modules()->first();
-            /* @var ?Lesson $lesson */
+            /** @var null|Lesson $lesson */
             $lesson = $module?->lessons()->first();
             if (!$lesson) {
                 abort(404);
@@ -65,7 +65,7 @@ class CourseController
     {
         $course->loadActiveRelations();
 
-        /* @var Enrollment $enrollment */
+        /** @var Enrollment $enrollment */
         $enrollment = Enrollment::query()
             ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)
@@ -117,7 +117,7 @@ class CourseController
     {
         $course->loadUserLogs(UserService::userId());
 
-        /* @var Enrollment $enrollment */
+        /** @var Enrollment $enrollment */
         $enrollment = Enrollment::query()
             ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)

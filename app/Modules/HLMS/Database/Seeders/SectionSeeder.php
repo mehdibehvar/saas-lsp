@@ -10,7 +10,7 @@ class SectionSeeder extends Seeder
 {
     public function run()
     {
-        /* @var Lesson $lesson */
+        /** @var Lesson $lesson */
         $lesson = Lesson::query()->select('created_by', 'id')->first();
         Section::query()->firstOrCreate(['name_en' => 'Strategy history'], [
             'lesson_id' => $lesson->id,

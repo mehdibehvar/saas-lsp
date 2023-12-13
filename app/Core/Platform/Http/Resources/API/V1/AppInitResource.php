@@ -17,16 +17,16 @@ class AppInitResource extends JsonResource
     {
         $needUpdate = false;
         // TODO: use setting platform
-        $lastVersion = "1.1.1";
+        $lastVersion = config('app-init.flutter.latest_version');
         $appVersion = $request->header('LSPAPP-VERSION');
         if (!is_null($appVersion)) {
             $needUpdate = version_compare($appVersion, $lastVersion) === -1;
         }
         return [
             "version" => [
-                "last_version" => "1.1.1",
+                "last_version" => $lastVersion,
                 "need_update" => $needUpdate,
-                "force_update" => false,
+                "force_update" => config('app-init.flutter.force_update'),
                 "landing_url" => "https://example.com",
                 "cafe_bazar_url" => "https://cafebazar.ir",
                 "google_play_url" => "https://play.google.com/store/apps",

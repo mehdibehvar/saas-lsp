@@ -25,7 +25,7 @@ class AutoActionListener
             return;
         }
 
-        /* @var AutoAction $autoAction*/
+        /** @var AutoAction $autoAction*/
         foreach ($autoActions as $autoAction) {
             if (!BusinessEventUtil::areRequireConditionTrue($event, $autoAction->condition)) {
                 continue;

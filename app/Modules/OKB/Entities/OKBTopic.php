@@ -30,9 +30,9 @@ use Illuminate\Support\Carbon;
  * @property int $likes
  * @property json $likes_log
  * @property array $meta
- * @property ?Carbon $created_at
- * @property ?Carbon $updated_at
- * @property ?Carbon $deleted_at
+ * @property null|Carbon $created_at
+ * @property null|Carbon $updated_at
+ * @property null|Carbon $deleted_at
  *
  * relations
  * @property OKBReply[]|HasMany $replies
