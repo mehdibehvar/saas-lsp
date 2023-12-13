@@ -5,6 +5,12 @@ In this document, we have tried to introduce you to these concepts more easily a
 
 ---
 
+### Command for make controller, repository, transformer for specific model
+
+> php artisan make:v3 "App\Modules\Shop\Entities\Order"
+
+---
+
 In this version, two concepts called `Transformers` and `Repositories` are used. To understand more about what each of these parts is supposed to do, you can use the following pages.
 
 *   [**Transformers**](transformers.md)

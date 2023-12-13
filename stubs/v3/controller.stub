@@ -1,0 +1,15 @@
+<?php
+
+namespace $BASE_MODULE_NAMESPACE$\Http\$DIRECTORY$\API\V3;
+
+use App\Http\Controllers\APIBaseController;
+use $BASE_MODULE_NAMESPACE$\Http\Repositories\$MODEL_NAME$Repository;
+use $BASE_MODULE_NAMESPACE$\Http\Transformers\$MODEL_NAME$Transformer;
+
+class $MODEL_NAME$Controller extends APIBaseController
+{
+    public function __construct()
+    {
+        parent::__construct(resolve($MODEL_NAME$Repository::class), resolve($MODEL_NAME$Transformer::class));
+    }
+}

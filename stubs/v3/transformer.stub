@@ -1,0 +1,10 @@
+<?php
+
+namespace $BASE_MODULE_NAMESPACE$\Http\$DIRECTORY$;
+
+use App\Transformers\BaseTransformer;
+
+class $MODEL_NAME$Transformer extends BaseTransformer
+{
+    protected array $defaultIncludes = $RELATIONS$;
+}

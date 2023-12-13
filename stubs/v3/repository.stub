@@ -1,0 +1,16 @@
+<?php
+
+namespace $BASE_MODULE_NAMESPACE$\Http\$DIRECTORY$;
+
+use $BASE_MODULE_NAMESPACE$\Entities\$MODEL_NAME$;
+use Prettus\Repository\Eloquent\BaseRepository;
+
+class $MODEL_NAME$Repository extends BaseRepository
+{
+    protected $fieldSearchable = $FIELDS$;
+
+    public function model()
+    {
+        return $MODEL_NAME$::class;
+    }
+}
