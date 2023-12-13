@@ -106,6 +106,10 @@ class ProductSearchService
 
     private function parsePaginatedProductItemsData(): array
     {
+        if($this->request->get('without_chapters')){
+            return [];
+        }
+
         $productItems = $this->productItemsFilter->paginate($this->request->get('per_page') ?? 2)->items();
 
         $productItemsAsArray = [];

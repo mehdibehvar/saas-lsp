@@ -8,7 +8,7 @@
         </div>
         <div>
             <div class="input-group">
-                <label>هدیه به</label>
+                <label>هدیه به دانشجویان دوره</label>
                 <select name="src_product_id" class="select2" id="src_product_id">
                 </select>
             </div>

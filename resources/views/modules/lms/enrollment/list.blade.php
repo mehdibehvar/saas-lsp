@@ -160,8 +160,7 @@
                     data: function (params) {
                         return {
                             product_search_keyword: params.term,
-                            product_item_search_keyword: params.term,
-                            product_item_type: 1,
+                            without_chapters: true,
                             per_page: 20,
                         };
                     },

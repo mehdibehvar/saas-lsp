@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Jobs\GiftEnrollmentJob;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
@@ -139,36 +140,18 @@ class EnrollmentController extends Controller
 
     public function gift(Request $request)
     {
-
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
-
-        $enrollments = Enrollment::query()
-            ->where('entity_id', $enrollGiftsValidator->get('src_product_id'))
+        $sourceProduct = Product::find($enrollGiftsValidator->get('src_product_id'));
+        $studentsCountForGift = Enrollment::query()
+            ->where('entity_id', $sourceProduct->id)
             ->where('entity_type', 'lms_products')
             ->whereNull('refunded_at')
-            ->get();
+            ->count();
 
-        $giftedCount = 0;
-        foreach ($enrollments as $enrollment) {
-            if ($this->userProductService->getEnrollment($targetProduct, User::find($enrollment->user_id))) {
-                continue;
-            }
+        GiftEnrollmentJob::dispatch($sourceProduct, $targetProduct);
 
-            $gift = Enrollment::gift($targetProduct, $enrollment->user, $enrollment);
-            $gift->save();
-
-            event(new EnrollmentRegistered(
-                Enrollment::find($gift->id),
-                $enrollment->user,
-                $request->ip()
-            ));
-
-            $giftedCount++;
-        }
-
-
-        return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, Lang::toPersian($giftedCount)));
+        return JsonResponse::success(sprintf("در حال اهدا کردن محصول %s به %s دانشجو", $targetProduct->title, Lang::toPersian($studentsCountForGift)));
     }
 
     public function enrollChapterFreely($userId, $chapterIds)
@@ -250,10 +233,10 @@ class EnrollmentController extends Controller
         foreach ($enrollments as $enr)
             try {
                 $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
-                ->setPayAmount($enr['price'])
-                ->setForceFree($enr['isFree'])
-                ->setPaidAt($enr['paidAt'])
-                ->save();
+                    ->setPayAmount($enr['price'])
+                    ->setForceFree($enr['isFree'])
+                    ->setPaidAt($enr['paidAt'])
+                    ->save();
 
             } catch (EnrollmentApplicationException $e) {
                 $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
