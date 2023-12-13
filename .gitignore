@@ -6,6 +6,7 @@
 /docker/nginx/conf.d/*server.conf
 .env
 .env.backup
+ecs.php
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

@@ -1,0 +1,156 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Console\Commands\CodeCheckers;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Str;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+
+class CodeCleanAndMetric extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'code:run-all-chekers-linters {for=diff} {path=./} {fixAction=with-fix} ';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Run linters, formatter and php-metrix generator';
+
+    /**
+     * Create a new command instance.
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return mixed
+     */
+    public function handle()
+    {
+        $files = [];
+        if ($this->argument('for') === 'diff') {
+            // Last changes
+            exec('git config --global --add safe.directory '.base_path());
+            exec('git status --porcelain | sed s/^...//', $output);
+            foreach ($output as $key => $value) {
+                if (Str::is('*.php', $value) === false) {
+                    unset($output[$key]);
+                } elseif (strpos($value, 'CodeCleanAndMetric.php') || strpos($value, 'ecs.php') !== false) {
+                    unset($output[$key]);
+                }
+
+                $output[$key] = trim(explode('->', $value)[0]);
+            }
+
+            if (count($output) === 0) {
+                // Last commit changes
+                exec('git diff --name-only HEAD HEAD~1', $output);
+                foreach ($output as $key => $value) {
+                    if (Str::is('*.php', $value) === false) {
+                        unset($output[$key]);
+                    }
+
+                    $output[$key] = trim(explode('->', $value)[0]);
+                }
+            }
+
+            exec('git ls-files -d', $deletedFiles);
+
+            $files = array_diff($output, $deletedFiles);
+        } elseif ($this->argument('for') === 'path') {
+            $path = $this->argument('path');
+            if (strpos($path, base_path()) === false) {
+                $path = base_path($path);
+            }
+
+            if (is_file($path)) {
+                $files[] = $path;
+            } else {
+                $rii = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path));
+                $files = [];
+
+                foreach ($rii as $file) {
+                    if ($file->isDir()) {
+                        continue;
+                    }
+
+                    if ($file->getExtension() === 'php') {
+                        $files[] = $file->getPathname();
+                    }
+                }
+            }
+        } elseif ($this->argument('for') === 'lastcommit') {
+            // Last commit changes
+            exec('git diff --name-only HEAD HEAD~1', $output);
+            foreach ($output as $key => $value) {
+                if (Str::is('*.php', $value) === false) {
+                    unset($output[$key]);
+                }
+            }
+
+            exec('git ls-files -d', $deletedFiles);
+
+            $files = array_diff($output, $deletedFiles);
+        }
+
+        // dump($this->argument('for'));
+        //         dd($files);
+        // dd($this->argument('path'));
+
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', '0');
+
+        $this->info('start check and clean codes .......');
+
+        // $this->info('run install extensions');
+        // $this->call('install:extensions');
+
+        $this->info('run all linters');
+        $this->call('code:run-linters', [
+            'fixAction' => $this->argument('fixAction'),
+            'files' => $files,
+        ]);
+
+        $this->info('run all formatters');
+        $this->call('code:run-formatters', [
+            'fixAction' => $this->argument('fixAction'),
+            'files' => $files,
+        ]);
+
+        $this->info('run churn checker:');
+        $this->call('code:churn-checker', [
+            'files' => $files,
+        ]);
+
+        // $this->info('run php-metrix generatror');
+        // $this->call('run:php-metrix');
+
+        $this->info('success');
+    }
+}
