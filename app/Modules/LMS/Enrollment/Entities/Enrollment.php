@@ -105,18 +105,15 @@ class Enrollment extends Model
         }
 
         $enrollment = new self;
-        $enrollment->pay_amount = $product->price;
+        $enrollment->type = EnrollmentType::Product;
+        $enrollment->pay_amount = 0;
         $enrollment->user()->associate($user);
         $enrollment->entity_type = 'lms_products';
         $enrollment->entity_id = $product->id;
-        // $enrollment->category_id = $product->category_id;
-        // $enrollment->gifted_because_of = $giftedBy->id;
-        // $enrollment->gift_source = Product::class;
-        $enrollment->payload = json_encode([
+        $enrollment->payload = [
             'gift_because_of' => $giftedBy->id,
-            'gift_source' => Product::class,
-        ]);
-
+            'gift_source' => $product->getMorphClass(),
+        ];
         $enrollment->access_percent = 100;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();

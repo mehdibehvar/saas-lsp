@@ -127,10 +127,10 @@ class EnrollmentService
         ];
 
         if($giftSource){
-            $data['payload'] = json_encode([
+            $data['payload'] = [
                 'gift_because_of' => $giftSource->id,
                 'gift_source' => $entity->getMorphClass(),
-            ]);
+            ];
         }
 
         return Enrollment::query()->create($data);
