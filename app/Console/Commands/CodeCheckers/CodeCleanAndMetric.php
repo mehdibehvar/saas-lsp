@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -56,30 +56,13 @@ class CodeCleanAndMetric extends Command
         $files = [];
         if ($this->argument('for') === 'diff') {
             // Last changes
-            exec('git config --global --add safe.directory '.base_path());
+            exec('git config --global --add safe.directory ' . base_path());
             exec('git status --porcelain | sed s/^...//', $output);
-            foreach ($output as $key => $value) {
-                if (Str::is('*.php', $value) === false) {
-                    unset($output[$key]);
-                } elseif (strpos($value, 'CodeCleanAndMetric.php') || strpos($value, 'ecs.php') !== false) {
-                    unset($output[$key]);
-                }
-
-                $output[$key] = trim(explode('->', $value)[0]);
-            }
 
             if (count($output) === 0) {
                 // Last commit changes
                 exec('git diff --name-only HEAD HEAD~1', $output);
-                foreach ($output as $key => $value) {
-                    if (Str::is('*.php', $value) === false) {
-                        unset($output[$key]);
-                    }
-
-                    $output[$key] = trim(explode('->', $value)[0]);
-                }
             }
-
             exec('git ls-files -d', $deletedFiles);
 
             $files = array_diff($output, $deletedFiles);
@@ -108,12 +91,6 @@ class CodeCleanAndMetric extends Command
         } elseif ($this->argument('for') === 'lastcommit') {
             // Last commit changes
             exec('git diff --name-only HEAD HEAD~1', $output);
-            foreach ($output as $key => $value) {
-                if (Str::is('*.php', $value) === false) {
-                    unset($output[$key]);
-                }
-            }
-
             exec('git ls-files -d', $deletedFiles);
 
             $files = array_diff($output, $deletedFiles);
@@ -127,6 +104,33 @@ class CodeCleanAndMetric extends Command
         ini_set('max_execution_time', '0');
 
         $this->info('start check and clean codes .......');
+
+        foreach ($files as $key => $value) {
+            $value = trim(explode('->', $value)[0]);
+            
+            if(!file_exists($value)) {
+                unset($files[$key]);
+            } else if (Str::is('*.php', $value) === false) {
+                unset($files[$key]);
+            } elseif (
+                strpos($value, 'Console/Commands/CodeCheckers')
+                || strpos($value, 'ecs.php') !== false
+                || strpos($value, 'standards/') === 0
+            ) {
+                unset($files[$key]);
+            } else if (is_dir($value)) {
+                unset($files[$key]);
+            } else {
+                $files[$key] = $value;
+            }
+        }
+
+        if(count($files) == 0) {
+            $this->error('No files found to check! you can change your command args');
+            return;
+        }
+
+        $this->info(count($files) . ' file found to check...');
 
         // $this->info('run install extensions');
         // $this->call('install:extensions');
