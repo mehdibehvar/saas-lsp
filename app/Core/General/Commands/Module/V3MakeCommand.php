@@ -26,6 +26,7 @@ class V3MakeCommand extends Command
      */
     protected $description = 'Generate new restful controller for the specified module.';
 
+    private string $baseModulePath = '';
     private array $relations = [];
     private array $fields = [];
 
@@ -42,36 +43,40 @@ class V3MakeCommand extends Command
         }
 
         $reflectionClass = new \ReflectionClass($model);
-        $baseModuleNamespace = str($model)->beforeLast('Entities')->rtrim('\\')->value();
-        $baseModulePath = str($reflectionClass->getFileName())->beforeLast('Entities')->rtrim('/')->value();
+        $baseModuleNamespace = str($model)->beforeLast('\Entities')->value();
+        $this->baseModulePath = str($reflectionClass->getFileName())->beforeLast('/Entities')->value();
         $modelName = str($model)->afterLast('\\')->value();
 
         $modelClass = (new $model);
         $this->relations = $this->relationships($modelClass);
         $this->fields = $this->fields($modelClass);
 
-        $files = ['controller', 'repository', 'transformer'];
+        $files = [];
         if ($this->option('controller')) {
-            $files = ['controller'];
-        } elseif ($this->option('repository')) {
-            $files = ['repository'];
-        } elseif ($this->option('transformer')) {
-            $files = ['transformer'];
+            $files[] = 'controller';
         }
+        if ($this->option('repository')) {
+            $files[] = 'repository';
+        }
+        if ($this->option('transformer')) {
+            $files[] = 'transformer';
+        }
+
+        $files = ! empty($files) ? $files : ['controller', 'repository', 'transformer'];
 
         foreach ($files as $file) {
             $stub = $this->getStub($file);
 
-            $class = $this->buildClass($stub, $file, $modelName, $baseModuleNamespace);
+            $class = $this->{'generate'.str($file)->studly()->value()}($stub, $modelName, $baseModuleNamespace);
 
-            $path = $this->getPath($baseModulePath, $file, $modelName);
+            $path = $this->getPath($file, $modelName);
 
             $this->makeDirectory(str($path)->beforeLast('/')->value());
 
             $this->files->put($path, $class);
         }
 
-        return 1;
+        return Command::SUCCESS;
     }
 
     /**
@@ -92,7 +97,6 @@ class V3MakeCommand extends Command
     protected function getOptions()
     {
         return [
-            ['api', null, InputOption::VALUE_NONE, 'Define for namespace.'],
             ['repository', null, InputOption::VALUE_NONE, 'Generate repository.'],
             ['controller', null, InputOption::VALUE_NONE, 'Generate controller.'],
             ['transformer', null, InputOption::VALUE_NONE, 'Generate transformer.'],
@@ -108,75 +112,59 @@ class V3MakeCommand extends Command
         return $this->files->get($stubFile);
     }
 
-    protected function getPath($baseModulePath, $file, $model): string
+    private function getPath($file, $modelName): string
     {
         $directory = str($file)->plural()->studly()->value();
-        $fileName = str($model)->studly()->value().str($file)->studly()->value();
+        $fileName = str($modelName)->studly()->value().str($file)->studly()->value();
 
         return match ($file) {
-            'controller' => $baseModulePath.'/Http/'.$directory.'/API/V3/'.$fileName.'.php',
-            'repository', 'transformer' => $baseModulePath.'/Http/'.$directory.'/'.$fileName.'.php',
+            'controller' => $this->baseModulePath.'/Http/'.$directory.'/API/V3/'.$fileName.'.php',
+            'repository' => $this->baseModulePath.'/Http/'.$directory.'/'.$fileName.'.php',
+            'transformer' => $this->baseModulePath.'/Http/'.$directory.'/V3/'.$fileName.'.php',
         };
     }
 
-    private function buildClass($stub, $file, $model, $baseNamespace)
-    {
-        $searches = [
-            ['$BASE_MODULE_NAMESPACE$', '$DIRECTORY$', '$MODEL_NAME$', '$RELATIONS$', '$FIELDS$'],
-        ];
-
-        foreach ($searches as $search) {
-            $stub = str_replace(
-                $search,
-                [
-                    $baseNamespace,
-                    str($file)->plural()->studly()->value(),
-                    str($model)->studly()->value(),
-                    $this->arrayToStringConversion($this->relations),
-                    $this->arrayToStringConversion($this->fields),
-                ],
-                $stub
-            );
-        }
-
-        return $stub;
-    }
-
-    private function makeDirectory($path)
+    private function makeDirectory($path): bool
     {
         if (! $this->files->isDirectory($path)) {
             $this->files->makeDirectory($path, 0777, true, true);
         }
 
-        return $path;
+        return true;
     }
 
-    private function relationships($model)
+    private function relationships($modelClass): array
     {
-
         $relationships = [];
 
-        foreach ((new \ReflectionClass($model))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
-            if ($method->class != get_class($model) ||
+        foreach ((new \ReflectionClass($modelClass))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+            if (
+                $method->class != get_class($modelClass) ||
                 ! empty($method->getParameters()) ||
-                $method->getName() == __FUNCTION__) {
+                $method->getName() == __FUNCTION__ ||
+                ($method->getReturnType() && in_array($method->getReturnType()->getName(), ['int', 'string', 'bool', 'array']))
+            ) {
                 continue;
             }
 
-            try {
-                $return = $method->invoke($model);
+            $return = $method->invoke($modelClass);
 
-                if ($return instanceof Relation) {
-                    $relationships[] = $method->getName();
-                }
-            } catch (\Exception $e) {
+            if ($return instanceof Relation) {
+                $relationships[] = [
+                    'name' => $method->getName(),
+                    'model' => get_class($return->getModel()),
+                    'type' => match (strtolower(class_basename(get_class($return)))) {
+                        'belongsto', 'hasone', 'morphone', 'morphto', 'through' => 'one',
+                        'hasmany', 'belongstomany', 'hasmanythrough', 'morphmany', 'morphtomany' => 'many',
+                    }
+                ];
             }
         }
 
         return $relationships;
     }
 
-    private function fields($modelClass)
+    private function fields($modelClass): array
     {
         $columns = DB::select('describe '.$modelClass->getTable());
 
@@ -195,11 +183,12 @@ class V3MakeCommand extends Command
         return $fields;
     }
 
-    private function arrayToStringConversion($array): string
+    private function arrayToStringConversion($array, $default = null): string
     {
         $string = "";
         foreach ($array as $key => $value) {
             if (is_string($key)) {
+                $value = $default ?? $value;
                 $string .= "\t\t'{$key}' => '{$value}',\n";
             } else {
                 $string .= "\t\t'{$value}',\n";
@@ -207,5 +196,100 @@ class V3MakeCommand extends Command
         }
 
         return "[\n".$string."\t]";
+    }
+
+    private function replaceStubVars($stub, $search, $variables): string
+    {
+        return str_replace(
+            $search,
+            $variables,
+            $stub
+        );
+    }
+
+    private function generateController($stub, $modelName, $baseModuleNamespace): string
+    {
+        foreach (['Store', 'Update'] as $action) {
+            $requestStub = $this->getStub('request');
+
+            $class = $this->generateRequest($requestStub, $modelName, $baseModuleNamespace, $action);
+
+            $path = $this->baseModulePath.'/Http/Requests/V3/'.$modelName.$action.'Request.php';
+
+            $this->makeDirectory(str($path)->beforeLast('/')->value());
+
+            $this->files->put($path, $class);
+        }
+
+        $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$'];
+
+        return $this->replaceStubVars($stub, $search, [
+            $baseModuleNamespace,
+            str($modelName)->studly()->value(),
+        ]);
+    }
+
+    private function generateRepository($stub, $modelName, $baseModuleNamespace): string
+    {
+        $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$', '$FIELDS$'];
+
+        return $this->replaceStubVars($stub, $search, [
+            $baseModuleNamespace,
+            str($modelName)->studly()->value(),
+            $this->arrayToStringConversion($this->fields),
+        ]);
+    }
+
+    private function generateTransformer($stub, $modelName, $baseModuleNamespace): string
+    {
+        $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$', '$RELATIONS$', '$IMPORTS$', '$METHODS$', '$FIELDS$'];
+
+//        dd($this->relations);
+        $imports = "use {$baseModuleNamespace}\Entities\\{$modelName};\n";;
+        $methods = '';
+        foreach ($this->relations as $relation) {
+            $importNamespace = str($relation['model'])->beforeLast('\Entities')->value();
+            $relationName = str($relation['name'])->studly()->value();
+            $transformerImport = "use $importNamespace\Http\Transformers\\{$relationName}Transformer;\n";
+            if (! str($imports)->contains($transformerImport)) {
+                $imports .= $transformerImport;
+            }
+
+            $type = str($relation['type'])->studly()->value();
+            $stubFile = $this->getStub("transformerInclude{$type}");
+
+            $methods .= $this->replaceStubVars($stubFile, [
+                    '$MODEL_STUDLY_NAME$',
+                    '$MODEL_LOWER_NAME$',
+                    '$RELATION_STUDLY_NAME$',
+                    '$RELATION_LOWER_NAME$',
+                ], [
+                    str($modelName)->studly()->value(),
+                    str($modelName)->camel()->value(),
+                    str($relationName)->studly()->value(),
+                    str($relationName)->camel()->value(),
+                ])."\n\r";
+        }
+
+        return $this->replaceStubVars($stub, $search, [
+            $baseModuleNamespace,
+            str($modelName)->studly()->value(),
+            $this->arrayToStringConversion(array_column($this->relations, 'name')),
+            $imports,
+            $methods,
+            $this->arrayToStringConversion(array_keys($this->fields)),
+        ]);
+    }
+
+    private function generateRequest($stub, $modelName, $baseModuleNamespace, $action): string
+    {
+        $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$', '$ACTION$', '$FIELDS$'];
+
+        return $this->replaceStubVars($stub, $search, [
+            $baseModuleNamespace,
+            str($modelName)->studly()->value(),
+            $action,
+            $this->arrayToStringConversion($this->fields, 'required')
+        ]);
     }
 }

@@ -1,10 +1,12 @@
 <?php
 
-namespace $BASE_MODULE_NAMESPACE$\Http\$DIRECTORY$\API\V3;
+namespace $BASE_MODULE_NAMESPACE$\Http\Controllers\API\V3;
 
 use App\Http\Controllers\APIBaseController;
 use $BASE_MODULE_NAMESPACE$\Http\Repositories\$MODEL_NAME$Repository;
-use $BASE_MODULE_NAMESPACE$\Http\Transformers\$MODEL_NAME$Transformer;
+use $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$MODEL_NAME$Transformer;
+use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$MODEL_NAME$StoreRequest;
+use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$MODEL_NAME$UpdateRequest;
 
 class $MODEL_NAME$Controller extends APIBaseController
 {
@@ -12,4 +14,58 @@ class $MODEL_NAME$Controller extends APIBaseController
     {
         parent::__construct(resolve($MODEL_NAME$Repository::class), resolve($MODEL_NAME$Transformer::class));
     }
+
+    /** in base controller we have index method
+     *   If want owerwrite index method un-comment it:
+     * public function index(Request $request): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::index($request);
+     * }
+     **********************************************************/
+
+    /** in base controller we have keyValList method
+     *   If want owerwrite keyValList method un-comment it:
+     * public function keyValList(string $field, Request $request): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::keyValList($field, $request);
+     * }
+     **********************************************************/
+
+    /** in base controller we have show method
+     *   If want owerwrite show method un-comment it:
+     * public function show(int $id, Request $request): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::show($id, $request);
+     * }
+     **********************************************************/
+
+    /** in base controller we have store method
+     *   If want owerwrite store method un-comment it:
+     * public function store($MODEL_NAME$StoreRequest $request): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::store($request);
+     * }
+     **********************************************************/
+
+    /** in base controller we have update method
+     *   If want owerwrite update method un-comment it:
+     * public function update(int $id, $MODEL_NAME$UpdateRequest $request): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::update($id, $request);
+     * }
+     **********************************************************/
+
+    /** in base controller we have delete method
+     *   If want owerwrite delete method un-comment it:
+     * public function delete(int $id): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::delete($id);
+     * }
+     **********************************************************/
 }

@@ -7,7 +7,6 @@ use App\Core\Term\Http\Transformers\V3\TermTransformer;
 use App\Core\User\Http\Transformers\V3\UserTransformer;
 use App\Modules\CMS\Entities\Post;
 use App\Transformers\BaseTransformer;
-use App\Transformers\DateTimeTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 

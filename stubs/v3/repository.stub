@@ -1,6 +1,6 @@
 <?php
 
-namespace $BASE_MODULE_NAMESPACE$\Http\$DIRECTORY$;
+namespace $BASE_MODULE_NAMESPACE$\Http\Repositories;
 
 use $BASE_MODULE_NAMESPACE$\Entities\$MODEL_NAME$;
 use Prettus\Repository\Eloquent\BaseRepository;

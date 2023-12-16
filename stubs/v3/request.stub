@@ -1,0 +1,14 @@
+<?php
+
+namespace $BASE_MODULE_NAMESPACE$\Http\Requests\V3;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class $MODEL_NAME$$ACTION$Request extends FormRequest
+{
+    public function rules()
+    {
+        return [];
+        /**return $FIELDS$;*/
+    }
+}
