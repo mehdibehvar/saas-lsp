@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Modules\Support\Services\Notification\Handlers;
+namespace App\Modules\Support\Services\Notifier\Handlers;
 
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Services\Notification\Contracts\BaseHandler;
+use App\Modules\Support\Services\Notifier\Contracts\BaseHandler;
 
 class TopicCreation extends BaseHandler
 {

@@ -3,8 +3,6 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Core\General\Utilities\UrlParser;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Entities\Reply;

@@ -23,7 +23,7 @@ use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
 use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
 use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
 
-enum NotificationChannels: string
+enum NotificationChannel: string
 {
     case SMS      = 'sms';
     case MAIL     = 'mail';

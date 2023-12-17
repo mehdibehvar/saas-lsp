@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Support\Services\Notification;
+namespace App\Modules\Support\Services\Notifier;
 
 use App\Core\General\Utilities\UrlParser;
 use App\Modules\Support\Entities\Topic;
@@ -20,16 +20,7 @@ class SupportNotification extends Notification implements ShouldQueue
 
     public function via($notifiable)
     {
-        $channels = [];
-        if (!$this->options->empty('sms')) {
-            $channels[] = 'sms';
-        }
-
-        if (!$this->options->empty('email')) {
-            $channels[] = 'mail';
-        }
-
-        return $channels;
+        return $this->options->channels();
     }
 
     public function toMail($notifiable)

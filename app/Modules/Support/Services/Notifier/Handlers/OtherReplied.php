@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Modules\Support\Services\Notification\Handlers;
+namespace App\Modules\Support\Services\Notifier\Handlers;
 
-use App\Modules\Support\Services\Notification\Contracts\BaseHandler;
+use App\Modules\Support\Services\Notifier\Contracts\BaseHandler;
 
 class OtherReplied extends BaseHandler
 {
