@@ -40,7 +40,7 @@
         <div class="row align-items-center gx-2">
             <div class="col-lg-9">
                 <div class="row gx-2">
-                    <div class="col-xxl-4 col-lg-4 col-sm-6 d-flex gap-2">
+                    <div class="col-xxl-4 col-lg-4 col-sm-5 d-flex gap-2">
                         <form action="{{ url()->current() }}"
                               class="sticky-action bottom-start position-relative start-0 bottom-0">
                             @if (request()->has('showAny'))
@@ -93,10 +93,10 @@
                             </select>
                         </form>
                     </div>
-                    <div class="col-xxl-8 col-lg-6 col-sm-6 gap-2">
-                        @if ($userHaveMinAccessSupervisor)
+                    <div class="col-xxl-8 col-lg-8 col-sm-7 gap-2">
                             <div class="flex-grow-1 row gx-2">
-                                <div class="col-xxl-5 col-lg-7 col-md-6 col-7">
+                                @if ($userHaveMinAccessSupervisor)
+                                <div class="col-xxl-5 col-lg-6 col-md-5 col-7">
                                     <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                                         <input type="hidden" name="showAny" value="1">
                                         <select data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
@@ -108,7 +108,7 @@
                                         </select>
                                     </form>
                                 </div>
-                                <div class="col-xxl-3 col-lg-5 col-md-6 col-5">
+                                <div class="col-xxl-3 col-lg-4 col-md-4 col-5">
                                     @if (request('showAny') == 1)
                                         <a class="btn-white sm w-100"
                                            href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
@@ -121,19 +121,30 @@
                                         </a>
                                     @endif
                                 </div>
+                                @endif
+                                @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
+                                   <div class="col-lg-2 col-md-3 d-none d-md-flex">
+                                       <a class="sm btn btn-outline-danger w-100"
+                                          href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                                           <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                                           <i class="si-cross-r"></i>
+                                       </a>
+                                   </div>
+                                @endif
                             </div>
-                        @endif
-                        @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
-                            <a class="d-inline-block sm btn btn-outline-danger"
-                               href="{{ route('bpms.workflow.screen', $workflow->id) }}">
-                                <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
-                                <span class="me-1">X</span>
-                            </a>
-                        @endif
                     </div>
                 </div>
             </div>
             <div class="col-lg-3 d-flex gap-2 justify-content-end">
+                @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
+                    <div class="col-lg-2 col-md-3 d-md-none ms-auto">
+                        <a class="sm btn btn-outline-danger w-100"
+                           href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                            <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                            <i class="si-cross-r"></i>
+                        </a>
+                    </div>
+                @endif
                 <button class="sm btn-white collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
                     <i class="si-maximize-2-flipped-r"></i>
                     <span class="">بستن همه</span>
