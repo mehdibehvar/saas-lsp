@@ -529,39 +529,3 @@
     max-height: 38px;
     background-size: contain;
 }
-.clearfix-padding{
-  width: calc(100% + 80px) !important;
-  margin-right: -40px !important;
-}
-.row{
-  --bs-gutter-x: var(--base-gutter) !important;
-  gap: var(--base-gutter) 0 !important;
-}
-.row-lg{
-  --bs-gutter-x: calc(var(--base-gutter) * 2) !important;
-  gap: calc(var(--base-gutter) * 2) 0 !important;
-  margin-top: calc(var(--base-gutter) * 2);
-  margin-bottom: calc(var(--base-gutter) * 2);
-}
-.row-fix{
-  position: relative;
-  right: calc(var(--base-gutter) / 2 * -1);
-  width: calc(100% + var(--base-gutter));
-  gap: var(--base-gutter) 0 !important;
-  margin-right: 0;
-  margin-left: 0;
-  align-items: stretch !important;
-  > * {
-    --bs-gutter-x: var(--base-gutter);
-    > * {
-      width: 100% !important;
-      min-width: 100% !important;
-    }
-  }
-}
-.row-fix-m{
-  margin-right: 0;
-  margin-left: 0;
-  padding-right: var(--bs-gutter-x);
-  padding-left: var(--bs-gutter-x);
-}

@@ -37,12 +37,12 @@
         </div>
     </div>
     <div class="content bg-primary-13 p-2 pt-3">
-        <div class="row align-items-center">
+        <div class="row align-items-center gx-2">
             <div class="col-lg-9">
-                <div class="row">
+                <div class="row gx-2">
                     <div class="col-xxl-4 col-lg-4 col-sm-6 d-flex gap-2">
                         <form action="{{ url()->current() }}"
-                              class="sticky-action bottom-start position-relative start-0 bottom-0 p-0 ms-md-1">
+                              class="sticky-action bottom-start position-relative start-0 bottom-0">
                             @if (request()->has('showAny'))
                                 <input type="hidden" name="showAny" value="{{ request('showAny') }}">
                             @endif
@@ -93,15 +93,15 @@
                             </select>
                         </form>
                     </div>
-                    <div class="col-xxl-8 col-lg-6 col-sm-6">
+                    <div class="col-xxl-8 col-lg-6 col-sm-6 gap-2">
                         @if ($userHaveMinAccessSupervisor)
-                            <div class="flex-grow-1 row">
+                            <div class="flex-grow-1 row gx-2">
                                 <div class="col-xxl-5 col-lg-7 col-md-6 col-7">
                                     <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                                         <input type="hidden" name="showAny" value="1">
                                         <select data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                                 name="owner"
-                                                class="owner select2-ajax" data-class="sm b-0" data-dropdown-class="b-0" data-placeholder="پیگیری کننده‌ها">
+                                                class="owner" data-class="sm b-0" data-dropdown-class="b-0" data-placeholder="پیگیری کننده‌ها">
                                             @if (!is_null($owner))
                                                 <option value="{{ $owner->id }}" selected>{{ $owner->display_name }}</option>
                                             @endisset
