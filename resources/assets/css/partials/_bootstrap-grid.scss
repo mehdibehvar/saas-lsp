@@ -89,8 +89,8 @@
     > * {
         --bs-gutter-x: var(--base-gutter);
         > * {
-            width: 100%;
-            min-width: 100%;
+            width: 100% !important;
+            min-width: 100% !important;
         }
     }
 }
