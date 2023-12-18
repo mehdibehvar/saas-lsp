@@ -31,3 +31,4 @@ _ide_helper.php
 /public/plugins
 /public/uploaders
 /public/vendor
+queue.pid
