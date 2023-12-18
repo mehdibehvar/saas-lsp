@@ -140,6 +140,19 @@ class BusinessEventUtil
         return array_merge($event::customVariables(), $event::actorVariables());
     }
 
+    public static function applyCustomVariables(BusinessEvent $event, string $message)
+    {
+        $customVariables = BusinessEventUtil::getCustomVariables($event);
+        foreach ($customVariables as $key => $callback) {
+            if (! is_callable($callback)) {
+                continue;
+            }
+            $message = str_replace("#$key#", $callback($event), $message);
+        }
+
+        return $message;
+    }
+
     public static function getCustomVariableKeys(Event|BusinessEvent|string $event): array
     {
         return array_keys(self::getCustomVariables($event));

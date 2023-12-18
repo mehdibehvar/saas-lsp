@@ -11,8 +11,9 @@
                 @foreach ($relatedWorkflows->where('id', '!=', $workflow->id) as $relatedWorkflow)
                     <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}">
                         {{ $relatedWorkflow->name_fa }}
-                        <span
-                            class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
+                        <span class="xs badge-primary bg-primary-30 rounded me-auto">
+                            {{ to_persian($relatedWorkflow->tasks_count) }}
+                        </span>
                     </a>
                 @endforeach
             </div>
@@ -23,8 +24,9 @@
                    class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
                     <span class="title fw-700">
                         {{ $relatedWorkflow->name_fa }}
-                        <span
-                            class="xs badge-primary bg-primary-30 rounded me-2">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
+                        <span class="xs badge-primary bg-primary-30 rounded me-2">
+                            {{ to_persian($relatedWorkflow->tasks_count) }}
+                        </span>
                     </span>
                 </a>
             @endforeach
@@ -140,7 +142,50 @@
                         @endif
                         </div>
                     </div>
-                </div>
+                </form>
+                <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                    @if (request()->has('showAny'))
+                        <input type="hidden" name="showAny" value="{{ request('showAny') }}">
+                    @endif
+                    <select name="date_range" class="sm select2-sm-solid">
+                        @foreach ($allDateRanges as $value => $label)
+                            <option {{ $dateRangeParam == $value ? 'selected' : '' }}
+                                    value="{{ $value }}">{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </form>
+                @if ($userHaveMinAccessSupervisor)
+                    <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                        <input type="hidden" name="showAny" value="1">
+                        <select data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                name="owner"
+                                class="owner select2-ajax" data-class="sm" data-placeholder="پیگیری کننده‌ها">
+                            @if (!is_null($owner))
+                                <option value="{{ $owner->id }}" selected>{{ $owner->display_name }}</option>
+                            @endisset
+                        </select>
+                    </form>
+
+                    @if (request('showAny') == 1)
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
+                            <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
+                        </a>
+                    @else
+                        <a class="btn-white sm"
+                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
+                            همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
+                        </a>
+                    @endif
+                @endif
+
+                @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
+                    <a class="d-inline-block sm btn btn-outline-danger"
+                       href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                        <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                        <span class="me-1">X</span>
+                    </a>
+                @endif
             </div>
             <div class="col-lg-3 d-flex gap-2 justify-content-end">
                 @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)

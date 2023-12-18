@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Notifications;
 
-use App\Core\Notification\Channels\KavenegarChannel;
+use App\Core\Notify\Channels\KavenegarChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
