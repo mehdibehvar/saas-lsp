@@ -12,6 +12,8 @@ use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -93,6 +95,9 @@ class SettingController extends Controller
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();
+        if (App::isProduction()) {
+            Artisan::call('config:cache');
+        }
 
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
     }
