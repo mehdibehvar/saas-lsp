@@ -59,16 +59,16 @@ class ClassComplexityChecker extends Command
 
         $allDirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
         $linter = 'vendor/bin/phploc %s | grep \'  Average Complexity per Class                   \'';
-        $this->info('run formatter: '.$linter);
+        $this->info('run formatter: ' . $linter);
         $command = base_path($linter);
 
         foreach ($allDirs as $dir) {
             if (strpos('Docs', $dir) !== false) {
                 continue;
             }
-            $this->info(' ------ >>> run on: '.$dir);
+            $this->info(' ------ >>> run on: ' . $dir);
 
-            foreach (glob($dir.'*.php') as $class) {
+            foreach (glob($dir . '*.php') as $class) {
                 $formatterCommand = [sprintf($command, $class)];
 
                 $process = new Process($formatterCommand);
@@ -80,7 +80,7 @@ class ClassComplexityChecker extends Command
 
                 $result = (float) explode('Average Complexity per Class', trim($process->getOutput()))[1];
                 if ($result > 12) {
-                    $this->error($class.' has extra complexity (more than 12): '.$result);
+                    $this->error($class . ' has extra complexity (more than 12): ' . $result);
 
                     throw new \Exception('you need refactor some code');
                 }

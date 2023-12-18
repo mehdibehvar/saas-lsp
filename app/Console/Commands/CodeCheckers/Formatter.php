@@ -75,7 +75,7 @@ class Formatter extends Command
             if (count(explode('%s', $linter)) > 2) {
                 $linter = sprintf($linter, $fixAction, '%s');
             }
-            $this->info('run formatter: '.$linter);
+            $this->info('run formatter: ' . $linter);
             $command = base_path($linter);
 
             $files = $this->argument('files');
@@ -97,7 +97,7 @@ class Formatter extends Command
 
     private function runFormatter($fileOrDirectory, $command): void
     {
-        $this->info(' ------ >>> run on: '.$fileOrDirectory);
+        $this->info(' ------ >>> run on: ' . $fileOrDirectory);
 
         $formatterCommand = explode(' ', sprintf($command, $fileOrDirectory));
 

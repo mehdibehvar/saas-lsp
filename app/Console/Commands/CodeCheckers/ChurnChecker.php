@@ -78,7 +78,7 @@ class ChurnChecker extends Command
             $process = new Process($formatterCommand);
             $process->run();
 
-            if (!$process->isSuccessful()) {
+            if (! $process->isSuccessful()) {
                 $this->error('you need refactor some code!');
                 throw new ProcessFailedException($process);
             }
