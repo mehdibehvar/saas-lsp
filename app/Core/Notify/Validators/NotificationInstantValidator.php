@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Core\Notify\Validators;
+
+use App\Core\General\Contracts\EntityValidator;
+use App\Core\Notify\Enums\NotificationChannels;
+use Illuminate\Validation\Rule;
+
+class NotificationInstantValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+
+        return [
+            'type' => ['required', Rule::in(['positions', 'roles', 'users'])],
+            'position_id' => 'required_if:type,positions,exists:hr_positions,id',
+            'user_id' => 'required_if:type,users,array',
+            'user_id.*' => 'exists:users,id',
+            'title' => 'required|string|max:2048',
+            'channels' => 'required|array',
+            'channels.*' => 'string|in:' . implode(',', array_column(NotificationChannels::cases(), 'value')),
+            'content_sms' => 'nullable|string',
+            'content_mail' => 'nullable|string',
+            'content_app' => 'nullable|string',
+            'content_telegram' => 'nullable|string',
+        ];
+    }
+}

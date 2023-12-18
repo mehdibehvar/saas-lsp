@@ -34,7 +34,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Platform/Event/Routes/event.php',
             'Platform/Icon/Routes/web.php',
             'Platform/Quickbar/Routes/web.php',
-            'Notification/Routes/web.php',
+            'Notify/Routes/web.php',
             'Announcement/Routes/web.php',
             'Location/Routes/location.php',
             'Bank/Routes/bank.php',
@@ -90,7 +90,7 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Notification/Routes/api/v1.php'));
+            ->group(core_path('Notify/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

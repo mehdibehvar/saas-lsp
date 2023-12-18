@@ -44,7 +44,7 @@ use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Hash;
 use App\Modules\LMS\QC\Entities\Note;
-use App\Core\Notification\Traits\Notifiable;
+use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -239,6 +239,16 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function generateCodeWithId(int $id)
     {
         return strtolower(Str::random(4)) . $id . strtolower(Str::random(6));
+    }
+
+    public function hasMobile(): bool
+    {
+        return $this->mobile !== null;
+    }
+
+    public function hasEmail(): bool
+    {
+        return $this->email !== null;
     }
 
     public function generateCode()
