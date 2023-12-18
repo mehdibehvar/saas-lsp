@@ -53,7 +53,7 @@ final class PhpMetrix extends Command
     public function handle()
     {
         $baseTemplate = "'<h1>LSP app php-metrix</h1><hr/><hr/>'";
-        $command = ['echo '.$baseTemplate.' > '.public_path('metrix/index.html')];
+        $command = ['echo ' . $baseTemplate . ' > ' . public_path('metrix/index.html')];
         $process = new Process($command);
         $process->run();
         if (! $process->isSuccessful()) {
@@ -62,10 +62,10 @@ final class PhpMetrix extends Command
 
         foreach ($this->getAllSubDirectories(base_path('app/'), '/') as $dir) {
             $dirTitle = str_replace(base_path(), '', $dir);
-            $publicURL = url('metrix'.str_replace(base_path(), '', $dir).'all/index.html');
-            $publicPath = public_path('metrix'.str_replace(base_path(), '', $dir));
-            $command1 = ['mkdir -p '.$publicPath.'all'];
-            $command2 = ['mkdir -p '.$publicPath.'classes'];
+            $publicURL = url('metrix' . str_replace(base_path(), '', $dir) . 'all/index.html');
+            $publicPath = public_path('metrix' . str_replace(base_path(), '', $dir));
+            $command1 = ['mkdir -p ' . $publicPath . 'all'];
+            $command2 = ['mkdir -p ' . $publicPath . 'classes'];
 
             $process = new Process($command1);
             $process->run();
@@ -81,7 +81,7 @@ final class PhpMetrix extends Command
                 throw new ProcessFailedException($process);
             }
 
-            $command = ['php ./vendor/bin/phpmetrics --report-html='.$publicPath.'all '.$dir];
+            $command = ['php ./vendor/bin/phpmetrics --report-html=' . $publicPath . 'all ' . $dir];
             $process = new Process($command);
             $process->run();
             if (! $process->isSuccessful()) {
@@ -89,7 +89,7 @@ final class PhpMetrix extends Command
             }
 
             $linkTemplate = "'<ol><a href=\"{$publicURL}\">{$dirTitle}</a></ol>'";
-            $command = ['echo '.$linkTemplate.' >> '.public_path('metrix/index.html')];
+            $command = ['echo ' . $linkTemplate . ' >> ' . public_path('metrix/index.html')];
             $process = new Process($command);
             $process->run();
             if (! $process->isSuccessful()) {
@@ -107,9 +107,9 @@ final class PhpMetrix extends Command
     {
         $dirs = array_map(function ($item) use ($directory_seperator) {
             if (\strlen($item) > 1 && strpos($item, 'vendor') === false) {
-                return $item.$directory_seperator;
+                return $item . $directory_seperator;
             }
-        }, array_filter(glob($directory.'*'), 'is_dir'));
+        }, array_filter(glob($directory . '*'), 'is_dir'));
 
         foreach ($dirs as $dir) {
             if ($dir !== null && \strlen($dir) > 1 && strpos($dir, 'vendor') === false) {

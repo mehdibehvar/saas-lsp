@@ -83,7 +83,7 @@ class Linter extends Command
 
         foreach ($this->linters as $index => $linter) {
             $linter = str_replace('[[--fix]]', $fixAction, $linter);
-            $this->info('run linter: '.$linter);
+            $this->info('run linter: ' . $linter);
 
             foreach ($dirs as $dir) {
                 if (strpos('Docs', $dir) !== false) {
@@ -104,7 +104,7 @@ class Linter extends Command
     {
         // $fixConst = "find %s -type f -name '*.php' -not -path 'app/Docs/*' -not -path 'app/Console/*' -exec sed -i 's/const/const/g'  {} \\;";
 
-        $this->info(' ------ >>> run on: '.$fileOrDirectory);
+        $this->info(' ------ >>> run on: ' . $fileOrDirectory);
 
         // $fixConstCommand = [sprintf($fixConst, $fileOrDirectory)];
         $linterCommand = explode(' ', sprintf($linter, $fileOrDirectory));
