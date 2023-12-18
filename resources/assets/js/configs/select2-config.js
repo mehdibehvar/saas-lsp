@@ -75,7 +75,7 @@ $(function() {
 
 
     //Select2 rtl
-    let $eventSelect = $(".select2");
+    let $eventSelect = $(".select2.custom-dropdown");
     $eventSelect.select2();
     $eventSelect.on("select2:opening", function (e) {
         $('.select2-dropdown').parent().remove()

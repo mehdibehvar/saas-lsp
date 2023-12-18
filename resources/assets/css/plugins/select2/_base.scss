@@ -170,3 +170,8 @@
         width: 40vw !important;
     }
 }
+.select2-container .select2-search--inline .select2-search__field {
+    font-family: inherit !important;
+    color: var(--base-color);
+    font-weight: 420;
+}
