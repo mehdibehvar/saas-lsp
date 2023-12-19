@@ -1,4 +1,8 @@
 @use "colors";
+.clearfix-padding{
+    width: calc(100% + 80px) !important;
+    margin-right: -40px !important;
+}
 @each $name , $code in $primary_colors {
     .bg-#{$name}{
         background-color: var(--#{$name}) !important;

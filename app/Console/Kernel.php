@@ -105,28 +105,14 @@ class Kernel extends ConsoleKernel
             ->name('RegisterDocumentForPayments')
             ->withoutOverlapping();
 
-        $path = base_path();
-        $schedule->call(function () use ($path) {
-            if (file_exists($path . '/queue.pid')) {
-                $pid = file_get_contents($path . '/queue.pid');
-                $result = exec("ps -p $pid --no-heading | awk '{print $1}'");
-                $run = $result == '';
-            } else {
-                $run = true;
-            }
-            if ($run) {
-                $command = '/usr/bin/php -c ' . $path . '/php.ini ' . $path . '/artisan queue:listen --tries=3 > /dev/null & echo $!';
-                $number = exec($command);
-                file_put_contents($path . '/queue.pid', $number);
-            }
-        })
-            ->name('monitor_queue_listener')
-            ->everyFiveMinutes();
-
         $schedule->call(fn() => Artisan::call('topics:set-community'))
             ->days(2)
             ->name('set community id for topics')
             ->withoutOverlapping();
+
+        $this->runDefaultQueue($schedule);
+        $this->runPrepareNotificationQueue($schedule);
+        $this->runSendNotificationQueue($schedule);
     }
 
     /**
@@ -139,5 +125,53 @@ class Kernel extends ConsoleKernel
         $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
+    }
+
+    private function runDefaultQueue(Schedule $schedule): void
+    {
+        $this->runQueue($schedule, 'default');
+    }
+
+    private function runPrepareNotificationQueue(Schedule $schedule): void
+    {
+        $this->runQueue($schedule, 'prepare-notification');
+    }
+
+    private function runSendNotificationQueue(Schedule $schedule): void
+    {
+        $this->runQueue($schedule, 'send-notification');
+    }
+
+    private function runQueue(Schedule $schedule, string $queue): void
+    {
+        $schedule->call(fn() => $this->queueHandler($queue))
+            ->name("monitor_queue_listener_$queue")
+            ->everyMinute();
+    }
+
+    private function queueHandler(string $queue): void
+    {
+        $cacheFile = base_path('queue.pid');
+        $basePath = base_path();
+
+        $needToBeRunAgain = false;
+        if (file_exists($cacheFile)) {
+            $cacheContent = json_decode(file_get_contents($cacheFile), true);
+            if (is_numeric($cacheContent) || isset($cacheContent[$queue])) {
+                $processId = is_numeric($cacheContent) ? $cacheContent : $cacheContent[$queue];
+                $needToBeRunAgain = empty(exec("ps -p $processId --no-heading | awk '{print $1}'"));
+            }else {
+                $needToBeRunAgain = true;
+            }
+        }
+
+        $cacheContent = isset($cacheContent) && is_array($cacheContent) ? $cacheContent : [];
+        if ($needToBeRunAgain || !file_exists($cacheFile)) {
+            $processId = exec(
+                "/usr/bin/php -c $basePath/php.ini $basePath/artisan queue:listen --queue=$queue --tries=3 > /dev/null & echo $!"
+            );
+            $cacheContent[$queue] = $processId;
+            file_put_contents($cacheFile, json_encode($cacheContent));
+        }
     }
 }

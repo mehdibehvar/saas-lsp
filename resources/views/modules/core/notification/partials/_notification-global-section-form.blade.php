@@ -1,6 +1,6 @@
 <div class="col-12 mt-2 mb-4">
     <div class="row">
-        @foreach(\App\Core\Notification\Enums\NotificationChannels::cases() as $channel)
+        @foreach(\App\Core\Notify\Enums\NotificationChannels::cases() as $channel)
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channels">
                     <p class="text">{{ $channel->toPersian() }}</p>
@@ -22,7 +22,7 @@
             <div class="col-lg-6 col-12 mail mb-3 {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
                 <div class="input-group">
                     <label>عنوان ایمیل</label>
-                    <input type="text" name="mail_title" value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
+                    <input type="text" name="payload[mail_title]" value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
                 </div>
             </div>
             <div class="col-12 mail {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">

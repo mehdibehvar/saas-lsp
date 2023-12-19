@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Core\Notify\Http\Controllers\API\V1\Admin;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\Entities\Notification;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Http\Requests\Admin\StoreNotificationRequest;
+use App\Core\Notify\Http\Resources\API\V1\NotificationResource;
+use App\Core\Notify\Repositories\NotificationRepository;
+use App\Core\Notify\Services\NotificationService\NotificationService;
+use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
+
+class AdminNotificationController
+{
+    public function __construct(
+        private readonly NotificationRepository $notifRepository,
+        private readonly NotificationService $notifService
+    ) {
+    }
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): AnonymousResourceCollection
+    {
+        $notifications = $this->notifRepository->withCount('notifiers')->pagination();
+
+        return NotificationResource::collection($notifications);
+    }
+
+    public function show(int|string $notificationId)
+    {
+        $notification = $this->notifRepository->withCount('notifiers')->find($notificationId);
+
+        return NotificationResource::make($notification);
+    }
+
+    public function store(StoreNotificationRequest $request)
+    {
+        $getGeneralTemplate = match (strtoupper($request->type)) {
+            NotificationType::EMAIL->name => new GeneralEmailNotificationTemplate(),
+            NotificationType::SMS->name => new GeneralSMSNotificationTemplate(),
+            NotificationType::INAPP->name => new GeneralInAppNotificationTemplate(),
+            NotificationType::TELEGRAM->name => new GeneralTelegramNotificationTemplate()
+        };
+
+        $getGeneralTemplate->setMessages($request->messages);
+        $notificationDto = (new NotificationDto($getGeneralTemplate))
+            ->setTitle($request->title)
+            ->setSubject($request->subject)
+            ->setType($request->type)
+            ->setUsers($request->users)
+        ;
+
+        $notification = $this->notifService->createNotification($notificationDto);
+
+        return NotificationResource::make($notification);
+    }
+
+    public function destroy(int|string $notificationId)
+    {
+        /** @var Notification $notification */
+        $notification = $this->notifRepository->find($notificationId);
+
+        if ($notification->success_count) {
+            return JsonResponse::forbidden('امکان حذف نوتیفیکیشن به علت وجود پیام ارسال شده نمی باشد.');
+        }
+
+        if ($this->notifRepository->delete($notification->id)) {
+            return JsonResponse::success('عملیات با موفقیت انجام شد.');
+        }
+
+        return JsonResponse::error('درخواست شما با خطا مواجه شد.');
+    }
+}
