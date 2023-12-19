@@ -51,10 +51,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Modules\Messenger\React\Contracts\ReactsInterface as MessengerReactsInterface;
 use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
-use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
+use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
+use Qirolab\Laravel\Reactions\Traits\Reacts;
 
 /**
  * @property-read int $id
@@ -98,9 +98,9 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read Collection|Enrollment[] $enrollments
  * @property-read Collection|UserSetting[] $userSettings
  */
-class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
+class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
 {
-    use HasFactory, HasApiTokens, MessengerReacts,
+    use HasFactory, HasApiTokens, Reacts,
         MessengerReports, Notifiable, HasAttachment,
         HasHlmsCourse, HasTask, HasCart, SoftDeletes;
 

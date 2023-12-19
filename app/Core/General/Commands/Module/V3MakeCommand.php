@@ -3,6 +3,7 @@
 namespace App\Core\General\Commands\Module;
 
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
@@ -141,23 +142,41 @@ class V3MakeCommand extends Command
             if (
                 $method->class != get_class($modelClass) ||
                 ! empty($method->getParameters()) ||
-                $method->getName() == __FUNCTION__ ||
-                ($method->getReturnType() && in_array($method->getReturnType()->getName(), ['int', 'string', 'bool', 'array']))
+                $method->getName() == __FUNCTION__
             ) {
                 continue;
             }
 
-            $return = $method->invoke($modelClass);
+            if ($method->getReturnType()) {
+                if ($method->getReturnType() instanceof \ReflectionUnionType) {
+                    $returnTypes = array_map(fn ($item) => $item->getName(), $method->getReturnType()->getTypes());
+                } else {
+                    $returnTypes = [$method->getReturnType()->getName()];
+                }
+                if (! array_diff($returnTypes, ['int', 'string', 'bool', 'array', 'float', 'self'])) {
+                    continue;
+                }
+                if (is_subclass_of($method->getReturnType()->getName(), Model::class)) {
+                    continue;
+                }
+            }
 
-            if ($return instanceof Relation) {
-                $relationships[] = [
-                    'name' => $method->getName(),
-                    'model' => get_class($return->getModel()),
-                    'type' => match (strtolower(class_basename(get_class($return)))) {
-                        'belongsto', 'hasone', 'morphone', 'morphto', 'through' => 'one',
-                        'hasmany', 'belongstomany', 'hasmanythrough', 'morphmany', 'morphtomany' => 'many',
-                    }
-                ];
+            try {
+                $return = $method->invoke($modelClass);
+
+                if ($return instanceof Relation) {
+                    $relationships[] = [
+                        'name' => $method->getName(),
+                        'model' => get_class($return->getModel()),
+                        'type' => match (strtolower(class_basename(get_class($return)))) {
+                            'belongsto', 'hasone', 'morphone', 'morphto', 'through' => 'one',
+                            'hasmany', 'belongstomany', 'hasmanythrough', 'morphmany', 'morphtomany' => 'many',
+                        }
+                    ];
+                }
+            } catch (\Throwable $throwable) {
+                $this->output->error($throwable->getMessage());
+                continue;
             }
         }
 
@@ -250,7 +269,7 @@ class V3MakeCommand extends Command
         foreach ($this->relations as $relation) {
             $importNamespace = str($relation['model'])->beforeLast('\Entities')->value();
             $relationName = str($relation['name'])->studly()->value();
-            $transformerImport = "use $importNamespace\Http\Transformers\\{$relationName}Transformer;\n";
+            $transformerImport = "use $importNamespace\Http\Transformers\V3\\{$relationName}Transformer;\n";
             if (! str($imports)->contains($transformerImport)) {
                 $imports .= $transformerImport;
             }

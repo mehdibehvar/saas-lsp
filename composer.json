@@ -44,6 +44,7 @@
         "slevomat/coding-standard": "^8.13",
         "symplify/easy-coding-standard": "^11.5",
         "timokoerber/laravel-one-time-operations": "dev-main",
+        "rezaghz/laravel-reactions": "master",
         "tousanco/laravel-zaya": "^1.1",
         "wapmorgan/php-code-fixer": "^2.0",
         "whichbrowser/parser": "^2.1"
@@ -67,7 +68,8 @@
             "App\\": "app/",
             "Utilities\\": "Utilities/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Qirolab\\Laravel\\Reactions\\": "vendor/rezaghz/laravel-reactions/src/"
         }
     },
     "autoload-dev": {
@@ -117,6 +119,18 @@
         "timokoerber/laravel-one-time-operations": {
             "type": "vcs",
             "url": "https://github.com/alikhosravidev/laravel-one-time-operations"
+        },
+        "rezaghz/laravel-reactions": {
+            "type": "package",
+            "package": {
+                "name": "rezaghz/laravel-reactions",
+                "version": "master",
+                "source": {
+                    "url": "https://github.com/rezaghz/laravel-reactions",
+                    "type": "git",
+                    "reference": "master"
+                }
+            }
         }
     }
 }

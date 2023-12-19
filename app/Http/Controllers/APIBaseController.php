@@ -69,4 +69,15 @@ class APIBaseController extends Controller
 
         return $this->response->success();
     }
+
+    public function signal(int $id, string $type): JsonResponse
+    {
+        $model = $this->repository->find($id);
+
+        $user = auth()->user();
+
+        $user->toggleReactionOn($model, $type);
+
+        return $this->response->success();
+    }
 }

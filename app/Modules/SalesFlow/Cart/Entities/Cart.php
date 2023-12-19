@@ -90,7 +90,7 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function pending()
+    public function pending(): self
     {
         if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();
@@ -104,7 +104,7 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function paid()
+    public function paid(): self
     {
         if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();

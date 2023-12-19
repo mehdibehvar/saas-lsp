@@ -68,4 +68,13 @@ class $MODEL_NAME$Controller extends APIBaseController
      *    // $response = parent::delete($id);
      * }
      **********************************************************/
+
+    /** in base controller we have signal method
+     *   If want owerwrite signal method un-comment it:
+     * public function signal(int $id, string $type): JsonResponse
+     * {
+     *    // You can get response and work on it by un-comment:
+     *    // $response = parent::signal($id, $type);
+     * }
+     **********************************************************/
 }
