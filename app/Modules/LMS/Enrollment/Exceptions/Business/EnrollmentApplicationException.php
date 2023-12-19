@@ -1,19 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\LMS\Enrollment\Exceptions\Business;
 
-
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\General\Utilities\Lang;
 
 class EnrollmentApplicationException extends BusinessException
 {
     private const USER_DOES_NOT_HAVE_ACCESS_TO_PRODUCT = 'شما دسترسی به این محصول را ندارید';
+
     private const ALREADY_ENROLLED = 'قبلا ثبت نام کرده اید';
+
     private const PRODUCT_IS_NOT_FREE = 'این محصول رایگان نیست';
+
     private const ONLY_DEMO_ENROLLMENTS_CAN_BE_CONVERTED_TO_PAID = 'تنها دمو میتواند به پرداخت شده تیدیل شود';
+
     private const CAN_NOT_BE_DEMOED = 'امکان ثبت نام دمو در این محصول وجود ندارد';
+
     private const PRODUCT_ARE_NOT_MATCH = 'محصولات همخوانی ندارند';
+
     private const ENROLLMENT_IS_ALREADY_REFUNDED = 'ثبت نام از پیش ثبت انصراف شده است';
+
+    private const ENROLLMENT_PAY_AMOUNT_CAN_NOT_BE_MORE_THAN_PRODUCT = 'قیمت وارد شده (%s) بیشتر از قیمت محصول (%s) می باشد';
 
     public static function userDoesNotHaveAccessToProduct(): self
     {
@@ -48,5 +58,16 @@ class EnrollmentApplicationException extends BusinessException
     public static function enrollmentIsAlreadyRefunded(): self
     {
         return new self(self::ENROLLMENT_IS_ALREADY_REFUNDED);
+    }
+
+    public static function enrollmentPayAmountCanNotBeMoreThanProduct(int $enrollmentPayAmount, int $productPrice): self
+    {
+        return new self(
+            sprintf(
+                self::ENROLLMENT_PAY_AMOUNT_CAN_NOT_BE_MORE_THAN_PRODUCT,
+                Lang::toPersian($enrollmentPayAmount),
+                Lang::toPersian($productPrice)
+            )
+        );
     }
 }

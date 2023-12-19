@@ -1,36 +1,44 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\LMS\Enrollment\Services;
 
+use App\Core\User\Entities\User;
+use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
-use App\Modules\HLMS\Entities\Course as HlmsCourse;
+use InvalidArgumentException;
 
 class EnrollmentService
 {
     private int $payAmount = 0;
+
     private bool $forceFree = false;
+
     private ?Carbon $paidAt = null;
+
     private ?int $cartId = null;
+
     private ?string $description = null;
 
     public function __construct(
         private Product|ProductItem|HlmsCourse $entity,
-        private User                           $user,
-        private EnrollmentType                 $enrollmentType)
-    {
-
+        private User $user,
+        private EnrollmentType $enrollmentType
+    ) {
     }
 
     public function save(): Enrollment
     {
-        $enrolled = $this->enroll($this->entity, $this->enrollmentType);
+        $data = $this->prepareDataForEnrollment();
+
+        $enrolled = $this->enroll($data);
 
         $this->enrollGiftsOfEntity($enrolled);
 
@@ -40,7 +48,7 @@ class EnrollmentService
     public function setPayAmount(int $payAmount): self
     {
         if ($payAmount < 0) {
-            throw new \InvalidArgumentException('Pay amount can not be under 0');
+            throw new InvalidArgumentException('Pay amount can not be under 0');
         }
 
         $this->payAmount = $payAmount;
@@ -80,7 +88,7 @@ class EnrollmentService
     public function setCartId(int $cartId): self
     {
         if ($cartId <= 0) {
-            throw new \InvalidArgumentException('Cart id can not be under 0');
+            throw new InvalidArgumentException('Cart id can not be under 0');
         }
 
         $this->cartId = $cartId;
@@ -105,32 +113,14 @@ class EnrollmentService
         return $this->description;
     }
 
-    private function enroll(Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType, Enrollment $giftSource = null): Enrollment
+    private function enroll(array $data): Enrollment
     {
-        if (Enrollment::haveAlreadyEnrolled($entity, $this->user)) {
+        if (Enrollment::haveAlreadyEnrolled($data['entity'], $this->user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
-        $data = [
-            'type' => $enrollmentType,
-            'pay_amount' => $this->getPayAmount(),
-            'user_id' => $this->user->id,
-            'entity_type' => $entity->getMorphClass(),
-            'entity_id' => $entity->id,
-            'access_percent' => 100,
-            'cart_id' => $this->getCartId(),
-            'is_active' => true,
-            'hash' => EnrollmentHashGenerator::generate(),
-            'description' => $this->getDescription(),
-            'support_expiration_date' => Carbon::now()->addYear(),
-            'created_at' => $this->getPaidAt() ?? Carbon::now(),
-        ];
-
-        if($giftSource){
-            $data['payload'] = [
-                'gift_because_of' => $giftSource->id,
-                'gift_source' => $entity->getMorphClass(),
-            ];
+        if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
+            throw EnrollmentApplicationException::enrollmentPayAmountCanNotBeMoreThanProduct($this->payAmount, $this->entity->price);
         }
 
         return Enrollment::query()->create($data);
@@ -144,19 +134,67 @@ class EnrollmentService
 
         $products = $this->entity->gift_products['products'] ?? [];
         $productItems = $this->entity->gift_products['product_items'] ?? [];
+        $notEnrolledProducts = array_unique(Enrollment::query()
+            ->where('user_id', $this->user->id)
+            ->where('entity_type', 'lms_products')
+            ->whereIn('entity_id', $products)
+            ->pluck('id')
+            ->toArray() + $products);
 
-        foreach ($products as $productId) {
+        $notEnrolledChapters = array_unique(Enrollment::query()
+            ->where('user_id', $this->user->id)
+            ->where('entity_type', 'lms_product_items')
+            ->whereIn('entity_id', $productItems)
+            ->pluck('id')
+            ->toArray() + $productItems);
+
+        foreach ($notEnrolledProducts as $productId) {
             $product = Product::find($productId);
-            $this->setPayAmount(0);
-            $this->enroll($product, EnrollmentType::Product, $mainEnrollment);
+            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $product, EnrollmentType::Product);
+            $this->enroll($data);
         }
 
-        foreach ($productItems as $itemId) {
+        foreach ($notEnrolledChapters as $itemId) {
             $productItem = ProductItem::find($itemId);
-            $this->setPayAmount(0);
-            $this->enroll($productItem, EnrollmentType::Chapter, $mainEnrollment);
+            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
+            $this->enroll($data);
         }
 
         return true;
+    }
+
+    private function prepareDataForEnrollment(): array
+    {
+        return [
+            'type' => $this->enrollmentType,
+            'pay_amount' => $this->getPayAmount(),
+            'user_id' => $this->user->id,
+            'entity_type' => $this->entity->getMorphClass(),
+            'entity_id' => $this->entity->id,
+            'access_percent' => 100,
+            'cart_id' => $this->getCartId(),
+            'is_active' => true,
+            'hash' => EnrollmentHashGenerator::generate(),
+            'description' => $this->getDescription(),
+            'support_expiration_date' => Carbon::now()->addYear(),
+            'created_at' => $this->getPaidAt() ?? Carbon::now(),
+            'entity' => $this->entity,
+        ];
+    }
+
+    private function prepareDataForGiftEnrollment(Enrollment $sourceEnrollment, Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): array
+    {
+        $data = $this->prepareDataForEnrollment();
+        $data['entity'] = $entity;
+        $data['pay_amount'] = 0;
+        $data['entity_type'] = $entity->getMorphClass();
+        $data['entity_id'] = $entity->id;
+        $data['type'] = $enrollmentType;
+        $data['payload'] = [
+            'gift_because_of' => $sourceEnrollment->id,
+            'gift_source' => $this->entity->getMorphClass(),
+        ];
+
+        return $data;
     }
 }
