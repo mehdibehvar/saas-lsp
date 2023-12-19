@@ -23,6 +23,8 @@ import {Table} from "@ckeditor/ckeditor5-table";
 import {TableToolbar} from "@ckeditor/ckeditor5-table";
 import {WordCount} from "@ckeditor/ckeditor5-word-count";
 import {CKEditorUploadAdapterPlugin} from "./uploader-adapter";
+//import VideoUploader from "ckeditor5-video-uploader/src/videouploader";
+//import VideoUploaderProgress from "ckeditor5-video-uploader/src/ui/progressbar/videouploaderprogress";
 
 export const plugins = [
     Alignment,
@@ -50,6 +52,8 @@ export const plugins = [
     HtmlEmbed,
     Table,
     CKEditorUploadAdapterPlugin,
+    //VideoUploader,
+    //VideoUploaderProgress,
 ];
 
 
