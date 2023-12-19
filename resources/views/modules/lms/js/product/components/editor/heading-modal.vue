@@ -12,7 +12,7 @@
             </div>
             <div class="header text-primary" v-else>
                 <i class="icon si-plus-square"></i>
-                 افزودن سرتیتر
+                افزودن سرتیتر
                 <i class="close si-cross-r"></i>
             </div>
             <div>
@@ -23,7 +23,7 @@
                 <div class="editor-box">
                     <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
                               v-model="fields.description"
-                              :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                              :config="editorConfig"></ckeditor>
                 </div>
             </div>
             <div class="footer">
@@ -34,8 +34,7 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
 
 export default {
     data() {
@@ -44,7 +43,8 @@ export default {
     methods: {
         initialState() {
             return {
-                editor: ClassicEditor,
+                editor,
+                editorConfig,
                 actionForm: 'create',
                 showEditor: false,
                 wrapperIndex: 0,
@@ -117,7 +117,7 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, wrapperIndex   ) {
+        assignEditFields(fields, wrapperIndex) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
@@ -128,9 +128,10 @@ export default {
 </script>
 
 <style scoped>
-.editor-box{
+.editor-box {
     direction: ltr;
 }
+
 :deep(.ck-editor__editable_inline) {
     min-height: 200px;
 }

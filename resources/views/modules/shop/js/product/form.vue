@@ -66,11 +66,10 @@
                                 <input type="text" v-model="fields.slug" class="ltr" name="slug">
                             </div>
                         </div>
-                        <!--                        <div class="col-12">
-                                                    <label>توضیحات کوتاه محصول</label>
-                                                    <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"
-                                                              height="100"></ckeditor>
-                                                </div>-->
+                        <div class="col-12">
+                            <label>توضیحات کوتاه محصول</label>
+                            <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"></ckeditor>
+                        </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
                             <ckeditor :editor="editor" :config="editorConfig"
@@ -232,7 +231,7 @@ import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
 import ConfirmDialog from "primevue/confirmdialog";
-import {editor,editorConfig} from "../../../../../assets/js/plugins/ckeditor/vueckeditor";
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
 
 export default {
     components: {
@@ -250,7 +249,7 @@ export default {
     },
     data() {
         return {
-            editor:editor,
+            editor,
             editorConfig,
             authToken: '',
             categoryId: null,

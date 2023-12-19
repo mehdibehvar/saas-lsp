@@ -7,9 +7,9 @@ import {Link} from '@ckeditor/ckeditor5-link';
 import {Paragraph} from '@ckeditor/ckeditor5-paragraph';
 import {CodeBlock} from "@ckeditor/ckeditor5-code-block";
 import {Highlight} from "@ckeditor/ckeditor5-highlight";
-//import {HtmlEmbed} from "@ckeditor/ckeditor5-html-embed";
+import {HtmlEmbed} from "@ckeditor/ckeditor5-html-embed";
 import {
-    //Image,
+    Image,
     ImageCaption,
     ImageInsert,
     ImageResize,
@@ -18,10 +18,11 @@ import {
     ImageUpload
 } from "@ckeditor/ckeditor5-image";
 import {List, ListProperties} from "@ckeditor/ckeditor5-list";
-//import {SourceEditing} from "@ckeditor/ckeditor5-source-editing";
+import {SourceEditing} from "@ckeditor/ckeditor5-source-editing";
 import {Table} from "@ckeditor/ckeditor5-table";
 import {TableToolbar} from "@ckeditor/ckeditor5-table";
 import {WordCount} from "@ckeditor/ckeditor5-word-count";
+import {CKEditorUploadAdapterPlugin} from "./uploader-adapter";
 
 export const plugins = [
     Alignment,
@@ -34,6 +35,7 @@ export const plugins = [
     Paragraph,
     CodeBlock,
     Highlight,
+    Image,
     ImageCaption,
     ImageInsert,
     ImageResize,
@@ -44,40 +46,15 @@ export const plugins = [
     ListProperties,
     TableToolbar,
     WordCount,
-    //Table,
+    SourceEditing,
+    HtmlEmbed,
+    Table,
+    CKEditorUploadAdapterPlugin,
 ];
 
 
-export const editor = ClassicEditor;
-
-export const toolbar = {
-    items: [
-        'heading',
-        '|',
-        'bold',
-        'alignment',
-        'bulletedList',
-        // TODO: direction
-        '|',
-        //'videoUploader',
-       // 'imageInsert',
-        'insertTable',
-        'link',
-        'htmlEmbed',
-        'blockQuote',
-        'codeBlock',
-        '|',
-        'highlight',
-       // 'sourceEditing',
-        '|',
-        'undo',
-        'redo'
-    ]
-};
-export const editorConfig = {
-    plugins: plugins,
-    toolbar: toolbar,
-    contentsLangDirection : 'rtl',
+let options = {
+    contentsLangDirection: 'rtl',
     language: 'fa',
     image: {
         toolbar: [
@@ -94,5 +71,71 @@ export const editorConfig = {
             'tableRow',
             'mergeTableCells'
         ]
+    },
+    alignment: {
+        options: [
+            {name: 'left', className: 'ltr'},
+            {name: 'right', className: 'rtl'},
+            {name: 'center', className: 'text-center'},
+            {name: 'justify', className: 'text-justify'},
+        ]
+    },
+    heading: {
+        options: [
+            {model: 'paragraph', title: 'Paragraph'},
+            {model: 'heading1', view: 'h1', title: 'Heading 1'},
+            {model: 'heading2', view: 'h2', title: 'Heading 2'},
+            {model: 'heading3', view: 'h3', title: 'Heading 3'},
+            {model: 'heading4', view: 'h4', title: 'Heading 4'},
+            {model: 'heading5', view: 'h5', title: 'Heading 5'},
+            {model: 'heading6', view: 'h6', title: 'Heading 6'},
+        ]
     }
+};
+
+if (document.getElementById('initCkeditor_script')) {
+    const initItems = JSON.parse(
+        document.getElementById('initCkeditor_script').dataset.json
+    );
+
+    options.fileUploadAdapter = {
+        uploaderUrl: initItems.storage_url,
+        uploaderApiKey: initItems.storage_jwt_token,
+        storeAttachmentUrl: initItems.endpoint_store,
+        bearer_token: initItems.token,
+     //   entity_type: elm.getAttribute('data-et'),
+     //   entity_id: elm.getAttribute('data-ei'),
+    }
+}
+
+
+export const editor = ClassicEditor;
+export const toolbar = {
+    items: [
+        'heading',
+        '|',
+        'bold',
+        'alignment',
+        'bulletedList',
+        // TODO: direction
+        '|',
+        'videoUploader',
+        'imageInsert',
+        'insertTable',
+        'link',
+        'htmlEmbed',
+        'blockQuote',
+        'codeBlock',
+        '|',
+        'highlight',
+        'sourceEditing',
+        '|',
+        'undo',
+        'redo'
+    ]
+};
+export const editorConfig = {
+    plugins: plugins,
+    toolbar: toolbar,
+    ...options,
 }

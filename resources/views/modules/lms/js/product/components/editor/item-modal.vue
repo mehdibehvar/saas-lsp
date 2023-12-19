@@ -17,7 +17,7 @@
                 <div class="editor-box">
                     <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
                               v-model="fields.description"
-                              :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                              :config="editorConfig"></ckeditor>
                 </div>
                 <label>
                     <input :true-value="1" :false-value="0" type="checkbox" class="switch" v-model="fields.is_demo">
@@ -33,7 +33,7 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
 
 export default {
     data() {
@@ -42,7 +42,8 @@ export default {
     methods: {
         initialState() {
             return {
-                editor: ClassicEditor,
+                editor,
+                editorConfig,
                 showEditor: false,
                 actionForm: 'create',
                 wrapperIndex: 0,
@@ -107,10 +108,11 @@ export default {
 }
 </script>
 
-<style scoped >
-.editor-box{
+<style scoped>
+.editor-box {
     direction: ltr;
 }
+
 :deep(.ck-editor__editable_inline) {
     min-height: 200px;
 }

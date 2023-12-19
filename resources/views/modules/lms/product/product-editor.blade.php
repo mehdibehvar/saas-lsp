@@ -13,5 +13,6 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::init-ckeditor')
     @include("Script::vue-template")
 @endsection

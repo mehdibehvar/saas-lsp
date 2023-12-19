@@ -52,7 +52,7 @@
                         <div class="col-12">
                             <ckeditor dir="rtl" :editor="editor"
                                       v-model="fields.content"
-                                      :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                                      :config="editorConfig"></ckeditor>
                         </div>
                         <div class="row align-items-center">
                             <div class="col-12">
@@ -112,7 +112,7 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import AutoComplete from "primevue/autocomplete";
@@ -131,7 +131,8 @@ export default {
     },
     data() {
         return {
-            editor: ClassicEditor,
+            editor,
+            editorConfig,
             hideAddVoice: true,
             isLoading: false,
             voice_url: '',

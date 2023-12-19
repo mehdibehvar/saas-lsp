@@ -57,7 +57,7 @@
 </template>
 
 <script>
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
 
@@ -72,7 +72,8 @@ export default {
     methods: {
         initialState() {
             return {
-                editor: ClassicEditor,
+                editor,
+                editorConfig,
                 listIndex: null,
                 actionForm: 'create',
                 itemsCount: 0,
