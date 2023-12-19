@@ -95,8 +95,10 @@ class SettingController extends Controller
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();
+        Artisan::call('config:clear');
+        // TODO: Currently, it is not possible to cache because of the presence of wrong values in the config files
         if (App::isProduction()) {
-            Artisan::call('config:cache');
+            // Artisan::call('config:cache');
         }
 
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
