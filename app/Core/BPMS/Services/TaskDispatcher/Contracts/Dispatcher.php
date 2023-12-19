@@ -7,6 +7,7 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
 use RuntimeException;
@@ -158,11 +159,19 @@ abstract class Dispatcher
             ->select(['id', 'display_name'])
             ->withCount(['tasksToFollow as incoming_tasks_count' => function (Builder $query) use ($dateRange) {
                 $newDateRange = new DateRange(now(), $dateRange->end);
-                $query->onDateRange($newDateRange);
+                $query
+                    ->whereHas('state', function (Builder $query) {
+                        $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+                    })
+                    ->onDateRange($newDateRange);
             }])
             ->withCount(['tasksToFollow as delayed_tasks_count' => function (Builder $query) use ($dateRange) {
                 // To include delayed tasks
-                $query->lessThanDate(now());
+                $query
+                    ->whereHas('state', function (Builder $query) {
+                        $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+                    })
+                    ->lessThanDate(now());
             }])
             ->whereIn('id', $this->distributionPlan['owner_candidates'])
             ->get();
