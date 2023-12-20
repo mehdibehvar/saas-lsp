@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\LMS\Enrollment\Services;
 
@@ -13,7 +26,6 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
-use InvalidArgumentException;
 
 class EnrollmentService
 {
@@ -28,7 +40,7 @@ class EnrollmentService
     private ?string $description = null;
 
     public function __construct(
-        private Product|ProductItem|HlmsCourse $entity,
+        private HlmsCourse|Product|ProductItem $entity,
         private User $user,
         private EnrollmentType $enrollmentType
     ) {
@@ -48,7 +60,7 @@ class EnrollmentService
     public function setPayAmount(int $payAmount): self
     {
         if ($payAmount < 0) {
-            throw new InvalidArgumentException('Pay amount can not be under 0');
+            throw EnrollmentApplicationException::payAmountCanNotBeUnderZero();
         }
 
         $this->payAmount = $payAmount;
@@ -88,7 +100,7 @@ class EnrollmentService
     public function setCartId(int $cartId): self
     {
         if ($cartId <= 0) {
-            throw new InvalidArgumentException('Cart id can not be under 0');
+            throw EnrollmentApplicationException::invalidCartId();
         }
 
         $this->cartId = $cartId;
@@ -119,8 +131,8 @@ class EnrollmentService
             throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
-        if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
-            throw EnrollmentApplicationException::enrollmentPayAmountCanNotBeMoreThanProduct($this->payAmount, $this->entity->price);
+        if (!($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
+            throw EnrollmentApplicationException::payAmountCanNotBeMoreThanProduct($this->payAmount, $this->entity->price);
         }
 
         return Enrollment::query()->create($data);
@@ -132,8 +144,8 @@ class EnrollmentService
             return false;
         }
 
-        $products = $this->entity->gift_products['products'] ?? [];
-        $productItems = $this->entity->gift_products['product_items'] ?? [];
+        $products            = $this->entity->gift_products['products']      ?? [];
+        $productItems        = $this->entity->gift_products['product_items'] ?? [];
         $notEnrolledProducts = array_unique(Enrollment::query()
             ->where('user_id', $this->user->id)
             ->where('entity_type', 'lms_products')
@@ -150,13 +162,13 @@ class EnrollmentService
 
         foreach ($notEnrolledProducts as $productId) {
             $product = Product::find($productId);
-            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $product, EnrollmentType::Product);
+            $data    = $this->prepareDataForGiftEnrollment($mainEnrollment, $product, EnrollmentType::Product);
             $this->enroll($data);
         }
 
         foreach ($notEnrolledChapters as $itemId) {
             $productItem = ProductItem::find($itemId);
-            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
+            $data        = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
             $this->enroll($data);
         }
 
@@ -166,33 +178,33 @@ class EnrollmentService
     private function prepareDataForEnrollment(): array
     {
         return [
-            'type' => $this->enrollmentType,
-            'pay_amount' => $this->getPayAmount(),
-            'user_id' => $this->user->id,
-            'entity_type' => $this->entity->getMorphClass(),
-            'entity_id' => $this->entity->id,
-            'access_percent' => 100,
-            'cart_id' => $this->getCartId(),
-            'is_active' => true,
-            'hash' => EnrollmentHashGenerator::generate(),
-            'description' => $this->getDescription(),
+            'type'                    => $this->enrollmentType,
+            'pay_amount'              => $this->getPayAmount(),
+            'user_id'                 => $this->user->id,
+            'entity_type'             => $this->entity->getMorphClass(),
+            'entity_id'               => $this->entity->id,
+            'access_percent'          => 100,
+            'cart_id'                 => $this->getCartId(),
+            'is_active'               => true,
+            'hash'                    => EnrollmentHashGenerator::generate(),
+            'description'             => $this->getDescription(),
             'support_expiration_date' => Carbon::now()->addYear(),
-            'created_at' => $this->getPaidAt() ?? Carbon::now(),
-            'entity' => $this->entity,
+            'created_at'              => $this->getPaidAt() ?? Carbon::now(),
+            'entity'                  => $this->entity,
         ];
     }
 
-    private function prepareDataForGiftEnrollment(Enrollment $sourceEnrollment, Product|ProductItem|HlmsCourse $entity, EnrollmentType $enrollmentType): array
+    private function prepareDataForGiftEnrollment(Enrollment $sourceEnrollment, HlmsCourse|Product|ProductItem $entity, EnrollmentType $enrollmentType): array
     {
-        $data = $this->prepareDataForEnrollment();
-        $data['entity'] = $entity;
-        $data['pay_amount'] = 0;
+        $data                = $this->prepareDataForEnrollment();
+        $data['entity']      = $entity;
+        $data['pay_amount']  = 0;
         $data['entity_type'] = $entity->getMorphClass();
-        $data['entity_id'] = $entity->id;
-        $data['type'] = $enrollmentType;
-        $data['payload'] = [
+        $data['entity_id']   = $entity->id;
+        $data['type']        = $enrollmentType;
+        $data['payload']     = [
             'gift_because_of' => $sourceEnrollment->id,
-            'gift_source' => $this->entity->getMorphClass(),
+            'gift_source'     => $this->entity->getMorphClass(),
         ];
 
         return $data;
