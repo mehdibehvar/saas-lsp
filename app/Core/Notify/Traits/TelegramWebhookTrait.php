@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Traits;
 
 use Illuminate\Support\Str;
@@ -8,7 +23,7 @@ trait TelegramWebhookTrait
 {
     protected function isReplyToMessage(): bool
     {
-        return array_key_exists('reply_to_message', $this->webhookRequest['message']);
+        return \array_key_exists('reply_to_message', $this->webhookRequest['message']);
     }
 
     protected function getUserFirstName(): ?string
@@ -41,20 +56,6 @@ trait TelegramWebhookTrait
         return $this->webhookRequest['message']['from']['language_code'];
     }
 
-    private function isContactObjectExist(): bool
-    {
-        return array_key_exists('contact', $this->webhookRequest['message']);
-    }
-
-    private function getMobile(): ?string
-    {
-        if (!$this->isContactObjectExist()) {
-            return null;
-        }
-
-        return $this->webhookRequest['message']['contact']['phone_number'];
-    }
-
     protected function getStandardPhoneNumber(): ?string
     {
         if (!$this->isContactObjectExist()) {
@@ -62,13 +63,11 @@ trait TelegramWebhookTrait
         }
 
         $mobile = $this->getMobile();
-        $startWithPlusNinetyEight = Str::startsWith($mobile, '+98');
-        if ($startWithPlusNinetyEight) {
+        if (Str::startsWith($mobile, '+98')) {
             $mobile = str_replace('+98', '0', $mobile);
         }
 
-        $startWithNinetyEight = Str::startsWith($mobile, '98');
-        if ($startWithNinetyEight) {
+        if (Str::startsWith($mobile, '98')) {
             $mobile = str_replace('98', '0', $mobile);
         }
 
@@ -78,5 +77,19 @@ trait TelegramWebhookTrait
     protected function getMessageText(): ?string
     {
         return $this->webhookRequest['message']['text'] ?? null;
+    }
+
+    private function isContactObjectExist(): bool
+    {
+        return \array_key_exists('contact', $this->webhookRequest['message']);
+    }
+
+    private function getMobile(): ?string
+    {
+        if (!$this->isContactObjectExist()) {
+            return null;
+        }
+
+        return $this->webhookRequest['message']['contact']['phone_number'];
     }
 }

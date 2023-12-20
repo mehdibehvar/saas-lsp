@@ -1,12 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Http\Controllers\API\V1\Client;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Exception;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Log;
 use App\Core\Notify\Criteria\Notification\InAppTypeCriteria;
 use App\Core\Notify\Criteria\NotificationUser\ForUserCriteria;
 use App\Core\Notify\Criteria\NotificationUser\HasNotErrorCriteria;
@@ -19,6 +30,9 @@ use App\Core\Notify\Http\Requests\Client\ReadAllNotificationRequest;
 use App\Core\Notify\Http\Resources\API\V1\NotificationUserResource;
 use App\Core\Notify\Repositories\NotificationUserRepository;
 use App\Core\Notify\Services\NotificationsUserService\NotificationUserService;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Log;
 use Prettus\Repository\Exceptions\RepositoryException;
 
 class NotificationController
@@ -26,8 +40,7 @@ class NotificationController
     public function __construct(
         private readonly NotificationUserRepository $notifUserRepository,
         private readonly NotificationUserService $notifUserService
-    ) {
-    }
+    ) {}
 
     /**
      * Display a listing of the resource.
@@ -67,7 +80,7 @@ class NotificationController
             $userNotifications = $this->notifUserService->setReadStatus($userNotifications->id);
 
             return NotificationUserResource::make($userNotifications);
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             Log::critical($exception->getMessage());
 
             return JsonResponse::error('درخواست شما با خطا مواجه شد.');
@@ -105,7 +118,7 @@ class NotificationController
             ;
 
             return NotificationUserResource::collection($userNotifications);
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             Log::critical($exception->getMessage());
 
             return JsonResponse::error('درخواست شما با خطا مواجه شد.');

@@ -1,19 +1,34 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Contracts;
 
-use Illuminate\Support\Facades\App;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Exceptions\MissingIdentifierOnlineTemplateException;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\App;
 
 abstract class BaseNotificationTemplate
 {
-    protected int|null $lastTryTimeInHour = null;
+    protected null|int $lastTryTimeInHour = null;
 
-    protected int|null $maxTryCount = null;
+    protected null|int $maxTryCount = null;
 
-    protected User|null $user = null;
+    protected null|User $user = null;
 
     protected array $protectedVars = [];
 
@@ -22,7 +37,7 @@ abstract class BaseNotificationTemplate
         return static::TEMPLATE_NAME;
     }
 
-    final public function getIdentifier(): string|null
+    final public function getIdentifier(): null|string
     {
         return static::TEMPLATE_IDENTIFIER;
     }
@@ -46,12 +61,22 @@ abstract class BaseNotificationTemplate
 
     final public function getLastTryTimeInHour(): ?int
     {
-        return (int)($this->lastTryTimeInHour ?? config('Notification.last_try_time_in_hour'));
+        return (int) ($this->lastTryTimeInHour ?? config('Notification.last_try_time_in_hour'));
     }
 
     final public function getMaxTryCount(): ?int
     {
-        return (int)($this->maxTryCount ?? config('Notification.max_try_count'));
+        return (int) ($this->maxTryCount ?? config('Notification.max_try_count'));
+    }
+
+    public function getLocale(): string
+    {
+        $local = App::getLocale();
+        if (isset($this->user)) {
+            $local = $this->user->selected_language_key;
+        }
+
+        return $local;
     }
 
     /**
@@ -66,18 +91,8 @@ abstract class BaseNotificationTemplate
         }
     }
 
-    protected function getUser(): User|null
+    protected function getUser(): null|User
     {
         return $this->user;
-    }
-
-    public function getLocale(): string
-    {
-        $local = App::getLocale();
-        if (isset($this->user)) {
-            $local = $this->user->selected_language_key;
-        }
-
-        return $local;
     }
 }

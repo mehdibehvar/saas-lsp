@@ -1,9 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Http\Controllers\API\V1\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
@@ -15,14 +29,14 @@ use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
 use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
 use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
 use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class AdminNotificationController
 {
     public function __construct(
         private readonly NotificationRepository $notifRepository,
         private readonly NotificationService $notifService
-    ) {
-    }
+    ) {}
 
     /**
      * Display a listing of the resource.
@@ -44,9 +58,9 @@ class AdminNotificationController
     public function store(StoreNotificationRequest $request)
     {
         $getGeneralTemplate = match (strtoupper($request->type)) {
-            NotificationType::EMAIL->name => new GeneralEmailNotificationTemplate(),
-            NotificationType::SMS->name => new GeneralSMSNotificationTemplate(),
-            NotificationType::INAPP->name => new GeneralInAppNotificationTemplate(),
+            NotificationType::EMAIL->name    => new GeneralEmailNotificationTemplate(),
+            NotificationType::SMS->name      => new GeneralSMSNotificationTemplate(),
+            NotificationType::INAPP->name    => new GeneralInAppNotificationTemplate(),
             NotificationType::TELEGRAM->name => new GeneralTelegramNotificationTemplate()
         };
 
