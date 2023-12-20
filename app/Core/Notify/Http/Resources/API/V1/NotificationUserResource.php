@@ -1,27 +1,42 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Http\Resources\API\V1;
 
+use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Enums\NotificationVisibility;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationType;
-use App\Core\Notify\Enums\NotificationVisibility;
 
 /**
- * @property int                        $id
- * @property string                     $notification_title
- * @property string                     $notification_subject
- * @property string                     $notification_message
- * @property NotificationStatus         $status
- * @property NotificationVisibility     $notification_visibility
- * @property NotificationType           $notification_type
- * @property null|Carbon                $send_at
- * @property null|Carbon                $read_at
- * @property Carbon                     $created_at
- * @property Carbon                     $updated_at
+ * @property int                    $id
+ * @property string                 $notification_title
+ * @property string                 $notification_subject
+ * @property string                 $notification_message
+ * @property NotificationStatus     $status
+ * @property NotificationVisibility $notification_visibility
+ * @property NotificationType       $notification_type
+ * @property null|Carbon            $send_at
+ * @property null|Carbon            $read_at
+ * @property Carbon                 $created_at
+ * @property Carbon                 $updated_at
  */
 class NotificationUserResource extends JsonResource
 {
@@ -30,7 +45,7 @@ class NotificationUserResource extends JsonResource
      *
      * @param Request $request
      */
-    public function toArray($request): array|\JsonSerializable|Arrayable
+    public function toArray($request): array|Arrayable|\JsonSerializable
     {
         return [
             'id'                   => $this->id,

@@ -1,19 +1,34 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Entities;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Database\factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property int                      $id
@@ -23,7 +38,7 @@ use App\Core\User\Entities\User;
  * @property int                      $notification_id
  * @property int                      $user_id
  * @property int                      $try_count
- * @property NotificationStatus   $status
+ * @property NotificationStatus       $status
  * @property string                   $error
  * @property null|Carbon              $send_at
  * @property null|Carbon              $read_at

@@ -1,14 +1,29 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Services\NotificationTemplateService;
 
+use App\Core\Notify\Contracts\EmailTemplateAbstract;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use App\Core\Notify\Contracts\EmailTemplateAbstract;
 
 class NotificationMailable extends Mailable
 {
@@ -18,14 +33,11 @@ class NotificationMailable extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct(public readonly EmailTemplateAbstract $template)
-    {
-    }
+    public function __construct(
+        public readonly EmailTemplateAbstract $template
+    ) {}
 
-    public function build()
-    {
-
-    }
+    public function build(): void {}
 
     public function envelope()
     {
@@ -47,9 +59,9 @@ class NotificationMailable extends Mailable
         return new Content(
             markdown: 'vendor.notifications.email',
             with: [
-                'level' => null,
+                'level'      => null,
                 'introLines' => $lines,
-                'outroLines' => []
+                'outroLines' => [],
             ]
         );
     }

@@ -1,19 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Jobs;
 
-use Exception;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Exceptions\NotifStatusInvalidForSendException;
 use App\Core\Notify\Notifications\SendNotification;
 use App\Core\Notify\Services\NotificationsUserService\NotificationUserService;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
 class SendNotificationJob implements ShouldQueue
@@ -36,7 +50,7 @@ class SendNotificationJob implements ShouldQueue
     /**
      * Execute the job.
      *
-     * @throws Exception
+     * @throws \Exception
      */
     public function handle(): void
     {
@@ -59,7 +73,7 @@ class SendNotificationJob implements ShouldQueue
             ;
 
             $notifUserService->setSendStatus($this->notificationUser->id);
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $notifUserService->setFailedStatus($this->notificationUser->id, $exception->getMessage());
         }

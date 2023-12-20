@@ -55,7 +55,7 @@
             <property name="maximum" value="20" />
         </properties>
     </rule>
-    
+
     <!-- Import entire naming rule set and exclude rules -->
     <rule ref="rulesets/naming.xml">
         <!-- <exclude name="ShortVariable" /> -->
