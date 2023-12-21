@@ -170,6 +170,27 @@ class ProductController extends Controller
         );
     }
 
+    public function uploadCatalogueAndBannerFormSidebar(Request $request, Product $product)
+    {
+        $deleteCode = Str::random(10);
+        $channels = [];
+        if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
+            $videoStreamService = new VideoStream();
+            $channels = $videoStreamService->getChannels(perPage: 500)['data'];
+        }
+        $meta = $product->meta;
+        $seo = $product->seo;
+
+        $productStatService = new ProductStatService($product);
+        $uploadedVideosCountToStreamService = $productStatService->uploadedMainVideosToStreamServiceCount();
+        $mainVideosCount = $productStatService->productItemsThatHaveMainVideoCount();
+
+        return WebResponse::view(
+            'modules.lms.product.form-upload-catalogue-banner-sidebar',
+            compact('seo', 'meta', 'product', 'deleteCode', 'channels', 'uploadedVideosCountToStreamService', 'mainVideosCount')
+        );
+    }
+
     public function uploadCatalogue(Request $request, Product $product)
     {
         $catalogueValidator = UploadCatalogueValidator::validateOrFail($request->all());
