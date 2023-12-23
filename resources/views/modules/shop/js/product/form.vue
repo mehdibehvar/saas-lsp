@@ -68,11 +68,12 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :editor="editor" v-model="fields.short_description" height="100"></ckeditor>
+                            <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
-                            <ckeditor :editor="editor" v-model="fields.long_description"></ckeditor>
+                            <ckeditor :editor="editor" :config="editorConfig"
+                                      v-model="fields.long_description"></ckeditor>
                         </div>
                         <div class="col-12 mt-2">
                             <span><b>ویژگی های محصول</b></span>
@@ -102,15 +103,16 @@
                                     <span><b>قیمت ها</b></span>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button @click="createVariant" v-if="effectiveAttribute.values && effectiveAttribute.values.length"
+                                    <button @click="createVariant"
+                                            v-if="effectiveAttribute.values && effectiveAttribute.values.length"
                                             class="w-100 btn-primary">
                                         افزودن قیمت بر اساس {{ effectiveAttribute?.name_fa }}
                                     </button>
-                                  <a class="w-100 btn-primary" v-else
-                                     target="_blank"
-                                     :href="'/core/attribute/list?entity=shop_product&category_id='+this.categoryId+'&menu=shop'">
-                                    افزودن ویژگی
-                                  </a>
+                                    <a class="w-100 btn-primary" v-else
+                                       target="_blank"
+                                       :href="'/core/attribute/list?entity=shop_product&category_id='+this.categoryId+'&menu=shop'">
+                                        افزودن ویژگی
+                                    </a>
                                 </div>
                             </div>
                             <div class="col-12 mt-3">
@@ -228,8 +230,8 @@ import 'vue-loading-overlay/dist/vue-loading.css';
 import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
-import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import ConfirmDialog from "primevue/confirmdialog";
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
 
 export default {
     components: {
@@ -247,7 +249,8 @@ export default {
     },
     data() {
         return {
-            editor: ClassicEditor,
+            editor,
+            editorConfig,
             authToken: '',
             categoryId: null,
             isLoading: false,
@@ -378,7 +381,7 @@ export default {
         },
         addRecommendProduct() {
             if (!this.selectedRecommendProduct) {
-              return;
+                return;
             }
             this.fields.recommended_products.push(this.selectedRecommendProduct);
             this.selectedRecommendProduct = null;

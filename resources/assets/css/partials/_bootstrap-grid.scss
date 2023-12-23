@@ -68,7 +68,38 @@
   padding-left: calc(var(--bs-gutter-x) * 0.5);
   margin-top: var(--bs-gutter-y);
 }
-
+.row{
+    --bs-gutter-x: var(--base-gutter);
+    gap: var(--base-gutter) 0;
+}
+.row-lg{
+    --bs-gutter-x: calc(var(--base-gutter) * 2);
+    gap: calc(var(--base-gutter) * 2) 0;
+    margin-top: calc(var(--base-gutter) * 2);
+    margin-bottom: calc(var(--base-gutter) * 2);
+}
+.row-fix{
+    position: relative;
+    right: calc(var(--base-gutter) / 2 * -1);
+    width: calc(100% + var(--base-gutter));
+    gap: var(--base-gutter) 0;
+    margin-right: 0;
+    margin-left: 0;
+    align-items: stretch;
+    > * {
+        --bs-gutter-x: var(--base-gutter);
+        > * {
+            width: 100% !important;
+            min-width: 100% !important;
+        }
+    }
+}
+.row-fix-m{
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: var(--bs-gutter-x);
+    padding-left: var(--bs-gutter-x);
+}
 .col {
   flex: 1 0 0%;
 }

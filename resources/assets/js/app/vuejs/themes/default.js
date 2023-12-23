@@ -21,6 +21,7 @@ const app = createApp({
         'v-survey-form': defineAsyncComponent(() => import('@/pages/survey/js/form.vue')),
         'v-survey-result': defineAsyncComponent(() => import('@/pages/survey/js/result.vue')),
         'v-widget-manager': defineAsyncComponent(() => import('@/modules/dashboard/js/WidgetManager.vue')),
+        'v-ckeditor': defineAsyncComponent(() => import('@/ckeditor.vue')),
     },
 });
 app.use(Toast, {});
