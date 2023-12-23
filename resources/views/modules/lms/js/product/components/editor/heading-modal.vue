@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/vueckeditor";
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
 
 export default {
     data() {
