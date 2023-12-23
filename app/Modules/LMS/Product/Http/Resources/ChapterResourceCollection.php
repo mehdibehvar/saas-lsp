@@ -19,6 +19,7 @@ class ChapterResourceCollection extends JsonResource
             'parent_id' => $this->parent_id,
             'product_id' => $this->product_id,
             'type' => $this->type,
+            'type_en' => strtolower($this->type->name),
             'title' => $this->title,
             'description' => $this->description,
             'is_demo' => $this->is_demo,
@@ -42,7 +43,7 @@ class ChapterResourceCollection extends JsonResource
             $data['first_item'] = (new ProductItemResourceCollection($this->first_item))->toArray($request);
         }
 
-        if ($this->withChildren) {
+        if (isset($this->resource->toArray()['published_children'])) {
             $data['items'] = ProductItemResourceCollection::collection($this->publishedChildren);
         }
 

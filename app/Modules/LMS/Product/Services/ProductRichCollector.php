@@ -10,7 +10,6 @@ use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -31,6 +30,7 @@ use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 
 class ProductRichCollector extends RichCollector
 {
@@ -207,41 +207,45 @@ class ProductRichCollector extends RichCollector
         ];
     }
 
+    public function chaptersWithHeader(Request $request, array $data)
+    {
+        $product = Product::find($data['product_id']);
+        if(!$product){
+            throw new InvalidArgumentException('Invalid product id');
+        }
+
+        $chapters = ProductItem::query()
+            ->with(['publishedChildren'])
+            ->withCount(['publishedChildren'])
+            ->where('product_id', $product->id)
+            ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get();
+
+        $chapters = ChapterResourceCollection::collection($chapters);
+
+        $this->data['chapters'] = $chapters;
+    }
+
     public function chapters(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
-
-        $with = [];
-        if (isset($data['with']) and is_array($data['with'])) {
-            $with = $data['with'];
-        } elseif (isset($data['with']) and is_string($data['with'])) {
-            $with = json_decode($data['with'], true) ?? [];
+        $product = Product::find($data['product_id']);
+        if(!$product){
+            throw new InvalidArgumentException('Invalid product id');
         }
 
-        $chapters = $this->productEditorController->getAllItemsAsFlat($product, [
-            ProductItemType::Chapter,
-            ProductItemType::Contest,
-            ProductItemType::Assessment
-        ], true, $with, false);
+        $chapters = ProductItem::query()
+            ->has('publishedChildren')
+            ->with(['publishedChildren'])
+            ->withCount(['publishedChildren'])
+            ->where('product_id', $product->id)
+            ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get();
 
-        foreach ($chapters['items'] as $key => $chapter) {
-            $productItemsCount = count($chapter['items']);
-            if (auth('sanctum')->user()) {
-                $chapterItemLogsCount = EnrollmentLog::query()
-                    ->where('user_id', auth('sanctum')->user()->id)
-                    ->whereIn('product_item_id', collect($chapter['items'])->pluck('id')->toArray())
-                    ->count();
-                $chapters['items'][$key]['progress_percent'] = PercentageCalculation::part($chapterItemLogsCount)->whole($productItemsCount)->calculate();
-            }
-
-            foreach ($chapter['items'] as $itemKey => $item) {
-                $currentItemAttachmentDuration = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
-                $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
-            }
-
-            $chapters['items'][$key]['items_count'] = $productItemsCount;
-            $chapters['items'][$key]['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
-        }
+        $chapters = ChapterResourceCollection::collection($chapters);
 
         $this->data['chapters'] = $chapters;
     }
@@ -352,17 +356,6 @@ class ProductRichCollector extends RichCollector
     public function result(string $key = null): array
     {
         return is_null($key) ? $this->data : ($this->data[$key] ?? []);
-    }
-
-    private function findProduct($productId): Product
-    {
-        $product = Product::find($productId);
-
-        if (!$product) {
-            throw new LSPInvalidData('Product not found');
-        }
-
-        return $product;
     }
 
     private function findProductItem($productItemId): ProductItem
