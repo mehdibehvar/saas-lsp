@@ -27,29 +27,29 @@ return new class extends OneTimeOperation
     public function process(): void
     {
         Product::query()->chunkById(100, function ($products) {
-        foreach ($products as $product) {
-            $gifts = $product->gift_products;
+            foreach ($products as $product) {
+                $gifts = $product->gift_products;
 
-            if(empty($gifts)){
-                continue;
-            }
-            if (!isset($gifts['products']) && !isset($gifts['product_item'])) {
-                $gifts = $this->convertGiftIdsArray($gifts);
-                $product->update([
-                    'gift_products' => $gifts,
-                ]);
-                continue;
-            }
+                if(empty($gifts)){
+                    continue;
+                }
+                if (!isset($gifts['products']) && !isset($gifts['product_item'])) {
+                    $gifts = $this->convertGiftIdsArray($gifts);
+                    $product->update([
+                        'gift_products' => $gifts,
+                    ]);
+                    continue;
+                }
 
-            if (isset($gifts['product_item'])) {
-                $gifts['product_items'] = $gifts['product_item'];
-                unset($gifts['product_item']);
-                $product->update([
-                    'gift_products' => $gifts,
-                ]);
+                if (isset($gifts['product_item'])) {
+                    $gifts['product_items'] = $gifts['product_item'];
+                    unset($gifts['product_item']);
+                    $product->update([
+                        'gift_products' => $gifts,
+                    ]);
+                }
             }
-        }
-    });
+        });
     }
 
     private function convertGiftIdsArray(array $gifts)

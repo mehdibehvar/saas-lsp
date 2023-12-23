@@ -3,9 +3,9 @@
 declare(strict_types = 1);
 
 /*
- * This file is part of the MasterTube API and Panels projects
+ * This file is part of the LSP API and Panels projects
  *
- * Copyright (c) >= 2023 MasterTube
+ * Copyright (c) >= 2023 LSP
  *
  * file that was distributed with this source code.
  *

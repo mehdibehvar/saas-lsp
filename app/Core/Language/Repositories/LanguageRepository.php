@@ -1,13 +1,28 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Language\Repositories;
 
+use App\Core\Language\Entities\Language;
+use App\Core\Language\Enums\Status;
 use App\Repositories\BaseRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use App\Core\Language\Entities\Language;
-use App\Core\Language\Enums\Status;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class LanguageRepository extends BaseRepository
@@ -69,7 +84,8 @@ class LanguageRepository extends BaseRepository
                 'icon',
             ])
             ->where('status', '=', Status::ACTIVE)
-            ->get();
+            ->get()
+        ;
     }
 
     /**
@@ -84,6 +100,7 @@ class LanguageRepository extends BaseRepository
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
             ->allowedIncludes($this->includes)
-            ->paginate();
+            ->paginate()
+        ;
     }
 }

@@ -1,18 +1,34 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Language\Http\Controllers\V1\Client;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse as JsonResponseUtility;
-use Illuminate\Http\JsonResponse;
 use App\Core\Language\Http\Requests\V1\Client\LanguageStore;
 use App\Core\Language\Http\Requests\V1\Client\LanguageUpdate;
 use App\Core\Language\Repositories\LanguageRepository;
+use Illuminate\Http\JsonResponse;
 use Prettus\Validator\Exceptions\ValidatorException;
 
 class LanguageApiController
 {
-    public function __construct(protected LanguageRepository $languageRepository)
-    {
+    public function __construct(
+        protected LanguageRepository $languageRepository
+    ) {
     }
 
     /**
@@ -84,7 +100,7 @@ class LanguageApiController
         }
         $language->delete();
 
-        return JsonResponseUtility::success('', []);
+        return JsonResponseUtility::success('');
     }
 
     /**

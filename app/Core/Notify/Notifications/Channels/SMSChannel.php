@@ -1,18 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Notifications\Channels;
 
-use Kavenegar\Laravel\Facade as Kavenegar;
 use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Contracts\SMSTemplateInterface;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Notifications\Contracts\NotificationChannelInterface;
 use App\Core\Notify\Notifications\Contracts\SMSChannelInterface;
+use Kavenegar\Laravel\Facade as Kavenegar;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
-    private string|int $sender;
+    private int|string $sender;
 
     public function __construct()
     {
@@ -35,7 +50,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         $notification->refresh();
 
         return match ($notification->notification->template->type) {
-            NotificationTemplateType::LOCAL => $this->sendForLocalTemplate($notification, $template->parse()),
+            NotificationTemplateType::LOCAL  => $this->sendForLocalTemplate($notification, $template->parse()),
             NotificationTemplateType::ONLINE => $this->sendForOnlineTemplate(
                 $notification,
                 $template->getIdentifier(),
@@ -53,36 +68,36 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     private function sendForOnlineTemplate(NotificationUser $userNotification, string $identifier, array $vars): bool
     {
-        if (false === array_is_list($vars)) {
-            $vars = array_values($vars);
-        }
+        $vars   = array_values($vars);
+        $tokens = [];
+        for ($i = 0; $i <= 4; ++$i) {
+            $tokens[$i] = null;
 
-        $token = isset($vars[0]) ? $this->convertSpacesToDash($vars[0]) : null;
-        $token2 = isset($vars[1]) ? $this->convertSpacesToDash($vars[1]) : null;
-        $token3 = isset($vars[2]) ? $this->convertSpacesToDash($vars[2]) : null;
-        $token10 = isset($vars[3]) ? $this->convertSpacesToDash($vars[3]) : null;
-        $token20 = isset($vars[4]) ? $this->convertSpacesToDash($vars[4]) : null;
+            if (isset($vars[$i])) {
+                $tokens[$i] = $this->convertSpacesToDash($vars[$i]);
+            }
+        }
 
         Kavenegar::VerifyLookup(
             $userNotification->user->mobile,
-            $token,
-            $token2,
-            $token3,
+            $tokens[0],
+            $tokens[1],
+            $tokens[2],
             $identifier,
             null,
-            $token10,
-            $token20
+            $tokens[3],
+            $tokens[4]
         );
 
         return true;
     }
 
-    private function convertSpacesToDash(string|int|array $text): string
+    private function convertSpacesToDash(array|int|string $text): string
     {
-        if (is_integer($text)) {
+        if (\is_int($text)) {
             return (string) $text;
         }
 
-        return (string)str_replace(' ', '-', $text);
+        return (string) str_replace(' ', '-', $text);
     }
 }

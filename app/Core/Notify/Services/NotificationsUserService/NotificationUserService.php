@@ -1,10 +1,22 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Services\NotificationsUserService;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationUser;
@@ -15,14 +27,16 @@ use App\Core\Notify\Jobs\SendNotificationJob;
 use App\Core\Notify\Repositories\NotificationRepository;
 use App\Core\Notify\Repositories\NotificationUserRepository;
 use App\Core\Notify\Services\NotificationService\NotificationService;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 class NotificationUserService
 {
     public function __construct(
         private readonly NotificationUserRepository $notifUserRepository,
         private readonly NotificationRepository $notifRepository
-    ) {
-    }
+    ) {}
 
     public function setQueuedStatus(int $notificationUserId): NotificationUser
     {
@@ -165,7 +179,7 @@ class NotificationUserService
         ], $notificationUserId);
     }
 
-    public function getStatusesOfPublicNotification(int $notificationUserId): Collection|array
+    public function getStatusesOfPublicNotification(int $notificationUserId): array|Collection
     {
         return $this->notifUserRepository->getStatusesOfPublicNotification($notificationUserId);
     }

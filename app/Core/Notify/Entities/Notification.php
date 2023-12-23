@@ -1,7 +1,26 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Entities;
 
+use App\Core\Notify\Database\factories\NotificationFactory;
+use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Enums\NotificationVisibility;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,32 +29,29 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use App\Core\Notify\Database\factories\NotificationFactory;
-use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationType;
-use App\Core\Notify\Enums\NotificationVisibility;
 
 /**
- * @property int                        $id
- * @property null|NotificationUser      $notifier
- * @property NotificationTemplate       $template
- * @property Collection                 $notifiers
+ * @property int                    $id
+ * @property null|NotificationUser  $notifier
+ * @property NotificationTemplate   $template
+ * @property Collection             $notifiers
  * @property NotificationVisibility $visibility
  * @property NotificationType       $type
  * @property NotificationStatus     $status
- * @property string                     $title
- * @property string                     $subject
- * @property string                     $message
- * @property int                        $success_count
- * @property int                        $failed_count
- * @property int                        $max_try_count
- * @property Carbon                     $last_try_time
- * @property Carbon                     $created_at
- * @property Carbon                     $updated_at
+ * @property string                 $title
+ * @property string                 $subject
+ * @property string                 $message
+ * @property int                    $success_count
+ * @property int                    $failed_count
+ * @property int                    $max_try_count
+ * @property Carbon                 $last_try_time
+ * @property Carbon                 $created_at
+ * @property Carbon                 $updated_at
  */
 class Notification extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'notify_notifications';
 

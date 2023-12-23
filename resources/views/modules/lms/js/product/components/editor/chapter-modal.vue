@@ -17,15 +17,15 @@
             </div>
 
 
-
             <div>
                 <div class="input-group">
                     <label>عنوان</label>
                     <input type="text" v-model="fields.title" name="title">
                 </div>
                 <div class="editor-box">
-                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
-                                 contentType="html"/>
+                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
+                              v-model="fields.description"
+                              :config="editorConfig"></ckeditor>
                 </div>
             </div>
             <div class="footer">
@@ -36,19 +36,17 @@
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
 
 export default {
-    components: {
-        QuillEditor,
-    },
     data() {
         return this.initialState();
     },
     methods: {
         initialState() {
             return {
+                editor,
+                editorConfig,
                 actionForm: 'create',
                 showEditor: false,
                 wrapperIndex: 0,
@@ -137,7 +135,7 @@ export default {
 }
 </script>
 
-<style  scoped>
+<style scoped>
 .editor-box {
     direction: ltr;
 }

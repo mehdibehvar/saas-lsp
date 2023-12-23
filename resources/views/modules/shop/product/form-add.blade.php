@@ -14,6 +14,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::init-ckeditor')
     @include('Script::date-picker')
     @include("Script::vue-template")
 @endsection
