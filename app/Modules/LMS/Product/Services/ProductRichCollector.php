@@ -21,6 +21,7 @@ use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
@@ -31,6 +32,7 @@ use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductRichCollector extends RichCollector
 {
@@ -347,6 +349,25 @@ class ProductRichCollector extends RichCollector
         }
 
         $this->data['demo_videos'] = $videosLink;
+    }
+
+    public function stats(Request $request)
+    {
+        $onSaleProducts = Product::query()
+            ->selectRaw('type, COUNT(type) as count')
+            ->whereIn('type', ProductType::casesWithName())
+            ->where('is_on_sale', true)
+            ->groupBy('type')
+            ->get()
+            ->each(function ($item) {
+                $item->type_name = Str::snake($item->type->name);
+            })
+            ->keyBy('type_name')
+            ->toArray();
+
+        $this->data['stats'] = [
+            'on_sale_products_count' => $onSaleProducts,
+        ];
     }
 
     public function result(string $key = null): array
