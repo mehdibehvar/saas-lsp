@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\User\Http\Transformers\V3;
+namespace App\Core\User\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace $BASE_MODULE_NAMESPACE$\Http\Requests\V3;
+namespace $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$;
 
 use Illuminate\Foundation\Http\FormRequest;
 

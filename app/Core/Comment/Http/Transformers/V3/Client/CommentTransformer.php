@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Comment\Http\Transformers;
+namespace App\Core\Comment\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 

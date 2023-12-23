@@ -24,6 +24,11 @@ class Message extends Model implements ReactableInterface, ReportableInterface
 
     protected $perPage = 15;
 
+    public static function reactionOptions(): array
+    {
+        return [];
+    }
+
     public function parent()
     {
         return $this->belongsTo(__CLASS__, 'parent_id');

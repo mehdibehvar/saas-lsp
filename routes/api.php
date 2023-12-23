@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,8 +12,6 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-Route::get('/test-transformer', [TestController::class, "getFirst"]);
-Route::get('/test-transformer/list', [TestController::class, "list"]);
 
 Route::prefix('')
     ->group(function () {

@@ -1,14 +1,12 @@
 <?php
 
-namespace App\Modules\CMS\Http\Repositories;
+namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Http\Transformers\V3\PostTransformer;
 use Prettus\Repository\Eloquent\BaseRepository;
 
 class PostRepository extends BaseRepository
 {
-
     protected $fieldSearchable = [
         'title' => 'like',
         'content' => 'like',

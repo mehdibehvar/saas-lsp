@@ -23,9 +23,5 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
-
-        /*Auth::viaRequest('token_based', function (Request $request) {
-            return current_user();
-        });*/
     }
 }

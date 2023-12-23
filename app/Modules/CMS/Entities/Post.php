@@ -22,23 +22,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
+use Qirolab\Laravel\Reactions\Traits\Reactable;
 
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Post extends Model
+class Post extends Model implements ReactableInterface
 {
-    use HasFactory, SoftDeletes, HasAttachment;
+    use HasFactory, SoftDeletes, HasAttachment, Reactable;
 
     protected $table = 'cms_posts';
-    protected $perPage = 20;
-    protected $casts = [
-        'seo' => 'array',
-        'type' => PostType::class,
-        'status' => PostStatus::class,
-        'published_at' => 'datetime',
-        'meta' => 'array',
-    ];
 
     protected $fillable = [
         'slug',
@@ -59,9 +53,39 @@ class Post extends Model
         'published_at',
     ];
 
+    protected $casts = [
+        'seo' => 'array',
+        'type' => PostType::class,
+        'status' => PostStatus::class,
+        'published_at' => 'datetime',
+        'meta' => 'array',
+    ];
+
     protected static function newFactory()
     {
         return PostFactory::new();
+    }
+
+    public static function reactionOptions(): array
+    {
+        return [
+            'view' => [
+                'aggression' => false,
+                'aggression_type' => 'count'
+            ],
+            'rate' => [
+                'aggression' => false,
+                'aggression_type' => 'avg'
+            ],
+            'like' => [
+                'aggression' => false,
+                'aggression_type' => 'count'
+            ],
+            'dislike' => [
+                'aggression' => false,
+                'aggression_type' => 'count'
+            ],
+        ];
     }
 
     /*Functions*/
@@ -230,7 +254,7 @@ class Post extends Model
     {
         return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
             $query
-                ->when(!$inClient, function (Builder $query) use ($searchKey) {
+                ->when(! $inClient, function (Builder $query) use ($searchKey) {
                     $query->where('id', '=', $searchKey);
                 })
                 ->orWhere('title', 'LIKE', "%$searchKey%")

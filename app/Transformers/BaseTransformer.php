@@ -32,11 +32,16 @@ class BaseTransformer extends TransformerAbstract
         'deleted_at' => DateTimeTransformer::class,
         'completed_at' => DateTimeTransformer::class,
         'visited_at' => DateTimeTransformer::class,
+        'thumbnail' => ImageTransformer::class,
         'profile' => ImageTransformer::class,
         'avatar' => ImageTransformer::class,
         'img' => ImageTransformer::class,
         'image' => ImageTransformer::class,
         'banner' => ImageTransformer::class,
+        'description' => LongTextTransformer::class,
+        'body' => LongTextTransformer::class,
+        'article' => LongTextTransformer::class,
+        'content' => LongTextTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [

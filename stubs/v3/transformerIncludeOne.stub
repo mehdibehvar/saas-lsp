@@ -1,5 +1,6 @@
-    public function include$RELATION_STUDLY_NAME$($MODEL_STUDLY_NAME$ $$MODEL_LOWER_NAME$): Item
+    public function include$RELATION_STUDLY_NAME$($MODEL_STUDLY_NAME$ $$MODEL_CAMEL_NAME$): Item
     {
-        $$RELATION_LOWER_NAME$ = $$MODEL_LOWER_NAME$->$RELATION_LOWER_NAME$;
-        return $this->item($$RELATION_LOWER_NAME$, new $RELATION_STUDLY_NAME$Transformer($this->request));
+        $$RELATION_CAMEL_NAME$ = $$MODEL_CAMEL_NAME$->$RELATION_CAMEL_NAME$;
+
+        return $this->item($$RELATION_CAMEL_NAME$, new $RELATION_STUDLY_MODEL_NAME$Transformer($this->request), '$RELATION_CAMEL_NAME$');
     }

@@ -37,7 +37,7 @@ class DateTimeTransformer extends BaseTransformer {
         $now = Carbon::now();
         $this->diffInMin = (int) $date->diffInMinutes($now);
         $this->diffForHuman = $date->diffForHumans($now);
-        $this->timezone = (int) $date->tzName;
+        $this->timezone = $date->tzName;
 
         return [
             'main' => $this->main,

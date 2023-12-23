@@ -1,14 +1,14 @@
 <?php
 
-namespace $BASE_MODULE_NAMESPACE$\Http\Controllers\API\V3;
+namespace $BASE_MODULE_NAMESPACE$\Http\Controllers\API\V3\$SIDE$;
 
-use App\Http\Controllers\APIBaseController;
-use $BASE_MODULE_NAMESPACE$\Http\Repositories\$MODEL_NAME$Repository;
-use $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$MODEL_NAME$Transformer;
-use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$MODEL_NAME$StoreRequest;
-use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$MODEL_NAME$UpdateRequest;
+use App\Http\Controllers\Base$SIDE$APIController;
+use $BASE_MODULE_NAMESPACE$\Repositories\$MODEL_NAME$Repository;
+use $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$SIDE$\$MODEL_NAME$Transformer;
+use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$\$MODEL_NAME$StoreRequest;
+use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$\$MODEL_NAME$UpdateRequest;
 
-class $MODEL_NAME$Controller extends APIBaseController
+class $MODEL_NAME$Controller extends Base$SIDE$APIController
 {
     public function __construct()
     {

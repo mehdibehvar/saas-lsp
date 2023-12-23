@@ -1,6 +1,6 @@
 <?php
 
-namespace $BASE_MODULE_NAMESPACE$\Http\Transformers\V3;
+namespace $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$SIDE$;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;

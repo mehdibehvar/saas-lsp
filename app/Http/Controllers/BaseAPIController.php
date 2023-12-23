@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Criteria\RequestCriteria;
 use App\Helpers\ResponseBuilder;
+use App\Http\Requests\BaseSignalRequest;
 use App\Transformers\BaseTransformer;
 use App\Transformers\KeyValTransformer;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Prettus\Repository\Eloquent\BaseRepository;
 
-class APIBaseController extends Controller
+class BaseAPIController extends Controller
 {
     protected BaseRepository $repository;
     protected BaseTransformer $transformer;
@@ -70,14 +72,21 @@ class APIBaseController extends Controller
         return $this->response->success();
     }
 
-    public function signal(int $id, string $type): JsonResponse
+    public function signal(int|Model $model, BaseSignalRequest $request): JsonResponse
     {
-        $model = $this->repository->find($id);
+        if (! $model instanceof Model) {
+            $model = $this->repository->find($model);
+        }
 
         $user = auth()->user();
 
-        $user->toggleReactionOn($model, $type);
+        $user->toggleReactionOn($model, $request->type, $request->value);
 
         return $this->response->success();
+    }
+
+    public function getRepository(): BaseRepository
+    {
+        return $this->repository;
     }
 }
