@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
@@ -10,12 +25,12 @@ class NotificationMessageValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $entity_type = $this->get('entity_type');
+        $entityType = $this->get('entity_type');
 
         // TODO: require content message if channels
         return [
             'entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
-            'entity_id' => "nullable|numeric|exists:$entity_type,id",
+            'entity_id' => "nullable|numeric|exists:{$entityType},id",
             'event' => 'required|exists:core_events,id',
             'user_id_column' => 'required|string|max:128',
             'title' => 'required|string|max:2048',
