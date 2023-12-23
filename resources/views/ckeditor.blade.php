@@ -1,7 +1,5 @@
 @extends('layouts.base')
 @section('title', 'JS Kit')
-@section('header')
-@endsection
 @section('content')
     <div class="dash-content p-stable">
         <div class="container">
@@ -18,9 +16,14 @@
                                 <textarea name="content" class="editor"></textarea>
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-12 mb-5">
                                 <p class="ltr mb-2">Mini CKEditor</p>
                                 <textarea name="content" class="mini-editor"></textarea>
+                            </div>
+
+                            <div class="col-12" id="app">
+                                <p class="ltr mb-2">Load CKEditor using VUE</p>
+                                <v-ckeditor></v-ckeditor>
                             </div>
 
                         </form>
@@ -34,4 +37,5 @@
 
 @section('footer')
     @include('Script::ckeditor')
+    @include("Script::vue-template")
 @endsection
