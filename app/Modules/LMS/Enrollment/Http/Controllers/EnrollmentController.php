@@ -125,7 +125,7 @@ class EnrollmentController extends Controller
 
         $description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $enrollmentService = new EnrollmentService($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType);
-        $enrollmentService->setPayAmount($enrollFreelyValidator->get('pay_amount', 0));
+        $enrollmentService->setPayAmount(((int)$enrollFreelyValidator->get('pay_amount', 0)));
         $enrollmentService->setDescription($description);
         $enrollment = $enrollmentService->save();
 
@@ -233,7 +233,7 @@ class EnrollmentController extends Controller
         foreach ($enrollments as $enr)
             try {
                 $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
-                    ->setPayAmount($enr['price'])
+                    ->setPayAmount(((int)$enr['price']))
                     ->setForceFree($enr['isFree'])
                     ->setPaidAt($enr['paidAt'])
                     ->save();

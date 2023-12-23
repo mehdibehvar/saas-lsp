@@ -268,7 +268,7 @@ class UserEnrollmentController
         $commentsCount = Comment::where('author_id', $user->id)->count();
         $daysWith7learn = Carbon::parse($user->created_at)->diffInDays(Carbon::now());
 
-        $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
+        $enrollments = Enrollment::with(['entity'])->where('user_id', UserService::user()->id)->get();
 
         return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn', 'enrollments'));
     }
