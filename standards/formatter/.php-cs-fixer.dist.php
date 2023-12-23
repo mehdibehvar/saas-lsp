@@ -17,8 +17,7 @@ $finder = PhpCsFixer\Finder::create()
     ->ignoreDotFiles(false)
     ->ignoreVCSIgnored(true)
     ->exclude(['dev-tools/phpstan', 'tests/Fixtures'])
-    ->in(__DIR__.'/../../vendor/friendsofphp/php-cs-fixer/src')
-;
+    ->in(__DIR__.'/../../vendor/friendsofphp/php-cs-fixer/src');
 
 $config = new PhpCsFixer\Config();
 $config
