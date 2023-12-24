@@ -24,6 +24,8 @@ export default defineConfig({
                 'resources/assets/js/plugins/datepicker/datepicker.css',
                 'resources/assets/js/plugins/highlight/highlight.css',
                 'node_modules/video.js/dist/video-js.css',
+                // Ckeditor - for clients (Temporary)
+                'resources/assets/js/plugins/ckeditor/ckeditor.css',
                 // js
                 // ----- app\
                 'resources/assets/js/jquery.js',
