@@ -19,12 +19,12 @@
                     <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square" data-tooltip="افزودن ثبت نامی جدید"></a>
                     <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus" data-tooltip="فعالسازی دوره هدیه"></a>
                 </div>
-                <div class="col-xl-2 col-md-2 col-6 d-none d-md-flex filter-content">
+                <form class="col-xl-2 col-md-2 col-6 d-none d-md-flex filter-content">
                     <div class="input sm">
-                        <input type="text" name="min_progress">
+                        <input type="text" name="min_progress" value="{{ request()->get('min_progress') }}">
                         <label>حداقل پیشرفت</label>
                     </div>
-                </div>
+                </form>
                 <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
                     <select name="product" id="product_search"></select>
                 </div>
