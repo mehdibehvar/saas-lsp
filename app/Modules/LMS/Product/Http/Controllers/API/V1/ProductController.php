@@ -219,8 +219,8 @@ class ProductController extends Controller
     {
         try {
             $this->productRichCollector->chapterStats($request, [
-                'product_id' => $product,
-                'chapter_id' => $productItem,
+                'product_id' => $product->id,
+                'chapter_id' => $productItem->id,
             ]);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
