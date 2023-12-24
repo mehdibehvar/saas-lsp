@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Console\Commands\CodeCheckers;
 
 use Illuminate\Console\Command;
-use Symfony\Component\Process\Exception\ProcessFailedException;
 use Symfony\Component\Process\Process;
 use Utilities\DirectoriesHelper;
 
@@ -68,7 +67,7 @@ class Formatter extends Command
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
-        $allDirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
+        $allDirs   = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
         $fixAction = $this->argument('fixAction') === 'with-fix' ? 'fix' : '';
 
         foreach ($this->formatters as $linter) {
@@ -78,28 +77,38 @@ class Formatter extends Command
             $this->info('run formatter: ' . $linter);
             $command = base_path($linter);
 
-            $files = $this->argument('files');
-            if (! empty($files)) {
-                if(is_string($files)) {
+            $files       = $this->argument('files');
+            $weHaveError = false;
+            if (!empty($files)) {
+                if (is_string($files)) {
                     $files = [$files];
                 }
 
                 foreach ($files as $file) {
-                    $this->runFormatter($file, $command);
+                    $result = $this->runFormatter($file, $command);
+                    if (!$result) {
+                        $weHaveError = true;
+                    }
                 }
             } else {
                 foreach ($allDirs as $dir) {
-                    $this->runFormatter($dir, $command);
+                    $result = $this->runFormatter($dir, $command);
+                    if (!$result) {
+                        $weHaveError = true;
+                    }
                 }
             }
 
             // $this->info($process->getOutput());
+            if($weHaveError) {
+                return 1; // EXIT code 1
+            }
             $this->info('--------------------------------------------------------------------------------------------');
             $this->info('--------------------------------------------------------------------------------------------');
         }
     }
 
-    private function runFormatter($fileOrDirectory, $command): void
+    private function runFormatter($fileOrDirectory, $command): bool
     {
         $this->info(' ------ >>> run on: ' . $fileOrDirectory);
 
@@ -108,15 +117,19 @@ class Formatter extends Command
         $process = new Process($formatterCommand);
         $process->run();
 
-        if (! $process->isSuccessful()) {
-            if(strpos($command, 'phpcbf') !== false) {
+        if (!$process->isSuccessful()) {
+            if (strpos($command, 'phpcbf') !== false) {
                 $result = explode("\n", trim($process->getOutput()));
-                if((int) substr(trim($result[8]), -1) === 0) {
-                    return;
+                if ((int) substr(trim($result[8]), -1) === 0) {
+                    return true;
                 }
             }
 
-            throw new ProcessFailedException($process);
+            // throw new ProcessFailedException($process);
+            $this->error($process->getOutput());
+            return false;
         }
+
+        return true;
     }
 }
