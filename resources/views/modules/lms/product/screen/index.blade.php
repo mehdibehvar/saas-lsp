@@ -54,4 +54,37 @@
 @section('footer')
     <script type="module" src="{{ Vite::asset('resources/assets/js/pages/lms-product-screen.js') }}"></script>
     @include('Script::ckeditor')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let elements = [
+                // Video Js
+                '.vjs-big-play-button.vjs-big-play-button',
+                // Kavimo
+                '.kavimo_vis_embed.kavimo_vis_big_playbutton'
+            ];
+            let enrollmentId = {{Js::from($startItemTransformer['enrollment']['id'])}};
+            let productItemId = {{Js::from($startItemTransformer['enrollment']['entity_id'])}};
+
+            function sendRequest() {
+                axios.put(`/api/v1/lms/enrollment/${enrollmentId}/signal/${productItemId}`,{
+                    signal: 'played',
+                }).then(res=>{
+                },data=>{
+                    console.log('Server response:', data);
+                })
+            }
+
+            function addClickEventToPlayerElements() {
+                elements.forEach(element => {
+                    const selectedElement = document.querySelector(element);
+                    if (selectedElement) {
+                        selectedElement.addEventListener('click', sendRequest);
+                    }
+                });
+            }
+
+            addClickEventToPlayerElements();
+        });
+
+    </script>
 @endsection
