@@ -80,6 +80,10 @@ class Formatter extends Command
 
             $files = $this->argument('files');
             if (! empty($files)) {
+                if(is_string($files)) {
+                    $files = [$files];
+                }
+
                 foreach ($files as $file) {
                     $this->runFormatter($file, $command);
                 }
@@ -105,6 +109,13 @@ class Formatter extends Command
         $process->run();
 
         if (! $process->isSuccessful()) {
+            if(strpos($command, 'phpcbf') !== false) {
+                $result = explode("\n", trim($process->getOutput()));
+                if((int) substr(trim($result[8]), -1) === 0) {
+                    return;
+                }
+            }
+
             throw new ProcessFailedException($process);
         }
     }
