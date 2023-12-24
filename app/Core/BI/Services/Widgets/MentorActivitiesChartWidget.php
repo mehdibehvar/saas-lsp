@@ -34,7 +34,8 @@ class MentorActivitiesChartWidget extends BaseWidget implements WidgetTabable
             ->yaxisMinMax(0, 24)
             ->isGridY()
             ->isGridX()
-            ->withToolbar();
+            ->withToolbar()
+            ->tooltipWithoutShared();
     }
 
     private function getReplyActivityData(): Collection
