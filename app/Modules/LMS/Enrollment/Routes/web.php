@@ -37,7 +37,7 @@ Route::prefix('course')->name('course.')->group(static function (): void {
 });
 
 Route::prefix('lms/enrollment')->name('lms.enrollment.')->group(static function (): void {
-    Route::get('list', [EnrollmentController::class, 'index'])->name('list');
+    Route::get('list', [EnrollmentController::class, 'list'])->name('list');
     Route::put('{enrollment:id}/update-activation', [EnrollmentController::class, 'updateActivation'])->name('update-activation');
     Route::put('{enrollment:id}/transfer-enrollment', [EnrollmentController::class, 'transferEnrollment'])->name('transfer');
     Route::put('{enrollment:id}/toggle-active', [EnrollmentController::class, 'toggleActive'])->name('toggle-active');

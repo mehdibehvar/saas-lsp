@@ -39,7 +39,7 @@ class EnrollmentController extends Controller
     ) {
     }
 
-    public function index(Request $request)
+    public function list(Request $request)
     {
         $enrollments = (new EnrollmentFilter())
             ->with([
@@ -51,8 +51,7 @@ class EnrollmentController extends Controller
             ->where('entity_type', '=', 'lms_products')
             ->progressPercent((int) $request->get('min_progress'))
             ->orderByDesc('id')
-            ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'))
-        ;
+            ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = Product::query()->select(['id', 'title'])->get()->map(static function ($item) {
             return [

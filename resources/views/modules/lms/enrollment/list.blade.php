@@ -26,7 +26,6 @@
                     </div>
                 </form>
                 <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
-                    <select name="product" id="product_search"></select>
                 </div>
                 <div class="col-xl-5 col-lg-4 ltr d-none d-md-flex">
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"

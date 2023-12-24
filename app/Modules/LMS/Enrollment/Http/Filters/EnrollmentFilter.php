@@ -61,13 +61,11 @@ class EnrollmentFilter extends EntityFilter
         return $this;
     }
 
-    public function type(?string $type = null): self
+    public function type(int $type = null): self
     {
-        if (empty($type) or $type === null) {
-            return $this;
-        }
-
-        $this->query->where('type', EnrollmentType::from($type));
+        $this->query->when($type, function ($query) use ($type) {
+            $query->where('type', EnrollmentType::from($type));
+        });
 
         return $this;
     }
