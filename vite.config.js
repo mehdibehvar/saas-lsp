@@ -24,6 +24,8 @@ export default defineConfig({
                 'resources/assets/js/plugins/datepicker/datepicker.css',
                 'resources/assets/js/plugins/highlight/highlight.css',
                 'node_modules/video.js/dist/video-js.css',
+                // Ckeditor - for clients (Temporary)
+                'resources/assets/js/plugins/ckeditor/ckeditor.css',
                 // js
                 // ----- app\
                 'resources/assets/js/jquery.js',
@@ -79,10 +81,8 @@ export default defineConfig({
                 'resources/assets/js/configs/uikit-just-validate.js',
                 'node_modules/apexcharts/dist/apexcharts.js',
                 'resources/assets/js/configs/videojs.js',
-                'resources/assets/js/plugins/datepicker/jquery-1.10.1-min.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
                 'resources/assets/js/plugins/ckeditor/ckeditor.js',
-
                 ///for clients
                 'resources/assets/js/clients-pageEditor.js',
                 'resources/assets/js/clients-base.js',

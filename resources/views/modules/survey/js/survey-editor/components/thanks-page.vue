@@ -57,14 +57,10 @@
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
-
 export default {
     components: {
-        QuillEditor,
         'Dialog': Dialog,
         'Button': Button,
     },

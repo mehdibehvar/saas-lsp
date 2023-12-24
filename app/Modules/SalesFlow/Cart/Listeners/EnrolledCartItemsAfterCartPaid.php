@@ -60,7 +60,7 @@ class EnrolledCartItemsAfterCartPaid
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user)
     {
         $enrollmentService = new EnrollmentService($entity, $user, EnrollmentType::Product);
-        $enrollmentService->setPayAmount($item->final_price);
+        $enrollmentService->setPayAmount(((int)$item->final_price));
         $enrollmentService->save();
     }
 
@@ -70,7 +70,7 @@ class EnrolledCartItemsAfterCartPaid
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user)
     {
         $enrollmentService = new EnrollmentService($entity, $user, EnrollmentType::HlmsCourse);
-        $enrollmentService->setPayAmount($item->final_price);
+        $enrollmentService->setPayAmount(((int)$item->final_price));
         $enrollmentService->save();
     }
 
