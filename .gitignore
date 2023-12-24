@@ -20,6 +20,7 @@ yarn.lock
 _ide_helper.php
 .phpstorm.meta.php
 .php-cs-fixer.cache
+/.php-cs-fixer.cache
 
 # statics
 *.map*
