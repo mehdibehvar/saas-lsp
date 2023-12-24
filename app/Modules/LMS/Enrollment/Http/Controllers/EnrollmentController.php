@@ -22,6 +22,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
@@ -29,6 +30,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 
 class EnrollmentController extends Controller
 {
@@ -104,5 +106,20 @@ class EnrollmentController extends Controller
         $enrollment->toggleActive()->save();
 
         return JsonResponse::success('ذخیره شد');
+    }
+
+    public function emergencyRefund(Request $request, Enrollment $enrollment)
+    {
+        try {
+            if (null !== $enrollment->refunded_at) {
+                throw EnrollmentApplicationException::enrollmentIsAlreadyRefunded();
+            }
+
+            $enrollment->refund(Carbon::now())->save();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('انصراف ثبت شد');
     }
 }

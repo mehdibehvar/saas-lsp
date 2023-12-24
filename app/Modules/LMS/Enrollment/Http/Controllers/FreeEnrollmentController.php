@@ -25,7 +25,6 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Jobs\GiftEnrollmentJob;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
@@ -34,14 +33,12 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class FreeEnrollmentController extends Controller
 {
     public function __construct(
         private UserProductService $userProductService
-    ) {
-    }
+    ) {}
 
     public function enrollFreely(Request $request)
     {
@@ -98,20 +95,5 @@ class FreeEnrollmentController extends Controller
         }
 
         return JsonResponse::success(sprintf('%s ثبت نام در سرفصل انجام شد', $enrolledChapterCount));
-    }
-
-    public function emergencyRefund(Request $request, Enrollment $enrollment)
-    {
-        try {
-            if (null !== $enrollment->refunded_at) {
-                throw EnrollmentApplicationException::enrollmentIsAlreadyRefunded();
-            }
-
-            $enrollment->refund(Carbon::now())->save();
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-
-        return JsonResponse::success('انصراف ثبت شد');
     }
 }
