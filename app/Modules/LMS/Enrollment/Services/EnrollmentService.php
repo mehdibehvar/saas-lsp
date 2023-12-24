@@ -43,8 +43,7 @@ class EnrollmentService
         private HlmsCourse|Product|ProductItem $entity,
         private User $user,
         private EnrollmentType $enrollmentType
-    ) {
-    }
+    ) {}
 
     public function save(): Enrollment
     {
