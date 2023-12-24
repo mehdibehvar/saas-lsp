@@ -74,7 +74,7 @@ class Chart extends BaseType
 
             'tooltip' => [
                 'show' => true,
-                'shared' => false
+                'shared' => true
             ],
 
             'markers' => [
@@ -346,6 +346,17 @@ class Chart extends BaseType
             'yaxis' => [
                 'min' => $min,
                 'max' => $max,
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function tooltipWithoutShared(): self
+    {
+        $this->setOption([
+            'tooltip' => [
+                'shared' => false,
             ],
         ]);
 
