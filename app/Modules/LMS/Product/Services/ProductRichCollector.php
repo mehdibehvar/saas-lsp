@@ -211,9 +211,9 @@ class ProductRichCollector extends RichCollector
             throw new InvalidArgumentException('Invalid product id');
         }
 
-        $chapters = isset($data['with_headers']) && $data['with_headers']
-            ? ProductItem::query()->with(['publishedChildren'])
-            : ProductItem::query()->has('publishedChildren')->with(['publishedChildren']);
+        $chapters = isset($data['without_headers']) && $data['without_headers']
+            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren'])
+            : ProductItem::query()->with(['publishedChildren']);
 
         $chapters = $chapters
             ->withCount(['publishedChildren'])
