@@ -7,10 +7,10 @@
 @endsection
 @section('content')
 
-    <div class="dash-content p-stable">
-        <section class="parent">
-            <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">
-                <div class="header p-0 card-info ">
+    <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
+        <section class="parent min-h-fit">
+            <section data-jsc="tabs">
+                <div class="header p-0 card-info responsive-md">
                     <a class="item active">
                         <i class="icon si-info"></i>
                         <div class="text">
@@ -40,57 +40,53 @@
                     @endif
                 </div>
                 <div class="content padding-x tab-content active" data-jsc="tabs">
-                    <form action="" method="post" data-jsc="ajax-form">
-                        <div class="line-separator first">
-                            متادیتای دوره
+                    <form action="" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label>عنوان</label>
+                                <input type="text" name="slogan" value="" placeholder="عنوان محصول را بنویسید ...">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="mb-3 fw-700"> توضیحات دوره </label>
+                            <textarea name="description" class="editor" cols="30" rows="10"
+                                      data-et="{{ $product->getMorphClass() }}" data-ei="{{ $product->id }}"
+                                      style="min-height: 650px" placeholder="توضیحات محصول را بنویسید ....">
+                            </textarea>
+                        </div>
+                        <div class="col-xl-6">
+                            <label class="mb-3 fw-700">توضیح کوتاه</label>
+                            <textarea name="short_description" rows="3" placeholder="تایپ کنیپ ..."></textarea>
+                        </div>
+                        <div class="col-xl-6">
+                            <label class="mb-3 fw-700">لینک های دمو
+                                <span class="text-success">هر لینک در یک خط</span>
+                            </label>
+                            <textarea class="ltr" name="demo_video_urls" rows="3" placeholder="type..."></textarea>
+                        </div>
+                        <div class="col-xxl-6">
+                            <div class="input-group">
+                                <label>عنوان سئو</label>
+                                <input type="text" name="seo_title" value="" placeholder="عنوان سئو را وارد کنید...">
+                            </div>
+                        </div>
+                        <div class="col-xxl-6">
+                            <div class="input-group">
+                                <label>توضیح سئو</label>
+                                <input type="text" name="seo_description" value="" placeholder="توضیح سئو را وارد کنید...">
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex flex-column">
+                            <div class="line-separator mt-0 h-fit"></div>
                             <button type="submit" class="btn-success sm me-auto">
                                 <i class="si-diskette"></i>
                                 ذخیره
                             </button>
                         </div>
-                        <div class="row gy-2 gx-4">
-                            <div class="col-12">
-                                <div class="input-group">
-                                    <label>عنوان</label>
-                                    <input type="text" name="slogan" value="">
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <label class="mb-3 fw-700"> توضیحات دوره </label>
-                                <textarea name="description" class="editor">
-                            </textarea>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="textarea">
-                                    <label class="mb-3 fw-700">توضیح کوتاه</label>
-                                    <textarea name="short_description" rows="3"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="textarea">
-                                    <label class="mb-3 fw-700">لینک های دمو
-                                        <span class="subtitle text-success">هر لینک در یک خط</span>
-                                    </label>
-                                    <textarea class="ltr" name="demo_video_urls" rows="3"></textarea>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="input-group">
-                                    <label>عنوان سئو</label>
-                                    <input type="text" name="seo_title" value="">
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="input-group">
-                                    <label>توضیح سئو</label>
-                                    <input type="text" name="seo_description" value="">
-                                </div>
-                            </div>
-                        </div>
                     </form>
                 </div>
-                <div class="content tab-content padding">
-                    <form class="ajax-form" method="post"
+                <div class="content tab-content padding-x">
+                    <form class="ajax-form row align-items-stretch gy-2 gx-4" method="post"
                           action="{{ route('lms.product.set-color.upload', $product->id) }}"
                           data-jsc="ajax-form"
                           enctype="multipart/form-data"
@@ -98,135 +94,131 @@
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-
-                        <div class="row align-items-stretch padding">
-
-                            <div class="col-md-4">
-                                <div class="card padding h-100 bg-secondary-3 gap-2">
-                                    <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
-                                    <div class="px-0">
-                                        <div class="row">
-                                            @if($product->icon_single_color != '')
-                                                <div class="col-12 padding-bottom">
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-lg-6">
-                                                            <img class="w-100" src="{{ $product->icon_single_color }}"
-                                                                 alt="">
-                                                        </div>
+                        <div class="col-xxl-4 col-xl-12 col-md-4">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        @if($product->icon_single_color != '')
+                                            <div class="col-12 padding-bottom">
+                                                <div class="row justify-content-center">
+                                                    <div class="col-lg-6">
+                                                        <img class="w-100" src="{{ $product->icon_single_color }}"
+                                                             alt="">
                                                     </div>
                                                 </div>
-                                                <div class="col">
-                                                    <a class="btn sm w-100" target="_blank"
-                                                       href="{{ $product->icon_single_color }}">دانلود</a>
-                                                </div>
-                                            @else
-                                                <div class="col-12 text-center">
-                                                    <span class="t-subtitle">بارگذاری نشده است</span>
-                                                </div>
-                                            @endif
-                                            <div class="col-lg">
-                                                <label class="btn sm w-100 position-relative">
-                                                    آپلود
-                                                    <input type="file" name="icon_single_color" id="icon_single_color"
-                                                           class="d-none">
-                                                </label>
                                             </div>
+                                            <div class="col">
+                                                <a class="btn sm w-100" target="_blank"
+                                                   href="{{ $product->icon_single_color }}">دانلود</a>
+                                            </div>
+                                        @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
+                                        @endif
+                                        <div class="col-lg">
+                                            <label class="btn sm w-100 position-relative">
+                                                آپلود
+                                                <input type="file" name="icon_single_color" id="icon_single_color"
+                                                       class="d-none">
+                                            </label>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="card padding h-100 bg-secondary-3 gap-2">
-                                    <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
-                                    <div class="px-0">
-                                        <div class="row">
-                                            @if($product->icon_multi_color != '')
-                                                <div class="col-12 padding-bottom">
-                                                    <div class="row justify-content-center">
-                                                        <div class="col-lg-6">
-                                                            <img class="w-100" src="{{ $product->icon_multi_color }}"
-                                                                 alt="">
-                                                        </div>
+                        </div>
+                        <div class="col-xxl-4 col-xl-12 col-md-4">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        @if($product->icon_multi_color != '')
+                                            <div class="col-12 padding-bottom">
+                                                <div class="row justify-content-center">
+                                                    <div class="col-lg-6">
+                                                        <img class="w-100" src="{{ $product->icon_multi_color }}"
+                                                             alt="">
                                                     </div>
                                                 </div>
-                                                <div class="col">
-                                                    <a class="btn sm w-100" target="_blank"
-                                                       href="{{ $product->icon_multi_color }}">دانلود</a>
-                                                </div>
-                                            @else
-                                                <div class="col-12 text-center">
-                                                    <span class="t-subtitle">بارگذاری نشده است</span>
-                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <a class="btn sm w-100" target="_blank"
+                                                   href="{{ $product->icon_multi_color }}">دانلود</a>
+                                            </div>
+                                        @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
+                                        @endif
+                                        <div class="col-lg">
+                                            <label class="btn sm w-100 position-relative">
+                                                آپلود
+                                                <input type="file" name="icon_multi_color" id="icon_multi_color"
+                                                       class="d-none">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-4 col-xl-12 col-md-4">
+                            <div class="card padding h-100 bg-secondary-3 gap-2">
+                                <div class="header justify-content-center mb-auto">رنگ</div>
+                                <div class="px-0">
+                                    <div class="row">
+                                        <div
+                                            class="col-12 text-center padding-x d-flex flex-column align-items-center">
+                                            <i class="si-paint-tool fs-34 mb-4"
+                                               style="color: {{ $product->color }}"></i>
+                                            <span class="t-subtitle">برای تغییر روی بخش رنگی زیر کلیک کنید</span>
+                                            @if($product->color)
+                                                <span>کد رنگ فعلی: {{ $product->color }}</span>
                                             @endif
-                                            <div class="col-lg">
-                                                <label class="btn sm w-100 position-relative">
-                                                    آپلود
-                                                    <input type="file" name="icon_multi_color" id="icon_multi_color"
-                                                           class="d-none">
-                                                </label>
-                                            </div>
+                                        </div>
+                                        <div class="col-12 d-flex">
+                                            <input type="text" class="ltr text-center" name="color"
+                                                   value="{{ $product->color }}">
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="card padding h-100 bg-secondary-3 gap-2">
-                                    <div class="header justify-content-center mb-auto">رنگ</div>
-                                    <div class="px-0">
-                                        <div class="row">
-                                            <div
-                                                class="col-12 text-center padding-x d-flex flex-column align-items-center">
-                                                <i class="si-paint-tool fs-34 mb-4"
-                                                   style="color: {{ $product->color }}"></i>
-                                                <span class="t-subtitle">برای تغییر روی بخش رنگی زیر کلیک کنید</span>
-                                                @if($product->color)
-                                                    <span>کد رنگ فعلی: {{ $product->color }}</span>
-                                                @endif
-                                            </div>
-                                            <div class="col-12 d-flex">
-                                                <input type="text" class="ltr text-center" name="color"
-                                                       value="{{ $product->color }}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 d-flex flex-column">
-                                <div class="line-separator mt-0 h-fit"></div>
-                                <button type="submit" class="btn-success sm me-auto">
-                                    <i class="si-diskette"></i>
-                                    ذخیره
-                                </button>
-                            </div>
+                        </div>
+                        <div class="col-12 d-flex flex-column">
+                            <div class="line-separator mt-0 h-fit"></div>
+                            <button type="submit" class="btn-success sm me-auto">
+                                <i class="si-diskette"></i>
+                                ذخیره
+                            </button>
                         </div>
                     </form>
                 </div>
-                <div class="content tab-content padding">
-                    <h4 class="mt-4">
-                        وضعیت دوره‌:
-                        <span class="text-primary">
-                            {{ $product->status->toPersian() }}
+                <div class="content tab-content padding-x">
+                    <div class="line-separator mt-0 h-fit">
+                        <span>
+                            وضعیت دوره‌:
+                            <span class="text-primary">
+                                {{ $product->status->toPersian() }}
+                            </span>
                         </span>
-                    </h4>
-                    <form action="{{ route('lms.product.delete', $product->id) }}" method="post" class="mt-4"
+                    </div>
+                    <form action="{{ route('lms.product.delete', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
                           data-jsc="ajax-form"
                           data-after-success="refresh">
                         @csrf
                         <input type="hidden" name="delete_code" value="{{ $deleteCode }}">
-                        <div class="row row align-items-center">
-                            <div class="col-6">
-                                <p class="title">برای حذف دوره کد تایید را وارد نمایید.</p>
-                                <span class="t-subtitle">کد: {{ $deleteCode }}</span>
-                            </div>
-                            <div class="col-4 d-flex">
-                                <input class="text-center" type="text" name="delete_code_confirmation"
-                                       placeholder="کد تایید حذف دوره را وارد نمایید">
-                            </div>
-                            <div class="col-2">
-                                <button type="submit" class="btn-danger px-5"><i class="icon si-trash-2-r"></i>حذف
-                                    دوره
-                                </button>
-                            </div>
+                        <div class="col-xxxl-6 d-flex flex-column">
+                            <span class="t-title">برای حذف دوره کد تایید را وارد نمایید.</span>
+                            <small class="t-subtitle text-secondary-60">کد: {{ $deleteCode }}</small>
+                        </div>
+                        <div class="col-xxxl-4 col-8">
+                            <input class="text-center" type="text" name="delete_code_confirmation"
+                                   placeholder="کد تایید حذف دوره را وارد نمایید">
+                        </div>
+                        <div class="col-xxxl-2 col-4">
+                            <button type="submit" class="btn-danger w-100"><i class="icon si-trash-2-r"></i>حذف
+                                دوره
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -238,31 +230,29 @@
                                 <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
                             </h4>
                             <form action="{{ route('lms.product.import-items', $product->id) }}" method="post"
-                                  class="mt-4"
+                                  class="mt-4 row align-items-center"
                                   data-jsc="ajax-form"
                                   data-after-success="refresh">
                                 @csrf
-                                <div class="row align-items-center">
-                                    <div class="col-6">
-                                        <div class="input-group">
-                                            <select name="channel_id" class="select2 w-100"
-                                                    data-placeholder="انتخاب چنل/فولدر" required="required">
-                                                <option></option>
-                                                @foreach($channels as $channel)
-                                                    <option
-                                                        value="{{ $channel['id'] }}">{{ $channel['title'] }}
-                                                        - ({{ $channel['videos_count'] }} ویدیو)
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
+                                <div class="col-6">
+                                    <div class="input-group">
+                                        <select name="channel_id" class="select2 w-100"
+                                                data-placeholder="انتخاب چنل/فولدر" required="required">
+                                            <option></option>
+                                            @foreach($channels as $channel)
+                                                <option
+                                                    value="{{ $channel['id'] }}">{{ $channel['title'] }}
+                                                    - ({{ $channel['videos_count'] }} ویدیو)
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                    <div class="col-3">
-                                        <button type="submit" class="btn-success px-5"><i
-                                                class="icon si-import-3-r"></i>ایمپورت
-                                            جلسات
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <button type="submit" class="btn-success px-5"><i
+                                            class="icon si-import-3-r"></i>ایمپورت
+                                        جلسات
+                                    </button>
                                 </div>
                             </form>
                             <div class="line-separator mt-0"></div>
@@ -299,7 +289,7 @@
                 @endif
             </section>
         </section>
-        <section class="parent radius sm drawer-lg drawer-section">
+        <section class="parent radius sm min-h-fit full--xl">
             <section class="collapse collapsed">
                 <div class="header">
                     <span class="title">بنر (کاور ویدیو)</span>
@@ -325,19 +315,19 @@
                                 </div>
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-xxl-12 col-sm-4">
                                 <label class="btn sm w-100 position-relative">
                                     <i class="si-image-download"></i>
                                     انتخاب تصویر بنر
                                     <input type="file" name="file" id="banner_file" class="d-none">
                                 </label>
                             </div>
-                            <div class="col-6">
+                            <div class="col-xl-6 col-sm-4 col-6">
                                 <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
                                 </button>
                             </div>
 
-                            <div class="col-6">
+                            <div class="col-xl-6 col-sm-4 col-6">
                                 @if(!empty($product->banner_url))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->banner_url }}">دانلود</a>
@@ -384,19 +374,19 @@
                                 </div>
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-xxl-12 col-sm-4">
                                 <label class="btn sm w-100 position-relative">
                                     <i class="si-play-circle"></i>
                                     انتخاب ویدیو
                                     <input type="file" name="file" id="banner_file" class="d-none">
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
+                            <div class="col-xl-6 col-sm-4 col-6">
+                                <button type="submit" class="btn-primary px-5 w-100 sm">آپلود ویدیو
                                 </button>
                             </div>
 
-                            <div class="col-6">
+                            <div class="col-xl-6 col-sm-4 col-6">
                                 @if(!empty($product->intro_video))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->intro_video }}">دانلود</a>
@@ -441,19 +431,19 @@
                                 </div>
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-xxl-12 col-sm-4">
                                 <label class="btn sm w-100 position-relative">
                                     <i class="si-image-download"></i>
                                     انتخاب فایل PDF
                                     <input type="file" name="file" id="catalogue_url" class="d-none">
                                 </label>
                             </div>
-                            <div class="col-6">
+                            <div class="col-xl-6 col-sm-4 col-6">
                                 <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
                                 </button>
                             </div>
 
-                            <div class="col-6">
+                            <div class="col-xl-6 col-sm-4 col-6">
                                 @if(!empty($product->catalogue_url))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->catalogue_url }}">دانلود</a>
