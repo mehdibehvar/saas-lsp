@@ -20,10 +20,11 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
+use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
@@ -31,6 +32,7 @@ use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class EnrollmentController extends Controller
 {
@@ -54,16 +56,24 @@ class EnrollmentController extends Controller
             ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
-        $products = Product::query()->select(['id', 'title'])->get()->map(static function ($item) {
-            return [
-                'id' => $item->id,
-                'name' => $item->title,
-            ];
-        })->values()->toArray();
+        $products = Product::query()
+            ->select(['id', 'title'])
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'name' => $item->title,
+                ];
+            })
+            ->values()
+            ->toArray();
 
         $enrollmentTypes = EnrollmentType::persianList();
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'enrollmentTypes'));
+        return WebResponse::view(
+            'modules.lms.enrollment.list',
+            compact('enrollments', 'products', 'enrollmentTypes')
+        );
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)
@@ -86,7 +96,9 @@ class EnrollmentController extends Controller
 
         $newUser = User::findByEmail($validator->get('email'));
         if ($this->userProductService->getEnrollment($enrollment->entity, $newUser)) {
-            return JsonResponse::forbidden(sprintf('%s قبلا در دوره %s ثبت نام شده است.', $newUser->real_name, $enrollment->entity->title));
+            return JsonResponse::forbidden(
+                sprintf('%s قبلا در دوره %s ثبت نام شده است.', $newUser->real_name, $enrollment->entity->title)
+            );
         }
 
         Enrollment::query()
@@ -97,7 +109,9 @@ class EnrollmentController extends Controller
         // TODO: Invoice
         //        $updatedInvoice = Invoice::where('enrollment_id', $enrollment->id)->update(['user_id' => $newUser->id]);
 
-        return JsonResponse::success(sprintf('به %s انتقال یافت', $newUser->real_name));
+        return JsonResponse::success(
+            sprintf('به %s انتقال یافت', $newUser->real_name)
+        );
     }
 
     public function toggleActive(Request $request, Enrollment $enrollment)
@@ -107,17 +121,38 @@ class EnrollmentController extends Controller
         return JsonResponse::success('ذخیره شد');
     }
 
+    public function addCertificate(Request $request)
+    {
+        $validator = AddCertificationValidator::validateOrFail($request->all());
+
+        $hash = Str::random(10);
+        $product = Product::query()
+            ->find($validator->get('product_id'));
+
+        Certification::query()->create([
+            'user_id' => $validator->get('user_id'),
+            'username' => $validator->get('fullname'),
+            'course_name' => $product->title ?? '',
+            'grade' => 'B',
+            'hash' => $hash,
+            'exported_at' => $validator->get('exported_at'),
+            'description' => '',
+        ]);
+
+        $link = client_url("crt?h={$hash}");
+        //        $user = User::query()
+        //            ->find($validator->get('user_id'));
+
+        return JsonResponse::success(sprintf('آدرس گواهی صادر شده: %s', $link));
+    }
+
     public function emergencyRefund(Request $request, Enrollment $enrollment)
     {
-        try {
-            if (null !== $enrollment->refunded_at) {
-                throw EnrollmentApplicationException::enrollmentIsAlreadyRefunded();
-            }
-
-            $enrollment->refund(Carbon::now())->save();
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+        if (null !== $enrollment->refunded_at) {
+            return JsonResponse::unprocessableEntity('ثبت نام از پیش ثبت انصراف شده است');
         }
+
+        $enrollment->refund(Carbon::now())->save();
 
         return JsonResponse::success('انصراف ثبت شد');
     }
