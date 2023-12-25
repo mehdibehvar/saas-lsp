@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -36,7 +36,8 @@ class EnrollmentController extends Controller
 {
     public function __construct(
         private UserProductService $userProductService
-    ) {
+    )
+    {
     }
 
     public function list(Request $request)
@@ -49,13 +50,13 @@ class EnrollmentController extends Controller
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->where('entity_type', '=', 'lms_products')
-            ->progressPercent((int) $request->get('min_progress'))
+            ->progressPercent((int)$request->get('min_progress'))
             ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = Product::query()->select(['id', 'title'])->get()->map(static function ($item) {
             return [
-                'id'   => $item->id,
+                'id' => $item->id,
                 'name' => $item->title,
             ];
         })->values()->toArray();
@@ -92,8 +93,7 @@ class EnrollmentController extends Controller
             ->where('id', $enrollment->id)
             ->update([
                 'user_id' => $newUser->id,
-            ])
-        ;
+            ]);
         // TODO: Invoice
         //        $updatedInvoice = Invoice::where('enrollment_id', $enrollment->id)->update(['user_id' => $newUser->id]);
 

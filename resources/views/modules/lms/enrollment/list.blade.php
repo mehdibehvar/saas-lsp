@@ -25,8 +25,9 @@
                         <label>حداقل پیشرفت</label>
                     </div>
                 </form>
-                <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
-                </div>
+                <form class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content" id="product_search_form">
+                    <select name="product" id="product_search"></select>
+                </form>
                 <div class="col-xl-5 col-lg-4 ltr d-none d-md-flex">
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
@@ -92,8 +93,7 @@
                     data: function (params) {
                         return {
                             product_search_keyword: params.term,
-                            product_item_search_keyword: params.term,
-                            product_item_type: 1,
+                            without_chapters: true,
                             per_page: 20,
                         };
                     },
@@ -101,16 +101,10 @@
                         let results = data.data.map(item => {
                             if(item.item_type == 'product'){
                                 return {
-                                    id: item.id  + '-' + item.item_type,
+                                    id: item.id,
                                     text: 'دوره: ' + item.title,
                                 };
-                            }else{
-                                return {
-                                    id: item.id  + '-' + item.item_type,
-                                    text: 'سرفصل: ' + item.title,
-                                };
                             }
-
                         });
                         return {
                             results: results,
@@ -182,6 +176,10 @@
                         };
                     }
                 }
+            });
+
+            $("#product_search").on("change", function () {
+                $("#product_search_form").submit();
             });
         });
     </script>

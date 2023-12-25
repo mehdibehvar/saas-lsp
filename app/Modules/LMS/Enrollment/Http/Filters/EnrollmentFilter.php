@@ -50,13 +50,11 @@ class EnrollmentFilter extends EntityFilter
 
     public function product(?string $id = null): self
     {
-        if (empty($id) or $id === null) {
-            return $this;
-        }
-
-        $this->query
-            ->where('entity_type', 'lms_products')
-            ->where('entity_id', $id);
+        $this->query->when($id, function ($query) use ($id) {
+            $query
+                ->where('entity_type', 'lms_products')
+                ->where('entity_id', $id);
+        });
 
         return $this;
     }
