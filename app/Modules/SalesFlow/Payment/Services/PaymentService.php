@@ -15,6 +15,7 @@ use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
@@ -58,7 +59,7 @@ class PaymentService
             event(new PaymentPaid($payment, $user));
             event(new SalesFlowCompleted($payment->cart, $user));
 
-            return (new PaymentTransferObject(
+            return new PaymentTransferObject(
                 'callback',
                 PaymentTransferObject::SUCCESS,
                 'ثبت نام شما انجام شد.',
@@ -66,10 +67,13 @@ class PaymentService
                 'GET',
                 ['status' => PaymentTransferObject::SUCCESS],
                 $payment->source_device
-            ));
+            );
         }
 
-        $callbackUrl = route('payment.callback', ['payment' => $payment->id, 'hash' => $this->makeHash($payment)]);
+        $callbackUrl = route(
+            'payment.callback',
+            ['payment' => $payment->id, 'hash' => $this->makeHash($payment)]
+        );
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
             $payment->save();
@@ -93,12 +97,20 @@ class PaymentService
                 $result->getInputs(),
                 $payment->source_device
             ));
-        } catch (\Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+        } catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
-            $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage() : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
+            $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage() :
+                'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
 
-            $this->updatePayment($payment, PaymentStatus::UNPAID, null, [], PaymentErrorCode::PAY_FAILED, $errorMessage);
+            $this->updatePayment(
+                $payment,
+                PaymentStatus::UNPAID,
+                null,
+                [],
+                PaymentErrorCode::PAY_FAILED,
+                $errorMessage
+            );
 
             return (new PaymentTransferObject(
                 'callback',
@@ -115,8 +127,30 @@ class PaymentService
     public function verify(Payment $payment, string $hash, array $params = []): PaymentTransferObject
     {
         $redirectUrl = $this->getRedirectUrl($payment);
+
+        if ($payment->cart->status->isPaid()) {
+            $status = PaymentTransferObject::SUCCESS;
+
+            return (new PaymentTransferObject(
+                'callback',
+                $status,
+                'پرداخت با موفقیت انجام شد.',
+                $redirectUrl,
+                'GET',
+                ['status' => $status],
+                $payment->source_device
+            ));
+        }
+
         if (! $this->checkHash($payment, $hash)) {
-            $this->updatePayment($payment, PaymentStatus::UNPAID, null, $params, PaymentErrorCode::HASH_FAILED);
+            $this->updatePayment(
+                $payment,
+                PaymentStatus::UNPAID,
+                null,
+                $params,
+                PaymentErrorCode::HASH_FAILED
+            );
+
             return (new PaymentTransferObject(
                 'callback',
                 PaymentTransferObject::FAILED,
@@ -129,8 +163,15 @@ class PaymentService
         }
 
         if ($this->checkConflictPrice($payment)) {
-            $this->updatePayment($payment, PaymentStatus::UNPAID, null, $params, PaymentErrorCode::PRICE_FAILED);
-            return (new PaymentTransferObject(
+            $this->updatePayment(
+                $payment,
+                PaymentStatus::UNPAID,
+                null,
+                $params,
+                PaymentErrorCode::PRICE_FAILED
+            );
+
+            return new PaymentTransferObject(
                 'callback',
                 PaymentTransferObject::FAILED,
                 'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
@@ -138,7 +179,7 @@ class PaymentService
                 'GET',
                 ['status' => PaymentTransferObject::FAILED],
                 $payment->source_device
-            ));
+            );
         }
 
         $gateway = $payment->gateway;
@@ -152,7 +193,12 @@ class PaymentService
                 ->transactionId($payment->transaction_id)
                 ->verify();
 
-            $this->updatePayment($payment, PaymentStatus::PAID, $receipt->getReferenceId(), $params);
+            $this->updatePayment(
+                $payment,
+                PaymentStatus::PAID,
+                $receipt->getReferenceId(),
+                $params
+            );
 
             event(new PaymentPaid($payment, $user));
 
@@ -160,14 +206,21 @@ class PaymentService
             $message = 'پرداخت با موفقیت انجام شد.';
 
             DB::commit();
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             DB::rollBack();
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
             $status = PaymentTransferObject::FAILED;
             $message = $e instanceof InvalidPaymentException ? $e->getMessage() : 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
 
-            $this->updatePayment($payment, PaymentStatus::UNPAID, null, $params, PaymentErrorCode::VERIFY_FAILED, $message);
+            $this->updatePayment(
+                $payment,
+                PaymentStatus::UNPAID,
+                null,
+                $params,
+                PaymentErrorCode::VERIFY_FAILED,
+                $message
+            );
 
             event(new PaymentFailed($payment, $user));
 
