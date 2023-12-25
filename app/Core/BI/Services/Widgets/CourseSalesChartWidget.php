@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Contracts\WidgetFilterable;
@@ -22,63 +37,72 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
     public function structure(): Structure
     {
         $studentSum = $this->data->sum('student');
-        $saleSum = $this->data->sum('sale');
-        $title = "$studentSum دانشجو، ".nice_price($saleSum);
+        $saleSum    = $this->data->sum('sale');
+        $title      = "{$studentSum} دانشجو، " . nice_price($saleSum);
 
         return (new Structure($this))
             ->make('chart', 'chart', 'فروش دوره‌ها')
             ->make('table', 'table', 'جزئیات', false)
-            ->addTitle($title);
+            ->addTitle($title)
+        ;
     }
 
-    public function init()
+    public function init(): void
     {
         $studentCollection = $this->getStudentData();
-        $saleCollection = $this->getSaleData();
+        $saleCollection    = $this->getSaleData();
 
         $this->data = $this->makeLabelData($saleCollection, $studentCollection);
     }
 
     public function chart(): Chart
     {
-        $data = $this->data->filter(fn ($item) => $item['sale'] > 500000);
+        $data = $this->data->filter(static fn ($item) => $item['sale'] > 500000);
 
-        return (new Chart)
+        return (new Chart())
             ->setLabels($data->pluck('title')->toArray())
             ->setDataset('فروش', 'column', $data->pluck('sale')->toArray(), ColorEnum::Success)
             ->setDataset('دانشجو', 'line', $data->pluck('student')->toArray(), ColorEnum::Primary)
             ->withToolbar()
-            ->trimLabel();
+            ->trimLabel()
+        ;
     }
 
     public function table(): Table
     {
-        $saleCompany = $this->getSaleCompanyShare();
+        $saleCompany  = $this->getSaleCompanyShare();
         $saleTeachers = $this->getSaleTeacherShare();
 
         $collection = [];
         foreach ($this->data as $item) {
+            $saleItem = $saleCompany->where('id', $item['id'])->first();
+
             $collect = [
                 $item['title'],
                 $item['student'],
-                nice_price($item['sale'], summary: true),
-                nice_price($saleCompany->where('id', $item['id'])->first()?->l7_share ?? 0, summary: true),
+                summary_nice_price($item['sale']),
+                summary_nice_price($saleItem->l7_share ?? 0),
             ];
 
             $teachers = $saleTeachers->where('id', $item['id']);
             foreach ($teachers as $teacher) {
                 $collect[] = TableActionEnum::Tooltip->tooltipColumn(
                     $teacher['teacher_name'],
-                    nice_price($teacher['teacher_share'], summary: true),
+                    summary_nice_price($teacher['teacher_share']),
                 );
             }
-            for ($i = $teachers->count(); $i < 3; $i++) {
+            for ($i = $teachers->count(); $i < 3; ++$i) {
                 $collect[] = '-';
             }
 
             $collect[] = TableActionEnum::Ajax->ajaxColumn(
                 'si-chart-column',
-                route('dashboard.widget', ['dashboard' => $this->dashboard, 'widget' => $this->widget, 'method' => 'detail', 'id' => $item['id']])
+                route('dashboard.widget', [
+                    'dashboard' => $this->dashboard,
+                    'widget'    => $this->widget,
+                    'method'    => 'detail',
+                    'id'        => $item['id'],
+                ])
             );
 
             $collection[] = $collect;
@@ -93,27 +117,30 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
                 'مدرس اول',
                 'مدرس دوم',
                 'مدرس سوم',
-                'عملیات'
+                'عملیات',
             ])
-            ->setBody($collection);
+            ->setBody($collection)
+        ;
     }
 
     public function detail(): Modal
     {
-        $id = $this->request->get('id');
+        $courseId = $this->request->get('id');
 
         $course = Product::query()
-            ->where('id', $id)
-            ->first(['title']);
+            ->where('id', $courseId)
+            ->first(['title'])
+        ;
 
         $allStudents = Enrollment::query()
-            ->where('entity_id', $id)
-            ->count();
+            ->where('entity_id', $courseId)
+            ->count()
+        ;
 
         $allSales = AccountingDocument::query()
-            ->where('entity_id', $id)
-            ->sum('sum_amount');
-
+            ->where('entity_id', $courseId)
+            ->sum('sum_amount')
+        ;
 
         $result = AccountingDocument::query()
             ->select('entity_id', DB::raw('RANK() OVER (ORDER BY SUM(sum_amount) DESC) AS sales_rank'))
@@ -122,9 +149,11 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->where('created_at', '<', now())
             ->groupBy('entity_id')
             ->orderBy('sales_rank')
-            ->get();
+            ->get()
+        ;
 
-        $rankLast3Month = $result->where('entity_id', $id)->first()?->sales_rank;
+        $document           = $result->where('entity_id', $courseId)->first();
+        $rankLast3Month     = $document ? $document->sales_rank : null;
         $allCountLast3Month = $result->count();
 
         $result = AccountingDocument::query()
@@ -132,49 +161,57 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->whereIn('entity_type', ['lms_products', 'hlms_courses'])
             ->groupBy('entity_id')
             ->orderBy('sales_rank')
-            ->get();
+            ->get()
+        ;
 
-        $rank = $result->where('entity_id', $id)->first()?->sales_rank;
+        $document = $result->where('entity_id', $courseId)->first();
+        $rank     = $document ? $document->sales_rank : null;
         $allCount = $result->count();
 
         $query = Review::query()
-            ->where('product_id', $id);
+            ->where('product_id', $courseId)
+        ;
 
-        $sumRate = $query->sum('rate');
+        $sumRate   = $query->sum('rate');
         $countRate = $query->count();
-        $rate = $countRate > 0 ? round($sumRate / $countRate, 1) : 0;
+        $rate      = $countRate > 0 ? round($sumRate / $countRate, 1) : 0;
 
         return (new Modal())
-            ->setHeaderTitle('آمار فروش دوره '.$course->title)
-            ->setItem('text', 'کل دانشجویان', "$allStudents نفر")
+            ->setHeaderTitle('آمار فروش دوره ' . $course->title)
+            ->setItem('text', 'کل دانشجویان', "{$allStudents} نفر")
             ->setItem('text', 'کل فروش', nice_price($allSales))
-            ->setItem('text', 'رتبه فروش در 3 ماه اخیر', "$rankLast3Month از $allCountLast3Month")
-            ->setItem('text', 'رتبه فروش کلی', "$rank از $allCount")
-            ->setItem('rate', 'رضایت', $rate);
+            ->setItem('text', 'رتبه فروش در 3 ماه اخیر', "{$rankLast3Month} از {$allCountLast3Month}")
+            ->setItem('text', 'رتبه فروش کلی', "{$rank} از {$allCount}")
+            ->setItem('rate', 'رضایت', (string) $rate)
+        ;
     }
 
     public function getStudentData(): Collection
     {
-        return Enrollment::selectRaw("id, entity_type, entity_id, COUNT(entity_id) as value")
+        return Enrollment::query()
+            ->selectRaw('id, entity_type, entity_id, COUNT(entity_id) as value')
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
             ->whereIn('entity_type', ['lms_products', 'hlms_courses'])
             ->with('entity')
             ->groupBy('entity_id')
             ->orderBy('entity_id')
-            ->get();
+            ->get()
+        ;
     }
 
     public function getSaleData(): Collection
     {
-        return AccountingDocument::selectRaw("id, entity_type, entity_id, SUM(sum_amount) as value")
+        return AccountingDocument::query()
+            ->selectRaw('id, entity_type, entity_id, SUM(sum_amount) as value')
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
             ->whereIn('entity_type', ['lms_products', 'hlms_courses'])
             ->with('entity:id,title')
             ->groupBy('entity_id')
             ->orderBy('entity_id')
-            ->get();
+            ->get()
+        ;
     }
 
     public function getSaleCompanyShare(): Collection
@@ -193,18 +230,20 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->where('accounting_documents.created_at', '>=', $this->startDate)
             ->where('accounting_documents.created_at', '<', $this->endDate)
             ->groupBy('accounting_documents.entity_id')
-            ->get();
+            ->get()
+        ;
     }
 
     public function getSaleTeacherShare(): Collection
     {
-        return AccountingDocument::query()->selectRaw('lms_products.id, lms_products.title, 
+        return AccountingDocument::query()->selectRaw('lms_products.id, lms_products.title,
         (CASE WHEN users.real_name IS NOT NULL THEN users.real_name ELSE users.display_name END) AS teacher_name,
     SUM(accounting_records.creditor_amount) AS teacher_share')
-            ->join('accounting_records', function ($join) {
+            ->join('accounting_records', static function ($join): void {
                 $join->on('accounting_documents.id', '=', 'accounting_records.document_id')
                     ->where('accounting_records.entity_type', '=', 'users')
-                    ->where('accounting_records.account_id', '=', 30);
+                    ->where('accounting_records.account_id', '=', 30)
+                ;
             })
             ->join('lms_products', 'lms_products.id', '=', 'accounting_documents.entity_id')
             ->join('users', 'users.id', '=', 'accounting_records.entity_id')
@@ -215,24 +254,30 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->where('accounting_documents.created_at', '>=', $this->startDate)
             ->where('accounting_documents.created_at', '<', $this->endDate)
             ->groupBy(['accounting_documents.entity_id', 'accounting_records.entity_id'])
-            ->get();
+            ->get()
+        ;
     }
 
     public function makeLabelData(Collection $saleCollection, Collection $studentCollection): Collection
     {
         $data = collect();
         foreach ($saleCollection->sortByDesc('value') as $sale) {
-            $saleValue = $sale->value;
+            $saleValue    = $sale->value;
             $studentValue = 0;
-            if (($student = $studentCollection->where('entity_id', $sale->entity_id)->first())) {
+            $student      = $studentCollection
+                ->where('entity_id', $sale->entity_id)
+                ->first()
+            ;
+
+            if (null !== $student) {
                 $studentValue = $student->value;
             }
 
             $data->push([
-                'id' => $sale->entity->id,
-                'title' => $sale->entity->title_short,
+                'id'      => $sale->entity->id,
+                'title'   => $sale->entity->title_short,
                 'student' => $studentValue,
-                'sale' => $saleValue,
+                'sale'    => $saleValue,
             ]);
         }
 
