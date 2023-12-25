@@ -65,5 +65,9 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->moduleNamespace)
             ->group(module_path('CMS', '/Routes/api/v1.php'));
+        Route::prefix('api/client/v3')
+            ->middleware('api')
+            ->namespace($this->moduleNamespace)
+            ->group(module_path('CMS', '/Routes/api/client/v3.php'));
     }
 }

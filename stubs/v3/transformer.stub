@@ -1,0 +1,23 @@
+<?php
+
+namespace $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$SIDE$;
+
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
+$IMPORTS$
+class $MODEL_NAME$Transformer extends BaseTransformer
+{
+    protected array $availableIncludes = $RELATIONS$;
+
+    /** You can un-comment fields that want never present:
+     protected array $hiddenFieldsInTransformMany = $FIELDS$;*/
+
+    /** You can un-comment fields that want never present:
+    protected array $hiddenFieldsInTransformOne = $FIELDS$;*/
+
+    /** You can un-comment fields that want never present:
+    protected array $blackListFields = $FIELDS$;*/
+
+$METHODS$
+}
