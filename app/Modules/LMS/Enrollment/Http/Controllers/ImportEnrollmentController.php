@@ -28,7 +28,7 @@ use Illuminate\Http\Request;
 use League\Csv\Exception;
 use League\Csv\UnavailableStream;
 
-class EnrollmentImportController extends Controller
+class ImportEnrollmentController extends Controller
 {
     public function importFrom()
     {

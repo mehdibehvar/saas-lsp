@@ -16,7 +16,7 @@ declare(strict_types = 1);
  */
 
 use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentController;
-use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentImportController;
+use App\Modules\LMS\Enrollment\Http\Controllers\ImportEnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\FreeEnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\UserEnrollmentController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +45,6 @@ Route::prefix('lms/enrollment')->name('lms.enrollment.')->group(static function 
     Route::post('enroll-chapter-freely', [FreeEnrollmentController::class, 'enrollChapterFreely'])->name('enroll-chapter-freely');
     Route::post('gift', [FreeEnrollmentController::class, 'gift'])->name('gift');
     Route::post('free', [FreeEnrollmentController::class, 'enrollFreely'])->name('free');
-    Route::get('import', [EnrollmentImportController::class, 'importFrom'])->name('import');
-    Route::post('import', [EnrollmentImportController::class, 'import']);
+    Route::get('import', [ImportEnrollmentController::class, 'importFrom'])->name('import');
+    Route::post('import', [ImportEnrollmentController::class, 'import']);
 });
