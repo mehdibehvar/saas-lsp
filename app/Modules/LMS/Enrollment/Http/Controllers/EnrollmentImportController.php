@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
@@ -36,22 +49,27 @@ class EnrollmentImportController extends Controller
         ImportEnrollmentsValidator::validateOrFail([
             'enrollments' => $enrollmentService->getEnrollmentsData(),
         ]);
-        $enrollments = $enrollmentService->getCreationData();
+        $enrollments    = $enrollmentService->getCreationData();
+        $newEnrollments = [];
+        $errors         = [];
         foreach ($enrollments as $enr) {
             try {
                 $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
-                    ->setPayAmount(((int) $enr['price']))
+                    ->setPayAmount((int) $enr['price'])
                     ->setForceFree($enr['isFree'])
                     ->setPaidAt($enr['paidAt'])
-                    ->save();
+                    ->save()
+                ;
             } catch (EnrollmentApplicationException $e) {
                 $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
             }
         }
-        ! isset($errors) ?: throw new ValidateException($errors);
+        if (isset($errors)) {
+            throw new ValidateException($errors);
+        }
 
         return WebResponse::view('modules.lms.enrollment.import-form', [
-            'newEnrollments' => $newEnrollments ?? [],
+            'newEnrollments' => $newEnrollments,
         ]);
     }
 }
