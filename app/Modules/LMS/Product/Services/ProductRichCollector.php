@@ -225,7 +225,7 @@ class ProductRichCollector extends RichCollector
 
         $chapters = ChapterResourceCollection::collection($chapters);
 
-        $this->data['chapters'] = $chapters;
+        $this->data['chapters'] = $chapters->toArray($request);
     }
 
     public function productItemTopics(Request $request, array $data)
