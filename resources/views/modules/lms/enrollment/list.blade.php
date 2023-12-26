@@ -9,31 +9,35 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-1','input_class' => ''])
-                <div class="col-9 d-flex align-items-center d-md-none me-auto ltr">
-                    <button class="btn-circle sm si-filter-2 filter-btn"></button>
-                    <div class="separator flex-shrink-0"></div>
-                    <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
-                       data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
-                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified" data-tooltip="صدور گواهی پایان دوره "></a>
-                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square" data-tooltip="افزودن ثبت نامی جدید"></a>
-                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus" data-tooltip="فعالسازی دوره هدیه"></a>
+                <div class="col-xl-7">
+                    <form class="row sm" action="{{ request()->url() }}" method="get">
+                        <div class="col-xl-4">
+                            <input class="sm" type="text" name="s" placeholder="جستجو کنید..."
+                                   value="{{ request()->get('s')  ?? ''}}">
+                        </div>
+
+                        <div class="col-xl-3 col-md-2 col-6 d-none d-md-flex filter-content">
+                            <input type="text" name="min_progress" class="sm" placeholder="حداقل بیشرفت">
+                        </div>
+                        <div class="col-xl-3 col-md-3 col-6 d-none d-md-flex filter-content">
+                            <select name="product" id="product_search"></select>
+                        </div>
+
+                        <div class="col-xl-2">
+                            <button class="sm si-search-r"></button>
+                        </div>
+                    </form>
                 </div>
-                <form class="col-xl-2 col-md-2 col-6 d-none d-md-flex filter-content">
-                    <div class="input sm">
-                        <input type="text" name="min_progress" value="{{ request()->get('min_progress') }}">
-                        <label>حداقل پیشرفت</label>
-                    </div>
-                </form>
-                <form class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content" id="product_search_form">
-                    <select name="product" id="product_search"></select>
-                </form>
+
                 <div class="col-xl-5 col-lg-4 ltr d-none d-md-flex">
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
-                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified" data-tooltip="صدور گواهی پایان دوره "></a>
-                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square" data-tooltip="افزودن ثبت نامی جدید"></a>
-                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus" data-tooltip="فعالسازی دوره هدیه"></a>
+                    <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"
+                       data-tooltip="صدور گواهی پایان دوره "></a>
+                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square"
+                       data-tooltip="افزودن ثبت نامی جدید"></a>
+                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus"
+                       data-tooltip="فعالسازی دوره هدیه"></a>
                 </div>
             </div>
             <div class="content">
@@ -99,7 +103,7 @@
                     },
                     processResults: function (data) {
                         let results = data.data.map(item => {
-                            if(item.item_type == 'product'){
+                            if (item.item_type == 'product') {
                                 return {
                                     id: item.id,
                                     text: 'دوره: ' + item.title,
@@ -127,14 +131,14 @@
                     },
                     processResults: function (data) {
                         let results = data.data.map(item => {
-                            if(item.item_type == 'product'){
+                            if (item.item_type == 'product') {
                                 return {
-                                    id: item.id  + '-' + item.item_type,
+                                    id: item.id + '-' + item.item_type,
                                     text: 'دوره: ' + item.title,
                                 };
-                            }else{
+                            } else {
                                 return {
-                                    id: item.id  + '-' + item.item_type,
+                                    id: item.id + '-' + item.item_type,
                                     text: 'سرفصل: ' + item.title,
                                 };
                             }
@@ -159,14 +163,14 @@
                     },
                     processResults: function (data) {
                         let results = data.data.map(item => {
-                            if(item.item_type == 'product'){
+                            if (item.item_type == 'product') {
                                 return {
                                     id: item.id + '-' + item.item_type,
                                     text: 'دوره: ' + item.title,
                                 };
-                            }else{
+                            } else {
                                 return {
-                                    id: item.id +  '-' + item.item_type,
+                                    id: item.id + '-' + item.item_type,
                                     text: 'سرفصل: ' + item.title,
                                 };
                             }
@@ -176,10 +180,6 @@
                         };
                     }
                 }
-            });
-
-            $("#product_search").on("change", function () {
-                $("#product_search_form").submit();
             });
         });
     </script>
