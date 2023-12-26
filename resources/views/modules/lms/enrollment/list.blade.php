@@ -13,11 +13,11 @@
                     <form class="row g-1" action="{{ request()->url() }}" method="get">
                         <div class="col-sm-4">
                             <input class="sm" type="text" name="s" placeholder="جستجو کنید..."
-                                   value="{{ request()->get('s')  ?? ''}}">
+                                   value="{{ request()->get('s') }}">
                         </div>
 
                         <div class="col-sm-3 col-5">
-                            <input type="text" name="min_progress" class="sm" placeholder="حداقل بیشرفت">
+                            <input type="text" name="min_progress" class="sm" placeholder="حداقل بیشرفت" value="{{ request()->get('min_progress') }}">
                         </div>
                         <div class="col-sm-3 col-5">
                             <select class="sm w-100" name="product" id="product_search"></select>
