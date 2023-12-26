@@ -6,7 +6,13 @@ use League\Fractal\Resource\Collection;
 
 class ImageTransformer extends BaseTransformer
 {
-    public function transform($model): array|Collection|null
+    protected $data = [
+        'main'   => null,
+        'medium' => null,
+        'small'  => null,
+    ];
+
+    public function transform($model): array | Collection | null
     {
         return is_string($model) ? $this->fromPath($model) : $this->fromModel($model);
     }
@@ -14,32 +20,47 @@ class ImageTransformer extends BaseTransformer
     private function fromPath($model)
     {
         $info = getimagesize($model);
-        return [
-            'main' => [
-                'id' => null,
-                'path' => preg_replace('#^.+://[^/]+#', '', $model),
-                'url' => $model,
-                'width' => $info[0] ?? 0,
+        $this->setMain(
+            [
+                'id'     => null,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $model),
+                'url'    => $model,
+                'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
-            ],
-            'medium' => null,
-            'small' => null,
-        ];
+            ]
+        );
+
+        return $this->data;
     }
 
     private function fromModel($model)
     {
         $info = getimagesize($model->url);
-        return [
-            'main' => [
-                'id' => $model->id,
-                'path' => preg_replace('#^.+://[^/]+#', '', $model->url),
-                'url' => $model->url,
-                'width' => $info[0] ?? 0,
+
+        $this->setMain(
+            [
+                'id'     => $model->id,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $model->url),
+                'url'    => $model->url,
+                'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
-            ],
-            'medium' => null,
-            'small' => null,
-        ];
+            ]
+        );
+
+        return $this->data;
+    }
+
+    protected function setMain(array $data): self
+    {
+        $this->data['main'] = $data;
+        if (!isset($this->data['medium']) || is_null($this->data['medium'])) {
+            $this->data['medium'] = $data;
+        }
+
+        if (!isset($this->data['small']) || is_null($this->data['small'])) {
+            $this->data['small'] = $data;
+        }
+
+        return $this;
     }
 }
