@@ -353,7 +353,7 @@ class Product extends Model
 
     public function getInterviewersAttribute()
     {
-        return User::whereIn('id', $this->interviewer_ids)->get();
+        return User::whereIn('id', $this->interviewer_ids ?? [])->get();
     }
 
     public function getTeacherIdsAttribute(): array

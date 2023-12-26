@@ -1,0 +1,6 @@
+    public function include$RELATION_STUDLY_NAME$($MODEL_STUDLY_NAME$ $$MODEL_CAMEL_NAME$): Collection
+    {
+        $$RELATION_CAMEL_NAME$ = $$MODEL_CAMEL_NAME$->$RELATION_CAMEL_NAME$;
+
+        return $this->collection($$RELATION_CAMEL_NAME$, new $RELATION_STUDLY_MODEL_NAME$Transformer($this->request), '$RELATION_CAMEL_NAME$');
+    }
