@@ -24,7 +24,7 @@ class CookieDomainProvider
         $currentHostUrl = self::getCurrentHostUrl();
         $foreignHostUrl = self::getForeignHostUrl();
 
-        if (self::areConditionsUnsatisfactory($currentHostUrl, $foreignHostUrl)) {
+        if (!self::validateDistinctNonEmpty($currentHostUrl, $foreignHostUrl)) {
             return '';
         }
 
@@ -56,9 +56,9 @@ class CookieDomainProvider
         return '';
     }
 
-    private static function areConditionsUnsatisfactory(?string $currentHostUrl, ?string $foreignHostUrl): bool
+    private static function validateDistinctNonEmpty(?string $currentHostUrl, ?string $foreignHostUrl): bool
     {
-        return empty($currentHostUrl) || empty($foreignHostUrl) || $currentHostUrl === $foreignHostUrl;
+        return !empty($currentHostUrl) && !empty($foreignHostUrl) && $currentHostUrl !== $foreignHostUrl;
     }
 
     private static function getDomainParts(string $currentHostUrl): array

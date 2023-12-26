@@ -19,7 +19,7 @@ namespace App\Core\General\Utilities;
 
 class Faker
 {
-    public static function rialPrice($min = 500000, $max = 15000000): float|int
+    public static function rialPrice(int $min = 500000, int $max = 15000000): float|int
     {
         $totalPrice = floor(random_int($min, $max) / 1000);
 

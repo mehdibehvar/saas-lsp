@@ -17,48 +17,32 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Utilities;
 
+use App\Core\General\DTOs\Byte;
+
 class ByteConverter
 {
-    public const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
-
-    public const PERSIAN_UNITS = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
-
-    public static function toReadable($bytes, $decimals = 2): array
+    public static function toReadable(float|int $bytes, int $decimals = 2): Byte
     {
-        list($value, $unit) = self::calculateSize($bytes, $decimals);
+        list($value, $unit) = self::calculator($bytes, $decimals);
 
-        return [
-            'unit' => self::PERSIAN_UNITS[$unit],
-            'size' => Lang::toPersian($value),
-        ];
+        return new Byte($unit, $value);
     }
 
-    private static function calculateSize($bytes, $decimals): array
+    private static function calculator(float|int $bytes, int $decimals): array
     {
-        $selectedUnit   = 0;
-        $formattedValue = $bytes;
-
-        if ($bytes >= 1024) {
-            list($formattedValue, $selectedUnit) = self::calculateUnit($bytes, $decimals);
+        $selectedUnit = 0;
+        if ($bytes < 1024) {
+            return [$bytes, $selectedUnit];
         }
 
-        return [$formattedValue, $selectedUnit];
-    }
-
-    private static function calculateUnit($bytes, $decimals): array
-    {
-        $kilobytes = $bytes     / 1024;
-        $megabytes = $kilobytes / 1024;
-
-        $selectedUnit = 0;
-        $unitCount    = \count(self::UNITS);
-
+        ++$selectedUnit;
+        $kilobytes = $bytes / 1024;
+        $unitCount = \count(Byte::UNITS);
         for (; $kilobytes >= 1024 && $selectedUnit < $unitCount - 1; ++$selectedUnit) {
             $kilobytes /= 1024;
-            $megabytes /= 1024;
         }
 
-        $formattedValue = 1 === $selectedUnit ? round($kilobytes, $decimals) : round($megabytes, $decimals);
+        $formattedValue = round($kilobytes, $decimals);
 
         return [$formattedValue, $selectedUnit];
     }

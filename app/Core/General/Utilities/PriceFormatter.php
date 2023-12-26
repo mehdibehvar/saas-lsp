@@ -19,7 +19,7 @@ namespace App\Core\General\Utilities;
 
 class PriceFormatter
 {
-    public static function normal(int $amount, string $format = '%.1f %s'): string
+    public static function normal(int|float $amount, string $format = '%.1f %s'): string
     {
         return self::format($amount, $format, [
             1000000000000 => 'هزار میلیارد تومان',
@@ -30,7 +30,7 @@ class PriceFormatter
         ]);
     }
 
-    public static function summary(int $amount, string $format = '%.1f %s'): string
+    public static function summary(int|float $amount, string $format = '%.1f %s'): string
     {
         return self::format($amount, $format, [
             1000000000000 => 'ه.م.ت',
@@ -41,7 +41,7 @@ class PriceFormatter
         ]);
     }
 
-    private static function format(int $amount, string $format, array $formats): string
+    private static function format(int|float $amount, string $format, array $formats): string
     {
         list($digit, $label) = self::getDigitAndLabel($amount, $formats);
 
@@ -52,7 +52,7 @@ class PriceFormatter
         return sprintf($format, $digit, $label);
     }
 
-    private static function getDigitAndLabel(int $amount, array $formats): array
+    private static function getDigitAndLabel(int|float $amount, array $formats): array
     {
         $digit = 0;
         $label = '';

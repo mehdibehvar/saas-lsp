@@ -56,10 +56,10 @@ if (!function_exists('convert_seconds_to_hour')) {
     }
 }
 
-if (!function_exists('convert_byte')) {
-    function convert_byte($bytes, $decimals = 2): array
+if (!function_exists('byte_to_readable')) {
+    function byte_to_readable($bytes, $decimals = 2): string
     {
-        return ByteConverter::toReadable($bytes, $decimals);
+        return ByteConverter::toReadable($bytes, $decimals)->toPersianReadableText();
     }
 }
 

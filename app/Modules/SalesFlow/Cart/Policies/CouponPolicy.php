@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
@@ -26,15 +28,11 @@ class CouponPolicy extends Policy
 
     public function apply(User $user, Coupon $coupon, Cart $cart)
     {
-        if ($user->id != $cart->user_id) {
+        if ($user->id !== $cart->user_id) {
             return AccessResponse::deny('شما نمی توانید برروی این سبد کدتخفیف اعمال کنید.');
         }
 
-//        if ($cart->hasCoupon()) {
-//            return AccessResponse::deny('شما مجاز به استفاده از تنها یک کدتخفیف هستید.');
-//        }
-
-        if (!$coupon->isActive()) {
+        if (! $coupon->isActive()) {
             return AccessResponse::deny('کدتخفیف شما منقضی شده است.');
         }
 
@@ -46,27 +44,27 @@ class CouponPolicy extends Policy
             return AccessResponse::deny('مبلغ سبد شما کمتر از حد مجاز است.');
         }
 
-        if (!$coupon->isApplicableUser($user) || !$this->mustHaveEntities($coupon, $user)) {
+        if (! $coupon->isApplicableUser($user) || ! $this->mustHaveEntities($coupon, $user)) {
             return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
         }
 
-        if (!$this->applicableEntities($coupon, $cart)) {
+        if (! $this->applicableEntities($coupon, $cart)) {
             $text = $cart->items->count() > 1 ? 'محصولات' : 'محصول';
 
-            return AccessResponse::deny("این کدتخفیف برای این $text قابل استفاده نیست.");
+            return AccessResponse::deny("این کدتخفیف برای این {$text} قابل استفاده نیست.");
         }
 
-        if (!is_null($coupon->ownerEntity) && $coupon->ownerEntity instanceof Campaign) {
-            $marketingModuleIsActive = (bool)Platform::query()
+        if ($coupon->ownerEntity !== null && $coupon->ownerEntity instanceof Campaign) {
+            $marketingModuleIsActive = (bool) Platform::query()
                 ->where('type', '=', PlatformType::Module)
                 ->where('slug', '=', 'marketing')
                 ->pluck('is_active')
                 ->first();
-            if (!$marketingModuleIsActive) {
+            if (! $marketingModuleIsActive) {
                 return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
             }
 
-            if (!$coupon->ownerEntity->isActive()) {
+            if (! $coupon->ownerEntity->isActive()) {
                 return AccessResponse::deny('شما نمی توانید از این کدتخفیف استفاده کنید.');
             }
         }
@@ -81,18 +79,18 @@ class CouponPolicy extends Policy
         }
 
         foreach ($coupon->must_have_entities->entities() as $entityType => $ids) {
-            if (!$ids) {
+            if (! $ids) {
                 continue;
             }
 
             $haveEntities = match ($entityType) {
-                (new LmsProduct)->getMorphClass(), (new HLMSCourse)->getMorphClass() => Enrollment::query()
+                (new LmsProduct())->getMorphClass(), (new HLMSCourse())->getMorphClass() => Enrollment::query()
                     ->where('user_id', '=', $user->id)
                     ->where('entity_type', $entityType)
                     ->whereIn('entity_id', $ids)
                     ->where('is_active', '=', true)
                     ->exists(),
-                (new ShopProduct)->getMorphClass() => Order::query()
+                (new ShopProduct())->getMorphClass() => Order::query()
                     ->where('user_id', '=', $user->id)
                     ->where('payment_status', '=', OrderPaymentStatus::Succeeded)
                     ->whereHas('cart', function (Builder $query) use ($entityType, $ids) {
@@ -103,7 +101,7 @@ class CouponPolicy extends Policy
                                     ->whereIn('entity_id', $ids);
                             });
                     })->exists(),
-                (new SurveyItem)->getMorphClass() => Cart::query()
+                (new SurveyItem())->getMorphClass() => Cart::query()
                     ->where('user_id', '=', $user->id)
                     ->where('status', '=', CartStatus::PAID)
                     ->whereHas('items', function (Builder $query) use ($entityType, $ids) {
@@ -112,7 +110,7 @@ class CouponPolicy extends Policy
                     })
             };
 
-            if (!$haveEntities) {
+            if (! $haveEntities) {
                 return false;
             }
         }
@@ -127,11 +125,11 @@ class CouponPolicy extends Policy
         }
 
         foreach ($coupon->applicable_entities->entities() as $entityType => $ids) {
-            if (!$ids) {
+            if (! $ids) {
                 continue;
             }
 
-            if (!$cart->items()
+            if (! $cart->items()
                 ->where('entity_type', '=', $entityType)
                 ->whereIn('entity_id', $ids)
                 ->exists()) {
@@ -144,14 +142,28 @@ class CouponPolicy extends Policy
 
     public function unapply(User $user, Coupon $coupon, Cart $cart)
     {
-        if ($user->id != $cart->user_id) {
+        if ($user->id !== $cart->user_id) {
             return AccessResponse::deny('این سبد خرید متعلق به شما نیست.');
         }
 
-        if (!$cart->hasSpecialCoupon($coupon)) {
+        if (! $this->isCouponAppliedOn($coupon, $cart)) {
             return AccessResponse::deny('این کدتخفیف به سبد شما تعلق ندارد.');
         }
 
         return AccessResponse::allow();
+    }
+
+    private function isCouponAppliedOn(Coupon $coupon, Cart $cart)
+    {
+        if ($cart->coupon_id === $coupon->id) {
+            return true;
+        }
+
+        return $cart->items()
+            ->whereHas(
+                'coupon',
+                fn (Builder $query) => $query->where('id', '=', $coupon->id)
+            )
+            ->exists();
     }
 }

@@ -7,17 +7,17 @@
                 <span class="subtitle">{{ $enrollment->pay_amount_in_persian }} تومان</span>
                 <small class="title">{{ $enrollment->entity->title }}</small>
             </div>
-            <div class="list-col">
+            <div class="list-col {{--sm--}}">
                 <small class="subtitle">seo:google</small>
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
+            {{--@if($enrollment->creator)
+                <div class="list-col sm">
+                    <small class="subtitle">ایجاد کننده</small>
+                    <small class="title">{{ $enrollment->creator->display_name }}</small>
+                </div>
+            @endif--}}
         </div>
-        @if($enrollment->creator)
-            <div class="list-col">
-                <small class="subtitle">ایجاد کننده</small>
-                <small class="title">{{ $enrollment->creator->display_name }}</small>
-            </div>
-        @endif
         <label class="ms-4 d-none d-sm-flex" data-tooltip="فعال/غیرفعال">
             <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}"
                   data-jsc="ajax-form-onChange" method="post">

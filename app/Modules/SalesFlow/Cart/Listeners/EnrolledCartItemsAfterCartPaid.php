@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -41,16 +41,16 @@ class EnrolledCartItemsAfterCartPaid
      */
     public function handle(CartPaid $event): void
     {
-        $user    = $event->user;
-        $cart    = $event->cart;
+        $user = $event->user;
+        $cart = $event->cart;
         $payment = $event->payment;
-        if (!$cart->status->isPaid()) {
-            CartException::cartCannotBePaid();
+        if (! $cart->status->isPaid()) {
+            throw CartException::cartHasAlreadyPaid();
         }
 
         /** @var CartItem $item */
         foreach ($cart->items()->with('cart', 'cart.coupon')->get() as $item) {
-            $entity        = $item->entity;
+            $entity = $item->entity;
             $handlerMethod = $this->getHandlerMethod($item->entity);
             $this->{$handlerMethod}($item, $entity, $user, $payment);
         }
@@ -59,8 +59,8 @@ class EnrolledCartItemsAfterCartPaid
     private function getHandlerMethod($entity)
     {
         return match (\get_class($entity)) {
-            LMSProduct::class  => 'handleLMSProduct',
-            HLMSCourse::class  => 'handleHLMSCourse',
+            LMSProduct::class => 'handleLMSProduct',
+            HLMSCourse::class => 'handleHLMSCourse',
             ShopProduct::class => 'handleShopProduct',
         };
     }
@@ -74,8 +74,7 @@ class EnrolledCartItemsAfterCartPaid
         $enrollmentService
             ->setPayAmount($item->final_price)
             ->setCartId($item->cart_id)
-            ->save()
-        ;
+            ->save();
 
         event(new EnrolledLMSProduct($entity, $user));
     }
@@ -89,8 +88,7 @@ class EnrolledCartItemsAfterCartPaid
         $enrollmentService
             ->setPayAmount($item->final_price)
             ->setCartId($item->cart_id)
-            ->save()
-        ;
+            ->save();
 
         event(new EnrolledHLMSCourse($entity, $user));
     }

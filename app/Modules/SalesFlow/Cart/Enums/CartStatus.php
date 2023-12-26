@@ -1,49 +1,28 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Enums;
 
 enum CartStatus: string
 {
     case DRAFT = 'draft';
     case PENDING = 'pending';
-    case EXPIRED = 'expired';
     case PAID = 'paid';
-    case FAILED = 'failed';
-    case CANCELED = 'canceled';
 
-    public function isDraft()
+    public function isDraft(): bool
     {
-        return $this == self::DRAFT;
+        return $this === self::DRAFT;
     }
 
-    public function isPending()
+    public function isPending(): bool
     {
-        return $this == self::PENDING;
+        return $this === self::PENDING;
     }
 
-    public function isExpired()
+    public function isPaid(): bool
     {
-        return $this == self::EXPIRED;
-    }
-
-    public function isPaid()
-    {
-        return $this == self::PAID;
-    }
-
-    public function isFailed()
-    {
-        return $this == self::FAILED;
-    }
-
-    public function isCanceled()
-    {
-        return $this == self::CANCELED;
-    }
-
-    public function isLocked()
-    {
-        return $this->isCanceled() || $this->isExpired() || $this->isPaid();
+        return $this === self::PAID;
     }
 
     public function toPersian(): string
@@ -51,20 +30,16 @@ enum CartStatus: string
         return match ($this) {
             self::DRAFT => 'سبد',
             self::PENDING => 'در انتظار',
-            self::FAILED => 'پرداخت ناموفق',
             self::PAID => 'پرداخت شده',
-            self::CANCELED => 'لغو شده',
-            self::EXPIRED => 'منقضی شده'
         };
     }
 
     public function toClass(): string
     {
         return match ($this) {
-            self::PENDING, self::DRAFT => 'text-secondary',
-            self::FAILED => 'text-danger',
+            self::DRAFT => 'text-secondary',
+            self::PENDING => 'text-warning',
             self::PAID => 'text-success',
-            self::CANCELED, self::EXPIRED => 'text-warning'
         };
     }
 }

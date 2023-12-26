@@ -1,22 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
-use App\Modules\SalesFlow\Cart\Events\CartFailed;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Cart\Utilities\CartInitiator;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
-use App\Modules\SalesFlow\Payment\Services\PaymentService;
+use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowManager;
+use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Validators\DirectPaymentValidator;
 use Exception;
 use Illuminate\Http\Request;
@@ -33,7 +35,7 @@ class PaymentController
     public function list(Request $request)
     {
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-        $payments = (new PaymentFilter)
+        $payments = (new PaymentFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->paginate($pageSize);
@@ -41,6 +43,7 @@ class PaymentController
         return WebResponse::view('modules.salesflow.payment.list', compact('payments'));
     }
 
+    // TODO: use pay flow manager
     public function directRequest(Request $request)
     {
         $validator = DirectPaymentValidator::fromRequest($request->all());
@@ -59,7 +62,7 @@ class PaymentController
             return redirect()->back()->withErrors($response->message());
         }
 
-        $cart = Cart::init($user, $ip);
+        $cart = CartInitiator::init($user, $ip);
         $cartItem = CartItem::newItem($cart, $entity);
         event(new AddedItemToCart($cart, $cartItem, $user));
         $cart->pending()->save();
@@ -68,9 +71,8 @@ class PaymentController
         /** @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
 
-        if (0 === $payment->amount) {
-            $payment->verified_at = now();
-            $payment->paid()->save();
+        if ($payment->amount === 0) {
+            $payment->verifyPayment()->paid()->save();
 
             event(new PaymentPaid($payment, $user));
             event(new SalesFlowCompleted($payment->cart, $user));
@@ -89,7 +91,7 @@ class PaymentController
             return Payment::via($gateway->driver)
                 ->config($gateway->auth_info->data)
                 ->callbackUrl($callbackUrl)
-                ->purchase((new Invoice)->amount($payment->amount), $callback)
+                ->purchase((new Invoice())->amount($payment->amount), $callback)
                 ->pay()->render();
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
@@ -98,6 +100,7 @@ class PaymentController
         }
     }
 
+    // TODO: use pay flow manager
     public function directResponse(Request $request, PaymentModel $payment)
     {
         $user = UserService::user();
@@ -115,19 +118,17 @@ class PaymentController
 
             $payment->ref_id = $receipt->getReferenceId();
             $payment->authority = $request->get('Authority');
-            $payment->verified_at = now();
-            $payment->paid()->save();
+            $payment->verifyPayment()->paid()->save();
 
             event(new PaymentPaid($payment, $user));
-
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
-            $payment->error_message = $e->getMessage();
+            $payment->addErrorMessage($e->getMessage())
+                ->failed()
+                ->save();
             event(new PaymentFailed($payment, $user));
 
-            $payment->cart->failed()->save();
-            event(new CartFailed($payment->cart, $user));
             $errorMessage = $e instanceof InvalidPaymentException ? $e->getMessage()
                 : 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
 
@@ -137,7 +138,7 @@ class PaymentController
                     'message' => $errorMessage,
                     'entityType' => $entity->getMorphClass(),
                     'entityId' => $entity->id,
-                    'backUrl' => $backUrl
+                    'backUrl' => $backUrl,
                 ]
             );
         }
@@ -150,21 +151,23 @@ class PaymentController
                 'message' => 'پرداخت با موفقیت انجام شد.',
                 'entityType' => $entity->getMorphClass(),
                 'entityId' => $entity->id,
-                'backUrl' => $backUrl
+                'backUrl' => $backUrl,
             ]
         );
     }
 
-    public function redirect(PaymentModel $payment, Request $request, PaymentService $paymentService): View
+    public function redirect(PaymentModel $payment, Request $request): View
     {
-        $data = $paymentService->pay($payment, $request->hash);
+        $data = (new PayFlowManager($payment, new PayHasher()))
+            ->pay($request->get('hash'));
 
         return WebResponse::view('redirect', $data->toArray());
     }
 
-    public function callback(PaymentModel $payment, Request $request, PaymentService $paymentService): View
+    public function callback(PaymentModel $payment, Request $request): View
     {
-        $data = $paymentService->verify($payment, $request->hash, $request->except('hash'));
+        $data = (new PayFlowManager($payment, new PayHasher()))
+            ->verify($request->get('hash'), $request->except('hash'));
 
         return WebResponse::view('redirect', $data->toArray());
     }

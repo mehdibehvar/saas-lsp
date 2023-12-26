@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -16,6 +18,7 @@ use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Cart\Utilities\CartInitiator;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use App\Modules\SalesFlow\Cart\Validators\CartValidator;
 use Illuminate\Http\Request;
@@ -32,7 +35,7 @@ class CartController extends Controller
 
         $cart = (new CartFilter(Cart::query()))
             ->where('user_id', '=', UserService::userId())
-            ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING, CartStatus::FAILED])
+            ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->with($cartValidator->getWith())
             ->firstOrFail();
 
@@ -57,20 +60,20 @@ class CartController extends Controller
         }
         $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
 
-        $cart = Cart::init($user, $request->ip());
+        $cart = CartInitiator::init($user, $request->ip());
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
         if ($request->filled('additive')) {
             Additive::query()->updateOrCreate([
                 'cart_item_id' => $cartItem->id,
             ], [
-                'data' => $request->get('additive')
+                'data' => $request->get('additive'),
             ]);
         }
 
         if ($request->filled('coupon')) {
             try {
                 (new CouponApplier($cart, $request->get('coupon'), UserService::user()))->apply();
-            }catch (CouponApplierException $e) {
+            } catch (CouponApplierException $e) {
                 return JsonResponse::unprocessableEntity($e->getMessage());
             }
         }
@@ -79,7 +82,10 @@ class CartController extends Controller
 
         return JsonResponse::success(
             'آیتم مورد نظر به سبد افزوده شد.',
-            ['cart_id' => $cart->getKey(), 'cart_item' => $cartItem->getKey()]
+            [
+                'cart_id' => $cart->getKey(),
+                'cart_item' => $cartItem->getKey(),
+            ]
         );
     }
 
