@@ -8,28 +8,28 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                <div class="col-xl-7">
-                    <form class="row sm" action="{{ request()->url() }}" method="get">
-                        <div class="col-xl-4">
+            <div class="header row flex-column-reverse flex-md-row">
+                <div class="col-md-8 d-none d-md-inline filter-content">
+                    <form class="row g-1" action="{{ request()->url() }}" method="get">
+                        <div class="col-sm-4">
                             <input class="sm" type="text" name="s" placeholder="جستجو کنید..."
                                    value="{{ request()->get('s')  ?? ''}}">
                         </div>
 
-                        <div class="col-xl-3 col-md-2 col-6 d-none d-md-flex filter-content">
+                        <div class="col-sm-3 col-5">
                             <input type="text" name="min_progress" class="sm" placeholder="حداقل بیشرفت">
                         </div>
-                        <div class="col-xl-3 col-md-3 col-6 d-none d-md-flex filter-content">
-                            <select name="product" id="product_search"></select>
+                        <div class="col-sm-3 col-5">
+                            <select class="sm w-100" name="product" id="product_search"></select>
                         </div>
 
-                        <div class="col-xl-2">
+                        <div class="col-2 d-flex justify-content-md-start justify-content-end">
                             <button class="sm si-search-r"></button>
                         </div>
                     </form>
                 </div>
 
-                <div class="col-xl-5 col-lg-4 ltr d-none d-md-flex">
+                <div class="col-md-4 ltr me-auto d-flex">
                     <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
                     <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"
@@ -38,6 +38,7 @@
                        data-tooltip="افزودن ثبت نامی جدید"></a>
                     <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus"
                        data-tooltip="فعالسازی دوره هدیه"></a>
+                    <button class="btn-circle sm si-filter-2 filter-btn d-inline-flex d-md-none ms-auto"></button>
                 </div>
             </div>
             <div class="content">
@@ -89,7 +90,8 @@
             });
 
             $('#product_search').select2({
-                selectionCssClass: "sm",
+                selectionCssClass: "sm w-100",
+                containerCssClass: "sm w-100",
                 placeholder: 'انتخاب دوره',
                 ajax: {
                     url: '<?= route('lms.product.search') ?>',
