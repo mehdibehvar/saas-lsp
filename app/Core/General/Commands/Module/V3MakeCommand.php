@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use ReflectionMethod;
 use Symfony\Component\Console\Input\InputArgument;
@@ -178,10 +179,13 @@ class V3MakeCommand extends Command
                 } else {
                     $returnTypes = [$method->getReturnType()->getName()];
                 }
-                if (! array_diff($returnTypes, ['int', 'string', 'bool', 'array', 'float', 'self'])) {
+                if (! array_diff($returnTypes, ['int', 'string', 'bool', 'array', 'float', 'self', 'void'])) {
                     continue;
                 }
-                if (is_subclass_of($method->getReturnType()->getName(), Model::class)) {
+                if (is_subclass_of($method->getReturnType()->getName(), Model::class) || $method->getReturnType()->getName() === Model::class) {
+                    continue;
+                }
+                if (is_subclass_of($method->getReturnType()->getName(), Collection::class)) {
                     continue;
                 }
             }
@@ -303,9 +307,8 @@ class V3MakeCommand extends Command
         $methods = '';
         foreach ($this->relations as $relation) {
             $importNamespace = str($relation['model'])->beforeLast('\Entities')->value();
-            $relationName = str($relation['name'])->singular()->studly()->value();
-            $relationModelName = str($relation['model'])->afterLast('\\')->value();
-            $transformerImport = "use {$importNamespace}\Http\Transformers\V3\\{$side}\\{$relationName}Transformer;\n";
+            $relationModelName = str($relation['model'])->afterLast('\\')->singular()->studly()->value();
+            $transformerImport = "use {$importNamespace}\Http\Transformers\V3\\{$side}\\{$relationModelName}Transformer;\n";
             if (! str($imports)->contains($transformerImport)) {
                 $imports .= $transformerImport;
             }
@@ -323,7 +326,7 @@ class V3MakeCommand extends Command
                 str($this->modelName)->studly()->value(),
                 str($this->modelName)->camel()->value(),
                 str($relation['name'])->studly()->value(),
-                str($relationModelName)->singular()->studly()->value(),
+                $relationModelName,
                 str($relation['name'])->camel()->value(),
             ]);
 

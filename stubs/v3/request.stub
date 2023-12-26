@@ -2,13 +2,13 @@
 
 namespace $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class $MODEL_NAME$$ACTION$Request extends FormRequest
+class $MODEL_NAME$$ACTION$Request extends BaseRequest
 {
     public function rules()
     {
         return [];
-        /**return $FIELDS$;*/
+        /*return $FIELDS$;*/
     }
 }
