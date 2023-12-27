@@ -48,6 +48,8 @@ class Formatter extends Command
         'vendor/bin/phpcs --standard=standards/formatter/slevomat_ruleset.xml --extensions=php --tab-width=4 -sp %s',
     ];
 
+    private $retryLog = [];
+
     /**
      * Create a new command instance.
      */
@@ -78,29 +80,31 @@ class Formatter extends Command
             $command = base_path($linter);
 
             $files       = $this->argument('files');
-            $weHaveError = false;
+            $errors = [];
             if (!empty($files)) {
                 if (is_string($files)) {
                     $files = [$files];
                 }
 
                 foreach ($files as $file) {
-                    $result = $this->runFormatter($file, $command);
-                    if (!$result) {
-                        $weHaveError = true;
+                    $error = $this->runFormatter($file, $command);
+                    if (!is_null($error)) {
+                        $errors[] = $error;
                     }
                 }
             } else {
                 foreach ($allDirs as $dir) {
-                    $result = $this->runFormatter($dir, $command);
-                    if (!$result) {
-                        $weHaveError = true;
+                    $error = $this->runFormatter($dir, $command);
+                    if (!is_null($error)) {
+                        $errors[] = $error;
                     }
                 }
             }
 
             // $this->info($process->getOutput());
-            if($weHaveError) {
+            if(!empty($errors)) {
+                $this->warn('We have '.count($errors) .' errors:');
+                $this->error(implode("\n - ", $errors));
                 return 1; // EXIT code 1
             }
             $this->info('--------------------------------------------------------------------------------------------');
@@ -108,7 +112,7 @@ class Formatter extends Command
         }
     }
 
-    private function runFormatter($fileOrDirectory, $command): bool
+    private function runFormatter($fileOrDirectory, $command): ?string
     {
         $this->info(' ------ >>> run on: ' . $fileOrDirectory);
 
@@ -121,15 +125,20 @@ class Formatter extends Command
             if (strpos($command, 'phpcbf') !== false) {
                 $result = explode("\n", trim($process->getOutput()));
                 if ((int) substr(trim($result[8]), -1) === 0) {
-                    return true;
+                    return null;
                 }
             }
 
             // throw new ProcessFailedException($process);
+            if(!isset($this->retryLog[$fileOrDirectory])) {
+                $this->retryLog[$fileOrDirectory] = $fileOrDirectory;
+                return $this->runFormatter($fileOrDirectory, $command);
+            }
             $this->error($process->getOutput());
-            return false;
+
+            return $process->getOutput();
         }
 
-        return true;
+        return null;
     }
 }

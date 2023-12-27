@@ -75,7 +75,7 @@ class CodeCleanAndMetric extends Command
             if (is_file($path)) {
                 $files[] = $path;
             } else {
-                $rii = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path));
+                $rii   = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path));
                 $files = [];
 
                 foreach ($rii as $file) {
@@ -107,8 +107,8 @@ class CodeCleanAndMetric extends Command
 
         foreach ($files as $key => $value) {
             $value = trim(explode('->', $value)[0]);
-            
-            if(!file_exists($value)) {
+
+            if (!file_exists($value)) {
                 unset($files[$key]);
             } else if (Str::is('*.php', $value) === false) {
                 unset($files[$key]);
@@ -125,7 +125,7 @@ class CodeCleanAndMetric extends Command
             }
         }
 
-        if(count($files) == 0) {
+        if (count($files) == 0) {
             $this->error('No files found to check! you can change your command args');
             return;
         }
@@ -136,16 +136,43 @@ class CodeCleanAndMetric extends Command
         // $this->call('install:extensions');
 
         $this->info('run all linters');
-        $this->call('code:run-linters', [
+        $status = $this->call('code:run-linters', [
             'fixAction' => $this->argument('fixAction'),
-            'files' => $files,
+            'files'     => $files,
         ]);
 
+        if ($status !== 0) {
+            $resp = $this->choice(
+                "we have error! do you want continue?",
+                [
+                    'y' => 'yes',
+                    'n' => 'no',
+                ]
+            );
+
+            if ($resp == 'n') {
+                return 1;
+            }
+        }
+
         $this->info('run all formatters');
-        $this->call('code:run-formatters', [
+        $status = $this->call('code:run-formatters', [
             'fixAction' => $this->argument('fixAction'),
-            'files' => $files,
+            'files'     => $files,
         ]);
+        if ($status !== 0) {
+            $resp = $this->choice(
+                "we have error! do you want continue?",
+                [
+                    'y' => 'yes',
+                    'n' => 'no',
+                ]
+            );
+
+            if ($resp == 'n') {
+                return 1;
+            }
+        }
 
         $this->info('run churn checker:');
         $this->call('code:churn-checker', [
