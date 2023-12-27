@@ -17,7 +17,6 @@ use App\Core\Location\Http\Transformers\V3\Admin\AddressTransformer;
 use App\Modules\Calendar\Http\Transformers\V3\Admin\OccasionTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\ResumeTransformer;
 use App\Core\Bank\Http\Transformers\V3\Admin\BankAccountTransformer;
-use App\Modules\Shop\Http\Transformers\V3\Admin\OrderTransformer;
 use App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTransformer;
 use App\Modules\Messenger\Message\Http\Transformers\V3\Admin\MessageTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserSettingTransformer;
@@ -93,115 +92,134 @@ class UserTransformer extends BaseTransformer
 
         return $this->item($faculty, new FacultyTransformer($this->request), 'faculty');
     }
-    public function includeEmployee(User $user): Item
+
+    public function includeEmployee(User $user): Item
     {
         $employee = $user->employee;
 
         return $this->item($employee, new EmployeeTransformer($this->request), 'employee');
     }
-    public function includeProducts(User $user): Collection
+
+    public function includeProducts(User $user): Collection
     {
         $products = $user->products;
 
         return $this->collection($products, new ProductTransformer($this->request), 'products');
     }
-    public function includeAssessments(User $user): Collection
+
+    public function includeAssessments(User $user): Collection
     {
         $assessments = $user->assessments;
 
         return $this->collection($assessments, new AssessmentTransformer($this->request), 'assessments');
     }
-    public function includeEnrollments(User $user): Collection
+
+    public function includeEnrollments(User $user): Collection
     {
         $enrollments = $user->enrollments;
 
         return $this->collection($enrollments, new EnrollmentTransformer($this->request), 'enrollments');
     }
-    public function includeNotes(User $user): Collection
+
+    public function includeNotes(User $user): Collection
     {
         $notes = $user->notes;
 
         return $this->collection($notes, new NoteTransformer($this->request), 'notes');
     }
-    public function includePosts(User $user): Collection
+
+    public function includePosts(User $user): Collection
     {
         $posts = $user->posts;
 
         return $this->collection($posts, new PostTransformer($this->request), 'posts');
     }
-    public function includeAddresses(User $user): Collection
+
+    public function includeAddresses(User $user): Collection
     {
         $addresses = $user->addresses;
 
         return $this->collection($addresses, new AddressTransformer($this->request), 'addresses');
     }
-    public function includeOccasions(User $user): Collection
+
+    public function includeOccasions(User $user): Collection
     {
         $occasions = $user->occasions;
 
         return $this->collection($occasions, new OccasionTransformer($this->request), 'occasions');
     }
-    public function includeResume(User $user): Item
+
+    public function includeResume(User $user): Item
     {
         $resume = $user->resume;
 
         return $this->item($resume, new ResumeTransformer($this->request), 'resume');
     }
-    public function includeBankAccounts(User $user): Collection
+
+    public function includeBankAccounts(User $user): Collection
     {
         $bankAccounts = $user->bankAccounts;
 
         return $this->collection($bankAccounts, new BankAccountTransformer($this->request), 'bankAccounts');
     }
-    public function includeShopOrders(User $user): Collection
-    {
-        $shopOrders = $user->shopOrders;
 
-        return $this->collection($shopOrders, new OrderTransformer($this->request), 'shopOrders');
-    }
-    public function includeConversations(User $user): Collection
+//    public function includeShopOrders(User $user): Collection
+//    {
+//        $shopOrders = $user->shopOrders;
+//
+//        return $this->collection($shopOrders, new OrderTransformer($this->request), 'shopOrders');
+//    }
+
+    public function includeConversations(User $user): Collection
     {
         $conversations = $user->conversations;
 
         return $this->collection($conversations, new ConversationTransformer($this->request), 'conversations');
     }
-    public function includeMessages(User $user): Collection
+
+    public function includeMessages(User $user): Collection
     {
         $messages = $user->messages;
 
         return $this->collection($messages, new MessageTransformer($this->request), 'messages');
     }
-    public function includeUserSettings(User $user): Collection
+
+    public function includeUserSettings(User $user): Collection
     {
         $userSettings = $user->userSettings;
 
         return $this->collection($userSettings, new UserSettingTransformer($this->request), 'userSettings');
     }
-    public function includeReplies(User $user): Collection
+
+    public function includeReplies(User $user): Collection
     {
         $replies = $user->replies;
 
         return $this->collection($replies, new ReplyTransformer($this->request), 'replies');
     }
-    public function includeNotifications(User $user): Collection
+
+    public function includeNotifications(User $user): Collection
     {
         $notifications = $user->notifications;
 
         return $this->collection($notifications, new LaravelNotificationTransformer($this->request), 'notifications');
     }
-    public function includeAttachments(User $user): Collection
+
+    public function includeAttachments(User $user): Collection
     {
         $attachments = $user->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
-    public function includeTasksToFollow(User $user): Collection
+
+    public function includeTasksToFollow(User $user): Collection
     {
         $tasksToFollow = $user->tasksToFollow;
 
         return $this->collection($tasksToFollow, new TaskTransformer($this->request), 'tasksToFollow');
     }
-    public function includeTasks(User $user): Collection
+
+    public function includeTasks(User $user): Collection
     {
         $tasks = $user->tasks;
 
