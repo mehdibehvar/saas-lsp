@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Core\User\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class UserStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [];
+        /*return [
+		'id' => 'required',
+		'slug' => 'required',
+		'is_blocked' => 'required',
+		'funnel_status' => 'required',
+		'wallet_balance' => 'required',
+		'payment_count' => 'required',
+		'payment_sum' => 'required',
+		'payment_avg' => 'required',
+	];*/
+    }
+}

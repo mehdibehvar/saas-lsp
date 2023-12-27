@@ -30,6 +30,7 @@ use App\Modules\Support\Entities\Reply;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -332,12 +333,12 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasOne(Employee::class);
     }
 
-    public function products()
+    public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'creator_id');
     }
 
-    public function assessments()
+    public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);
     }
@@ -347,7 +348,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
 
-    public function notes()
+    public function notes(): HasMany
     {
         return $this->hasMany(Note::class, 'user_id');
     }
@@ -372,17 +373,17 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasOne(Resume::class)->orderByDesc('id');
     }
 
-    public function bankAccounts()
+    public function bankAccounts(): HasMany
     {
         return $this->hasMany(BankAccount::class);
     }
 
-    public function shopOrders()
+    public function shopOrders(): HasMany
     {
         return $this->hasMany(ShopOrder::class, 'user_id');
     }
 
-    public function conversations()
+    public function conversations(): BelongsToMany
     {
         return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
             ->withPivot([
@@ -397,7 +398,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             ->withTimestamps();
     }
 
-    public function messages()
+    public function messages(): HasMany
     {
         return $this->hasMany(Message::class);
     }

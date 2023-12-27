@@ -2,13 +2,17 @@
 
 namespace App\Modules\Messenger\Conversation\Entities;
 
+use App\Core\User\Entities\User;
 use App\Modules\Messenger\Conversation\Database\factories\ConversationFactory;
 use App\Modules\Messenger\Conversation\Enums\ConversationUserStatus;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
-use App\Modules\User\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Conversation extends Model
@@ -28,7 +32,7 @@ class Conversation extends Model
         return ConversationFactory::new();
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'messenger_conversations_users')
             ->withPivot([
@@ -42,22 +46,22 @@ class Conversation extends Model
             ->withTimestamps();
     }
 
-    public function activeUsers()
+    public function activeUsers(): BelongsToMany
     {
         return $this->users()->whereStatus(ConversationUserStatus::Active->value);
     }
 
-    public function creator()
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
     }
 
-    public function messages()
+    public function messages(): HasMany
     {
         return $this->hasMany(Message::class)->latest();
     }
 
-    public function lastMessage()
+    public function lastMessage(): HasOne
     {
         return $this->hasOne(Message::class)->latest();
     }

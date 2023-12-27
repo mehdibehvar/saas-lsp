@@ -5,6 +5,7 @@ namespace App\Modules\Marketing\PromotionPosition\Entities;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 class PromotionPosition extends Model
@@ -15,7 +16,7 @@ class PromotionPosition extends Model
 
     protected $guarded = [];
 
-    public function banners()
+    public function banners(): HasMany
     {
         return $this->hasMany(BannerContent::class);
     }

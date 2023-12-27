@@ -39,7 +39,7 @@ class EntitiesMap extends Model
             return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, function () {
                 return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();
             });
-        } catch (Exception|QueryException $e) {
+        } catch (\Exception|QueryException $e) {
             return [];
         }
     }
