@@ -128,7 +128,7 @@ class Post extends Model implements ReactableInterface
         return $this->categories()->wherePivot('is_main', '=', true);
     }
 
-    public function mainCategory()
+    public function mainCategory(): MorphToMany
     {
         return $this->mainCategories()->limit(1);
     }

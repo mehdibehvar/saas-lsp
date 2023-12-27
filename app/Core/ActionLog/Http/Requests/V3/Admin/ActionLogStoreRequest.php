@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Core\ActionLog\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class ActionLogStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [];
+        /*return [
+		'id' => 'required',
+		'user_id' => 'required',
+		'entity_type' => 'required',
+		'entity_id' => 'required',
+		'action' => 'required',
+	];*/
+    }
+}

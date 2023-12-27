@@ -3,6 +3,8 @@
 namespace App\Modules\Messenger\React\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Reaction extends Model
 {
@@ -34,7 +36,7 @@ class Reaction extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
-    public function reactable()
+    public function reactable(): MorphTo
     {
         return $this->morphTo();
     }
@@ -44,7 +46,7 @@ class Reaction extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function reactBy()
+    public function reactBy(): BelongsTo
     {
         $userModel = config('auth.providers.users.model');
 

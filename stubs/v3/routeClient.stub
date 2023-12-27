@@ -1,0 +1,6 @@
+$IMPORTS$
+Route::prefix('$MODEL_KEBAB_NAME$')->name('$MODEL_KEBAB_NAME$.')->group(function () {
+    Route::get('/', [$MODEL_STUDLY_NAME$Controller::class, 'index'])->name('index');
+    Route::get('/{id}', [$MODEL_STUDLY_NAME$Controller::class, 'show'])->name('show');
+    Route::patch('/{id}', [$MODEL_STUDLY_NAME$Controller::class, 'signal'])->name('signal')->middleware('auth:api');
+});

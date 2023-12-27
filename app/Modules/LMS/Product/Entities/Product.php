@@ -118,7 +118,7 @@ class Product extends Model
         return ProductFactory::new();
     }
 
-    public static function getOnSaleProducts($type = 'all')
+    public static function getOnSaleProducts($type = 'all'): Collection
     {
         return Product::query()
             ->where('is_on_sale', '=', true)
@@ -128,7 +128,7 @@ class Product extends Model
             ->get();
     }
 
-    public static function getOnSaleProductAndChapters()
+    public static function getOnSaleProductAndChapters(): Collection
     {
         $products = self::getOnSaleProducts();
         foreach ($products as $product) {
@@ -138,7 +138,7 @@ class Product extends Model
         return $products;
     }
 
-    public static function getUpcomingWebinar($hours = 48)
+    public static function getUpcomingWebinar($hours = 48): ?Model
     {
         return Product::query()
             ->where('type', '=', ProductType::OnlineWebinar)
@@ -148,7 +148,7 @@ class Product extends Model
             ->first();
     }
 
-    public static function getForSelect(?string $searchKey = null)
+    public static function getForSelect(?string $searchKey = null): array
     {
         return self::query()
             ->when($searchKey, function (Builder $query) use ($searchKey) {
@@ -185,7 +185,7 @@ class Product extends Model
         return Faculty::with(['user.resume'])->whereIn('user_id', $faculties)->get()->toArray();
     }
 
-    public function remove()
+    public function remove(): void
     {
         if ($this->enrollments->count() > 0) {
             ProductApplicationException::couldNotDeleteProductBecauseOfActiveShare();
@@ -213,7 +213,7 @@ class Product extends Model
         return $this->demo_items > 0;
     }
 
-    public function lastItemOrderPosition()
+    public function lastItemOrderPosition(): int
     {
         $lastItemByOrderPosition = $this->items()->orderBy('order', 'desc')->first();
         return $lastItemByOrderPosition ? $lastItemByOrderPosition->order : 0;
@@ -287,7 +287,7 @@ class Product extends Model
         $this->save();
     }
 
-    public function removeMentor(int $mentorId)
+    public function removeMentor(int $mentorId): void
     {
         $faculty = $this->faculty ?? [];
 
@@ -301,7 +301,7 @@ class Product extends Model
         $this->save();
     }
 
-    public function itemsCount(string $itemType)
+    public function itemsCount(string $itemType): int
     {
         // TODO: cache results
         $product_item_types = $this->items->groupBy(function ($item, $key) {
@@ -312,7 +312,7 @@ class Product extends Model
         return array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
     }
 
-    public function firstItem($type = null)
+    public function firstItem($type = null): ?Model
     {
         if (is_null($type))
             $type = ProductItemType::Video;
@@ -320,14 +320,14 @@ class Product extends Model
     }
 
     /*Accessors*/
-    public function getPersonasDetailAttribute()
+    public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
 
         return Persona::query()->findMany($personaIds)->toArray();
     }
 
-    public function getTotalAttachmentsDurationsAttribute($value)
+    public function getTotalAttachmentsDurationsAttribute($value): int
     {
         return $this->meta['attachment_duration_sum'] ?? 0;
     }
@@ -652,7 +652,7 @@ class Product extends Model
         return $this->morphMany(Enrollment::class, 'entity');
     }
 
-    public function comments()
+    public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
     }
