@@ -5,18 +5,23 @@ declare(strict_types=1);
 namespace App\Core\General\Commands\Module;
 
 use Illuminate\Console\Command;
+use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use ReflectionMethod;
-use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputOption;
 
 class V3MakeCommand extends Command
 {
-    protected $name = 'make:v3';
+    protected $signature = 'make:v3
+    {model : The name of the model class.}
+    {--f|force : Generate force if already exist.}
+    {--cl|client : Generate files for client.}
+    {--ad|admin : Generate files for admin.}
+    {--rep|repository : Generate repository.}
+    {--con|controller : Generate controller.}
+    {--tra|transformer : Generate transformer.}';
 
     protected $description = 'Generate new base restful for the specified module.';
 
@@ -69,25 +74,6 @@ class V3MakeCommand extends Command
         $files = ! empty($files) ? $files : ['controller', 'repository', 'transformer'];
 
         return $this->handleFiles($sides, $files);
-    }
-
-    protected function getArguments()
-    {
-        return [
-            ['model', InputArgument::REQUIRED, 'The name of the model class.'],
-        ];
-    }
-
-    protected function getOptions()
-    {
-        return [
-            ['force', null, InputOption::VALUE_NONE, 'Generate force if already exist.'],
-            ['client', null, InputOption::VALUE_NONE, 'Generate files for client.'],
-            ['admin', null, InputOption::VALUE_NONE, 'Generate files for admin.'],
-            ['repository', null, InputOption::VALUE_NONE, 'Generate repository.'],
-            ['controller', null, InputOption::VALUE_NONE, 'Generate controller.'],
-            ['transformer', null, InputOption::VALUE_NONE, 'Generate transformer.'],
-        ];
     }
 
     private function extractData(string $model): void
@@ -146,9 +132,9 @@ class V3MakeCommand extends Command
         };
     }
 
-    private function makeFile(string $path, string $class)
+    private function makeFile(string $path, string $content, bool $append = false)
     {
-        if ($this->files->exists($path) && ! $this->option('force')) {
+        if ($this->files->exists($path) && ! $this->option('force') && ! $append) {
             return;
         }
 
@@ -157,7 +143,7 @@ class V3MakeCommand extends Command
             $this->files->makeDirectory($pathDirectory, 0777, true, true);
         }
 
-        $this->files->put($path, $class);
+        $this->files->put($path, $content);
     }
 
     private function relationships(Model $modelClass): array
@@ -168,26 +154,12 @@ class V3MakeCommand extends Command
             if (
                 $method->class !== get_class($modelClass) ||
                 ! empty($method->getParameters()) ||
-                $method->getName() === __FUNCTION__
+                $method->getName() === __FUNCTION__ ||
+                ! $method->getReturnType() ||
+                $method->getReturnType() instanceof \ReflectionUnionType ||
+                ! is_subclass_of($method->getReturnType()->getName(), Relation::class)
             ) {
                 continue;
-            }
-
-            if ($method->getReturnType()) {
-                if ($method->getReturnType() instanceof \ReflectionUnionType) {
-                    $returnTypes = array_map(fn ($item) => $item->getName(), $method->getReturnType()->getTypes());
-                } else {
-                    $returnTypes = [$method->getReturnType()->getName()];
-                }
-                if (! array_diff($returnTypes, ['int', 'string', 'bool', 'array', 'float', 'self', 'void'])) {
-                    continue;
-                }
-                if (is_subclass_of($method->getReturnType()->getName(), Model::class) || $method->getReturnType()->getName() === Model::class) {
-                    continue;
-                }
-                if (is_subclass_of($method->getReturnType()->getName(), Collection::class)) {
-                    continue;
-                }
             }
 
             try {
@@ -269,6 +241,8 @@ class V3MakeCommand extends Command
 
     private function generateController(string $stub, string $side): string
     {
+        $this->generateRoutes($side);
+
         foreach (['Store', 'Update'] as $action) {
             $requestStub = $this->getStub('request');
 
@@ -286,6 +260,53 @@ class V3MakeCommand extends Command
             str($this->modelName)->studly()->value(),
             $side,
         ]);
+    }
+
+    private function generateRoutes(string $side)
+    {
+        $studlySide = str($side)->studly()->value();
+        $modelStudlyName = str($this->modelName)->studly()->value();
+        $controllerNamespace = "use $this->baseModuleNamespace\Http\Controllers\API\V3\\{$studlySide}\\{$modelStudlyName}Controller;\n";
+
+        $routeImport = "use Illuminate\Support\Facades\Route;\n";
+
+        $stub = $this->getStub('route'.$studlySide);
+
+        $search = ['$IMPORTS$', '$MODEL_STUDLY_NAME$', '$MODEL_KEBAB_NAME$'];
+
+        $path = $this->baseModulePath.'/Routes/api/'.$side.'/v3.php';
+
+        try {
+            $class = $this->files->get($path);
+            $importedController = str($class)->before($routeImport)->value();
+            $class = str($class)->replace($importedController, '')->value();
+
+            if (! str($importedController)->contains($controllerNamespace)) {
+                $importedController .= $controllerNamespace;
+            }
+            if (! str($class)->contains($controllerNamespace)) {
+                $class = str($class)->prepend($importedController)->value();
+            }
+
+            $appendClass = $this->replaceStubVars($stub, $search, [
+                '',
+                $modelStudlyName,
+                str($this->modelName)->kebab()->value(),
+            ]);
+
+            if (! str($class)->contains($appendClass)) {
+                $class .= $appendClass;
+            }
+
+        } catch (FileNotFoundException $exception) {
+            $class = $this->replaceStubVars($stub, $search, [
+                "<?php"."\n\n".$controllerNamespace.$routeImport,
+                $modelStudlyName,
+                str($this->modelName)->kebab()->value(),
+            ]);
+        }
+
+        $this->makeFile($path, $class, true);
     }
 
     private function generateRepository(string $stub, string $side): string
@@ -314,9 +335,9 @@ class V3MakeCommand extends Command
             }
 
             $type = str($relation['type'])->studly()->value();
-            $stubFile = $this->getStub("transformerInclude{$type}");
+            $includeStub = $this->getStub("transformerInclude{$type}");
 
-            $includeMethod = $this->replaceStubVars($stubFile, [
+            $includeMethod = $this->replaceStubVars($includeStub, [
                 '$MODEL_STUDLY_NAME$',
                 '$MODEL_CAMEL_NAME$',
                 '$RELATION_STUDLY_NAME$',
