@@ -5,8 +5,6 @@ namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer;
-use App\Core\Quiz\Http\Requests\V3\Client\AnswersheetStoreRequest;
-use App\Core\Quiz\Http\Requests\V3\Client\AnswersheetUpdateRequest;
 
 class AnswersheetController extends BaseClientAPIController
 {

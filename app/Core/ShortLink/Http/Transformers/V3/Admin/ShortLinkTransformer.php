@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Http\Transformers\V3\Admin\ShortLinkTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 
 class ShortLinkTransformer extends BaseTransformer
@@ -49,7 +48,8 @@ class ShortLinkTransformer extends BaseTransformer
 
         return $this->item($entity, new ShortLinkTransformer($this->request), 'entity');
     }
-    public function includeCreator(ShortLink $shortLink): Item
+
+    public function includeCreator(ShortLink $shortLink): Item
     {
         $creator = $shortLink->creator;
 

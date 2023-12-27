@@ -324,7 +324,7 @@ class V3MakeCommand extends Command
     {
         $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$', '$RELATIONS$', '$IMPORTS$', '$METHODS$', '$FIELDS$', '$SIDE$'];
 
-        $baseTransformerNamespace = "{$this->baseModuleNamespace}\Http\Transformers\V3\{$side}";
+        $baseTransformerNamespace = "{$this->baseModuleNamespace}\Http\Transformers\V3\\{$side}";
         $imports = "use {$this->baseModuleNamespace}\Entities\\{$this->modelName};\n";
         $methods = '';
         foreach ($this->relations as $relation) {

@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Messenger\Report\Entities\Report;
-use App\Modules\Messenger\Report\Http\Transformers\V3\Admin\ReportTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 
 class ReportTransformer extends BaseTransformer
@@ -46,7 +45,8 @@ class ReportTransformer extends BaseTransformer
 
         return $this->item($reportable, new ReportTransformer($this->request), 'reportable');
     }
-    public function includeReportBy(Report $report): Item
+
+    public function includeReportBy(Report $report): Item
     {
         $reportBy = $report->reportBy;
 

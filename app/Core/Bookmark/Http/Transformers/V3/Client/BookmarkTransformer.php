@@ -7,7 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Bookmark\Entities\Bookmark;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\Bookmark\Http\Transformers\V3\Client\BookmarkTransformer;
 
 class BookmarkTransformer extends BaseTransformer
 {
@@ -49,7 +48,8 @@ class BookmarkTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeEntity(Bookmark $bookmark): Item
+
+    public function includeEntity(Bookmark $bookmark): Item
     {
         $entity = $bookmark->entity;
 

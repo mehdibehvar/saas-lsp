@@ -7,8 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Organization\Entities\Organization;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Modules\Organization\Http\Transformers\V3\Client\OrganizationTransformer;
-use App\Modules\Organization\Http\Transformers\V3\Client\OrganizationResourceTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class OrganizationTransformer extends BaseTransformer
@@ -66,25 +64,29 @@ class OrganizationTransformer extends BaseTransformer
 
         return $this->item($owner, new UserTransformer($this->request), 'owner');
     }
-    public function includeParent(Organization $organization): Item
+
+    public function includeParent(Organization $organization): Item
     {
         $parent = $organization->parent;
 
         return $this->item($parent, new OrganizationTransformer($this->request), 'parent');
     }
-    public function includeResources(Organization $organization): Collection
+
+    public function includeResources(Organization $organization): Collection
     {
         $resources = $organization->resources;
 
         return $this->collection($resources, new OrganizationResourceTransformer($this->request), 'resources');
     }
-    public function includeUsers(Organization $organization): Collection
+
+    public function includeUsers(Organization $organization): Collection
     {
         $users = $organization->users;
 
         return $this->collection($users, new UserTransformer($this->request), 'users');
     }
-    public function includeAttachments(Organization $organization): Collection
+
+    public function includeAttachments(Organization $organization): Collection
     {
         $attachments = $organization->attachments;
 

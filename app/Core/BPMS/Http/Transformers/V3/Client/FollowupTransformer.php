@@ -7,8 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowStateTransformer;
 
 class FollowupTransformer extends BaseTransformer
 {
@@ -47,25 +45,29 @@ class FollowupTransformer extends BaseTransformer
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeReferTo(Followup $followup): Item
+
+    public function includeReferTo(Followup $followup): Item
     {
         $referTo = $followup->referTo;
 
         return $this->item($referTo, new UserTransformer($this->request), 'referTo');
     }
-    public function includeTask(Followup $followup): Item
+
+    public function includeTask(Followup $followup): Item
     {
         $task = $followup->task;
 
         return $this->item($task, new TaskTransformer($this->request), 'task');
     }
-    public function includeCurrentState(Followup $followup): Item
+
+    public function includeCurrentState(Followup $followup): Item
     {
         $currentState = $followup->currentState;
 
         return $this->item($currentState, new WorkflowStateTransformer($this->request), 'currentState');
     }
-    public function includeNextState(Followup $followup): Item
+
+    public function includeNextState(Followup $followup): Item
     {
         $nextState = $followup->nextState;
 
