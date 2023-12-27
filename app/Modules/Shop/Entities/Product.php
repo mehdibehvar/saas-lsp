@@ -27,6 +27,11 @@ class Product extends Model
         return $query->where('status', ProductStatus::OnSale->value);
     }
 
+    public function getMainImageAttribute()
+    {
+        return $this->images()->where('is_main', true)->first();
+    }
+
     public function galleryImages()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
@@ -35,11 +40,6 @@ class Product extends Model
     public function images()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function getMainImageAttribute()
-    {
-        return $this->images()->where('is_main', true)->first();
     }
 
     public function otherImages()

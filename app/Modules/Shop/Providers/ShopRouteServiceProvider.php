@@ -65,5 +65,15 @@ class ShopRouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->moduleNamespace)
             ->group(module_path('Shop', '/Routes/api/v1.php'));
+
+        Route::prefix('api/client/v3/shop/')
+            ->middleware('api')
+            ->name('cms.')
+            ->group(module_path('Shop', '/Routes/api/client/v3.php'));
+
+        Route::prefix('api/admin/v3/shop/')
+            ->middleware('api')
+            ->name('cms.')
+            ->group(module_path('Shop', '/Routes/api/admin/v3.php'));
     }
 }

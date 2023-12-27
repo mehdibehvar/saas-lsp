@@ -22,38 +22,42 @@ use League\Fractal\TransformerAbstract;
 class BaseTransformer extends TransformerAbstract
 {
     private Manager $manager;
-    protected array $excludes         = [];
-    protected array $fieldSets        = [];
-    protected array $blackListFields  = [];
+    protected array $excludes = [];
+    protected array $fieldSets = [];
+    protected array $blackListFields = [];
     protected array $additionalFields = [];
     private array $defaultTransformer = [
-        'created_at'   => DateTimeTransformer::class,
-        'updated_at'   => DateTimeTransformer::class,
-        'deleted_at'   => DateTimeTransformer::class,
+        'created_at' => DateTimeTransformer::class,
+        'updated_at' => DateTimeTransformer::class,
+        'deleted_at' => DateTimeTransformer::class,
         'completed_at' => DateTimeTransformer::class,
-        'visited_at'   => DateTimeTransformer::class,
-        'thumbnail'    => ImageTransformer::class,
-        'profile'      => ImageTransformer::class,
-        'avatar'       => ImageTransformer::class,
-        'img'          => ImageTransformer::class,
-        'image'        => ImageTransformer::class,
-        'banner'       => ImageTransformer::class,
-        'description'  => LongTextTransformer::class,
-        'body'         => LongTextTransformer::class,
-        'article'      => LongTextTransformer::class,
-        'content'      => LongTextTransformer::class,
+        'visited_at' => DateTimeTransformer::class,
+        'thumbnail' => ImageTransformer::class,
+        'profile' => ImageTransformer::class,
+        'avatar' => ImageTransformer::class,
+        'img' => ImageTransformer::class,
+        'image' => ImageTransformer::class,
+        'banner' => ImageTransformer::class,
+        'description' => LongTextTransformer::class,
+        'long_description' => LongTextTransformer::class,
+        'body' => LongTextTransformer::class,
+        'article' => LongTextTransformer::class,
+        'content' => LongTextTransformer::class,
+        'amount' => PriceTransformer::class,
+        'price' => PriceTransformer::class,
+        'price_percent' => PriceTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [
-        Date::class                       => DateTimeTransformer::class,
-        'date'                            => DateTimeTransformer::class,
-        DateTime::class                   => DateTimeTransformer::class,
-        'datetime'                        => DateTimeTransformer::class,
-        Carbon::class                     => DateTimeTransformer::class,
-        'carbon'                          => DateTimeTransformer::class,
+        Date::class => DateTimeTransformer::class,
+        'date' => DateTimeTransformer::class,
+        DateTime::class => DateTimeTransformer::class,
+        'datetime' => DateTimeTransformer::class,
+        Carbon::class => DateTimeTransformer::class,
+        'carbon' => DateTimeTransformer::class,
         \Illuminate\Support\Carbon::class => DateTimeTransformer::class,
-        Attachment::class                 => ImageTransformer::class,
-        'core_attachments'                => ImageTransformer::class,
+        Attachment::class => ImageTransformer::class,
+        'core_attachments' => ImageTransformer::class,
     ];
 
     protected array $fieldsTransformer = [];
@@ -76,7 +80,7 @@ class BaseTransformer extends TransformerAbstract
         'article',
         'content',
     ];
-    protected array $hiddenFieldsInTransformOne  = [];
+    protected array $hiddenFieldsInTransformOne = [];
 
     public function __construct(protected Request $request)
     {
@@ -88,7 +92,7 @@ class BaseTransformer extends TransformerAbstract
         $this->manager->parseIncludes($request->get('includes', $this->defaultIncludes));
 
         if ($request->filled('field_sets')) {
-            $this->hiddenFieldsInTransformOne  = [];
+            $this->hiddenFieldsInTransformOne = [];
             $this->hiddenFieldsInTransformMany = [];
             $this->manager->parseFieldsets(json_decode($request->get('field_sets'), true));
         } else if (!empty($this->fieldSets)) {
@@ -101,7 +105,7 @@ class BaseTransformer extends TransformerAbstract
      *
      * @return array
      */
-    public function transform($model): array | Collection | null
+    public function transform($model): array|Collection|null
     {
         $data = $model;
         if ($model instanceof Model) {

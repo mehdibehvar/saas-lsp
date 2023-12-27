@@ -21,8 +21,10 @@ class OrderController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
         $ordersFilter = (new OrderFilter());
         $ordersFilter->byPaymentStatus($request);
+        $ordersFilter->where('user_id', '=', auth()->id());
+
         $orders = $apiDTO->filterInstance($ordersFilter);
-        $orders->orderBy('id', $request->get('order_by','desc'));
+        $orders->orderBy('id', $request->get('order_by', 'desc'));
 
         return JsonResponse::success('', OrderResource::collection($orders->get()));
     }
@@ -35,6 +37,7 @@ class OrderController extends Controller
         $order = $orderFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
+            ->where('user_id', '=', auth()->id())
             ->orWhere('id', $id)
             ->first();
 
@@ -64,7 +67,6 @@ class OrderController extends Controller
 
         return JsonResponse::success('سفارش با موفقیت ذخیره شد.');
     }
-
 
 
 }

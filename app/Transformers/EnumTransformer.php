@@ -18,8 +18,8 @@ class EnumTransformer extends BaseTransformer
         return [
             'name' => $enum->name,
             'value' => $enum->value,
-            'to_persian' => $enum->toPersian() ?? null,
-            'cases'=> $this->casesWithName($enum),
+            'to_persian' => method_exists($enum, 'toPersian') ? $enum->toPersian() : null,
+            'cases' => $this->casesWithName($enum),
         ];
     }
 

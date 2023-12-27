@@ -7,7 +7,7 @@ use App\Modules\Shop\Http\Controllers\API\ProductController;
 
 Route::prefix('shop/product')->group(function () {
     Route::get('list', [ProductController::class, 'list']);
-    Route::get('filter',[ProductController::class, 'filter']);
+    Route::get('filter', [ProductController::class, 'filter']);
     Route::get('{id}', [ProductController::class, 'find']);
 });
 
