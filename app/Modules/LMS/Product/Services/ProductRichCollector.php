@@ -355,7 +355,7 @@ class ProductRichCollector extends RichCollector
     {
         $onSaleProducts = Product::query()
             ->selectRaw('type, COUNT(type) as count')
-            ->whereIn('type', ProductType::casesWithName())
+            ->whereIn('type', ProductType::cases())
             ->where('is_on_sale', true)
             ->groupBy('type')
             ->get()
