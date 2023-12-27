@@ -264,17 +264,17 @@ class V3MakeCommand extends Command
 
     private function generateRoutes(string $side)
     {
-        $studlySide = str($side)->studly()->value();
         $modelStudlyName = str($this->modelName)->studly()->value();
-        $controllerNamespace = "use $this->baseModuleNamespace\Http\Controllers\API\V3\\{$studlySide}\\{$modelStudlyName}Controller;\n";
+        $controllerNamespace = "use $this->baseModuleNamespace\Http\Controllers\API\V3\\{$side}\\{$modelStudlyName}Controller;\n";
 
         $routeImport = "use Illuminate\Support\Facades\Route;\n";
 
-        $stub = $this->getStub('route'.$studlySide);
+        $stub = $this->getStub('route'.$side);
 
         $search = ['$IMPORTS$', '$MODEL_STUDLY_NAME$', '$MODEL_KEBAB_NAME$'];
 
-        $path = $this->baseModulePath.'/Routes/api/'.$side.'/v3.php';
+        $lowerSide = str($side)->lower()->value();
+        $path = $this->baseModulePath.'/Routes/api/'.$lowerSide.'/v3.php';
 
         try {
             $class = $this->files->get($path);
@@ -324,13 +324,15 @@ class V3MakeCommand extends Command
     {
         $search = ['$BASE_MODULE_NAMESPACE$', '$MODEL_NAME$', '$RELATIONS$', '$IMPORTS$', '$METHODS$', '$FIELDS$', '$SIDE$'];
 
+        $baseTransformerNamespace = "{$this->baseModuleNamespace}\Http\Transformers\V3\{$side}";
         $imports = "use {$this->baseModuleNamespace}\Entities\\{$this->modelName};\n";
         $methods = '';
         foreach ($this->relations as $relation) {
             $importNamespace = str($relation['model'])->beforeLast('\Entities')->value();
+            $baseImportTransformer = "{$importNamespace}\Http\Transformers\V3\\{$side}";
             $relationModelName = str($relation['model'])->afterLast('\\')->singular()->studly()->value();
-            $transformerImport = "use {$importNamespace}\Http\Transformers\V3\\{$side}\\{$relationModelName}Transformer;\n";
-            if (! str($imports)->contains($transformerImport)) {
+            $transformerImport = "use $baseImportTransformer\\{$relationModelName}Transformer;\n";
+            if (! str($imports)->contains($transformerImport) && ! str($transformerImport)->contains($baseTransformerNamespace)) {
                 $imports .= $transformerImport;
             }
 

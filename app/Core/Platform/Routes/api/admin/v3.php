@@ -1,0 +1,34 @@
+<?php
+
+use App\Core\Platform\Http\Controllers\API\V3\Admin\SettingController;
+use App\Core\Platform\Http\Controllers\API\V3\Admin\ThemeController;
+use App\Core\Platform\Http\Controllers\API\V3\Admin\PlatformController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('setting')->name('setting.')->middleware('auth:api')->group(function () {
+    Route::get('/', [SettingController::class, 'index'])->name('index');
+    Route::get('/{id}', [SettingController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{filed}', [SettingController::class, 'keyValList'])->name('keyValList');
+    Route::patch('/{id}', [SettingController::class, 'signal'])->name('signal');
+    Route::post('/', [SettingController::class, 'store'])->name('store');
+    Route::put('/{id}', [SettingController::class, 'update'])->name('update');
+    Route::delete('/{id}', [SettingController::class, 'delete'])->name('delete');
+});
+Route::prefix('theme')->name('theme.')->middleware('auth:api')->group(function () {
+    Route::get('/', [ThemeController::class, 'index'])->name('index');
+    Route::get('/{id}', [ThemeController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{filed}', [ThemeController::class, 'keyValList'])->name('keyValList');
+    Route::patch('/{id}', [ThemeController::class, 'signal'])->name('signal');
+    Route::post('/', [ThemeController::class, 'store'])->name('store');
+    Route::put('/{id}', [ThemeController::class, 'update'])->name('update');
+    Route::delete('/{id}', [ThemeController::class, 'delete'])->name('delete');
+});
+Route::prefix('platform')->name('platform.')->middleware('auth:api')->group(function () {
+    Route::get('/', [PlatformController::class, 'index'])->name('index');
+    Route::get('/{id}', [PlatformController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{filed}', [PlatformController::class, 'keyValList'])->name('keyValList');
+    Route::patch('/{id}', [PlatformController::class, 'signal'])->name('signal');
+    Route::post('/', [PlatformController::class, 'store'])->name('store');
+    Route::put('/{id}', [PlatformController::class, 'update'])->name('update');
+    Route::delete('/{id}', [PlatformController::class, 'delete'])->name('delete');
+});

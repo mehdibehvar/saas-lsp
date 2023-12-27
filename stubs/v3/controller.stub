@@ -7,7 +7,6 @@ use $BASE_MODULE_NAMESPACE$\Repositories\$MODEL_NAME$Repository;
 use $BASE_MODULE_NAMESPACE$\Http\Transformers\V3\$SIDE$\$MODEL_NAME$Transformer;
 use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$\$MODEL_NAME$StoreRequest;
 use $BASE_MODULE_NAMESPACE$\Http\Requests\V3\$SIDE$\$MODEL_NAME$UpdateRequest;
-use Illuminate\Foundation\Http\FormRequest;
 
 class $MODEL_NAME$Controller extends Base$SIDE$APIController
 {

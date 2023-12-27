@@ -7,6 +7,9 @@ use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Candidate extends Model
 {
@@ -16,7 +19,7 @@ class Candidate extends Model
         'custom_voices' => 'array',
     ];
 
-    public function entity()
+    public function entity(): MorphTo
     {
         return $this->morphTo();
     }
@@ -26,22 +29,22 @@ class Candidate extends Model
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
-    public function surveys()
+    public function surveys(): BelongsToMany
     {
         return $this->belongsToMany(Survey::class, 'survey_candidate', 'candidate_id', 'survey_id');
     }
 
-    public function shopProducts()
+    public function shopProducts(): MorphMany
     {
         return $this->morphMany(ShopProduct::class, 'entity');
     }
 
-    public function lmsProducts()
+    public function lmsProducts(): MorphMany
     {
         return $this->morphMany(LmsProduct::class, 'entity');
     }
 
-    public function hlmsCourses()
+    public function hlmsCourses(): MorphMany
     {
         return $this->morphMany(HlmsProduct::class, 'entity');
     }
