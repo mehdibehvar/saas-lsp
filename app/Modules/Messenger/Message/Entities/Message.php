@@ -7,6 +7,8 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Report\Contracts\ReportableInterface;
 use App\Modules\Messenger\Report\Traits\Reportable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
 use Qirolab\Laravel\Reactions\Traits\Reactable;
 
@@ -29,37 +31,37 @@ class Message extends Model implements ReactableInterface, ReportableInterface
         return [];
     }
 
-    public function parent()
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(__CLASS__, 'parent_id');
     }
 
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(__CLASS__, 'parent_id');
     }
 
-    public function question()
+    public function question(): BelongsTo
     {
         return $this->belongsTo(__CLASS__, 'question_id');
     }
 
-    public function comments()
+    public function comments(): HasMany
     {
         return $this->hasMany(__CLASS__, 'question_id');
     }
 
-    public function forwarded()
+    public function forwarded(): BelongsTo
     {
         return $this->belongsTo(__CLASS__, 'forwarded_id');
     }
 
-    public function sender()
+    public function sender(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function conversation()
+    public function conversation(): BelongsTo
     {
         return $this->belongsTo(Conversation::class);
     }

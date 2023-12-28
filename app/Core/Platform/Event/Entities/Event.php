@@ -45,7 +45,7 @@ class Event extends Model
                     ->pluck('event')
                     ->toArray();
             });
-        } catch (Exception|QueryException $e) {
+        } catch (\Exception|QueryException $e) {
             self::$events = [];
         }
 

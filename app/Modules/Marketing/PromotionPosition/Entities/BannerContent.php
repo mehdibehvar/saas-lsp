@@ -7,6 +7,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BannerContent extends Model
 {
@@ -47,20 +48,18 @@ class BannerContent extends Model
         return sprintf("%s %s", $day, $month);
     }
 
-    public function position()
+    public function position(): BelongsTo
     {
         return $this->belongsTo(PromotionPosition::class, 'promotion_position_id');
     }
 
-    public function desktopImage()
+    public function desktopImage(): BelongsTo
     {
         return $this->belongsTo(Attachment::class, 'desktop_image_id');
     }
 
-    public function mobileImage()
+    public function mobileImage(): BelongsTo
     {
         return $this->belongsTo(Attachment::class, 'mobile_image_id');
     }
-
-
 }
