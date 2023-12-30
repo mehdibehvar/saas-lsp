@@ -13,9 +13,10 @@ trait EnumCasesWithName
 
         foreach ($cases as $case) {
             $casesWithName[$case->value] = [
-                'en' => Str::snake($case->name),
-                'fa' => $case->toPersian(),
                 'id' => $case->value,
+                'name_en' => Str::snake($case->name),
+                'name_fa' => $case->toPersian(),
+                'order' => $case->value,
             ];
         }
 
