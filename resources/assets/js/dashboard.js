@@ -5,3 +5,4 @@ import './app/dashboard/toggle-filterClass.js';
 import './app/dashboard/openClose-dropdown.js';
 import './app/dashboard/card-table';
 import './app/dashboard/copy-toast';
+import './app/dashboard/slplayer';
