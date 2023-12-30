@@ -497,7 +497,7 @@
             }
             &.theme {
                 &:before{
-                    background: linear-gradient(0deg, rgba(208,227,251,1) 0%, rgba(208,227,251,0) 50%);
+                    background: transparent;
                 }
                 &:after {
                     position: absolute;
