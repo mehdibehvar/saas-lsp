@@ -64,8 +64,8 @@ class CouponController
             UserService::userId(),
             $validator->get('label'),
             CouponType::from($validator->get('type')),
-            $validator->get('value'),
-            $validator->get('capacity'),
+            (int)$validator->get('value'),
+            (int)$validator->get('capacity'),
             $availableCount
         );
         $data
@@ -73,8 +73,8 @@ class CouponController
             ->setApplicableUsers($validator->get('applicable_users'))
             ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice($validator->get('min_cart_price'))
-            ->setLimitPerUser($validator->get('limit_per_user'))
+            ->setMinCartPrice((int)$validator->get('min_cart_price'))
+            ->setLimitPerUser((int)$validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
             ->setOwnerId($validator->get('owner_id'))
