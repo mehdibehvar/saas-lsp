@@ -25,7 +25,6 @@
             @include('Component::progress-circle', ['class'=>'d-none d-sm-flex','percent' => ($coupon->available_count_percent)])
             <div class="d-block fs-14 fa-number">{!! $coupon->type->isAmount() ? number_format($coupon->value).' <span class="fs-13 subtitle d-inline-block">تومان</span>' : $coupon->value.'٪' !!}</div>
         </div>
-        {{--        <div class="list-col md">test</div>--}}
         <div class="list-col xs d-inline-block fs-13 fw-600 {{ $coupon->isActive() ? 'text-success' : 'text-danger' }}">{{ $coupon->isActive() ? 'فعال' : 'غیرفعال' }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
