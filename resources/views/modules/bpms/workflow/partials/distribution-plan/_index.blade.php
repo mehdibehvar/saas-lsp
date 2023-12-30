@@ -12,7 +12,7 @@
                         <select name="distribution_plan[algorithm_1]" class="">
                             <option value="">غیرفعال</option>
                             @foreach($dispatchers as $dispatcher)
-                                <option {{ isset($distributionPlan['algorithm_1']) && $distributionPlan['algorithm_1'] == $dispatcher->value ? 'selected' : '' }}
+                                <option {{ $dispatcher->isSelectedFor($distributionPlan, 'algorithm_1') ? 'selected' : '' }}
                                     value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
                             @endforeach
                         </select>
@@ -25,7 +25,7 @@
                         <select name="distribution_plan[algorithm_2]" class="">
                             <option value="">غیرفعال</option>
                             @foreach($dispatchers as $dispatcher)
-                                <option {{ $dispatcher->isDefault() || isset($distributionPlan['algorithm_2']) && $distributionPlan['algorithm_2'] == $dispatcher->value ? 'selected' : '' }}
+                                <option {{ $dispatcher->isSelectedFor($distributionPlan, 'algorithm_2') ? 'selected' : '' }}
                                         value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
                             @endforeach
                         </select>

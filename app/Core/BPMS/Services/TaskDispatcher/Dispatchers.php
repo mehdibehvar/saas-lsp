@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\TaskDispatcher;
 
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\LastFollowerInTheLastMonth;
@@ -10,32 +25,38 @@ use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\Random;
 enum Dispatchers: string
 {
     case LastFollowerInTheLastMonth = 'last_follower_in_the_last_month';
-    case LastFollowerInTheLastWeek = 'last_follower_in_the_last_week';
-    case MostIdleEmployee = 'most_idle_employee';
-    case Random = 'random';
+    case LastFollowerInTheLastWeek  = 'last_follower_in_the_last_week';
+    case MostIdleEmployee           = 'most_idle_employee';
+    case Random                     = 'random';
 
-    public function isDefault()
+    public function isDefault(): bool
     {
-        return $this == self::MostIdleEmployee;
+        return self::MostIdleEmployee === $this;
     }
 
-    public function toPersian()
+    public function isSelectedFor(array $distributionPlan, string $planName): bool
+    {
+        return (!isset($distributionPlan[$planName]) && $this->isDefault())
+            || isset($distributionPlan[$planName]) && $distributionPlan[$planName] === $this->value;
+    }
+
+    public function toPersian(): string
     {
         return match ($this) {
             self::LastFollowerInTheLastMonth => 'آخرین فرد پیگیری کننده در یک ماه اخیر',
-            self::LastFollowerInTheLastWeek => 'آخرین فرد پیگیری کننده در یک هفته اخیر',
-            self::MostIdleEmployee => 'خلوت ترین فرد',
-            self::Random => 'توزیع رندم',
+            self::LastFollowerInTheLastWeek  => 'آخرین فرد پیگیری کننده در یک هفته اخیر',
+            self::MostIdleEmployee           => 'خلوت ترین فرد',
+            self::Random                     => 'توزیع رندم',
         };
     }
 
-    public function getClass()
+    public function getClass(): string
     {
         return match ($this) {
             self::LastFollowerInTheLastMonth => LastFollowerInTheLastMonth::class,
-            self::LastFollowerInTheLastWeek => LastFollowerInTheLastWeek::class,
-            self::MostIdleEmployee => MostIdleEmployee::class,
-            self::Random => Random::class,
+            self::LastFollowerInTheLastWeek  => LastFollowerInTheLastWeek::class,
+            self::MostIdleEmployee           => MostIdleEmployee::class,
+            self::Random                     => Random::class,
         };
     }
 }
