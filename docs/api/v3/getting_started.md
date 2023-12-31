@@ -3,14 +3,6 @@
 API version `V3` is based on a different approach compared to `V1`, new concepts have been designed for better management of web services.  
 In this document, we have tried to introduce you to these concepts more easily and teach you how to develop them.
 
----
-
-### Command for make controller, repository, transformer for specific model
-
-> php artisan make:v3 "App\Modules\Shop\Entities\Order"
-
----
-
 In this version, two concepts called `Transformers` and `Repositories` are used. To understand more about what each of these parts is supposed to do, you can use the following pages.
 
 *   [**Transformers**](transformers.md)
@@ -28,12 +20,10 @@ GitHub link:
 [https://github.com/thephpleague/fractal](https://github.com/thephpleague/fractal)  
 Website link:  
 [http://fractal.thephpleague.com/](http://fractal.thephpleague.com/)
-
-
 ---
+### Repositories
 
-### APIBaseController
+The Repositories layer in Laravel encapsulates database operations, providing a clean API for data access. It abstracts the underlying Eloquent ORM, promoting code organization and maintenance. Repositories enhance modularity by separating database logic from the application's core, facilitating unit testing and flexibility in data storage implementations. The `andersao/l5-repository` package extends Laravel's repository pattern, offering convenient tools for CRUD operations and query customization. Implementing repositories helps achieve a standardized and consistent approach to data manipulation in Laravel applications.
 
-All api controller must extend this `APIBaseController` class. Conventional crud methods are implemented in this class.
-
-One of these methods is the `keyValList` method, which is used for select2 plugin js.
+GitHub link:  
+[https://github.com/andersao/l5-repository](https://github.com/andersao/l5-repository)  
