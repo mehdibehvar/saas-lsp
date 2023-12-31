@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
@@ -65,50 +80,60 @@ class Kernel extends ConsoleKernel
 
     /**
      * Define the application's command schedule.
-     *
-     * @param Schedule $schedule
-     * @return void
      */
-    protected function schedule(Schedule $schedule)
+    protected function schedule(Schedule $schedule): void
     {
         // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
 
         $schedule
-            ->call(fn() => CreateShortLinkForEntities::dispatch())
+            ->call(static fn () => CreateShortLinkForEntities::dispatch())
             ->everyTwoMinutes()
             ->name('create-short-link-for-entities')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => CloseOldTopics::dispatch())
+        $schedule->call(static fn () => CloseOldTopics::dispatch())
             ->daily()
             ->name('CloseOldTopics')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => Artisan::call('task:register-payment-info'))
+        $schedule->call(static fn () => Artisan::call('task:register-payment-info'))
             ->daily()
             ->name('RegisterTaskPaymentInfo')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => Artisan::call('task:dispatch-abandoned'))
+        $schedule->call(static fn () => Artisan::call('task:dispatch-abandoned'))
             ->daily()
-            ->name('DispatchAbandonedTasks')
-            ->withoutOverlapping();
+            ->name('AbandonedTasksDispatcher')
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => Artisan::call('task:fetch-user-id'))
+        $schedule->call(static fn () => Artisan::call('task:dispatch-backlogs'))
+            ->daily()
+            ->name('BacklogTasksDispatcher')
+            ->withoutOverlapping()
+        ;
+
+        $schedule->call(static fn () => Artisan::call('task:fetch-user-id'))
             ->daily()
             ->name('FetchTaskUserId')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => Artisan::call('payment:register-document'))
+        $schedule->call(static fn () => Artisan::call('payment:register-document'))
             ->daily()
             ->name('RegisterDocumentForPayments')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
-        $schedule->call(fn() => Artisan::call('topics:set-community'))
+        $schedule->call(static fn () => Artisan::call('topics:set-community'))
             ->days(2)
             ->name('set community id for topics')
-            ->withoutOverlapping();
+            ->withoutOverlapping()
+        ;
 
         $this->runDefaultQueue($schedule);
         $this->runPrepareNotificationQueue($schedule);
@@ -117,10 +142,8 @@ class Kernel extends ConsoleKernel
 
     /**
      * Register the commands for the application.
-     *
-     * @return void
      */
-    protected function commands()
+    protected function commands(): void
     {
         $this->load(__DIR__ . '/Commands');
 
@@ -144,32 +167,31 @@ class Kernel extends ConsoleKernel
 
     private function runQueue(Schedule $schedule, string $queue): void
     {
-        $schedule->call(fn() => $this->queueHandler($queue))
-            ->name("monitor_queue_listener_$queue")
-            ->everyMinute();
+        $schedule->call(fn () => $this->queueHandler($queue))
+            ->name("monitor_queue_listener_{$queue}")
+            ->everyMinute()
+        ;
     }
 
     private function queueHandler(string $queue): void
     {
         $cacheFile = base_path('queue.pid');
-        $basePath = base_path();
+        $basePath  = base_path();
 
-        $needToBeRunAgain = false;
+        $needToBeRunAgain = true;
         if (file_exists($cacheFile)) {
             $cacheContent = json_decode(file_get_contents($cacheFile), true);
             if (is_numeric($cacheContent) || isset($cacheContent[$queue])) {
-                $processId = is_numeric($cacheContent) ? $cacheContent : $cacheContent[$queue];
-                $needToBeRunAgain = empty(exec("ps -p $processId --no-heading | awk '{print $1}'"));
-            }else {
-                $needToBeRunAgain = true;
+                $processId        = is_numeric($cacheContent) ? $cacheContent : $cacheContent[$queue];
+                $needToBeRunAgain = empty(exec("ps -p {$processId} --no-heading | awk '{print $1}'"));
             }
         }
 
-        $cacheContent = isset($cacheContent) && is_array($cacheContent) ? $cacheContent : [];
-        if ($needToBeRunAgain || !file_exists($cacheFile)) {
-            $processId = exec(
-                "/usr/bin/php -c $basePath/php.ini $basePath/artisan queue:listen --queue=$queue --tries=3 > /dev/null & echo $!"
-            );
+        $cacheContent = isset($cacheContent) && \is_array($cacheContent) ? $cacheContent : [];
+        if ($needToBeRunAgain) {
+            $command = "/usr/bin/php -c {$basePath}/php.ini {$basePath}/artisan queue:listen";
+            $command .= "--queue={$queue} --tries=3 > /dev/null & echo $!";
+            $processId            = exec($command);
             $cacheContent[$queue] = $processId;
             file_put_contents($cacheFile, json_encode($cacheContent));
         }

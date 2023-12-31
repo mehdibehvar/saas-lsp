@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
-class DispatchAbandonedTasks extends Command
+class AbandonedTasksDispatcher extends Command
 {
     protected $signature = 'task:dispatch-abandoned';
 

@@ -1,18 +1,34 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Providers;
 
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
-use App\Core\BPMS\Commands\DispatchAbandonedTasks;
+use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
+use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
+use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
-use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -35,7 +51,7 @@ use Illuminate\Support\ServiceProvider;
 
 class CoreServiceProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
         $this->registerConfigs();
         $this->registerChannels();
@@ -49,15 +65,15 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(BIServiceProvider::class);
         $this->app->register(LanguageServiceProvider::class);
 
-        $this->app->singleton('setting', function () {
+        $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
         });
 
-        $this->app->singleton(UserSlugService::class, function () {
+        $this->app->singleton(UserSlugService::class, static function () {
             return new UserSlugService();
         });
 
-        $this->app->singleton(UserRichCollector::class, function () {
+        $this->app->singleton(UserRichCollector::class, static function () {
             return new UserRichCollector();
         });
 
@@ -66,30 +82,31 @@ class CoreServiceProvider extends ServiceProvider
         });
     }
 
-    public function boot()
+    public function boot(): void
     {
         $this->enforceMorphMap();
-        $this->LoadMigrations();
+        $this->loadMigrations();
         $this->registerTranslations();
         $this->commands([
             FetchEvents::class,
             FetchEntitiesMap::class,
             UpdateEntityTypeColumns::class,
             RegisterTaskPaymentInfoCommand::class,
-            DispatchAbandonedTasks::class,
+            AbandonedTasksDispatcher::class,
+            BacklogTasksDispatcher::class,
             FetchTaskUserId::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
         ]);
         Blade::components([
-            'current-theme' => CurrentTheme::class,
-            'theme-changer' => ThemeChanger::class,
-            'quickbar-links' => QuickbarLinks::class,
+            'current-theme'              => CurrentTheme::class,
+            'theme-changer'              => ThemeChanger::class,
+            'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
         ]);
     }
 
-    private function enforceMorphMap()
+    private function enforceMorphMap(): void
     {
         Relation::enforceMorphMap(EntitiesMap::getMap());
     }
@@ -97,20 +114,20 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'user' => 'User/Config/user.php',
+            'user'       => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
-            'superType' => 'SuperType/Config/super_type.php',
-            'platform' => 'Platform/Config/config.php',
+            'superType'  => 'SuperType/Config/super_type.php',
+            'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink' => 'ShortLink/Config/shortLink.php',
-            'workflow' => 'BPMS/Config/workflow.php',
+            'shortLink'  => 'ShortLink/Config/shortLink.php',
+            'workflow'   => 'BPMS/Config/workflow.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
         }
     }
 
-    private function LoadMigrations(): void
+    private function loadMigrations(): void
     {
         $migrations = [
             'Access/Database/Migrations',
@@ -150,11 +167,11 @@ class CoreServiceProvider extends ServiceProvider
 
     private function registerChannels(): void
     {
-        Notification::resolved(static function (ChannelManager $service) {
+        Notification::resolved(static function (ChannelManager $service): void {
             $service->extend('sms', static fn ($app) => $app->make(KavenegarChannel::class));
         });
 
-        Notification::resolved(static function (ChannelManager $service) {
+        Notification::resolved(static function (ChannelManager $service): void {
             $service->extend('app', static fn ($app) => $app->make(DatabaseChannel::class));
         });
     }
