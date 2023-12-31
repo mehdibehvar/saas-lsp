@@ -39,11 +39,14 @@
                 @endif
             </div>
             <div class="content padding-x tab-content active" data-jsc="tabs">
-                <form action="" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
+                <form action="{{ route('lms.product.metadata', $product->id) }}" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                     <div class="col-12">
                         <div class="input-group">
-                            <label>عنوان</label>
-                            <input type="text" name="slogan" value="" placeholder="عنوان محصول را بنویسید ...">
+                            <label>شعار</label>
+                            <input type="text" name="slogan" value="{{ $meta['slogan'] ?? '' }}" placeholder="عنوان محصول را بنویسید ...">
                         </div>
                     </div>
                     <div class="col-12">
@@ -51,28 +54,29 @@
                         <textarea name="description" class="editor" cols="30" rows="10"
                                   data-et="{{ $product->getMorphClass() }}" data-ei="{{ $product->id }}"
                                   style="min-height: 650px" placeholder="توضیحات محصول را بنویسید ....">
+                            {!! $product?->description !!}
                             </textarea>
                     </div>
                     <div class="col-xl-6">
                         <label class="mb-3 fw-700">توضیح کوتاه</label>
-                        <textarea name="short_description" rows="3" placeholder="تایپ کنیپ ..."></textarea>
+                        <textarea name="short_description" rows="3" placeholder="تایپ کنیپ ...">{{ $meta['short_description'] ?? '' }}</textarea>
                     </div>
                     <div class="col-xl-6">
                         <label class="mb-3 fw-700">لینک های دمو
                             <span class="text-success">هر لینک در یک خط</span>
                         </label>
-                        <textarea class="ltr" name="demo_video_urls" rows="3" placeholder="type..."></textarea>
+                        <textarea class="ltr" name="demo_video_urls" rows="3" placeholder="type...">{{ implode("\r\n", $meta['demo_video_urls'] ?? []) }}</textarea>
                     </div>
                     <div class="col-xxl-6">
                         <div class="input-group">
                             <label>عنوان سئو</label>
-                            <input type="text" name="seo_title" value="" placeholder="عنوان سئو را وارد کنید...">
+                            <input type="text" name="seo_title" value="{{ $seo['title'] ?? '' }}" placeholder="عنوان سئو را وارد کنید...">
                         </div>
                     </div>
                     <div class="col-xxl-6">
                         <div class="input-group">
                             <label>توضیح سئو</label>
-                            <input type="text" name="seo_description" value="" placeholder="توضیح سئو را وارد کنید...">
+                            <input type="text" name="seo_description" value="{{ $seo['description'] ?? '' }}" placeholder="توضیح سئو را وارد کنید...">
                         </div>
                     </div>
                     <div class="col-12 d-flex flex-column">
