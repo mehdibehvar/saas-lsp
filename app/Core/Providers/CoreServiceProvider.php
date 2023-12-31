@@ -25,6 +25,7 @@ use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -52,12 +53,16 @@ class CoreServiceProvider extends ServiceProvider
             return new SettingStore(Setting::allCached());
         });
 
-        $this->app->singleton(UserSlugService::class, function (){
+        $this->app->singleton(UserSlugService::class, function () {
             return new UserSlugService();
         });
 
-        $this->app->singleton(UserRichCollector::class, function (){
+        $this->app->singleton(UserRichCollector::class, function () {
             return new UserRichCollector();
+        });
+
+        $this->app->singleton(UserProductService::class, function () {
+            return new UserProductService();
         });
     }
 
@@ -146,11 +151,11 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service) {
-            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
+            $service->extend('sms', static fn ($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service) {
-            $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
+            $service->extend('app', static fn ($app) => $app->make(DatabaseChannel::class));
         });
     }
 

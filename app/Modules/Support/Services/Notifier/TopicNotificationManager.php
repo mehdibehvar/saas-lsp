@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Modules\Support\Services\Notification;
+namespace App\Modules\Support\Services\Notifier;
 
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Services\Notification\Handlers\OtherReplied;
-use App\Modules\Support\Services\Notification\Handlers\OwnerReplied;
-use App\Modules\Support\Services\Notification\Handlers\TopicCreation;
+use App\Modules\Support\Services\Notifier\Handlers\OtherReplied;
+use App\Modules\Support\Services\Notifier\Handlers\OwnerReplied;
+use App\Modules\Support\Services\Notifier\Handlers\TopicCreation;
 
 class TopicNotificationManager
 {
