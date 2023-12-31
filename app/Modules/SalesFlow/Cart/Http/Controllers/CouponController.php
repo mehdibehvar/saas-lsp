@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -18,11 +33,19 @@ class CouponController
     public function list(Request $request)
     {
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $coupons = (new CouponFilter)
+        $coupons         = (new CouponFilter())
+            ->withCount(['paidCarts'])
+            ->with(['paidCarts'])
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->orderByDesc('created_at')
-            ->paginate($paginatePerPage);
+            ->paginate($paginatePerPage)
+        ;
+
+        foreach ($coupons as $coupon) {
+            $coupon->total_paid_carts_price       = $coupon->carts->sum('final_price');
+            $coupon->total_applied_discount_price = ($coupon->carts->sum('total_price') - $coupon->total_paid_carts_price);
+        }
 
         return WebResponse::view(
             'modules.salesflow.coupon.list',
@@ -32,27 +55,30 @@ class CouponController
 
     public function createOrUpdate(Request $request, Coupon $coupon)
     {
-        $validator = CouponValidator::validateOrFail($request->all());
-        $expiresAt = $validator->get('expires_at');
-        $expiresAt = $expiresAt ? Carbon::parse($expiresAt) : null;
+        $validator      = CouponValidator::validateOrFail($request->all());
+        $expiresAt      = $validator->get('expires_at');
+        $expiresAt      = $expiresAt ? Carbon::parse($expiresAt) : null;
+        $availableCount = $validator->get('capacity') - $coupon->paidCarts()->count();
+
         $data = new CouponData(
             UserService::userId(),
             $validator->get('label'),
             CouponType::from($validator->get('type')),
-            $validator->get('value'),
-            $validator->get('capacity'),
-            $coupon->available_count ?? $validator->get('capacity'),
+            (int)$validator->get('value'),
+            (int)$validator->get('capacity'),
+            $availableCount
         );
         $data
             ->setExpiresAt($expiresAt)
             ->setApplicableUsers($validator->get('applicable_users'))
             ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice($validator->get('min_cart_price'))
-            ->setLimitPerUser($validator->get('limit_per_user'))
+            ->setMinCartPrice((int)$validator->get('min_cart_price'))
+            ->setLimitPerUser((int)$validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
-            ->setOwnerId($validator->get('owner_id'));
+            ->setOwnerId($validator->get('owner_id'))
+        ;
 
         $coupon->prepareCoupon($data)->save();
 
