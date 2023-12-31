@@ -4,9 +4,7 @@ namespace App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
-use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client\BannerContentTransformer;
 
 class PromotionPositionTransformer extends BaseTransformer
 {

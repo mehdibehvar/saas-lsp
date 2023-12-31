@@ -2,14 +2,13 @@
 
 namespace App\Modules\Survey\Http\Transformers\V3\Admin;
 
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer as LMSShopProductTransformer;
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer as ShopProductTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Survey\Entities\Candidate;
-use App\Modules\Survey\Http\Transformers\V3\Admin\CandidateTransformer;
 use App\Modules\Survey\Http\Transformers\V3\Admin\SurveyTransformer;
-use App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer;
-use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Admin\CourseTransformer;
 
 class CandidateTransformer extends BaseTransformer
@@ -49,25 +48,29 @@ class CandidateTransformer extends BaseTransformer
 
         return $this->item($entity, new CandidateTransformer($this->request), 'entity');
     }
-    public function includeSurveys(Candidate $candidate): Collection
+
+    public function includeSurveys(Candidate $candidate): Collection
     {
         $surveys = $candidate->surveys;
 
         return $this->collection($surveys, new SurveyTransformer($this->request), 'surveys');
     }
-    public function includeShopProducts(Candidate $candidate): Collection
+
+    public function includeShopProducts(Candidate $candidate): Collection
     {
         $shopProducts = $candidate->shopProducts;
 
-        return $this->collection($shopProducts, new ProductTransformer($this->request), 'shopProducts');
+        return $this->collection($shopProducts, new ShopProductTransformer($this->request), 'shopProducts');
     }
-    public function includeLmsProducts(Candidate $candidate): Collection
+
+    public function includeLmsProducts(Candidate $candidate): Collection
     {
         $lmsProducts = $candidate->lmsProducts;
 
-        return $this->collection($lmsProducts, new ProductTransformer($this->request), 'lmsProducts');
+        return $this->collection($lmsProducts, new LMSShopProductTransformer($this->request), 'lmsProducts');
     }
-    public function includeHlmsCourses(Candidate $candidate): Collection
+
+    public function includeHlmsCourses(Candidate $candidate): Collection
     {
         $hlmsCourses = $candidate->hlmsCourses;
 

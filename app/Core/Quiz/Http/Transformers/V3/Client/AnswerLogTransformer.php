@@ -7,7 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\AnswerLog;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 
 class AnswerLogTransformer extends BaseTransformer
 {
@@ -49,7 +48,8 @@ class AnswerLogTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeRelatedAnswer(AnswerLog $answerLog): Item
+
+    public function includeRelatedAnswer(AnswerLog $answerLog): Item
     {
         $relatedAnswer = $answerLog->relatedAnswer;
 

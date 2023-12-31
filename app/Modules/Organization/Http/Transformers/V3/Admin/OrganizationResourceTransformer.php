@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Organization\Entities\OrganizationResource;
-use App\Modules\Organization\Http\Transformers\V3\Admin\OrganizationResourceTransformer;
 
 class OrganizationResourceTransformer extends BaseTransformer
 {

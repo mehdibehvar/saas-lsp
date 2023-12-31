@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartItemTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\AdditiveTransformer;
@@ -54,25 +53,29 @@ class CartItemTransformer extends BaseTransformer
 
         return $this->item($entity, new CartItemTransformer($this->request), 'entity');
     }
-    public function includeVariant(CartItem $cartItem): Item
+
+    public function includeVariant(CartItem $cartItem): Item
     {
         $variant = $cartItem->variant;
 
         return $this->item($variant, new CartItemTransformer($this->request), 'variant');
     }
-    public function includeCart(CartItem $cartItem): Item
+
+    public function includeCart(CartItem $cartItem): Item
     {
         $cart = $cartItem->cart;
 
         return $this->item($cart, new CartTransformer($this->request), 'cart');
     }
-    public function includeCoupon(CartItem $cartItem): Item
+
+    public function includeCoupon(CartItem $cartItem): Item
     {
         $coupon = $cartItem->coupon;
 
         return $this->item($coupon, new CouponTransformer($this->request), 'coupon');
     }
-    public function includeAdditive(CartItem $cartItem): Item
+
+    public function includeAdditive(CartItem $cartItem): Item
     {
         $additive = $cartItem->additive;
 

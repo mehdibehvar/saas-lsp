@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Http\Transformers\V3\Client\PlatformTransformer;
 
 class PlatformTransformer extends BaseTransformer
 {
@@ -63,7 +62,8 @@ class PlatformTransformer extends BaseTransformer
 
         return $this->item($parent, new PlatformTransformer($this->request), 'parent');
     }
-    public function includeChildren(Platform $platform): Collection
+
+    public function includeChildren(Platform $platform): Collection
     {
         $children = $platform->children;
 
