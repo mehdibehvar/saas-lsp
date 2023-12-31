@@ -20,7 +20,7 @@ class PeriodicWidgetMaker
     {
         $currentDateTime = $this->startDate->clone()->startOf('day');
 
-        while ($currentDateTime->lt($this->endDate->clone()->startOf('day'))) {
+        while ($currentDateTime->lte($this->endDate->clone()->startOf('day'))) {
             $georgianDate = $currentDateTime->copy();
             $jalaliDate = verta($georgianDate);
             $this->periods->push([

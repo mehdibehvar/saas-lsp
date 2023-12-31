@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Modules\OKB\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class OKBReplyStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [];
+        /*return [
+		'id' => 'required',
+		'replier_id' => 'required',
+		'okb_topic_id' => 'required',
+		'content' => 'required',
+		'likes' => 'required',
+	];*/
+    }
+}

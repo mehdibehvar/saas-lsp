@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Modules\LMS\Assessment\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class QuestionStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [];
+        /*return [
+		'id' => 'required',
+		'question' => 'required',
+		'options' => 'required',
+		'difficulty_level' => 'required',
+		'is_active' => 'required',
+	];*/
+    }
+}

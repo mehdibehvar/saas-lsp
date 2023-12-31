@@ -30,6 +30,7 @@ use App\Modules\Support\Entities\Reply;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -51,10 +52,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Modules\Messenger\React\Contracts\ReactsInterface as MessengerReactsInterface;
 use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
-use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
+use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
+use Qirolab\Laravel\Reactions\Traits\Reacts;
 
 /**
  * @property-read int $id
@@ -98,9 +99,9 @@ use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
  * @property-read Collection|Enrollment[] $enrollments
  * @property-read Collection|UserSetting[] $userSettings
  */
-class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
+class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
 {
-    use HasFactory, HasApiTokens, MessengerReacts,
+    use HasFactory, HasApiTokens, Reacts,
         MessengerReports, Notifiable, HasAttachment,
         HasHlmsCourse, HasTask, HasCart, SoftDeletes;
 
@@ -122,6 +123,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
         'last_active_at' => 'datetime',
+        'created_at' => 'datetime',
         'meta' => 'array',
     ];
 
@@ -331,12 +333,12 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasOne(Employee::class);
     }
 
-    public function products()
+    public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'creator_id');
     }
 
-    public function assessments()
+    public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);
     }
@@ -346,7 +348,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
 
-    public function notes()
+    public function notes(): HasMany
     {
         return $this->hasMany(Note::class, 'user_id');
     }
@@ -371,17 +373,17 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasOne(Resume::class)->orderByDesc('id');
     }
 
-    public function bankAccounts()
+    public function bankAccounts(): HasMany
     {
         return $this->hasMany(BankAccount::class);
     }
 
-    public function shopOrders()
+    public function shopOrders(): HasMany
     {
         return $this->hasMany(ShopOrder::class, 'user_id');
     }
 
-    public function conversations()
+    public function conversations(): BelongsToMany
     {
         return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
             ->withPivot([
@@ -396,7 +398,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             ->withTimestamps();
     }
 
-    public function messages()
+    public function messages(): HasMany
     {
         return $this->hasMany(Message::class);
     }

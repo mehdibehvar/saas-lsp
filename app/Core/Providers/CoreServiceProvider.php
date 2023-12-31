@@ -8,9 +8,11 @@ use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Commands\DispatchAbandonedTasks;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
+use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -71,6 +73,8 @@ class CoreServiceProvider extends ServiceProvider
             RegisterTaskPaymentInfoCommand::class,
             DispatchAbandonedTasks::class,
             FetchTaskUserId::class,
+            V3MakeCommand::class,
+            V3GeneratorCommand::class,
         ]);
         Blade::components([
             'current-theme' => CurrentTheme::class,

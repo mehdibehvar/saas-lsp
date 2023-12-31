@@ -1,0 +1,10 @@
+<?php
+
+use App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Client\CampaignController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('campaign')->name('campaign.')->group(function () {
+    Route::get('/', [CampaignController::class, 'index'])->name('index');
+    Route::get('/{id}', [CampaignController::class, 'show'])->name('show');
+    Route::patch('/{id}', [CampaignController::class, 'signal'])->name('signal')->middleware('auth:api');
+});

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\User\Entities\User;
@@ -14,8 +16,8 @@ use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -31,10 +33,8 @@ use Illuminate\Support\Carbon;
  * @property string $ip
  * @property CartStatus $status
  * @property CartSourceDevice $source_device
- *
  * @property Carbon $created_at
  * @property Carbon $updated_at
- *
  * @property-read User $user
  * @property-read Coupon $coupon
  * @property-read Collection|CartItem[] $items
@@ -42,7 +42,8 @@ use Illuminate\Support\Carbon;
  */
 class Cart extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'salesflow_carts';
 
@@ -53,11 +54,6 @@ class Cart extends Model
         'source_device' => CartSourceDevice::class,
     ];
 
-    protected static function newFactory(): CartFactory
-    {
-        return CartFactory::new();
-    }
-
     public static function init(User $user, $ip): self
     {
         $cart = self::query()
@@ -65,8 +61,8 @@ class Cart extends Model
             ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->first();
 
-        if (!$cart) {
-            $cart = new self;
+        if (! $cart) {
+            $cart = new self();
             $cart->user_id = $user->id;
             $cart->ip = $ip;
             $cart->status = CartStatus::DRAFT;
@@ -90,7 +86,7 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function pending()
+    public function pending(): self
     {
         if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();
@@ -104,7 +100,7 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function paid()
+    public function paid(): self
     {
         if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();
@@ -118,7 +114,7 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function failed()
+    public function failed(): self
     {
         if ($this->status->isLocked()) {
             CartException::cartCannotBeFailed();
@@ -146,7 +142,7 @@ class Cart extends Model
         /** @var Coupon[] $coupons */
         $coupons = $this->getAllCoupons();
         foreach ($coupons as $coupon) {
-            if (!$coupon->isActive()) {
+            if (! $coupon->isActive()) {
                 return true;
             }
         }
@@ -171,12 +167,12 @@ class Cart extends Model
 
     public function hasSpecialCoupon(Coupon $coupon): bool
     {
-        if ($this->coupon_id == $coupon->id) {
+        if ($this->coupon_id === $coupon->id) {
             return true;
         }
 
         return $this->items()
-            ->whereHas('coupon', fn(Builder $query) => $query->where('id', '=', $coupon->id))
+            ->whereHas('coupon', fn (Builder $query) => $query->where('id', '=', $coupon->id))
             ->exists();
     }
 
@@ -221,7 +217,7 @@ class Cart extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        if (!$this->coupon) {
+        if (! $this->coupon) {
             return $this->items->sum(function ($item) {
                 return $item->quantity * $item->final_price;
             });
@@ -232,5 +228,10 @@ class Cart extends Model
             $this->coupon->type,
             $this->coupon->value
         );
+    }
+
+    protected static function newFactory(): CartFactory
+    {
+        return CartFactory::new();
     }
 }

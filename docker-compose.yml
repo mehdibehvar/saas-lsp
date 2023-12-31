@@ -6,7 +6,7 @@ services:
         container_name: ${CONTAINER_NAME}_app
         restart: unless-stopped
         tty: true
-        user: root
+        user: "${UID}:${GID}"
         environment:
             SERVICE_NAME: ${CONTAINER_NAME}
             SERVICE_TAGS: ${APP_ENV}
@@ -26,6 +26,8 @@ services:
         ports:
             - "${WEBSERVER_HTTP_PORT}:80"
             - "${WEBSERVER_HTTPS_PORT}:443"
+        links:
+            - app
         volumes:
             - ./:/var/www
             - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
@@ -43,8 +45,8 @@ services:
             MYSQL_DATABASE: ${DB_DATABASE}
             MYSQL_USER: ${DB_USERNAME}
             MYSQL_PASSWORD: ${DB_PASSWORD}
-            #           MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-            MYSQL_RANDOM_ROOT_PASSWORD: 1
+            MYSQL_ROOT_PASSWORD: 123456
+            # MYSQL_RANDOM_ROOT_PASSWORD: 1
             SERVICE_TAGS: ${APP_ENV}
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
@@ -77,9 +79,8 @@ services:
     redis:
         image: redis:latest
         container_name: ${CONTAINER_NAME}_redis
-        command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
         ports:
-            - "${REDIS_PORT}:6379"
+            - "${FORWARD_REDIS_PORT:-6379}:6379"
         networks:
             - app-network
 

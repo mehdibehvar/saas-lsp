@@ -2,6 +2,7 @@
 
 namespace App\Modules\Organization\Entities;
 
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -74,7 +75,7 @@ class Organization extends Model
         return $this->hasMany(OrganizationResource::class, 'organization_id', 'id');
     }
 
-    public function users(): MorphTo
+    public function users(): MorphToMany
     {
         return $this->morphedByMany(User::class, 'entity', 'org_organization_resources');
     }

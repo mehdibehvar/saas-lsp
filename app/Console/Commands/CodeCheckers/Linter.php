@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Console\Commands\CodeCheckers;
 
 use Illuminate\Console\Command;
-use Symfony\Component\Process\Exception\ProcessFailedException;
 use Symfony\Component\Process\Process;
 use Utilities\DirectoriesHelper;
 
@@ -42,6 +41,8 @@ class Linter extends Command
      * @var array linters list of all linters commands
      */
     private array $linters = [];
+
+    private $retryLog = [];
 
     /**
      * Create a new command instance.
@@ -79,7 +80,8 @@ class Linter extends Command
             $dirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
         }
 
-        $fixAction = $this->argument('fixAction') === 'with-fix' ? '--fix' : '';
+        $fixAction   = $this->argument('fixAction') === 'with-fix' ? '--fix' : '';
+        $errors = [];
 
         foreach ($this->linters as $index => $linter) {
             $linter = str_replace('[[--fix]]', $fixAction, $linter);
@@ -89,10 +91,19 @@ class Linter extends Command
                 if (strpos('Docs', $dir) !== false) {
                     continue;
                 }
-                $this->runLinter($dir, $linter);
+
+                $error = $this->runLinter($dir, $linter);
+                if (!is_null($error)) {
+                    $errors[] = $error;
+                }
             }
 
-            // $this->info($process->getOutput());
+            if (!empty($errors)) {
+                $this->warn('We have ' . count($errors) . ' errors:');
+                $this->error(implode("\n - ", $errors));
+                return 1; // EXIT code 1
+            }
+
             $this->info('--------------------------------------------------------------------------------------------');
             $this->info('--------------------------------------------------------------------------------------------');
         }
@@ -100,7 +111,7 @@ class Linter extends Command
         $this->info('linters done');
     }
 
-    private function runLinter($fileOrDirectory, $linter): void
+    private function runLinter($fileOrDirectory, $linter): ?string
     {
         // $fixConst = "find %s -type f -name '*.php' -not -path 'app/Docs/*' -not -path 'app/Console/*' -exec sed -i 's/const/const/g'  {} \\;";
 
@@ -112,17 +123,17 @@ class Linter extends Command
         $process = new Process($linterCommand);
         $process->run();
 
-        // $fixConstProcess = new Process($fixConstCommand);
-        // $fixConstProcess->run();
+        if (!$process->isSuccessful()) {
+            if (!isset($this->retryLog[$fileOrDirectory])) {
+                $this->retryLog[$fileOrDirectory] = $fileOrDirectory;
+                return $this->runLinter($fileOrDirectory, $linter);
+            }
+            $this->error($process->getOutput());
 
-        if (! $process->isSuccessful()) {
-            throw new ProcessFailedException($process);
+            return $process->getOutput();
         }
 
-        // if (!$fixConstProcess->isSuccessful()) {
-        //     throw new ProcessFailedException($fixConstProcess);
-        // }
-
         unset($process, $fileOrDirectory, $fixConstProcess, $fixConstCommand, $linterCommand);
+        return null;
     }
 }

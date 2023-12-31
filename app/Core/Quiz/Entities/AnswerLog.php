@@ -63,7 +63,7 @@ class AnswerLog extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function relatedAnswer()
+    public function relatedAnswer(): BelongsTo
     {
         return $this->belongsTo(Answer::class, 'answer_id');
     }

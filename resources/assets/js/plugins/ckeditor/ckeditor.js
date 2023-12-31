@@ -22,6 +22,10 @@ export const initCkeditor = () => {
 
 export const initCkeditorMini = () => {
     document.querySelectorAll('.mini-editor').forEach(function (elm) {
+        if (editorConfig.fileUploadAdapter != undefined) {
+            editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
+            editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
+        }
         editor
             .create(elm, miniEditorConfig)
             .then(editor => {
