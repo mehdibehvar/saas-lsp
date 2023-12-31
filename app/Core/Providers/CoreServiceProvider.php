@@ -41,6 +41,7 @@ use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -74,6 +75,10 @@ class CoreServiceProvider extends ServiceProvider
 
         $this->app->singleton(UserRichCollector::class, static function () {
             return new UserRichCollector();
+        });
+
+        $this->app->singleton(UserProductService::class, function () {
+            return new UserProductService();
         });
     }
 

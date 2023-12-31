@@ -9,7 +9,6 @@ use App\Modules\LMS\QC\Entities\Review;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
-use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
 
 class ReviewTransformer extends BaseTransformer
 {
@@ -47,19 +46,22 @@ class ReviewTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeProduct(Review $review): Item
+
+    public function includeProduct(Review $review): Item
     {
         $product = $review->product;
 
         return $this->item($product, new ProductTransformer($this->request), 'product');
     }
-    public function includeProductItem(Review $review): Item
+
+    public function includeProductItem(Review $review): Item
     {
         $productItem = $review->productItem;
 
         return $this->item($productItem, new ProductItemTransformer($this->request), 'productItem');
     }
-    public function includeParent(Review $review): Item
+
+    public function includeParent(Review $review): Item
     {
         $parent = $review->parent;
 

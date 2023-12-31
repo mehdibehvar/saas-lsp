@@ -3,7 +3,6 @@
 namespace App\Modules\Gamification\Gift\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Gift\Entities\Gift;
 use App\Modules\Organization\Http\Transformers\V3\Admin\OrganizationTransformer;
@@ -52,7 +51,8 @@ class GiftTransformer extends BaseTransformer
 
         return $this->item($organization, new OrganizationTransformer($this->request), 'organization');
     }
-    public function includeCreator(Gift $gift): Item
+
+    public function includeCreator(Gift $gift): Item
     {
         $creator = $gift->creator;
 

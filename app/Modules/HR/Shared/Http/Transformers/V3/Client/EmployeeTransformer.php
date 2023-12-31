@@ -8,7 +8,6 @@ use League\Fractal\Resource\Item;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Http\Transformers\V3\Client\PositionTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Modules\HR\Shared\Http\Transformers\V3\Client\EmployeeTransformer;
 
 class EmployeeTransformer extends BaseTransformer
 {
@@ -57,13 +56,15 @@ class EmployeeTransformer extends BaseTransformer
 
         return $this->item($position, new PositionTransformer($this->request), 'position');
     }
-    public function includeUser(Employee $employee): Item
+
+    public function includeUser(Employee $employee): Item
     {
         $user = $employee->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeSupervisor(Employee $employee): Item
+
+    public function includeSupervisor(Employee $employee): Item
     {
         $supervisor = $employee->supervisor;
 
