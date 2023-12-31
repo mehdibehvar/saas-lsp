@@ -3,10 +3,8 @@
 namespace App\Core\Comment\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Comment\Entities\Comment;
-use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 
 class CommentTransformer extends BaseTransformer
@@ -61,7 +59,8 @@ class CommentTransformer extends BaseTransformer
 
         return $this->item($commentable, new CommentTransformer($this->request), 'commentable');
     }
-    public function includeUser(Comment $comment): Item
+
+    public function includeUser(Comment $comment): Item
     {
         $user = $comment->user;
 

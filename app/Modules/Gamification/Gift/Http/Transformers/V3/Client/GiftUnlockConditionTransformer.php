@@ -3,10 +3,8 @@
 namespace App\Modules\Gamification\Gift\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
-use App\Modules\Gamification\Gift\Http\Transformers\V3\Client\GiftTransformer;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
 
 class GiftUnlockConditionTransformer extends BaseTransformer
@@ -49,7 +47,8 @@ class GiftUnlockConditionTransformer extends BaseTransformer
 
         return $this->item($gift, new GiftTransformer($this->request), 'gift');
     }
-    public function includeEvent(GiftUnlockCondition $giftUnlockCondition): Item
+
+    public function includeEvent(GiftUnlockCondition $giftUnlockCondition): Item
     {
         $event = $giftUnlockCondition->event;
 

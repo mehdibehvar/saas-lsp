@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
-use App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Admin\PromotionPositionTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class BannerContentTransformer extends BaseTransformer
@@ -45,19 +44,22 @@ class BannerContentTransformer extends BaseTransformer
 
         return $this->item($position, new PromotionPositionTransformer($this->request), 'position');
     }
-    public function includeDesktopImage(BannerContent $bannerContent): Item
+
+    public function includeDesktopImage(BannerContent $bannerContent): Item
     {
         $desktopImage = $bannerContent->desktopImage;
 
         return $this->item($desktopImage, new AttachmentTransformer($this->request), 'desktopImage');
     }
-    public function includeMobileImage(BannerContent $bannerContent): Item
+
+    public function includeMobileImage(BannerContent $bannerContent): Item
     {
         $mobileImage = $bannerContent->mobileImage;
 
         return $this->item($mobileImage, new AttachmentTransformer($this->request), 'mobileImage');
     }
-    public function includeAttachments(BannerContent $bannerContent): Collection
+
+    public function includeAttachments(BannerContent $bannerContent): Collection
     {
         $attachments = $bannerContent->attachments;
 

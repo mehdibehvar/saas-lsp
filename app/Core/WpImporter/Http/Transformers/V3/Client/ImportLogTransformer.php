@@ -6,8 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\WpImporter\Entities\ImportLog;
-use App\Core\WpImporter\Http\Transformers\V3\Client\ImportLogTransformer;
-use App\Core\WpImporter\Http\Transformers\V3\Client\ImportSiteTransformer;
 
 class ImportLogTransformer extends BaseTransformer
 {
@@ -46,7 +44,8 @@ class ImportLogTransformer extends BaseTransformer
 
         return $this->item($entity, new ImportLogTransformer($this->request), 'entity');
     }
-    public function includeSite(ImportLog $importLog): Item
+
+    public function includeSite(ImportLog $importLog): Item
     {
         $site = $importLog->site;
 

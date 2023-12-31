@@ -7,9 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\AnswersheetTransformer;
 
 class QuizTransformer extends BaseTransformer
 {
@@ -59,19 +56,22 @@ class QuizTransformer extends BaseTransformer
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeEntity(Quiz $quiz): Item
+
+    public function includeEntity(Quiz $quiz): Item
     {
         $entity = $quiz->entity;
 
         return $this->item($entity, new QuizTransformer($this->request), 'entity');
     }
-    public function includeQuestions(Quiz $quiz): Collection
+
+    public function includeQuestions(Quiz $quiz): Collection
     {
         $questions = $quiz->questions;
 
         return $this->collection($questions, new QuestionTransformer($this->request), 'questions');
     }
-    public function includeAnswersheets(Quiz $quiz): Collection
+
+    public function includeAnswersheets(Quiz $quiz): Collection
     {
         $answersheets = $quiz->answersheets;
 

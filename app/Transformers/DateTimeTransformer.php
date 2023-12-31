@@ -4,7 +4,6 @@ namespace App\Transformers;
 
 use Carbon\Carbon;
 use Exception;
-use Illuminate\Http\Request;
 use League\Fractal\Resource\Collection;
 
 class DateTimeTransformer extends BaseTransformer {

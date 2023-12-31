@@ -5,7 +5,6 @@ namespace App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\Messenger\Conversation\Entities\ConversationUserPivot;
 
 class ConversationUserPivotTransformer extends BaseTransformer
 {
