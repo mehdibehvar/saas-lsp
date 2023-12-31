@@ -46,7 +46,7 @@ function videoFeedback(){
         }
     })
 }
-export function videoFeedbackSave(data) {
+function videoFeedbackSave(data) {
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
     if (typeof videoScreenSideOverlay.data('redirect') !== 'undefined') {
@@ -65,3 +65,7 @@ function videoFeedbackNextItem(){
     let videoScreenNextItem = $('.video-screen .side-overlay .next-item')
     videoScreenNextItem.attr('href', videoScreenNextItem.data('redirect')).removeClass('disable')
 }
+
+window.videoFeedback = videoFeedback;
+window.videoFeedbackSave = videoFeedbackSave;
+window.videoFeedbackNextItem = videoFeedbackNextItem;
