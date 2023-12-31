@@ -7,6 +7,7 @@ use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -98,7 +99,7 @@ class Survey extends Model
         return $this->hasMany(SurveyAnswersheet::class);
     }
 
-    public function candidates()
+    public function candidates(): BelongsToMany
     {
         return $this->belongsToMany(Candidate::class, 'survey_candidate', 'survey_id', 'candidate_id');
     }

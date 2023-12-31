@@ -3,6 +3,8 @@
 namespace App\Modules\Messenger\Report\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Report extends Model
 {
@@ -28,7 +30,7 @@ class Report extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
-    public function reportable()
+    public function reportable(): MorphTo
     {
         return $this->morphTo();
     }
@@ -38,7 +40,7 @@ class Report extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function reportBy()
+    public function reportBy(): BelongsTo
     {
         $userModel = config('auth.providers.users.model');
 

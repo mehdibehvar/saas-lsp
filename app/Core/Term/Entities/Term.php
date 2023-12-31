@@ -10,6 +10,9 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -31,39 +34,39 @@ class Term extends Model
     }
 
 
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
-    public function childrenNodes()
+    public function childrenNodes(): HasMany
     {
         return $this->children()->with('childrenNodes');
     }
 
 
-    public function posts()
+    public function posts(): MorphToMany
     {
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
     }
 
-    public function hooks()
+    public function hooks(): MorphToMany
     {
         return $this->morphedByMany(Hook::class, 'entity', 'termmables');
     }
 
-    public function products()
+    public function products(): MorphToMany
     {
         return $this->morphedByMany(Product::class, 'entity', 'termmables');
     }
 
-    public function shopProducts()
+    public function shopProducts(): HasMany
     {
         return $this->hasMany(ShopProduct::class, 'category_id');
     }
 
 
-    public function onSaleShopProducts()
+    public function onSaleShopProducts(): HasMany
     {
         return $this->hasMany(ShopProduct::class, 'category_id')
             ->where('status', ProductStatus::OnSale->value);
@@ -74,19 +77,19 @@ class Term extends Model
         return $this->onSaleShopProducts()->limit(config('pagination.default_per_page'));
     }
 
-    public function attributes()
+    public function attributes(): MorphToMany
     {
         return $this->morphedByMany(Attribute::class, 'entity', 'termmables');
     }
 
     // relation for term children
-    public function terms()
+    public function terms(): HasMany
     {
         return $this->hasMany(Term::class, 'parent_id', 'id');
     }
 
     // relation for term parent
-    public function term()
+    public function term(): BelongsTo
     {
         return $this->belongsTo(Term::class, 'parent_id', 'id');
     }

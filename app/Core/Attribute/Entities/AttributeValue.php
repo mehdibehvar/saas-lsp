@@ -4,6 +4,7 @@ namespace App\Core\Attribute\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AttributeValue extends Model
@@ -14,7 +15,7 @@ class AttributeValue extends Model
     protected $perPage = 20;
     protected $guarded = [];
 
-    public function filter()
+    public function filter(): BelongsTo
     {
         return $this->belongsTo(Attribute::class);
     }

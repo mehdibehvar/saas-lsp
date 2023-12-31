@@ -39,7 +39,9 @@
             {{ $startItemTransformer['item']->title }}
         </h3>
     </div>
-    <div class="col-12 t-text text-secondary-70">
-        {!! $startItemTransformer['item']->description !!}
+    <div class="col-12">
+        <div class="t-tags compact text-secondary-70">
+            {!! $startItemTransformer['item']->description !!}
+        </div>
     </div>
 </div>

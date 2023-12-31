@@ -54,7 +54,7 @@ class ProductionSeeder extends Seeder
             'display_name' => 'خدای پلتفرم',
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('U7qkmbDKKD6jFIRTrymzh6XduebqKjuB'),
             'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
 
@@ -77,6 +77,27 @@ class ProductionSeeder extends Seeder
         ]);
 
         $employeeService = new EmployeeService($god, EmployeeDTO::fromRequest(Request::capture()));
+        $employeeService->assignPermissions(Position::find($position->id)->roles);
+
+        $mgazori = User::firstOrCreate(['mobile' => '09125029564'], [
+            'real_name' => 'محمد گازری',
+            'display_name' => 'محمد گازری',
+            'email' => 'mgazorii@gmail.com',
+            'mobile' => '09125029564',
+            'password' => Hash::make('11mgCX3ihhVV4flxVvRVhyeakq6TNItn'),
+            'meta' => ['mobile_verified' => true, 'email_verified' => true],
+        ]);
+
+        Employee::firstOrCreate(['user_id' => $mgazori->id], [
+            'full_name' => $mgazori->real_name,
+            'user_id' => $mgazori->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
+
+        $employeeService = new EmployeeService($mgazori, EmployeeDTO::fromRequest(Request::capture()));
         $employeeService->assignPermissions(Position::find($position->id)->roles);
 
         $this->call([

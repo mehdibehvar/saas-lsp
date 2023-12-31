@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\BPMS\Notifications;
 
 use App\Core\BPMS\Entities\Followup;
@@ -12,8 +14,9 @@ class FollowupNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(protected Followup $followup)
-    {
+    public function __construct(
+        protected Followup $followup
+    ) {
     }
 
     public function via($notifiable)
@@ -26,7 +29,7 @@ class FollowupNotification extends Notification implements ShouldQueue
         $content = $this->compileMessage($this->followup->payload['content']);
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
-        return (new MailMessage)
+        return (new MailMessage())
             ->from(config('mail.from.address'), config('mail.from.name'))
             ->subject($this->compileMessage($this->followup->payload['email_title']))
             ->markdown('vendor.notifications.email', [
@@ -68,10 +71,10 @@ class FollowupNotification extends Notification implements ShouldQueue
             },
         ];
         foreach ($customVariableKeys as $key => $callback) {
-            if (!is_callable($callback)) {
+            if (! is_callable($callback)) {
                 continue;
             }
-            $message = str_replace("#$key#", $callback($this->followup), $message);
+            $message = str_replace("#{$key}#", (string) $callback($this->followup), $message);
         }
 
         return $message;

@@ -2,8 +2,11 @@
 
 namespace App\Core\Platform\EntitiesMap\Commands;
 
-use App\Core\Platform\EntitiesMap\Listeners\FetchEntitiesMap as FetchEntitiesMapListener;
+use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\Platform\EntitiesMap\Services\FetchEntitiesMapService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 
 class FetchEntitiesMap extends Command
 {
@@ -15,7 +18,22 @@ class FetchEntitiesMap extends Command
     {
         $this->info(' ');
         $this->info('Starting ...');
-        FetchEntitiesMapListener::dispatch();
+        Cache::forget('morph-map-relations');
+        $dataEntities = Platform::query()
+            ->where('type', '=', 'entity')
+            ->select(['namespace', 'name_fa'])
+            ->pluck('name_fa', 'namespace')
+            ->toArray();
+
+        $entities = FetchEntitiesMapService::handle();
+
+        foreach ($entities as $key => $entity) {
+            $entities[$key]['payload'] = json_encode(['toPersian' => $dataEntities[$entity['namespace']] ?? ''], JSON_UNESCAPED_UNICODE);
+        }
+
+        EntitiesMap::query()->delete();
+        EntitiesMap::query()->insert($entities);
+
         $this->info('DONE!');
     }
 }

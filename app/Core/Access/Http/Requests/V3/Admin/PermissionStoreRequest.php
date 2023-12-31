@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Core\Access\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class PermissionStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [];
+        /*return [
+		'name_en' => 'required',
+		'name_fa' => 'required',
+	];*/
+    }
+}

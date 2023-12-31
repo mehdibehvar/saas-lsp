@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,16 +30,14 @@ class BusinessEventUtil
         return Event::query()
             ->where('interface', '=', $interface)
             ->pluck('name_fa', 'id')
-            ->toArray()
-        ;
+            ->toArray();
     }
 
     public static function getEvent($eventClassName): null|Event
     {
         return Event::query()
             ->where('event', '=', $eventClassName)
-            ->first()
-        ;
+            ->first();
     }
 
     public static function eventIsValid(?Event $event): bool
@@ -61,10 +59,10 @@ class BusinessEventUtil
 
     public static function getTargetUser(BusinessEvent $businessEvent, Event $currentEvent, string $userIdColumn): ?User
     {
-        list($tableName, $column) = explode('.', $userIdColumn);
-        $properties               = $currentEvent->payload['properties'] ?? [];
-        $varName                  = $properties[$tableName];
-        $userId                   = $businessEvent->{$varName}->{$column};
+        [$tableName, $column] = explode('.', $userIdColumn);
+        $properties = $currentEvent->payload['properties'] ?? [];
+        $varName = $properties[$tableName];
+        $userId = $businessEvent->{$varName}->{$column};
 
         return User::query()->find($userId);
     }
@@ -76,7 +74,7 @@ class BusinessEventUtil
 
         foreach ($conditions as $key => $condition) {
             $value = $requestData[$key];
-            if (null === $value) {
+            if ($value === null) {
                 continue;
             }
             $properties[$key] = $value;
@@ -88,7 +86,7 @@ class BusinessEventUtil
     public static function getConditions(BusinessEvent|Event|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
-        if (!method_exists($event, 'conditions')) {
+        if (! method_exists($event, 'conditions')) {
             return [];
         }
 
@@ -104,7 +102,7 @@ class BusinessEventUtil
         }
 
         foreach (self::getConditions($businessEvent) as $key => $condition) {
-            if (!self::checkCondition($businessEvent, $key, $condition, $properties)) {
+            if (! self::checkCondition($businessEvent, $key, $condition, $properties)) {
                 return false;
             }
         }
@@ -124,7 +122,7 @@ class BusinessEventUtil
 
     public static function getAntiAction(BusinessEvent|Event|string $event): ?string
     {
-        if (!self::isAntiAction($event)) {
+        if (! self::isAntiAction($event)) {
             return null;
         }
 
@@ -144,7 +142,7 @@ class BusinessEventUtil
     public static function getCustomVariables(BusinessEvent|Event|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
-        if (!method_exists($event, 'customVariables')) {
+        if (! method_exists($event, 'customVariables')) {
             return [];
         }
 
@@ -155,10 +153,10 @@ class BusinessEventUtil
     {
         $customVariables = self::getCustomVariables($event);
         foreach ($customVariables as $key => $callback) {
-            if (!\is_callable($callback)) {
+            if (! \is_callable($callback)) {
                 continue;
             }
-            $message = str_replace("#{$key}#", $callback($event), $message);
+            $message = str_replace("#{$key}#", (string) $callback($event), $message);
         }
 
         return $message;
@@ -171,9 +169,9 @@ class BusinessEventUtil
 
     public static function validateEntityVarName(BusinessEvent $event): bool
     {
-        $eventClass    = class_basename($event);
+        $eventClass = class_basename($event);
         $entityVarName = $event::entityVarName();
-        if (!isset($event->{$entityVarName}) || !$event->{$entityVarName}) {
+        if (! isset($event->{$entityVarName}) || ! $event->{$entityVarName}) {
             // When the varName is invalid or null.
             Log::error(
                 "The business events handler tried to handle event but failed because the varName is invalid. \n
@@ -195,7 +193,7 @@ class BusinessEventUtil
     ): bool {
         $callback = $condition['callback'];
         // if not exists condition or invalid condition
-        if (!isset($properties[$key]) || !\is_callable($callback)) {
+        if (! isset($properties[$key]) || ! \is_callable($callback)) {
             return true;
         }
 
