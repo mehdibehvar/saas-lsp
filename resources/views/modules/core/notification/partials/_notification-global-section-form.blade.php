@@ -1,6 +1,6 @@
 <div class="col-12 mt-2 mb-4">
     <div class="row">
-        @foreach(\App\Core\Notify\Enums\NotificationChannels::cases() as $channel)
+        @foreach(\App\Core\Notify\Enums\NotificationChannel::cases() as $channel)
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channels">
                     <p class="text">{{ $channel->toPersian() }}</p>
@@ -17,12 +17,14 @@
         <div class="col-12">
             <div class="col-12 app {{ isset($notificationMessage) && in_array('app', $notificationMessage->channels) ? '' : 'd-none' }}">
                 <label for="content_app">محتوای پیغام سیستم</label>
-                <textarea name="content_app" style="height:auto" id="content_app">{!! $notificationMessage->content_app ?? '' !!}</textarea>
+                <textarea name="content_app" style="height:auto"
+                          id="content_app">{!! $notificationMessage->content_app ?? '' !!}</textarea>
             </div>
             <div class="col-lg-6 col-12 mail mb-3 {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
                 <div class="input-group">
                     <label>عنوان ایمیل</label>
-                    <input type="text" name="payload[mail_title]" value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
+                    <input type="text" name="payload[mail_title]"
+                           value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
                 </div>
             </div>
             <div class="col-12 mail {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
@@ -32,7 +34,8 @@
             </div>
             <div class="col-12 sms {{ isset($notificationMessage) && in_array('sms', $notificationMessage->channels) ? '' : 'd-none' }}">
                 <label for="content_sms">محتوای پیامک</label>
-                <textarea name="content_sms" id="content_sms" style="height:auto">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
+                <textarea name="content_sms" id="content_sms"
+                          style="height:auto">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
             </div>
             <div class="col-12 telegram {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">
                 <label for="content_telegram">محتوای پیغام تلگرام</label>

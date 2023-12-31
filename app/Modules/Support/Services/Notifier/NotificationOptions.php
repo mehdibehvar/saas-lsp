@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Support\Services\Notification;
+namespace App\Modules\Support\Services\Notifier;
 
 class NotificationOptions
 {
@@ -39,5 +39,19 @@ class NotificationOptions
     public function getNotificationDelay(): int
     {
         return config('support.notification_delay');
+    }
+
+    public function channels(): array
+    {
+        $channels = [];
+        if (!$this->empty('sms')) {
+            $channels[] = 'sms';
+        }
+
+        if (!$this->empty('email')) {
+            $channels[] = 'mail';
+        }
+
+        return $channels;
     }
 }
