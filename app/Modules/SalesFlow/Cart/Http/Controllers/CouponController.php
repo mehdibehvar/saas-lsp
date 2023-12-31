@@ -44,7 +44,7 @@ class CouponController
 
         foreach ($coupons as $coupon) {
             $coupon->total_paid_carts_price       = $coupon->carts->sum('final_price');
-            $coupon->totla_applied_discount_price = ($coupon->carts->sum('total_price') - $coupon->total_paid_carts_price);
+            $coupon->total_applied_discount_price = ($coupon->carts->sum('total_price') - $coupon->total_paid_carts_price);
         }
 
         return WebResponse::view(

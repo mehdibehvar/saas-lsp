@@ -17,7 +17,7 @@
         </div>
         <div class="list-col lg d-inline-block">
             <span class="subtitle fs-13 d-inline-block fa-number">مجموع فروش: {{ nice_price($coupon->total_paid_carts_price) }}</span>
-            <span class="subtitle fs-13 d-inline-block fa-number">مجموع تخفیف های اعمال شده: {{ nice_price($coupon->totla_applied_discount_price) }}</span>
+            <span class="subtitle fs-13 d-inline-block fa-number">مجموع تخفیف های اعمال شده: {{ nice_price($coupon->total_applied_discount_price) }}</span>
             <span class="subtitle fs-13 d-inline-block fa-number">تعداد خریدهای موفق: {{ to_persian($coupon->paid_carts_count)  }}</span>
         </div>
         <div class="list-col lg d-inline-block">
