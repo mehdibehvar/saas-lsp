@@ -42,11 +42,11 @@ class BaseAPIController extends Controller
         return $this->response->success((new KeyValTransformer($request, $field))->transform($collection));
     }
 
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int $itemId, Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-        $model = $this->repository->find($id);
+        $model = $this->repository->find($itemId);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

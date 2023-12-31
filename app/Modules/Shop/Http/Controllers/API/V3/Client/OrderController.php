@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
@@ -7,11 +22,9 @@ use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Shop\Http\Criteria\Order\AuthUserOrderCriteria;
-use App\Modules\Shop\Http\Requests\API\V3\Client\OrderRequest;
 use App\Modules\Shop\Http\Requests\API\V3\Client\StoreOrderRequest;
 use App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer;
 use App\Modules\Shop\Repositories\OrderRepository;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -29,20 +42,22 @@ class OrderController extends BaseClientAPIController
         return parent::index($request);
     }
 
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int $itemId, Request $request): JsonResponse
     {
         $this->repository->pushCriteria(AuthUserOrderCriteria::class);
-        return parent::show($id, $request);
-    }
 
+        return parent::show($itemId, $request);
+    }
 
     public function store($request): JsonResponse
     {
-        $request['custom_status_id'] = CustomStatus::query()
+        /*$request['custom_status_id'] = CustomStatus::query()
             ->where('entity_type', CustomStatusEntity::ShopOrders->value)
             ->where('position', CustomStatusPosition::Start->value)
-            ->first()?->id;
-        $request['user_id'] = auth()->id();
+            ->first()?->id
+        ;
+        $request['user_id'] = auth()->id();*/
+
         return parent::store(resolve(StoreOrderRequest::class));
     }
 }
