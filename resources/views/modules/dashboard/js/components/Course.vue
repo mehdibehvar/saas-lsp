@@ -2,8 +2,8 @@
   <div class="row m-3">
     <div class="col-xl-4 col-sm-6" v-for="(course, index) in data.courses">
       <div class="card-enrollment" :style="'--theme:'+course.color">
-        <div class="thumbnail mb-2 mb-sm-2 mb-md-0" :class="{'theme': course.banner_url}">
-          <img :src="course.banner_url" :alt="course.title">
+        <div class="thumbnail mb-2 mb-sm-2 mb-md-0" :class="{'theme': ! course.banner_url}">
+          <img :src="course.banner_url ?? course.default_banner_url" :alt="course.title">
           <div class="header">
             <div class="text">
               <span class="title">{{ course.title }}</span>

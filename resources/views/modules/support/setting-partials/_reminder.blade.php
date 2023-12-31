@@ -2,7 +2,7 @@
     <div class="card-table">
         <div class="item fix" onclick="event.stopPropagation()">
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
-            <div class="t-subtitle mt-neg-10">ایجاد تاپیک جدید</div>
+            <div class="t-subtitle mt-neg-10">یادآوری</div>
             <div class="content mt-auto">
                 <label>
                     <input type="checkbox" name="support_notifications[reminder][send_to_teachers]"

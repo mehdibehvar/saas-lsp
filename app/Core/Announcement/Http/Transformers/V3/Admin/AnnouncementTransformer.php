@@ -3,10 +3,8 @@
 namespace App\Core\Announcement\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Announcement\Entities\Announcement;
-use App\Core\Announcement\Http\Transformers\V3\Admin\AnnouncementTransformer;
 use App\Core\Platform\Event\Http\Transformers\V3\Admin\EventTransformer;
 
 class AnnouncementTransformer extends BaseTransformer
@@ -43,7 +41,8 @@ class AnnouncementTransformer extends BaseTransformer
 
         return $this->item($entity, new AnnouncementTransformer($this->request), 'entity');
     }
-    public function includeEvent(Announcement $announcement): Item
+
+    public function includeEvent(Announcement $announcement): Item
     {
         $event = $announcement->event;
 

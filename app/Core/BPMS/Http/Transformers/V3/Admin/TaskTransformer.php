@@ -6,8 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\FollowupTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowStateTransformer;
@@ -57,55 +55,64 @@ class TaskTransformer extends BaseTransformer
 
         return $this->item($entity, new TaskTransformer($this->request), 'entity');
     }
-    public function includeFollowups(Task $task): Collection
+
+    public function includeFollowups(Task $task): Collection
     {
         $followups = $task->followups;
 
         return $this->collection($followups, new FollowupTransformer($this->request), 'followups');
     }
-    public function includeCreator(Task $task): Item
+
+    public function includeCreator(Task $task): Item
     {
         $creator = $task->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeOwner(Task $task): Item
+
+    public function includeOwner(Task $task): Item
     {
         $owner = $task->owner;
 
         return $this->item($owner, new UserTransformer($this->request), 'owner');
     }
-    public function includeUser(Task $task): Item
+
+    public function includeUser(Task $task): Item
     {
         $user = $task->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeWorkflow(Task $task): Item
+
+    public function includeWorkflow(Task $task): Item
     {
         $workflow = $task->workflow;
 
         return $this->item($workflow, new WorkflowTransformer($this->request), 'workflow');
     }
-    public function includeState(Task $task): Item
+
+    public function includeState(Task $task): Item
     {
         $state = $task->state;
 
         return $this->item($state, new WorkflowStateTransformer($this->request), 'state');
     }
-    public function includeFailureReason(Task $task): Item
+
+    public function includeFailureReason(Task $task): Item
     {
         $failureReason = $task->failureReason;
 
         return $this->item($failureReason, new FailureReasonTransformer($this->request), 'failureReason');
     }
-    public function includeCoupons(Task $task): Collection
+
+    public function includeCoupons(Task $task): Collection
     {
         $coupons = $task->coupons;
 
         return $this->collection($coupons, new CouponTransformer($this->request), 'coupons');
     }
-    public function includePayment(Task $task): Item
+
+    public function includePayment(Task $task): Item
     {
         $payment = $task->payment;
 

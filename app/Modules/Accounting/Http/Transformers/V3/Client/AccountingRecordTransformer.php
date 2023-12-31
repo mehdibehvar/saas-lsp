@@ -7,9 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer;
-use App\Modules\Accounting\Http\Transformers\V3\Client\AccountingAccountTransformer;
-use App\Modules\Accounting\Http\Transformers\V3\Client\AccountingRecordTransformer;
 
 class AccountingRecordTransformer extends BaseTransformer
 {
@@ -53,19 +50,22 @@ class AccountingRecordTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeDocument(AccountingRecord $accountingRecord): Item
+
+    public function includeDocument(AccountingRecord $accountingRecord): Item
     {
         $document = $accountingRecord->document;
 
         return $this->item($document, new AccountingDocumentTransformer($this->request), 'document');
     }
-    public function includeAccount(AccountingRecord $accountingRecord): Item
+
+    public function includeAccount(AccountingRecord $accountingRecord): Item
     {
         $account = $accountingRecord->account;
 
         return $this->item($account, new AccountingAccountTransformer($this->request), 'account');
     }
-    public function includeEntity(AccountingRecord $accountingRecord): Item
+
+    public function includeEntity(AccountingRecord $accountingRecord): Item
     {
         $entity = $accountingRecord->entity;
 
