@@ -1,0 +1,32 @@
+@mixin utility-max-mixin($media){
+    .h-100#{$media}{
+        height: 100% !important;
+    }
+    .w-max-content#{$media}{
+        min-width: max-content !important;
+    }
+    .min-w-100#{$media}{
+        min-width: 100% !important;
+    }
+    .min-w-fit#{$media}{
+        min-width: fit-content !important;
+    }
+    .min-h-fit#{$media}{
+        min-height: fit-content !important;
+    }
+    .min-w-0#{$media}{
+        min-width: 0 !important;
+    }
+    .max-w-fit#{$media}{
+        max-width: fit-content !important;
+    }
+    .max-w-100#{$media}{
+        max-width: 100% !important;
+    }
+    .h-fit#{$media}{
+        height: fit-content !important;
+    }
+    .w-fit#{$media}{
+        width: fit-content !important;
+    }
+}
