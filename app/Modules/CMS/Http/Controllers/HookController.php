@@ -137,7 +137,6 @@ class HookController extends Controller
 
         $this->syncTerms($request, $hook);
 
-        event(new HookUpdated($hook, UserService::user()));
 
         if ($hook->status->value == 'published') event(new HookPublished($hook, UserService::user()));
 

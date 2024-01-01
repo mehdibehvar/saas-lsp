@@ -25,15 +25,4 @@ class CreateHookValidator extends EntityValidator
             'main_category' => 'required|exists:core_terms,id',
         ];
     }
-
-    public function hasCustomError(): bool
-    {
-//        if (!in_array($this->requestData['main_category'], $this->requestData['categories'])) {
-//            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
-//
-//            return true;
-//        }
-
-        return false;
-    }
 }

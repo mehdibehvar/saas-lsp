@@ -9,6 +9,7 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
+use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
@@ -59,6 +60,7 @@ class CreateShortLink implements ShouldQueue
             ProductCreated::class,
             ProductUpdated::class,
             TopicCreated::class,
+            HookCreated::class,
         ]);
     }
 }
