@@ -1,18 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\LMS\Product\Services;
 
-use App\Exceptions\LSPInvalidData;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\Ip;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\UserResourceCollection;
+use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -22,7 +22,6 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductType;
-use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\ChapterResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
@@ -33,16 +32,10 @@ use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 
 class ProductRichCollector extends RichCollector
 {
-    private ProductEditorController $productEditorController;
-
-    public function __construct()
-    {
-        $this->productEditorController = new ProductEditorController();
-    }
-
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);
@@ -52,7 +45,8 @@ class ProductRichCollector extends RichCollector
                     $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                         ->whereNotNull('published_at');
                 },
-                'enrollments'])
+                'enrollments',
+            ])
             ->with(['terms'])
             ->onSale();
         $products = $apiDto->filterInstance($productsFilter);
@@ -67,7 +61,7 @@ class ProductRichCollector extends RichCollector
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        if ($request->has('count') and !is_null($request->get('count'))) {
+        if ($request->has('count') && $request->get('count') !== null) {
             $products = $products->take($request->get('count'))->get();
             $products = ProductsResource::collection($products);
         } else {
@@ -94,7 +88,8 @@ class ProductRichCollector extends RichCollector
                     $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                         ->whereNotNull('published_at');
                 },
-                'enrollments'])
+                'enrollments',
+            ])
             ->with(array_merge(['terms'], $apiDTO->getWith()))
             ->cloneQuery()
             ->where('slug', $data['id'])
@@ -116,6 +111,7 @@ class ProductRichCollector extends RichCollector
 
         if (!$prevItem) {
             $this->data['prev_item'] = null;
+
             return;
         }
 
@@ -130,6 +126,7 @@ class ProductRichCollector extends RichCollector
 
         if (!$nextItem) {
             $this->data['next_item'] = null;
+
             return;
         }
 
@@ -146,6 +143,7 @@ class ProductRichCollector extends RichCollector
 
         if (!$prevChapter) {
             $this->data['prev_chapter'] = null;
+
             return;
         }
 
@@ -167,6 +165,7 @@ class ProductRichCollector extends RichCollector
 
         if (!$nextChapter) {
             $this->data['next_chapter'] = null;
+
             return;
         }
 
@@ -181,26 +180,22 @@ class ProductRichCollector extends RichCollector
     public function chapterStats(Request $request, array $data)
     {
         $userId = UserService::user()->id;
-        if (!$data['product_id'] instanceof Product) {
-            $data['product'] = Product::find($data['product_id']);
-        } else {
-            $data['product'] = $data['product_id'];
+        $product = Product::find($data['product_id']);
+        $productItem = ProductItem::find($data['chapter_id']);
+        $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+        if(!$product){
+            throw new InvalidArgumentException('Invalid product id');
         }
-
-        if (!$data['chapter_id'] instanceof ProductItem) {
-            $data['productItem'] = ProductItem::find($data['chapter_id']);
-        } else {
-            $data['productItem'] = $data['chapter_id'];
+        if(!$productItem){
+            throw new InvalidArgumentException('Invalid product item id');
         }
-
-        $enrollment = Enrollment::findByUserAndProduct($userId, $data['product']->id);
-        if (is_null($enrollment)) {
+        if ($enrollment === null) {
             throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
         $progressPercent = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)
-            ->where('product_item_id', $data['productItem']->id)
+            ->where('product_item_id', $productItem->id)
             ->where('user_id', $userId)
             ->first()?->progress_percent ?? 0;
 
@@ -211,41 +206,26 @@ class ProductRichCollector extends RichCollector
 
     public function chapters(Request $request, array $data)
     {
-        $product = $this->findProduct($data['product_id']);
-
-        $with = [];
-        if (isset($data['with']) and is_array($data['with'])) {
-            $with = $data['with'];
-        } elseif (isset($data['with']) and is_string($data['with'])) {
-            $with = json_decode($data['with'], true) ?? [];
+        $product = Product::find($data['product_id']);
+        if (!$product) {
+            throw new InvalidArgumentException('Invalid product id');
         }
 
-        $chapters = $this->productEditorController->getAllItemsAsFlat($product, [
-            ProductItemType::Chapter,
-            ProductItemType::Contest,
-            ProductItemType::Assessment
-        ], true, $with, false);
+        $chapters = isset($data['without_headers']) && $data['without_headers']
+            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren'])
+            : ProductItem::query()->with(['publishedChildren']);
 
-        foreach ($chapters['items'] as $key => $chapter) {
-            $productItemsCount = count($chapter['items']);
-            if (auth('sanctum')->user()) {
-                $chapterItemLogsCount = EnrollmentLog::query()
-                    ->where('user_id', auth('sanctum')->user()->id)
-                    ->whereIn('product_item_id', collect($chapter['items'])->pluck('id')->toArray())
-                    ->count();
-                $chapters['items'][$key]['progress_percent'] = PercentageCalculation::part($chapterItemLogsCount)->whole($productItemsCount)->calculate();
-            }
+        $chapters = $chapters
+            ->withCount(['publishedChildren'])
+            ->where('product_id', $product->id)
+            ->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at')
+            ->orderBy('order')
+            ->get();
 
-            foreach ($chapter['items'] as $itemKey => $item) {
-                $currentItemAttachmentDuration = json_decode($item['payload'], true)['attachment_duration_sum'] ?? 0;
-                $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
-            }
+        $chapters = ChapterResourceCollection::collection($chapters);
 
-            $chapters['items'][$key]['items_count'] = $productItemsCount;
-            $chapters['items'][$key]['attachment_duration_sum'] = json_decode($chapter['payload'], true)['attachment_duration_sum'] ?? 0;
-        }
-
-        $this->data['chapters'] = $chapters;
+        $this->data['chapters'] = $chapters->toArray($request);
     }
 
     public function productItemTopics(Request $request, array $data)
@@ -267,7 +247,7 @@ class ProductRichCollector extends RichCollector
 
     public function productItemReviews(Request $request, array $data)
     {
-        if (!in_array($data['type'], [ReviewType::ItemReview->value, ReviewType::ProductReview->value])) {
+        if (!in_array($data['type'], [ReviewType::ItemReview->value, ReviewType::ProductReview->value], true)) {
             return JsonResponse::notFound('');
         }
 
@@ -278,7 +258,7 @@ class ProductRichCollector extends RichCollector
             )
             ->cloneQuery();
 
-        if ($data['type'] == ReviewType::ItemReview->value) {
+        if ($data['type'] === ReviewType::ItemReview->value) {
             $review = $review->where('type', ReviewType::ItemReview->value)->where('item_id', $data['id'])->get();
         } else {
             $review = $review->where('type', ReviewType::ProductReview->value)->where('product_id', $data['id'])->get();
@@ -293,19 +273,14 @@ class ProductRichCollector extends RichCollector
 
         $enrollment = Enrollment::findByUserAndProduct($user->id, $data['product_id']);
 
-        EnrollmentLog::visited(ProductItem::find($data['product_item_id']), $enrollment, $user, new Ip($request->ip()));
+        EnrollmentLog::visited(ProductItem::find($data['product_item_id']), $enrollment, $user, $request->ip());
 
         $this->data['enrollment'] = $enrollment;
     }
 
     public function faculty(Request $request, array $data)
     {
-        /** @var null|Product $product */
-        if ($data['product_id'] instanceof Product) {
-            $product = $data['product_id'];
-        } else {
-            $product = Product::query()->find($data['product_id']);
-        }
+        $product = Product::query()->find($data['product_id']);
 
         $this->data['faculty'] = [
             'main_teacher' => new UserResourceCollection($product?->mainTeacher()),
@@ -320,11 +295,13 @@ class ProductRichCollector extends RichCollector
 
         if (!$product) {
             $this->data['demo_videos'] = null;
+
             return;
         }
 
-        if (isset($product->meta['demo_video_urls']) and !empty($product->meta['demo_video_urls'])) {
+        if (isset($product->meta['demo_video_urls']) && !empty($product->meta['demo_video_urls'])) {
             $this->data['demo_videos'] = array_values(array_filter($product->meta['demo_video_urls'], 'is_valid_url'));
+
             return;
         }
 
@@ -372,18 +349,16 @@ class ProductRichCollector extends RichCollector
 
     public function result(string $key = null): array
     {
-        return is_null($key) ? $this->data : ($this->data[$key] ?? []);
+        return $key === null ? $this->data : ($this->data[$key] ?? []);
     }
 
-    private function findProduct($productId): Product
+    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
-        $product = Product::find($productId);
-
-        if (!$product) {
-            throw new LSPInvalidData('Product not found');
-        }
-
-        return $product;
+        return match ($methodName) {
+            'demoVideos' => DemoVideosDTO::arguments($requestData),
+            'param' => ProductParamDTO::init(Request::capture(), $requestData),
+            default => null,
+        };
     }
 
     private function findProductItem($productItemId): ProductItem
@@ -395,14 +370,5 @@ class ProductRichCollector extends RichCollector
         }
 
         return $productItem;
-    }
-
-    public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
-    {
-        return match ($methodName) {
-            'demoVideos' => DemoVideosDTO::arguments($requestData),
-            'param' => ProductParamDTO::init(Request::capture(), $requestData),
-            default => null,
-        };
     }
 }

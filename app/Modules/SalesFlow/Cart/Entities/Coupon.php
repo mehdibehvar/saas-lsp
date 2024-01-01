@@ -1,8 +1,24 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
@@ -11,8 +27,8 @@ use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEnt
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -21,58 +37,50 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
- * @property-read int $id
- * @property int $creator_id
- * @property string $label
- * @property CouponType $type
- * @property int $value
- * @property int $capacity
- * @property int $available_count
- * @property int $min_cart_price
- * @property int $limit_per_user
- *
- * @property int $owner_id
- * @property string $owner_type
- *
- * @property array $applicable_users
+ * @property int                  $id
+ * @property int                  $creator_id
+ * @property string               $label
+ * @property CouponType           $type
+ * @property int                  $value
+ * @property int                  $capacity
+ * @property int                  $available_count
+ * @property int                  $min_cart_price
+ * @property int                  $limit_per_user
+ * @property int                  $owner_id
+ * @property string               $owner_type
+ * @property array                $applicable_users
  * @property CouponEntitiesObject $applicable_entities
  * @property CouponEntitiesObject $must_have_entities
- *
- * @property boolean $is_grouped
- * @property boolean $apply_separately_to_all
- *
- * @property Carbon $expires_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
- *
- * @property User $creator
- * @property Model $ownerEntity
- * @property HasMany $carts
- * @property HasMany $items
+ * @property bool                 $is_grouped
+ * @property bool                 $apply_separately_to_all
+ * @property Carbon               $expires_at
+ * @property Carbon               $created_at
+ * @property Carbon               $updated_at
+ * @property User                 $creator
+ * @property Model                $ownerEntity
+ * @property HasMany              $carts
+ * @property HasMany              $items
  */
 class Coupon extends Model
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasAttachment;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'salesflow_coupons';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'type' => CouponType::class,
-        'is_grouped' => 'boolean',
+        'type'                    => CouponType::class,
+        'is_grouped'              => 'boolean',
         'apply_separately_to_all' => 'boolean',
-        'applicable_entities' => CouponEntities::class,
-        'must_have_entities' => CouponEntities::class,
-        'applicable_users' => 'array',
+        'applicable_entities'     => CouponEntities::class,
+        'must_have_entities'      => CouponEntities::class,
+        'applicable_users'        => 'array',
     ];
 
     protected $dates = ['expires_at'];
-
-    protected static function newFactory(): CouponFactory
-    {
-        return CouponFactory::new();
-    }
 
     public static function newLabel(): string
     {
@@ -81,21 +89,21 @@ class Coupon extends Model
 
     public function prepareCoupon(CouponData $couponData)
     {
-        $this->creator_id = $couponData->creatorId;
-        $this->label = $couponData->label;
-        $this->type = $couponData->type;
-        $this->value = $couponData->value;
-        $this->capacity = $couponData->capacity;
-        $this->available_count = $couponData->availableCount;
-        $this->min_cart_price = $couponData->minCartPrice;
-        $this->expires_at = $couponData->expiresAt;
-        $this->applicable_users = $couponData->applicableUsers;
-        $this->applicable_entities = $couponData->applicableEntities;
-        $this->must_have_entities = $couponData->mustHaveEntities;
+        $this->creator_id              = $couponData->creatorId;
+        $this->label                   = $couponData->label;
+        $this->type                    = $couponData->type;
+        $this->value                   = $couponData->value;
+        $this->capacity                = $couponData->capacity;
+        $this->available_count         = $couponData->availableCount;
+        $this->min_cart_price          = $couponData->minCartPrice;
+        $this->expires_at              = $couponData->expiresAt;
+        $this->applicable_users        = $couponData->applicableUsers;
+        $this->applicable_entities     = $couponData->applicableEntities;
+        $this->must_have_entities      = $couponData->mustHaveEntities;
         $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
-        $this->limit_per_user = $couponData->limitPerUser;
-        $this->owner_type = $couponData->ownerType;
-        $this->owner_id = $couponData->ownerId;
+        $this->limit_per_user          = $couponData->limitPerUser;
+        $this->owner_type              = $couponData->ownerType;
+        $this->owner_id                = $couponData->ownerId;
 
         return $this;
     }
@@ -114,21 +122,23 @@ class Coupon extends Model
 
     public function isApplicableUser(User $user): bool
     {
-        return !$this->applicable_users || in_array($user->id, $this->applicable_users);
+        return !$this->applicable_users || \in_array($user->id, $this->applicable_users, true);
     }
 
     public function hasUserUsedMoreThanLimitPerUser(User $user): bool
     {
         $numberUsed = Cart::query()
-            ->where(function (Builder $query) {
+            ->where(function (Builder $query): void {
                 $query->where('coupon_id', '=', $this->id)
-                    ->orWhereHas('items', function (Builder $query) {
-                       $query->where('coupon_id', '=', $this->id);
-                    });
+                    ->orWhereHas('items', function (Builder $query): void {
+                        $query->where('coupon_id', '=', $this->id);
+                    })
+                ;
             })
             ->where('status', '=', CartStatus::PAID)
             ->where('user_id', '=', $user->id)
-            ->count();
+            ->count()
+        ;
 
         return $numberUsed >= $this->limit_per_user;
     }
@@ -136,6 +146,11 @@ class Coupon extends Model
     public function isCartPriceLessThanMinCartPrice(Cart $cart): bool
     {
         return $this->min_cart_price && $this->min_cart_price > $cart->total_price;
+    }
+
+    public function getAvailableCountPercentAttribute(): int
+    {
+        return PercentageCalculation::part($this->capacity - $this->available_count)->whole($this->capacity)->calculate();
     }
 
     public function creator(): BelongsTo
@@ -148,6 +163,11 @@ class Coupon extends Model
         return $this->hasMany(Cart::class, 'coupon_id');
     }
 
+    public function paidCarts(): HasMany
+    {
+        return $this->carts()->where('status', CartStatus::PAID);
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class, 'coupon_id');
@@ -156,5 +176,10 @@ class Coupon extends Model
     public function ownerEntity(): MorphTo
     {
         return $this->morphTo('owner');
+    }
+
+    protected static function newFactory(): CouponFactory
+    {
+        return CouponFactory::new();
     }
 }
