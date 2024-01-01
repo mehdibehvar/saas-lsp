@@ -1,5 +1,5 @@
 <form class="modal" id="modal-certification" data-after-success="refresh"
-      action="{{ route('lms.enrollment.add-certification') }}"
+{{--      action="{{ route('lms.enrollment.add-certification') }}"--}}
       method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card">
