@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Database\Factories;
 
 use App\Core\General\Utilities\Faker;
@@ -15,16 +30,15 @@ class CouponFactory extends Factory
 
     public function definition()
     {
-
         return [
-            'creator_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'label' => Coupon::newLabel(),
-            'type' => $type = $this->faker->randomElement(CouponType::cases())->value,
-            'value' => $type == CouponType::PERCENT ? rand(10, 100) : Faker::RialPrice(100000, 350000),
-            'capacity' => $capacity = rand(1, 50),
-            'available_count' => rand(0, $capacity),
-            'min_cart_price' => Faker::RialPrice(1000000, 3500000),
-            'expires_at' => Carbon::now()->addDays(rand(1, 365)),
+            'creator_id'      => User::query()->inRandomOrder()->first()->getKey(),
+            'label'           => Coupon::newLabel(),
+            'type'            => $type = $this->faker->randomElement(CouponType::cases())->value,
+            'value'           => CouponType::PERCENT === $type ? random_int(10, 100) : Faker::rialPrice(100000, 350000),
+            'capacity'        => $capacity = random_int(1, 50),
+            'available_count' => random_int(0, $capacity),
+            'min_cart_price'  => Faker::rialPrice(1000000, 3500000),
+            'expires_at'      => Carbon::now()->addDays(random_int(1, 365)),
         ];
     }
 }

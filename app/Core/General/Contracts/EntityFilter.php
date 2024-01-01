@@ -111,7 +111,7 @@ abstract class EntityFilter
         return $this;
     }
 
-    public function where(string $column, string $condition, string $target): static
+    public function where(string $column, string $condition, mixed $target): static
     {
         $this->query->where($column, $condition, $target);
         return $this;

@@ -1,18 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\BPMS\Entities\Task;
 use App\Modules\Accounting\Entities\AccountingDocument;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -24,7 +26,7 @@ use Illuminate\Support\Collection;
  * @property string $params
  * @property string $card_number
  * @property string $ref_id
- * @property string $error_message
+ * @property array $error_messages
  * @property string $error_code
  * @property PaymentStatus $status
  * @property PaymentSourceDevice $source_device
@@ -35,7 +37,6 @@ use Illuminate\Support\Collection;
  * @property Carbon $verified_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
- *
  * @property Cart $cart
  * @property Gateway $gateway
  * @property Collection<AccountingDocument> $documents
@@ -51,7 +52,8 @@ class Payment extends Model
         'status' => PaymentStatus::class,
         'source_device' => PaymentSourceDevice::class,
         'error_code' => PaymentErrorCode::class,
-        'params' => 'array'
+        'params' => 'array',
+        'error_messages' => 'array'
     ];
 
     protected $dates = ['verified_at'];
@@ -66,7 +68,9 @@ class Payment extends Model
                     'amount' => $cart->final_price,
                     'status' => PaymentStatus::UNPAID->value,
                 ],
-                ['ip' => $ip]
+                [
+                    'ip' => $ip,
+                ]
             );
     }
 
@@ -76,10 +80,41 @@ class Payment extends Model
     public function paid()
     {
         if ($this->status->isPaid()) {
-            PaymentException::paymentCannotBePaid();
+            throw PaymentException::paymentHasAlreadyPaid();
         }
 
         $this->status = PaymentStatus::PAID;
+
+        return $this;
+    }
+
+    /**
+     * @throws PaymentException
+     */
+    public function failed()
+    {
+        if ($this->status->isPaid()) {
+            throw PaymentException::paymentHasAlreadyPaid();
+        }
+
+        $this->status = PaymentStatus::PAID;
+
+        return $this;
+    }
+
+    public function verifyPayment(Carbon $verifiedAt = null)
+    {
+        $verifiedAt = $verifiedAt ?? now();
+        $this->verified_at = $verifiedAt;
+
+        return $this;
+    }
+
+    public function addErrorMessage(string $message)
+    {
+        $errors = $this->error_messages;
+        $errors[] = $message;
+        $this->error_messages = $errors;
 
         return $this;
     }
@@ -116,5 +151,11 @@ class Payment extends Model
         }
 
         return $records;
+    }
+
+    protected function asJson($value)
+    {
+        // for better cast error_messages
+        return json_encode($value, JSON_UNESCAPED_UNICODE);
     }
 }

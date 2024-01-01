@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Utilities\CartPriceUtility;
 
 class UpdateCart
 {
@@ -25,8 +28,8 @@ class UpdateCart
         }
 
         $cart->items_count = $itemCount;
-        $cart->total_price = $cart->calculateTotalPrice();
-        $cart->final_price = $cart->calculateFinalPrice();
+        $cart->total_price = CartPriceUtility::calculateTotalPrice($cart);
+        $cart->final_price = CartPriceUtility::calculateFinalPrice($cart);
         $cart->save();
     }
 }
