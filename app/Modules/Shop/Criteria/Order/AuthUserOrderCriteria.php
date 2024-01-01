@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\Shop\Http\Criteria\Order;
+namespace App\Modules\Shop\Criteria\Order;
 
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;

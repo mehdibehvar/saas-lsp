@@ -72,31 +72,4 @@ class Order extends Model
 
         return $order->first();
     }
-
-    public function generateRandomCode(): void
-    {
-        $this->code = random_int(100000, 999999);
-        $this->save();
-    }
-
-    protected static function booted(): void
-    {
-        static::created(static function ($model): void {
-            $model->generateRandomCode();
-        });
-        static::saved(static function (Model $model): void {
-            if ($model->isDirty('current_status_id')) {
-                $status = $model->status;
-
-                $statusLogs   = $model->status_logs ?? [];
-                $statusLogs[] = [
-                    'id'    => $status->id,
-                    'value' => $status->name_fa,
-                ];
-                $model->updateQuietly([
-                    'status_logs' => collect($statusLogs)->unique('id')->toArray(),
-                ]);
-            }
-        });
-    }
 }

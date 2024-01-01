@@ -19,13 +19,11 @@ namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attribute\Utility\AttributeUtility;
-use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
 use App\Modules\Shop\DTOs\CreateOrUpdateProductDTO;
 use App\Modules\Shop\Entities\Product;
-use App\Modules\Shop\Entities\Variant;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
 use App\Modules\Shop\Utility\ProductUtility;

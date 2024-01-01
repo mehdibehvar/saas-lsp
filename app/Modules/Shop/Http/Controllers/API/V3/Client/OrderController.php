@@ -17,11 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
-use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\Shop\Http\Criteria\Order\AuthUserOrderCriteria;
+use App\Modules\Shop\Criteria\Order\AuthUserOrderCriteria;
 use App\Modules\Shop\Http\Requests\API\V3\Client\StoreOrderRequest;
 use App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer;
 use App\Modules\Shop\Repositories\OrderRepository;
