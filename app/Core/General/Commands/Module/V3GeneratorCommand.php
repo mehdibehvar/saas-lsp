@@ -13,7 +13,12 @@ class V3GeneratorCommand extends Command
     protected $signature = 'generate:v3 
     {--e|exclude=* : Array of namespace module or entity for exclude generate}
     {--i|include=* : Array of namespace module or entity for include generate}
-    {--f|force : Generate force if already exist.}';
+    {--f|force : Generate force if already exist.}
+    {--cl|client : Generate files for client.}
+    {--ad|admin : Generate files for admin.}
+    {--rep|repository : Generate repository.}
+    {--con|controller : Generate controller.}
+    {--tra|transformer : Generate transformer.}';
 
     protected $description = 'Generate all base v3 for modules.';
 
@@ -25,7 +30,15 @@ class V3GeneratorCommand extends Command
         $entities = FetchEntitiesMapService::handle($includes, $excludes);
 
         foreach ($entities as $entity) {
-            Artisan::call('make:v3', ['model' => $entity['namespace'], '--force' => $this->option('force')]);
+            Artisan::call('make:v3', [
+                'model' => $entity['namespace'],
+                '--force' => $this->option('force'),
+                '--client' => $this->option('client'),
+                '--admin' => $this->option('admin'),
+                '--repository' => $this->option('repository'),
+                '--controller' => $this->option('controller'),
+                '--transformer' => $this->option('transformer'),
+            ]);
         }
 
         return Command::SUCCESS;
