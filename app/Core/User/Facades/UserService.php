@@ -8,8 +8,9 @@ use Illuminate\Support\Facades\Facade;
 /**
  * Class UserService.
  *
+ * @method static check($guard = null)
  * @method static user($guard = null)
- * @method static userId()
+ * @method static userId($guard = null)
  * @method static logout()
  * @method static can(array|string $permission, User $user = null, string $guard = null)
  * @method static hasRole(string|array $role)

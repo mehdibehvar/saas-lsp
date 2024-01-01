@@ -51,4 +51,5 @@ Route::prefix('dashboard/manager')
             ->name('delete');
     });
 
-Route::redirect('/', '/dashboard');
+Route::redirect('/', '/dashboard')
+    ->name('redirect.dashboard');

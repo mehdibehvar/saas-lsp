@@ -40,7 +40,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            \App\Http\Middleware\DashAuthMiddleware::class,
+            \App\Http\Middleware\AccessControl::class,
 //            RouteModulesAuthorization::class,
         ],
 
@@ -51,6 +51,7 @@ class Kernel extends HttpKernel
         //    'throttle:1,1',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\TrackLastActiveAt::class,
+            \App\Http\Middleware\AccessControl::class,
         ],
     ];
 
@@ -72,7 +73,6 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'dash.auth' => \App\Http\Middleware\DashAuthMiddleware::class,
         'auth.sanctum.login' => \App\Http\Middleware\RedirectToLoginIfTokenIsExpired::class,
         'is.god' => CheckIfUserIsGod::class,
         'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,

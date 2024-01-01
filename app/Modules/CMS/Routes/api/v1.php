@@ -8,5 +8,5 @@ Route::prefix('cms')->group(function () {
     Route::get('param', [PostController::class, 'param']);
     Route::get('/', [PostController::class, 'list']);
     Route::get('{id}', [PostController::class, 'find']);
-    Route::put('{post:id}/signal', [PostController::class, 'signal']);
+    Route::put('{post:id}/signal', [PostController::class, 'signal'])->name('api.cms.signal');
 });

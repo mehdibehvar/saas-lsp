@@ -19,7 +19,16 @@ class WebResponse
 
     public static function redirect(string $toRoute, array $with = [], int $statusCode = Response::HTTP_OK): RedirectResponse
     {
-        return redirect()->route($toRoute)->setStatusCode($statusCode)->with($with);
+        if (is_valid_url($toRoute)) {
+            return redirect()
+                ->to($toRoute)
+                ->setStatusCode($statusCode);
+        }
+
+        return redirect()
+            ->route($toRoute)
+            ->setStatusCode($statusCode)
+            ->with($with);
     }
 
     public static function redirectBack(int $statusCode = null): RedirectResponse

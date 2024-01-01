@@ -10,9 +10,14 @@ use Illuminate\Support\Facades\Auth;
 //TODO refactor this
 class UserService
 {
+    public function check(string $guard = null): bool
+    {
+        return Auth::guard($guard)->check();
+    }
+
     public function user($guard = null): Authenticatable|null
     {
-        if (!(auth()->check() or auth('sanctum')->check()) && !App::isProduction()) {
+        if (!(auth()->check() || auth('sanctum')->check())) {
             return null;
         }
         return Auth::guard($guard)->user() ?? Auth::guard('sanctum')->user();
@@ -20,10 +25,11 @@ class UserService
 
     public function userId($guard = null): ?int
     {
-        if (!(auth()->check() or auth('sanctum')->check()) and !App::isProduction()) {
+        if (!(auth()->check() || auth('sanctum')->check())) {
             return null;
         }
-        return Auth::guard($guard)->user()->id ?? (Auth::guard('sanctum')->user()->id ?? null);
+
+        return Auth::guard($guard)->id() ?? (Auth::guard('sanctum')->id());
     }
 
     public function logout(): void

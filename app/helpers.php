@@ -342,7 +342,7 @@ if (!function_exists('get_required_registration_fields')) {
 }
 
 if (!function_exists('get_verification_fields')) {
-    function get_verification_fields()
+    function get_verification_fields(): array
     {
         $verificationFields = json_decode(setting('verification_fields'), true);
 
@@ -437,9 +437,13 @@ if (!function_exists('remove_shared_cookie')) {
 }
 
 if (!function_exists('client_url')) {
-    function client_url($path = '')
+    function client_url($path = ''): ?string
     {
-        $base = rtrim(setting('client_url'), '/');
+        $url = setting('client_url');
+        if (null === $url){
+            return null;
+        }
+        $base = rtrim($url, '/');
         $path = ltrim($path, '/');
 
         return "{$base}/{$path}";
