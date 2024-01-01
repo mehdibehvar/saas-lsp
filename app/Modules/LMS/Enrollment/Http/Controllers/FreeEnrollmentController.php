@@ -94,6 +94,8 @@ class FreeEnrollmentController extends Controller
             ++$enrolledChapterCount;
         }
 
-        return JsonResponse::success(sprintf('%s ثبت نام در سرفصل انجام شد', $enrolledChapterCount));
+        return JsonResponse::success(
+            sprintf('%s ثبت نام در سرفصل انجام شد', $enrolledChapterCount)
+        );
     }
 }

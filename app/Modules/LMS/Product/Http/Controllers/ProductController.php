@@ -165,7 +165,7 @@ class ProductController extends Controller
         $mainVideosCount = $productStatService->productItemsThatHaveMainVideoCount();
 
         return WebResponse::view(
-            'modules.lms.product.form-upload-catalogue-banner',
+            'modules.lms.product.form-upload-catalogue-banner-sidebar',
             compact('seo', 'meta', 'product', 'deleteCode', 'channels', 'uploadedVideosCountToStreamService', 'mainVideosCount')
         );
     }

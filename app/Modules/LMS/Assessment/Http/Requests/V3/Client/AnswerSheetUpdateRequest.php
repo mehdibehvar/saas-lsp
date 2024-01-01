@@ -11,11 +11,11 @@ class AnswerSheetUpdateRequest extends BaseRequest
         return [];
         /*return [
 		'id' => 'required',
-		'quiz_id' => 'required',
+		'kata_id' => 'required',
+		'user_id' => 'required',
+		'xp' => 'required',
 		'status' => 'required',
-		'is_time_up' => 'required',
 		'started_at' => 'required',
-		'modified_at' => 'required',
 	];*/
     }
 }

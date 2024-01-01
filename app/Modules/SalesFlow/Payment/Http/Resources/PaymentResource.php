@@ -1,18 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Payment\Http\Resources;
 
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @property-read Payment $payment
+ */
 class PaymentResource extends JsonResource
 {
     public function toArray($request): array
     {
         return [
-            'id' => $this->id,
-            'status' => $this->status,
-            'updated_at' => $this->updated_at,
-            'cart_id' => $this->cart_id,
+            'id' => $this->resource->id,
+            'status' => $this->resource->status,
+            'updated_at' => $this->resource->updated_at,
+            'cart_id' => $this->resource->cart_id,
         ];
     }
 }
