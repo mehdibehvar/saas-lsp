@@ -40,7 +40,7 @@ export default defineConfig({
                 'resources/assets/js/helpers.js',
                 'resources/assets/js/auth.js',
                 'resources/assets/js/pages/lms-product-screen.js',
-                'resources/assets/js/pages/lms-product-video-player.js',
+                'resources/assets/js/pages/video-player-handler.js',
                 'resources/assets/js/pages/select2/users-select2.js',
                 'resources/assets/js/pages/workflow-tasks.js',
                 ///pages

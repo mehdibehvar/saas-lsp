@@ -52,7 +52,13 @@
     </div>
 @endsection
 @section('footer')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/video-player-handler.js')
+}}"></script>
     <script type="module" src="{{ Vite::asset('resources/assets/js/pages/lms-product-screen.js') }}"></script>
-    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/lms-product-video-player.js') }}"></script>
     @include('Script::ckeditor')
+    <script>
+        window.addEventListener("load", function () {
+            initializeHandlerPlayer('.video-screen');
+        });
+    </script>
 @endsection
