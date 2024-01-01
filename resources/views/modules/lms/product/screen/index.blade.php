@@ -58,7 +58,7 @@
     @include('Script::ckeditor')
     <script>
         window.addEventListener("load", function () {
-            initializeHandlerPlayer('.video-screen');
+            initializePlayerHandler('.video-screen');
         });
     </script>
 @endsection

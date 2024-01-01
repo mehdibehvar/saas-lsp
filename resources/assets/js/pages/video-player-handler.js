@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-    window.initializeHandlerPlayer = function (videoScreenSelector) {
+    window.initializePlayerHandler = function (videoScreenSelector) {
         let videoScreen = document.querySelector(videoScreenSelector);
         if (!videoScreen) {
             console.error('Video Screen element not found! You can\'t log player events');
