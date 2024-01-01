@@ -8,13 +8,6 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 class ShopRouteServiceProvider extends ServiceProvider
 {
     /**
-     * The module namespace to assume when generating URLs to actions.
-     *
-     * @var string
-     */
-    protected $moduleNamespace = 'App\Modules\Shop\Shared\Http\Controllers';
-
-    /**
      * Called before routes are registered.
      *
      * Register any model bindings or pattern based filters.
@@ -48,7 +41,6 @@ class ShopRouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         Route::middleware('web')
-            ->namespace($this->moduleNamespace)
             ->group(module_path('Shop', '/Routes/web.php'));
     }
 
@@ -63,7 +55,6 @@ class ShopRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api/v1')
             ->middleware('api')
-            ->namespace($this->moduleNamespace)
             ->group(module_path('Shop', '/Routes/api/v1.php'));
     }
 }
