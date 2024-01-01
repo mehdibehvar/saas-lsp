@@ -48,10 +48,10 @@ class CreateOrUpdateProductDTO
         $productDTO->categoryId =
             $data['category']['id'] ?? null;
         $productDTO->brandId =
-            $data['brand']['id']                                                                          ?? null;
-        $productDTO->shortDescription    = $data['short_description']                                        ?? null;
+            $data['brand']['id']                                                                              ?? null;
+        $productDTO->shortDescription    = $data['short_description']                                         ?? null;
         $productDTO->longDescription     = $data['long_description']                                          ?? null;
-        $productDTO->recommendedProducts = self::filterRecommendedProducts($data['recommended_products']) ?? null;
+        $productDTO->recommendedProducts = self::filterRecommendedProducts($data['recommended_products'])     ?? null;
 
         return $productDTO;
     }

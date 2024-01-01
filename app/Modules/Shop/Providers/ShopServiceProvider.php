@@ -45,6 +45,7 @@ class ShopServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->register(ShopRouteServiceProvider::class);
+        $this->app->register(ShopEventServiceProvider::class);
     }
 
     /**

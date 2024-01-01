@@ -17,33 +17,51 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
+use App\Core\Attribute\Utility\AttributeUtility;
+use App\Core\Term\Criteria\ShopParentCategoryCriteria;
+use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\Shop\Criteria\Variant\FilterByCategoryIdCriteria;
+use App\Modules\Shop\Criteria\Variant\HasInventoryCriteria;
 use App\Modules\Shop\Http\Transformers\V3\Client\ProductFilterTransformer;
 use App\Modules\Shop\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\Shop\Repositories\ProductRepository;
+use App\Modules\Shop\Repositories\VariantRepository;
 use Illuminate\Http\Request;
 
 class ProductController extends BaseClientAPIController
 {
-    public function __construct()
-    {
+    protected VariantRepository $variantRepository;
+    protected TermRepository $termRepository;
+
+    public function __construct(
+        VariantRepository $variantRepository,
+        TermRepository $termRepository
+    ) {
         parent::__construct(resolve(ProductRepository::class), resolve(ProductTransformer::class));
+        $this->variantRepository = $variantRepository;
+        $this->termRepository    = $termRepository;
     }
 
     public function filter(Request $request)
     {
-        $filterData = $this->repository->filterAllCategories();
+        $attributes = [];
+        $categories = $this->termRepository->pushCriteria(ShopParentCategoryCriteria::class)->all();
+        $this->variantRepository->pushCriteria(HasInventoryCriteria::class);
 
         if ($request->filled('category_id')) {
             $categoryId = $request->get('category_id');
-            $filterData = $this->repository->filterByCategory($categoryId);
+            $category   = $this->termRepository->find($categoryId);
+            $categories = $this->termRepository->findByField('parent_id', $categoryId)->all();
+            $attributes = AttributeUtility::getAllAttributesForCategory($category, (int) $categoryId);
+            $this->variantRepository->pushCriteria(new FilterByCategoryIdCriteria((int) $categoryId));
         }
 
-        $minPrice = $filterData['variants']->min('price_percent');
-        $maxPrice = $filterData['variants']->max('price_percent');
+        $minPrice = $this->variantRepository->min('price_percent');
+        $maxPrice = $this->variantRepository->max('price_percent');
         $data     = [
-            'attributes' => $filterData['attributes'],
-            'categories' => $filterData['categories'],
+            'attributes' => $attributes,
+            'categories' => $categories,
             'min_price'  => null === $minPrice ? 0 : $minPrice,
             'max_price'  => null === $maxPrice ? 0 : $maxPrice,
         ];
