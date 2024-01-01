@@ -1,0 +1,275 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\SalesFlow\Payment\Services\PayFlow;
+
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
+use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
+use Closure;
+use Exception;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Shetabit\Multipay\Contracts\ReceiptInterface;
+use Shetabit\Multipay\Exceptions\InvalidPaymentException;
+use Shetabit\Multipay\Exceptions\InvoiceNotFoundException;
+use Shetabit\Multipay\Exceptions\PurchaseFailedException;
+use Shetabit\Multipay\Invoice;
+use Shetabit\Multipay\RedirectionForm;
+use Shetabit\Payment\Facade\Payment as PaymentFacade;
+
+class PayFlowManager
+{
+    public function __construct(
+        private Payment $payment,
+        private PayHasher $hasher
+    ) {
+    }
+
+    public function pay(string $hash): PaymentTransferObject
+    {
+        $redirectUrl = $this->getRedirectUrl();
+        $user = $this->payment->cart->user;
+
+        if ($this->payment->status->isPaid()) {
+            return $this->managePaidRequest($redirectUrl, 'پرداخت شما قبلا انجام شده است');
+        }
+
+        if (! $this->hasher->isHashValid($hash, $this->payment)) {
+            return $this->handleInvalidHash($redirectUrl);
+        }
+
+        if ($this->payment->amount === 0) {
+            return $this->handleZeroAmountPayment($redirectUrl);
+        }
+
+        try {
+            $result = $this->sendPayRequest();
+
+            return (new PaymentTransferObject(
+                $result->getAction(),
+                PaymentTransferObject::SUCCESS,
+                '',
+                $this->payment->source_device,
+                $result->getInputs()
+            ))
+                ->setForm('redirect')
+                ->setMethod($result->getMethod());
+        } catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage() :
+                'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
+            $this->updateToUnpaid(PaymentErrorCode::PAY_FAILED, $e->getMessage());
+            event(new PaymentFailed($this->payment, $user));
+
+            return new PaymentTransferObject(
+                $redirectUrl,
+                PaymentTransferObject::FAILED,
+                $errorMessage,
+                $this->payment->source_device,
+            );
+        }
+    }
+
+    public function verify(string $hash, array $params = []): PaymentTransferObject
+    {
+        $user = $this->payment->cart->user;
+        $redirectUrl = $this->getRedirectUrl();
+
+        if ($this->payment->status->isPaid()) {
+            return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.');
+        }
+
+        if (! $this->hasher->isHashValid($hash, $this->payment)) {
+            return $this->handleInvalidHash($redirectUrl);
+        }
+
+        if ($this->checkConflictPrice()) {
+            return $this->handleConflictPrice($redirectUrl);
+        }
+
+        DB::beginTransaction();
+        try {
+            $this->updateToPaid($this->verifyPayRequest(), $params);
+            event(new PaymentPaid($this->payment, $user));
+            DB::commit();
+
+            event(new SalesFlowCompleted($this->payment->cart, $user));
+
+            return new PaymentTransferObject(
+                $redirectUrl,
+                PaymentTransferObject::SUCCESS,
+                'پرداخت با موفقیت انجام شد.',
+                $this->payment->source_device
+            );
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            if (! $e instanceof InvalidPaymentException) {
+                Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            }
+
+            $this->updateToUnpaid(PaymentErrorCode::VERIFY_FAILED, $e->getMessage(), $params);
+            event(new PaymentFailed($this->payment, $user));
+
+            $message = $e instanceof InvalidPaymentException ? $e->getMessage() :
+                'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
+
+            return new PaymentTransferObject(
+                $redirectUrl,
+                PaymentTransferObject::FAILED,
+                $message,
+                $this->payment->source_device,
+            );
+        }
+    }
+
+    public function managePaidRequest(string $redirectUrl, string $message): PaymentTransferObject
+    {
+        $user = $this->payment->cart->user;
+        if (! $this->payment->cart->status->isPaid()) {
+            event(new PaymentPaid($this->payment, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $user));
+        }
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::SUCCESS,
+            $message,
+            $this->payment->source_device
+        );
+    }
+
+    private function getRedirectUrl(): string
+    {
+        return str_replace('###payment_id###', (string)$this->payment->id, $this->payment->redirect_url);
+    }
+
+    private function handleInvalidHash(string $redirectUrl): PaymentTransferObject
+    {
+        $this->updateToUnpaid(PaymentErrorCode::HASH_FAILED);
+        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'خطا در روند پرداخت',
+            $this->payment->source_device,
+        );
+    }
+
+    private function handleZeroAmountPayment(string $redirectUrl): PaymentTransferObject
+    {
+        $this->payment->verifyPayment()->paid()->save();
+
+        $user = $this->payment->cart->user;
+        event(new PaymentPaid($this->payment, $user));
+        event(new SalesFlowCompleted($this->payment->cart, $user));
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::SUCCESS,
+            'ثبت نام شما انجام شد.',
+            $this->payment->source_device
+        );
+    }
+
+    /**
+     * @throws Exception
+     */
+    private function sendPayRequest(): RedirectionForm
+    {
+        $gateway = $this->payment->gateway;
+
+        return PaymentFacade::via($gateway->driver)
+            ->config($gateway->auth_info->data)
+            ->callbackUrl($this->getCallbackUrl())
+            ->purchase(
+                (new Invoice())->amount($this->payment->amount),
+                $this->getCallbackClosure()
+            )
+            ->pay();
+    }
+
+    /**
+     * @throws InvoiceNotFoundException
+     * @throws Exception
+     */
+    private function verifyPayRequest(): ReceiptInterface
+    {
+        $gateway = $this->payment->gateway;
+
+        return PaymentFacade::via($gateway->driver)
+            ->config($gateway->auth_info->data)
+            ->amount($this->payment->amount)
+            ->transactionId($this->payment->transaction_id)
+            ->verify();
+    }
+
+    private function handleConflictPrice(string $redirectUrl): PaymentTransferObject
+    {
+        $this->updateToUnpaid(PaymentErrorCode::PRICE_FAILED);
+        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
+            $this->payment->source_device,
+        );
+    }
+
+    private function checkConflictPrice(): bool
+    {
+        return $this->payment->amount !== $this->payment->cart->final_price;
+    }
+
+    /**
+     * This closure save payment transaction id.
+     */
+    private function getCallbackClosure(): Closure
+    {
+        $payment = $this->payment;
+
+        return function ($driver, $transactionId) use ($payment) {
+            $payment->transaction_id = $transactionId;
+            $payment->save();
+        };
+    }
+
+    private function getCallbackUrl(): string
+    {
+        return route(
+            'payment.callback',
+            [
+                'payment' => $this->payment->id,
+                'hash' => $this->hasher->makeHash($this->payment),
+            ]
+        );
+    }
+
+    private function updateToUnpaid(PaymentErrorCode $errorCode, string $errorMessage = null, array $params = []): void
+    {
+        $this->payment->ref_id = null;
+        $this->payment->params = $params;
+        $this->payment->addErrorMessage($errorMessage ?? $errorCode->toPersian());
+        $this->payment->error_code = $errorCode;
+        $this->payment->verified_at = null;
+        $this->payment->status = PaymentStatus::UNPAID;
+        $this->payment->save();
+    }
+
+    private function updateToPaid(ReceiptInterface $receipt, array $params = []): void
+    {
+        $this->payment->ref_id = $receipt->getReferenceId();
+        $this->payment->params = $params;
+        $this->payment->error_code = null;
+        $this->payment->verified_at = now();
+        $this->payment->status = PaymentStatus::PAID;
+        $this->payment->save();
+    }
+}

@@ -17,7 +17,7 @@
                 <i class="si-refresh-cw-r me-auto reload-coupon-code" style="cursor: pointer"></i>
             </label>
             <input type="text" name="label" class="ltr" data-name="{{ $task->username }}"
-                   value="{{ $coupon->label ?? newLabel() }}">
+                   value="{{ $coupon->label ?? new_label() }}">
         </div>
     </div>
 
@@ -27,7 +27,7 @@
             <select name="type" class="select2">
                 @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
                     <option {{ (!$coupon && $type->isDefault()) || $coupon?->type == $type ? 'selected' : '' }}
-                        value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                            value="{{ $type->value }}">{{ $type->toPersian() }}</option>
                 @endforeach
             </select>
         </div>

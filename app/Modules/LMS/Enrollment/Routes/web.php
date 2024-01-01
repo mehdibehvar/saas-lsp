@@ -16,8 +16,9 @@ declare(strict_types = 1);
  */
 
 use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentController;
-use App\Modules\LMS\Enrollment\Http\Controllers\ImportEnrollmentController;
+use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentDataExchangeController;
 use App\Modules\LMS\Enrollment\Http\Controllers\FreeEnrollmentController;
+use App\Modules\LMS\Enrollment\Http\Controllers\ImportEnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\UserEnrollmentController;
 use Illuminate\Support\Facades\Route;
 
