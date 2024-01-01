@@ -35,7 +35,7 @@ class AuthController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
-
+        
         return JsonResponse::success('');
     }
 
