@@ -35,9 +35,9 @@ Route::prefix('core/quiz/question')
             ->can('update', 'question')
             ->name('update');
 
-        Route::post('{question}/toggle/status', [QuestionController::class, 'toggleStatus'])
+/*        Route::post('{question}/toggle/status', [QuestionController::class, 'toggleStatus'])
             ->can('update', 'question')
-            ->name('toggleStatus');
+            ->name('toggleStatus');*/
 
         Route::post('{question}/delete', [QuestionController::class, 'delete'])
             ->can('delete', 'question')

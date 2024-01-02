@@ -18,7 +18,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function () {
     Route::put('', [UserActionController::class, 'update']);
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);
     Route::get('chapter-enrollments', [ChapterEnrollmentController::class, 'getUserChapterEnrollments']);
-    Route::get('stats', [UserActionController::class, 'getStats']);
+    Route::get('stats', [UserInformationController::class, 'getStats']);
     Route::put('resume-banner', [UserActionController::class, 'uploadResumeBanner']);
     Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
     Route::put('upload-profile-image', [UserActionController::class, 'uploadProfileImage']);
