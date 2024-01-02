@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -17,18 +32,21 @@ use App\Core\ShortLink\Validator\ShortLinkValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class ShortLinkController
 {
     public function list(Request $request, LinkShortenerManager $manager)
     {
-        $pageSize = $request->get('p', config('pagination.default_per_page'));
-        $shortLinks = (new ShortLinkFilter)
+        $pageSize   = $request->get('p', config('pagination.default_per_page'));
+        $shortLinks = (new ShortLinkFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
-            ->paginate($pageSize);
+            ->paginate($pageSize)
+        ;
 
         $defaultDomain = DomainUtility::getDefault();
+
         /** @var array<ShortLinkSource> $sources */
         $sources = ShortLinkSource::cases();
 
@@ -46,22 +64,21 @@ class ShortLinkController
     public function createOrUpdate(Request $request, ShortLink $shortLink, LinkShortener $shortener)
     {
         $validator = ShortLinkValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $data = (new LinkData($validator->get('url')))
+        $user      = UserService::user();
+        $data      = (new LinkData($validator->get('url')))
             ->withUtmCampaign()
             ->setCreatorId($user->id)
             ->setSource(ShortLinkSource::find($validator->get('source')))
-            ->setDomainId($validator->get('domain_id'))
-            ->setSlug($validator->get('slug'));
+            ->setDomainId((int)$validator->get('domain_id'))
+            ->setSlug($validator->get('slug'))
+        ;
 
         try {
-
             if ($shortLink->exists) {
                 $shortener->update($shortLink, $data);
             } else {
                 $shortener->create($data);
             }
-
         } catch (ShortenerExceptions $e) {
             return JsonResponse::error($e->getMessage());
         }
@@ -82,24 +99,25 @@ class ShortLinkController
 
     public function getDomains(Request $request, LinkShortenerManager $manager)
     {
-        $domains = Cache::remember(
-            'link_shortener_domains',
-            60 * 60 * 24,
-            function () use ($manager, $request) {
-
-                try {
+        try {
+            $domains = Cache::remember(
+                'link_shortener_domains',
+                60 * 60 * 24,
+                static function () use ($manager, $request) {
                     return $manager->getDomains(
                         (new DomainParams())
                             ->setPage($request->get('page', 1))
                             ->setSearch($request->get('s'))
                             ->setSort('desc')
                     );
-                } catch (ShortenerExceptions $e) {
-                    return [];
                 }
+            );
+        } catch (ShortenerExceptions $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
-            }
-        );
+            return [];
+        }
+
 
         return JsonResponse::success('', ['data' => $domains]);
     }

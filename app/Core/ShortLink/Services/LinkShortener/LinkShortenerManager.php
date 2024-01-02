@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Services\LinkShortener;
 
 use App\Core\ShortLink\Services\LinkShortener\Contract\Shortener;
@@ -16,8 +31,8 @@ class LinkShortenerManager
 
     public function __construct()
     {
-        $provider = config('services.shortener.provider');
-        $class = LinkShortenerMap::from($provider)->getClass();
+        $provider        = config('services.shortener.provider');
+        $class           = LinkShortenerMap::from($provider)->getClass();
         $this->shortener = resolve($class);
     }
 
@@ -31,7 +46,7 @@ class LinkShortenerManager
     public function getClicks(array $ids, ?int $timeout = null): array
     {
         $clicks = $this->all(
-            (new FilterParams)->setIds(
+            (new FilterParams())->setIds(
                 implode(',', $ids)
             ),
             $timeout
@@ -47,7 +62,7 @@ class LinkShortenerManager
     {
         $response = $this->shortener->create($linkData);
 
-        if ($response['status'] != 200) {
+        if (200 !== $response['status']) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
@@ -63,7 +78,7 @@ class LinkShortenerManager
     {
         $response = $this->shortener->update($linkId, $linkData);
 
-        if ($response['status'] != 200) {
+        if (200 !== $response['status']) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
@@ -79,11 +94,11 @@ class LinkShortenerManager
     {
         $response = $this->shortener->delete($linkId);
 
-        if ($response['status'] == 404) {
+        if (404 === $response['status']) {
             return true;
         }
 
-        if ($response['status'] != 200) {
+        if (200 !== $response['status']) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
@@ -101,7 +116,7 @@ class LinkShortenerManager
             $domainParams ?? DomainParams::empty()
         );
 
-        if (isset($response['status']) && $response['status'] != 200) {
+        if (isset($response['status']) && 200 !== $response['status']) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
@@ -117,7 +132,7 @@ class LinkShortenerManager
     {
         $response = $this->shortener->getStatistics($linkId, $statisticsParams);
 
-        if (isset($response['status']) && $response['status'] != 200) {
+        if (isset($response['status']) && 200 !== $response['status']) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
@@ -132,8 +147,8 @@ class LinkShortenerManager
             return 'در ارتباط با سرویس دهنده مشکلی رخ داده است.';
         }
 
-        if (is_array($response['message'])) {
-            return collect(reset($response['message']))->first();
+        if (\is_array($response['message'])) {
+            return \collect(reset($response['message']))->first();
         }
 
         return $response['message'];
