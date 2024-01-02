@@ -51,6 +51,20 @@ class HookController extends Controller
         return WebResponse::view('modules.cms.hooks.add', compact('personas', 'categories', 'tags', 'hookStatus'));
     }
 
+    public function addNew()
+    {
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        $hookStatus = HookStatus::cases();
+
+        return WebResponse::view('modules.cms.hooks.add-new', compact('personas', 'categories', 'tags', 'hookStatus'));
+    }
+
     public function create(Request $request)
     {
         CreateHookValidator::validateOrFail($request->all());
@@ -86,6 +100,21 @@ class HookController extends Controller
         $hookStatus = HookStatus::cases();
 
         return WebResponse::view('modules.cms.hooks.edit', compact('personas', 'categories', 'tags', 'hookStatus', 'hook'));
+
+    }
+
+    public function editNew(Hook $hook)
+    {
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        $hookStatus = HookStatus::cases();
+
+        return WebResponse::view('modules.cms.hooks.edit-new', compact('personas', 'categories', 'tags', 'hookStatus', 'hook'));
 
     }
 
