@@ -84,6 +84,7 @@ export default defineConfig({
                 'resources/assets/js/configs/videojs.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
                 'resources/assets/js/plugins/ckeditor/ckeditor.js',
+                'resources/assets/js/plugins/arvancloud/arvanplayer.js',
                 ///for clients
                 'resources/assets/js/clients-pageEditor.js',
                 'resources/assets/js/clients-base.js',
