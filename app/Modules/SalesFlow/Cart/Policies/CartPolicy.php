@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
@@ -26,13 +28,10 @@ class CartPolicy
 
     public function add(User $user, Model $entity): AccessResponse
     {
-        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products']) && CartItem::query()
+        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products'], true) && CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->where('user_id', '=', $user->id)
-                    ->whereIn('status', [
-                        CartStatus::PENDING->value, CartStatus::DRAFT->value,
-                        CartStatus::FAILED->value, CartStatus::PAID->value
-                    ]);
+                    ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::PAID]);
             })
             ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->getKey())
@@ -40,7 +39,7 @@ class CartPolicy
             return AccessResponse::deny('این محصول در سبد شما وجود دارد یا قبلا توسط شما خریداری شده است.');
         }
 
-        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products']) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
+        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products'], true) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
             return AccessResponse::deny('شما قبلا در این دوره ثبت نام کرده اید.');
         }
 

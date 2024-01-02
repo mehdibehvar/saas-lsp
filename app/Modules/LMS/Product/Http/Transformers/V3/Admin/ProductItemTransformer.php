@@ -6,11 +6,9 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
-use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
 use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\QuestionTransformer;
 use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\FormFieldTransformer;
@@ -78,85 +76,99 @@ class ProductItemTransformer extends BaseTransformer
 
         return $this->item($product, new ProductTransformer($this->request), 'product');
     }
-    public function includeNotes(ProductItem $productItem): Collection
+
+    public function includeNotes(ProductItem $productItem): Collection
     {
         $notes = $productItem->notes;
 
         return $this->collection($notes, new NoteTransformer($this->request), 'notes');
     }
-    public function includeTopics(ProductItem $productItem): Collection
+
+    public function includeTopics(ProductItem $productItem): Collection
     {
         $topics = $productItem->topics;
 
         return $this->collection($topics, new TopicTransformer($this->request), 'topics');
     }
-    public function includeReviews(ProductItem $productItem): Collection
+
+    public function includeReviews(ProductItem $productItem): Collection
     {
         $reviews = $productItem->reviews;
 
         return $this->collection($reviews, new ReviewTransformer($this->request), 'reviews');
     }
-    public function includeItems(ProductItem $productItem): Collection
+
+    public function includeItems(ProductItem $productItem): Collection
     {
         $items = $productItem->items;
 
         return $this->collection($items, new ProductItemTransformer($this->request), 'items');
     }
-    public function includePublishedItems(ProductItem $productItem): Collection
+
+    public function includePublishedItems(ProductItem $productItem): Collection
     {
         $publishedItems = $productItem->publishedItems;
 
         return $this->collection($publishedItems, new ProductItemTransformer($this->request), 'publishedItems');
     }
-    public function includeParent(ProductItem $productItem): Item
+
+    public function includeParent(ProductItem $productItem): Item
     {
         $parent = $productItem->parent;
 
         return $this->item($parent, new ProductItemTransformer($this->request), 'parent');
     }
-    public function includeLog(ProductItem $productItem): Item
+
+    public function includeLog(ProductItem $productItem): Item
     {
         $log = $productItem->log;
 
         return $this->item($log, new EnrollmentLogTransformer($this->request), 'log');
     }
-    public function includeEnrollmentLog(ProductItem $productItem): Item
+
+    public function includeEnrollmentLog(ProductItem $productItem): Item
     {
         $enrollmentLog = $productItem->enrollmentLog;
 
         return $this->item($enrollmentLog, new EnrollmentLogTransformer($this->request), 'enrollmentLog');
     }
-    public function includeRootItem(ProductItem $productItem): Item
+
+    public function includeRootItem(ProductItem $productItem): Item
     {
         $rootItem = $productItem->rootItem;
 
         return $this->item($rootItem, new ProductItemTransformer($this->request), 'rootItem');
     }
-    public function includeKataQuestion(ProductItem $productItem): Item
+
+    public function includeKataQuestion(ProductItem $productItem): Item
     {
         $kataQuestion = $productItem->kataQuestion;
 
         return $this->item($kataQuestion, new QuestionTransformer($this->request), 'kataQuestion');
     }
-    public function includeFields(ProductItem $productItem): Collection
+
+    public function includeFields(ProductItem $productItem): Collection
     {
         $fields = $productItem->fields;
 
         return $this->collection($fields, new FormFieldTransformer($this->request), 'fields');
     }
-    public function includeChildren(ProductItem $productItem): Collection
+
+    public function includeChildren(ProductItem $productItem): Collection
     {
         $children = $productItem->children;
 
         return $this->collection($children, new ProductItemTransformer($this->request), 'children');
     }
-    public function includePublishedChildren(ProductItem $productItem): Collection
+
+    public function includePublishedChildren(ProductItem $productItem): Collection
     {
         $publishedChildren = $productItem->publishedChildren;
 
         return $this->collection($publishedChildren, new ProductItemTransformer($this->request), 'publishedChildren');
     }
-    public function includeAttachments(ProductItem $productItem): Collection
+
+    public function includeAttachments(ProductItem $productItem): Collection
     {
         $attachments = $productItem->attachments;
 

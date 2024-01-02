@@ -16,11 +16,15 @@
             <div class="separator me-3"></div>
         </div>
         <div class="list-col lg d-inline-block">
+            <span class="subtitle fs-13 d-inline-block fa-number">مجموع فروش: {{ nice_price($coupon->total_paid_carts_price) }}</span>
+            <span class="subtitle fs-13 d-inline-block fa-number">مجموع تخفیف های اعمال شده: {{ nice_price($coupon->total_applied_discount_price) }}</span>
+            <span class="subtitle fs-13 d-inline-block fa-number">تعداد خریدهای موفق: {{ to_persian($coupon->paid_carts_count)  }}</span>
+        </div>
+        <div class="list-col lg d-inline-block">
             <span class="subtitle fs-13 d-inline-block fa-number">(ظرفیت: {{ $coupon->capacity }})</span>
-            <span class="text-success fs-13 fa-number">{{ $coupon->available_count }} نفر باقیمانده</span>
+            @include('Component::progress-circle', ['class'=>'d-none d-sm-flex','percent' => ($coupon->available_count_percent)])
             <div class="d-block fs-14 fa-number">{!! $coupon->type->isAmount() ? number_format($coupon->value).' <span class="fs-13 subtitle d-inline-block">تومان</span>' : $coupon->value.'٪' !!}</div>
         </div>
-{{--        <div class="list-col md">test</div>--}}
         <div class="list-col xs d-inline-block fs-13 fw-600 {{ $coupon->isActive() ? 'text-success' : 'text-danger' }}">{{ $coupon->isActive() ? 'فعال' : 'غیرفعال' }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>

@@ -1,12 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
-use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -24,10 +25,8 @@ use RuntimeException;
  * @property int $price
  * @property int $final_price
  * @property int $quantity
- *
  * @property Carbon $created_at
  * @property Carbon $updated_at
- *
  * @property Cart $cart
  * @property Coupon $coupon
  * @property Model $entity
@@ -40,19 +39,20 @@ class CartItem extends Model
 
     protected $guarded = ['id'];
 
-    protected static function newFactory(): CartItemFactory
-    {
-        return CartItemFactory::new();
-    }
-
-    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, ?Model $variant = null, $quantity = 1): self
-    {
+    public static function newItem(
+        Cart $cart,
+        Model $entity,
+        ?Coupon $coupon = null,
+        ?Model $variant = null,
+        $quantity = 1
+    ): self {
         $item = self::query()
             ->where('cart_id', '=', $cart->id)
             ->where('entity_type', '=', $entity->getMorphClass())
             ->where('entity_id', '=', $entity->id)
-            ->when($variant,
-                fn($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
+            ->when(
+                $variant,
+                fn ($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
             )
             ->first();
         if ($item) {
@@ -61,7 +61,7 @@ class CartItem extends Model
 
         $item = new self();
         $item->cart_id = $cart->id;
-        if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
+        if ($coupon && CouponUtility::doesCouponBelongToEntity($coupon, $entity)) {
             $item->coupon_id = $coupon->id;
         }
         if ($entity->getMorphClass() === 'shop_products' && $variant) {
@@ -117,11 +117,11 @@ class CartItem extends Model
         }
 
         $cart = $this->cart;
-        if (!$cart) {
-            throw new RuntimeException("The cart item with id '$this->id' is not connected to any cart!");
+        if (! $cart) {
+            throw new RuntimeException("The cart item with id '{$this->id}' is not connected to any cart!");
         }
         $cartCoupon = $cart->coupon;
-        if (!$cartCoupon) {
+        if (! $cartCoupon) {
             return $this->price;
         }
 
@@ -135,5 +135,10 @@ class CartItem extends Model
         $percent = ($cart->coupon->value * 100) / $cart->total_price;
 
         return max(floor($this->price - (($this->price * $percent) / 100)), 0);
+    }
+
+    protected static function newFactory(): CartItemFactory
+    {
+        return CartItemFactory::new();
     }
 }

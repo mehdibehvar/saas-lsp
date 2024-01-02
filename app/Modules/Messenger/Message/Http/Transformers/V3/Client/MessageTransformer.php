@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Messenger\Message\Entities\Message;
-use App\Modules\Messenger\Message\Http\Transformers\V3\Client\MessageTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer;
 
@@ -58,37 +57,43 @@ class MessageTransformer extends BaseTransformer
 
         return $this->item($parent, new MessageTransformer($this->request), 'parent');
     }
-    public function includeChildren(Message $message): Collection
+
+    public function includeChildren(Message $message): Collection
     {
         $children = $message->children;
 
         return $this->collection($children, new MessageTransformer($this->request), 'children');
     }
-    public function includeQuestion(Message $message): Item
+
+    public function includeQuestion(Message $message): Item
     {
         $question = $message->question;
 
         return $this->item($question, new MessageTransformer($this->request), 'question');
     }
-    public function includeComments(Message $message): Collection
+
+    public function includeComments(Message $message): Collection
     {
         $comments = $message->comments;
 
         return $this->collection($comments, new MessageTransformer($this->request), 'comments');
     }
-    public function includeForwarded(Message $message): Item
+
+    public function includeForwarded(Message $message): Item
     {
         $forwarded = $message->forwarded;
 
         return $this->item($forwarded, new MessageTransformer($this->request), 'forwarded');
     }
-    public function includeSender(Message $message): Item
+
+    public function includeSender(Message $message): Item
     {
         $sender = $message->sender;
 
         return $this->item($sender, new UserTransformer($this->request), 'sender');
     }
-    public function includeConversation(Message $message): Item
+
+    public function includeConversation(Message $message): Item
     {
         $conversation = $message->conversation;
 

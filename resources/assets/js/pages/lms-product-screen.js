@@ -1,10 +1,8 @@
-import { player } from "../configs/videojs"
-import {circleCountDown} from "../app/circle-countdown"
+import {circleCountDownUtils} from "../app/circle-countdown"
 $(function () {
     videoFeedback()
 })
 function videoFeedback(){
-
     let videoScreenVideo = $('.video-screen video')
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
@@ -19,11 +17,16 @@ function videoFeedback(){
                 if(!videoScreenSideOverlay.hasClass('show')){
                     videoScreenSideOverlay.addClass('show')
                     videoScreenCircleCountDown.removeClass('d-none')
-                    circleCountDown();
+                    circleCountDownUtils('.countdown-circle',this.duration - this.currentTime, videoFeedbackNextItem);
                 }
             }
+            if (this.duration - this.currentTime === 0){
+                videoFeedbackNextItem()
+                videoScreenCircleCountDown.addClass('finished')
+            }
         }
-    });
+    })
+    ;
     videoScreenListItem.click(function (){
         videoScreenListItem.removeClass('select')
         $(this).addClass('select')
@@ -38,16 +41,12 @@ function videoFeedback(){
         if(!$(this).hasClass('disable')){
             videoScreenSideOverlay.addClass('show')
             videoScreenCircleCountDown.removeClass('d-none')
-            circleCountDown();
+            circleCountDownUtils('.countdown-circle',20,videoFeedbackNextItem);
             $(this).addClass('disable')
         }
     })
-    player.on('ended', function() {
-        videoFeedbackNextItem()
-        videoScreenCircleCountDown.addClass('finished')
-    });
 }
-export function videoFeedbackSave(data) {
+function videoFeedbackSave(data) {
     let videoScreenSideOverlay = $('.video-screen .side-overlay')
     let videoScreenTitle = $('.video-screen .side-overlay .side-title')
     if (typeof videoScreenSideOverlay.data('redirect') !== 'undefined') {
@@ -66,3 +65,7 @@ function videoFeedbackNextItem(){
     let videoScreenNextItem = $('.video-screen .side-overlay .next-item')
     videoScreenNextItem.attr('href', videoScreenNextItem.data('redirect')).removeClass('disable')
 }
+
+window.videoFeedback = videoFeedback;
+window.videoFeedbackSave = videoFeedbackSave;
+window.videoFeedbackNextItem = videoFeedbackNextItem;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Payment\Events;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
@@ -8,8 +10,10 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 
 class PaymentFailed extends BaseBusinessEvent
 {
-    public function __construct(Payment $payment, User $user)
-    {
+    public function __construct(
+        public Payment $payment,
+        public User $user
+    ) {
     }
 
     public static function toPersian(): string

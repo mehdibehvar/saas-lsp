@@ -23,13 +23,6 @@ use Illuminate\Support\Facades\Route;
 class ShopRouteServiceProvider extends ServiceProvider
 {
     /**
-     * The module namespace to assume when generating URLs to actions.
-     *
-     * @var string
-     */
-    protected $moduleNamespace = 'App\Modules\Shop\Shared\Http\Controllers';
-
-    /**
      * Called before routes are registered.
      *
      * Register any model bindings or pattern based filters.
@@ -84,6 +77,7 @@ class ShopRouteServiceProvider extends ServiceProvider
         Route::prefix('api/admin/v3/shop/')
             ->middleware('api')
             ->name('cms.')
-            ->group(module_path('Shop', '/Routes/api/admin/v3.php'));
+            ->group(module_path('Shop', '/Routes/api/admin/v3.php'))
+        ;
     }
 }

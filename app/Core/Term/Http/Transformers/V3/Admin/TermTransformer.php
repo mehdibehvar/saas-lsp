@@ -2,15 +2,13 @@
 
 namespace App\Core\Term\Http\Transformers\V3\Admin;
 
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Term\Entities\Term;
-use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
-use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
-use App\Modules\Shop\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
 
 class TermTransformer extends BaseTransformer
@@ -70,55 +68,64 @@ class TermTransformer extends BaseTransformer
 
         return $this->collection($children, new TermTransformer($this->request), 'children');
     }
-    public function includeChildrenNodes(Term $term): Collection
+
+    public function includeChildrenNodes(Term $term): Collection
     {
         $childrenNodes = $term->childrenNodes;
 
         return $this->collection($childrenNodes, new TermTransformer($this->request), 'childrenNodes');
     }
-    public function includePosts(Term $term): Collection
+
+    public function includePosts(Term $term): Collection
     {
         $posts = $term->posts;
 
         return $this->collection($posts, new PostTransformer($this->request), 'posts');
     }
-    public function includeHooks(Term $term): Collection
+
+    public function includeHooks(Term $term): Collection
     {
         $hooks = $term->hooks;
 
         return $this->collection($hooks, new HookTransformer($this->request), 'hooks');
     }
-    public function includeProducts(Term $term): Collection
+
+    public function includeProducts(Term $term): Collection
     {
         $products = $term->products;
 
         return $this->collection($products, new ProductTransformer($this->request), 'products');
     }
-    public function includeShopProducts(Term $term): Collection
+
+    public function includeShopProducts(Term $term): Collection
     {
         $shopProducts = $term->shopProducts;
 
         return $this->collection($shopProducts, new ProductTransformer($this->request), 'shopProducts');
     }
-    public function includeOnSaleShopProducts(Term $term): Collection
+
+    public function includeOnSaleShopProducts(Term $term): Collection
     {
         $onSaleShopProducts = $term->onSaleShopProducts;
 
         return $this->collection($onSaleShopProducts, new ProductTransformer($this->request), 'onSaleShopProducts');
     }
-    public function includeAttributes(Term $term): Collection
+
+    public function includeAttributes(Term $term): Collection
     {
         $attributes = $term->attributes;
 
         return $this->collection($attributes, new AttributeTransformer($this->request), 'attributes');
     }
-    public function includeTerms(Term $term): Collection
+
+    public function includeTerms(Term $term): Collection
     {
         $terms = $term->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
     }
-    public function includeTerm(Term $term): Item
+
+    public function includeTerm(Term $term): Item
     {
         $term = $term->term;
 

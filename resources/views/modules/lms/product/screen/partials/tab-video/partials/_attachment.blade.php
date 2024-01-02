@@ -5,7 +5,8 @@
             <div class="content">
                 <i class="icon sm si-file-text-r"></i>
                 <span class="title">{{ $attachment->title }}</span>
-                <small class="subtitle me-auto">{{ convert_byte($attachment->size)['size'].' '.convert_byte($attachment->size)['unit'] }}</small>
+                <small
+                    class="subtitle me-auto">{{ byte_to_readable($attachment->size) }}</small>
             </div>
         </a>
     @endif
