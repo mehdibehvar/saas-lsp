@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(static function (): void {
     Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
     Route::get('stats', [UserEnrollmentController::class, 'stats'])->name('stats');
-    Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
+//    Route::get('invoice', [UserEnrollmentController::class, 'invoice'])->name('invoice');
     Route::post('{product:id}/enroll-freely', [UserEnrollmentController::class, 'enrollFreely'])->name('enroll-freely');
 });
 
