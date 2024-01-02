@@ -16,6 +16,7 @@ use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Validator\ShortLinkValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class ShortLinkController
 {
@@ -81,18 +82,24 @@ class ShortLinkController
 
     public function getDomains(Request $request, LinkShortenerManager $manager)
     {
-        try {
-            $domains = $manager->getDomains(
-                (new DomainParams())
-                    ->setPage($request->get('page', 1))
-                    ->setSearch($request->get('s'))
-                    ->setSort('desc')
-            );
+        $domains = Cache::remember(
+            'link_shortener_domains',
+            60 * 60 * 24,
+            function () use ($manager, $request) {
 
-            $domains = $domains['data'] ?? [];
-        } catch (ShortenerExceptions $e) {
-            $domains = [];
-        }
+                try {
+                    return $manager->getDomains(
+                        (new DomainParams())
+                            ->setPage($request->get('page', 1))
+                            ->setSearch($request->get('s'))
+                            ->setSort('desc')
+                    );
+                } catch (ShortenerExceptions $e) {
+                    return [];
+                }
+
+            }
+        );
 
         return JsonResponse::success('', ['data' => $domains]);
     }

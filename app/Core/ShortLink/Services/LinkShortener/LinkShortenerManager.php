@@ -9,7 +9,6 @@ use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Log;
 
 class LinkShortenerManager
 {
@@ -17,42 +16,28 @@ class LinkShortenerManager
 
     public function __construct()
     {
-        $class = LinkShortenerMap::from(
-            config('services.shortener.provider', 'zaya')
-        )->getClass();
+        $provider = config('services.shortener.provider');
+        $class = LinkShortenerMap::from($provider)->getClass();
         $this->shortener = resolve($class);
     }
 
-    /**
-     * @throws ShortenerExceptions
-     */
     public function all(FilterParams $params, ?int $timeout = null)
     {
         $response = $this->shortener->all($params, $timeout);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
 
         return $response['data'] ?? [];
     }
 
     public function getClicks(array $ids, ?int $timeout = null): array
     {
-        try {
-            $clicks = $this->all(
-                (new FilterParams)->setIds(
-                    implode(',', $ids)
-                ),
-                $timeout
-            );
-            $clicks = Arr::pluck($clicks, 'clicks', 'id');
-        } catch (ShortenerExceptions $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        $clicks = $this->all(
+            (new FilterParams)->setIds(
+                implode(',', $ids)
+            ),
+            $timeout
+        );
 
-            $clicks = [];
-        }
-
-        return $clicks;
+        return Arr::pluck($clicks, 'clicks', 'id');
     }
 
     /**
@@ -61,16 +46,14 @@ class LinkShortenerManager
     public function create(LinkData $linkData): array
     {
         $response = $this->shortener->create($linkData);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
+
         if ($response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
         }
 
-        return $response['data'];
+        return $response['data'] ?? [];
     }
 
     /**
@@ -79,16 +62,14 @@ class LinkShortenerManager
     public function update(int $linkId, LinkData $linkData): array
     {
         $response = $this->shortener->update($linkId, $linkData);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
+
         if ($response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
         }
 
-        return $response['data'];
+        return $response['data'] ?? [];
     }
 
     /**
@@ -97,9 +78,7 @@ class LinkShortenerManager
     public function delete(int $linkId): bool
     {
         $response = $this->shortener->delete($linkId);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
+
         if ($response['status'] == 404) {
             return true;
         }
@@ -121,16 +100,14 @@ class LinkShortenerManager
         $response = $this->shortener->getDomains(
             $domainParams ?? DomainParams::empty()
         );
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
+
         if (isset($response['status']) && $response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
             );
         }
 
-        return $response;
+        return $response['data'] ?? [];
     }
 
     /**
@@ -139,9 +116,7 @@ class LinkShortenerManager
     public function getStatistics(int $linkId, StatisticsParams $statisticsParams): array
     {
         $response = $this->shortener->getStatistics($linkId, $statisticsParams);
-        if (empty($response)) {
-            throw ShortenerExceptions::connectionFailed();
-        }
+
         if (isset($response['status']) && $response['status'] != 200) {
             throw ShortenerExceptions::customErrorMessage(
                 $this->getErrorMessage($response)
