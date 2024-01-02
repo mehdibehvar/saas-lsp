@@ -1,4 +1,6 @@
-<form class="modal sm" id="modal-chapter-enrollment" data-after-success="refresh"  action="{{ route('lms.enrollment.enroll-chapter-freely') }}" method="POST" data-jsc="ajax-form">
+<form class="modal sm" id="modal-chapter-enrollment" method="POST"
+      action="{{ route('lms.enrollment.enroll-chapter-freely') }}"
+      data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <div class="card">
         <div class="header">

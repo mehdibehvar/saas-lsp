@@ -10,4 +10,18 @@
             }
         }
     }
+    &-info {
+        &.responsive-xxl {
+            .item{
+                .text{
+                    display: none;
+                }
+                &.active{
+                    .text{
+                        display: flex;
+                    }
+                }
+            }
+        }
+    }
 }

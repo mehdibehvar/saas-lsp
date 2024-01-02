@@ -1,4 +1,6 @@
-<form class="modal" id="modal-certification"  data-after-success="refresh" action="{{ route('lms.enrollment.add-certification') }}" method="POST" data-jsc="ajax-form">
+<form class="modal" id="modal-certification" data-after-success="refresh"
+{{--      action="{{ route('lms.enrollment.add-certification') }}"--}}
+      method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">
@@ -8,7 +10,8 @@
         </div>
         <div>
             <div class="row">
-                <p class="col-sm-12"><h3 style="text-align: center">به زودی پیاده سازی میشود</h3></p>
+                <p class="col-sm-12">
+                <h3 style="text-align: center">به زودی پیاده سازی میشود</h3></p>
             </div>
 {{--            <div class="row">--}}
 {{--                <div class="col-sm-6">--}}
@@ -61,8 +64,8 @@
 {{--                        از صدور گواهی مطمئن هستم--}}
 {{--                    </label>--}}
 {{--                </div>--}}
-{{--            </div>--}}
         </div>
+    </div>
 {{--        <div class="footer">--}}
 {{--            <button class="btn-primary w-100">ارسال</button>--}}
 {{--        </div>--}}

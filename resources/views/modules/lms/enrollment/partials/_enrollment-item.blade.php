@@ -7,29 +7,41 @@
                 <span class="subtitle">{{ $enrollment->pay_amount_in_persian }} تومان</span>
                 <small class="title">{{ $enrollment->entity->title }}</small>
             </div>
-            <div class="list-col">
+            <div class="list-col {{--sm--}}">
                 <small class="subtitle">seo:google</small>
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
+            {{--@if($enrollment->creator)
+                <div class="list-col sm">
+                    <small class="subtitle">ایجاد کننده</small>
+                    <small class="title">{{ $enrollment->creator->display_name }}</small>
+                </div>
+            @endif--}}
         </div>
         <label class="ms-4 d-none d-sm-flex" data-tooltip="فعال/غیرفعال">
-            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
-                  method="post">
+            <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}"
+                  data-jsc="ajax-form-onChange" method="post">
                 @method('put')
                 @csrf
                 <input type="checkbox" class="switch success" name="is_active"
                        @if($enrollment->is_active == 1) checked @endif>
             </form>
         </label>
-        @include('Component::progress-circle', ['class'=>'d-none d-sm-flex','percent' => $enrollment->progress_percent])
+        @include('Component::progress-circle', [
+            'class' => 'd-none d-sm-flex',
+            'percent' => $enrollment->progress_percent
+        ])
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
-           class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex" data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
+           class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex"
+           data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
         <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
            class="row-icon btn-circle sm si-activity d-none d-md-flex" data-tooltip="گزارش عملکرد"></a>
-        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex" data-jsc="footer.info" data-tooltip="خریدها">
+        <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex"
+              data-jsc="footer.info" data-tooltip="خریدها">
             <span class="badge">{{ to_persian(count($enrollment->user->enrollments)) }}</span>
         </span>
-        <span class="row-icon btn-circle sm si-edit-3 d-none d-md-flex" data-jsc="footer.collapse-content" data-tooltip="ویرایش"></span>
+        <span class="row-icon btn-circle sm si-edit-3 d-none d-md-flex"
+              data-jsc="footer.collapse-content" data-tooltip="ویرایش"></span>
         <div class="dropdown left border-radius-50">
             <button class="row-icon btn-circle sm si-info"></button>
             <div class="menu">
@@ -37,9 +49,8 @@
                     @include('Component::progress-circle', ['size'=>'xs','margin'=>'','percent' => $enrollment->progress_percent])
                     میزان پیشرفت
                 </div>
-                <form class="sm d-sm-none"
-                      action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}" data-jsc="ajax-form-onChange"
-                      method="post">
+                <form class="sm d-sm-none" data-jsc="ajax-form-onChange" method="post"
+                      action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}">
                     @method('put')
                     @csrf
                     <input type="checkbox" class="switch success" name="is_active"

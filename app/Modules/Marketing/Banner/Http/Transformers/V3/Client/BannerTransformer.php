@@ -4,7 +4,6 @@ namespace App\Modules\Marketing\Banner\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\Marketing\Banner\Entities\Banner;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 

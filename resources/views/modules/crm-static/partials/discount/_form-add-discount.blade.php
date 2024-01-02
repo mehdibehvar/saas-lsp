@@ -1,5 +1,7 @@
 <div class="list-row-simple bg-white m-0">
-    <form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}" class="row"
+    <form method="POST"
+          action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+          class="row"
           data-jsc="ajax-form" data-after-success="refresh">
         @csrf
 
@@ -7,7 +9,7 @@
             <div class="input-group">
                 <label for="label" class="w-max-content">کدتخفیف</label>
                 <input type="text" name="label" id="label" class="ltr"
-                       value="{{ $coupon->label ?? newLabel() }}">
+                       value="{{ $coupon->label ?? new_label() }}">
             </div>
         </div>
 
@@ -19,7 +21,7 @@
                         <option></option>
                         @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
                             <option
-                                {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                                    {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -39,7 +41,8 @@
             <div class="col-12">
                 <div class="input-group">
                     <label for="applicable_products" class="w-max-content">فقط برای محصولات خاص</label>
-                    <select name="applicable_entities[lms_products][]" multiple id="applicable_products" class="select2">
+                    <select name="applicable_entities[lms_products][]" multiple id="applicable_products"
+                            class="select2">
                         <option></option>
                         <option value="1">متخصص php</option>
                         <option value="2">متخصص js</option>
@@ -58,7 +61,8 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="min_cart_price" class="w-max-content">حداقل مبلغ سفارش</label>
-                <input type="number" name="min_cart_price" id="min_cart_price" class="ltr" value="{{ $coupon->min_cart_price ?? 0 }}">
+                <input type="number" name="min_cart_price" id="min_cart_price" class="ltr"
+                       value="{{ $coupon->min_cart_price ?? 0 }}">
             </div>
         </div>
 

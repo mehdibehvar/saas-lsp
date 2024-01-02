@@ -8,13 +8,9 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Events\CartCreated;
-use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
-use App\Modules\SalesFlow\Utilities\RequestUserAgent;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +26,7 @@ use Illuminate\Support\Carbon;
  * @property int $total_price
  * @property int $final_price
  * @property int $items_count
+ * @property int $try_pay_count
  * @property string $ip
  * @property CartStatus $status
  * @property CartSourceDevice $source_device
@@ -54,42 +51,13 @@ class Cart extends Model
         'source_device' => CartSourceDevice::class,
     ];
 
-    public static function init(User $user, $ip): self
-    {
-        $cart = self::query()
-            ->where('user_id', '=', $user->id)
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
-            ->first();
-
-        if (! $cart) {
-            $cart = new self();
-            $cart->user_id = $user->id;
-            $cart->ip = $ip;
-            $cart->status = CartStatus::DRAFT;
-            $cart->source_device = RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
-            $cart->save();
-
-            event(new CartCreated($cart, $user));
-        }
-
-        return $cart;
-    }
-
-    public function findItem(Model $entity): ?CartItem
-    {
-        return $this->items()
-            ->where('entity_type', '=', $entity->getMorphClass())
-            ->where('entity_id', '=', $entity->id)
-            ->first();
-    }
-
     /**
      * @throws CartException
      */
     public function pending(): self
     {
-        if ($this->status->isLocked()) {
-            CartException::cartCannotBePaid();
+        if ($this->status->isPaid()) {
+            throw CartException::cartHasAlreadyPaid();
         }
 
         $this->status = CartStatus::PENDING;
@@ -102,8 +70,8 @@ class Cart extends Model
      */
     public function paid(): self
     {
-        if ($this->status->isLocked()) {
-            CartException::cartCannotBePaid();
+        if ($this->status->isPaid()) {
+            throw CartException::cartHasAlreadyPaid();
         }
 
         $this->status = CartStatus::PAID;
@@ -114,40 +82,15 @@ class Cart extends Model
     /**
      * @throws CartException
      */
-    public function failed(): self
+    public function drafted(): self
     {
-        if ($this->status->isLocked()) {
-            CartException::cartCannotBeFailed();
+        if ($this->status->isPaid()) {
+            throw CartException::cartHasAlreadyPaid();
         }
 
-        $this->status = CartStatus::FAILED;
+        $this->status = CartStatus::DRAFT;
 
         return $this;
-    }
-
-    public function getAllCoupons(): array
-    {
-        $this->loadMissing(['items', 'items.coupon']);
-        $coupons = [$this->coupon];
-        foreach ($this->items as $item) {
-            /** @var CartItem $item */
-            $coupons[] = $item->coupon;
-        }
-
-        return array_filter($coupons);
-    }
-
-    public function hasInactiveCoupon(): bool
-    {
-        /** @var Coupon[] $coupons */
-        $coupons = $this->getAllCoupons();
-        foreach ($coupons as $coupon) {
-            if (! $coupon->isActive()) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     public function user(): BelongsTo
@@ -160,22 +103,6 @@ class Cart extends Model
         return $this->belongsTo(Coupon::class, 'coupon_id');
     }
 
-    public function hasCoupon(): bool
-    {
-        return $this->coupon_id || $this->items()->has('coupon')->exists();
-    }
-
-    public function hasSpecialCoupon(Coupon $coupon): bool
-    {
-        if ($this->coupon_id === $coupon->id) {
-            return true;
-        }
-
-        return $this->items()
-            ->whereHas('coupon', fn (Builder $query) => $query->where('id', '=', $coupon->id))
-            ->exists();
-    }
-
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class, 'cart_id');
@@ -183,17 +110,17 @@ class Cart extends Model
 
     public function shopProductItems(): HasMany
     {
-        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'shop_products');
+        return $this->items()->where('entity_type', 'shop_products');
     }
 
     public function lmsProductItems(): HasMany
     {
-        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'lms_products');
+        return $this->items()->where('entity_type', 'lms_products');
     }
 
     public function hlmsCourseItems(): HasMany
     {
-        return $this->hasMany(CartItem::class, 'cart_id')->where('entity_type', 'hlms_courses');
+        return $this->items()->where('entity_type', 'hlms_courses');
     }
 
     public function payments(): HasMany
@@ -206,28 +133,6 @@ class Cart extends Model
         return $this->payments
             ->where('status', '=', PaymentStatus::PAID)
             ->first();
-    }
-
-    public function calculateTotalPrice()
-    {
-        return $this->items->sum(function ($item) {
-            return $item->quantity * $item->price;
-        });
-    }
-
-    public function calculateFinalPrice(): float|int
-    {
-        if (! $this->coupon) {
-            return $this->items->sum(function ($item) {
-                return $item->quantity * $item->final_price;
-            });
-        }
-
-        return CouponUtility::applyOnPrice(
-            $this->calculateTotalPrice(),
-            $this->coupon->type,
-            $this->coupon->value
-        );
     }
 
     protected static function newFactory(): CartFactory

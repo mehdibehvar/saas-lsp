@@ -3,10 +3,8 @@
 namespace App\Core\GalleryImage\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\GalleryImage\Entities\GalleryImage;
-use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class GalleryImageTransformer extends BaseTransformer

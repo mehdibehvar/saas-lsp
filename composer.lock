@@ -2643,16 +2643,16 @@
         },
         {
             "name": "imanghafoori/composer-json",
-            "version": "v1.0.13",
+            "version": "v1.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/composer-json.git",
-                "reference": "399e0479839c135615968093b3ac455570d833e7"
+                "reference": "1beb89efa65f90a80ba472f701e150682fe2ff7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/399e0479839c135615968093b3ac455570d833e7",
-                "reference": "399e0479839c135615968093b3ac455570d833e7",
+                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/1beb89efa65f90a80ba472f701e150682fe2ff7c",
+                "reference": "1beb89efa65f90a80ba472f701e150682fe2ff7c",
                 "shasum": ""
             },
             "require": {
@@ -2688,7 +2688,7 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/composer-json/issues",
-                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.13"
+                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.14"
             },
             "funding": [
                 {
@@ -2696,7 +2696,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-03T17:24:26+00:00"
+            "time": "2023-12-26T17:40:30+00:00"
         },
         {
             "name": "james-heinrich/getid3",
@@ -12383,21 +12383,21 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.323",
+            "version": "v1.0.326",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "36000a9f2c4ad4f7c2140046847e37610a363df7"
+                "reference": "5d74d9d182c7e2e81f14981f423425e521bb83e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/36000a9f2c4ad4f7c2140046847e37610a363df7",
-                "reference": "36000a9f2c4ad4f7c2140046847e37610a363df7",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/5d74d9d182c7e2e81f14981f423425e521bb83e5",
+                "reference": "5d74d9d182c7e2e81f14981f423425e521bb83e5",
                 "shasum": ""
             },
             "require": {
                 "composer/class-map-generator": "^1.0.0",
-                "imanghafoori/composer-json": "^1.0.13",
+                "imanghafoori/composer-json": "^1.0.14",
                 "imanghafoori/php-abstract-filesystem": "^0.1.4",
                 "imanghafoori/php-imports-analyzer": "^1.0.4",
                 "imanghafoori/php-search-replace": "^1.1.12",
@@ -12449,9 +12449,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.323"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.326"
             },
-            "time": "2023-12-18T21:00:14+00:00"
+            "time": "2023-12-27T07:46:31+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",
@@ -14923,5 +14923,5 @@
         "php": "^8.1.0"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.2.0"
 }

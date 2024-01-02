@@ -7,7 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\ActionLog\Entities\ActionLog;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\ActionLog\Http\Transformers\V3\Client\ActionLogTransformer;
 
 class ActionLogTransformer extends BaseTransformer
 {
@@ -49,7 +48,8 @@ class ActionLogTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeEntity(ActionLog $actionLog): Item
+
+    public function includeEntity(ActionLog $actionLog): Item
     {
         $entity = $actionLog->entity;
 

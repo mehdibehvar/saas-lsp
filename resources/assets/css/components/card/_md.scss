@@ -50,6 +50,21 @@
     &-table .scroll .item {
         min-width: 70%;
     }
+    &-info{
+        &.responsive-md {
+            .item {
+                .text {
+                    display: none;
+                }
+
+                &.active {
+                    .text {
+                        display: flex;
+                    }
+                }
+            }
+        }
+    }
 }
 .list-row {
     > .content {
