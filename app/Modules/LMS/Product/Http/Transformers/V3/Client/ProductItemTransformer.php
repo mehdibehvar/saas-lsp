@@ -1,75 +1,96 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
+use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
+use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\FormFieldTransformer;
+use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\QuestionTransformer;
+use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
+use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
+use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
-use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
-use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
-use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\QuestionTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\FormFieldTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class ProductItemTransformer extends BaseTransformer
 {
+    public ?ProductItemLockService $productItemLockService = null;
+
+    protected array $additionalFields = [
+        'locked',
+    ];
+
     protected array $availableIncludes = [
-		'product',
-		'notes',
-		'topics',
-		'reviews',
-		'items',
-		'publishedItems',
-		'parent',
-		'log',
-		'enrollmentLog',
-		'rootItem',
-		'kataQuestion',
-		'fields',
-		'children',
-		'publishedChildren',
-		'attachments',
-	];
+        'product',
+        'notes',
+        'topics',
+        'reviews',
+        'items',
+        'publishedItems',
+        'parent',
+        'log',
+        'enrollmentLog',
+        'rootItem',
+        'kataQuestion',
+        'fields',
+        'children',
+        'publishedChildren',
+        'attachments',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
+     * protected array $hiddenFieldsInTransformMany = [
+     * 'id',
+     * 'product_id',
+     * 'type',
+     * 'title',
+     * 'is_demo',
+     * 'is_wrapper',
+     * 'order',
+     * 'creator_id',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
+     * protected array $hiddenFieldsInTransformOne = [
+     * 'id',
+     * 'product_id',
+     * 'type',
+     * 'title',
+     * 'is_demo',
+     * 'is_wrapper',
+     * 'order',
+     * 'creator_id',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'product_id',
-		'type',
-		'title',
-		'is_demo',
-		'is_wrapper',
-		'order',
-		'creator_id',
-	];*/
-
+     * protected array $blackListFields = [
+     * 'id',
+     * 'product_id',
+     * 'type',
+     * 'title',
+     * 'is_demo',
+     * 'is_wrapper',
+     * 'order',
+     * 'creator_id',
+     * ];*/
     public function includeProduct(ProductItem $productItem): Item
     {
         $product = $productItem->product;
@@ -102,21 +123,21 @@ class ProductItemTransformer extends BaseTransformer
     {
         $items = $productItem->items;
 
-        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+        return $this->collection($items, new self($this->request), 'items');
     }
 
     public function includePublishedItems(ProductItem $productItem): Collection
     {
         $publishedItems = $productItem->publishedItems;
 
-        return $this->collection($publishedItems, new ProductItemTransformer($this->request), 'publishedItems');
+        return $this->collection($publishedItems, new self($this->request), 'publishedItems');
     }
 
     public function includeParent(ProductItem $productItem): Item
     {
         $parent = $productItem->parent;
 
-        return $this->item($parent, new ProductItemTransformer($this->request), 'parent');
+        return $this->item($parent, new self($this->request), 'parent');
     }
 
     public function includeLog(ProductItem $productItem): Item
@@ -137,7 +158,7 @@ class ProductItemTransformer extends BaseTransformer
     {
         $rootItem = $productItem->rootItem;
 
-        return $this->item($rootItem, new ProductItemTransformer($this->request), 'rootItem');
+        return $this->item($rootItem, new self($this->request), 'rootItem');
     }
 
     public function includeKataQuestion(ProductItem $productItem): Item
@@ -158,14 +179,14 @@ class ProductItemTransformer extends BaseTransformer
     {
         $children = $productItem->children;
 
-        return $this->collection($children, new ProductItemTransformer($this->request), 'children');
+        return $this->collection($children, new self($this->request), 'children');
     }
 
     public function includePublishedChildren(ProductItem $productItem): Collection
     {
         $publishedChildren = $productItem->publishedChildren;
 
-        return $this->collection($publishedChildren, new ProductItemTransformer($this->request), 'publishedChildren');
+        return $this->collection($publishedChildren, new self($this->request), 'publishedChildren');
     }
 
     public function includeAttachments(ProductItem $productItem): Collection
@@ -175,4 +196,8 @@ class ProductItemTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
+    public function addLocked($model)
+    {
+        return $this->productItemLockService && $this->productItemLockService->isLock($model);
+    }
 }
