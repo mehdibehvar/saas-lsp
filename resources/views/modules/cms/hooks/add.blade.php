@@ -83,6 +83,9 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="row col-sm-12">
+                                @relativeInclude('partials.information')
+                            </div>
                         </div>
                         <div class="col-12 mt-3">
                                 <textarea class="mini-editor" name="description"

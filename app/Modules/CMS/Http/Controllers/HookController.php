@@ -6,9 +6,11 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
+use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
+use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Events\Hooks\HookCreated;
@@ -16,6 +18,7 @@ use App\Modules\CMS\Events\Hooks\HookDeleted;
 use App\Modules\CMS\Events\Hooks\HookPublished;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Http\Filters\HookFilter;
+use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
@@ -68,22 +71,27 @@ class HookController extends Controller
     public function create(Request $request)
     {
         CreateHookValidator::validateOrFail($request->all());
-        list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
-        $hook = Hook::create(array_merge(
-            $request->all(),
-            [
-                'file' => $attachmentFile->url,
-                'banner' => $attachmentBanner->url,
-                'persona_ids' => json_encode($request->get('persona_ids')),
-            ]
-        ));
-        $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
 
-        $this->syncTerms($request, $hook);
+        /*  list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
+         $hook = Hook::create(array_merge(
+             $request->all(),
+             [
+                 'file' => $attachmentFile->url,
+                 'banner' => $attachmentBanner->url,
+                 'persona_ids' => json_encode($request->get('persona_ids')),
+             ]
+         ));
+         $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
 
-        event(new HookCreated($hook, UserService::user()));
+         $this->syncTerms($request, $hook);
 
-        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+         event(new HookCreated($hook, UserService::user()));*/
+
+        $hookDto = HookDTO::fromRequest($request);
+        $hookService = new HookService($hookDto);
+        $hook = $hookService->save();
+
+        return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
         ]);
     }
@@ -147,7 +155,7 @@ class HookController extends Controller
     {
         $hook->delete();
 
-        event(new HookDeleted($hook));
+        event(new HookDeleted($hook, UserService::user()));
 
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }

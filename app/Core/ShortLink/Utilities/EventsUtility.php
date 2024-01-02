@@ -3,6 +3,7 @@
 namespace App\Core\ShortLink\Utilities;
 
 use App\Core\General\Utilities\UrlParser;
+use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
@@ -20,6 +21,7 @@ class EventsUtility
             ProductCreated::class, ProductUpdated::class => 'c' . base_convert($event->product->id, 10, 32),
             CourseCreated::class, CourseUpdated::class => 'h' . base_convert($event->course->id, 10, 32),
             TopicCreated::class => 't' . base_convert($event->topic->id, 10, 32),
+            HookCreated::class => 'hh' . base_convert($event->hook->id, 10, 32),
         };
     }
 
@@ -29,6 +31,10 @@ class EventsUtility
             PostCreated::class, PostUpdated::class => UrlParser::parse(
                 $event->post,
                 setting('post_url_variabled')
+            ),
+            HookCreated::class => UrlParser::parse(
+                $event->hook,
+                setting('hook_url_variabled')
             ),
             ProductCreated::class, ProductUpdated::class => UrlParser::parse(
                 $event->product,

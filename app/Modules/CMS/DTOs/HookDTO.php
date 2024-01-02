@@ -8,17 +8,18 @@ use Illuminate\Support\Facades\File;
 
 class HookDTO
 {
+    private ?int $hookId = null;
     private string $titleFa;
     private string $titleEn;
     private string $slug;
     private array $personaIDs;
     private HookStatus $status;
     private string $description;
-    private ?File $file;
-    private ?File $banner;
+    private ?string $file;
+    private ?string $banner;
     private array $tags;
     private array $categories;
-    private array $mainCategory;
+    private int $mainCategory;
 
     public static function fromRequest(Request $request): self
     {
@@ -28,7 +29,7 @@ class HookDTO
         $hookDto->slug = $request->get('slug');
         $hookDto->personaIDs = $request->get('persona_ids');
         $hookDto->status = HookStatus::from($request->get('status'));
-        $hookDto->description = $request->get('status');
+        $hookDto->description = $request->get('description');
         $hookDto->file = $request->get('file');
         $hookDto->banner = $request->get('banner');
         $hookDto->tags = $request->get('tags', []);
@@ -38,14 +39,28 @@ class HookDTO
         return $hookDto;
     }
 
+    public function setHookId(int $hookId): self
+    {
+        $this->hookId = $hookId;
+
+        return $this;
+    }
+
+    public function getHookId(): ?int
+    {
+        return $this->hookId;
+    }
+
     public function getTitleFa(): string
     {
         return $this->titleFa;
     }
 
-    public function setTitleFa(string $titleFa): void
+    public function setTitleFa(string $titleFa): self
     {
         $this->titleFa = $titleFa;
+
+        return $this;
     }
 
     public function getTitleEn(): string
@@ -53,9 +68,11 @@ class HookDTO
         return $this->titleEn;
     }
 
-    public function setTitleEn(string $titleEn): void
+    public function setTitleEn(string $titleEn): self
     {
         $this->titleEn = $titleEn;
+
+        return $this;
     }
 
     public function getSlug(): string
@@ -63,9 +80,11 @@ class HookDTO
         return $this->slug;
     }
 
-    public function setSlug(string $slug): void
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
     }
 
     public function getPersonaIDs(): array
@@ -73,9 +92,11 @@ class HookDTO
         return $this->personaIDs;
     }
 
-    public function setPersonaIDs(array $personaIDs): void
+    public function setPersonaIDs(array $personaIDs): self
     {
         $this->personaIDs = $personaIDs;
+
+        return $this;
     }
 
     public function getStatus(): HookStatus
@@ -83,9 +104,11 @@ class HookDTO
         return $this->status;
     }
 
-    public function setStatus(HookStatus $status): void
+    public function setStatus(HookStatus $status): self
     {
         $this->status = $status;
+
+        return $this;
     }
 
     public function getDescription(): string
@@ -93,29 +116,35 @@ class HookDTO
         return $this->description;
     }
 
-    public function setDescription(string $description): void
+    public function setDescription(string $description): self
     {
         $this->description = $description;
+
+        return $this;
     }
 
-    public function getFile(): ?File
+    public function getFile(): ?string
     {
         return $this->file;
     }
 
-    public function setFile(?File $file): void
+    public function setFile(?File $file): self
     {
         $this->file = $file;
+
+        return $this;
     }
 
-    public function getBanner(): ?File
+    public function getBanner(): ?string
     {
         return $this->banner;
     }
 
-    public function setBanner(?File $banner): void
+    public function setBanner(?File $banner): self
     {
         $this->banner = $banner;
+
+        return $this;
     }
 
     public function getTags(): array
@@ -123,9 +152,11 @@ class HookDTO
         return $this->tags;
     }
 
-    public function setTags(array $tags): void
+    public function setTags(array $tags): self
     {
         $this->tags = $tags;
+
+        return $this;
     }
 
     public function getCategories(): array
@@ -133,18 +164,22 @@ class HookDTO
         return $this->categories;
     }
 
-    public function setCategories(array $categories): void
+    public function setCategories(array $categories): self
     {
         $this->categories = $categories;
+
+        return $this;
     }
 
-    public function getMainCategory(): array
+    public function getMainCategory(): int
     {
         return $this->mainCategory;
     }
 
-    public function setMainCategory(array $mainCategory): void
+    public function setMainCategory(int $mainCategory): self
     {
         $this->mainCategory = $mainCategory;
+
+        return $this;
     }
 }

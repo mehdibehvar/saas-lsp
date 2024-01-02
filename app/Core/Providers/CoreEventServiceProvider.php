@@ -24,6 +24,7 @@ use App\Core\User\Observers\UserObserver;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostUpdated;
+use App\Modules\CMS\Listeners\CreateShortLinkForHookFile;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
@@ -46,7 +47,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         CourseUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
         TopicCreated::class => [CreateShortLink::class],
         SalesFlowCompleted::class => [RegisterTaskPaymentInfo::class],
-        HookCreated::class => [CreateShortLink::class]
+        HookCreated::class => [CreateShortLink::class, CreateShortLinkForHookFile::class]
     ];
 
     protected $observers = [

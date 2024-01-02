@@ -20,6 +20,7 @@ class CreateHookValidator extends EntityValidator
             'description' => 'required',
             'file' => 'required',
             'banner' => 'required',
+            'information' => 'required|array',
             'tags' => 'nullable|exists:core_terms,id',
             'categories' => 'nullable|exists:core_terms,id',
             'main_category' => 'required|exists:core_terms,id',
