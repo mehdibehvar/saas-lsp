@@ -440,7 +440,7 @@ if (!function_exists('client_url')) {
     function client_url($path = ''): ?string
     {
         $url = setting('client_url');
-        if (null === $url){
+        if (null === $url) {
             return null;
         }
         $base = rtrim($url, '/');

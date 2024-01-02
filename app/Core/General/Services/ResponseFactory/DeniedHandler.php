@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\General\Services\ResponseFactory;
 
 use Illuminate\Http\Request;
@@ -8,15 +23,31 @@ class DeniedHandler
 {
     public static function handle(Request $request, AccessResponse $response)
     {
-        $routePrefix = $request->route()->getPrefix();
-        if (str_contains($routePrefix, 'api') || $request->ajax()) {
+        if (self::isApiRequest($request) || $request->ajax()) {
             return JsonResponse::forbidden($response->message() ?? 'شما دسترسی ندارید.');
         }
 
-        if (method_exists($response, 'getRouteName') && null !== $response->getRouteName()) {
-            return WebResponse::redirectForbidden($response->getRouteName(), $response->message());
+        $routeName = self::getRouteName($response);
+        if (null !== $routeName) {
+            return WebResponse::redirectForbidden($routeName, $response->message());
         }
 
         return abort(403, $response->message() ?? '');
+    }
+
+    private static function getRouteName(AccessResponse $response): ?string
+    {
+        if (!method_exists($response, 'getRouteName') || null === $response->getRouteName()) {
+            return null;
+        }
+
+        return $response->getRouteName();
+    }
+
+    private static function isApiRequest(Request $request): bool
+    {
+        $routePrefix = $request->route()->getPrefix();
+
+        return str_contains($routePrefix, 'api');
     }
 }
