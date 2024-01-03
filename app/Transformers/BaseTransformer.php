@@ -1,11 +1,24 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Transformers;
 
 use App\Core\Attachment\Entities\Attachment;
 use Carbon\Carbon;
-use DateTime;
-use Exception;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -21,11 +34,39 @@ use League\Fractal\TransformerAbstract;
 
 class BaseTransformer extends TransformerAbstract
 {
-    private Manager $manager;
-    protected array $excludes         = [];
-    protected array $fieldSets        = [];
-    protected array $blackListFields  = [];
+    protected array $excludes = [];
+
+    protected array $fieldSets = [];
+
+    protected array $blackListFields = [];
+
     protected array $additionalFields = [];
+
+    protected array $fieldsTransformer = [];
+
+    /**
+     * List of resources possible to include.
+     */
+    protected array $availableIncludes = [];
+
+    /**
+     * Include resources without needing it to be requested.
+     */
+    protected array $defaultIncludes = [];
+
+    protected array $hiddenFieldsInTransformMany = [
+        'description',
+        'body',
+        'article',
+        'content',
+    ];
+
+    protected array $hiddenFieldsInTransformOne = [];
+
+    protected array $pushedData = [];
+
+    private Manager $manager;
+
     private array $defaultTransformer = [
         'created_at'   => DateTimeTransformer::class,
         'updated_at'   => DateTimeTransformer::class,
@@ -47,7 +88,7 @@ class BaseTransformer extends TransformerAbstract
     private array $defaultTypeTransformer = [
         Date::class                       => DateTimeTransformer::class,
         'date'                            => DateTimeTransformer::class,
-        DateTime::class                   => DateTimeTransformer::class,
+        \DateTime::class                  => DateTimeTransformer::class,
         'datetime'                        => DateTimeTransformer::class,
         Carbon::class                     => DateTimeTransformer::class,
         'carbon'                          => DateTimeTransformer::class,
@@ -56,30 +97,9 @@ class BaseTransformer extends TransformerAbstract
         'core_attachments'                => ImageTransformer::class,
     ];
 
-    protected array $fieldsTransformer = [];
-
-    /**
-     * List of resources possible to include
-     *
-     * @var array
-     */
-    protected array $availableIncludes = [];
-
-    /**
-     * Include resources without needing it to be requested.
-     */
-    protected array $defaultIncludes = [];
-
-    protected array $hiddenFieldsInTransformMany = [
-        'description',
-        'body',
-        'article',
-        'content',
-    ];
-    protected array $hiddenFieldsInTransformOne  = [];
-
-    public function __construct(protected Request $request)
-    {
+    public function __construct(
+        protected Request $request
+    ) {
         $this->manager = new Manager();
         $this->manager->setSerializer(new CustomDataArraySerializer());
 
@@ -91,17 +111,19 @@ class BaseTransformer extends TransformerAbstract
             $this->hiddenFieldsInTransformOne  = [];
             $this->hiddenFieldsInTransformMany = [];
             $this->manager->parseFieldsets(json_decode($request->get('field_sets'), true));
-        } else if (!empty($this->fieldSets)) {
+        } elseif (!empty($this->fieldSets)) {
             $this->manager->parseFieldsets($this->fieldSets);
         }
     }
 
     /**
-     * Turn this item object into a generic array
+     * Turn this item object into a generic array.
+     *
+     * @param mixed $model
      *
      * @return array
      */
-    public function transform($model): array | Collection | null
+    public function transform($model): null|array|Collection
     {
         $data = $model;
         if ($model instanceof Model) {
@@ -110,7 +132,7 @@ class BaseTransformer extends TransformerAbstract
             $data = $this->ignoreBlackList($data);
 
             foreach ($data as $name => $value) {
-                if (is_null($value)) {
+                if (null === $value) {
                     continue;
                 }
 
@@ -118,24 +140,26 @@ class BaseTransformer extends TransformerAbstract
             }
         }
 
-        if (!is_array($data) && !is_null($data)) {
+        if (!\is_array($data) && null !== $data) {
             $data = [$data];
         }
 
-        $data = $this->addVirtuals($data, $model);
+        foreach ($this->pushedData as $key => $value) {
+            $data[$key] = $value;
+        }
 
-        return $data;
+        return $this->addVirtuals($data, $model);
     }
 
     public function getResourceKey($model, ?string $resourceKey = null): ?string
     {
         // if($model instanceof Collect)
-        if (is_object($model) && is_null($resourceKey)) {
+        if (\is_object($model) && null === $resourceKey) {
             if ($model instanceof Model) {
                 $resourceKey = $model->getTable();
-            } else if ($model instanceof Paginator) {
+            } elseif ($model instanceof Paginator) {
                 return $this->getResourceKey($model->getCollection()->first(), $resourceKey);
-            } else if ($model instanceof SupportCollection) {
+            } elseif ($model instanceof SupportCollection) {
                 return $this->getResourceKey($model->first(), $resourceKey);
             } else {
                 $resourceKey = (new \ReflectionClass($model))->getShortName();
@@ -159,6 +183,49 @@ class BaseTransformer extends TransformerAbstract
         return $this->manager->createData($resource);
     }
 
+    public function getDefaultIncludes(): array
+    {
+        return $this->defaultIncludes;
+    }
+
+    public function pushKeyValue(string $key, mixed $value, self $transformer = null): self
+    {
+        if (($value instanceof Model || $value instanceof \Illuminate\Database\Eloquent\Collection) && !$transformer) {
+            throw new \Exception('transformer must passed.');
+        }
+
+        if ($transformer && $value instanceof Model) {
+            $value = $transformer->transformOne($value)->toArray();
+        } elseif ($transformer && $value instanceof \Illuminate\Database\Eloquent\Collection) {
+            $value = $transformer->transformMany($value)->toArray();
+        } elseif (is_iterable($value)) {
+            foreach ($value as $index => $item) {
+                if ($item instanceof Model) {
+                    if (!$transformer) {
+                        throw new \Exception('transformer must passed.');
+                    }
+                    $value[$index] = $transformer->transformOne($item)->toArray();
+                } else {
+                    if ($transformer) {
+                        $value[$index] = $transformer->transformField((object) $item, $index);
+                    } else {
+                        $value[$index] = $this->transformField((object) $item, $index);
+                    }
+                }
+            }
+        } elseif ($value) {
+            if ($transformer) {
+                $value = $transformer->transformField((object) $value, $key);
+            } else {
+                $value = $this->transformField((object) $value, $key);
+            }
+        }
+
+        $this->pushedData[$key] = $value;
+
+        return $this;
+    }
+
     protected function item($data, $transformer, ?string $resourceKey = null): Item
     {
         if (!empty($transformer->hiddenFieldsInTransformOne) && $data instanceof Model) {
@@ -172,6 +239,7 @@ class BaseTransformer extends TransformerAbstract
     {
         if ($data instanceof Paginator) {
             $resource = $this->collection($data->getCollection(), $transformer, $resourceKey);
+
             return $resource->setPaginator(new IlluminatePaginatorAdapter($data));
         }
 
@@ -182,19 +250,34 @@ class BaseTransformer extends TransformerAbstract
         return parent::collection($data, $transformer, $resourceKey);
     }
 
-    /**
-     * @return array
-     */
-    public function getDefaultIncludes(): array
+    protected function transformField($model, string $name)
     {
-        return $this->defaultIncludes;
+        $fieldData = $model->{$name};
+        if (isset($this->fieldsTransformer[$name])) {
+            return (new $this->fieldsTransformer[$name]($this->request))->transformOne($fieldData);
+        }
+        if (isset($this->defaultTransformer[$name])) {
+            return (new $this->defaultTransformer[$name]($this->request))->transformOne($fieldData);
+        }
+        if (isset($this->defaultTypeTransformer[\gettype($model->{$name})])) {
+            return (new $this->defaultTypeTransformer[\gettype($model->{$name})]($this->request))->transformOne($fieldData);
+        }
+        if (\is_object($model->{$name}) && isset($this->defaultTypeTransformer[\get_class($model->{$name})])) {
+            return (new $this->defaultTypeTransformer[\get_class($model->{$name})]($this->request))->transformOne($fieldData);
+        }
+        if ($model->hasCast($name) && str_contains($model->getCasts()[$name], 'Enum')) {
+            return (new EnumTransformer($this->request))->transformOne($fieldData);
+        }
+
+        return $fieldData;
     }
 
     private function ignoreBlackList(array &$data): array
     {
         foreach ($data as $name => $value) {
-            if (in_array($name, $this->blackListFields)) {
+            if (\in_array($name, $this->blackListFields, true)) {
                 unset($data[$name]);
+
                 continue;
             }
         }
@@ -202,34 +285,14 @@ class BaseTransformer extends TransformerAbstract
         return $data;
     }
 
-    private function transformField($model, string $name)
-    {
-        $fieldData = $model->{$name};
-        if (isset($this->fieldsTransformer[$name])) {
-
-            return (new $this->fieldsTransformer[$name]($this->request))->transformOne($fieldData);
-        } else if (isset($this->defaultTransformer[$name])) {
-
-            return (new $this->defaultTransformer[$name]($this->request))->transformOne($fieldData);
-        } else if (isset($this->defaultTypeTransformer[gettype($model->{$name})])) {
-            return (new $this->defaultTypeTransformer[gettype($model->{$name})]($this->request))->transformOne($fieldData);
-        } else if (is_object($model->{$name}) && isset($this->defaultTypeTransformer[get_class($model->{$name})])) {
-            return (new $this->defaultTypeTransformer[get_class($model->{$name})]($this->request))->transformOne($fieldData);
-        } else if ($model->hasCast($name) && str_contains($model->getCasts()[$name], "Enum")) {
-            return (new EnumTransformer($this->request))->transformOne($fieldData);
-        }
-
-        return $fieldData;
-    }
-
     private function addVirtuals(array &$data, $model): array
     {
         foreach ($this->additionalFields as $name) {
             $methodName = 'add' . Str::studly($name);
             if (!method_exists($this, $methodName)) {
-                throw new Exception('Method `' . $methodName . '` not found!');
+                throw new \Exception('Method `' . $methodName . '` not found!');
             }
-            $data[$name] = $this->$methodName($model);
+            $data[$name] = $this->{$methodName}($model);
         }
 
         return $data;

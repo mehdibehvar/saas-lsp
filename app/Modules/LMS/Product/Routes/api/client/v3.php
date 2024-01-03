@@ -1,28 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductItemController;
-use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\CareerPathItemController;
-use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\CareerPathController;
+use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductTypeController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('product')->name('product.')->group(function () {
+Route::prefix('product-type')->name('product-type.')->group(static function (): void {
+    Route::get('/', [ProductTypeController::class, 'index'])->name('index');
+});
+Route::prefix('product')->name('product.')->group(static function (): void {
     Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('/{id}', [ProductController::class, 'show'])->name('show');
-    Route::patch('/{id}', [ProductController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
-Route::prefix('product-item')->name('product-item.')->group(function () {
+Route::prefix('product-item')->name('product-item.')->group(static function (): void {
     Route::get('/', [ProductItemController::class, 'index'])->name('index');
     Route::get('/{id}', [ProductItemController::class, 'show'])->name('show');
-    Route::patch('/{id}', [ProductItemController::class, 'signal'])->name('signal')->middleware('auth:api');
-});
-Route::prefix('career-path-item')->name('career-path-item.')->group(function () {
-    Route::get('/', [CareerPathItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [CareerPathItemController::class, 'show'])->name('show');
-    Route::patch('/{id}', [CareerPathItemController::class, 'signal'])->name('signal')->middleware('auth:api');
-});
-Route::prefix('career-path')->name('career-path.')->group(function () {
-    Route::get('/', [CareerPathController::class, 'index'])->name('index');
-    Route::get('/{id}', [CareerPathController::class, 'show'])->name('show');
-    Route::patch('/{id}', [CareerPathController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
