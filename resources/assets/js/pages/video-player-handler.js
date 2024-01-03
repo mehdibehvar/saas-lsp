@@ -18,19 +18,25 @@ document.addEventListener("DOMContentLoaded", function () {
             '.vjs-big-play-button.vjs-big-play-button',
             // Kavimo
             '.kavimo_vis_embed.kavimo_vis_big_playbutton',
+            // Arvan
+            '.arvancloud.vjs-big-play-button'
         ];
-        // Set Event for Video Js and Kavimo
-        elements.forEach(element => {
-            const selectedElement = document.querySelector(element);
-            if (selectedElement) {
-                selectedElement.addEventListener('click', sendRequest);
-            }
-        });
-        // Set Event for ArvanPlayer
-        const elePlayer = document.getElementById('r1p');
-        elePlayer.addEventListener('play', sendRequest);
 
-        async function sendRequest() {
+        const isElementLoaded = async selector => {
+            while (document.querySelector(selector) === null) {
+                await new Promise(resolve => requestAnimationFrame(resolve))
+            }
+            return document.querySelector(selector);
+        };
+
+        elements.forEach(element => {
+            isElementLoaded(element).then((selector) => {
+                selector.addEventListener('click', sendRequest);
+            });
+        });
+
+        async function sendRequest()
+        {
             const response = await fetch(prefixDomain + `v1/lms/enrollment/${enrollmentId}/signal/${productItemId}`, {
                 method: "put",
                 headers: {
