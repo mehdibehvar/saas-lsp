@@ -47,18 +47,7 @@
                                       data-ei="{{ $hook->id }}" data-et="{{ $hook->getMorphClass() }}"
                                       placeholder="توضیحات قلاب را وارد کنید">{{ $hook->description }}</textarea>
                         </div>
-                        <div class="col-sm-6">
-                            <div class="input-group">
-                                <label>وضعیت قلاب</label>
-                                <select name="status">
-                                    @foreach($hookStatus as $status)
-                                        <option @if($status->value == $hook->status->value) selected="selected"
-                                                @endif value="{{ $status->value }}">{{ $status->toPersian() }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -120,7 +109,19 @@
                 {{--                    <i class="si-image-upload me-auto"></i>--}}
                 {{--                </label>--}}
                 {{--            </section>--}}
-                <section class="collapse">
+
+                <section class="simple ps-2 py-2 gap-4">
+                    <label class="title flex-shrink-0">
+                        وضعیت
+                    </label>
+                    <select class="sm" name="status">
+                        @foreach($hookStatus as $status)
+                            <option @if($status->value == $hook->status->value) selected="selected"
+                                    @endif value="{{ $status->value }}">{{ $status->toPersian() }}</option>
+                        @endforeach
+                    </select>
+                </section>
+                <section class="collapse collapsed">
                     <div class="header flex-wrap">
                         <span class="title flex-grow-1">
                             فایل قلاب

@@ -46,17 +46,7 @@
                             <textarea class="mini-editor" name="description"
                                       placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
-                        <div class="col-sm-6">
-                            <div class="input-group">
-                                <label>وضعیت قلاب</label>
-                                <select name="status">
-                                    @foreach($hookStatus as $status)
-                                        <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -112,6 +102,16 @@
                 {{--                    <i class="si-image-upload me-auto"></i>--}}
                 {{--                </label>--}}
                 {{--            </section>--}}
+                <section class="simple ps-2 py-2 gap-4">
+                    <label class="title flex-shrink-0">
+                        وضعیت
+                    </label>
+                    <select class="sm" name="status">
+                        @foreach($hookStatus as $status)
+                            <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
+                        @endforeach
+                    </select>
+                </section>
                 <section class="collapse">
                     <div class="header">
                         <span class="title">فایل قلاب</span>
