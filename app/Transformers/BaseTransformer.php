@@ -209,7 +209,7 @@ class BaseTransformer extends TransformerAbstract
                         throw new \Exception('transformer must passed.');
                     }
                     $value[$index] = $transformer->transformOne($item)->toArray();
-                } else {
+                } else if(is_array($item)) {
                     if ($transformer) {
                         $value[$index] = $transformer->transformField((object) $item, $index);
                     } else {
@@ -217,7 +217,7 @@ class BaseTransformer extends TransformerAbstract
                     }
                 }
             }
-        } elseif ($value) {
+        } elseif (isset($value) && is_array($value)) {
             if ($transformer) {
                 $value = $transformer->transformField((object) $value, $key);
             } else {
