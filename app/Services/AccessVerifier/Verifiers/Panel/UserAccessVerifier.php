@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\Cache;
 class UserAccessVerifier extends BaseVerifier
 {
     private array $userAccessRoutes = [
+        // It is used when the administrator wants to log out of another person's account
+        'core.user.login-as-yourself',
         // Dashboard
         'dashboard',
         'redirect.dashboard',
