@@ -83,6 +83,10 @@ class BaseTransformer extends TransformerAbstract
         'body'         => LongTextTransformer::class,
         'article'      => LongTextTransformer::class,
         'content'      => LongTextTransformer::class,
+        'long_description' => LongTextTransformer::class,
+        'amount' =>    PriceTransformer::class,
+        'price' =>  PriceTransformer::class,
+        'price_percent' => PriceTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [
