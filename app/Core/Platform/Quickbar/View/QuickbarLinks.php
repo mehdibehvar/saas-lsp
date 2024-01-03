@@ -12,13 +12,12 @@ class QuickbarLinks extends Component
 {
     public function render()
     {
-        $userId = UserService::userId();
         $links = QuickbarLink::query()
             ->with('icon')
-            ->where('is_active', '=', 1)
-            ->where(function (Builder $query) use ($userId) {
-                $query->where('is_global', '=', 1)
-                    ->orWhere('user_id', '=', $userId);
+            ->where('is_active', '=', true)
+            ->where(function (Builder $query) {
+                $query->where('is_global', '=', true)
+                    ->orWhere('user_id', '=', UserService::userId());
             })
             ->orderBy('order')
             ->select(['icon_class', 'title', 'url', 'order', 'is_external'])
