@@ -120,7 +120,7 @@ class EnrollmentLogService
 
         if ($log) {
             if (is_null($log->first_played_at)) {
-                $log->updateFirstVisitedAt(Carbon::now());
+                $log->updateFirstPlayedAt(Carbon::now());
             }
             $log
                 ->updateLastPlayedAt(Carbon::now())
