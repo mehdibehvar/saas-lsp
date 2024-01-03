@@ -24,7 +24,7 @@
                         </div>
 
                         <div class="col-2 d-flex justify-content-md-start justify-content-end">
-                            <button class="sm si-search-r"></button>
+                            <button class="sm si-filter-2"></button>
                         </div>
                     </form>
                 </div>
