@@ -328,6 +328,10 @@ textarea:not(.select2-search__field, .editable),
     background: transparent;
     > * {
         background-color: var(--input-bg);
+        outline: none !important;
+        &:focus {
+            border: none !important;
+        }
     }
     input[type="color"] {
         padding: 0;
