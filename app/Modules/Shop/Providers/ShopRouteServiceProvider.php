@@ -50,7 +50,6 @@ class ShopRouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes(): void
     {
         Route::middleware('web')
-            ->namespace($this->moduleNamespace)
             ->group(module_path('Shop', '/Routes/web.php'))
         ;
     }
@@ -64,7 +63,6 @@ class ShopRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api/v1')
             ->middleware('api')
-            ->namespace($this->moduleNamespace)
             ->group(module_path('Shop', '/Routes/api/v1.php'))
         ;
 
