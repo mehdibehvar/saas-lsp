@@ -14,6 +14,8 @@ Route::prefix('cms/post')->name('cms.post.')->group(function () {
 
     Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
 
+    Route::get('{post}/show', [PostController::class, 'show'])->name('show');
+
     Route::post('{post}/update', [PostController::class, 'update'])->name('update');
 
     Route::post('{post}/featured', [PostController::class, 'featuredPost'])->name('featured');

@@ -13,10 +13,10 @@
            target="_blank"></a>
         <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
         <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
-        <span class="sm copy-toast row-icon btn-circle si-trash" data-jsc="copy"
+        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-jsc="copy"
               data-value="{{ $hook->landing_short_url }}"></span>
-        <span class="sm copy-toast  row-icon btn-circle si-trash" data-jsc="copy"
-              data-value="[hook type=form]{{ $hook->landing_short_url }}[/hook]"></span>
+        <span class="sm copy-toast  row-icon btn-circle si-keyboard" data-jsc="copy"
+              data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         <span class="row-icon btn-circle">{{ to_persian($hook->file_download_count) }}</span>
         <span class="row-icon btn-circle">{{ to_persian($hook->downloads_count) }}</span>

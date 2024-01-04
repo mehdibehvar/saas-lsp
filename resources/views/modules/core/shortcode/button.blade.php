@@ -1,1 +1,1 @@
-<a href="{{ $url }}">{{ $content }}</a>
+<a href="{{ $link }}">{{ $label }}</a>

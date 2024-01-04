@@ -56,6 +56,16 @@ class Hook extends BaseModel
         return $this->downloads()->count();
     }
 
+    public function getFormShortCodeAttribute(): string
+    {
+        return sprintf('[hook type=form id=%s][/hook]', $this->id);
+    }
+
+    public function getButtonShortCodeAttribute(): string
+    {
+        return sprintf('[hook type=button id=%s][/hook]', $this->id);
+    }
+
     public function downloads(): HasMany
     {
         return $this->hasMany(HookDownload::class, 'hook_id', 'id');

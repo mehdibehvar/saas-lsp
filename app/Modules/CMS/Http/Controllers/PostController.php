@@ -14,6 +14,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\CreatePostDTO;
 use App\Modules\CMS\DTOs\UpdatePostDTO;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
@@ -146,7 +147,8 @@ class PostController extends Controller
         $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
         $postTerms = $post->terms->pluck('id')->toArray();
-        $relatedHooks = DB::table('cms_hooks')
+//        $relatedHooks = DB::table('cms_hooks')
+        $relatedHooks = Hook::query()
             ->select('cms_hooks.*')
             ->where('cms_hooks.deleted_at', null)
             ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
@@ -156,6 +158,11 @@ class PostController extends Controller
             ->orderBy('created_at', 'DESC')
             ->get();
         return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas', 'relatedHooks'));
+    }
+
+    public function show(Post $post)
+    {
+        do_shortcode($post->content);
     }
 
     public function update(Request $request, Post $post)
