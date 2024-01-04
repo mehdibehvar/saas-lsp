@@ -19,6 +19,16 @@ enum HookStatus: string
         };
     }
 
+    public function color(): string
+    {
+        return match ($this) {
+            HookStatus::Draft => 'pink',
+            HookStatus::Pending => 'blue',
+            HookStatus::Published => 'green',
+            HookStatus::Archived => 'red',
+        };
+    }
+
     public static function list(): array
     {
         $list = [];

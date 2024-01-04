@@ -13,6 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
+        $panelUrl = Setting::query()->where('key','panel_url')->first()->value;
+
         Setting::query()->updateOrCreate(['key' => 'hook_url_variabled'], [
             'module' => 'cms',
             'type' => SettingType::Text,
@@ -20,9 +22,9 @@ return new class extends Migration
             'title' => sprintf(
                 'آدرس صفحه لندینگ هوک ها بصورت %s (مثال: %s)',
                 'variabled',
-                'https://your-site.com/{{slug}}'
+                'https://your-panel.com/hook/{{slug}}'
             ),
-            'value' => 'https://7learn.com/{{slug}}',
+            'value' => sprintf("%s/hook/%s", $panelUrl, '{{slug}}'),
         ]);
     }
 

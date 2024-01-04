@@ -12,6 +12,17 @@ class HookDownload extends Model
 
     protected $table = 'cms_hook_downloads';
 
+    protected $fillable = [
+        'hook_id',
+        'user_id',
+        'new_user',
+        'name',
+        'email',
+        'mobile',
+        'count',
+        'referrers',
+    ];
+
     protected $casts = [
         'referrers' => 'array',
     ];

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\CMS\Events;
+namespace App\Modules\CMS\Events\Posts;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;

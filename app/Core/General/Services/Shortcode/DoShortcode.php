@@ -4,6 +4,7 @@ namespace App\Core\General\Services\Shortcode;
 
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\Shortcode\Items\Audio;
+use App\Core\General\Services\Shortcode\Items\Hook;
 use App\Core\General\Services\Shortcode\Items\Note;
 use App\Core\General\Services\Shortcode\Items\RelatedLink;
 use App\Core\General\Services\Shortcode\Items\Subtitle;
@@ -19,6 +20,7 @@ class DoShortcode
         'subtitle' => Subtitle::class,
         'note' => Note::class,
         'rlink' => RelatedLink::class,
+        'hook' => Hook::class,
     ];
 
     public static function parse(string $content): string
@@ -26,7 +28,7 @@ class DoShortcode
         $names = implode('|', array_keys(static::$shortcodesMap));
 
         // Used WordPress regex https://developer.wordpress.org/reference/functions/get_shortcode_regex/
-        $re = '/\[(\[?)('.$names.')(?![\w-])([^\]\/]*(?:\/(?!\])[^\]\/]*)*?)(?:(\/)\]|\](?:([^\[]*+(?:\[(?!\/\2\])[^\[]*+)*+)\[\/\2\])?)(\]?)/m';
+        $re = '/\[(\[?)(' . $names . ')(?![\w-])([^\]\/]*(?:\/(?!\])[^\]\/]*)*?)(?:(\/)\]|\](?:([^\[]*+(?:\[(?!\/\2\])[^\[]*+)*+)\[\/\2\])?)(\]?)/m';
         preg_match_all($re, $content, $matches, PREG_SET_ORDER, 0);
 
         foreach ($matches as $match) {

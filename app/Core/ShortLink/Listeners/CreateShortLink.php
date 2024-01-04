@@ -9,15 +9,16 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
+use App\Exceptions\LSPInvalidData;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
-use App\Modules\CMS\Events\PostCreated;
-use App\Modules\CMS\Events\PostUpdated;
+use App\Modules\CMS\Events\Posts\PostCreated;
+use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use App\Modules\Support\Events\TopicCreated;
-use App\Exceptions\LSPInvalidData;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CreateShortLink implements ShouldQueue
@@ -47,7 +48,11 @@ class CreateShortLink implements ShouldQueue
             ->setEntityId($entity->getKey())
             ->setDomainId($defaultDomain?->id);
 
-        $this->shortener->createAndSkipDuplicateSlug($data);
+        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
+        $urlColumnInEntity = $this->linkInOwnEntity($entity);
+        if ($urlColumnInEntity) {
+            $this->addLinkToEntity($entity, $shortLink, $urlColumnInEntity);
+        }
     }
 
     private function eventIsValid($event): bool
@@ -61,6 +66,23 @@ class CreateShortLink implements ShouldQueue
             ProductUpdated::class,
             TopicCreated::class,
             HookCreated::class,
+        ]);
+    }
+
+    private function linkInOwnEntity($entity): ?string
+    {
+        $entityAsClass = get_class($entity);
+        $list = [
+            Hook::class => 'landing_short_url',
+        ];
+
+        return $list[$entityAsClass] ?? null;
+    }
+
+    private function addLinkToEntity($entity, $shortLink, $column): bool
+    {
+        return $entity->update([
+            $column => $shortLink->url,
         ]);
     }
 }

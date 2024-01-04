@@ -9,12 +9,12 @@ use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
-use App\Modules\CMS\Events\PostUpdated;
+use App\Exceptions\LSPInvalidData;
+use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
-use App\Exceptions\LSPInvalidData;
 
 class UpdateShortLink implements ShouldQueue
 {

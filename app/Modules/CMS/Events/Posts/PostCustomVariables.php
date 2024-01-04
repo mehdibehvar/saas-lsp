@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\CMS\Events;
+namespace App\Modules\CMS\Events\Posts;
 
 use App\Core\User\Facades\UserService;
 

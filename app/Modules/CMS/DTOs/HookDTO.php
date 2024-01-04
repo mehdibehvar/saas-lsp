@@ -5,6 +5,7 @@ namespace App\Modules\CMS\DTOs;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use phpDocumentor\Reflection\Types\CallableParameter;
 
 class HookDTO
 {
@@ -20,6 +21,10 @@ class HookDTO
     private array $tags;
     private array $categories;
     private int $mainCategory;
+    private bool $requiredLogin;
+    private array $fullnameField;
+    private array $emailField;
+    private array $mobileField;
 
     public static function fromRequest(Request $request): self
     {
@@ -27,7 +32,7 @@ class HookDTO
         $hookDto->titleFa = $request->get('title_fa');
         $hookDto->titleEn = $request->get('title_en');
         $hookDto->slug = $request->get('slug');
-        $hookDto->personaIDs = $request->get('persona_ids');
+        $hookDto->personaIDs = $request->get('persona_ids', []);
         $hookDto->status = HookStatus::from($request->get('status'));
         $hookDto->description = $request->get('description');
         $hookDto->file = $request->get('file');
@@ -35,6 +40,11 @@ class HookDTO
         $hookDto->tags = $request->get('tags', []);
         $hookDto->categories = $request->get('categories', []);
         $hookDto->mainCategory = $request->get('main_category');
+
+        $hookDto->requiredLogin = $request->has('login_required');
+        $hookDto->fullnameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
+        $hookDto->emailField = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
+        $hookDto->mobileField = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
 
         return $hookDto;
     }
@@ -181,5 +191,68 @@ class HookDTO
         $this->mainCategory = $mainCategory;
 
         return $this;
+    }
+
+    public function getRequiredLogin(): bool
+    {
+        return $this->requiredLogin;
+    }
+
+    public function setRequiredLogin(bool $requiredLogin): self
+    {
+        $this->requiredLogin = $requiredLogin;
+
+        return $this;
+    }
+
+    public function getFullNameField(): array
+    {
+        return $this->fullnameField;
+    }
+
+    public function setFullNameField(array $fullNameField): self
+    {
+        $this->fullnameField = $fullNameField;
+
+        return $this;
+    }
+
+    public function getEmailField(): array
+    {
+        return $this->emailField;
+    }
+
+    public function setEmailField(array $emailField): self
+    {
+        $this->emailField = $emailField;
+
+        return $this;
+    }
+
+    public function getMobileField(): array
+    {
+        return $this->mobileField;
+    }
+
+    public function setMobileField(array $mobileField): self
+    {
+        $this->mobileField = $mobileField;
+
+        return $this;
+    }
+
+
+    private function extractField(string $field): array
+    {
+        $attributes = explode(',', $field);
+
+        $data = [];
+
+        foreach ($attributes as $attribute) {
+            $explodedAttribute = explode(':', $attribute);
+            $data[$explodedAttribute[0]] = $explodedAttribute[1];
+        }
+
+        return $data;
     }
 }

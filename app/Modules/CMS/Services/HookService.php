@@ -3,14 +3,18 @@
 namespace App\Modules\CMS\Services;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
+use RuntimeException;
 
 class HookService
 {
+    private array $terms = [];
+
     public function __construct(
         private HookDTO $hookDTO)
     {
@@ -25,28 +29,25 @@ class HookService
         return $this->createHook();
     }
 
-
     private function createHook(): Hook
     {
         $file = $this->addFileAttachment();
-        $banner = $this->addBannerAttachments();
+        if (!$file) {
+            throw new RuntimeException('uploading file is required');
+        }
 
-        $data = [
-            'title_fa' => $this->hookDTO->getTitleFa(),
-            'title_en' => $this->hookDTO->getTitleEn(),
-            'slug' => $this->hookDTO->getSlug(),
-            'persona_ids' => $this->hookDTO->getPersonaIDs(),
-            'status' => $this->hookDTO->getStatus(),
-            'description' => $this->hookDTO->getDescription(),
-            'file' => $file->url,
-            'banner' => $banner->url,
-        ];
+        $banner = $this->addBannerAttachments();
+        if (!$banner) {
+            throw new RuntimeException('uploading banner is required');
+        }
+
+        $data = $this->prepareData($file, $banner);
 
         $hook = Hook::query()->create($data);
         $hook->attachments()->sync($file);
         $hook->attachments()->sync($banner);
 
-        $this->syncTerms();
+        $this->syncTerms($hook);
 
         event((new HookCreated($hook, UserService::user())));
 
@@ -56,12 +57,27 @@ class HookService
     private function updateHook(): Hook
     {
         $hook = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
-        $data = $this->hookDTO->toArray();
-        $data['file'] = !is_null($this->hookDTO->getFile()) ? $this->hookDTO->getFile() : $hook->file;
-        $data['banner'] = !is_null($this->hookDTO->getBanner()) ? $this->hookDTO->getBanner() : $hook->banner;
+        $file = null;
+        if ($this->hookDTO->getFile()) {
+            $file = $this->addFileAttachment();
+        }
+        $banner = null;
+        if ($this->hookDTO->getBanner()) {
+            $banner = $this->addBannerAttachments();
+        }
+
+        $data = $this->prepareData($file, $file);
         $hook->update($data);
-        $this->addHookAttachments($hook);
-        $this->syncTerms();
+
+        if ($file) {
+            $hook->attachments()->sync($file);
+        }
+
+        if ($banner) {
+            $hook->attachments()->sync($banner);
+        }
+
+        $this->syncTerms($hook);
 
         event(new HookUpdated($hook, UserService::user()));
 
@@ -78,7 +94,6 @@ class HookService
         return Attachment::createOrUpdate($file);
     }
 
-
     private function addBannerAttachments(): ?Attachment
     {
         if (!$this->hookDTO->getBanner()) {
@@ -89,8 +104,67 @@ class HookService
         return Attachment::createOrUpdate($banner);
     }
 
-    private function syncTerms()
+    private function prepareData(Attachment $file = null, Attachment $banner = null): array
     {
+        return [
+            'title_fa' => $this->hookDTO->getTitleFa(),
+            'title_en' => $this->hookDTO->getTitleEn(),
+            'slug' => $this->hookDTO->getSlug(),
+            'persona_ids' => $this->hookDTO->getPersonaIDs(),
+            'status' => $this->hookDTO->getStatus(),
+            'description' => $this->hookDTO->getDescription(),
+            'file' => $file?->url ?? '',
+            'banner' => $banner?->url ?? '',
+            'fields' => [
+                'inputs' => [
+                    [
+                        'label' => $this->hookDTO->getFullNameField()['label'],
+                        'type' => $this->hookDTO->getFullNameField()['type'],
+                        'name' => 'full_name',
+                        'active' => !empty($this->hookDTO->getFullNameField()),
+                        'class' => $this->hookDTO->getFullNameField()['class'] ?? [],
+                    ],
+                    [
+                        'label' => $this->hookDTO->getEmailField()['label'],
+                        'type' => $this->hookDTO->getEmailField()['type'],
+                        'name' => 'email',
+                        'active' => !empty($this->hookDTO->getEmailField()),
+                        'class' => $this->hookDTO->getEmailField()['class'] ?? [],
+                    ],
+                    [
+                        'label' => $this->hookDTO->getMobileField()['label'],
+                        'type' => $this->hookDTO->getMobileField()['type'],
+                        'name' => 'mobile',
+                        'active' => !empty($this->hookDTO->getMobileField()),
+                        'class' => $this->hookDTO->getMobileField()['class'] ?? [],
+                    ],
+                ],
+                'conditions' => [
+                    'required_login' => $this->hookDTO->getRequiredLogin()
+                ],
+            ],
+        ];
+    }
 
+    private function syncTerms(Hook $hook): void
+    {
+        $categories = [];
+        if (!in_array($this->hookDTO->getMainCategory(), $this->hookDTO->getCategories())) {
+            $categories[] = $this->hookDTO->getMainCategory();
+        }
+        $this->prepareTerms(TermType::Category, $categories, $this->hookDTO->getMainCategory());
+        $this->prepareTerms(TermType::Tag, $this->hookDTO->getTags());
+        $hook->terms()->sync($this->terms);
+    }
+
+    private function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
     }
 }

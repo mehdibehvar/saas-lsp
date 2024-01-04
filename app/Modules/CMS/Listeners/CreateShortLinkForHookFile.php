@@ -8,6 +8,7 @@ use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
+use App\Modules\CMS\Entities\Hook;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Storage;
 
@@ -23,12 +24,13 @@ class CreateShortLinkForHookFile implements ShouldQueue
             return;
         }
 
+        /** @var Hook $hook * */
         $hook = $event->hook;
 
         $defaultDomain = DomainUtility::getDefault();
         $url = Storage::url($hook->file);
         $shortLinkExists = ShortLink::query()->where('url', $url)->exists();
-        if($shortLinkExists){
+        if ($shortLinkExists) {
             return;
         }
 
@@ -37,6 +39,10 @@ class CreateShortLinkForHookFile implements ShouldQueue
             ->setEntityId($hook->getKey())
             ->setDomainId($defaultDomain?->id);
 
-        $this->shortener->createAndSkipDuplicateSlug($data);
+        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
+
+        $hook->update([
+            'download_short_url' => $shortLink->url,
+        ]);
     }
 }

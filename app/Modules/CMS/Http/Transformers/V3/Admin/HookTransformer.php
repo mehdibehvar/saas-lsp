@@ -12,48 +12,46 @@ use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 class HookTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'terms',
-		'attachments',
-	];
+        'terms',
+        'attachments',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
+    protected array $hiddenFieldsInTransformMany = [
+//        'id',
+//        'slug',
+//        'title_fa',
+//        'title_en',
+//        'description',
 		'file',
 		'banner',
-		'persona_ids',
-		'status',
-	];*/
+//        'persona_ids',
+//        'status',
+    ];
 
-    /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
+//        'id',
+//        'slug',
+//        'title_fa',
+//        'title_en',
+//        'description',
 		'file',
 		'banner',
-		'persona_ids',
-		'status',
-	];*/
+//        'persona_ids',
+//        'status',
+    ];
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
-		'file',
-		'banner',
-		'persona_ids',
-		'status',
-	];*/
+     * protected array $blackListFields = [
+     * 'id',
+     * 'slug',
+     * 'title_fa',
+     * 'title_en',
+     * 'description',
+     * 'file',
+     * 'banner',
+     * 'persona_ids',
+     * 'status',
+     * ];*/
 
     public function includeTerms(Hook $hook): Collection
     {
@@ -61,7 +59,8 @@ class HookTransformer extends BaseTransformer
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
     }
-    public function includeAttachments(Hook $hook): Collection
+
+    public function includeAttachments(Hook $hook): Collection
     {
         $attachments = $hook->attachments;
 

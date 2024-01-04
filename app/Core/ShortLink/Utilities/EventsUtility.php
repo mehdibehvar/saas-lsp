@@ -4,8 +4,8 @@ namespace App\Core\ShortLink\Utilities;
 
 use App\Core\General\Utilities\UrlParser;
 use App\Modules\CMS\Events\Hooks\HookCreated;
-use App\Modules\CMS\Events\PostCreated;
-use App\Modules\CMS\Events\PostUpdated;
+use App\Modules\CMS\Events\Posts\PostCreated;
+use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;

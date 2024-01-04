@@ -8,6 +8,7 @@ use App\Core\Term\Entities\Term;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
@@ -16,20 +17,13 @@ class Hook extends BaseModel
 {
     use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
 
-    protected $fillable = [
-        'title_fa',
-        'title_en',
-        'slug',
-        'description',
-        'file',
-        'banner',
-        'status',
-        'persona_ids'
-    ];
+    protected $guarded = [];
+
     protected $table = 'cms_hooks';
     protected $casts = [
         'status' => HookStatus::class,
         'persona_ids' => 'array',
+        'fields' => 'array'
     ];
 
     protected static function newFactory()
@@ -55,5 +49,20 @@ class Hook extends BaseModel
     public function getFileDownloadLinkAttribute()
     {
         return Storage::url($this->attributes['file']);
+    }
+
+    public function getFileDownloadCountAttribute(): int
+    {
+        return $this->downloads()->sum('count');
+    }
+
+    public function getDownloadsCountAttribute(): int
+    {
+        return $this->downloads()->count();
+    }
+
+    public function downloads(): HasMany
+    {
+        return $this->hasMany(HookDownload::class, 'hook_id', 'id');
     }
 }

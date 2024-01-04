@@ -4,7 +4,6 @@ use App\Modules\CMS\Http\Controllers\HookController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\CMS\Http\Controllers\PostController;
 
-
 Route::prefix('cms/post')->name('cms.post.')->group(function () {
 
     Route::get('list', [PostController::class, 'list'])->name('list');
@@ -43,6 +42,8 @@ Route::prefix('cms/hook')->name('cms.hook.')->group(function () {
     Route::post('{hook}/update', [HookController::class, 'update'])->name('update');
 
     Route::post('{hook}/delete', [HookController::class, 'delete'])->name('delete');
+
+    Route::get('{hook}/excel', [HookController::class, 'exportExcel'])->name('excel');
 });
 
 Route::prefix('cms')->name('cms.')->group(function () {
