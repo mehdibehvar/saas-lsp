@@ -26,10 +26,9 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->string('mobile')->nullable();
-            $table->unsignedInteger('count')->default(0);
+            $table->unsignedInteger('count')->default(1);
             $table->json('referrers')->nullable();
 
-            $table->softDeletes();
             $table->timestamps();
         });
     }

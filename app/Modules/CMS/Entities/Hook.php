@@ -31,22 +31,17 @@ class Hook extends BaseModel
         return \App\Modules\CMS\Database\factories\HooksFactory::new();
     }
 
-    public function terms(): MorphToMany
-    {
-        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
-    }
-
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
     }
 
-    public function getBannerDownloadLinkAttribute()
+    public function getBannerDownloadLinkAttribute(): string
     {
         return Storage::url($this->attributes['banner']);
     }
 
-    public function getFileDownloadLinkAttribute()
+    public function getFileDownloadLinkAttribute(): string
     {
         return Storage::url($this->attributes['file']);
     }
@@ -64,5 +59,10 @@ class Hook extends BaseModel
     public function downloads(): HasMany
     {
         return $this->hasMany(HookDownload::class, 'hook_id', 'id');
+    }
+
+    public function terms(): MorphToMany
+    {
+        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
 }

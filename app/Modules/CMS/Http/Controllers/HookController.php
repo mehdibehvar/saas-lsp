@@ -15,13 +15,14 @@ use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Events\Hooks\HookDeleted;
 use App\Modules\CMS\Events\Hooks\HookPublished;
+use App\Modules\CMS\Excel\HookDownloadExcel;
 use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
+use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
 
 class HookController extends Controller
@@ -36,7 +37,13 @@ class HookController extends Controller
             ->latest()
             ->paginate();
 
-        return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
+        $hookUrl = Setting::query()
+            ->select(['value'])
+            ->where('key', 'hook_url_variabled')
+            ->first()
+            ->value;
+
+        return WebResponse::view('modules.cms.hooks.list', compact('hooks', 'hookUrl'));
     }
 
     public function add()
@@ -80,7 +87,7 @@ class HookController extends Controller
         ]);
     }
 
-    public function edit(Hook $hook)
+    public function edit(Request $request, Hook $hook)
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
@@ -135,13 +142,18 @@ class HookController extends Controller
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 
-    public function delete(Hook $hook)
+    public function delete(Request $request, Hook $hook)
     {
         $hook->delete();
 
         event(new HookDeleted($hook, UserService::user()));
 
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
+    }
+
+    public function exportExcel(Request $request, Hook $hook)
+    {
+        return Excel::download((new HookDownloadExcel($hook)), sprintf('excel-%s.xlsx', $hook->slug));
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void

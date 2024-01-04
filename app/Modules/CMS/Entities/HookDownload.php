@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class HookDownload extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
     protected $table = 'cms_hook_downloads';
 
@@ -26,4 +26,9 @@ class HookDownload extends Model
     protected $casts = [
         'referrers' => 'array',
     ];
+
+    public function setReferrersAttribute($value)
+    {
+        $this->attributes['referrers'] = json_encode(array_merge($this->referrers, [$value]));
+    }
 }

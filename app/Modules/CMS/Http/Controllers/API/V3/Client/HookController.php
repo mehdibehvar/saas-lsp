@@ -7,12 +7,13 @@ use App\Criteria\RequestCriteria;
 use App\Criteria\WhereCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
-use App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadStoreRequest;
+use App\Modules\CMS\Http\Requests\V3\Client\HookDownloadStoreRequest;
 use App\Modules\CMS\Repositories\HookDownloadRepository;
 use App\Modules\CMS\Repositories\HookRepository;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class HookController extends BaseClientAPIController
 {
@@ -27,13 +28,13 @@ class HookController extends BaseClientAPIController
     public function download($id, HookDownloadStoreRequest $request)
     {
         $hook = $this->repository->find($id);
-        if(!$hook){
+        if (!$hook) {
             return $this->response->notFound('Hook not found');
         }
 
         $user = auth()->user();
 
-        if(!$user && $hook->fields['conditions']['required_login']){
+        if (!$user && $hook->fields['conditions']['required_login']) {
             return $this->response->badRequest('ابتدا لاگین کنید');
         }
 
@@ -53,9 +54,12 @@ class HookController extends BaseClientAPIController
             ->first();
 
         if ($downloadedHookFileByUser) {
-            $this->hookDownloadRepository->update([
-                'count' => ++$downloadedHookFileByUser->count
-            ], $downloadedHookFileByUser->id);
+            $downloadedHookFileByUser->count = ++$downloadedHookFileByUser->count;
+            $downloadedHookFileByUser->referrers = [
+                'page' => $request->get('page'),
+                'date' => Carbon::now()->format('Y-m-d H:i:s'),
+            ];
+            $downloadedHookFileByUser->save();
 
             event(new HookDownloadCreated($hook, $downloadedHookFileByUser));
 
@@ -70,6 +74,12 @@ class HookController extends BaseClientAPIController
             'email' => $request->get('email'),
             'mobile' => $request->get('mobile'),
             'count' => 1,
+            'referrers' => [
+                [
+                    'page' => $request->get('page'),
+                    'date' => Carbon::now()->format('Y-m-d H:i:s'),
+                ]
+            ]
         ]);
 
         event(new HookDownloadCreated($hook, $hookDownload));

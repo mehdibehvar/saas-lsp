@@ -13,6 +13,7 @@ class HookDownloadStoreRequest extends BaseRequest
             'email' => 'nullable|email',
             'full_name' => 'nullable|string|min:3',
             'new_user' => 'nullable|in:true',
+            'page' => 'required|url',
         ];
     }
 }
