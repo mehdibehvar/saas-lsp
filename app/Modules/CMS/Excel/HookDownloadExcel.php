@@ -35,8 +35,8 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
                     'mobile' => $hookDownload->mobile,
                     'count' => $hookDownload->count,
                     'referrers' => $this->formatReferrers($hookDownload->referrers),
-                    'created_at' => verta($hookDownload->created_at)->formatJalaliDatetime(),
-                    'updated_at' => verta($hookDownload->updated_at)->formatJalaliDatetime(),
+                    'created_at' => verta($hookDownload->created_at)->format('%d %B Y ساعت H:i'),
+                    'updated_at' => verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i'),
                 ];
             });
     }
