@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,7 +27,9 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('shop_orders', static function (Blueprint $table): void {
-            $table->tinyInteger('payment_status')->default(OrderPaymentStatus::Failed->value)->after('address');
+            if (!Schema::hasColumn('shop_orders', 'payment_status')) {
+                $table->tinyInteger('payment_status')->default(OrderPaymentStatus::Failed->value)->after('address');
+            }
         });
     }
 
