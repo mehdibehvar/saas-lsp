@@ -22,13 +22,12 @@ use App\Modules\Shop\Utility\OrderUtility;
 
 class OrderObserver
 {
-    public function created(Order $order): void
+    public function creating(Order $order): void
     {
         $order->code = OrderUtility::generateRandomCode();
-        $order->saveQuietly();
     }
 
-    public function updated(Order $order): void
+    public function updating(Order $order): void
     {
         if ($order->isDirty('current_status_id')) {
             $status = $order->status;
@@ -38,9 +37,7 @@ class OrderObserver
                 'id'    => $status->id,
                 'value' => $status->name_fa,
             ];
-            $order->updateQuietly([
-                'status_logs' => collect($statusLogs)->unique('id')->toArray(),
-            ]);
+            $order->status_logs = collect($statusLogs)->unique('id')->toArray();
         }
     }
 }
