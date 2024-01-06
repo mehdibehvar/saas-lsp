@@ -11,7 +11,6 @@ use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use PhpOffice\PhpSpreadsheet\Style\Color;
 
 class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithTitle, WithStyles
 {
@@ -22,12 +21,23 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     public function collection()
     {
         return HookDownload::query()
+            ->with(['hook'])
             ->where('hook_id', $this->hook->id)
             ->get()
-            ->each(function ($hookDownload){
-                $hookDownload->hook_id = $this->hook->slug;
-                $hookDownload->created_at = verta($hookDownload->created_at)->format('Y-n-j H:i');
-                $hookDownload->updated_at = verta($hookDownload->updated_at)->format('Y-n-j H:i');
+            ->map(function ($hookDownload) {
+                return [
+                    'id' => $hookDownload->id,
+                    'hook_slug' => $hookDownload->hook->slug,
+                    'user_id' => $hookDownload->user_id,
+                    'new_user' => $hookDownload->new_user == 1 ? 'بله' : 'خیر',
+                    'name' => $hookDownload->name,
+                    'email' => $hookDownload->email,
+                    'mobile' => $hookDownload->mobile,
+                    'count' => $hookDownload->count,
+                    'referrers' => $this->formatReferrers($hookDownload->referrers),
+                    'created_at' => verta($hookDownload->created_at)->formatJalaliDatetime(),
+                    'updated_at' => verta($hookDownload->updated_at)->formatJalaliDatetime(),
+                ];
             });
     }
 
@@ -37,7 +47,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
             'آیدی',
             'اسلاگ هوک',
             'آیدی کاربر',
-            'به واسطه این هوک عوض شده است',
+            'به واسطه این هوک عضو شده است',
             'نام',
             'ایمیل',
             'شماره موبایل',
@@ -50,9 +60,6 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     public function styles(Worksheet $sheet)
     {
-        $backgroundColor = new Color('CCCCCC');
-
-//        $sheet->getStyle('A1:K1')->getFont()->setBold(true)->setSize(16)->setColor($backgroundColor);
         $sheet
             ->getStyle('A1:K1')
             ->getFill()
@@ -77,5 +84,15 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     public function title(): string
     {
         return 'لاگ دانلود هوک';
+    }
+
+    private function formatReferrers(array $referrers): string
+    {
+        $formattedReferrers = "";
+        foreach ($referrers as $referrer) {
+            $formattedReferrers .= sprintf("page: %s\ndate: %s\n-------\n", $referrer['page'], $referrer['date']);
+        }
+
+        return $formattedReferrers;
     }
 }

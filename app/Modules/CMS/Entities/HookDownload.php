@@ -4,6 +4,7 @@ namespace App\Modules\CMS\Entities;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class HookDownload extends Model
@@ -30,5 +31,10 @@ class HookDownload extends Model
     public function setReferrersAttribute($value)
     {
         $this->attributes['referrers'] = json_encode(array_merge($this->referrers, [$value]));
+    }
+
+    public function hook(): BelongsTo
+    {
+        return $this->belongsTo(Hook::class);
     }
 }
