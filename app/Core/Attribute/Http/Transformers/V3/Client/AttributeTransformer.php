@@ -53,13 +53,15 @@ class AttributeTransformer extends BaseTransformer
 
         return $this->collection($values, new AttributeValueTransformer($this->request), 'values');
     }
-    public function includeCategories(Attribute $attribute): Collection
+
+    public function includeCategories(Attribute $attribute): Collection
     {
         $categories = $attribute->categories;
 
         return $this->collection($categories, new TermTransformer($this->request), 'categories');
     }
-    public function includeValue(Attribute $attribute): Item
+
+    public function includeValue(Attribute $attribute): Item
     {
         $value = $attribute->value;
 

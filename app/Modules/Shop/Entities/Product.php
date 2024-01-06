@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Shop\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
@@ -8,16 +23,19 @@ use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Shop\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Product extends Model
 {
     protected $table = 'shop_products';
+
     protected $guarded = ['id'];
+
     protected $perPage = 20;
+
     protected $casts = [
-        'recommended_products' => 'array'
+        'recommended_products' => 'array',
     ];
+
     protected $appends = [
         'main_image',
     ];
@@ -25,6 +43,11 @@ class Product extends Model
     public function scopeOnSale($query)
     {
         return $query->where('status', ProductStatus::OnSale->value);
+    }
+
+    public function getMainImageAttribute()
+    {
+        return $this->images()->where('is_main', true)->first();
     }
 
     public function galleryImages()
@@ -35,11 +58,6 @@ class Product extends Model
     public function images()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function getMainImageAttribute()
-    {
-        return $this->images()->where('is_main', true)->first();
     }
 
     public function otherImages()
@@ -68,5 +86,4 @@ class Product extends Model
     {
         return $this->hasMany(Variant::class);
     }
-
 }

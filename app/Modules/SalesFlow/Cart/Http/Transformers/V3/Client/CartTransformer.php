@@ -59,37 +59,43 @@ class CartTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeCoupon(Cart $cart): Item
+
+    public function includeCoupon(Cart $cart): Item
     {
         $coupon = $cart->coupon;
 
         return $this->item($coupon, new CouponTransformer($this->request), 'coupon');
     }
-    public function includeItems(Cart $cart): Collection
+
+    public function includeItems(Cart $cart): Collection
     {
         $items = $cart->items;
 
         return $this->collection($items, new CartItemTransformer($this->request), 'items');
     }
-    public function includeShopProductItems(Cart $cart): Collection
+
+    public function includeShopProductItems(Cart $cart): Collection
     {
         $shopProductItems = $cart->shopProductItems;
 
         return $this->collection($shopProductItems, new CartItemTransformer($this->request), 'shopProductItems');
     }
-    public function includeLmsProductItems(Cart $cart): Collection
+
+    public function includeLmsProductItems(Cart $cart): Collection
     {
         $lmsProductItems = $cart->lmsProductItems;
 
         return $this->collection($lmsProductItems, new CartItemTransformer($this->request), 'lmsProductItems');
     }
-    public function includeHlmsCourseItems(Cart $cart): Collection
+
+    public function includeHlmsCourseItems(Cart $cart): Collection
     {
         $hlmsCourseItems = $cart->hlmsCourseItems;
 
         return $this->collection($hlmsCourseItems, new CartItemTransformer($this->request), 'hlmsCourseItems');
     }
-    public function includePayments(Cart $cart): Collection
+
+    public function includePayments(Cart $cart): Collection
     {
         $payments = $cart->payments;
 

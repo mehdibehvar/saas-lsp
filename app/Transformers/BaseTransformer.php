@@ -68,21 +68,25 @@ class BaseTransformer extends TransformerAbstract
     private Manager $manager;
 
     private array $defaultTransformer = [
-        'created_at'   => DateTimeTransformer::class,
-        'updated_at'   => DateTimeTransformer::class,
-        'deleted_at'   => DateTimeTransformer::class,
-        'completed_at' => DateTimeTransformer::class,
-        'visited_at'   => DateTimeTransformer::class,
-        'thumbnail'    => ImageTransformer::class,
-        'profile'      => ImageTransformer::class,
-        'avatar'       => ImageTransformer::class,
-        'img'          => ImageTransformer::class,
-        'image'        => ImageTransformer::class,
-        'banner'       => ImageTransformer::class,
-        'description'  => LongTextTransformer::class,
-        'body'         => LongTextTransformer::class,
-        'article'      => LongTextTransformer::class,
-        'content'      => LongTextTransformer::class,
+        'created_at'       => DateTimeTransformer::class,
+        'updated_at'       => DateTimeTransformer::class,
+        'deleted_at'       => DateTimeTransformer::class,
+        'completed_at'     => DateTimeTransformer::class,
+        'visited_at'       => DateTimeTransformer::class,
+        'thumbnail'        => ImageTransformer::class,
+        'profile'          => ImageTransformer::class,
+        'avatar'           => ImageTransformer::class,
+        'img'              => ImageTransformer::class,
+        'image'            => ImageTransformer::class,
+        'banner'           => ImageTransformer::class,
+        'description'      => LongTextTransformer::class,
+        'body'             => LongTextTransformer::class,
+        'article'          => LongTextTransformer::class,
+        'content'          => LongTextTransformer::class,
+        'long_description' => LongTextTransformer::class,
+        'amount'           => PriceTransformer::class,
+        'price'            => PriceTransformer::class,
+        'price_percent'    => PriceTransformer::class,
     ];
 
     private array $defaultTypeTransformer = [
@@ -205,7 +209,7 @@ class BaseTransformer extends TransformerAbstract
                         throw new \Exception('transformer must passed.');
                     }
                     $value[$index] = $transformer->transformOne($item)->toArray();
-                } else {
+                } else if(is_array($item)) {
                     if ($transformer) {
                         $value[$index] = $transformer->transformField((object) $item, $index);
                     } else {
@@ -213,7 +217,7 @@ class BaseTransformer extends TransformerAbstract
                     }
                 }
             }
-        } elseif ($value) {
+        } elseif (isset($value) && is_array($value)) {
             if ($transformer) {
                 $value = $transformer->transformField((object) $value, $key);
             } else {
