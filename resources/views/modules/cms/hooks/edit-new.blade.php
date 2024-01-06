@@ -11,6 +11,7 @@
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
+        <input type="hidden" name="id" value="{{ $transformer['hook']->id }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
@@ -174,7 +175,7 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-6">
-                                <label class="btn sm w-100 position-relative" for="file-file">
+                                <label class="btn sm w-100 position-relative" for="file-banner">
                                     <i class="si-folder-upload"></i>
                                     انتخاب بنر
                                     <input type="file" name="banner" id="file-banner" class="d-none">

@@ -81,23 +81,10 @@ class HookController extends Controller
     {
         UpdateHookValidator::validateOrFail($request->all());
 
-        list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
-        $hook->update(
-            array_merge(
-                $request->all(),
-                [
-                    'file' => $attachmentFile->url ?? $hook->file,
-                    'banner' => $attachmentBanner->url ?? $hook->banner,
-                    'persona_ids' => json_encode($request->get('persona_ids')),
-                ]
-            )
-        );
-        $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
-
-        $this->syncTerms($request, $hook);
-
-
-        if ($hook->status->value == 'published') event(new HookPublished($hook, UserService::user()));
+        $hookDto = HookDTO::fromRequest($request);
+        $hookDto->setHookId($hook->id);
+        $hookService = new HookService($hookDto);
+        $hookService->save();
 
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

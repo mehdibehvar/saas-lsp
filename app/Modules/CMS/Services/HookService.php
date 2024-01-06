@@ -7,6 +7,7 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use RuntimeException;
@@ -72,11 +73,11 @@ class HookService
         $hook->update($data);
 
         if ($file) {
-            $hook->attachments()->sync($file);
+            $hook->attachments()->attach($file->id);
         }
 
         if ($banner) {
-            $hook->attachments()->sync($banner);
+            $hook->attachments()->attach($banner->id);
         }
 
         $this->syncTerms($hook);
