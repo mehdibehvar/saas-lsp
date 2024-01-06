@@ -6,10 +6,8 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBTopic;
-use App\Modules\OKB\Http\Transformers\V3\Admin\OKBReplyTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Core\SuperType\Http\Transformers\V3\Admin\SuperTypeTransformer;
-use App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class OKBTopicTransformer extends BaseTransformer
@@ -64,25 +62,29 @@ class OKBTopicTransformer extends BaseTransformer
 
         return $this->collection($replies, new OKBReplyTransformer($this->request), 'replies');
     }
-    public function includeCreator(OKBTopic $oKBTopic): Item
+
+    public function includeCreator(OKBTopic $oKBTopic): Item
     {
         $creator = $oKBTopic->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeCustomType(OKBTopic $oKBTopic): Item
+
+    public function includeCustomType(OKBTopic $oKBTopic): Item
     {
         $customType = $oKBTopic->customType;
 
         return $this->item($customType, new SuperTypeTransformer($this->request), 'customType');
     }
-    public function includeEntity(OKBTopic $oKBTopic): Item
+
+    public function includeEntity(OKBTopic $oKBTopic): Item
     {
         $entity = $oKBTopic->entity;
 
         return $this->item($entity, new OKBTopicTransformer($this->request), 'entity');
     }
-    public function includeAttachments(OKBTopic $oKBTopic): Collection
+
+    public function includeAttachments(OKBTopic $oKBTopic): Collection
     {
         $attachments = $oKBTopic->attachments;
 

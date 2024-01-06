@@ -7,6 +7,7 @@ use App\Modules\LMS\Assessment\Repositories\FormFieldRepository;
 use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\FormFieldTransformer;
 use App\Modules\LMS\Assessment\Http\Requests\V3\Admin\FormFieldStoreRequest;
 use App\Modules\LMS\Assessment\Http\Requests\V3\Admin\FormFieldUpdateRequest;
+use Illuminate\Http\JsonResponse;
 
 class FormFieldController extends BaseAdminAPIController
 {
@@ -42,32 +43,26 @@ class FormFieldController extends BaseAdminAPIController
     }
     */
 
-    /* // in base controller we have store method
-       // If you want to overwrite store method un-comment it:
-    public function store(FormRequest $request): JsonResponse
+    public function store(FormFieldStoreRequest $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::store(resolve(FormFieldStoreRequest::class));
-    }
-    */
+        $model = $this->repository->create($request->validated());
 
-    /* // in base controller we have update method
-       // If you want to overwrite update method un-comment it:
-    public function update(int $id, FormRequest $request): JsonResponse
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
+    public function update(int $id, FormFieldUpdateRequest $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::update($id, resolve(FormFieldUpdateRequest::class));
-    }
-    */
+        $model = $this->repository->update($request->validated(), $id);
 
-    /* // in base controller we have delete method
-       // If you want to overwrite delete method un-comment it:
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
     public function delete(int $id): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::delete($id);
+        $this->repository->delete($id);
+
+        return $this->response->success();
     }
-    */
 
     /* // in base controller we have signal method
        // If you want to overwrite signal method un-comment it:

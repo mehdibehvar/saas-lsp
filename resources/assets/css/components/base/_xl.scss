@@ -1,0 +1,10 @@
+.dash {
+    &-content {
+        section {
+            &.full--xl {
+                min-width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+    }
+}

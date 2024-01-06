@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\NotificationMessage;
-use App\Core\Notify\Http\Transformers\V3\Client\NotificationMessageTransformer;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
 
 class NotificationMessageTransformer extends BaseTransformer
@@ -49,7 +48,8 @@ class NotificationMessageTransformer extends BaseTransformer
 
         return $this->item($entity, new NotificationMessageTransformer($this->request), 'entity');
     }
-    public function includeEvent(NotificationMessage $notificationMessage): Item
+
+    public function includeEvent(NotificationMessage $notificationMessage): Item
     {
         $event = $notificationMessage->event;
 

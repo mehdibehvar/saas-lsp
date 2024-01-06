@@ -1,24 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
+use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
     public function register()
     {
@@ -29,26 +29,23 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
     public function boot()
     {
-//        Relation::enforceMorphMap([
-//            'cms_posts' => Post::class,
-//            'lms_products' => Product::class,
-//            'lms_product_items' => ProductItem::class,
-//        ]);
-Vite::macro('image', function (string $asset) {
-    // Get the full path of the image file
-    $imagePath = base_path("resources/assets/img/{$asset}");
-    if (file_exists($imagePath)) {
-        return Vite::asset("resources/assets/img/{$asset}");
-    } else {
-        // Return a default value
-        return 'Image not found';
-    }
-});
+        //        Relation::enforceMorphMap([
+        //            'cms_posts' => Post::class,
+        //            'lms_products' => Product::class,
+        //            'lms_product_items' => ProductItem::class,
+        //        ]);
+        Vite::macro('image', function (string $asset) {
+            // Get the full path of the image file
+            $imagePath = base_path("resources/assets/img/{$asset}");
+            if (file_exists($imagePath)) {
+                return Vite::asset("resources/assets/img/{$asset}");
+            }
+            // Return a default value
+            return 'Image not found';
+        });
 
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
@@ -56,9 +53,9 @@ Vite::macro('image', function (string $asset) {
         $this->registerCustomValidations();
         if ($this->app->environment('testing')) {
             DB::listen(function ($query) {
-                Log::info('DB QUERY: ' . $query->sql, [
+                Log::info('DB QUERY: '.$query->sql, [
                     'bindings' => $query->bindings,
-                    'time' => $query->time
+                    'time' => $query->time,
                 ]);
             });
         }
@@ -85,10 +82,10 @@ Vite::macro('image', function (string $asset) {
 
     private function cachePlatformModules(): void
     {
-        if (!Schema::hasTable('core_platform')) {
+        if (! Schema::hasTable('core_platform')) {
             return;
         }
-        if (!Cache::get('platform_modules')) {
+        if (! Cache::get('platform_modules')) {
             if (Platform::query()->count() > 1) {
                 Cache::forever('platform_modules', Platform::all());
             }
@@ -96,12 +93,10 @@ Vite::macro('image', function (string $asset) {
 
         if (Cache::get('platform_modules')) {
             $modules = Cache::get('platform_modules');
-            if ($modules->count() != Platform::query()->count()) {
+            if ($modules->count() !== Platform::query()->count()) {
                 Cache::delete('platform_modules');
                 Cache::forever('platform_modules', Platform::all());
             }
         }
     }
-
-    
 }

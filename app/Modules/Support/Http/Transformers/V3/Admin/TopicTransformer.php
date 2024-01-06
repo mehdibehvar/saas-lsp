@@ -6,10 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Http\Transformers\V3\Admin\ReplyTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Modules\Support\Http\Transformers\V3\Admin\CommunityTransformer;
-use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class TopicTransformer extends BaseTransformer
@@ -75,37 +72,43 @@ class TopicTransformer extends BaseTransformer
 
         return $this->collection($replies, new ReplyTransformer($this->request), 'replies');
     }
-    public function includeCreator(Topic $topic): Item
+
+    public function includeCreator(Topic $topic): Item
     {
         $creator = $topic->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeCommunity(Topic $topic): Item
+
+    public function includeCommunity(Topic $topic): Item
     {
         $community = $topic->community;
 
         return $this->item($community, new CommunityTransformer($this->request), 'community');
     }
-    public function includeEntity(Topic $topic): Item
+
+    public function includeEntity(Topic $topic): Item
     {
         $entity = $topic->entity;
 
         return $this->item($entity, new TopicTransformer($this->request), 'entity');
     }
-    public function includeLastReplier(Topic $topic): Item
+
+    public function includeLastReplier(Topic $topic): Item
     {
         $lastReplier = $topic->lastReplier;
 
         return $this->item($lastReplier, new UserTransformer($this->request), 'lastReplier');
     }
-    public function includeResolver(Topic $topic): Item
+
+    public function includeResolver(Topic $topic): Item
     {
         $resolver = $topic->resolver;
 
         return $this->item($resolver, new UserTransformer($this->request), 'resolver');
     }
-    public function includeAttachments(Topic $topic): Collection
+
+    public function includeAttachments(Topic $topic): Collection
     {
         $attachments = $topic->attachments;
 

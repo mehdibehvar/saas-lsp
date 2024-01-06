@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Enums\CardTypeEnum;
@@ -20,7 +35,8 @@ class TeacherBoxesWidget extends BaseWidget
     public function structure(): Structure
     {
         return (new Structure($this))
-            ->make('card', 'card');
+            ->make('card', 'card')
+        ;
     }
 
     public function card(): Card
@@ -31,58 +47,64 @@ class TeacherBoxesWidget extends BaseWidget
 
         $studentCount = $this->getStudentCount($productIds);
 
-        $sumProductItemDuration = $this->getProductItemsDuration($productIds);
+        $sumDuration = $this->getProductItemsDuration($productIds);
 
         $topicCount = $this->getTopicCount($productItemIds);
 
-        [$reviewCount, $rate] = $this->getReviewCountAndSum($productIds, $productItemIds);
+        list($reviewCount, $rate) = $this->getReviewCountAndSum($productIds, $productItemIds);
 
         $incomeTotal = $this->getIncomeTotal();
 
         return (new Card())
             ->addCard(
-                count($productIds).' دوره',
+                \count($productIds) . ' دوره',
                 [
-                    $studentCount.' دانشجو'
+                    $studentCount . ' دانشجو',
                 ],
                 ColorEnum::Primary,
                 'si-video-queue-r'
             )
             ->addCard(
-                count($productItemIds).' جلسه ضبط شده',
+                \count($productItemIds) . ' جلسه ضبط شده',
                 [
-                    floor($sumProductItemDuration).' ساعت دیده شده'
+                    floor($sumDuration) . ' ساعت دیده شده',
                 ],
                 ColorEnum::Success,
                 'si-record',
             )
             ->addCard(
-                "$reviewCount فیدبک، $topicCount تاپیک",
+                "{$reviewCount} فیدبک، {$topicCount} تاپیک",
                 [
-                    $rate
+                    $rate,
                 ],
                 ColorEnum::Warning,
                 'si-comments-r',
                 CardTypeEnum::Rate
             )
             ->addCard(
-                nice_price($incomeTotal, summary: true).' درآمد کل',
+                summary_nice_price($incomeTotal) . ' درآمد کل',
                 [
-                    'پرداختی‌ها کسر نشده است'
+                    'پرداختی‌ها کسر نشده است',
                 ],
                 ColorEnum::Danger,
                 'si-cash-r'
-            );
+            )
+        ;
     }
 
     private function getProductIds(): array
     {
         return Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
-            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
+            ->whereJsonContains('teachers', [
+                'id' => (string) $this->user->id,
+            ])
+            ->orWhereJsonContains('teachers', [
+                'id' => $this->user->id,
+            ])
             ->get(['id'])
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
     }
 
     private function getProductItemIds(array $productIds): array
@@ -92,7 +114,8 @@ class TeacherBoxesWidget extends BaseWidget
             ->where('type', ProductItemType::Video)
             ->get(['id'])
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
     }
 
     private function getStudentCount(array $productIds): int
@@ -100,18 +123,27 @@ class TeacherBoxesWidget extends BaseWidget
         return Enrollment::query()
             ->where('entity_type', 'lms_products')
             ->whereIn('entity_id', $productIds)
-            ->count();
+            ->count()
+        ;
     }
 
     private function getProductItemsDuration(array $productIds)
     {
+        $selector             = "(SUM(JSON_EXTRACT(lms_product_items.payload,'$.attachment_duration_sum'))/60/60)";
         $productItemsDuration = EnrollmentLog::query()
-            ->selectRaw("(SUM(JSON_EXTRACT(lms_product_items.payload,'$.attachment_duration_sum'))/60/60) AS total_duration_hours")
-            ->join('lms_product_items', 'lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
+            ->selectRaw("{$selector} AS total_duration_hours")
+            ->join(
+                'lms_product_items',
+                'lms_product_items.id',
+                '=',
+                'lms_enrollment_logs.product_item_id'
+            )
             ->where('lms_product_items.type', ProductItemType::Video->value)
             ->whereIn('lms_product_items.product_id', $productIds)
             ->whereNotNull('lms_enrollment_logs.completed_at')
-            ->first();
+            ->first()
+        ;
+
         return $productItemsDuration->total_duration_hours ?? 0;
     }
 
@@ -120,7 +152,8 @@ class TeacherBoxesWidget extends BaseWidget
         return Topic::query()
             ->where('entity_type', 'lms_product_items')
             ->whereIn('entity_id', $productItemIds)
-            ->count();
+            ->count()
+        ;
     }
 
     private function getReviewCountAndSum(array $productIds, array $productItemIds): array
@@ -129,9 +162,10 @@ class TeacherBoxesWidget extends BaseWidget
             ->selectRaw('SUM(rate) as sum_rate, COUNT(id) as total_count')
             ->whereIn('product_id', $productIds)
             ->whereIn('item_id', $productItemIds)
-            ->first();
+            ->first()
+        ;
 
-        $reviewCount = $review->total_count ?? 0;
+        $reviewCount   = $review->total_count ?? 0;
         $reviewSumRate = $review->sum_rate;
 
         $rate = $reviewCount > 0 ? round($reviewSumRate / $reviewCount, 1) : 0;

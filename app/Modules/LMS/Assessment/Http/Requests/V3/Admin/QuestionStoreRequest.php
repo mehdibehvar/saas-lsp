@@ -11,10 +11,12 @@ class QuestionStoreRequest extends BaseRequest
         return [];
         /*return [
 		'id' => 'required',
-		'question' => 'required',
-		'options' => 'required',
-		'difficulty_level' => 'required',
+		'product_item_id' => 'required',
+		'product_id' => 'required',
+		'questions' => 'required',
+		'answer_time' => 'required',
 		'is_active' => 'required',
+		'created_by' => 'required',
 	];*/
     }
 }

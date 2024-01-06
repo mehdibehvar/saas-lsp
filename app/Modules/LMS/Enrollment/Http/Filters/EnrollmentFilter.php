@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Enrollment\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
@@ -16,11 +31,10 @@ class EnrollmentFilter extends EntityFilter
 
     public function initEnrollmentQuery(?int $minProgress = null): self
     {
-        if (is_null($minProgress)) {
+        if (null === $minProgress) {
             return $this;
         }
 
-        //TODO: add affiliate_agent, utm_log tables ->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress])
         $this->query = Enrollment::with(['user', 'entity']);
 
         return $this;
@@ -28,16 +42,18 @@ class EnrollmentFilter extends EntityFilter
 
     public function search(?string $keyword = null): self
     {
-        if (empty($keyword) or is_null($keyword)) {
+        if (empty($keyword) || null === $keyword) {
             return $this;
         }
 
-        $this->query->whereIn('user_id',
+        $this->query->whereIn(
+            'user_id',
             User::query()
                 ->select('id')
                 ->where('display_name', 'LIKE', "%{$keyword}%")
-                ->orWhere('id', "$keyword")
+                ->orWhere('id', "{$keyword}")
                 ->orWhere('email', 'LIKE', "%{$keyword}%")
+                ->orWhere('mobile', 'LIKE', "%{$keyword}%")
                 ->orWhere('real_name', 'LIKE', "%{$keyword}%")
                 ->get()
         );
@@ -45,26 +61,32 @@ class EnrollmentFilter extends EntityFilter
         return $this;
     }
 
-    public function product(?string $id = null): self
+    public function product(?string $productId = null): self
     {
-        if (empty($id) or is_null($id)) {
-            return $this;
-        }
-
-        $this->query
-            ->where('entity_type', 'lms_products')
-            ->where('entity_id', $id);
+        $this->query->when($productId, static function ($query) use ($productId): void {
+            $query
+                ->where('entity_type', 'lms_products')
+                ->where('entity_id', $productId)
+            ;
+        });
 
         return $this;
     }
 
-    public function type(?string $type = null): self
+    public function type(int $type = null): self
     {
-        if (empty($type) or is_null($type)) {
-            return $this;
-        }
+        $this->query->when($type, static function ($query) use ($type): void {
+            $query->where('type', EnrollmentType::from($type));
+        });
 
-        $this->query->where('type', EnrollmentType::from($type));
+        return $this;
+    }
+
+    public function progressPercent(int $percent = 0, string $operator = '>='): self
+    {
+        $this->query->when($percent, static function ($query) use ($percent, $operator): void {
+            $query->where('progress_percent', $operator, $percent);
+        });
 
         return $this;
     }

@@ -1,80 +1,105 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
+use App\Criteria\RequestCriteria;
+use App\Criteria\WhereCriteria;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\LMS\Product\Repositories\ProductItemRepository;
+use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
-use App\Modules\LMS\Product\Http\Requests\V3\Client\ProductItemStoreRequest;
-use App\Modules\LMS\Product\Http\Requests\V3\Client\ProductItemUpdateRequest;
+use App\Modules\LMS\Product\Repositories\ProductItemRepository;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductItemController extends BaseClientAPIController
 {
-    public function __construct()
-    {
-        parent::__construct(resolve(ProductItemRepository::class), resolve(ProductItemTransformer::class));
+    public function __construct(
+        ProductItemRepository $repository,
+        ProductItemTransformer $transformer,
+        private EnrollmentRepository $enrollmentRepository
+    ) {
+        parent::__construct($repository, $transformer);
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
+        if (!$request->product_id) {
+            return $this->response->failed('must be send product_id param.');
+        }
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
+        $enrollment = $this->enrollmentRepository
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'user_id',
+                'value'  => Auth::id(),
+            ]))
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'entity_id',
+                'value'  => $request->product_id,
+            ]))
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'entity_type',
+                'value'  => 'lms_products',
+            ]))
+            ->first()
+        ;
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
+        if ($enrollment) {
+            $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
+        }
+
+        return parent::index($request);
+    }
+
     public function show(int $id, Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-    /* // in base controller we have store method
-       // If you want to overwrite store method un-comment it:
-    public function store(FormRequest $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::store(resolve(ProductItemStoreRequest::class));
-    }
-    */
+        $model = $this->repository->find($id);
 
-    /* // in base controller we have update method
-       // If you want to overwrite update method un-comment it:
-    public function update(int $id, FormRequest $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::update($id, resolve(ProductItemUpdateRequest::class));
-    }
-    */
+        $nextItem = (new ProductItemNavigationService())->nextCourse($model);
+        $prevItem = (new ProductItemNavigationService())->prevCourse($model);
 
-    /* // in base controller we have delete method
-       // If you want to overwrite delete method un-comment it:
-    public function delete(int $id): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::delete($id);
-    }
-    */
+        $enrollment = $this->enrollmentRepository
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'user_id',
+                'value'  => Auth::id(),
+            ]))
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'entity_id',
+                'value'  => $model->product_id,
+            ]))
+            ->pushCriteria(resolve(WhereCriteria::class, [
+                'column' => 'entity_type',
+                'value'  => 'lms_products',
+            ]))
+            ->first()
+        ;
 
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
+        if ($enrollment) {
+            $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
+        }
+
+        $this->transformer->pushKeyValue('next_item', $nextItem, $this->transformer);
+        $this->transformer->pushKeyValue('prev_item', $prevItem, $this->transformer);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
-    */
 }

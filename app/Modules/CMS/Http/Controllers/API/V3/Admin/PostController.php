@@ -1,29 +1,54 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\CMS\Repositories\PostRepository;
-use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostUpdateRequest;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
+use App\Modules\CMS\Repositories\PostRepository;
 use Illuminate\Http\JsonResponse;
 
 class PostController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(PostRepository $repository, PostTransformer $transformer)
     {
-        parent::__construct(resolve(PostRepository::class), resolve(PostTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
-    public function store(FormRequest $request): JsonResponse
+    public function store(PostStoreRequest $request): JsonResponse
     {
-        return parent::store(resolve(PostStoreRequest::class));
+        $model = $this->repository->create($request->validated());
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, FormRequest $request): JsonResponse
+    public function update(int $id, PostUpdateRequest $request): JsonResponse
     {
-        return parent::update($id, resolve(PostUpdateRequest::class));
+        $model = $this->repository->update($request->validated(), $id);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
+    public function delete(int $id): JsonResponse
+    {
+        $this->repository->delete($id);
+
+        return $this->response->success();
     }
 }

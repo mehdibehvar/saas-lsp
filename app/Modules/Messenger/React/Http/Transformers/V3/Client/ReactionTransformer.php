@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Messenger\React\Entities\Reaction;
-use App\Modules\Messenger\React\Http\Transformers\V3\Client\ReactionTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class ReactionTransformer extends BaseTransformer
@@ -46,7 +45,8 @@ class ReactionTransformer extends BaseTransformer
 
         return $this->item($reactable, new ReactionTransformer($this->request), 'reactable');
     }
-    public function includeReactBy(Reaction $reaction): Item
+
+    public function includeReactBy(Reaction $reaction): Item
     {
         $reactBy = $reaction->reactBy;
 

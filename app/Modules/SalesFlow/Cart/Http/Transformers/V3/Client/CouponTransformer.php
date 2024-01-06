@@ -7,9 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class CouponTransformer extends BaseTransformer
@@ -70,25 +67,29 @@ class CouponTransformer extends BaseTransformer
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeCarts(Coupon $coupon): Collection
+
+    public function includeCarts(Coupon $coupon): Collection
     {
         $carts = $coupon->carts;
 
         return $this->collection($carts, new CartTransformer($this->request), 'carts');
     }
-    public function includeItems(Coupon $coupon): Collection
+
+    public function includeItems(Coupon $coupon): Collection
     {
         $items = $coupon->items;
 
         return $this->collection($items, new CartItemTransformer($this->request), 'items');
     }
-    public function includeOwnerEntity(Coupon $coupon): Item
+
+    public function includeOwnerEntity(Coupon $coupon): Item
     {
         $ownerEntity = $coupon->ownerEntity;
 
         return $this->item($ownerEntity, new CouponTransformer($this->request), 'ownerEntity');
     }
-    public function includeAttachments(Coupon $coupon): Collection
+
+    public function includeAttachments(Coupon $coupon): Collection
     {
         $attachments = $coupon->attachments;
 
