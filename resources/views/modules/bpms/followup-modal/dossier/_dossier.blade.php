@@ -8,8 +8,9 @@
                          src="{{ $task->owner->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                     <span>{{ $task->getEntityTitle() }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
-                    <span
-                        class="badge-primary-light sm rounded">{{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}</span>
+                    <span class="badge-primary-light sm rounded">
+                        {{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}
+                    </span>
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-lg-5 col-md-4 d-flex justify-content-end">
                     <label class="btn sm me-auto ms-2 btn-light-secondary">
