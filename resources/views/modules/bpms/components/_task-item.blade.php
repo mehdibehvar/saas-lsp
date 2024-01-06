@@ -63,12 +63,19 @@
     <div class="board-btn square dropdown left">
         <i class="si-copy-r"></i>
         <div class="menu" style="width: 250px">
-            @if($task->id)
+            <div class="sm ltr">
+                <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->id }}"></i>
+                <span class="truncate">
+                    <span>Task id:</span>
+                    <span>{{ $task->id }}</span>
+                </span>
+            </div>
+            @if($task->user_id)
                 <div class="sm ltr">
-                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->id }}"></i>
+                    <i class="si-copy-r cursor-pointer" data-jsc="copy" data-value="{{ $task->user_id }}"></i>
                     <span class="truncate">
                         <span>User id:</span>
-                        <span>{{ $task->id }}</span>
+                        <span>{{ $task->user_id }}</span>
                     </span>
                 </div>
             @endif

@@ -6,6 +6,14 @@ select,
     outline: none;
     border: none;
 }
+//input, textarea{
+//    transition: border-color .15s ease-in-out;
+//    outline: solid 1px transparent;
+//    &:focus{
+//        border-color: var(--input-theme-focus) !important;
+//        outline-color: var(--input-theme-focus) !important;
+//    }
+//}
 .input,
 select,
 .dropdown.select,
@@ -33,9 +41,17 @@ input:not(
     display: -webkit-inline-flex;
     display: inline-flex;
     align-items: center;
+}
+input, textarea, .input, .input-group{
     transition: all 0.3s;
     outline: solid 1px transparent;
 }
+input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input):focus, textarea:focus, .input.focus, .input-group:focus{
+    --input-border: var(--input-theme-focus);
+    border-color: var(--input-theme-focus);
+    outline-color: var(--input-theme-focus);
+}
+
 .input {
     background-color: var(--input-bg);
     gap: 8px;
@@ -58,6 +74,7 @@ input:not(
         flex-grow: 1;
         background: transparent;
         border: none !important;
+        outline: none !important;
     }
     > [class^="btn-"],
     [class*=" btn-"],
@@ -92,8 +109,6 @@ input:not(
         }
     }
     &.focus {
-        border-color: var(--input-theme-focus);
-        outline-color: var(--input-theme-focus);
         label {
             color: var(--input-theme-focus);
         }
@@ -313,6 +328,10 @@ textarea:not(.select2-search__field, .editable),
     background: transparent;
     > * {
         background-color: var(--input-bg);
+        outline: none !important;
+        &:focus {
+            border: none !important;
+        }
     }
     input[type="color"] {
         padding: 0;
