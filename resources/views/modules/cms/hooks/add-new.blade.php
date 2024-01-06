@@ -51,7 +51,7 @@
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
                                     <option value="">انتخاب کنید</option>
-                                    @foreach($categories as $category)
+                                    @foreach($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -61,7 +61,7 @@
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
-                                    @foreach($categories as $category)
+                                    @foreach($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -71,7 +71,7 @@
                             <div class="input-group">
                                 <label>برچسب ها</label>
                                 <select name="tags[]" class="select2" multiple>
-                                    @foreach($tags as $tag)
+                                    @foreach($transformer['tags'] as $tag)
                                         <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -107,7 +107,7 @@
                         وضعیت
                     </label>
                     <select class="sm" name="status">
-                        @foreach($hookStatus as $status)
+                        @foreach($transformer['statuses'] as $status)
                             <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                         @endforeach
                     </select>
@@ -152,7 +152,7 @@
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         نیاز به لاگین برای دانلود
                         <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="" value="true">
+                        <input type="checkbox" class="switch me-2" name="login_required">
                     </label>
                 </section>
                 <section class="collapse">
@@ -162,32 +162,7 @@
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
-                        <div class="row gap-2">
-                            <div class="col-12">
-                                <label class="w-100 cursor-pointer">
-                                    <i class="si-user-circle-r"></i>
-                                    <span class="ms-2 fw-700">نام</span>
-                                    <input type="hidden" class="switch" name="" value="false">
-                                    <input type="checkbox" class="switch me-auto" name="" value="true" checked>
-                                </label>
-                            </div>
-                            <div class="col-12">
-                                <label class="w-100 cursor-pointer border-bottom border-top border-light py-2">
-                                    <i class="si-tablet-r"></i>
-                                    <span class="ms-2 fw-700">موبایل</span>
-                                    <input type="hidden" class="switch" name="" value="false">
-                                    <input type="checkbox" class="switch me-auto" name="" value="true" checked>
-                                </label>
-                            </div>
-                            <div class="col-12">
-                                <label class="w-100 cursor-pointer">
-                                    <i class="si-email-r"></i>
-                                    <span class="ms-2 fw-700">ایمیل</span>
-                                    <input type="hidden" class="switch" name="" value="false">
-                                    <input type="checkbox" class="switch me-auto" name="" value="true" checked>
-                                </label>
-                            </div>
-                        </div>
+                        @relativeInclude('partials._fields')
                     </div>
                 </section>
                 <section class="collapse">
@@ -198,7 +173,7 @@
                     </div>
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
-                            @foreach($personas as $persona)
+                            @foreach($transformer['personas'] as $persona)
                                 <label data-tooltip="{{ $persona->description }}">
                                     <input class="hide" type="checkbox" name="persona_ids[]"
                                            value="{{ $persona->id }}"

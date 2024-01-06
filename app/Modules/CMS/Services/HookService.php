@@ -44,8 +44,10 @@ class HookService
         $data = $this->prepareData($file, $banner);
 
         $hook = Hook::query()->create($data);
-        $hook->attachments()->sync($file);
-        $hook->attachments()->sync($banner);
+        $hook->attachments()->sync([
+            $file->id,
+            $banner->id,
+        ]);
 
         $this->syncTerms($hook);
 
@@ -91,6 +93,7 @@ class HookService
         }
 
         $file = json_decode($this->hookDTO->getFile(), true);
+        $file['payload'] = ['type' => 'file'];
         return Attachment::createOrUpdate($file);
     }
 
@@ -101,6 +104,7 @@ class HookService
         }
 
         $banner = json_decode($this->hookDTO->getBanner(), true);
+        $banner['payload'] = ['type' => 'banner'];
         return Attachment::createOrUpdate($banner);
     }
 
@@ -117,26 +121,26 @@ class HookService
             'banner' => $banner?->url ?? '',
             'fields' => [
                 'inputs' => [
-                    [
-                        'label' => $this->hookDTO->getFullNameField()['label'],
-                        'type' => $this->hookDTO->getFullNameField()['type'],
-                        'name' => 'full_name',
+                    'fullname' => [
+                        'label' => $this->hookDTO->getFullNameField()['label'] ?? '',
+                        'type' => $this->hookDTO->getFullNameField()['type'] ?? '',
+                        'name' => 'fullname',
                         'active' => !empty($this->hookDTO->getFullNameField()),
-                        'class' => $this->hookDTO->getFullNameField()['class'] ?? [],
+                        'class' => $this->hookDTO->getFullNameField()['class'] ?? '',
                     ],
-                    [
-                        'label' => $this->hookDTO->getEmailField()['label'],
-                        'type' => $this->hookDTO->getEmailField()['type'],
+                    'email' => [
+                        'label' => $this->hookDTO->getEmailField()['label'] ?? '',
+                        'type' => $this->hookDTO->getEmailField()['type'] ?? '',
                         'name' => 'email',
                         'active' => !empty($this->hookDTO->getEmailField()),
-                        'class' => $this->hookDTO->getEmailField()['class'] ?? [],
+                        'class' => $this->hookDTO->getEmailField()['class'] ?? '',
                     ],
-                    [
-                        'label' => $this->hookDTO->getMobileField()['label'],
-                        'type' => $this->hookDTO->getMobileField()['type'],
+                    'mobile' => [
+                        'label' => $this->hookDTO->getMobileField()['label'] ?? '',
+                        'type' => $this->hookDTO->getMobileField()['type'] ?? '',
                         'name' => 'mobile',
                         'active' => !empty($this->hookDTO->getMobileField()),
-                        'class' => $this->hookDTO->getMobileField()['class'] ?? [],
+                        'class' => $this->hookDTO->getMobileField()['class'] ?? '',
                     ],
                 ],
                 'conditions' => [
@@ -148,8 +152,8 @@ class HookService
 
     private function syncTerms(Hook $hook): void
     {
-        $categories = [];
-        if (!in_array($this->hookDTO->getMainCategory(), $this->hookDTO->getCategories())) {
+        $categories = $this->hookDTO->getCategories();
+        if (!in_array($this->hookDTO->getMainCategory(), $categories)) {
             $categories[] = $this->hookDTO->getMainCategory();
         }
         $this->prepareTerms(TermType::Category, $categories, $this->hookDTO->getMainCategory());

@@ -2,7 +2,6 @@
 
 namespace App\Modules\CMS\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
@@ -12,11 +11,11 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
-use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Events\Hooks\HookDeleted;
 use App\Modules\CMS\Events\Hooks\HookPublished;
 use App\Modules\CMS\Excel\HookDownloadExcel;
 use App\Modules\CMS\Http\Filters\HookFilter;
+use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
@@ -24,11 +23,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Validation\ValidationException;
 
 class HookController extends Controller
 {
-    private array $terms = [];
-
     public function list(Request $request)
     {
         $hooks = (new HookFilter)
@@ -46,32 +44,24 @@ class HookController extends Controller
         return WebResponse::view('modules.cms.hooks.list', compact('hooks', 'hookUrl'));
     }
 
-    public function add()
+    public function addOrEdit(Request $request, Hook $hook)
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
-
         $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
-
         $categories = $terms->where('type', TermType::Category->value);
         $tags = $terms->where('type', TermType::Tag->value);
 
-        $hookStatus = HookStatus::cases();
+        $transformer = (new HookAddOrEditResourceTransformer($request, $hook))
+            ->setPersonas($personas)
+            ->setTags($tags)
+            ->setCategories($categories)
+            ->transform();
 
-        return WebResponse::view('modules.cms.hooks.add', compact('personas', 'categories', 'tags', 'hookStatus'));
-    }
+        if ($request->is('*/edit')) {
+            return WebResponse::view('modules.cms.hooks.edit-new', compact('transformer'));
+        }
 
-    public function addNew()
-    {
-        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
-
-        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
-
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
-
-        $hookStatus = HookStatus::cases();
-
-        return WebResponse::view('modules.cms.hooks.add-new', compact('personas', 'categories', 'tags', 'hookStatus'));
+        return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
     }
 
     public function create(Request $request)
@@ -85,36 +75,6 @@ class HookController extends Controller
         return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
         ]);
-    }
-
-    public function edit(Request $request, Hook $hook)
-    {
-        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
-
-        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
-
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
-
-        $hookStatus = HookStatus::cases();
-
-        return WebResponse::view('modules.cms.hooks.edit', compact('personas', 'categories', 'tags', 'hookStatus', 'hook'));
-
-    }
-
-    public function editNew(Hook $hook)
-    {
-        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
-
-        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
-
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
-
-        $hookStatus = HookStatus::cases();
-
-        return WebResponse::view('modules.cms.hooks.edit-new', compact('personas', 'categories', 'tags', 'hookStatus', 'hook'));
-
     }
 
     public function update(Request $request, Hook $hook)
@@ -151,63 +111,26 @@ class HookController extends Controller
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }
 
-    public function exportExcel(Request $request, Hook $hook)
+    public function exportLog(Request $request, Hook $hook)
     {
-        return Excel::download((new HookDownloadExcel($hook)), sprintf('excel-%s.xlsx', $hook->slug));
-    }
-
-    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
-    {
-        foreach ($terms as $term) {
-            $this->terms[] = [
-                'term_id' => $term,
-                'term_type' => $type->value,
-                'is_main' => $mainTerm == $term
-            ];
+        $fileExtension = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
+        $allowedExtension = config('cms.allowed-hook-export-extensions');
+        if (!in_array($fileExtension, $allowedExtension)) {
+            throw ValidationException::withMessages([
+                'extension' => ['پسوند فایل انتخاب شده اشتباه است'],
+            ]);
         }
-    }
 
-    /**
-     * @param Hook $hook
-     * @param Attachment|null $attachmentFile
-     * @param Attachment|null $attachmentBanner
-     * @return void
-     */
-    public function syncAttachments(Hook $hook, ?Attachment $attachmentFile, ?Attachment $attachmentBanner): void
-    {
-        $hook->attachments()->sync($attachmentFile);
-        $hook->attachments()->sync($attachmentBanner);
-    }
-
-    /**
-     * @param Request $request
-     * @return array
-     */
-    public function setAttachment(Request $request): array
-    {
-        if ($request->has('file')) {
-            $file = json_decode($request->get('file'), true);
-            $attachmentFile = Attachment::createOrUpdate($file);
+        if($hook->downloads()->count() == 0){
+            throw ValidationException::withMessages([
+                'extension' => ['لاگی وجود ندارد'],
+            ]);
         }
-        if ($request->has('banner')) {
-            $banner = json_decode($request->get('banner'), true);
-            $attachmentBanner = Attachment::createOrUpdate($banner);
-        }
-        return array($attachmentFile ?? null, $attachmentBanner ?? null);
-    }
 
-    /**
-     * @param Request $request
-     * @param Hook $hook
-     * @return void
-     */
-    public function syncTerms(Request $request, Hook $hook): void
-    {
-        $categories = $request->get('categories');
-        if (!in_array($request->main_category, $request->categories ?? []))
-            $categories[] = $request->main_category;
-        $this->prepareTerms(TermType::Category, $categories, $request->get('main_category'));
-        $this->prepareTerms(TermType::Tag, $request->get('tags') ?? []);
-        $hook->terms()->sync($this->terms);
+        return Excel::download(
+            (new HookDownloadExcel($hook)),
+            sprintf('log-file-%s.%s', $hook->slug, $fileExtension),
+            ucfirst($fileExtension),
+        );
     }
 }

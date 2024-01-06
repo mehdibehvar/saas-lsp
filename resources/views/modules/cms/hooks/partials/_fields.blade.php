@@ -1,24 +1,15 @@
-<div class="col-6 col-lg-3 col-sm-4">
-    <div class="card-checked">
-        <p class="text">اجباری بودن لاگین</p>
-        <input class="hide" type="checkbox" name="login_required">
-    </div>
-</div>
-<div class="col-6 col-lg-3 col-sm-4">
-    <div class="card-checked">
-        <p class="text">نام</p>
-        <input class="hide" type="checkbox" name="fullname-field" value="label:نام,type:text" checked>
-    </div>
-</div>
-<div class="col-6 col-lg-3 col-sm-4">
-    <div class="card-checked">
-        <p class="text">ایمیل</p>
-        <input class="hide" type="checkbox" name="email-field" value="label:ایمیل,type:text" checked>
-    </div>
-</div>
-<div class="col-6 col-lg-3 col-sm-4">
-    <div class="card-checked">
-        <p class="text">شماره تلفن همراه</p>
-        <input class="hide" type="checkbox" name="mobile-field" value="label:شماره تلفن همراه,type:text" checked>
-    </div>
+<div class="row gap-2">
+    @foreach($transformer['hook-landing-fields'] as $name => $field)
+        <div class="col-12">
+            <label class="w-100 cursor-pointer">
+                <i class="si-user-circle-r"></i>
+                <span class="ms-2 fw-700">{{ $field['label'] }}</span>
+                <input type="hidden" class="switch" name="" value="false">
+                <input type="checkbox" class="switch me-auto" name="{{ $name }}-field"
+                       value="{{$field['default_value']}}"
+                       checked
+                >
+            </label>
+        </div>
+    @endforeach
 </div>
