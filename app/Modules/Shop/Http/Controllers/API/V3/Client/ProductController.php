@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
+use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\Term\Criteria\ShopParentCategoryCriteria;
+use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Shop\Criteria\Variant\FilterByCategoryIdCriteria;
@@ -33,14 +35,24 @@ class ProductController extends BaseClientAPIController
 {
     protected VariantRepository $variantRepository;
     protected TermRepository $termRepository;
+    protected AttributeTransformer $attributeTransformer;
+    protected ProductFilterTransformer $productFilterTransformer;
+    protected TermTransformer $termTransformer;
 
     public function __construct(
-        VariantRepository $variantRepository,
-        TermRepository $termRepository
-    ) {
+        VariantRepository        $variantRepository,
+        TermRepository           $termRepository,
+        AttributeTransformer     $attributeTransformer,
+        ProductFilterTransformer $productFilterTransformer,
+        TermTransformer          $termTransformer,
+    )
+    {
         parent::__construct(resolve(ProductRepository::class), resolve(ProductTransformer::class));
         $this->variantRepository = $variantRepository;
-        $this->termRepository    = $termRepository;
+        $this->termRepository = $termRepository;
+        $this->attributeTransformer = $attributeTransformer;
+        $this->productFilterTransformer = $productFilterTransformer;
+        $this->termTransformer = $termTransformer;
     }
 
     public function filter(Request $request)
@@ -51,21 +63,20 @@ class ProductController extends BaseClientAPIController
 
         if ($request->filled('category_id')) {
             $categoryId = $request->get('category_id');
-            $category   = $this->termRepository->find($categoryId);
+            $category = $this->termRepository->find($categoryId);
             $categories = $this->termRepository->findByField('parent_id', $categoryId)->all();
-            $attributes = AttributeUtility::getAllAttributesForCategory($category, (int) $categoryId);
-            $this->variantRepository->pushCriteria(new FilterByCategoryIdCriteria((int) $categoryId));
+            $attributes = AttributeUtility::getAllAttributesForCategory($category, (int)$categoryId);
+            $this->variantRepository->pushCriteria(new FilterByCategoryIdCriteria((int)$categoryId));
         }
 
         $minPrice = $this->variantRepository->min('price_percent');
         $maxPrice = $this->variantRepository->max('price_percent');
-        $data     = [
-            'attributes' => $attributes,
-            'categories' => $categories,
-            'min_price'  => null === $minPrice ? 0 : $minPrice,
-            'max_price'  => null === $maxPrice ? 0 : $maxPrice,
-        ];
 
-        return $this->response->success((new ProductFilterTransformer($request))->transformOne($data)->toArray());
+        $this->productFilterTransformer->pushKeyValue('attributes', $attributes, $this->attributeTransformer);
+        $this->productFilterTransformer->pushKeyValue('categories', $categories, $this->termTransformer);
+        $this->productFilterTransformer->pushKeyValue('min_price', null === $minPrice ? 0 : $minPrice);
+        $this->productFilterTransformer->pushKeyValue('max_price', null === $maxPrice ? 0 : $maxPrice);
+
+        return $this->response->success($this->productFilterTransformer->transformOne([])->toArray());
     }
 }

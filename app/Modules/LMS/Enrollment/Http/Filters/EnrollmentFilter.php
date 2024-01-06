@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\LMS\Enrollment\Http\Filters;
 
@@ -18,11 +31,10 @@ class EnrollmentFilter extends EntityFilter
 
     public function initEnrollmentQuery(?int $minProgress = null): self
     {
-        if ($minProgress === null) {
+        if (null === $minProgress) {
             return $this;
         }
 
-        //TODO: add affiliate_agent, utm_log tables ->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress])
         $this->query = Enrollment::with(['user', 'entity']);
 
         return $this;
@@ -30,7 +42,7 @@ class EnrollmentFilter extends EntityFilter
 
     public function search(?string $keyword = null): self
     {
-        if (empty($keyword) or $keyword === null) {
+        if (empty($keyword) || null === $keyword) {
             return $this;
         }
 
@@ -41,6 +53,7 @@ class EnrollmentFilter extends EntityFilter
                 ->where('display_name', 'LIKE', "%{$keyword}%")
                 ->orWhere('id', "{$keyword}")
                 ->orWhere('email', 'LIKE', "%{$keyword}%")
+                ->orWhere('mobile', 'LIKE', "%{$keyword}%")
                 ->orWhere('real_name', 'LIKE', "%{$keyword}%")
                 ->get()
         );
@@ -48,12 +61,13 @@ class EnrollmentFilter extends EntityFilter
         return $this;
     }
 
-    public function product(?string $id = null): self
+    public function product(?string $productId = null): self
     {
-        $this->query->when($id, function ($query) use ($id) {
+        $this->query->when($productId, static function ($query) use ($productId): void {
             $query
                 ->where('entity_type', 'lms_products')
-                ->where('entity_id', $id);
+                ->where('entity_id', $productId)
+            ;
         });
 
         return $this;
@@ -61,7 +75,7 @@ class EnrollmentFilter extends EntityFilter
 
     public function type(int $type = null): self
     {
-        $this->query->when($type, function ($query) use ($type) {
+        $this->query->when($type, static function ($query) use ($type): void {
             $query->where('type', EnrollmentType::from($type));
         });
 
@@ -70,7 +84,7 @@ class EnrollmentFilter extends EntityFilter
 
     public function progressPercent(int $percent = 0, string $operator = '>='): self
     {
-        $this->query->when($percent, function ($query) use ($percent, $operator) {
+        $this->query->when($percent, static function ($query) use ($percent, $operator): void {
             $query->where('progress_percent', $operator, $percent);
         });
 
