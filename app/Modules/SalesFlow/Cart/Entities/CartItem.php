@@ -122,19 +122,19 @@ class CartItem extends Model
         }
         $cartCoupon = $cart->coupon;
         if (! $cartCoupon) {
-            return $this->price;
+            return (float) $this->price;
         }
 
         // When have coupon for cart.
         if ($cartCoupon->type->isPercent()) {
             // When coupon type is percent.
-            return max(floor($this->price - (($this->price * $cartCoupon->value) / 100)), 0);
+            return (float) max(floor($this->price - (($this->price * $cartCoupon->value) / 100)), 0);
         }
 
         // When coupon type is amount.
         $percent = ($cart->coupon->value * 100) / $cart->total_price;
 
-        return max(floor($this->price - (($this->price * $percent) / 100)), 0);
+        return (float) max(floor($this->price - (($this->price * $percent) / 100)), 0);
     }
 
     protected static function newFactory(): CartItemFactory

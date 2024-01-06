@@ -17,6 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
+use App\Core\CustomStatus\Criteria\CustomStatus\ShopOrderStartCriteria;
+use App\Core\CustomStatus\Entities\CustomStatus;
+use App\Core\CustomStatus\Enums\CustomStatusEntity;
+use App\Core\CustomStatus\Enums\CustomStatusPosition;
+use App\Core\CustomStatus\Repositories\CustomStatusRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Shop\Criteria\Order\AuthUserOrderCriteria;
 use App\Modules\Shop\Http\Requests\API\V3\Client\StoreOrderRequest;
@@ -27,7 +32,8 @@ use Illuminate\Http\Request;
 
 class OrderController extends BaseClientAPIController
 {
-    public function __construct()
+
+    public function __construct(private CustomStatusRepository $customStatusRepository)
     {
         parent::__construct(resolve(OrderRepository::class), resolve(OrderTransformer::class));
     }
@@ -46,15 +52,16 @@ class OrderController extends BaseClientAPIController
         return parent::show($itemId, $request);
     }
 
-    public function store($request): JsonResponse
+    public function store(StoreOrderRequest $request): JsonResponse
     {
-        /*$request['custom_status_id'] = CustomStatus::query()
-            ->where('entity_type', CustomStatusEntity::ShopOrders->value)
-            ->where('position', CustomStatusPosition::Start->value)
-            ->first()?->id
-        ;
-        $request['user_id'] = auth()->id();*/
+        $data = $request->validated();
+        $this->customStatusRepository->pushCriteria(ShopOrderStartCriteria::class);
 
-        return parent::store(resolve(StoreOrderRequest::class));
+        $data['custom_status_id'] = $this->customStatusRepository->first()?->id;
+        $data['user_id'] = auth()->id();
+
+        $model = $this->repository->create($data);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 }
