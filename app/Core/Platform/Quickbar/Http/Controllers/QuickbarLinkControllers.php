@@ -55,8 +55,12 @@ class QuickbarLinkControllers
     {
         $validator = QuickLinkValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'menu_item', 'icon_class',
-            'title', 'url', 'is_external',
+            'menu_item',
+            'icon_class',
+            'title',
+            'url',
+            'is_external',
+            'is_global',
         ]);
         $menuItem = $data['menu_item'] ?? false;
         if ($menuItem) {
@@ -72,8 +76,8 @@ class QuickbarLinkControllers
         $quickbarLink->icon_class = $class;
         $quickbarLink->title = $title;
         $quickbarLink->url = $url;
-        $quickbarLink->is_external = $data['is_external'] ?? false;
-        $quickbarLink->is_global = $data['is_global'] ?? false;
+        $quickbarLink->is_external = isset($data['is_external']);
+        $quickbarLink->is_global = isset($data['is_global']);
         $quickbarLink->save();
 
         return JsonResponse::success('لینک مورد نظر با موفقیت ذخیره شد.');
