@@ -9,14 +9,15 @@ trait EnumCasesWithName
     public static function casesWithName(array $cases = []): array
     {
         $casesWithName = [];
-        if (empty($cases)) {
-            foreach (self::cases() as $case) {
-                $casesWithName[Str::snake($case->name)] = $case->value;
-            }
-        }else{
-            foreach ($cases as $case) {
-                $casesWithName[Str::snake($case->name)] = $case->value;
-            }
+        $cases = empty($cases) ? self::cases() : $cases;
+
+        foreach ($cases as $case) {
+            $casesWithName[$case->value] = [
+                'id' => $case->value,
+                'name_en' => Str::snake($case->name),
+                'name_fa' => $case->toPersian(),
+                'order' => $case->value,
+            ];
         }
 
         return $casesWithName;
