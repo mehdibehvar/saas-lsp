@@ -20,6 +20,7 @@ namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\Term\Criteria\ShopParentCategoryCriteria;
+use App\Core\Term\Entities\Term;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
@@ -63,6 +64,7 @@ class ProductController extends BaseClientAPIController
 
         if ($request->filled('category_id')) {
             $categoryId = $request->get('category_id');
+            $this->termRepository->skipCriteria()->all();
             $category = $this->termRepository->find($categoryId);
             $categories = $this->termRepository->findByField('parent_id', $categoryId)->all();
             $attributes = AttributeUtility::getAllAttributesForCategory($category, (int)$categoryId);
