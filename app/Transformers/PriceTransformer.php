@@ -28,6 +28,7 @@ class PriceTransformer extends BaseTransformer
 
     public function transform($price): array|Collection
     {
+        $price          = (float) $price;
         $this->main     = $price;
         $this->human    = number_format($price) . ' تومان';
         $this->readable = number_format($price);
