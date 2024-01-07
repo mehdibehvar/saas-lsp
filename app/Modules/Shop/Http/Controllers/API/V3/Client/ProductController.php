@@ -46,6 +46,8 @@ class ProductController extends BaseClientAPIController
 
     public function filter(Request $request)
     {
+        $attributes = [];
+        $categories = [];
         if ($request->filled('category_id')) {
             $categoryId = $request->get('category_id');
             $category   = $this->termRepository->find($categoryId);
