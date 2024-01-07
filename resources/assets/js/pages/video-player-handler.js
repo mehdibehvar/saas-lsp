@@ -37,12 +37,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         async function sendRequest()
         {
+            let headers = {
+                "Content-Type": "application/json",
+            };
+            if (csrfToken) {
+                headers["X-CSRF-TOKEN"] = csrfToken.value;
+            }
             const response = await fetch(prefixDomain + `v1/lms/enrollment/${enrollmentId}/signal/${productItemId}`, {
                 method: "put",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRF-Token": csrfToken.value,
-                },
+                headers: headers,
                 body: JSON.stringify({
                     'signal': 'played'
                 }),
