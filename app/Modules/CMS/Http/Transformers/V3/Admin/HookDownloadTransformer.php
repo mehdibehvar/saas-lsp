@@ -1,40 +1,38 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
-use App\Modules\CMS\Entities\HookDownload;
 
 class HookDownloadTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-	];
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'hook_id',
-		'new_user',
-		'count',
-	];*/
+    /* You can un-comment fields that want never present:
+     * 'count',
+     * ];*/
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'hook_id',
-		'new_user',
-		'count',
-	];*/
+    /* You can un-comment fields that want never present:
+     * 'count',
+     * ];*/
 
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'hook_id',
-		'new_user',
-		'count',
-	];*/
-
-
+    /* You can un-comment fields that want never present:
+     * 'count',
+     * ];*/
 }

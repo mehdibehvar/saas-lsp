@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
@@ -7,15 +22,15 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
-use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\CMS\Entities\Hook;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Storage;
 
 class CreateShortLinkForHookFile implements ShouldQueue
 {
-    public function __construct(private readonly LinkShortener $shortener)
-    {
+    public function __construct(
+        private readonly LinkShortener $shortener
+    ) {
     }
 
     public function handle(BusinessEvent $event): void
@@ -27,8 +42,8 @@ class CreateShortLinkForHookFile implements ShouldQueue
         /** @var Hook $hook * */
         $hook = $event->hook;
 
-        $defaultDomain = DomainUtility::getDefault();
-        $url = Storage::url($hook->file);
+        $defaultDomain   = DomainUtility::getDefault();
+        $url             = Storage::url($hook->file);
         $shortLinkExists = ShortLink::query()->where('url', $url)->exists();
         if ($shortLinkExists) {
             return;
@@ -37,7 +52,8 @@ class CreateShortLinkForHookFile implements ShouldQueue
         $data = (new LinkData($url))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id);
+            ->setDomainId($defaultDomain?->id)
+        ;
 
         $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
 

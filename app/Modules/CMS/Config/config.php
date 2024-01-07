@@ -1,25 +1,40 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 return [
-    'name' => 'CMS',
-    'name_fa' => 'مدیریت محتوا',
-    'cms-post-route' => 'blog/{slug}/', // single post,
-    'cms-index-route' => 'blog', // single post,
+    'name'                => 'CMS',
+    'name_fa'             => 'مدیریت محتوا',
+    'cms-post-route'      => 'blog/{slug}/', // single post,
+    'cms-index-route'     => 'blog', // single post,
     'hook-landing-fields' => [
         'fullname' => [
-            'default_value' => "label:نام,type:text",
-            'label' => 'نام',
-            'checked' => true,
+            'default_value' => 'label:نام,type:text',
+            'label'         => 'نام',
+            'checked'       => true,
         ],
         'mobile' => [
-            'default_value' => "label:شماره تلفن همراه,type:text",
-            'label' => 'موبایل',
-            'checked' => true,
+            'default_value' => 'label:شماره تلفن همراه,type:text',
+            'label'         => 'موبایل',
+            'checked'       => true,
         ],
         'email' => [
-            'default_value' => "label:ایمیل,type:text",
-            'label' => 'ایمیل',
-            'checked' => true,
+            'default_value' => 'label:ایمیل,type:text',
+            'label'         => 'ایمیل',
+            'checked'       => true,
         ],
     ],
     'allowed-hook-export-extensions' => [

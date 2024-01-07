@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Resources\Web;
 
 use App\Http\Resources\BaseResourceTransformer;
@@ -10,18 +25,20 @@ use Illuminate\Database\Eloquent\Collection;
 class HookAddOrEditResourceTransformer extends BaseResourceTransformer
 {
     private Collection $personas;
+
     private Collection $categories;
+
     private Collection $tags;
 
     public function transform(): array
     {
         return [
-            'hook' => $this->hook(),
-            'attachments' => $this->attachments(),
-            'personas' => $this->personas,
-            'categories' => $this->categories,
-            'tags' => $this->tags,
-            'statuses' => HookStatus::cases(),
+            'hook'                => $this->hook(),
+            'attachments'         => $this->attachments(),
+            'personas'            => $this->personas,
+            'categories'          => $this->categories,
+            'tags'                => $this->tags,
+            'statuses'            => HookStatus::cases(),
             'hook-landing-fields' => config('cms.hook-landing-fields'),
         ];
     }
@@ -64,9 +81,9 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
 
     private function hook(): Hook
     {
-        $hook = $this->resource;
-        $hook->term_ids = $hook->terms->pluck('id')->all();
-        $hook->persons_count = count(($hook->persona_ids ?? []));
+        $hook                = $this->resource;
+        $hook->term_ids      = $hook->terms->pluck('id')->all();
+        $hook->persons_count = \count($hook->persona_ids ?? []);
 
         return $hook;
     }
@@ -77,11 +94,11 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
             return [];
         }
 
-        /** @var Hook $hook **/
+        /** @var Hook $hook * */
         $hook = $this->resource;
 
         return [
-            'file' => $hook->attachments()->whereJsonContains('payload->type', 'file')->first(),
+            'file'   => $hook->attachments()->whereJsonContains('payload->type', 'file')->first(),
             'banner' => $hook->attachments()->whereJsonContains('payload->type', 'banner')->first(),
         ];
     }

@@ -1,10 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
+use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
+use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
@@ -15,21 +32,21 @@ use Illuminate\Support\Facades\Storage;
 
 class Hook extends BaseModel
 {
-    use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
+    use DatesInFa;
+    use HasAttachment;
+    use HasFactory;
+    use HasTerm;
+    use SoftDeletes;
 
     protected $guarded = [];
 
     protected $table = 'cms_hooks';
-    protected $casts = [
-        'status' => HookStatus::class,
-        'persona_ids' => 'array',
-        'fields' => 'array'
-    ];
 
-    protected static function newFactory()
-    {
-        return \App\Modules\CMS\Database\factories\HooksFactory::new();
-    }
+    protected $casts = [
+        'status'      => HookStatus::class,
+        'persona_ids' => 'array',
+        'fields'      => 'array',
+    ];
 
     public function getMainCategoryAttribute()
     {
@@ -74,5 +91,10 @@ class Hook extends BaseModel
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+    }
+
+    protected static function newFactory()
+    {
+        return HooksFactory::new();
     }
 }

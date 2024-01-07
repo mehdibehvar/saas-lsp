@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\General\Services\Shortcode\Items;
 
 use App\Core\General\Contracts\BaseShortcode;
@@ -15,19 +30,19 @@ class Hook extends BaseShortcode
     {
         $attributes = $this->attributes();
 
-        $type = $attributes['type'];
-        $hook = HookEntity::query()->find($attributes['id']);
+        $type    = $attributes['type'];
+        $hook    = HookEntity::query()->find($attributes['id']);
         $hookUrl = Setting::query()->where('key', 'hook_url_variabled')->first()->value;
-        $label = $hook->slug;
+        $label   = $hook->slug;
 
-        $link = match ($type){
+        $link = match ($type) {
             'button' => str_replace('{{slug}}', $hook->slug, $hookUrl),
-            'form' => str_replace('{{slug}}', $hook->slug, $hookUrl)  . '/download',
+            'form'   => str_replace('{{slug}}', $hook->slug, $hookUrl) . '/download',
         };
 
         return match ($type) {
             'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link')),
-            'form' => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link'))
+            'form'   => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link'))
         };
     }
 }

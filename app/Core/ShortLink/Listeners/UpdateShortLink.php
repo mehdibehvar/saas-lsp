@@ -1,9 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
@@ -18,8 +34,9 @@ use Illuminate\Support\Facades\Log;
 
 class UpdateShortLink implements ShouldQueue
 {
-    public function __construct(private readonly LinkShortener $shortener)
-    {
+    public function __construct(
+        private readonly LinkShortener $shortener
+    ) {
     }
 
     public function handle(BusinessEvent $event): void
@@ -28,10 +45,9 @@ class UpdateShortLink implements ShouldQueue
             return;
         }
 
-        if (!$this->eventIsValid($event)) {
-            throw new LSPInvalidData('The Event is invalid!');
-        }
-        $entity = BusinessEventUtil::getEntity($event);
+        $this->validateEvent($event);
+
+        $entity    = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
         if (!$shortLink) {
@@ -39,13 +55,17 @@ class UpdateShortLink implements ShouldQueue
         }
         $url = EventsUtility::getUrl($event);
         // If the url of the entity has not changed, the process terminates.
-        if ($shortLink->url == $url) {
+        if ($shortLink->url === $url) {
             return;
         }
-        $data = (new LinkData($url))
-            ->setEntityId($entity->getKey())
-            ->setEntityType($entity->getMorphClass());
 
+        $data = $this->prepareData($url, $entity);
+
+        $this->updateShortLink($shortLink, $data);
+    }
+
+    private function updateShortLink($shortLink, $data): ?ShortLink
+    {
         try {
             $this->shortener->update($shortLink, $data);
         } catch (ShortenerExceptions $e) {
@@ -54,14 +74,31 @@ class UpdateShortLink implements ShouldQueue
                 debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
             ));
         }
+
+        return null;
+    }
+
+    private function prepareData($url, $entity): LinkData
+    {
+        return (new LinkData($url))
+            ->setEntityId($entity->getKey())
+            ->setEntityType($entity->getMorphClass())
+        ;
+    }
+
+    private function validateEvent($event): void
+    {
+        if (!$this->eventIsValid($event)) {
+            throw new LSPInvalidData('The Event is invalid!');
+        }
     }
 
     private function eventIsValid($event): bool
     {
-        return in_array(get_class($event), [
+        return \in_array(\get_class($event), [
             PostUpdated::class,
             CourseUpdated::class,
             ProductUpdated::class,
-        ]);
+        ], true);
     }
 }

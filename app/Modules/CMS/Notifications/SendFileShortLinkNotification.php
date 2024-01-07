@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Notifications;
 
 use Illuminate\Bus\Queueable;
@@ -10,8 +25,11 @@ class SendFileShortLinkNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(private $channel, private string $to, private string $shortLink)
-    {
+    public function __construct(
+        private $channel,
+        private string $toUser,
+        private string $shortLink
+    ) {
     }
 
     public function via($notifiable)
@@ -23,7 +41,7 @@ class SendFileShortLinkNotification extends Notification
     {
         return [
             'type' => 'pattern',
-            'to' => [$this->to],
+            'to'   => [$this->toUser],
             'data' => [
                 'token' => $this->shortLink,
             ],
@@ -33,10 +51,11 @@ class SendFileShortLinkNotification extends Notification
 
     public function toMail($notifiable)
     {
-        return (new MailMessage)
+        return (new MailMessage())
             ->from(config('mail.from.address'), config('mail.from.name'))
             ->subject('Hook file')
             ->line('Short link')
-            ->line("<p>code: <strong>{$this->shortLink}</strong></p>");
+            ->line("<p>code: <strong>{$this->shortLink}</strong></p>")
+        ;
     }
 }

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
@@ -23,8 +38,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CreateShortLink implements ShouldQueue
 {
-    public function __construct(private readonly LinkShortener $shortener)
-    {
+    public function __construct(
+        private readonly LinkShortener $shortener
+    ) {
     }
 
     public function handle(BusinessEvent $event): void
@@ -33,31 +49,44 @@ class CreateShortLink implements ShouldQueue
             return;
         }
 
-        if (!$this->eventIsValid($event)) {
-            throw new LSPInvalidData('The Event is invalid!');
-        }
+        $this->validateEvent($event);
+
         $entity = BusinessEventUtil::getEntity($event);
         if (EntitiesUtility::haveShortLink($entity)) {
             return;
         }
 
-        $defaultDomain = DomainUtility::getDefault();
-        $data = (new LinkData(EventsUtility::getUrl($event)))
-            ->setSlug(EventsUtility::getSlug($event))
-            ->setEntityType($entity->getMorphClass())
-            ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id);
+        $data = $this->prepareShortLinkData($event, $entity);
 
-        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
-        $urlColumnInEntity = $this->linkInOwnEntity($entity);
+        $shortLink         = $this->shortener->createAndSkipDuplicateSlug($data);
+        $urlColumnInEntity = $this->entityColumnForGeneratedShortLink($entity);
         if ($urlColumnInEntity) {
             $this->addLinkToEntity($entity, $shortLink, $urlColumnInEntity);
         }
     }
 
+    private function prepareShortLinkData($event, $entity): LinkData
+    {
+        $defaultDomain = DomainUtility::getDefault();
+
+        return (new LinkData(EventsUtility::getUrl($event)))
+            ->setSlug(EventsUtility::getSlug($event))
+            ->setEntityType($entity->getMorphClass())
+            ->setEntityId($entity->getKey())
+            ->setDomainId($defaultDomain?->id)
+        ;
+    }
+
+    private function validateEvent($event): void
+    {
+        if (!$this->eventIsValid($event)) {
+            throw new LSPInvalidData('The Event is invalid!');
+        }
+    }
+
     private function eventIsValid($event): bool
     {
-        return in_array(get_class($event), [
+        return \in_array(\get_class($event), [
             PostCreated::class,
             PostUpdated::class,
             CourseCreated::class,
@@ -66,13 +95,13 @@ class CreateShortLink implements ShouldQueue
             ProductUpdated::class,
             TopicCreated::class,
             HookCreated::class,
-        ]);
+        ], true);
     }
 
-    private function linkInOwnEntity($entity): ?string
+    private function entityColumnForGeneratedShortLink($entity): ?string
     {
-        $entityAsClass = get_class($entity);
-        $list = [
+        $entityAsClass = \get_class($entity);
+        $list          = [
             Hook::class => 'landing_short_url',
         ];
 

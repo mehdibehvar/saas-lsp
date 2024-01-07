@@ -1,52 +1,129 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\DTOs;
 
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
-use phpDocumentor\Reflection\Types\CallableParameter;
 
 class HookDTO
 {
     private ?int $hookId = null;
+
     private string $titleFa;
+
     private string $titleEn;
+
     private string $slug;
+
     private array $personaIDs;
+
     private HookStatus $status;
+
     private string $description;
+
     private ?string $file;
+
     private ?string $banner;
+
     private array $tags;
+
     private array $categories;
+
     private int $mainCategory;
-    private bool $requiredLogin;
-    private array $fullnameField;
-    private array $emailField;
-    private array $mobileField;
+
+    private array $inputs;
+
+    private array $conditions;
 
     public static function fromRequest(Request $request): self
     {
-        $hookDto = new self();
-        $hookDto->titleFa = $request->get('title_fa');
-        $hookDto->titleEn = $request->get('title_en');
-        $hookDto->slug = $request->get('slug');
-        $hookDto->personaIDs = $request->get('persona_ids', []);
-        $hookDto->status = HookStatus::from($request->get('status'));
-        $hookDto->description = $request->get('description');
-        $hookDto->file = $request->get('file');
-        $hookDto->banner = $request->get('banner');
-        $hookDto->tags = $request->get('tags', []);
-        $hookDto->categories = $request->get('categories', []);
+        $hookDto               = new self();
+        $hookDto->titleFa      = $request->get('title_fa');
+        $hookDto->titleEn      = $request->get('title_en');
+        $hookDto->slug         = $request->get('slug');
+        $hookDto->personaIDs   = $request->get('persona_ids', []);
+        $hookDto->status       = HookStatus::from($request->get('status'));
+        $hookDto->description  = $request->get('description');
+        $hookDto->file         = $request->get('file');
+        $hookDto->banner       = $request->get('banner');
+        $hookDto->tags         = $request->get('tags', []);
+        $hookDto->categories   = $request->get('categories', []);
         $hookDto->mainCategory = $request->get('main_category');
 
-        $hookDto->requiredLogin = $request->has('login_required');
-        $hookDto->fullnameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
-        $hookDto->emailField = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
-        $hookDto->mobileField = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
+        $requiredLogin = $request->has('login_required');
+        $fullNameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
+        $emailField    = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
+        $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
+
+        $hookDto->conditions = [
+            'required_login' => $requiredLogin,
+        ];
+
+        $hookDto->inputs = [
+            'fullname' => [
+                'label'  => $fullNameField['label'] ?? '',
+                'type'   => $fullNameField['type']   ?? '',
+                'name'   => 'fullname',
+                'active' => !empty($fullNameField),
+                'class'  => $fullNameField['class'] ?? '',
+            ],
+            'email' => [
+                'label'  => $emailField['label'] ?? '',
+                'type'   => $emailField['type']   ?? '',
+                'name'   => 'email',
+                'active' => !empty($emailField),
+                'class'  => $emailField['class'] ?? '',
+            ],
+            'mobile' => [
+                'label'  => $mobileField['label'] ?? '',
+                'type'   => $mobileField['type']   ?? '',
+                'name'   => 'mobile',
+                'active' => !empty($mobileField),
+                'class'  => $mobileField['class'] ?? '',
+            ],
+        ];
 
         return $hookDto;
+    }
+
+    public function setInputs(array $inputs): self
+    {
+        $this->inputs = $inputs;
+
+        return $this;
+    }
+
+    public function getInputs(): array
+    {
+        return $this->inputs;
+    }
+
+    public function setConditions(array $conditions): self
+    {
+        $this->conditions = $conditions;
+
+        return $this;
+    }
+
+    public function getConditions(): array
+    {
+        return $this->inputs;
     }
 
     public function setHookId(int $hookId): self
@@ -205,43 +282,6 @@ class HookDTO
         return $this;
     }
 
-    public function getFullNameField(): array
-    {
-        return $this->fullnameField;
-    }
-
-    public function setFullNameField(array $fullNameField): self
-    {
-        $this->fullnameField = $fullNameField;
-
-        return $this;
-    }
-
-    public function getEmailField(): array
-    {
-        return $this->emailField;
-    }
-
-    public function setEmailField(array $emailField): self
-    {
-        $this->emailField = $emailField;
-
-        return $this;
-    }
-
-    public function getMobileField(): array
-    {
-        return $this->mobileField;
-    }
-
-    public function setMobileField(array $mobileField): self
-    {
-        $this->mobileField = $mobileField;
-
-        return $this;
-    }
-
-
     private function extractField(string $field): array
     {
         $attributes = explode(',', $field);
@@ -249,7 +289,7 @@ class HookDTO
         $data = [];
 
         foreach ($attributes as $attribute) {
-            $explodedAttribute = explode(':', $attribute);
+            $explodedAttribute           = explode(':', $attribute);
             $data[$explodedAttribute[0]] = $explodedAttribute[1];
         }
 

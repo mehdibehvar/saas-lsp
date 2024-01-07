@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\CMS\Repositories\HookDownloadRepository;
-use App\Modules\CMS\Http\Transformers\V3\Admin\HookDownloadTransformer;
 use App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadUpdateRequest;
+use App\Modules\CMS\Http\Transformers\V3\Admin\HookDownloadTransformer;
+use App\Modules\CMS\Repositories\HookDownloadRepository;
 
 class HookDownloadController extends BaseAdminAPIController
 {
