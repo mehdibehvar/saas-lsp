@@ -1,6 +1,10 @@
 @foreach($startItemTransformer['item']->attachments as $attachment)
     @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
-        <div class="video-screen">
+        <div class="video-screen"
+             data-product-item-id="{{$startItemTransformer['item']['id']}}"
+             data-enrollment-id="{{$startItemTransformer['enrollment']['id']}}"
+             data-prefix-domain="{{config('app.url')}}"
+        >
             <!-- video player -->
             @if(!is_null($attachment->stream_id))
                 @if($attachment->stream_embed_script)

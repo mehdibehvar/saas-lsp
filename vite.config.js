@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import {defineConfig} from 'vite';
 import laravel from 'laravel-vite-plugin';
 import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
@@ -40,6 +40,7 @@ export default defineConfig({
                 'resources/assets/js/helpers.js',
                 'resources/assets/js/auth.js',
                 'resources/assets/js/pages/lms-product-screen.js',
+                'resources/assets/js/pages/video-player-handler.js',
                 'resources/assets/js/pages/select2/users-select2.js',
                 'resources/assets/js/pages/workflow-tasks.js',
                 ///pages
@@ -83,6 +84,7 @@ export default defineConfig({
                 'resources/assets/js/configs/videojs.js',
                 'resources/assets/js/plugins/datepicker/datepicker.js',
                 'resources/assets/js/plugins/ckeditor/ckeditor.js',
+                'resources/assets/js/plugins/arvancloud/arvanplayer.js',
                 ///for clients
                 'resources/assets/js/clients-pageEditor.js',
                 'resources/assets/js/clients-base.js',
