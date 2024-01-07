@@ -105,7 +105,7 @@ class BaseTransformer extends TransformerAbstract
         protected Request $request
     ) {
         $this->manager = new Manager();
-        $this->manager->setSerializer(new CustomDataArraySerializer());
+        $this->manager->setSerializer(new CustomArraySerializer());
 
         $this->manager->parseExcludes($request->get('excludes', $this->excludes));
 

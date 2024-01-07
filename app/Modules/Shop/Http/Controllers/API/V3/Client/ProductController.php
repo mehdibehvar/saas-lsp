@@ -55,7 +55,6 @@ class ProductController extends BaseClientAPIController
             $attributes = $this->attributeRepository->getAllAttributesForCategory($category);
             $this->variantRepository->pushCriteria(new FilterByCategoryIdCriteria((int) $categoryId));
         } else {
-            $attributes = [];
             $categories = $this->termRepository->pushCriteria(ShopParentCategoryCriteria::class)->all();
             $this->variantRepository->pushCriteria(HasInventoryCriteria::class);
         }
