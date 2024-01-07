@@ -51,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 headers["X-CSRF-TOKEN"] = csrfToken.value;
             }
             if (authToken) {
-                console.log(decodeURI(authToken));
                 headers["Authorization"] = `Bearer ${decodeURI(authToken)}`
             }
             const response = await fetch(prefixDomain + `v1/lms/enrollment/${enrollmentId}/signal/${productItemId}`, {
