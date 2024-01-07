@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Modules\Shop\Http\Transformers\V3\Client;
+
+use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
+use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
+use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
+use App\Modules\Organization\Http\Transformers\V3\Client\BrandTransformer;
+use App\Modules\Shop\Entities\Product;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
+use League\Fractal\Resource\NullResource;
+
+class ProductTransformer extends BaseTransformer
+{
+    protected array $additionalFields = [
+    ];
+
+    protected array $availableIncludes = [
+    ];
+
+    protected array $defaultIncludes = [
+        'category',
+        'brand',
+        'attributes',
+        'other_images',
+        'variants',
+    ];
+
+    public function includeCategory(Product $product): Item
+    {
+        return $this->item($product->category, new TermTransformer($this->request));
+    }
+
+    public function includeBrand(Product $product): Item|NullResource
+    {
+        $brand = $product->brand;
+
+        return null === $brand
+            ? $this->null() : $this->item($product->brand, new BrandTransformer($this->request));
+    }
+
+    public function includeAttributes(Product $product): Collection
+    {
+        $tags = $product->attributes;
+
+        return $this->collection($tags, new AttributeTransformer($this->request));
+    }
+
+    public function includeVariants(Product $product): Collection
+    {
+        $tags = $product->variants;
+
+        return $this->collection($tags, new VariantTransformer($this->request));
+    }
+
+    public function includeOtherImages(Product $product): Collection
+    {
+        $tags = $product->otherImages;
+
+        return $this->collection($tags, new GalleryImageTransformer($this->request));
+    }
+}

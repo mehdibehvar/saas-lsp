@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
@@ -15,7 +30,7 @@ class OrderController extends Controller
 {
     public function list(Request $request)
     {
-        $orders = (new OrderFilter)
+        $orders = (new OrderFilter())
             ->select(['*'])
             ->search($request->get('s'))
             ->byPaymentStatus($request)
@@ -29,7 +44,8 @@ class OrderController extends Controller
                 'status',
             ])
             ->latest()
-            ->paginate();
+            ->paginate()
+        ;
 
         $statuses = CustomStatus::query()->where('entity_type', 'shop_orders')->get();
 
@@ -41,9 +57,10 @@ class OrderController extends Controller
     public function update(Order $order, Request $request)
     {
         $order->update([
-            'current_status_id' => $request->current_status_id,
+            'current_status_id'      => $request->current_status_id,
             'shipment_tracking_code' => $request->shipment_tracking_code,
         ]);
+
         return JsonResponse::success('با موفقیت به روز شد.');
     }
 }
