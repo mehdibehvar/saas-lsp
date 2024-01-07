@@ -20,7 +20,6 @@ namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\Term\Criteria\ShopParentCategoryCriteria;
-use App\Core\Term\Entities\Term;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
