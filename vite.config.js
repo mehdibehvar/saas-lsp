@@ -16,6 +16,7 @@ export default defineConfig({
                 // ----- app
                 'resources/assets/css/app.scss',
                 'resources/assets/css/client-common-components.scss',
+                'resources/assets/css/clients/hook/landing.scss',
                 'resources/assets/css/custom/hlms/style.scss',
                 // ----- plugins
                 'resources/assets/icons/sl/style.css',

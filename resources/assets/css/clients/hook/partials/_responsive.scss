@@ -1,0 +1,56 @@
+@media (max-width: 1599.98px){
+    //partials
+    @import "typography/xxxl";
+    @import "utilities/xxxl";
+    //components
+    @import "../components/test/xxxl";
+    ////plugins
+}
+@media (max-width: 1399.98px){
+    //partials
+    @import "typography/xxl";
+    @import "utilities/xxl";
+    //components
+    @import "../components/test/xxl";
+    ////plugins
+}
+@media (max-width: 1199.98px){
+    //partials
+    @import "typography/xl";
+    @import "utilities/xl";
+    //components
+    @import "../components/test/xl";
+    ////plugins
+}
+@media (max-width: 991.98px){
+    //partials
+    @import "typography/lg";
+    @import "utilities/lg";
+    //components
+    @import "../components/test/lg";
+    ////plugins
+}
+@media (max-width: 767.98px){
+    //partials
+    @import "typography/md";
+    @import "utilities/md";
+    //components
+    @import "../components/test/md";
+    ////plugins
+}
+@media (max-width: 575.98px){
+    //partials
+    @import "typography/sm";
+    @import "utilities/sm";
+    //components
+    @import "../components/test/sm";
+    ////plugins
+}
+@media (max-width: 399.98px){
+    //partials
+    @import "typography/xs";
+    @import "utilities/xs";
+    //components
+    @import "../components/test/xs";
+    ////plugins
+}
