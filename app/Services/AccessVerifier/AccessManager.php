@@ -56,11 +56,11 @@ class AccessManager
 
     private function apiVerifier(Request $request): AccessResponse
     {
-        $verifier = new ShieldManagementRoutes('auth:sanctum');
+        $verifier = new ShieldManagementRoutes('sanctum');
         $verifier
             ->setNext(new RequestMethodAccessor())
             ->setNext(new ApiGloballyRouteAccessor())
-            ->setNext(new GuestUserDenieder('auth:sanctum'))
+            ->setNext(new GuestUserDenieder('sanctum'))
         ;
 
         return $verifier->verify($request);
