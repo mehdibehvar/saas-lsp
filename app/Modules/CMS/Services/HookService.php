@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Services;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Term\Enums\TermType;
+use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
@@ -28,10 +29,11 @@ use App\Modules\CMS\Events\Hooks\HookUpdated;
 class HookService
 {
     private array $terms = [];
-
+    private TermRepository $termRepository;
     public function __construct(
         private HookDTO $hookDTO
     ) {
+        $this->termRepository = resolve(TermRepository::class);
     }
 
     public function save(): Hook
@@ -63,7 +65,7 @@ class HookService
             $banner->id,
         ]);
 
-        $this->syncTerms($hook);
+        $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
         event(new HookCreated($hook, UserService::user()));
 
@@ -87,7 +89,7 @@ class HookService
             $hook->attachments()->attach($banner->id);
         }
 
-        $this->syncTerms($hook);
+        $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
         event(new HookUpdated($hook, UserService::user()));
 
@@ -158,28 +160,5 @@ class HookService
                 'conditions' => $this->hookDTO->getConditions(),
             ],
         ];
-    }
-
-    private function syncTerms(Hook $hook): void
-    {
-        $categories = $this->hookDTO->getCategories();
-        if (!\in_array($this->hookDTO->getMainCategory(), $categories, true)) {
-            $categories[] = $this->hookDTO->getMainCategory();
-        }
-        $this->prepareTerms(TermType::Category, $categories, $this->hookDTO->getMainCategory());
-        $this->prepareTerms(TermType::Tag, $this->hookDTO->getTags());
-
-        $hook->terms()->sync($this->terms);
-    }
-
-    private function prepareTerms(TermType $type, array $terms, int $mainTerm = null): void
-    {
-        foreach ($terms as $term) {
-            $this->terms[] = [
-                'term_id'   => $term,
-                'term_type' => $type->value,
-                'is_main'   => $mainTerm === $term,
-            ];
-        }
     }
 }

@@ -20,7 +20,6 @@ namespace App\Modules\CMS\Listeners;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Platform\Entities\Setting;
-use App\Core\ShortLink\Entities\ShortLink;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Notifications\SendFileShortLinkNotification;
 use App\Modules\CMS\Utilities\HookFileHashMaker;

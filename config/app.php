@@ -190,7 +190,7 @@ return [
         Cviebrock\EloquentSluggable\ServiceProvider::class,
         \Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
-
+        ElfSundae\Laravel\Hashid\HashidServiceProvider::class,
         /*
          * Application Service Providers...
          */

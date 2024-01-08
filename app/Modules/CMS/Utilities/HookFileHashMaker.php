@@ -4,7 +4,6 @@ namespace App\Modules\CMS\Utilities;
 
 use App\Modules\CMS\Entities\HookDownload;
 use Hashids\Hashids;
-use Illuminate\Support\Facades\Hash;
 
 class HookFileHashMaker
 {
@@ -12,8 +11,7 @@ class HookFileHashMaker
     {
         $salt = sprintf("%s-%s%s", $hookDownload->id, $domain, config('cms.hash-key'));
 
-        return $salt;
-//        $hashId = new Hashids($salt, 4);
-//        return $hashId->encode($hookDownload->id);
+        $hashId = new Hashids($salt, 4);
+        return $hashId->encode($hookDownload->id);
     }
 }
