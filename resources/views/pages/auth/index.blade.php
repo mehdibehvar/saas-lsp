@@ -4,7 +4,7 @@
     <div class="section-auth">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-xxxl-4 col-xl-5 col-lg-6 col-md-9">
+                <div class="col-xxxl-4 col-xxl-5 col-xl-6 col-lg-7 col-md-9">
                     <div class="card" data-jsc="tabs">
                         <div class="card-info flex-row justify-content-center">
                             <a class="item right active">
