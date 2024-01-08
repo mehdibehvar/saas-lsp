@@ -3,7 +3,7 @@
 namespace App\Core\ActionLog\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\ActionLog\Enums\ActionLogType;
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  * Relations:
  * @property User $user
  */
-class ActionLog extends Model
+class ActionLog extends BaseModel
 {
     protected $table = 'core_action_logs';
 

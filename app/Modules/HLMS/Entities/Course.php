@@ -11,7 +11,7 @@ use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -40,7 +40,7 @@ use Illuminate\Support\Facades\Vite;
  * @property-read Collection|Module[] $modules
  * @property-read Collection|UserSection[] $logs
  */
-class Course extends Model
+class Course extends BaseModel
 {
     use HasFactory, SoftDeletes, HasEnrollment;
 

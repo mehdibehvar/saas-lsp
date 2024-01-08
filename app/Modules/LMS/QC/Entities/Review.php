@@ -4,7 +4,7 @@ namespace App\Modules\LMS\QC\Entities;
 
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\General\Utilities\DateTime;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewType;
@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property ReviewStatus status
  * @property Carbon created_at
  */
-class Review extends Model
+class Review extends BaseModel
 {
     public $table = 'lms_reviews';
 

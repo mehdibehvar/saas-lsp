@@ -3,7 +3,7 @@
 namespace App\Core\BI\Repositories;
 
 use App\Core\BI\Entities\Dashboard;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class DashboardRepository extends BaseRepository
 {

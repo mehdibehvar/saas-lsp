@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Unit\Entities;
 
 use App\Core\Platform\Event\Traits\HasEvent;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\Gamification\Unit\Database\Factories\UnitAssignmentConditionFactory;
@@ -23,7 +23,7 @@ use App\Modules\Gamification\Unit\Database\Factories\UnitAssignmentConditionFact
  *
  * @property-read Unit $unit
  */
-class UnitAssignmentCondition extends Model
+class UnitAssignmentCondition extends BaseModel
 {
     use HasFactory, HasEvent;
 

@@ -6,7 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\KataDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -30,7 +30,7 @@ use Illuminate\Support\Carbon;
  *
  * accessor
  */
-class Question extends Model
+class Question extends BaseModel
 {
     protected $table = 'lms_kata_questions';
     protected $casts = [

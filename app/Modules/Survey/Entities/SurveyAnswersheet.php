@@ -6,12 +6,12 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use App\Modules\Survey\Enums\SurveyAnswersheetType;
 use App\Modules\Survey\Enums\SurveyItemType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
 
-class SurveyAnswersheet extends Model
+class SurveyAnswersheet extends BaseModel
 {
     use HasFactory;
 

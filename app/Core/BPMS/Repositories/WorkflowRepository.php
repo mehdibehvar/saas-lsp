@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\Repositories;
 
 use App\Core\BPMS\Entities\Workflow;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class WorkflowRepository extends BaseRepository
 {

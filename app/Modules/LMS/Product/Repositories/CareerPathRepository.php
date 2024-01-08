@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Product\Repositories;
 
 use App\Modules\LMS\Product\Entities\CareerPath;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CareerPathRepository extends BaseRepository
 {

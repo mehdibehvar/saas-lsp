@@ -5,12 +5,12 @@ namespace App\Modules\Survey\Entities;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Survey\Enums\SurveyItemType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class SurveyItem extends Model
+class SurveyItem extends BaseModel
 {
     use HasFactory;
 

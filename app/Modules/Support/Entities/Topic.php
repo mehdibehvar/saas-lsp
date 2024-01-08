@@ -6,7 +6,7 @@ use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\Support\Enums\TopicStatus;
 use App\Modules\Support\Enums\TopicSection;
 use App\Core\Attachment\Entities\Attachment;
@@ -64,7 +64,7 @@ use Cviebrock\EloquentSluggable\Sluggable;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Topic extends Model implements HasAttachmentContract
+class Topic extends BaseModel implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory, Sluggable;
 

@@ -7,7 +7,7 @@ use App\Modules\LMS\Assessment\Enums\QuizAnswerSheetStatus;
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
 use App\Modules\LMS\Assessment\Exceptions\Business\AnswerExceptionApplication;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -32,7 +32,7 @@ use Illuminate\Support\Carbon;
  * @property-read ProductItem $quiz
  * @property-read Question[]|HasMany $questions
  */
-class AnswerSheet extends Model
+class AnswerSheet extends BaseModel
 {
     public $timestamps = false;
     protected $table = 'lms_quiz_answer_sheets';

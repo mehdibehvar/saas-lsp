@@ -2,9 +2,9 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
-class Certification extends Model
+class Certification extends BaseModel
 {
     public $table = 'lms_certifications';
 

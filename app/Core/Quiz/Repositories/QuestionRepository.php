@@ -3,7 +3,7 @@
 namespace App\Core\Quiz\Repositories;
 
 use App\Core\Quiz\Entities\Question;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class QuestionRepository extends BaseRepository
 {

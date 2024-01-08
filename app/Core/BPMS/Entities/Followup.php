@@ -6,7 +6,7 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -37,7 +37,7 @@ use Illuminate\Support\Carbon;
  * @property-read WorkflowState $currentState
  * @property-read WorkflowState $nextState
  */
-class Followup extends Model
+class Followup extends BaseModel
 {
     use SoftDeletes;
 

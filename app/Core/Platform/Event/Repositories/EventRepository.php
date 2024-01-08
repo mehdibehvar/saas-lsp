@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Event\Repositories;
 
 use App\Core\Platform\Event\Entities\Event;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class EventRepository extends BaseRepository
 {

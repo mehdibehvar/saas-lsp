@@ -3,7 +3,7 @@
 namespace App\Modules\Messenger\React\Repositories;
 
 use App\Modules\Messenger\React\Entities\Reaction;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ReactionRepository extends BaseRepository
 {

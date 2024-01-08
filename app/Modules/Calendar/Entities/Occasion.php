@@ -3,10 +3,10 @@
 namespace App\Modules\Calendar\Entities;
 
 use App\Modules\Calendar\Enums\OccasionType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Occasion extends Model
+class Occasion extends BaseModel
 {
     use HasFactory;
 

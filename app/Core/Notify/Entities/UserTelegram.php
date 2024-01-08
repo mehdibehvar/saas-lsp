@@ -19,7 +19,7 @@ namespace App\Core\Notify\Entities;
 
 use App\Casts\EncryptCast;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $mobile
  * @property string $user_name
  */
-class UserTelegram extends Model
+class UserTelegram extends BaseModel
 {
     protected $table = 'notify_user_telegram';
 

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
 use App\Exceptions\LSPInvalidData;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Assessment\Enums\FormType;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read int $field_id
  * @property-read Value $value
  * */
-class FormFieldValue extends Model
+class FormFieldValue extends BaseModel
 {
     protected $table = 'lms_form_field_values';
 

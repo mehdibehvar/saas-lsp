@@ -6,13 +6,13 @@ use App\Core\User\Entities\User;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Report\Contracts\ReportableInterface;
 use App\Modules\Messenger\Report\Traits\Reportable;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
 use Qirolab\Laravel\Reactions\Traits\Reactable;
 
-class Message extends Model implements ReactableInterface, ReportableInterface
+class Message extends BaseModel implements ReactableInterface, ReportableInterface
 {
     use Reactable,
         Reportable;

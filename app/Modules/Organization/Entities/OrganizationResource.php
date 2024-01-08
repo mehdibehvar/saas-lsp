@@ -4,7 +4,7 @@ namespace App\Modules\Organization\Entities;
 
 use Illuminate\Support\Carbon;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  *
  * @property-read MorphTo $entity
  */
-class OrganizationResource extends Model
+class OrganizationResource extends BaseModel
 {
     protected $table = 'org_organization_resources';
 

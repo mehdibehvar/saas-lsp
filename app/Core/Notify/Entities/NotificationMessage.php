@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Entities;
 
 use App\Core\Platform\Event\Traits\HasEvent;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class NotificationMessage extends Model
+class NotificationMessage extends BaseModel
 {
     use HasEvent;
 

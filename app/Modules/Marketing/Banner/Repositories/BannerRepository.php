@@ -3,7 +3,7 @@
 namespace App\Modules\Marketing\Banner\Repositories;
 
 use App\Modules\Marketing\Banner\Entities\Banner;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class BannerRepository extends BaseRepository
 {

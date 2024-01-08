@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Unit\Repositories;
 
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class UnitAssignmentConditionRepository extends BaseRepository
 {

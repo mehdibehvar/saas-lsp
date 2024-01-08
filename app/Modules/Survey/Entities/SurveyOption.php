@@ -2,11 +2,11 @@
 
 namespace App\Modules\Survey\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class SurveyOption extends Model
+class SurveyOption extends BaseModel
 {
     use HasFactory;
 

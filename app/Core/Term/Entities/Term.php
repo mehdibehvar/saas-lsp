@@ -9,7 +9,7 @@ use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\ProductStatus;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Term extends Model
+class Term extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

@@ -3,10 +3,10 @@
 namespace App\Core\CustomStatus\Entities;
 
 use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class CustomStatus extends Model
+class CustomStatus extends BaseModel
 {
     use HasFactory;
 

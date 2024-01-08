@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Gift\Database\Factories\UserGiftFactory;
@@ -22,7 +22,7 @@ use Illuminate\Support\Carbon;
  * @property-read  Gift $gift
  * @property-read  User $user
  */
-class UserGift extends Model
+class UserGift extends BaseModel
 {
     use HasFactory;
 

@@ -3,7 +3,7 @@
 namespace App\Modules\Messenger\Conversation\Repositories;
 
 use App\Modules\Messenger\Conversation\Entities\ConversationUserPivot;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ConversationUserPivotRepository extends BaseRepository
 {

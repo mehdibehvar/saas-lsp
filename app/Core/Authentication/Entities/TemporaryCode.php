@@ -7,7 +7,7 @@ use App\Core\Authentication\Database\Factories\TemporaryCodeFactory;
 use App\Core\Authentication\Enums\TemporaryCodeTypes;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
@@ -24,7 +24,7 @@ use Illuminate\Support\Carbon;
  *
  * @property-read ?User $user
  */
-class TemporaryCode extends Model
+class TemporaryCode extends BaseModel
 {
     use HasFactory;
 

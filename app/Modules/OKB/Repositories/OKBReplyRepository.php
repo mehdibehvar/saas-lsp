@@ -3,7 +3,7 @@
 namespace App\Modules\OKB\Repositories;
 
 use App\Modules\OKB\Entities\OKBReply;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class OKBReplyRepository extends BaseRepository
 {

@@ -3,7 +3,7 @@
 namespace App\Core\CustomStatus\Repositories;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CustomStatusRepository extends BaseRepository
 {

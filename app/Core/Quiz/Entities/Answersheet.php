@@ -9,7 +9,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read User $corrector
  * @property-read HasMany|Answer[] $answers
  */
-class Answersheet extends Model
+class Answersheet extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

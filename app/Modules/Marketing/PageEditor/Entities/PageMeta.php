@@ -6,7 +6,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
 use App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory;
 use App\Modules\Marketing\PageEditor\Enums\MetaType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property-read User $creator
  * @property-read User $updater
  */
-class PageMeta extends Model
+class PageMeta extends BaseModel
 {
     use HasFactory, HasAttachment;
 

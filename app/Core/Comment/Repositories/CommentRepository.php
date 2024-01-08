@@ -3,7 +3,7 @@
 namespace App\Core\Comment\Repositories;
 
 use App\Core\Comment\Entities\Comment;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CommentRepository extends BaseRepository
 {

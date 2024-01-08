@@ -2,7 +2,7 @@
 
 namespace App\Core\Platform\EntitiesMap\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 
@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
  * @property string $namespace
  * @property array $payload
  */
-class EntitiesMap extends Model
+class EntitiesMap extends BaseModel
 {
     protected static $entitiesMap;
 

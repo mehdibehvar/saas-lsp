@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\General\Utilities\DateTime;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -52,7 +52,7 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
  * accessor
  * @property-read int remained_amount
  */
-class Enrollment extends Model
+class Enrollment extends BaseModel
 {
     use HasFactory;
 

@@ -7,7 +7,7 @@ use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -33,7 +33,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Quiz $quiz
  * @property HasMany $logs
  */
-class Answer extends Model
+class Answer extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

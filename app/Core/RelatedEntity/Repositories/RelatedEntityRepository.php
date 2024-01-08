@@ -3,7 +3,7 @@
 namespace App\Core\RelatedEntity\Repositories;
 
 use App\Core\RelatedEntity\Entities\RelatedEntity;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class RelatedEntityRepository extends BaseRepository
 {

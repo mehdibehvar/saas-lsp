@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Organization\Entities\Organization;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property-read Organization $organization
  * @property-read User $creator
  */
-class Gift extends Model
+class Gift extends BaseModel
 {
     use HasFactory;
 
