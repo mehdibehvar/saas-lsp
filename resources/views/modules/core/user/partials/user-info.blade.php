@@ -4,8 +4,8 @@
         @csrf
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info"></i> تغییر شماره موبایل:</span>
+        <div class="col-xxxl-2 col-md-3">
+            <span class="card-title"><i class="si-info icon"></i> تغییر شماره موبایل:</span>
         </div>
         <div class="col-xl-3 col-md-4 col-8">
             <div class="input">
@@ -28,7 +28,7 @@
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info"></i>تغیر رمز عبور :</span>
+            <span class="card-title"><i class="si-info icon"></i>تغیر رمز عبور :</span>
         </div>
         <div class="col-xl-3 col-md-4 col-sm-7 col-7">
             <div class="input">
@@ -62,7 +62,7 @@
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info"></i>تغییر ایمیل :</span>
+            <span class="card-title"><i class="si-info icon"></i>تغییر ایمیل :</span>
         </div>
         <div class="col-xl-3 col-md-4 col-sm-7 col-7">
             <div class="input">
@@ -86,7 +86,7 @@
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info"></i>تغییر نام :</span>
+            <span class="card-title"><i class="si-info icon"></i>تغییر نام :</span>
         </div>
         <div class="col-xl-3 col-md-4 col-sm-7 col-7">
             <div class="input">
@@ -110,7 +110,7 @@
         @method('PUT')
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info"></i>تایید کاربر :</span>
+            <span class="card-title"><i class="si-info icon"></i>تایید کاربر :</span>
         </div>
         <div class="col-xl-2 col-md-3 col-sm-3 col-5">
             <label>
