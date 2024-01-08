@@ -7,19 +7,19 @@
             </div>
         </div>
         <div class="list-col align-items-end">
-            <small class="subtitle" style="color:{{ $hook->status->color() }}">{{ $hook->status->toPersian() }}</small>
+            <small class="subtitle" style="color:{{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
         <a href="{{ route('cms.hook.excel', $hook->id)}}" class="row-icon btn-circle sm si-chart-bar"
            target="_blank"></a>
-        <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
-        <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
+        <a href="{{ $hook->file_download_link }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
+        <a href="{{ $hook->banner_download_link }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
         <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-jsc="copy"
-              data-value="{{ $hook->landing_short_url }}"></span>
+              data-value="{{ $hook->short_links['landing']['url'] }}"></span>
         <span class="sm copy-toast  row-icon btn-circle si-keyboard" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <span class="row-icon btn-circle">{{ to_persian($hook->file_download_count) }}</span>
-        <span class="row-icon btn-circle">{{ to_persian($hook->downloads_count) }}</span>
+        <span class="row-icon btn-circle">{{ $hook->file_download_count }}</span>
+        <span class="row-icon btn-circle">{{ $hook->download_logs_count }}</span>
         <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"حذف"}'>
         </a>

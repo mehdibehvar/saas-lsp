@@ -33,7 +33,7 @@ class TermRepository extends BaseRepository
             $terms[] = [
                 'term_id'   => $categoryId,
                 'term_type' => TermType::Category->value,
-                'is_main'   => $mainCategory === $categoryId,
+                'is_main'   => $mainCategory == $categoryId,
             ];
         }
 

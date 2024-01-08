@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Modules\CMS\Http\Resources\Web;
+
+use App\Http\Resources\BaseResourceTransformer;
+
+class HookListResourceTransformerCollection extends BaseResourceTransformer
+{
+    public function transform(): array
+    {
+        $hook = $this->resource->toArray();
+        unset($hook->short_links);
+
+        $data = [
+            'status' => [
+                'color' => $this->status->color(),
+                'fa' => $this->status->toPersian(),
+                'value' => $this->status->value,
+            ],
+            'file_download_link' => $this->file_download_link,
+            'banner_download_link' => $this->banner_download_link,
+            'form_short_code' => $this->form_short_code,
+            'button_short_code' => $this->button_short_code,
+            'short_links' => [
+                'landing' => [
+                    'short-url' => $this->resource->shortLinks->first()?->short_url,
+                    'url' => $this->resource->shortLinks->first()?->url,
+                ],
+                'file' => [
+                    'short-url' => $this->resource->shortLinks->last()?->short_url,
+                    'url' => $this->resource->shortLinks->last()?->url,
+                ],
+            ],
+            'file_download_count' => to_persian($this->resource->file_download_count),
+            'download_logs_count' => to_persian($this->resource->download_logs_count),
+        ];
+
+        return array_merge($hook, $data);
+    }
+}

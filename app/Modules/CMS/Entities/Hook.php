@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
+use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
 use App\Modules\CMS\Database\factories\HooksFactory;
@@ -68,7 +69,7 @@ class Hook extends BaseModel
         return (int)$this->downloads()->sum('count');
     }
 
-    public function getDownloadsCountAttribute(): int
+    public function getDownloadLogsCountAttribute(): int
     {
         return $this->downloads()->count();
     }
@@ -81,6 +82,13 @@ class Hook extends BaseModel
     public function getButtonShortCodeAttribute(): string
     {
         return sprintf('[hook type=button id=%s][/hook]', $this->id);
+    }
+
+    public function shortLinks(): HasMany
+    {
+        return $this
+            ->hasMany(ShortLink::class, 'entity_id', 'id')
+            ->where('entity_type', 'cms_hooks');
     }
 
     public function downloads(): HasMany

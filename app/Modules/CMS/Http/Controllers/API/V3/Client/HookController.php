@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,7 @@ use App\Criteria\RequestCriteria;
 use App\Criteria\WhereCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\CMS\DTOs\SendHookFileDTO;
+use App\Modules\CMS\Enums\HookDownloadType;
 use App\Modules\CMS\Http\Requests\V3\Client\HookDownloadStoreRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
 use App\Modules\CMS\Repositories\HookDownloadRepository;
@@ -33,11 +34,12 @@ use Illuminate\Http\Request;
 class HookController extends BaseClientAPIController
 {
     private HookDownloadRepository $hookDownloadRepo;
+
     private SettingRepository $settingRepository;
 
     public function __construct()
     {
-        $this->hookDownloadRepo = resolve(HookDownloadRepository::class);
+        $this->hookDownloadRepo  = resolve(HookDownloadRepository::class);
         $this->settingRepository = resolve(SettingRepository::class);
         parent::__construct(resolve(HookRepository::class), resolve(HookTransformer::class));
     }
@@ -59,12 +61,13 @@ class HookController extends BaseClientAPIController
         $hookDownloadType = $this->settingRepository
             ->pushCriteria(resolve(WhereCriteria::class, [
                 'column' => 'key',
-                'value' => 'cms_hook_type',
-            ]))->first()->value;
+                'value'  => 'cms_hook_download_type',
+            ]))->first()->value
+        ;
 
         $sendHookFileService = new SendHookFileService($sendHookFileDto);
 
-        if($hookDownloadType == 'sendable'){
+        if (HookDownloadType::Sendable->value === $hookDownloadType) {
             $sendHookFileService->sendFileLink();
 
             return $this->response->success();

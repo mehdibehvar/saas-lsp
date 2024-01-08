@@ -29,6 +29,7 @@ use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Excel\HookDownloadExcel;
 use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
+use App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection;
 use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
@@ -45,18 +46,15 @@ class HookController extends Controller
     public function list(Request $request)
     {
         $hooks = (new HookFilter())
+            ->with(['shortLinks', 'downloads'])
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
             ->paginate();
 
-        $hookUrl = Setting::query()
-            ->select(['value'])
-            ->where('key', 'hook_url_variabled')
-            ->first()
-            ->value;
+        $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
 
-        return WebResponse::view('modules.cms.hooks.list', compact('hooks', 'hookUrl'));
+        return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
     }
 
     public function addOrEdit(Request $request, Hook $hook)

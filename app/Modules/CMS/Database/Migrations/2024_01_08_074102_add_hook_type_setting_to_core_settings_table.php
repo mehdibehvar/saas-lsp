@@ -15,13 +15,16 @@ return new class extends Migration {
     public function up()
     {
         Schema::table('core_settings', function (Blueprint $table) {
-            Setting::query()->firstOrCreate(['key' => 'cms_hook_type'], [
+            Setting::query()->firstOrCreate(['key' => 'cms_hook_download_type'], [
                 'module' => 'cms',
                 'hidden' => 0,
                 'type' => SettingType::Select,
-                'title' => 'نوع هوک',
-                'options' => ['sendable' => 'ارسالی', 'showable' => 'نمایشی'],
-                'value' => 'sendable',
+                'title' => 'نوع دانلود هوک',
+                'options' => [
+                    \App\Modules\CMS\Enums\HookDownloadType::Sendable->value => 'ارسالی',
+                    \App\Modules\CMS\Enums\HookDownloadType::Showable->value => 'نمایشی'
+                ],
+                'value' => \App\Modules\CMS\Enums\HookDownloadType::Sendable->value,
             ]);
         });
     }
