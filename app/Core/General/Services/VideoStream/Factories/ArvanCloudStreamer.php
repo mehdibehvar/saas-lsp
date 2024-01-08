@@ -66,8 +66,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
         $queryString .= http_build_query($data);
         $result = $this->get('channels' . $queryString);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudChannelCollectionDTO::collection($result->json());
         return $jsonData->getCollectionData();
@@ -76,8 +77,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
     public function getChannel(string $channelId)
     {
         $result = $this->get('channels/' . $channelId);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
@@ -94,8 +96,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $result = $this->post('channels', $data);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
@@ -112,8 +115,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $result = $this->patch('channels/' . $channelId, $data);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudChannelCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
@@ -122,8 +126,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
     public function deleteChannel(string $channelId): bool
     {
         $result = $this->delete('channels/' . $channelId);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return false;
+        }
         return true;
     }
 
@@ -139,8 +144,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
         $queryString .= http_build_query($data);
         $result = $this->get('channels/' . $channelId . '/videos' . $queryString);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return [];
+        }
 
         $jsonData = ArvanCloudVideoCollectionDTO::collection($result->json());
         return $jsonData->getCollectionData();
@@ -149,8 +155,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
     public function getVideo(string $videoId)
     {
         $result = $this->get('videos/' . $videoId);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
@@ -165,8 +172,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $result = $this->post('channels/' . $channelId . '/videos', $data);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
         $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
     }
@@ -178,8 +186,9 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
             $data['description'] = $description;
         }
         $result = $this->patch('videos/' . $videoId, $data);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return null;
+        }
 
         $jsonData = ArvanCloudVideoCollectionDTO::make($result->json());
         return $jsonData->getMakeData();
@@ -188,17 +197,21 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
     public function deleteVideo(string $videoId): bool
     {
         $result = $this->delete('videos/' . $videoId);
-        if (!$this->succeed($result))
+        if (!$this->succeed($result)) {
             return false;
+        }
         return true;
     }
 
     public function getVideoPlayerScript(string $videoId)
     {
         $result = $this->getVideo($videoId);
-        if (!isset($result['data']['player_url']))
+        if (!isset($result['data']['player_url'])) {
             return false;
-        return '<iframe src="' . $result['data']['player_url'] . '" style="width:100%;height:320px" allow="accelerometer;autoplay;
-            encrypted-media; gyroscope; picture-in-picture " allowFullScreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>';
+        }
+        $config = explode('config=', $result['data']['player_url'])[1];
+
+        return '<div id="r1p_container">
+    <div id="r1p" class="arvanplayer vjs-16-9" config="' . $config . '"></div></div>';
     }
 }

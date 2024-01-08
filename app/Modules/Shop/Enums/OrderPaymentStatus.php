@@ -1,7 +1,21 @@
 <?php
 
-namespace App\Modules\Shop\Enums;
+declare(strict_types = 1);
 
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Modules\Shop\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
@@ -9,15 +23,15 @@ enum OrderPaymentStatus: int
 {
     use EnumHasPersianListTrait;
 
-    case Failed = 0;
-    case Pending = 1;
+    case Failed    = 0;
+    case Pending   = 1;
     case Succeeded = 2;
 
     public function toPersian()
     {
         return match ($this) {
-            self::Failed => 'ناموفق',
-            self::Pending => 'انتظار',
+            self::Failed    => 'ناموفق',
+            self::Pending   => 'انتظار',
             self::Succeeded => 'موفق',
         };
     }
@@ -25,8 +39,8 @@ enum OrderPaymentStatus: int
     public function toEnglish()
     {
         return match ($this) {
-            self::Failed => 'failed',
-            self::Pending => 'pending',
+            self::Failed    => 'failed',
+            self::Pending   => 'pending',
             self::Succeeded => 'succeeded',
         };
     }
@@ -34,8 +48,8 @@ enum OrderPaymentStatus: int
     public function toClass(): string
     {
         return match ($this) {
-            self::Failed => 'text-danger',
-            self::Pending => 'text-secondary',
+            self::Failed    => 'text-danger',
+            self::Pending   => 'text-secondary',
             self::Succeeded => 'text-success',
         };
     }

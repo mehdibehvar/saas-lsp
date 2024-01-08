@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Shop\Http\Controllers\API;
 
 use App\Core\Attribute\Utility\AttributeUtility;
@@ -18,67 +33,68 @@ class ProductController extends Controller
 {
     public function list(Request $request)
     {
-        $apiDTO = APIDTO::fromRequest($request);
+        $apiDTO         = APIDTO::fromRequest($request);
         $productsFilter = (new ProductFilter());
         $productsFilter->byStatus(ProductStatus::OnSale->value)
             ->byAttributes($request)
             ->byPrices($request)
             ->bySort($request)
-            ->with(['attributes', 'variants']);
+            ->with(['attributes', 'variants'])
+        ;
 
-        $products = $apiDTO->filterInstance($productsFilter);
+        $products      = $apiDTO->filterInstance($productsFilter);
         $productsCount = $products->get()->count();
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
+        $products = $products->paginate($request->get('per_page')
+            ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
         return JsonResponse::success('', ProductResource::collection($products)->additional([
             'products_count' => $productsCount,
         ]));
     }
 
-
     public function filter(Request $request)
     {
         $filterableAttributes = [];
+        $categories           = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
+        $variants             = Variant::where('inventory', '>=', 1);
 
         if ($request->filled('category_id')) {
-            $categoryId = $request->get('category_id');
-            $category = Term::findOrFail($categoryId);
+            $categoryId           = $request->get('category_id');
+            $category             = Term::findOrFail($categoryId);
             $filterableAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
-            $categories = Term::whereParentId($categoryId)->get();
+            $categories           = Term::whereParentId($categoryId)->get();
 
-            $variants = Variant::whereHas('product', function ($query) use ($categoryId) {
+            $variants = $variants->whereHas('product', static function ($query) use ($categoryId): void {
                 $query->where('category_id', $categoryId);
-            })->where('inventory', '>=', 1);
-
-        } else {
-            $categories = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
-            $variants = Variant::where('inventory', '>=', 1);
+            });
         }
 
         $minPrice = $variants->min('price_percent');
         $maxPrice = $variants->max('price_percent');
+
         return JsonResponse::success('', FilterResource::make([
             'attributes' => $filterableAttributes,
             'categories' => $categories,
-            'min_price' => $minPrice,
-            'max_price' => $maxPrice,
+            'min_price'  => $minPrice,
+            'max_price'  => $maxPrice,
         ]));
     }
 
-    public function find(Request $request, $id)
+    public function find(Request $request, $productId)
     {
         $apiDTO = APIDTO::fromRequest($request);
 
         $productFilter = new ProductFilter();
-        $product = $productFilter
+        $product       = $productFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->orWhere('slug', $id)
-            ->orWhere('id', $id)
-            ->first();
+            ->orWhere('slug', $productId)
+            ->orWhere('id', $productId)
+            ->first()
+        ;
 
-        if (is_null($product)) {
+        if (null === $product) {
             return JsonResponse::notFound('');
         }
 

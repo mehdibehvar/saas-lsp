@@ -56,19 +56,22 @@ class PaymentTransformer extends BaseTransformer
 
         return $this->item($cart, new CartTransformer($this->request), 'cart');
     }
-    public function includeGateway(Payment $payment): Item
+
+    public function includeGateway(Payment $payment): Item
     {
         $gateway = $payment->gateway;
 
         return $this->item($gateway, new GatewayTransformer($this->request), 'gateway');
     }
-    public function includeDocuments(Payment $payment): Collection
+
+    public function includeDocuments(Payment $payment): Collection
     {
         $documents = $payment->documents;
 
         return $this->collection($documents, new AccountingDocumentTransformer($this->request), 'documents');
     }
-    public function includeTasks(Payment $payment): Collection
+
+    public function includeTasks(Payment $payment): Collection
     {
         $tasks = $payment->tasks;
 
