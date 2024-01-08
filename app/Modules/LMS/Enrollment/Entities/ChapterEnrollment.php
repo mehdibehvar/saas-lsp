@@ -3,11 +3,11 @@
 namespace App\Modules\LMS\Enrollment\Entities;
 
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ChapterEnrollment extends Model
+class ChapterEnrollment extends BaseModel
 {
     protected $table = 'lms_chapter_enrollments';
 

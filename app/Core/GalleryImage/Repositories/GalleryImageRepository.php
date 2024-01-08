@@ -3,7 +3,7 @@
 namespace App\Core\GalleryImage\Repositories;
 
 use App\Core\GalleryImage\Entities\GalleryImage;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class GalleryImageRepository extends BaseRepository
 {

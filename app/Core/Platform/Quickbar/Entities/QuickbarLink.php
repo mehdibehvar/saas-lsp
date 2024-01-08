@@ -5,7 +5,7 @@ namespace App\Core\Platform\Quickbar\Entities;
 use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property User $user
  * @property Icon $icon
  */
-class QuickbarLink extends Model
+class QuickbarLink extends BaseModel
 {
     protected $table = 'platform_quickbar_links';
 

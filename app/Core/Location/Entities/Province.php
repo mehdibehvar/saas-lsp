@@ -2,11 +2,11 @@
 
 namespace App\Core\Location\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Province extends Model
+class Province extends BaseModel
 {
     use HasFactory;
     protected $table = 'location_provinces';

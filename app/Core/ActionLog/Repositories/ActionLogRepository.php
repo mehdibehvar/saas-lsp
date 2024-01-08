@@ -3,7 +3,7 @@
 namespace App\Core\ActionLog\Repositories;
 
 use App\Core\ActionLog\Entities\ActionLog;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ActionLogRepository extends BaseRepository
 {

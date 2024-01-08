@@ -5,11 +5,11 @@ namespace App\Modules\Marketing\PromotionPosition\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class BannerContent extends Model
+class BannerContent extends BaseModel
 {
     use HasFactory, HasAttachment;
 

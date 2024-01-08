@@ -3,7 +3,7 @@
 namespace App\Core\Access\Repositories;
 
 use App\Core\Access\Entities\Permission;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PermissionRepository extends BaseRepository
 {

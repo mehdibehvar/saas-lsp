@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Repositories;
 
 use App\Modules\LMS\QC\Entities\Note;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class NoteRepository extends BaseRepository
 {

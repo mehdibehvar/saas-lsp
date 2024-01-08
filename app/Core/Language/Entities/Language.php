@@ -19,7 +19,7 @@ namespace App\Core\Language\Entities;
 
 use App\Core\Language\Enums\Status;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 /**
  * @property int    $id
@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Language extends Model
+class Language extends BaseModel
 {
     protected $guarded = ['id'];
 

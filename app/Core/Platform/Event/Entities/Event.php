@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Event\Entities;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Cache;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Event extends Model
+class Event extends BaseModel
 {
     protected $table = 'core_events';
 

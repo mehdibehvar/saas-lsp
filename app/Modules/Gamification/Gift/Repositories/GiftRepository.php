@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Repositories;
 
 use App\Modules\Gamification\Gift\Entities\Gift;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class GiftRepository extends BaseRepository
 {

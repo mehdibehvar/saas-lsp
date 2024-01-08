@@ -9,7 +9,7 @@ use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -39,7 +39,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Collection|Question[] $questions
  * @property-read Collection $answersheets
  */
-class Quiz extends Model
+class Quiz extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

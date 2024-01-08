@@ -2,11 +2,11 @@
 
 namespace App\Modules\Messenger\React\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class Reaction extends Model
+class Reaction extends BaseModel
 {
     /**
      * The table associated with the model.

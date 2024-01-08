@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Entities;
 
 use App\Core\Platform\Enums\PlatformType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property self $parent
  * @property HasMany|self[] $children
  */
-class Platform extends Model
+class Platform extends BaseModel
 {
     protected $table = 'core_platform';
 

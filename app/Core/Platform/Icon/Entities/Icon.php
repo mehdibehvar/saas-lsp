@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Icon\Entities;
 
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 /**
  * @property integer $id
@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Icon extends Model
+class Icon extends BaseModel
 {
     protected $table = 'platform_icons';
 

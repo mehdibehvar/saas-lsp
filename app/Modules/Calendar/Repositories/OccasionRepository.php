@@ -3,7 +3,7 @@
 namespace App\Modules\Calendar\Repositories;
 
 use App\Modules\Calendar\Entities\Occasion;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class OccasionRepository extends BaseRepository
 {

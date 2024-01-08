@@ -3,7 +3,7 @@
 namespace App\Core\Announcement\Repositories;
 
 use App\Core\Announcement\Entities\Announcement;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AnnouncementRepository extends BaseRepository
 {

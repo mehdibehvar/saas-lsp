@@ -18,9 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Attribute\Repositories;
 
 use App\Core\Attribute\Entities\Attribute;
+use App\Repositories\BaseRepository;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
-use Prettus\Repository\Eloquent\BaseRepository;
 
 class AttributeRepository extends BaseRepository
 {

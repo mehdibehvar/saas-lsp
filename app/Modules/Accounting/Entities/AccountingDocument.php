@@ -7,7 +7,7 @@ use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -42,7 +42,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read HasMany $children
  * @property-read HasMany $records
  */
-class AccountingDocument extends Model
+class AccountingDocument extends BaseModel
 {
     use SoftDeletes;
 

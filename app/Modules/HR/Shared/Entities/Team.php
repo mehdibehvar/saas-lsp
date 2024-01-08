@@ -3,11 +3,11 @@
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class Team extends Model
+class Team extends BaseModel
 {
     public $table = 'hr_teams';
 

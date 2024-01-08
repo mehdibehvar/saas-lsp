@@ -3,7 +3,7 @@
 namespace App\Core\BI\Repositories;
 
 use App\Core\BI\Entities\Widget;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class WidgetRepository extends BaseRepository
 {

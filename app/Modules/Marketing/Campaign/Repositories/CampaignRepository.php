@@ -3,7 +3,7 @@
 namespace App\Modules\Marketing\Campaign\Repositories;
 
 use App\Modules\Marketing\Campaign\Entities\Campaign;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CampaignRepository extends BaseRepository
 {

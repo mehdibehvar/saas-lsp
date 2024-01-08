@@ -6,7 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\UtmLog\Database\Factories\UtmLogFactory;
 use App\Modules\Marketing\UtmLog\DTOs\UtmLogData;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -31,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $user
  * @property-read Model $entity
  */
-class UtmLog extends Model
+class UtmLog extends BaseModel
 {
     use HasFactory;
 

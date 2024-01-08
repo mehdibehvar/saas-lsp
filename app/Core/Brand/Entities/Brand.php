@@ -7,11 +7,11 @@ use App\Core\Location\Entities\City;
 use App\Core\Location\Entities\Country;
 use App\Core\Location\Entities\Province;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Brand extends Model
+class Brand extends BaseModel
 {
     use HasFactory, HasAttachment;
 

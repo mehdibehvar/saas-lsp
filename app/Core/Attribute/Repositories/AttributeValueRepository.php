@@ -3,7 +3,7 @@
 namespace App\Core\Attribute\Repositories;
 
 use App\Core\Attribute\Entities\AttributeValue;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AttributeValueRepository extends BaseRepository
 {

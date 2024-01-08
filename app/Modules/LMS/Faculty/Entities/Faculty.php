@@ -7,7 +7,7 @@ use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Support\Entities\Reply;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
@@ -16,7 +16,7 @@ use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Faculty extends Model
+class Faculty extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

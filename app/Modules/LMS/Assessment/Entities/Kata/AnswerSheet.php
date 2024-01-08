@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Assessment\Entities\Kata;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\KataAnswerSheetStatus;
 use App\Modules\LMS\Assessment\Exceptions\Business\AnswerExceptionApplication;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -36,7 +36,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * accessor
  */
-class AnswerSheet extends Model
+class AnswerSheet extends BaseModel
 {
     public $timestamps = false;
     protected $table = 'lms_kata_answer_sheets';

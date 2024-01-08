@@ -6,7 +6,7 @@ use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property Answer $relatedAnswer
  */
-class AnswerLog extends Model
+class AnswerLog extends BaseModel
 {
     protected $table = 'quiz_answer_change_logs';
 

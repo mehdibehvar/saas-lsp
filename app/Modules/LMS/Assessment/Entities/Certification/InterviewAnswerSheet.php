@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Assessment\Enums\CertificationInterviewAnswerSheetStatus;
@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property-read Carbon updated_at
  * @property-read Carbon created_at
  * */
-class InterviewAnswerSheet extends Model
+class InterviewAnswerSheet extends BaseModel
 {
     public $table = 'lms_interview_answer_sheets';
     protected $guarded = [];

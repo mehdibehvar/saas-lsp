@@ -3,7 +3,7 @@
 namespace App\Modules\Marketing\UtmLog\Repositories;
 
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class UtmLogRepository extends BaseRepository
 {

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Assessment\Repositories;
 
 use App\Modules\LMS\Assessment\Entities\FormField;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class FormFieldRepository extends BaseRepository
 {

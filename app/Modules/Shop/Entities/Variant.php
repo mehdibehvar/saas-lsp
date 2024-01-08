@@ -19,10 +19,10 @@ namespace App\Modules\Shop\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Entities\AttributeValue;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Variant extends Model
+class Variant extends BaseModel
 {
     use SoftDeletes;
 

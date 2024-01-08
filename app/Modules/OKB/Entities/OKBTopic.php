@@ -3,7 +3,7 @@
 namespace App\Modules\OKB\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -40,7 +40,7 @@ use Illuminate\Support\Carbon;
  * @property Model $entity
  * @property SuperType $customType
  */
-class OKBTopic extends Model implements HasAttachmentContract
+class OKBTopic extends BaseModel implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory;
 

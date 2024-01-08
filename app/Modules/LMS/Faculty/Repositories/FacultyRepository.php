@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Faculty\Repositories;
 
 use App\Modules\LMS\Faculty\Entities\Faculty;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class FacultyRepository extends BaseRepository
 {
