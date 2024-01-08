@@ -64,7 +64,7 @@ class HookDTO
         $hookDto->banner       = $request->get('banner');
         $hookDto->tags         = $request->get('tags', []);
         $hookDto->categories   = $request->get('categories', []);
-        $hookDto->mainCategory = $request->get('main_category');
+        $hookDto->mainCategory = (int)$request->get('main_category');
 
         $requiredLogin = $request->has('login_required');
         $fullNameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
@@ -123,7 +123,7 @@ class HookDTO
 
     public function getConditions(): array
     {
-        return $this->inputs;
+        return $this->conditions;
     }
 
     public function setHookId(int $hookId): self

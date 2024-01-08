@@ -41,4 +41,5 @@ return [
         'xlsx',
     ],
     'default-hook-export-extensions' => 'xlsx',
+    'hash-key' => 'hook-a'
 ];

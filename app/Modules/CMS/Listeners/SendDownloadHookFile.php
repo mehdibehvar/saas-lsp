@@ -19,9 +19,11 @@ namespace App\Modules\CMS\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\Channels\KavenegarChannel;
+use App\Core\Platform\Entities\Setting;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Notifications\SendFileShortLinkNotification;
+use App\Modules\CMS\Utilities\HookFileHashMaker;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Notification;
 
@@ -34,16 +36,14 @@ class SendDownloadHookFile implements ShouldQueue
     public function handle(BusinessEvent $event): void
     {
         $hookDownload  = $event->hookDownload;
-        $hook          = $event->hook;
-        $fileShortLink = ShortLink::query()
-            ->where('url', $hook->download_short_url)
-            ->where('entity_type', 'cms_hooks')
-            ->where('entity_id', $hook->id)
-            ->first()
-            ->short_url
-        ;
 
-        $this->sendNotification($hookDownload, $fileShortLink);
+        $panelUrl = Setting::query()->where('key', 'panel_url')->first()->value;
+
+        $route = route('cms.hook.download', $hookDownload->id);
+        $hash = HookFileHashMaker::make($hookDownload, $panelUrl);
+        $fullUrl = sprintf("%s?h=%s", $route, $hash);
+
+        $this->sendNotification($hookDownload, $fullUrl);
     }
 
     private function sendNotification(HookDownload $hookDownload, string $fileShortLink): bool

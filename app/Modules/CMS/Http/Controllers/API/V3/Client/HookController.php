@@ -40,7 +40,7 @@ class HookController extends BaseClientAPIController
         parent::__construct(resolve(HookRepository::class), resolve(HookTransformer::class));
     }
 
-    public function download($hookId, HookDownloadStoreRequest $request)
+    public function sendFile($hookId, HookDownloadStoreRequest $request)
     {
         $hook = $this->repository->find($hookId);
         $user = auth()->user();
@@ -69,10 +69,11 @@ class HookController extends BaseClientAPIController
         ;
 
         if ($downloadedHookFile) {
-            $downloadedHookFile
-                ->updateDownloadCount(++$downloadedHookFile->count, $request->get('page'))
-                ->save()
-            ;
+            $downloadedHookFile->referrers = [
+                'page' => $request->get('page'),
+                'date' => Carbon::now()->format('Y-m-d H:i:s'),
+            ];
+            $downloadedHookFile->save();
 
             event(new HookDownloadCreated($hook, $downloadedHookFile));
 
@@ -86,7 +87,6 @@ class HookController extends BaseClientAPIController
             'name'      => $request->get('full_name'),
             'email'     => $request->get('email'),
             'mobile'    => $request->get('mobile'),
-            'count'     => 1,
             'referrers' => [
                 [
                     'page' => $request->get('page'),
@@ -98,6 +98,11 @@ class HookController extends BaseClientAPIController
         event(new HookDownloadCreated($hook, $hookDownload));
 
         return $this->response->success();
+    }
+
+    public function download(Request $request)
+    {
+
     }
 
     public function show(int|string $slug, Request $request): JsonResponse

@@ -79,6 +79,11 @@ class HookController extends Controller
         return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
     }
 
+    public function download(Request $request, Hook $hook)
+    {
+
+    }
+
     public function create(Request $request)
     {
         CreateHookValidator::validateOrFail($request->all());

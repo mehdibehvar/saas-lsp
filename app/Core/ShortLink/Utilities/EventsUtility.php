@@ -36,7 +36,7 @@ class EventsUtility
             ProductCreated::class, ProductUpdated::class => 'c' . base_convert($event->product->id, 10, 32),
             CourseCreated::class, CourseUpdated::class => 'h' . base_convert($event->course->id, 10, 32),
             TopicCreated::class => 't' . base_convert($event->topic->id, 10, 32),
-            HookCreated::class  => 'hh' . base_convert($event->hook->id, 10, 32),
+            HookCreated::class  => 'f' . base_convert(((string)$event->hook->id), 10, 32),
         };
     }
 

@@ -47,6 +47,7 @@ Route::prefix('cms/hook')->name('cms.hook.')->group(static function (): void {
     Route::get('list', [HookController::class, 'list'])->name('list');
     Route::get('add', [HookController::class, 'addOrEdit'])->name('add');
     Route::get('{hook}/edit', [HookController::class, 'addOrEdit'])->name('edit');
+    Route::get('{id}/download', [HookController::class, 'download'])->name('download');
     Route::post('create', [HookController::class, 'create'])->name('create');
     Route::post('{hook}/update', [HookController::class, 'update'])->name('update');
     Route::post('{hook}/delete', [HookController::class, 'delete'])->name('delete');

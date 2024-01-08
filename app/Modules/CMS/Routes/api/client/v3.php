@@ -29,12 +29,12 @@ Route::prefix('post')->name('post.')->group(static function (): void {
 Route::prefix('hook')->name('hook.')->group(static function (): void {
     Route::get('/', [HookController::class, 'index'])->name('index');
     Route::get('/{slug}', [HookController::class, 'show'])->name('show');
-    Route::post('/{id}/download', [HookController::class, 'download'])->name('download')->middleware('auth:api');
+    Route::post('/{id}/send-file', [HookController::class, 'sendFile'])->name('send-file');
     Route::patch('/{id}', [HookController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 
-Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {
+/*Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {
     Route::get('/', [HookDownloadController::class, 'index'])->name('index');
     Route::get('/{id}', [HookDownloadController::class, 'show'])->name('show');
     Route::patch('/{id}', [HookDownloadController::class, 'signal'])->name('signal')->middleware('auth:api');
-});
+});*/

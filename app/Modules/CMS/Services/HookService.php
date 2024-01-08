@@ -94,20 +94,6 @@ class HookService
         return Hook::find($this->hookDTO->getHookId());
     }
 
-    private function addFileAttachment(): ?Attachment
-    {
-        if (!$this->hookDTO->getFile()) {
-            return null;
-        }
-
-        $file            = json_decode($this->hookDTO->getFile(), true);
-        $file['payload'] = [
-            'type' => 'file',
-        ];
-
-        return Attachment::createOrUpdate($file);
-    }
-
     private function updateFileIfExists(): ?Attachment
     {
         $file = null;
@@ -126,6 +112,20 @@ class HookService
         }
 
         return $banner;
+    }
+
+    private function addFileAttachment(): ?Attachment
+    {
+        if (!$this->hookDTO->getFile()) {
+            return null;
+        }
+
+        $file            = json_decode($this->hookDTO->getFile(), true);
+        $file['payload'] = [
+            'type' => 'file',
+        ];
+
+        return Attachment::createOrUpdate($file);
     }
 
     private function addBannerAttachments(): ?Attachment

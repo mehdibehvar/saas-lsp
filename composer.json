@@ -18,6 +18,7 @@
         "firebase/php-jwt": "^6.8",
         "friendsofphp/php-cs-fixer": "^3.19",
         "guzzlehttp/guzzle": "^7.2",
+        "hashids/hashids": "^5.0",
         "hekmatinasser/verta": "^8.1",
         "imanghafoori/composer-json": "^1.0",
         "james-heinrich/getid3": "^1.9",

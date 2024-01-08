@@ -21,7 +21,7 @@
         <span class="row-icon btn-circle">{{ to_persian($hook->file_download_count) }}</span>
         <span class="row-icon btn-circle">{{ to_persian($hook->downloads_count) }}</span>
         <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
+           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"حذف"}'>
         </a>
     </div>
 </div>

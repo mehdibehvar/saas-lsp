@@ -43,20 +43,9 @@ class HookDownload extends Model
         'referrers' => 'array',
     ];
 
-    public function updateDownloadCount(int $count, string $page): self
-    {
-        $this->count     = ++$this->count;
-        $this->referrers = [
-            'page' => $page,
-            'date' => Carbon::now()->format('Y-m-d H:i:s'),
-        ];
-
-        return $this;
-    }
-
     public function setReferrersAttribute($value): void
     {
-        $this->attributes['referrers'] = json_encode(array_merge($this->referrers, [$value]));
+        $this->attributes['referrers'] = json_encode(array_merge(($this->referrers ?? []), [$value]));
     }
 
     public function hook(): BelongsTo
