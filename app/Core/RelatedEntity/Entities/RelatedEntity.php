@@ -5,7 +5,7 @@ namespace App\Core\RelatedEntity\Entities;
 use App\Core\Platform\Entities\Platform;
 use App\Core\RelatedEntity\Exceptions\Business\RelatedEntityApplicationException;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 /**
  * @property int id
@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon created_at
  * @property Carbon updated_at
  */
-class RelatedEntity extends Model
+class RelatedEntity extends BaseModel
 {
     public $table = 'core_related_entities';
 

@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Entities;
 use App\Core\BPMS\Database\Factories\WorkflowVariableFactory;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read Workflow $workflow
  * @property-read WorkflowState $state
  */
-class WorkflowVariable extends Model
+class WorkflowVariable extends BaseModel
 {
     use HasFactory;
 

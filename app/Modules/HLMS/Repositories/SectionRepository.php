@@ -3,7 +3,7 @@
 namespace App\Modules\HLMS\Repositories;
 
 use App\Modules\HLMS\Entities\Section;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class SectionRepository extends BaseRepository
 {

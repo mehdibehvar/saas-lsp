@@ -3,7 +3,7 @@
 namespace App\Modules\Support\Repositories;
 
 use App\Modules\Support\Entities\Topic;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class TopicRepository extends BaseRepository
 {

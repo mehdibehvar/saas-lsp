@@ -3,7 +3,7 @@
 namespace App\Modules\SalesFlow\Payment\Repositories;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class GatewayRepository extends BaseRepository
 {

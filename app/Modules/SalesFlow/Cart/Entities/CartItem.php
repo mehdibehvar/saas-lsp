@@ -7,7 +7,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -31,7 +31,7 @@ use RuntimeException;
  * @property Coupon $coupon
  * @property Model $entity
  */
-class CartItem extends Model
+class CartItem extends BaseModel
 {
     use HasFactory;
 

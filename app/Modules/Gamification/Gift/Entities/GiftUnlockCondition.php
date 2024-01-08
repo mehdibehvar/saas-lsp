@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Entities;
 
 use App\Core\Platform\Event\Traits\HasEvent;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  *
  * @property-read  Gift $gift
  */
-class GiftUnlockCondition extends Model
+class GiftUnlockCondition extends BaseModel
 {
     use HasFactory, HasEvent;
 

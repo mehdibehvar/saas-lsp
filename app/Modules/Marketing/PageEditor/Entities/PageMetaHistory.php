@@ -4,7 +4,7 @@ namespace App\Modules\Marketing\PageEditor\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\Marketing\PageEditor\Enums\MetaType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property-read User $creator
  */
-class PageMetaHistory extends Model
+class PageMetaHistory extends BaseModel
 {
     protected $table = 'marketing_page_meta_history';
 

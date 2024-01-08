@@ -4,7 +4,7 @@ namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property OKBTopic $topic
  * @property User $replier
  */
-class OKBReply extends Model
+class OKBReply extends BaseModel
 {
     use HasAttachment, HasFactory;
 

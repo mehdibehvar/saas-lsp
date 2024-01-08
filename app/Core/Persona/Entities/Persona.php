@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Persona\Entities\Casts\PersonaAnswers;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +16,7 @@ use App\Core\Persona\Database\Factories\PersonaFactory;
  * @property json $persona_answers
  * @property int $is_active
  */
-class Persona extends Model
+class Persona extends BaseModel
 {
     use HasAttachment, HasFactory;
 

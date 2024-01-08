@@ -3,7 +3,7 @@
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Post;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PostRepository extends BaseRepository
 {

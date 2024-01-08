@@ -3,7 +3,7 @@
 namespace App\Core\Authentication\Repositories;
 
 use App\Core\Authentication\Entities\TemporaryCode;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class TemporaryCodeRepository extends BaseRepository
 {

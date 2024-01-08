@@ -10,7 +10,7 @@ use App\Transformers\KeyValTransformer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class BaseAPIController extends Controller
 {

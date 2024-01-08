@@ -3,7 +3,7 @@
 namespace App\Core\AutoAction\Repositories;
 
 use App\Core\AutoAction\Entities\AutoAction;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AutoActionRepository extends BaseRepository
 {

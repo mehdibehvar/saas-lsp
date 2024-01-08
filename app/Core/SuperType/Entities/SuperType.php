@@ -4,7 +4,7 @@ namespace App\Core\SuperType\Entities;
 
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\SuperType\Database\Factories\SuperTypeFactory;
@@ -22,7 +22,7 @@ use App\Core\SuperType\Database\Factories\SuperTypeFactory;
  *
  * @property User $creator
  */
-class SuperType extends Model
+class SuperType extends BaseModel
 {
     use HasFactory;
 

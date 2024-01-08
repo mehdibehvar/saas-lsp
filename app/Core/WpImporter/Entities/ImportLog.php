@@ -2,7 +2,7 @@
 
 namespace App\Core\WpImporter\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property BelongsTo $site
  * @property MorphTo $entity
  */
-class ImportLog extends Model
+class ImportLog extends BaseModel
 {
     protected $table = 'import_logs';
 

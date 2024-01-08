@@ -11,7 +11,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Carbon\Carbon;
@@ -42,7 +42,7 @@ use Illuminate\Support\Collection;
  * @property Collection<AccountingDocument> $documents
  * @property Collection<Task> $tasks
  */
-class Payment extends Model
+class Payment extends BaseModel
 {
     protected $table = 'salesflow_payments';
 

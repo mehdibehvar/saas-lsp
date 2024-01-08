@@ -4,7 +4,7 @@ namespace App\Core\User\Entities;
 
 use Product;
 use Illuminate\Support\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property-read  Product|null product
  * @property-read  PaymentPlan|null paymentPlan
  */
-class UserRequest extends Model
+class UserRequest extends BaseModel
 {
     use HasFactory;
 

@@ -5,7 +5,7 @@ namespace App\Modules\Accounting\Entities;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Enums\AccountSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,7 +32,7 @@ use Illuminate\Support\Carbon;
  * @property self $parent
  * @property Collection|self[] $children
  */
-class AccountingAccount extends Model
+class AccountingAccount extends BaseModel
 {
     protected $table = 'accounting_accounts';
 

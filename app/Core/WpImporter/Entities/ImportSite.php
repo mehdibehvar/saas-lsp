@@ -2,7 +2,7 @@
 
 namespace App\Core\WpImporter\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 /**
  * @property-read int $id
@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property array $payload
  * @property string $in_process
  */
-class ImportSite extends Model
+class ImportSite extends BaseModel
 {
     protected $table = 'import_sites';
 

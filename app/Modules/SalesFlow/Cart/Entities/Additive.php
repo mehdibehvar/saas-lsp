@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
@@ -16,7 +16,7 @@ use Illuminate\Support\Carbon;
  *
  * @property CartItem $cartItem
  */
-class Additive extends Model
+class Additive extends BaseModel
 {
     protected $table = 'salesflow_additives';
 

@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Badge\Entities;
 
 use App\Modules\HR\Shared\Entities\Position;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Badge extends Model
+class Badge extends BaseModel
 {
     use HasFactory, HasAttachment;
 

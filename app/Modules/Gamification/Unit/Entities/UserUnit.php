@@ -7,7 +7,7 @@ use App\Modules\Gamification\Unit\Database\Factories\UserUnitFactory;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -33,7 +33,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read  User $to
  * @property-read  Event $event
  */
-class UserUnit extends Model
+class UserUnit extends BaseModel
 {
     use HasFactory;
 

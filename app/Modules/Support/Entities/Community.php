@@ -5,7 +5,7 @@ namespace App\Modules\Support\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Support\Database\Factories\CommunityFactory;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,7 +32,7 @@ use Illuminate\Support\Carbon;
  * @property HasMany|Topic[] $topics
  * @property HasMany|self[] $children
  */
-class Community extends Model
+class Community extends BaseModel
 {
     use SoftDeletes, HasFactory, HasAttachment;
 

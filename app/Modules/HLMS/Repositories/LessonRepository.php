@@ -3,7 +3,7 @@
 namespace App\Modules\HLMS\Repositories;
 
 use App\Modules\HLMS\Entities\Lesson;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class LessonRepository extends BaseRepository
 {

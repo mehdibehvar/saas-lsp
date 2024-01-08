@@ -5,7 +5,7 @@ namespace App\Modules\SalesFlow\Payment\Entities;
 use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  *
  * @property HasMany $payments
  */
-class Gateway extends Model
+class Gateway extends BaseModel
 {
     use SoftDeletes;
 

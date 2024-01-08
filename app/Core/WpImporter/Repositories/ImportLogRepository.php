@@ -3,7 +3,7 @@
 namespace App\Core\WpImporter\Repositories;
 
 use App\Core\WpImporter\Entities\ImportLog;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ImportLogRepository extends BaseRepository
 {

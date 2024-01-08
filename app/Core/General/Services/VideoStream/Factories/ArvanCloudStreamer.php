@@ -211,7 +211,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
         $config = explode('config=', $result['data']['player_url'])[1];
 
-        return '<div id="r1p_container">
+        return '<div id="r1p_container" style="width:100% !important;">
     <div id="r1p" class="arvanplayer vjs-16-9" config="' . $config . '"></div></div>';
     }
 }

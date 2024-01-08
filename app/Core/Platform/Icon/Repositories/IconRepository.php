@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Icon\Repositories;
 
 use App\Core\Platform\Icon\Entities\Icon;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class IconRepository extends BaseRepository
 {

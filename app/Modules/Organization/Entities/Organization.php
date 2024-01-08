@@ -5,7 +5,7 @@ namespace App\Modules\Organization\Entities;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -41,7 +41,7 @@ use App\Modules\Organization\Database\Factories\OrganizationFactory;
  * @property-read  MorphTo $users
  * @property-read  HasMany $resources
  */
-class Organization extends Model
+class Organization extends BaseModel
 {
     use HasFactory, HasAttachment, SoftDeletes;
 

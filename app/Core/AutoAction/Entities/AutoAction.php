@@ -5,7 +5,7 @@ namespace App\Core\AutoAction\Entities;
 use App\Core\AutoAction\Database\Factories\AutoActionFactory;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -31,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property Model $entity
  * @property Event $event
  */
-class AutoAction extends Model
+class AutoAction extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

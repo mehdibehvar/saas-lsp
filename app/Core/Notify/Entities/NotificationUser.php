@@ -24,7 +24,7 @@ use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -45,7 +45,7 @@ use Illuminate\Support\Facades\Auth;
  * @property Carbon                   $created_at
  * @property Carbon                   $updated_at
  */
-class NotificationUser extends Model
+class NotificationUser extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string note
  * @property Carbon created_at
  */
-class Note extends Model
+class Note extends BaseModel
 {
     public $table = 'lms_notes';
 

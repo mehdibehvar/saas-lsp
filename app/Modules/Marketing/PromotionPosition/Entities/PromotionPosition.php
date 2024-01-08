@@ -3,12 +3,12 @@
 namespace App\Modules\Marketing\PromotionPosition\Entities;
 
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
-class PromotionPosition extends Model
+class PromotionPosition extends BaseModel
 {
     use HasFactory;
 

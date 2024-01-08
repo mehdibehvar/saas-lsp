@@ -13,7 +13,7 @@ use App\Core\General\Utilities\Lang;
 use App\Modules\LMS\QC\Entities\Note;
 use App\Core\User\Facades\UserService;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -45,7 +45,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
  * accessors
  * @property Product product
  */
-class ProductItem extends Model
+class ProductItem extends BaseModel
 {
     use HasFactory, HasAttachment, SoftDeletes;
 

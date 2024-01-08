@@ -3,7 +3,7 @@
 namespace App\Core\User\Repositories;
 
 use App\Core\User\Entities\Resume;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ResumeRepository extends BaseRepository
 {

@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -34,7 +34,7 @@ use Illuminate\Support\Carbon;
  * @property-read Lesson $lesson
  * @property-read Section $section
  */
-class UserSection extends Model
+class UserSection extends BaseModel
 {
     use HasFactory, SoftDeletes, HasEnrollment;
 

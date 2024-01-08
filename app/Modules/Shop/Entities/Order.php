@@ -24,9 +24,9 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Shop\Enums\OrderShipmentMethod;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
-class Order extends Model
+class Order extends BaseModel
 {
     protected $table = 'shop_orders';
 

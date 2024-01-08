@@ -3,7 +3,7 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  *
  * @property Model $entity
  */
-class HasAttachment extends Model
+class HasAttachment extends BaseModel
 {
     protected $table = 'core_entity_has_attachment';
 
