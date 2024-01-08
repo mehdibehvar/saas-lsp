@@ -2,12 +2,12 @@
 
 namespace App\Core\Attribute\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class AttributeValue extends Model
+class AttributeValue extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

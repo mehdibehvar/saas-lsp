@@ -3,7 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Repositories;
 
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CartItemRepository extends BaseRepository
 {

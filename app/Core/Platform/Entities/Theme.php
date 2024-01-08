@@ -7,7 +7,7 @@ use App\Core\Platform\Enums\ThemeMode;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property User $creator
  */
-class Theme extends Model
+class Theme extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

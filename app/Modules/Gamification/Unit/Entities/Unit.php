@@ -8,7 +8,7 @@ use App\Modules\Gamification\Unit\Enums\UnitType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use App\Modules\HR\Shared\Entities\Position;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -31,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Unit extends Model
+class Unit extends BaseModel
 {
     use HasFactory, HasAttachment;
 

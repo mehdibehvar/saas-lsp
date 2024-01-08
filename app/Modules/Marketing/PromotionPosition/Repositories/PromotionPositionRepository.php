@@ -3,7 +3,7 @@
 namespace App\Modules\Marketing\PromotionPosition\Repositories;
 
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PromotionPositionRepository extends BaseRepository
 {

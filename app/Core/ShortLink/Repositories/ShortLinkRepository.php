@@ -3,7 +3,7 @@
 namespace App\Core\ShortLink\Repositories;
 
 use App\Core\ShortLink\Entities\ShortLink;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ShortLinkRepository extends BaseRepository
 {

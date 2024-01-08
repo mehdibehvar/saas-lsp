@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -32,7 +32,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection|Section[] $sections
  * @property-read Collection|UserSection[] $logs
  */
-class Lesson extends Model
+class Lesson extends BaseModel
 {
     use HasFactory, SoftDeletes, HasBookmark;
 

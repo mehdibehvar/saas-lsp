@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Repositories;
 
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class EnrollmentLogRepository extends BaseRepository
 {

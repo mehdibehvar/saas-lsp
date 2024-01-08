@@ -28,7 +28,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -61,7 +61,7 @@ use Illuminate\Support\Str;
  * @property HasMany              $carts
  * @property HasMany              $items
  */
-class Coupon extends Model
+class Coupon extends BaseModel
 {
     use HasAttachment;
     use HasFactory;

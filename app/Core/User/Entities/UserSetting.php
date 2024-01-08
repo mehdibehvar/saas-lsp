@@ -4,7 +4,7 @@ namespace App\Core\User\Entities;
 
 use App\Core\User\Enums\UsermetaType;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property-read User $user
  */
-class UserSetting extends Model
+class UserSetting extends BaseModel
 {
     protected $table = 'user_metas';
 

@@ -3,7 +3,7 @@
 namespace App\Core\Comment\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Comment\Database\Factories\CommentFactory;
 
-class Comment extends Model
+class Comment extends BaseModel
 {
     use HasFactory, SoftDeletes;
 

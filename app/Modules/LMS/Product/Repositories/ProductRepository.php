@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Repositories;
 
 use App\Modules\LMS\Product\Entities\Product;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ProductRepository extends BaseRepository
 {

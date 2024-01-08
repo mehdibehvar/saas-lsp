@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -22,7 +22,7 @@ use Illuminate\Support\Carbon;
  * relations
  * @property-read ProductItem $form
  * */
-class FormField extends Model
+class FormField extends BaseModel
 {
     protected $table = 'lms_form_fields';
 

@@ -3,7 +3,7 @@
 namespace App\Core\Bookmark\Repositories;
 
 use App\Core\Bookmark\Entities\Bookmark;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class BookmarkRepository extends BaseRepository
 {

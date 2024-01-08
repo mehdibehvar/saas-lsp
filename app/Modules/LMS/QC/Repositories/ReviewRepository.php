@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Repositories;
 
 use App\Modules\LMS\QC\Entities\Review;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ReviewRepository extends BaseRepository
 {

@@ -3,7 +3,7 @@
 namespace App\Core\Bank\Repositories;
 
 use App\Core\Bank\Entities\Bank;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class BankRepository extends BaseRepository
 {

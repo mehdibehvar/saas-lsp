@@ -3,10 +3,10 @@
 namespace App\Modules\Messenger\Conversation\Entities;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ConversationUser extends Model
+class ConversationUser extends BaseModel
 {
     use SoftDeletes,
         HasFactory;

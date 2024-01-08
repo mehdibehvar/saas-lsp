@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Assessment\Entities\Quiz;
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  *
  * accessor
  */
-class Question extends Model
+class Question extends BaseModel
 {
     protected $table = 'lms_quiz_questions';
     protected $casts = [

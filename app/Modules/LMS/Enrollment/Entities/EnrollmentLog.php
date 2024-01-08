@@ -9,7 +9,7 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read Carbon|null updated_at
  * @property-read Carbon|null created_at
  */
-class EnrollmentLog extends Model
+class EnrollmentLog extends BaseModel
 {
     public $table = 'lms_enrollment_logs';
 

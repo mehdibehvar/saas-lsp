@@ -3,7 +3,7 @@
 namespace App\Modules\Marketing\PageEditor\Repositories;
 
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PageMetaRepository extends BaseRepository
 {

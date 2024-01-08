@@ -3,7 +3,7 @@
 namespace App\Core\Term\Repositories;
 
 use App\Core\Term\Entities\Term;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class TermRepository extends BaseRepository
 {

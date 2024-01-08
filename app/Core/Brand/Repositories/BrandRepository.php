@@ -3,7 +3,7 @@
 namespace App\Core\Brand\Repositories;
 
 use App\Core\Brand\Entities\Brand;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class BrandRepository extends BaseRepository
 {

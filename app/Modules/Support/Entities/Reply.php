@@ -5,7 +5,7 @@ namespace App\Modules\Support\Entities;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Builder;
 use App\Core\Attachment\Entities\Attachment;
 use App\Modules\Support\Events\ReplyCreated;
@@ -33,7 +33,7 @@ use App\Modules\Support\Exceptions\ReplyVerificationException;
  * @property Topic $topic
  * @property-read User $replier
  */
-class Reply extends Model
+class Reply extends BaseModel
 {
     use HasAttachment, HasFactory;
 

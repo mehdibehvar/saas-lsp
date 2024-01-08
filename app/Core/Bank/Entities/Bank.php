@@ -2,11 +2,11 @@
 
 namespace App\Core\Bank\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Bank extends Model
+class Bank extends BaseModel
 {
     use HasFactory;
 

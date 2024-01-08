@@ -15,7 +15,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -77,7 +77,7 @@ use InvalidArgumentException;
  *
  * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
-class Task extends Model
+class Task extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

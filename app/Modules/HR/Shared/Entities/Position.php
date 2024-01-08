@@ -3,12 +3,12 @@
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\HR\Shared\Database\factories\PositionFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Position extends Model
+class Position extends BaseModel
 {
     use HasFactory;
 

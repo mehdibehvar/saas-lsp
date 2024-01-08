@@ -3,7 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Repositories;
 
 use App\Modules\SalesFlow\Cart\Entities\Additive;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AdditiveRepository extends BaseRepository
 {

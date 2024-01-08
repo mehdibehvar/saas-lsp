@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Badge\Repositories;
 
 use App\Modules\Gamification\Badge\Entities\UserBadge;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class UserBadgeRepository extends BaseRepository
 {

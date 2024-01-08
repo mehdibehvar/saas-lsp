@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Modules\LMS\Product\Enums\ProductType;
@@ -73,7 +73,7 @@ use function PHPUnit\Framework\isEmpty;
  * @property string interviewers
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Product extends Model
+class Product extends BaseModel
 {
     use HasFactory, HasAttachment, SoftDeletes;
 

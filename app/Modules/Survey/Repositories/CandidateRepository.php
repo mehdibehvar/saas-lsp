@@ -3,7 +3,7 @@
 namespace App\Modules\Survey\Repositories;
 
 use App\Modules\Survey\Entities\Candidate;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CandidateRepository extends BaseRepository
 {

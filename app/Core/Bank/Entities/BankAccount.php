@@ -5,11 +5,11 @@ namespace App\Core\Bank\Entities;
 use App\Core\Location\Entities\Country;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class BankAccount extends Model
+class BankAccount extends BaseModel
 {
     use HasFactory;
 

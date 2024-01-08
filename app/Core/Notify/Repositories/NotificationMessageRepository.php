@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Entities\NotificationMessage;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class NotificationMessageRepository extends BaseRepository
 {
