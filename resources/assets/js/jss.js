@@ -62,6 +62,8 @@ import './app/text-copy.js';
 
 import './app/custom-nestable.js';
 
+import './app/utilities/video-drm-text';
+
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;
