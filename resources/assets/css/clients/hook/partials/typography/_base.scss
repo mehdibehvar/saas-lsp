@@ -1,0 +1,42 @@
+@mixin typography($fs,$fw,$lh){
+    font-size: #{$fs};
+    font-weight: #{$fw};
+    line-height: #{$lh};
+}
+@mixin typography-h1{
+    @include typography(60px,900,79px)
+}
+.#{$subClass}t-h1{
+    @include typography-h1
+}
+@mixin typography-h2{
+    @include typography(44px,900,74px)
+}
+.#{$subClass}t-h2{
+    @include typography-h2
+}
+@mixin typography-text{
+    @include typography(17px,500,38px)
+}
+.#{$subClass}t-text{
+    @include typography-text;
+    color: var(--secondary-85);
+}
+@mixin typography-text-bold{
+    @include typography(17px,800,38px)
+}
+.#{$subClass}t-text-bold{
+    @include typography-text-bold
+}
+@mixin typography-title{
+    @include typography(24px,700,32px)
+}
+.#{$subClass}t-title{
+    @include typography-title
+}
+@mixin typography-title-sm{
+    @include typography(24px,700,32px)
+}
+.#{$subClass}t-title-sm{
+    @include typography-title-sm
+}

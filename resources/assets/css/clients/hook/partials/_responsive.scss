@@ -3,7 +3,10 @@
     @import "typography/xxxl";
     @import "utilities/xxxl";
     //components
-    @import "../components/test/xxxl";
+    @import "../components/button/xxxl";
+    @import "../components/card/xxxl";
+    @import "../components/form/xxxl";
+    @import "../components/shape/xxxl";
     ////plugins
 }
 @media (max-width: 1399.98px){
@@ -11,7 +14,10 @@
     @import "typography/xxl";
     @import "utilities/xxl";
     //components
-    @import "../components/test/xxl";
+    @import "../components/button/xxl";
+    @import "../components/card/xxl";
+    @import "../components/form/xxl";
+    @import "../components/shape/xxl";
     ////plugins
 }
 @media (max-width: 1199.98px){
@@ -19,7 +25,10 @@
     @import "typography/xl";
     @import "utilities/xl";
     //components
-    @import "../components/test/xl";
+    @import "../components/button/xl";
+    @import "../components/card/xl";
+    @import "../components/form/xl";
+    @import "../components/shape/xl";
     ////plugins
 }
 @media (max-width: 991.98px){
@@ -27,7 +36,10 @@
     @import "typography/lg";
     @import "utilities/lg";
     //components
-    @import "../components/test/lg";
+    @import "../components/button/lg";
+    @import "../components/card/lg";
+    @import "../components/form/lg";
+    @import "../components/shape/lg";
     ////plugins
 }
 @media (max-width: 767.98px){
@@ -35,7 +47,10 @@
     @import "typography/md";
     @import "utilities/md";
     //components
-    @import "../components/test/md";
+    @import "../components/button/md";
+    @import "../components/card/md";
+    @import "../components/form/md";
+    @import "../components/shape/md";
     ////plugins
 }
 @media (max-width: 575.98px){
@@ -43,7 +58,10 @@
     @import "typography/sm";
     @import "utilities/sm";
     //components
-    @import "../components/test/sm";
+    @import "../components/button/sm";
+    @import "../components/card/sm";
+    @import "../components/form/sm";
+    @import "../components/shape/sm";
     ////plugins
 }
 @media (max-width: 399.98px){
@@ -51,6 +69,9 @@
     @import "typography/xs";
     @import "utilities/xs";
     //components
-    @import "../components/test/xs";
+    @import "../components/button/xs";
+    @import "../components/card/xs";
+    @import "../components/form/xs";
+    @import "../components/shape/xs";
     ////plugins
 }

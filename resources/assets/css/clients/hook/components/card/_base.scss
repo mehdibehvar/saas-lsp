@@ -1,0 +1,10 @@
+.#{$subClass}card{
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 98px 113px;
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    @include shadow
+}

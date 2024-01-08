@@ -1,0 +1,33 @@
+.#{$subClass}shape{
+    &-side{
+        position: relative;
+        --move: calc(var(--radius-lg) * .8 * -1);
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+        &:before{
+            position: absolute;
+            content: '';
+            background-color: var(--primary-20);
+            border-radius: var(--radius-lg);
+        }
+        &.top-vertical{
+            &:before{
+                width: 143px;
+                height: 100%;
+                top: var(--move);
+                left: var(--move);
+            }
+        }
+        &.top-horizontal{
+            &:before{
+                width: 50%;
+                height: 143px;
+                top: var(--move);
+                right: var(--move);
+            }
+        }
+    }
+    &-image{}
+}
