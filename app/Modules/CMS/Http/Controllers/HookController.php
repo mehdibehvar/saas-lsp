@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,9 +25,11 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Excel\HookDownloadExcel;
 use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
+use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
@@ -45,32 +47,29 @@ class HookController extends Controller
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
-            ->paginate()
-        ;
+            ->paginate();
 
         $hookUrl = Setting::query()
             ->select(['value'])
             ->where('key', 'hook_url_variabled')
             ->first()
-            ->value
-        ;
+            ->value;
 
         return WebResponse::view('modules.cms.hooks.list', compact('hooks', 'hookUrl'));
     }
 
     public function addOrEdit(Request $request, Hook $hook)
     {
-        $personas   = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
-        $terms      = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
+        $personas = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
+        $terms = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
-        $tags       = $terms->where('type', TermType::Tag->value);
+        $tags = $terms->where('type', TermType::Tag->value);
 
         $transformer = (new HookAddOrEditResourceTransformer($request, $hook))
             ->setPersonas($personas)
             ->setTags($tags)
             ->setCategories($categories)
-            ->transform()
-        ;
+            ->transform();
 
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit-new', compact('transformer'));
@@ -79,18 +78,27 @@ class HookController extends Controller
         return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
     }
 
-    public function download(Request $request, Hook $hook)
+    public function download(Request $request)
     {
+        $hash = $request->get('h');
+        $decodedHash = (new HookFileHashMakerService())->decode($hash);
+        if (!$decodedHash) {
+            abort(404);
+        }
 
+        $hookDownload = HookDownload::query()->findOrFail($decodedHash[0]);
+        $hook = $hookDownload->hook;
+
+        return WebResponse::download($hook->download_short_url);
     }
 
     public function create(Request $request)
     {
         CreateHookValidator::validateOrFail($request->all());
 
-        $hookDto     = HookDTO::fromRequest($request);
+        $hookDto = HookDTO::fromRequest($request);
         $hookService = new HookService($hookDto);
-        $hook        = $hookService->save();
+        $hook = $hookService->save();
 
         return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
@@ -118,7 +126,7 @@ class HookController extends Controller
 
     public function exportLog(Request $request, Hook $hook)
     {
-        $fileExtension    = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
+        $fileExtension = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
         $allowedExtension = config('cms.allowed-hook-export-extensions');
         if (!\in_array($fileExtension, $allowedExtension, true)) {
             throw ValidationException::withMessages([

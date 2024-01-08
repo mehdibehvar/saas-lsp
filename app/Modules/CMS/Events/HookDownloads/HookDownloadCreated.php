@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,9 +27,10 @@ class HookDownloadCreated extends BaseBusinessEvent
     use HookCustomVariables;
 
     public function __construct(
-        public Hook $hook,
-        public HookDownload $hookDownload
-    ) {
+        public HookDownload $hookDownload,
+        public string       $hashFileRoute
+    )
+    {
     }
 
     public static function toPersian(): string

@@ -65,7 +65,7 @@ class Hook extends BaseModel
 
     public function getFileDownloadCountAttribute(): int
     {
-        return $this->downloads()->sum('count');
+        return (int)$this->downloads()->sum('count');
     }
 
     public function getDownloadsCountAttribute(): int
