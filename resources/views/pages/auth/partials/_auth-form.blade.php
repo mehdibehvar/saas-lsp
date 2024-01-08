@@ -1,5 +1,5 @@
 <div method="post" action="{{ route('auth.pre.login') }}" id="pre-login" data-jsc="ajax-form" data-stable="true"
-      data-after-success="wizard" data-wizard=".card-login" class="card card-auth wizard-item active">
+      data-after-success="wizard" data-wizard="{{ setting('can_user_logged_in_with_password') ? '.card-login' : '.card-verification' }}" class="card card-auth wizard-item active">
     @csrf
 
     <i class="icon si-tablet-r"></i>
@@ -14,7 +14,7 @@
                 <label>{{ auth_label() }}</label>
             </div>
         </div>
-
+               
         @if(setting('can_user_logged_in_with_password', true))
             @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitPreLoginForm'])
         @else
