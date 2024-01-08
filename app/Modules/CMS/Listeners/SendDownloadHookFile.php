@@ -45,9 +45,7 @@ class SendDownloadHookFile implements ShouldQueue
     {
         $hookDownload  = $event->hookDownload;
 
-        $shortLink = $this->createShortLink($hookDownload, $event->hashFileRoute)->short_url;
-
-        $this->sendNotification($hookDownload, $shortLink);
+        $this->sendNotification($hookDownload, $event->hashFileRoute);
     }
 
     private function sendNotification(HookDownload $hookDownload, string $fileShortLink): bool

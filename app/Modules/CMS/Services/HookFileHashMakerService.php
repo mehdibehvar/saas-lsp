@@ -9,27 +9,25 @@ use Hashids\Hashids;
 class HookFileHashMakerService
 {
     private string $salt;
-    private string $downloadFileRoute;
+    private Hashids $hashids;
 
     public function __construct()
     {
         $panelUrl = Setting::query()->where('key', 'panel_url')->first()->value;
         $this->salt = sprintf("%s%s", $panelUrl, config('cms.hash-key'));
-        $this->downloadFileRoute = route('cms.hook.download');
+        $this->hashids = new Hashids($this->salt, 4);
     }
 
     public function makeUrl(HookDownload $hookDownload): string
     {
-        $hashId = new Hashids($this->salt, 4);
-        $hash = $hashId->encode($hookDownload->id);
+        $hook = $hookDownload->hook;
+        $hash = $this->hashids->encode($hookDownload->id);
 
-        return sprintf("%s?h=%s", $this->downloadFileRoute, $hash);
+        return sprintf("%s?h=%s", $hook->download_short_url, $hash);
     }
 
-    public function decode(string $hash)
+    public function decode(string $hash): ?array
     {
-        $hashId = new Hashids($this->salt, 4);
-
-        return $hashId->decode($hash);
+        return $this->hashids->decode($hash);
     }
 }

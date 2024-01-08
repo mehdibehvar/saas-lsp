@@ -43,7 +43,7 @@ class CreateShortLinkForHookFile implements ShouldQueue
         $hook = $event->hook;
 
         $defaultDomain   = DomainUtility::getDefault();
-        $url             = Storage::url($hook->file);
+        $url             = route('cms.hook.download', $hook->id);
         $shortLinkExists = ShortLink::query()->where('url', $url)->exists();
         if ($shortLinkExists) {
             return;
@@ -58,7 +58,7 @@ class CreateShortLinkForHookFile implements ShouldQueue
         $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
 
         $hook->update([
-            'download_short_url' => $shortLink->url,
+            'download_short_url' => $shortLink->short_url,
         ]);
     }
 }

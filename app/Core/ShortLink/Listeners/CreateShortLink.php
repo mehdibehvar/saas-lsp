@@ -111,7 +111,7 @@ class CreateShortLink implements ShouldQueue
     private function addLinkToEntity($entity, $shortLink, $column): bool
     {
         return $entity->update([
-            $column => $shortLink->url,
+            $column => $shortLink->short_url,
         ]);
     }
 }

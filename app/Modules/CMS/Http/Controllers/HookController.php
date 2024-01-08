@@ -35,6 +35,7 @@ use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
@@ -78,18 +79,23 @@ class HookController extends Controller
         return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
     }
 
-    public function download(Request $request)
+    public function download(Request $request, Hook $hook)
     {
         $hash = $request->get('h');
         $decodedHash = (new HookFileHashMakerService())->decode($hash);
-        if (!$decodedHash) {
-            abort(404);
+        if (empty($decodedHash)) {
+            abort(403, 'شما به این فایل دسترسی ندارید');
+        }
+
+        if (!Storage::exists($hook->file)) {
+            abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
         $hookDownload = HookDownload::query()->findOrFail($decodedHash[0]);
-        $hook = $hookDownload->hook;
+        $hookDownload->count = ++$hookDownload->count;
+        $hookDownload->save();
 
-        return WebResponse::download($hook->download_short_url);
+        return WebResponse::download(Storage::get($hook->file));
     }
 
     public function create(Request $request)

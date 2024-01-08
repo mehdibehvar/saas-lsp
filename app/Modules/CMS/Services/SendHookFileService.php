@@ -2,10 +2,7 @@
 
 namespace App\Modules\CMS\Services;
 
-use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
-use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Criteria\WhereCriteria;
 use App\Modules\CMS\DTOs\SendHookFileDTO;
 use App\Modules\CMS\Entities\HookDownload;
@@ -57,16 +54,12 @@ class SendHookFileService
         if ($downloadedHookFile) {
             $this->updateHookDownloadReferrer($downloadedHookFile);
 
-            $hashFileRoute = $this->hookFileHashMakerService->makeUrl($downloadedHookFile);
-
-            return $this->createShortLink($downloadedHookFile, $hashFileRoute)->short_url;
+            return $this->hookFileHashMakerService->makeUrl($downloadedHookFile);
         }
 
         $hookDownload = $this->createNewHookDownloadFile();
 
-        $hashFileRoute = $this->hookFileHashMakerService->makeUrl($hookDownload);
-
-        return $this->createShortLink($hookDownload, $hashFileRoute)->short_url;
+        return $this->hookFileHashMakerService->makeUrl($hookDownload);
     }
 
 
@@ -117,17 +110,5 @@ class SendHookFileService
                 ],
             ],
         ]);
-    }
-
-    private function createShortLink(HookDownload $hookDownload, $url): ShortLink
-    {
-        $defaultDomain = DomainUtility::getDefault();
-
-        $data = (new LinkData($url))
-            ->setEntityType('cms_hook_downloads')
-            ->setEntityId($hookDownload->getKey())
-            ->setDomainId($defaultDomain?->id);
-
-        return $this->shortener->createAndSkipDuplicateSlug($data);
     }
 }
