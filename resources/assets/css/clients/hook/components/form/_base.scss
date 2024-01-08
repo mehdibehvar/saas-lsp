@@ -3,7 +3,7 @@
     border: 1px solid var(--primary-20);
     border-radius: var(--radius-sm);
 }
-.#{$subClass}input, .#{$subClass}input-group label{
+.#{$subClass}input, .#{$subClass}input-group label, .#{$subClass}input-group input{
     padding: var(--input-padding);
 }
 .#{$subClass}input,.#{$subClass}input-group input{

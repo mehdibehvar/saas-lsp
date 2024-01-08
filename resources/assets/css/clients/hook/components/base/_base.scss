@@ -1,0 +1,27 @@
+.#{$subClass}body{
+    padding: 102px 0 235px;
+}
+.#{$subClass}section-header{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .#{$subClass}t-h1{
+        margin: 28px 0 98px;
+    }
+}
+.#{$subClass}section-form{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .#{$subClass}t-h2{
+        margin: 32px 0 94px;
+    }
+    .#{$subClass}card{
+        margin-bottom: 124px;
+    }
+}
+.#{$subClass}section-footer{
+    position: relative;
+}

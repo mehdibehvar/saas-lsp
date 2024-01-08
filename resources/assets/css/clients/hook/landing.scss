@@ -5,4 +5,8 @@ $subClass: 'ls-client-hook-';
 @import "partials/responsive";
 body{
     font-family: 'Modam';
+    color: var(--secondary)
+}
+body, html{
+    overflow-x: hidden;
 }

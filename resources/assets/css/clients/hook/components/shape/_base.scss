@@ -15,7 +15,7 @@
         &.top-vertical{
             &:before{
                 width: 143px;
-                height: 100%;
+                height: calc(90% + var(--move));
                 top: var(--move);
                 left: var(--move);
             }
@@ -28,6 +28,61 @@
                 right: var(--move);
             }
         }
+        .banner{
+            border-radius: var(--radius-lg);
+        }
     }
-    &-image{}
+    &-image{
+        position: relative;
+        display: block;
+        --w: 136.5px;
+        --h: 138.5px;
+        width: var(--w);
+        height: var(--h);
+        .bg{
+            position: absolute;
+            inset: 0;
+        }
+        .icon{
+            --size: 50px;
+            width: var(--size);
+            height: var(--size);
+            position: absolute;
+            right: calc(47% - (var(--size) / 2));
+            top: calc(47% - (var(--size) / 2));
+            filter: brightness(100);
+        }
+        &.magnet-top{
+            position: absolute;
+            right: calc(50% - (var(--w) / 2));
+            top: calc(var(--h) / 2 * -1);
+        }
+        &.shadow{
+            -webkit-filter: drop-shadow(0px 0px 30px #FFF);
+            filter: drop-shadow(0px 0px 30px #FFF);
+        }
+    }
+    &-svg{
+        &-header-bg{
+            position: absolute;
+            top: -70px;
+            width: 50%;
+            z-index: -1;
+        }
+        &-footer-bg{
+            position: absolute;
+            width: 100%;
+            height: fit-content;
+            top: 57px;
+            z-index: -1;
+            &:before{
+                position: absolute;
+                content: '';
+                background: red;
+                width: 100%;
+                bottom: 0;
+                height: 200px;
+            }
+        }
+    }
 }

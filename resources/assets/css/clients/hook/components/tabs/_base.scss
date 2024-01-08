@@ -1,0 +1,47 @@
+.#{$subClass}tabs{
+    display: -webkit-flex;
+    display: flex;
+    align-items: start;
+    gap: 4px;
+    margin: 74px 0 48px;
+    > * {
+        position: relative;
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 24px 49px;
+        @include typography-title;
+        transition: all ease-in-out .1s;
+        &:before, &:after{
+            position: absolute;
+            content: '';
+            border-radius: 6px;
+            transition: all ease-in-out .15s;
+        }
+        &.active, &:hover{
+            color: var(--primary);
+            &:before{
+                top: calc(100% - 24px);
+                height: 9px;
+                background: var(--primary-30);
+                right: 0;
+                left: 0;
+            }
+            &:after{
+                top: calc(100% - 11px);
+                height: 12px;
+                background: var(--primary-20);
+                width: 70%;
+            }
+        }
+        &:hover{
+            &:before{
+                background: var(--primary-60);
+            }
+            &:after{
+                background: var(--primary-30);
+            }
+        }
+    }
+}
