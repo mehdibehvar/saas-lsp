@@ -31,7 +31,7 @@ class HookFileHashMakerService
     {
         $panelUrl      = Setting::query()->where('key', 'panel_url')->first()->value;
         $this->salt    = sprintf('%s%s', $panelUrl, config('cms.hash-key'));
-        $this->hashids = new Hashids($this->salt, 4);
+        $this->hashids = new Hashids($this->salt, config('cms.hook-hash-min-length'));
     }
 
     public function makeUrl(HookDownload $hookDownload): string

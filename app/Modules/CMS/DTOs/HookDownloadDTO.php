@@ -4,7 +4,7 @@ namespace App\Modules\CMS\DTOs;
 
 use Illuminate\Http\Request;
 
-class SendHookFileDTO
+class HookDownloadDTO
 {
     private ?string $mobile = null;
     private ?string $email = null;

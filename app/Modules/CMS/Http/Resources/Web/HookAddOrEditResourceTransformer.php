@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Http\Resources\Web;
 
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Enums\HookDownloadType;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -40,6 +41,7 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
             'tags'                => $this->tags,
             'statuses'            => HookStatus::cases(),
             'hook-landing-fields' => config('cms.hook-landing-fields'),
+            'hook-download-type'  => HookDownloadType::cases(),
         ];
     }
 

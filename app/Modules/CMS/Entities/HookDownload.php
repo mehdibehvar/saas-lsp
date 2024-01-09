@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 class HookDownload extends Model
 {
@@ -28,16 +28,7 @@ class HookDownload extends Model
 
     protected $table = 'cms_hook_downloads';
 
-    protected $fillable = [
-        'hook_id',
-        'user_id',
-        'new_user',
-        'name',
-        'email',
-        'mobile',
-        'count',
-        'referrers',
-    ];
+    protected $guarded = [];
 
     protected $casts = [
         'referrers' => 'array',
@@ -45,11 +36,16 @@ class HookDownload extends Model
 
     public function setReferrersAttribute($value): void
     {
-        $this->attributes['referrers'] = json_encode(array_merge(($this->referrers ?? []), [$value]));
+        $this->attributes['referrers'] = json_encode(array_merge($this->referrers ?? [], [$value]));
     }
 
     public function hook(): BelongsTo
     {
         return $this->belongsTo(Hook::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

@@ -17,9 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services;
 
-use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Criteria\WhereCriteria;
-use App\Modules\CMS\DTOs\SendHookFileDTO;
+use App\Modules\CMS\DTOs\HookDownloadDTO;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
 use App\Modules\CMS\Repositories\HookDownloadRepository;
@@ -27,18 +26,11 @@ use Illuminate\Support\Carbon;
 
 class SendHookFileService
 {
-    private readonly HookDownloadRepository $hookDownloadRepo;
-
-    private readonly LinkShortener $shortener;
-
-    private HookFileHashMakerService $hashMaker;
-
     public function __construct(
-        private SendHookFileDTO $sendHookFileDTO,
+        private HookDownloadDTO $sendHookFileDTO,
+        private HookDownloadRepository $hookDownloadRepo,
+        private HookFileHashMakerService $hashMaker
     ) {
-        $this->hookDownloadRepo = resolve(HookDownloadRepository::class);
-        $this->shortener        = resolve(LinkShortener::class);
-        $this->hashMaker        = new HookFileHashMakerService();
     }
 
     public function sendFileLink(): bool

@@ -25,9 +25,12 @@ use League\Fractal\Resource\Collection;
 
 class HookTransformer extends BaseTransformer
 {
+    protected array $defaultIncludes = [
+        'attachments',
+    ];
+
     protected array $availableIncludes = [
         'terms',
-        'attachments',
     ];
 
     protected array $hiddenFieldsInTransformMany = [

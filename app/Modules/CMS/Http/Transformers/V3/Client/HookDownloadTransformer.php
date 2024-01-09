@@ -22,6 +22,8 @@ use App\Transformers\BaseTransformer;
 class HookDownloadTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
+        'hook',
+        'user',
     ];
 
     /* You can un-comment fields that want never present:

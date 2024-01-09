@@ -41,5 +41,6 @@ return [
         'xlsx',
     ],
     'default-hook-export-extensions' => 'xlsx',
-    'hash-key' => 'hook-a'
+    'hash-key'                       => env('CMS_HOOK_HASH_KEY', 'hook-a'),
+    'hook-hash-min-length'           => 4,
 ];

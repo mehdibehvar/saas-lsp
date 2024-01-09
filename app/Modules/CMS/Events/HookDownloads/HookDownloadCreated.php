@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Modules\CMS\Events\HookDownloads;
 
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Events\Hooks\HookCustomVariables;
 
@@ -28,14 +27,13 @@ class HookDownloadCreated extends BaseBusinessEvent
 
     public function __construct(
         public HookDownload $hookDownload,
-        public string       $hashFileRoute
-    )
-    {
+        public string $hashFileRoute
+    ) {
     }
 
     public static function toPersian(): string
     {
-        return 'ایجاد دانلود هوک جدید';
+        return 'دانلود فایل از قلاب';
     }
 
     public static function entityVarName(): string

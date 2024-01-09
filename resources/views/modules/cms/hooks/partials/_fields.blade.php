@@ -7,7 +7,11 @@
                 <input type="hidden" class="switch" name="" value="false">
                 <input type="checkbox" class="switch me-auto" name="{{ $name }}-field"
                        value="{{$field['default_value']}}"
-                       checked
+                       {{
+                            isset($transformer['hook']->fields['inputs'])
+                            ?  ($transformer['hook']->fields['inputs'][$name]['active']) ? 'checked' : ''
+                            : 'checked'
+                        }}
                 >
             </label>
         </div>

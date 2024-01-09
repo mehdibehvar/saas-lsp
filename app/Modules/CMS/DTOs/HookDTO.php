@@ -35,7 +35,9 @@ class HookDTO
 
     private HookStatus $status;
 
-    private string $description;
+    private ?string $description;
+
+    private ?string $shortDescription;
 
     private ?string $file;
 
@@ -60,11 +62,12 @@ class HookDTO
         $hookDto->personaIDs   = $request->get('persona_ids', []);
         $hookDto->status       = HookStatus::from($request->get('status'));
         $hookDto->description  = $request->get('description');
+        $hookDto->shortDescription  = $request->get('short_description');
         $hookDto->file         = $request->get('file');
         $hookDto->banner       = $request->get('banner');
         $hookDto->tags         = $request->get('tags', []);
         $hookDto->categories   = $request->get('categories', []);
-        $hookDto->mainCategory = (int)$request->get('main_category');
+        $hookDto->mainCategory = (int) $request->get('main_category');
 
         $requiredLogin = $request->has('login_required');
         $fullNameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
@@ -72,7 +75,8 @@ class HookDTO
         $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
 
         $hookDto->conditions = [
-            'required_login' => $requiredLogin,
+            'required_login'     => $requiredLogin,
+            'hook_download_type' => $request->get('hook_download_type'),
         ];
 
         $hookDto->inputs = [
@@ -100,6 +104,18 @@ class HookDTO
         ];
 
         return $hookDto;
+    }
+
+    public function getShortDescription(): ?string
+    {
+        return $this->shortDescription;
+    }
+
+    public function setShortDescription(string $shortDescription): self
+    {
+        $this->shortDescription = $shortDescription;
+
+        return $this;
     }
 
     public function setInputs(array $inputs): self
@@ -198,7 +214,7 @@ class HookDTO
         return $this;
     }
 
-    public function getDescription(): string
+    public function getDescription(): ?string
     {
         return $this->description;
     }

@@ -18,22 +18,20 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Services;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
+use App\Modules\CMS\Exceptions\Business\HookApplicationException;
 
 class HookService
 {
-    private array $terms = [];
-    private TermRepository $termRepository;
     public function __construct(
-        private HookDTO $hookDTO
+        private HookDTO $hookDTO,
+        private TermRepository $termRepository
     ) {
-        $this->termRepository = resolve(TermRepository::class);
     }
 
     public function save(): Hook
@@ -49,15 +47,15 @@ class HookService
     {
         $file = $this->addFileAttachment();
         if (!$file) {
-            throw new \RuntimeException('uploading file is required');
+            throw HookApplicationException::fileAttachmentIsRequired();
         }
 
         $banner = $this->addBannerAttachments();
         if (!$banner) {
-            throw new \RuntimeException('uploading banner is required');
+            throw HookApplicationException::bannerAttachmentIsRequired();
         }
 
-        $data = $this->prepareData($file, $banner);
+        $data = $this->prepareData($file->url, $banner->url);
 
         $hook = Hook::query()->create($data);
         $hook->attachments()->sync([
@@ -75,10 +73,9 @@ class HookService
     private function updateHook(): Hook
     {
         $hook   = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
-        $file   = $this->updateFileIfExists();
-        $banner = $this->updateBannerIfExists();
-
-        $data = $this->prepareData($file, $file);
+        $file   = $this->updateFile($hook);
+        $banner = $this->updateBanner($hook);
+        $data   = $this->prepareData($file, $banner);
         $hook->update($data);
 
         if ($file) {
@@ -96,24 +93,24 @@ class HookService
         return Hook::find($this->hookDTO->getHookId());
     }
 
-    private function updateFileIfExists(): ?Attachment
+    private function updateFile(Hook $hook): string
     {
-        $file = null;
+        $file = $hook->attachments()->whereJsonContains('payload->type', 'file')->first()->url;
         if ($this->hookDTO->getFile()) {
             $file = $this->addFileAttachment();
         }
 
-        return $file;
+        return $file->url;
     }
 
-    private function updateBannerIfExists(): ?Attachment
+    private function updateBanner(Hook $hook): string
     {
-        $banner = null;
+        $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first()->url;
         if ($this->hookDTO->getBanner()) {
             $banner = $this->addBannerAttachments();
         }
 
-        return $banner;
+        return $banner->url;
     }
 
     private function addFileAttachment(): ?Attachment
@@ -144,7 +141,7 @@ class HookService
         return Attachment::createOrUpdate($banner);
     }
 
-    private function prepareData(Attachment $file = null, Attachment $banner = null): array
+    private function prepareData(string $fileUri, string $bannerUri): array
     {
         return [
             'title_fa'    => $this->hookDTO->getTitleFa(),
@@ -153,8 +150,9 @@ class HookService
             'persona_ids' => $this->hookDTO->getPersonaIDs(),
             'status'      => $this->hookDTO->getStatus(),
             'description' => $this->hookDTO->getDescription(),
-            'file'        => $file?->url   ?? '',
-            'banner'      => $banner?->url ?? '',
+            'short_description' => $this->hookDTO->getShortDescription(),
+            'file'        => $fileUri,
+            'banner'      => $bannerUri,
             'fields'      => [
                 'inputs'     => $this->hookDTO->getInputs(),
                 'conditions' => $this->hookDTO->getConditions(),

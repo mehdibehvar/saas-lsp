@@ -24,8 +24,8 @@ class HookDownloadStoreRequest extends BaseRequest
     public function rules()
     {
         return [
-            'mobile'    => 'nullable|mobile',
-            'email'     => 'nullable|email',
+            'mobile'    => 'required_without:email|nullable|mobile',
+            'email'     => 'required_without:mobile|nullable|email',
             'full_name' => 'nullable|string|min:3',
             'new_user'  => 'nullable|in:true',
             'page'      => 'required|url',

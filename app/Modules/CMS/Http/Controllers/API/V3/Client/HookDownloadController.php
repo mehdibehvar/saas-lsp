@@ -18,17 +18,52 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\CMS\DTOs\HookDownloadDTO;
+use App\Modules\CMS\Enums\HookDownloadType;
 use App\Modules\CMS\Http\Requests\V3\Client\HookDownloadStoreRequest;
-use App\Modules\CMS\Http\Requests\V3\Client\HookDownloadUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookDownloadTransformer;
 use App\Modules\CMS\Repositories\HookDownloadRepository;
-use Illuminate\Http\Request;
+use App\Modules\CMS\Repositories\HookRepository;
+use App\Modules\CMS\Services\HookFileHashMakerService;
+use App\Modules\CMS\Services\SendHookFileService;
+use Illuminate\Http\JsonResponse;
 
 class HookDownloadController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(
+        private HookDownloadRepository $hookDownloadRepo,
+        private HookDownloadTransformer $downloadTransformer,
+        private HookRepository $hookRepository,
+        private HookFileHashMakerService $hashMaker
+    ) {
+        parent::__construct($this->hookDownloadRepo, $this->downloadTransformer);
+    }
+
+    public function store($hookId, HookDownloadStoreRequest $request): JsonResponse
     {
-        parent::__construct(resolve(HookDownloadRepository::class), resolve(HookDownloadTransformer::class));
+        $hook = $this->hookRepository->find($hookId);
+        $user = auth()->user();
+        if (!$user && $hook->fields['conditions']['required_login']) {
+            return $this->response->failed('ابتدا لاگین کنید');
+        }
+
+        $sendHookFileDto = HookDownloadDTO::fromRequest($request);
+        $sendHookFileDto->setHookId($hook->id);
+        if ($user) {
+            $sendHookFileDto->setUserId($user->id);
+        }
+
+        $hookDownloadType    = $hook->fields['conditions']['hook_download_type'];
+        $sendHookFileService = new SendHookFileService($sendHookFileDto, $this->hookDownloadRepo, $this->hashMaker);
+
+        $responseData = match ($hookDownloadType) {
+            HookDownloadType::Sendable->value => $sendHookFileService->sendFileLink(),
+            HookDownloadType::Showable->value => [
+                'short_link' => $sendHookFileService->getFileLink(),
+            ],
+        };
+
+        return $this->response->success((is_bool($responseData) ? [] :  $responseData));
     }
 
     /* // in base controller we have index method
@@ -55,15 +90,6 @@ class HookDownloadController extends BaseClientAPIController
     {
        // You can get response and work on it by un-comment:
        // $response = parent::show($id, $request);
-    }
-    */
-
-    /* // in base controller we have store method
-       // If you want to overwrite store method un-comment it:
-    public function store(FormRequest $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::store(resolve(HookDownloadStoreRequest::class));
     }
     */
 

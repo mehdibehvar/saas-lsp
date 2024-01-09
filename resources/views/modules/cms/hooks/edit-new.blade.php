@@ -53,6 +53,11 @@
                                       placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
                         </div>
                         <div class="col-12">
+                            <label class="my-3 fw-700"> توضیحات کوتاه </label>
+                            <textarea class="mini-editor" name="short_description"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
+                        </div>
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -197,6 +202,17 @@
                         نیاز به لاگین برای دانلود
                         <input type="hidden" class="switch me-2" name="login_required">
                         <input type="checkbox" class="switch me-2" name="login_required">
+                    </label>
+                </section>
+                <section class="simple p-0">
+                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                        نوع دریافت فایل قلاب
+                        @foreach($transformer['hook-download-type'] as $type)
+                            <input type="radio" class=" me-2" name="hook_download_type"
+                                   {{ $transformer['hook']->fields['conditions']['hook_download_type'] == $type->value ? 'checked' : '' }}
+                                   value="{{ $type->value }}">
+                            {{ $type->toPersian() }}
+                        @endforeach
                     </label>
                 </section>
                 <section class="collapse">

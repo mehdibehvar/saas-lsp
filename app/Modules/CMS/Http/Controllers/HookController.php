@@ -20,9 +20,9 @@ namespace App\Modules\CMS\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Platform\Entities\Setting;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
+use App\Core\Term\Repositories\TermRepository;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
@@ -43,14 +43,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HookController extends Controller
 {
+    public function __construct(private TermRepository $termRepository)
+    {
+    }
+
     public function list(Request $request)
     {
         $hooks = (new HookFilter())
-            ->with(['shortLinks', 'downloads'])
+            ->with(['shortLinks'])
+            ->withCount(['downloads'])
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
             ->paginate();
+
+        foreach ($hooks->items() as $hook){
+            $hook->file_downloads_sum = $hook->downloads()->sum('count');
+        }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
 
@@ -101,7 +110,7 @@ class HookController extends Controller
         CreateHookValidator::validateOrFail($request->all());
 
         $hookDto = HookDTO::fromRequest($request);
-        $hookService = new HookService($hookDto);
+        $hookService = new HookService($hookDto, $this->termRepository);
         $hook = $hookService->save();
 
         return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [

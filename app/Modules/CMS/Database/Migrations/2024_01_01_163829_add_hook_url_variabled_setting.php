@@ -32,6 +32,7 @@ return new class() extends Migration {
         ], [
             'module'  => 'cms',
             'type'    => SettingType::Text,
+            'hidden' => 1,
             'payload' => [
                 'is_ltr' => 1,
             ],

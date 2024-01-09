@@ -23,8 +23,8 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        $hook              = $this->resource->toArray();
-        $hook->short_links = null;
+        $hook                = $this->resource->toArray();
+        $hook['short_links'] = null;
 
         $data = [
             'status' => [
@@ -46,8 +46,8 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                     'url'       => $this->resource->shortLinks->last()?->url,
                 ],
             ],
-            'file_download_count' => to_persian($this->resource->file_download_count),
-            'download_logs_count' => to_persian($this->resource->download_logs_count),
+            'file_download_count' => to_persian((string) $this->resource->file_downloads_sum),
+            'download_logs_count' => to_persian((string) $this->resource->download_counts),
         ];
 
         return array_merge($hook, $data);
