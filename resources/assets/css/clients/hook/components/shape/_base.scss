@@ -69,19 +69,22 @@
             width: 50%;
             z-index: -1;
         }
-        &-footer-bg{
+        &-pattern{
             position: absolute;
-            width: 100%;
-            height: fit-content;
-            top: 57px;
-            z-index: -1;
-            &:before{
-                position: absolute;
-                content: '';
-                background: red;
+            svg{
                 width: 100%;
-                bottom: 0;
-                height: 200px;
+            }
+            &.header{
+                width: 50%;
+                right: 14%;
+                z-index: -1;
+                margin-top: -100px;
+            }
+            &.description{
+                width: 40%;
+                left: 6%;
+                top: -420px;
+                z-index: -1;
             }
         }
     }

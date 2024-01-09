@@ -29,13 +29,13 @@
     @include typography-text-bold
 }
 @mixin typography-title{
-    @include typography(24px,700,32px)
+    @include typography(24px,700,40px)
 }
 .#{$subClass}t-title{
     @include typography-title
 }
 @mixin typography-title-sm{
-    @include typography(24px,700,32px)
+    @include typography(20px,700,40px)
 }
 .#{$subClass}t-title-sm{
     @include typography-title-sm
