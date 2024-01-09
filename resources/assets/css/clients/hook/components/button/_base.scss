@@ -30,9 +30,12 @@
         border-color: var(--primary-60);
         --spinner-color: var(--primary);
     }
-
-    &.icon, i, .icon {
-        font-size: 20px;
+    &:not(:focus, :active, .active){
+        svg{
+            filter: brightness(100);
+        }
+    }
+    svg {
         width: 20px;
         height: 20px;
     }
