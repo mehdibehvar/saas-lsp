@@ -1,6 +1,11 @@
-<div method="post" action="{{ route('auth.pre.login') }}" id="pre-login" data-jsc="ajax-form" data-stable="true"
-      data-after-success="wizard" data-wizard="{{ setting('can_user_logged_in_with_password') ? '.card-login' : '.card-verification' }}" class="card card-auth wizard-item active">
+<form method="post" action="{{ setting('can_user_logged_in_with_password') ? route('auth.pre.login') : route('verification.send.code') }} " 
+       id="pre-login" data-jsc="ajax-form" data-stable="true"
+       data-after-success="wizard" data-wizard="{{ setting('can_user_logged_in_with_password') ? '.card-login' : '.card-verification' }}"
+       class="card card-auth wizard-item active {{ !setting('can_user_logged_in_with_password') ? 'loading-after-submit' : '' }}">
     @csrf
+    @if(!setting('can_user_logged_in_with_password'))
+    <input type="hidden" name="input" id="login-user-input">
+    @endif
 
     <i class="icon si-tablet-r"></i>
     <h3 class="title">اگر حساب کاربری دارید، وارد شوید:</h3>
@@ -28,4 +33,4 @@
         @endif
 
     </div>
-</div>
+</form>

@@ -41,6 +41,17 @@ class SevenGuysEmployeeSeeder extends Seeder
             'position_id' => $managerPosition->id,
         ]);
 
+        $mehdiBehvar = $users->where('mobile', '=', '09927163352')->first();
+        Employee::query()->firstOrCreate(['user_id' => $mehdiBehvar->id], [
+            'full_name' => $mehdiBehvar->real_name,
+            'user_id' => $mehdiBehvar->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $managerPosition->id,
+        ]);
+
+
         $mohammadGazori = $users->where('mobile', '=', '09125029564')->first();
         Employee::query()->firstOrCreate(['user_id' => $mohammadGazori->id], [
             'full_name' => $mohammadGazori->real_name,
