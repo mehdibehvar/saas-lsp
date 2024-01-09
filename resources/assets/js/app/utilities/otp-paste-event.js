@@ -9,6 +9,7 @@ $(function () {
             for (var i = 0; i < otpDigits.length; i++) {
                 otpInputs[i].value = otpDigits[i];
             }
+            otpInputs[otpDigits.length-1].focus()
             event.preventDefault(); 
         }
 
