@@ -77,7 +77,7 @@ class CouponController
             ->setLimitPerUser((int)$validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
-            ->setOwnerId($validator->get('owner_id'))
+            ->setOwnerId((int)$validator->get('owner_id'))
         ;
 
         $coupon->prepareCoupon($data)->save();
