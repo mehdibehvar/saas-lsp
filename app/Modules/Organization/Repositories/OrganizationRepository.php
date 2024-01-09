@@ -3,7 +3,7 @@
 namespace App\Modules\Organization\Repositories;
 
 use App\Modules\Organization\Entities\Organization;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class OrganizationRepository extends BaseRepository
 {

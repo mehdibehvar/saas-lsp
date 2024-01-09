@@ -4,7 +4,7 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Enums\AccountRelatedEntity;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -31,7 +31,7 @@ use Illuminate\Support\Carbon;
  * @property-read AccountingDocument $document
  * @property-read AccountingAccount $account
  */
-class AccountingRecord extends Model
+class AccountingRecord extends BaseModel
 {
     use SoftDeletes;
 

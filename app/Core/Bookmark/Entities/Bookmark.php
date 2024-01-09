@@ -3,7 +3,7 @@
 namespace App\Core\Bookmark\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +26,7 @@ use App\Core\Bookmark\Database\Factories\BookmarkFactory;
  * @property User $user
  * @property Model $entity
  */
-class Bookmark extends Model
+class Bookmark extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

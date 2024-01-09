@@ -3,7 +3,7 @@
 namespace App\Modules\Accounting\Repositories;
 
 use App\Modules\Accounting\Entities\AccountingAccount;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AccountingAccountRepository extends BaseRepository
 {

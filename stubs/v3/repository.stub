@@ -3,7 +3,7 @@
 namespace $BASE_MODULE_NAMESPACE$\Repositories;
 
 use $BASE_MODULE_NAMESPACE$\Entities\$MODEL_NAME$;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class $MODEL_NAME$Repository extends BaseRepository
 {

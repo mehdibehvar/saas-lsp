@@ -24,7 +24,7 @@ use App\Core\Notify\Traits\HasNotificationMessage;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -51,7 +51,7 @@ use Illuminate\Support\Carbon;
  * @property Collection<Task>             $tasks
  * @property Collection<WorkflowVariable> $variables
  */
-class WorkflowState extends Model
+class WorkflowState extends BaseModel
 {
     use HasAutoAction;
     use HasFactory;

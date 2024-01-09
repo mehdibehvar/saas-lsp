@@ -3,7 +3,7 @@
 namespace App\Modules\HR\Shared\Repositories;
 
 use App\Modules\HR\Shared\Entities\Position;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PositionRepository extends BaseRepository
 {

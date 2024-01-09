@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Enums\NotificationTemplateType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string                   $identifier
  * @property array                    $vars
  */
-class NotificationTemplate extends Model
+class NotificationTemplate extends BaseModel
 {
     use SoftDeletes;
 

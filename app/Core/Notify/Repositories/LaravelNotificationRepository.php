@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Entities\LaravelNotification;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class LaravelNotificationRepository extends BaseRepository
 {

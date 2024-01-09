@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Repositories;
 
 use App\Modules\Shop\Entities\Variant;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class VariantRepository extends BaseRepository
 {

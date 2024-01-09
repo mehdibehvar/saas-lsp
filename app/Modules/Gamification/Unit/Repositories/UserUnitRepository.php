@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Unit\Repositories;
 
 use App\Modules\Gamification\Unit\Entities\UserUnit;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class UserUnitRepository extends BaseRepository
 {

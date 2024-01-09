@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Assessment\Entities\Certification;
 
 use Carbon\Carbon;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -24,7 +24,7 @@ use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
  * @property-read Carbon $finished_at
  *
  * */
-class Assessment extends Model
+class Assessment extends BaseModel
 {
     public $table = 'lms_assessments';
 

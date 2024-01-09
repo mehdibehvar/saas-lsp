@@ -13,7 +13,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -47,7 +47,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<Task> $tasks
  * @property-read Collection<FailureReason> $failureReasons
  */
-class Workflow extends Model
+class Workflow extends BaseModel
 {
     use HasFactory, SoftDeletes, HasAttachment;
 

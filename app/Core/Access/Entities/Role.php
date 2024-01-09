@@ -3,7 +3,7 @@
 namespace App\Core\Access\Entities;
 
 use App\Core\Access\Enums\RoleLevel;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Access\Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
@@ -17,7 +17,7 @@ use Illuminate\Support\Carbon;
  * @property-read Carbon created_at
  * @property-read Carbon updated_at
  * */
-class Role extends Model
+class Role extends BaseModel
 {
     //SoftDeletes
     use HasFactory;

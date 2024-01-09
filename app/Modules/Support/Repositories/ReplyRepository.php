@@ -3,7 +3,7 @@
 namespace App\Modules\Support\Repositories;
 
 use App\Modules\Support\Entities\Reply;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class ReplyRepository extends BaseRepository
 {

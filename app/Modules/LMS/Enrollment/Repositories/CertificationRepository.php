@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Repositories;
 
 use App\Modules\LMS\Enrollment\Entities\Certification;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CertificationRepository extends BaseRepository
 {

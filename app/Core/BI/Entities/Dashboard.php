@@ -8,7 +8,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  *
  * @property-read Collection|Widget[] $widgets
 */
-class Dashboard extends Model
+class Dashboard extends BaseModel
 {
     use HasFactory;
 

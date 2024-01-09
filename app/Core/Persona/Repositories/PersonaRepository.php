@@ -3,7 +3,7 @@
 namespace App\Core\Persona\Repositories;
 
 use App\Core\Persona\Entities\Persona;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class PersonaRepository extends BaseRepository
 {

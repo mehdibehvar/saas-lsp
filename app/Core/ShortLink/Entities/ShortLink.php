@@ -4,7 +4,7 @@ namespace App\Core\ShortLink\Entities;
 
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -29,7 +29,7 @@ use Illuminate\Support\Carbon;
  * @property-read User $creator
  * @property-read Model $entity
  */
-class ShortLink extends Model
+class ShortLink extends BaseModel
 {
     use SoftDeletes;
 

@@ -5,14 +5,14 @@ namespace App\Core\Attribute\Entities;
 use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Attribute\Enums\AttributeType;
 use App\Core\Term\Entities\Term;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Attribute extends Model
+class Attribute extends BaseModel
 {
     use SoftDeletes, HasFactory;
 

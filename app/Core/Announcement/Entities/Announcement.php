@@ -3,7 +3,7 @@
 namespace App\Core\Announcement\Entities;
 
 use App\Core\Platform\Event\Traits\HasEvent;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  *
  * @property null|Model $entity
  */
-class Announcement extends Model
+class Announcement extends BaseModel
 {
     use HasEvent;
 

@@ -13,7 +13,7 @@ use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -28,7 +28,7 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Post extends Model implements ReactableInterface
+class Post extends BaseModel implements ReactableInterface
 {
     use HasFactory, SoftDeletes, HasAttachment, Reactable;
 

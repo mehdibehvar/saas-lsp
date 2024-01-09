@@ -3,7 +3,7 @@
 namespace App\Core\Platform\EntitiesMap\Entities\Repositories;
 
 use App\Core\Platform\EntitiesMap\Entities\Entities\EntitiesMap;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class EntitiesMapRepository extends BaseRepository
 {

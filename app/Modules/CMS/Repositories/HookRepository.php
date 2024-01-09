@@ -3,7 +3,7 @@
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\Hook;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class HookRepository extends BaseRepository
 {

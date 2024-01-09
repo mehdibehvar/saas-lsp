@@ -3,7 +3,7 @@
 namespace App\Core\Attachment\Repositories;
 
 use App\Core\Attachment\Entities\Attachment;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class AttachmentRepository extends BaseRepository
 {

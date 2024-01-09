@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Quickbar\Repositories;
 
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class QuickbarLinkRepository extends BaseRepository
 {

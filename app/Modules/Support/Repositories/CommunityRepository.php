@@ -3,7 +3,7 @@
 namespace App\Modules\Support\Repositories;
 
 use App\Modules\Support\Entities\Community;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CommunityRepository extends BaseRepository
 {

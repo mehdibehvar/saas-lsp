@@ -7,12 +7,12 @@ use App\Core\General\Utilities\DatesInFa;
 use App\Core\Term\Entities\Term;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
-class Hook extends Model
+class Hook extends BaseModel
 {
     use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
 

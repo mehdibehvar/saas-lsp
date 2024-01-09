@@ -22,9 +22,9 @@ use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Shop\Enums\ProductStatus;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
-class Product extends Model
+class Product extends BaseModel
 {
     protected $table = 'shop_products';
 

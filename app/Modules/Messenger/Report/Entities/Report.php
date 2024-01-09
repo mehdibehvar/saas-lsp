@@ -2,11 +2,11 @@
 
 namespace App\Modules\Messenger\Report\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class Report extends Model
+class Report extends BaseModel
 {
     /**
      * The table associated with the model.

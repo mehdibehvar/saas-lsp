@@ -2,12 +2,12 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class CareerPathItem extends Model
+class CareerPathItem extends BaseModel
 {
     use SoftDeletes;
 

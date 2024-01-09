@@ -3,7 +3,7 @@
 namespace App\Core\Platform\Entities;
 
 use App\Core\Platform\Enums\SettingType;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Cache;
  * @property Carbon $created_at
  * @property Carbon $deleted_at
  */
-class Setting extends Model
+class Setting extends BaseModel
 {
     protected $table = 'core_settings';
 

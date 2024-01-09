@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Assessment\Entities\Certification;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Entities\ProductItemGift;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -42,7 +42,7 @@ use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Stat
  * Relations
  * @property-read Assessment $assessment
  * */
-class AssessmentStep extends Model
+class AssessmentStep extends BaseModel
 {
     public $table = 'lms_assessment_steps';
 

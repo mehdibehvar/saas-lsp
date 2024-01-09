@@ -3,7 +3,7 @@
 namespace App\Core\User\Repositories;
 
 use App\Core\User\Entities\UserRequest;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class UserRequestRepository extends BaseRepository
 {

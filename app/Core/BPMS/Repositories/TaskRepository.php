@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\Repositories;
 
 use App\Core\BPMS\Entities\Task;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class TaskRepository extends BaseRepository
 {

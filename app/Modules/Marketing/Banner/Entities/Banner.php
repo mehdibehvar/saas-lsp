@@ -4,7 +4,7 @@ namespace App\Modules\Marketing\Banner\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
 
@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Storage;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  */
-class Banner extends Model
+class Banner extends BaseModel
 {
     use HasFactory, HasAttachment;
 

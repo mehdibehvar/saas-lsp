@@ -3,7 +3,7 @@
 namespace App\Core\Location\Repositories;
 
 use App\Core\Location\Entities\City;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class CityRepository extends BaseRepository
 {

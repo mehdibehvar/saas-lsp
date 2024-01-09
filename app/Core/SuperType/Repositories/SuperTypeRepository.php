@@ -3,7 +3,7 @@
 namespace App\Core\SuperType\Repositories;
 
 use App\Core\SuperType\Entities\SuperType;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class SuperTypeRepository extends BaseRepository
 {

@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Badge\Entities;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Badge\Database\Factories\UserBadgeFactory;
@@ -20,7 +20,7 @@ use Illuminate\Support\Carbon;
  * @property-read  Badge $badge
  * @property-read  User $user
  */
-class UserBadge extends Model
+class UserBadge extends BaseModel
 {
     use HasFactory;
 

@@ -2,7 +2,7 @@
 
 namespace App\Core\Access\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property-read \Illuminate\Support\Carbon created_at
  * @property-read \Illuminate\Support\Carbon updated_at
  * */
-class Permission extends Model
+class Permission extends BaseModel
 {
 //SoftDeletes
     use HasFactory;

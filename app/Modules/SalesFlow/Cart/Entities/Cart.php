@@ -13,7 +13,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -37,7 +37,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection|CartItem[] $items
  * @property-read HasMany $payments
  */
-class Cart extends Model
+class Cart extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;

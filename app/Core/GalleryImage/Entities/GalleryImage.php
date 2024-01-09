@@ -3,12 +3,12 @@
 namespace App\Core\GalleryImage\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class GalleryImage extends Model
+class GalleryImage extends BaseModel
 {
     use HasFactory;
 

@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Repositories;
 
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class GiftUnlockConditionRepository extends BaseRepository
 {
