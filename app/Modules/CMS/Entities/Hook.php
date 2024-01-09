@@ -96,11 +96,6 @@ class Hook extends BaseModel
         return $this->hasMany(HookDownload::class, 'hook_id', 'id');
     }
 
-    public function terms(): MorphToMany
-    {
-        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
-    }
-
     protected static function newFactory()
     {
         return HooksFactory::new();

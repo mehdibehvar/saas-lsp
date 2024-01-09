@@ -31,6 +31,11 @@ class HookTransformer extends BaseTransformer
 
     protected array $availableIncludes = [
         'terms',
+        'categories',
+        'tags',
+        'mainCategories',
+        'mainCategory',
+        'shortLinks',
     ];
 
     protected array $hiddenFieldsInTransformMany = [];

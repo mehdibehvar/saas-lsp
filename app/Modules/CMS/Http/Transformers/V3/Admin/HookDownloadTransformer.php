@@ -21,6 +21,11 @@ use App\Transformers\BaseTransformer;
 
 class HookDownloadTransformer extends BaseTransformer
 {
+    protected array $defaultIncludes = [
+        'hook',
+        'user',
+    ];
+
     protected array $availableIncludes = [
         'hook',
         'user',

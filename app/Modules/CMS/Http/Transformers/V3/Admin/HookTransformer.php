@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,50 +25,28 @@ use League\Fractal\Resource\Collection;
 
 class HookTransformer extends BaseTransformer
 {
-    protected array $defaultIncludes = [
-        'attachments',
-    ];
+//    protected array $defaultIncludes = [
+//        'attachments',
+//    ];
 
     protected array $availableIncludes = [
         'terms',
+        'categories',
+        'tags',
+        'mainCategories',
+        'mainCategory',
+        'shortLinks',
     ];
 
-    protected array $hiddenFieldsInTransformMany = [
-        //        'id',
-        //        'slug',
-        //        'title_fa',
-        //        'title_en',
-        //        'description',
+    protected array $hiddenFieldsInTransformMany = [];
+
+    protected array $hiddenFieldsInTransformOne = [];
+
+    protected array $blackListFields = [
         'file',
         'banner',
-        //        'persona_ids',
-        //        'status',
     ];
 
-    protected array $hiddenFieldsInTransformOne = [
-        //        'id',
-        //        'slug',
-        //        'title_fa',
-        //        'title_en',
-        //        'description',
-        'file',
-        'banner',
-        //        'persona_ids',
-        //        'status',
-    ];
-
-    /** You can un-comment fields that want never present:
-     * protected array $blackListFields = [
-     * 'id',
-     * 'slug',
-     * 'title_fa',
-     * 'title_en',
-     * 'description',
-     * 'file',
-     * 'banner',
-     * 'persona_ids',
-     * 'status',
-     * ];*/
     public function includeTerms(Hook $hook): Collection
     {
         $terms = $hook->terms;
