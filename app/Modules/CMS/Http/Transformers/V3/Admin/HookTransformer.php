@@ -33,7 +33,6 @@ class HookTransformer extends BaseTransformer
         'terms',
         'categories',
         'tags',
-        'mainCategories',
         'mainCategory',
         'shortLinks',
     ];
