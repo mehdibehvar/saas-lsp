@@ -56,7 +56,7 @@ class ProductController extends Controller
 
     public function add(Request $request)
     {
-        $categoryId        = $request->get('category_id');
+        $categoryId        = (int) $request->get('category_id');
         $category          = Term::findOrFail($categoryId);
         $effectiveAttr     = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
         $noneEffectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
