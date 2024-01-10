@@ -1,75 +1,20 @@
-import { select2Ajax } from '../configs/select2-config';
+import {select2Products, select2Standard, select2Template} from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 
 function updateRelatedTo(_this) {
     let value = _this.val(),
-        values = value.split('-');
+        values = value.split(',');
     _this.parent().find('input[name=entity_type]').val(values[0]);
     _this.parent().find('input[name=entity_id]').val(values[1]);
 }
 
 function initializeSelect2() {
-    select2Ajax('.applicable-products', function (data) {
-        let results = data.data.data.map(item => {
-            return {
-                id: item.table + ',' + item.id,
-                text: item.table_fa + ' > ' + item.title,
-            };
-        });
-        return {
-            results: results,
-        };
-    });
+    select2Products();
 
-    select2Ajax('select.user', function (data) {
-        let results = data.data.data.map(item => {
-            return {
-                id: item.id,
-                text: item.display_name,
-            };
-        });
+    select2Template();
 
-        return {
-            results: results,
-        };
-    });
-
-    select2Ajax('select.owner', function (data) {
-        let results = data.data.data.map(item => {
-            return {
-                id: item.id,
-                text: item.display_name,
-            };
-        });
-        return {
-            results: results,
-        };
-    });
-
-    select2Ajax('select.related_to', function (data) {
-        let results = data.data.data.map(item => {
-            return {
-                id: item.table + '-' + item.id,
-                text: item.table_fa + ' > ' + item.title,
-            };
-        });
-        return {
-            results: results,
-        };
-    });
-
-    select2Ajax('.users-refer', function (data) {
-        let results = data.data.data.map(item => {
-            return {
-                id: item.id,
-                text: item.display_name,
-            };
-        });
-        return {
-            results: results,
-        };
-    });
+    select2Standard();
 
     $(document).on('change', '.related_to', function () {
         let _this = $(this);

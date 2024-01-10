@@ -76,7 +76,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label>افراد مجاز</label>
-                <select name="allowed_owners[]" multiple class="select2 allowed_owners">
+                <select name="allowed_owners[]" multiple class="select2-standard"
+                        data-ajax_url="{{ route('hr.position.getForSelect') }}">
                     @if(isset($state) && $state->allowed_owners && count($state->allowed_owners) > 0)
                         @foreach($state->getAllowedOwners($positions) as $position)
                             <option value="{{ $position->name_en }}"

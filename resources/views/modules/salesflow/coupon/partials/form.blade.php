@@ -19,7 +19,7 @@
             <div class="input-group">
                 <label for="type">نوع</label>
                 <select name="type" id="type" class="select2">
-                    @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
+                    @foreach($types as $type)
                         <option {{ (!$coupon && $type->isDefault()) || $coupon?->type == $type ? 'selected' : '' }}
                                 value="{{ $type->value }}">{{ $type->toPersian() }}</option>
                     @endforeach
@@ -41,19 +41,23 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_users">فقط برای کاربران خاص</label>
-                <select name="applicable_users[]" multiple id="applicable_users" class="select2"></select>
+                <select name="applicable_users[]" multiple id="applicable_users"
+                        class="select2-template" data-template="users"
+                        data-ajax_url="{{ route('api.users.list') }}"></select>
             </div>
         </div>
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای این محصولات</label>
-                <select name="applicable_entities[]" multiple id="applicable_products" class="select2"></select>
+                <select name="applicable_entities[]" multiple id="applicable_products"
+                        data-ajax_url="{{ route('getAvailableForPurchase') }}" class="select2-products"></select>
             </div>
         </div>
         <div class="col-12">
             <div class="input-group">
                 <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
-                <select name="must_have_entities[]" multiple id="must_have_products" class="select2"></select>
+                <select name="must_have_entities[]" multiple id="must_have_products"
+                        data-ajax_url="{{ route('getAvailableForPurchase') }}" class="select2-products"></select>
             </div>
         </div>
     @endif

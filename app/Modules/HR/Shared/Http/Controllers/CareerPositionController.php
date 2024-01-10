@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\HR\Shared\Http\Controllers;
 
 use App\Core\Access\Entities\Role;
@@ -25,8 +40,8 @@ class CareerPositionController extends Controller
     public function addOrEdit(Request $request, Position $position)
     {
         $positions = Position::all();
-        $teams = Team::all();
-        $roles = Role::all();
+        $teams     = Team::all();
+        $roles     = Role::all();
 
         return WebResponse::view('modules.hr.position.form-add', compact('positions', 'teams', 'position', 'roles'));
     }
@@ -37,21 +52,21 @@ class CareerPositionController extends Controller
 
         try {
             $data = [
-                'name_fa' => $addCareerPositionValidator->get('name_fa'),
-                'name_en' => $addCareerPositionValidator->get('name_en'),
+                'name_fa'  => $addCareerPositionValidator->get('name_fa'),
+                'name_en'  => $addCareerPositionValidator->get('name_en'),
                 'team_ids' => $addCareerPositionValidator->get('team_ids'),
-                'meta' => [
-                    'icon' => $addCareerPositionValidator->get('icon')[0],
-                    'color' => $addCareerPositionValidator->get('color')[0],
+                'meta'     => [
+                    'icon'       => $addCareerPositionValidator->get('icon')[0],
+                    'color'      => $addCareerPositionValidator->get('color')[0],
                     'min_salary' => $addCareerPositionValidator->get('min_salary'),
                     'max_salary' => $addCareerPositionValidator->get('min_salary'),
                     'work_hours' => $addCareerPositionValidator->get('work_hours'),
                 ],
-                'is_hiring' => $addCareerPositionValidator->get('is_hiring') == 'on',
-                'roles' => $addCareerPositionValidator->get('roles'),
+                'is_hiring' => 'on' === $addCareerPositionValidator->get('is_hiring'),
+                'roles'     => $addCareerPositionValidator->get('roles'),
             ];
 
-            if (!is_null($addCareerPositionValidator->get('parent_id'))) {
+            if (null !== $addCareerPositionValidator->get('parent_id')) {
                 $data['parent'] = $addCareerPositionValidator->get('parent_id')[0];
             }
 
@@ -67,7 +82,6 @@ class CareerPositionController extends Controller
             $position = Position::create($data);
 
             User::updateUserRolesWhoHasThePosition($position, $addCareerPositionValidator->get('roles'));
-
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -78,14 +92,18 @@ class CareerPositionController extends Controller
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
-        $column = $request->get('column', 'name_en');
+        $key       = $request->get('key', 'name_en');
+        $value     = $request->get('value', 'name_fa');
 
         $data = Position::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('name_en', 'LIKE', "%$searchKey%")
-                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+            ->select(["{$key} as key", "{$value} as value"])
+            ->when($searchKey, static function (Builder $query) use ($searchKey): void {
+                $query->where('name_en', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('name_fa', 'LIKE', "%{$searchKey}%")
+                ;
             })
-            ->get([$column, 'name_fa']);
+            ->paginate(config('pagination.default_per_page'))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }

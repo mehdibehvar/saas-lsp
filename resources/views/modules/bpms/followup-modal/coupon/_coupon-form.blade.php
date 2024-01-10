@@ -44,8 +44,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[]" multiple class="applicable-products"
-                        data-ajax_select="{{ route('getAvailableForPurchase') }}">
+                <select name="applicable_entities[]" multiple class="select2-products"
+                        data-ajax_url="{{ route('getAvailableForPurchase') }}">
                     @if($task->entity)
                         <option selected
                                 value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->getEntityTitle() }}</option>

@@ -24,7 +24,3 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
-
-@push('scripts')
-    @relativeInclude('partials._workflow-scripts')
-@endpush

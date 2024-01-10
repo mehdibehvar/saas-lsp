@@ -41,18 +41,13 @@ export default defineConfig({
                 'resources/assets/js/auth.js',
                 'resources/assets/js/pages/lms-product-screen.js',
                 'resources/assets/js/pages/video-player-handler.js',
-                'resources/assets/js/pages/select2/users-select2.js',
                 'resources/assets/js/pages/workflow-tasks.js',
                 ///pages
                 'resources/assets/js/pages/accounting-script.js',
-                'resources/assets/js/pages/bank-account-form.js',
-                'resources/assets/js/pages/location-address-form.js',
                 'resources/assets/js/pages/notif-global-form.js',
                 'resources/assets/js/pages/platform-icon.js',
                 'resources/assets/js/pages/quiz-form.js',
                 'resources/assets/js/pages/notification-instant-form.js',
-                'resources/assets/js/pages/dashboard-manager.js',
-                'resources/assets/js/pages/gamification-unit.js',
                 //charts
                 'resources/assets/js/charts/crm-follow-up-statistics.js',
                 'resources/assets/js/charts/customer-purchase-time.js',

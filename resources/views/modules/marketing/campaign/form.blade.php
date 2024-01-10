@@ -33,4 +33,7 @@
     </div>
 @endsection
 
-@relativeInclude('partials._form-scripts')
+@push('scripts')
+    @include('Script::date-picker')
+@endpush
+

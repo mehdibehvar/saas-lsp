@@ -33,7 +33,9 @@
                 <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label for="just_for_users">فقط برای این کاربران</label>
-                        <select name="just_for_users[]" class="" multiple="multiple" id="just_for_users">
+                        <select name="just_for_users[]" multiple="multiple" id="just_for_users"
+                                data-placeholder="انتخاب کنید" class="select2-template" data-template="users"
+                                data-ajax_url="{{ route('api.users.list') }}">
                             @if(isset($justForUsers) && count($justForUsers) > 0)
                                 @foreach($justForUsers as $user)
                                     <option value="{{ $user->id }}" selected="selected">{{ $user->display_name }}</option>
@@ -46,10 +48,13 @@
                 <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label for="just_for_positions">فقط برای این عناوین شغلی</label>
-                        <select name="just_for_positions[]" class="" multiple="multiple" id="just_for_positions">
+                        <select name="just_for_positions[]" multiple="multiple"
+                                class="select2-standard" id="just_for_positions" data-placeholder="انتخاب کنید"
+                                data-ajax_url="{{ route('hr.position.getForSelect') }}">
                             @if(isset($justForPositions) && count($justForPositions) > 0)
                                 @foreach($justForPositions as $position)
-                                    <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
+                                    <option value="{{ $position->name_en }}"
+                                            selected="selected">{{ $position->name_fa }}</option>
                                 @endforeach
                             @endif
                         </select>
@@ -69,55 +74,3 @@
     </div>
 
 </form>
-
-@push('scripts')
-    <script type="module">
-        $(document).ready(function () {
-            $('#just_for_users').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('#just_for_positions').select2({
-                ajax: {
-                    url: '{{ route('hr.position.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.name_en,
-                                text: item.name_fa,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
-@endpush

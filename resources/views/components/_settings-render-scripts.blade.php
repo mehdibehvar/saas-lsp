@@ -21,17 +21,13 @@
                         };
                     },
                     processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            let name = item.name.replace('https://', '').replace('http://', '');
-
-                            return {
-                                id: item.id + ',' + name,
-                                text: name,
-                            };
-                        });
-
                         return {
-                            results: results,
+                            results: data.data.data.map(item => {
+                                return {
+                                    id: item.key,
+                                    text: item.value,
+                                };
+                            }),
                         };
                     }
                 }

@@ -17,7 +17,8 @@
             <select name="user_id_column" id="user_id_column">
                 <option value="">انتخاب کنید</option>
                 @foreach($columns as $column => $comment)
-                    <option {{ isset($notification) && $notification->user_id_column == $column ? 'selected' : '' }} value="{{ $column }}">{{ ! empty($comment) ? $comment : $column }}</option>
+                    <option {{ isset($notification) && $notification->user_id_column == $column ? 'selected' : '' }}
+                            value="{{ $column }}">{{ ! empty($comment) ? $comment : $column }}</option>
                 @endforeach
             </select>
         </div>
@@ -30,11 +31,15 @@
         </div>
     </div>
 
-    @include('modules.core.notification.partials._notification-global-section-form', ['notificationMessage' => $notification ?? null])
+    @include(
+        'modules.core.notification.partials._notification-global-section-form',
+         ['notificationMessage' => $notification ?? null]
+    )
 
     <div class="col-lg-10 col-sm-8 col-12">
         <label>
-            <input {{ !isset($notification) || $notification->is_active ? 'checked' : '' }} class="switch" type="checkbox" name="is_active">
+            <input {{ !isset($notification) || $notification->is_active ? 'checked' : '' }}
+                   class="switch" type="checkbox" name="is_active">
             <span>وضعیت فعال</span>
         </label>
     </div>

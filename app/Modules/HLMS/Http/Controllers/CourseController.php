@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -16,11 +31,12 @@ class CourseController
 {
     public function list(Request $request)
     {
-        $courses = (new CourseFilter)
+        $courses = (new CourseFilter())
             ->search($request->get('s'))
             ->status($request->get('status'))
             ->orderByDesc('created_at')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -47,20 +63,20 @@ class CourseController
     public function createOrUpdate(Request $request, Course $course)
     {
         $validator = CourseValidator::validateOrFail($request->all());
-        $data = $validator->only([
+        $data      = $validator->only([
             'slug', 'name_en', 'name_fa', 'is_sequential',
             'description', 'teachers', 'price', 'status',
         ]);
         $user = UserService::user();
 
-        $course->created_by = $user->id;
-        $course->slug = $data['slug'];
-        $course->name_en = $data['name_en'];
-        $course->name_fa = $data['name_fa'];
-        $course->description = $data['description'] ?? null;
-        $course->teachers = $data['teachers'] ?? null;
-        $course->price = $data['price'];
-        $course->status = $data['status'];
+        $course->created_by    = $user->id;
+        $course->slug          = $data['slug'];
+        $course->name_en       = $data['name_en'];
+        $course->name_fa       = $data['name_fa'];
+        $course->description   = $data['description'] ?? null;
+        $course->teachers      = $data['teachers']    ?? null;
+        $course->price         = $data['price'];
+        $course->status        = $data['status'];
         $course->is_sequential = isset($data['is_sequential']);
         $course->save();
 
@@ -82,11 +98,15 @@ class CourseController
 
     public function getForSelect(Request $request)
     {
-        $searchKey = $request->get('searchKey');
+        $searchKey = $request->get('s');
+        $key       = $request->get('key', 'id');
+        $value     = $request->get('value', 'name_fa');
+
         $data = Course::query()
             ->search($searchKey)
-            ->select(['id', 'slug', 'name_en', 'name_fa'])
-            ->get();
+            ->select(["{$key} as key", "{$value} as value"])
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }

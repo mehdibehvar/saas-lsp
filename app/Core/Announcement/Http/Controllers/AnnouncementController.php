@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Announcement\Http\Controllers;
 
 use App\Core\Announcement\Entities\Announcement;
@@ -16,9 +31,10 @@ class AnnouncementController extends Controller
 {
     public function list(Request $request)
     {
-        $announcements = (new AnnouncementFilter)
+        $announcements = (new AnnouncementFilter())
             ->search($request->get('s'))
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view(
             'modules.core.announcement.list',
@@ -50,18 +66,18 @@ class AnnouncementController extends Controller
     public function createOrUpdate(Announcement $announcement, Request $request)
     {
         $validator = AnnouncementValidator::validateOrFail($request->all());
-        $data = $validator->only([
+        $data      = $validator->only([
             'just_for_positions', 'payload', 'starts_at', 'expires_at',
             'title', 'content', 'just_for_users',
         ]);
 
-        $announcement->title = $data['title'];
-        $announcement->content = $data['content'];
-        $announcement->payload = $data['payload'] ?? null;
+        $announcement->title              = $data['title'];
+        $announcement->content            = $data['content'];
+        $announcement->payload            = $data['payload']                       ?? null;
         $announcement->just_for_positions = $data['just_for_positions'] ?? null;
-        $announcement->just_for_users = $data['just_for_users'] ?? null;
-        $announcement->starts_at = $data['starts_at'] ?? null;
-        $announcement->expires_at = $data['expires_at'] ?? null;
+        $announcement->just_for_users     = $data['just_for_users']         ?? null;
+        $announcement->starts_at          = $data['starts_at']                   ?? null;
+        $announcement->expires_at         = $data['expires_at']                 ?? null;
         $announcement->save();
 
         return JsonResponse::success('اعلامیه با موفقیت ذخیره شد.');

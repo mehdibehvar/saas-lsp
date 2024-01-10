@@ -1,37 +1,55 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\OKB\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Facades\UserService;
-use App\Core\General\Services\Like\StoreLike;
-use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Attachment\Entities\Attachment;
-use Illuminate\Http\Request;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
 {
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $user        = UserService::user();
         $customTypes = SuperType::query()
             ->where('entity_type', '=', OKBTopic::class)
-            ->get();
+            ->get()
+        ;
         $topics = (new OKBTopicsFilter($customTypes))
             ->search($request->get('s'))
-            ->type($request->get('type'));
+            ->type($request->get('type'))
+        ;
 
-        if ($request->get('me') == 1) {
+        if (1 === $request->get('me')) {
             $topics = $topics->creator($user);
         }
 
         $topics = $topics->orderByDesc('created_at')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view('modules.okb.topic.list', compact('topics', 'customTypes'));
     }
@@ -48,7 +66,8 @@ class OKBTopicController
             ->select(['id', 'title', 'likes'])
             ->orderByDesc('updated_at')
             ->limit(5)
-            ->get();
+            ->get()
+        ;
 
         return WebResponse::view('modules.okb.topic.screen', compact('topic', 'relatedTopics'));
     }
@@ -57,7 +76,8 @@ class OKBTopicController
     {
         $customTypes = SuperType::query()
             ->where('entity_type', '=', OKBTopic::class)
-            ->get();
+            ->get()
+        ;
 
         return WebResponse::view('modules.okb.topic.form', compact('customTypes'));
     }
@@ -65,11 +85,11 @@ class OKBTopicController
     public function createOrUpdate(Request $request, OKBTopic $topic)
     {
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $data = $topicValidator->only([
+        $user           = UserService::user();
+        $data           = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_public', 'section',
-            'super_type'
+            'super_type',
         ]);
 
         if (!$topic->exists) {
@@ -82,13 +102,13 @@ class OKBTopicController
         }
 
         $topic->super_type_id = $data['super_type'] ?? $topic->super_type_id;
-        $topic->title = $data['title'];
-        $topic->content = $data['content'];
-        $topic->is_public = $data['is_public'] ?? 0;
-        $topic->created_at = now();
+        $topic->title         = $data['title'];
+        $topic->content       = $data['content'];
+        $topic->is_public     = $data['is_public'] ?? 0;
+        $topic->created_at    = now();
         $topic->save();
 
-        $fileData = json_decode($request->get('attachment'), true);
+        $fileData   = json_decode($request->get('attachment'), true);
         $attachment = Attachment::createOrUpdate($fileData, $data['title']);
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
@@ -101,7 +121,7 @@ class OKBTopicController
     {
         $topic->delete();
 
-        return JsonResponse::success("تاپیک $topic->title حذف شد.");
+        return JsonResponse::success("تاپیک {$topic->title} حذف شد.");
     }
 
     public function close(OKBTopic $topic)

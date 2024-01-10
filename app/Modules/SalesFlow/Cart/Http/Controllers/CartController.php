@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -15,15 +30,17 @@ class CartController
     {
         $query = Cart::query()
             ->with([
-                       'items', 'items.coupon', 'items.entity', 'user',
-                       'payments', 'payments.gateway', 'coupon',
-                   ]);
+                'items', 'items.coupon', 'items.entity', 'user',
+                'payments', 'payments.gateway', 'coupon',
+            ])
+        ;
         $carts = (new CartFilter($query))
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
             ->orderByDesc('updated_at')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         $carts = CartResourceTransformer::collection($request, $carts);
 

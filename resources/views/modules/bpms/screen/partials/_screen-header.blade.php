@@ -49,9 +49,9 @@
                             <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                             <div class="action-content card md p-4 gap-1">
                                 <div class="p-0 gap-1">
-                                    <select data-ajax_select="{{ route('getAvailableForPurchase') }}"
-                                            class="related_to select2-ajax" data-class="sm">
-                                        <option value="">انتخاب محصول</option>
+                                    <select data-ajax_url="{{ route('getAvailableForPurchase') }}" data-class="sm"
+                                            class="related_to select2-products" data-placeholder="انتخاب محصول">
+                                        <option value=""></option>
                                         @if (!empty($relatedEntity))
                                             <option value="{{ $relatedEntity->id }}" selected
                                             >{{ $relatedEntity->title ?? ($relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null)) }}</option>
@@ -99,15 +99,14 @@
                     </div>
                     <div class="col-xxl-8 col-lg-8 col-sm-7 gap-2">
                         <div class="flex-grow-1 row gx-2">
-                            @if ($userHaveMinAccessSupervisor)
+                            @if($userHaveMinAccessSupervisor)
                                 <div class="col-xxl-5 col-lg-6 col-md-5 col-7">
                                     <form action="{{ url()->current() }}" data-jsc="submit-onChange">
                                         <input type="hidden" name="showAny" value="1">
-                                        <select
-                                            data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
-                                            name="owner"
-                                            class="owner" data-class="sm b-0" data-dropdown-class="b-0"
-                                            data-placeholder="پیگیری کننده‌ها">
+                                        <select data-placeholder="پیگیری کننده‌ها" name="owner"
+                                                class="select2-template" data-template="simple-users"
+                                                data-ajax_url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                                data-class="sm b-0" data-dropdown-class="b-0">
                                             @if (!is_null($owner))
                                                 <option value="{{ $owner->id }}"
                                                         selected>{{ $owner->display_name }}</option>
