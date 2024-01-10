@@ -32,10 +32,10 @@ class EventsUtility
     public static function getSlug($event): ?string
     {
         return match (\get_class($event)) {
-            PostCreated::class, PostUpdated::class => 'p' . base_convert($event->post->id, 10, 32),
-            ProductCreated::class, ProductUpdated::class => 'c' . base_convert($event->product->id, 10, 32),
-            CourseCreated::class, CourseUpdated::class => 'h' . base_convert($event->course->id, 10, 32),
-            TopicCreated::class => 't' . base_convert($event->topic->id, 10, 32),
+            PostCreated::class, PostUpdated::class => 'p' . base_convert((string)$event->post->id, 10, 32),
+            ProductCreated::class, ProductUpdated::class => 'c' . base_convert((string)$event->product->id, 10, 32),
+            CourseCreated::class, CourseUpdated::class => 'h' . base_convert((string)$event->course->id, 10, 32),
+            TopicCreated::class => 't' . base_convert((string)$event->topic->id, 10, 32),
             HookCreated::class  => 'f' . base_convert(((string)$event->hook->id), 10, 32),
         };
     }

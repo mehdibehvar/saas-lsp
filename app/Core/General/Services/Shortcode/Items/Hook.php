@@ -19,6 +19,7 @@ namespace App\Core\General\Services\Shortcode\Items;
 
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\UrlParser;
 use App\Core\Platform\Entities\Setting;
 use App\Modules\CMS\Entities\Hook as HookEntity;
 
@@ -35,9 +36,15 @@ class Hook extends BaseShortcode
         $hookUrl = Setting::query()->where('key', 'hook_url_variabled')->first()->value;
         $label   = $hook->slug;
 
+        if(!$hookUrl){
+            return '';
+        }
+
+        $url = UrlParser::parse($hook, $hookUrl);
+
         $link = match ($type) {
-            'button' => str_replace('{{slug}}', $hook->slug, $hookUrl),
-            'form'   => str_replace('{{slug}}', $hook->slug, $hookUrl) . '/download',
+            'button' => $url,
+            'form'   => $url . '/download',
         };
 
         return match ($type) {
