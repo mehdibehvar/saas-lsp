@@ -48,6 +48,10 @@ class HookDownloadController extends BaseClientAPIController
             return $this->response->failed('ابتدا لاگین کنید');
         }
 
+        if($hook->fields['inputs']['fullname']['active'] && strlen($request->get('full_name')) < 3){
+            return $this->response->failed('نام و نام خانوادگی حداقل باید ۳ کاراکتر باشد');
+        }
+
         $sendHookFileDto = HookDownloadDTO::fromRequest($request);
         $sendHookFileDto->setHookId($hook->id);
         if ($user) {
