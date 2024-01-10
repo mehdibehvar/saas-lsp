@@ -4,8 +4,8 @@ namespace App\Modules\CMS\Database\Seeders;
 
 ini_set('memory_limit', '-1');
 
+use App\Models\BaseModel;
 use App\Core\Term\Enums\TermType;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 
@@ -19,7 +19,7 @@ class CMSDatabaseSeeder extends Seeder
         ]);
     }
 
-    public static function syncTerms(Model $entity, array $categories, array $tags)
+    public static function syncTerms(BaseModel $entity, array $categories, array $tags)
     {
         $terms = [];
         $postCats = Arr::random($categories, rand(1, 3));

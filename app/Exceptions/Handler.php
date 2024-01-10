@@ -2,9 +2,10 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use App\Models\BaseModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Sentry\Laravel\Integration;

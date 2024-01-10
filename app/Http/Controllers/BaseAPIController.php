@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Criteria\RequestCriteria;
 use App\Helpers\ResponseBuilder;
 use App\Http\Requests\BaseSignalRequest;
+use App\Models\BaseModel;
 use App\Transformers\BaseTransformer;
 use App\Transformers\KeyValTransformer;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Repositories\BaseRepository;
@@ -50,7 +51,7 @@ class BaseAPIController extends Controller
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function signal(int|Model $model, BaseSignalRequest $request): JsonResponse
+    public function signal(int|BaseModel $model, BaseSignalRequest $request): JsonResponse
     {
         if (! $model instanceof Model) {
             $model = $this->repository->find($model);

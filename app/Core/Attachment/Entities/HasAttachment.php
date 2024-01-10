@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property AttachmentType $entity_id
  * @property string $entity_type
  *
- * @property Model $entity
+ * @property BaseModel $entity
  */
 class HasAttachment extends BaseModel
 {

@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Criteria\NotificationUser;
 
+use App\Models\BaseModel;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -27,7 +27,7 @@ class RetryableNotificationUserCriteria implements CriteriaInterface
     /**
      * Apply criteria in query repository.
      *
-     * @param Model $model
+     * @param BaseModel $model
      */
     public function apply($model, RepositoryInterface $repository): mixed
     {

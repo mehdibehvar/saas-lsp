@@ -2,9 +2,9 @@
 
 namespace App\Core\User\Repositories;
 
+use App\Models\BaseModel;
 use App\Core\User\Entities\User;
 use App\Repositories\BaseRepository;
-use Illuminate\Database\Eloquent\Model;
 
 class UserRepository extends BaseRepository
 {
@@ -13,7 +13,7 @@ class UserRepository extends BaseRepository
         return User::class;
     }
 
-    public function findByMobile(string $mobile): Model|null
+    public function findByMobile(string $mobile): BaseModel|null
     {
         return $this->queryWithAppliesAndWithoutFilters()->byMobile($mobile)->first();
     }

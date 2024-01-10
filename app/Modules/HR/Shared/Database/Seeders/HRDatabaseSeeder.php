@@ -2,8 +2,9 @@
 
 namespace App\Modules\HR\Shared\Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Seeder;
+use App\Models\BaseModel;
 
 class HRDatabaseSeeder extends Seeder
 {
