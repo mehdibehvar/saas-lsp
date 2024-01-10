@@ -3,6 +3,7 @@
 namespace App\Core\Platform\EntitiesMap\Services;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use Symfony\Component\Finder\Finder;
 

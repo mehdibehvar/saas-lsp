@@ -17,10 +17,11 @@ declare (strict_types = 1);
 
 namespace App\Transformers;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Entities\Attachment;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;

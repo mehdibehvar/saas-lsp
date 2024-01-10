@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property-read  Carbon $deleted_at
  *
  * @property-read User $creator
- * @property-read Model $entity
+ * @property-read BaseModel $entity
  */
 class ShortLink extends BaseModel
 {

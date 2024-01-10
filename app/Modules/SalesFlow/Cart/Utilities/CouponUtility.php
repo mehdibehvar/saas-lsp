@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Cart\Utilities;
 
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
-use Illuminate\Database\Eloquent\Model;
 
 class CouponUtility
 {
@@ -28,7 +28,7 @@ class CouponUtility
         return max($price - $couponValue, 0);
     }
 
-    public static function doesCouponBelongToEntity(Coupon $coupon, Model $entity): bool
+    public static function doesCouponBelongToEntity(Coupon $coupon, BaseModel $entity): bool
     {
         if (! $coupon->applicable_entities) {
             return true;

@@ -36,7 +36,7 @@ class ActionLog extends BaseModel
         'info' => 'array',
     ];
 
-    public static function add(int $user_id, Model $model, int $action, int $value = null): self
+    public static function add(int $user_id, BaseModel $model, int $action, int $value = null): self
     {
         $log = new self;
         $log->user_id = $user_id;

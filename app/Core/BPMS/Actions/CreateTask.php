@@ -10,11 +10,11 @@ use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class CreateTask implements Action
 {
-    public function handle(BusinessEvent $event, ?Model $actionEntity = null): void
+    public function handle(BusinessEvent $event, ?BaseModel $actionEntity = null): void
     {
         if (!$actionEntity instanceof WorkflowState) {
             return;

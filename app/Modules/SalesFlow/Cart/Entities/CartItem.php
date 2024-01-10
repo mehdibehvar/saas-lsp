@@ -29,7 +29,7 @@ use RuntimeException;
  * @property Carbon $updated_at
  * @property Cart $cart
  * @property Coupon $coupon
- * @property Model $entity
+ * @property BaseModel $entity
  */
 class CartItem extends BaseModel
 {
@@ -41,9 +41,9 @@ class CartItem extends BaseModel
 
     public static function newItem(
         Cart $cart,
-        Model $entity,
+        BaseModel $entity,
         ?Coupon $coupon = null,
-        ?Model $variant = null,
+        ?BaseModel $variant = null,
         $quantity = 1
     ): self {
         $item = self::query()

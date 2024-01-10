@@ -6,7 +6,7 @@ namespace App\Core\General\Commands\Module;
 
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
@@ -146,7 +146,7 @@ class V3MakeCommand extends Command
         $this->files->put($path, $content);
     }
 
-    private function relationships(Model $modelClass): array
+    private function relationships(BaseModel $modelClass): array
     {
         $relationships = [];
 
@@ -193,7 +193,7 @@ class V3MakeCommand extends Command
         return $relationships;
     }
 
-    private function fields(Model $modelClass): array
+    private function fields(BaseModel $modelClass): array
     {
         $columns = DB::select('describe '.$modelClass->getTable());
 

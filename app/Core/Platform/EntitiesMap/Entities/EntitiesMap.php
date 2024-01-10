@@ -2,8 +2,8 @@
 
 namespace App\Core\Platform\EntitiesMap\Entities;
 
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 

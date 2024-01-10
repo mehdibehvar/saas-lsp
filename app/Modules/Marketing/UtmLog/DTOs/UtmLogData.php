@@ -3,6 +3,7 @@
 namespace App\Modules\Marketing\UtmLog\DTOs;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class UtmLogData
 {

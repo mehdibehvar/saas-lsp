@@ -67,7 +67,7 @@ use InvalidArgumentException;
  * @property-read ?User $user
  * @property-read Workflow $workflow
  * @property-read ?WorkflowState $state
- * @property-read ?Model $entity
+ * @property-read ?BaseModel $entity
  * @property-read ?FailureReason $failureReason
  * @property-read ?Payment $payment
  * @property-read Collection<Followup> $followups
