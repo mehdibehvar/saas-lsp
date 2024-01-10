@@ -56,7 +56,7 @@
                     <div class="input-group">
                         <label for="applicable_products">فقط برای این محصولات</label>
                         <select name="applicable_entities[]" multiple id="applicable_products"
-                                class="select2">
+                                class="select2-products" data-ajax_url="{{ route('getAvailableForPurchase') }}">
                             @if(isset($coupon) && !$coupon->applicable_entities->isEmpty())
                                 @foreach($coupon->applicable_entities->toSelectOptions() as $value => $title)
                                     <option value="{{ $value }}" selected>{{ $title }}</option>

@@ -128,6 +128,24 @@ class LinkShortenerManager
     /**
      * @throws ShortenerExceptions
      */
+    public function getDomainsForSelect(?DomainParams $domainParams = null): array
+    {
+        $results = [];
+        $domains = $this->getDomains($domainParams);
+
+        foreach ($domains as $domain) {
+            $results[] = [
+                'key'   => $domain['id'],
+                'value' => str_replace(['http://', 'https://'], '', $domain['name']),
+            ];
+        }
+
+        return $results;
+    }
+
+    /**
+     * @throws ShortenerExceptions
+     */
     public function getStatistics(int $linkId, StatisticsParams $statisticsParams): array
     {
         $response = $this->shortener->getStatistics($linkId, $statisticsParams);
@@ -148,7 +166,7 @@ class LinkShortenerManager
         }
 
         if (\is_array($response['message'])) {
-            return \collect(reset($response['message']))->first();
+            return collect(reset($response['message']))->first();
         }
 
         return $response['message'];

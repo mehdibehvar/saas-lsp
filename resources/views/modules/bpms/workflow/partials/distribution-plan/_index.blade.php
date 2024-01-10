@@ -35,7 +35,9 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>دریافت کنندگان مجاز تسک های سیستمی</label>
-                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]" multiple class="">
+                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
+                                multiple class="select2-standard"
+                                data-ajax_url="{{ route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
                             @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
                                 <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
                             @endforeach

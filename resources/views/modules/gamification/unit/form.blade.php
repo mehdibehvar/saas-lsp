@@ -52,11 +52,7 @@
         }
     </style>
 @endsection
+
 @section('modals')
     @include('Component::action-modal')
 @endsection
-@push('scripts')
-    <script src="{{ Vite::asset('resources/assets/js/pages/gamification-unit.js')}}" type="module" id="gamif-unit-form" data-json="{{ @json_encode(route('hr.position.getForSelect'))}}">
-  
-    </script>
-@endpush

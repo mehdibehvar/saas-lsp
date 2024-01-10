@@ -3,16 +3,16 @@
 namespace App\Core\RelatedEntity\Services;
 
 
+use App\Models\BaseModel;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Jobs\FindPostRelatedEntitiesJob;
 use App\Modules\CMS\Entities\Post;
-use Illuminate\Database\Eloquent\Model;
 
 class RelatedEntitiesService
 {
-    public static function update(Model $entity): void
+    public static function update(BaseModel $entity): void
     {
         $relatedEntityService = new self();
         $type = $relatedEntityService->getEntityType($entity);
@@ -34,7 +34,7 @@ class RelatedEntitiesService
         FindPostRelatedEntitiesJob::dispatch($post, $relatedEntity);
     }
 
-    public function getRelatedEntities(Model $entity)
+    public function getRelatedEntities(BaseModel $entity)
     {
         return RelatedEntity::query()
             ->where('entity_type', $entity->getMorphClass())
@@ -42,7 +42,7 @@ class RelatedEntitiesService
             ->first();
     }
 
-    private function getEntityType(Model $entity): string
+    private function getEntityType(BaseModel $entity): string
     {
         $entity = Platform::where('namespace', get_class($entity))->first();
 

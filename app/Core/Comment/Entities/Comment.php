@@ -67,7 +67,7 @@ class Comment extends BaseModel
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
-    public function getCommentableDataAttribute(): Model|null
+    public function getCommentableDataAttribute(): BaseModel|null
     {
         return $this->{Comment::class} ?? null;
     }

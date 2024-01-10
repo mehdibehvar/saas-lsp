@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -13,6 +28,7 @@ use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
@@ -28,12 +44,13 @@ class WorkflowController
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
-            ->with(['states' => function ($query) {
+            ->with(['states' => static function ($query): void {
                 $query->withCount('tasks');
             }, 'variables', 'manager'])
             ->search($request->get('s'))
             ->orderByDesc('created_at')
-            ->paginate(config('pagination.default_per_page'));
+            ->paginate(config('pagination.default_per_page'))
+        ;
 
         return WebResponse::view(
             'modules.bpms.workflow.list',
@@ -45,37 +62,46 @@ class WorkflowController
     {
         $workflow->load([
             'states',
-            'variables' => function($query) {
+            'variables' => static function ($query): void {
                 $query->with(['state'])->orderBy('state_id')
-                    ->orderByDesc('id');
+                    ->orderByDesc('id')
+                ;
             },
             'states.notificationMessages',
-            'states.autoActions'
+            'states.autoActions',
         ]);
-        $tab = $request->get('tab');
-        $dispatchers = Dispatchers::cases();
-        $variableTypes = WorkflowVariablesType::cases();
-        $event = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
-        $conditions = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
-        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
-        $columns = $event->payload['columns'];
-        $workflowStateEvents = Event::query()
+        $notificationChannels = NotificationChannel::cases();
+        $dispatchers          = Dispatchers::cases();
+        $variableTypes        = WorkflowVariablesType::cases();
+        $event                = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
+        $conditions           = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
+        $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
+        $columns              = $event->payload['columns'];
+        $workflowStateEvents  = Event::query()
             ->whereIn('event', [
                 UserRegistered::class, TopicCreated::class, CommentCreated::class,
                 EnrolledHLMSCourse::class, EnrolledLMSProduct::class,
             ])
-            ->pluck('name_fa', 'id')->toArray();
+            ->pluck('name_fa', 'id')->toArray()
+        ;
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
-            ->get(['name_fa', 'name_en']);
+            ->get(['name_fa', 'name_en'])
+        ;
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
             compact(
-                'customVariableKeys', 'columns',
-                'workflow', 'event', 'workflowStateEvents',
-                'conditions', 'positions', 'dispatchers',
-                'variableTypes', 'tab',
+                'customVariableKeys',
+                'columns',
+                'workflow',
+                'event',
+                'workflowStateEvents',
+                'conditions',
+                'positions',
+                'dispatchers',
+                'variableTypes',
+                'notificationChannels'
             )
         );
     }
@@ -83,20 +109,20 @@ class WorkflowController
     public function createOrUpdate(Request $request, Workflow $workflow)
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
-        $data = $validator->only([
+        $data      = $validator->only([
             'type', 'allowed_initiators', 'workflow_manager', 'prevent_duplicates',
             'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
         ]);
 
-        $workflow->created_by = $workflow->created_by ?? UserService::userId();
-        $workflow->type = $data['type'];
-        $workflow->name_fa = $data['name_fa'];
-        $workflow->name_en = $data['name_en'];
-        $workflow->max_duration = $data['max_duration'] * 3600;
-        $workflow->workflow_manager = $data['workflow_manager'];
-        $workflow->allowed_initiators = $data['allowed_initiators'] ?? [];
+        $workflow->created_by ??= UserService::userId();
+        $workflow->type                       = $data['type'];
+        $workflow->name_fa                    = $data['name_fa'];
+        $workflow->name_en                    = $data['name_en'];
+        $workflow->max_duration               = $data['max_duration'] * 3600;
+        $workflow->workflow_manager           = $data['workflow_manager'];
+        $workflow->allowed_initiators         = $data['allowed_initiators'] ?? [];
         $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
-        $workflow->prevent_duplicates = isset($data['prevent_duplicates']);
+        $workflow->prevent_duplicates         = isset($data['prevent_duplicates']);
         $workflow->save();
 
         return JsonResponse::success(
@@ -126,7 +152,8 @@ class WorkflowController
         Workflow::query()
             ->where('id', '!=', $workflow->id)
             ->where('type', '=', $workflow->type)
-            ->update(['is_default' => false]);
+            ->update(['is_default' => false])
+        ;
 
         $workflow->is_default = true;
         $workflow->save();
@@ -146,11 +173,11 @@ class WorkflowController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $fileData = json_decode($validator->get('banner'), true);
+        $fileData                = json_decode($validator->get('banner'), true);
         $fileData['entity_type'] = $workflow->getMorphClass();
-        $fileData['entity_id'] = $workflow->id;
-        $banner = Attachment::createOrUpdate($fileData, $workflow->name_en);
-        if (is_null($banner)) {
+        $fileData['entity_id']   = $workflow->id;
+        $banner                  = Attachment::createOrUpdate($fileData, $workflow->name_en);
+        if (null === $banner) {
             return JsonResponse::unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
         }
         $workflow->banner_url = $banner->url;

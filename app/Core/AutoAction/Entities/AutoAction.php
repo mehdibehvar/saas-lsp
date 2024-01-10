@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $deleted_at
  *
  * @property User $creator
- * @property Model $entity
+ * @property BaseModel $entity
  * @property Event $event
  */
 class AutoAction extends BaseModel

@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
@@ -18,7 +20,6 @@ use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Modules\LMS\Product\Enums\ProductType;

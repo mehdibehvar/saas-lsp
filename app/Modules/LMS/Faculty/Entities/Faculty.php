@@ -57,7 +57,7 @@ class Faculty extends BaseModel
         return in_array($faculty->user->id, $product->mentors);
     }
 
-    public static function productMentors(Model $item, $random_order = false)
+    public static function productMentors(BaseModel $item, $random_order = false)
     {
         $query = self::query()
             ->where('model_type', get_class($item))
@@ -70,7 +70,7 @@ class Faculty extends BaseModel
         return $query->get();
     }
 
-    public static function productAssistants(Model $item)
+    public static function productAssistants(BaseModel $item)
     {
         return self::query()
             ->where('model_type', get_class($item))

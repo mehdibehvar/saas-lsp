@@ -3,7 +3,7 @@
 namespace App\Core\General\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Support\Str;
 
 abstract class EntityFilter
@@ -142,7 +142,7 @@ abstract class EntityFilter
         return $this;
     }
 
-    public function firstOrFail(array $columns = ['*']): Model
+    public function firstOrFail(array $columns = ['*']): BaseModel
     {
         return $this->query->firstOrFail($columns);
     }

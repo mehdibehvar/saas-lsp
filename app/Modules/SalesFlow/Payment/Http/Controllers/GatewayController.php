@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -13,13 +28,16 @@ class GatewayController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-        $gateways = (new GatewayFilter)
+        $gateways = (new GatewayFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
-            ->paginate($pageSize);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
-        return WebResponse::view('modules.salesflow.gateway.list', compact('gateways'));
+        return WebResponse::view(
+            'modules.salesflow.gateway.list',
+            compact('gateways')
+        );
     }
 
     public function add()
@@ -31,10 +49,17 @@ class GatewayController
     {
         $validator = GatewayValidator::validateOrFail($request->all());
 
-        $data = $validator->only(['name_en', 'name_fa', 'is_active', 'is_default', 'auth_info', 'driver']);
-        $gateway->name_en = $data['name_en'];
-        $gateway->name_fa = $data['name_fa'];
-        $gateway->driver = $data['driver'];
+        $data = $validator->only([
+            'name_en',
+            'name_fa',
+            'is_active',
+            'is_default',
+            'auth_info',
+            'driver',
+        ]);
+        $gateway->name_en   = $data['name_en'];
+        $gateway->name_fa   = $data['name_fa'];
+        $gateway->driver    = $data['driver'];
         $gateway->is_active = isset($data['is_active']);
         $gateway->auth_info = $data['auth_info'];
         $gateway->save();

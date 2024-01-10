@@ -2,9 +2,10 @@
 
 namespace App\Modules\Marketing\Database\Seeders;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Modules\Marketing\Banner\Database\Seeders\BannerSeeder;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class MarketingDatabaseSeeder extends Seeder
 {

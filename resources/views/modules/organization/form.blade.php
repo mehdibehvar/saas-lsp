@@ -62,7 +62,7 @@
                                     <label>نوع</label>
                                     <select name="type" id="type">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\App\Modules\Organization\Enums\OrganizationType::cases() as $case)
+                                        @foreach($types as $case)
                                             <option
                                                 {{ isset($organization) && $organization->type == $case ? 'selected' : '' }}
                                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
@@ -75,7 +75,7 @@
                                     <label>اندازه</label>
                                     <select name="size" id="size">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\App\Modules\Organization\Enums\OrganizationSize::cases() as $case)
+                                        @foreach($sizes as $case)
                                             <option
                                                 {{ isset($organization) && $organization->size == $case ? 'selected' : '' }}
                                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
@@ -93,7 +93,9 @@
                             <div class="col-lg-8 col-12">
                                 <div class="input-group">
                                     <label>ناظران سازمان</label>
-                                    <select name="supervisors_id" id="supervisors" multiple="multiple" class="select2"></select>
+                                    <select name="supervisors_id" id="supervisors" multiple="multiple"
+                                            class="select2-template" data-template="users"
+                                            data-ajax_url="{{ route('api.users.list') }}"></select>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -117,33 +119,4 @@
             </form>
         </section>
     </div>
-@endsection
-
-@section('footer')
-    <script type="module">
-        $(document).ready(function () {
-            $('#supervisors').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name + ' ' + item.email,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
 @endsection

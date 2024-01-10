@@ -10,9 +10,11 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="users">کاربر</label>
-            <select name="user_id" class="js-users">
+            <select name="user_id" class="select2-template" data-template="users"
+                    data-ajax_url="{{ route('api.users.list') }}">
                 @isset($address)
-                    <option value="{{$address->user_id}}" selected="selected">{{$address->user->display_name}}</option>
+                    <option value="{{ $address->user_id }}"
+                            selected="selected">{{ $address->user->display_name }}</option>
                 @endisset
             </select>
         </div>
@@ -20,9 +22,11 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="cities">شهر</label>
-            <select name="city_id" class="js-cities">
+            <select name="city_id" class="select2-standard"
+                    data-ajax_url="{{ route('core.location.city.getForSelect') }}">
                 @isset($address)
-                    <option value="{{$address->city_id}}" selected="selected">{{$address->city->name}}</option>
+                    <option value="{{$address->city_id}}"
+                            selected="selected">{{$address->city->name}}</option>
                 @endisset
             </select>
         </div>
@@ -79,11 +83,6 @@
     </div>
 </form>
 
-@section("footer")
-    <script src="{{ Vite::asset('resources/assets/js/pages/location-address-form.js')}}" type="module">
-     
-    </script>
-@endsection
 @section("header")
     <style>
         span.select2-container.select2-container--default.select2-container--open {

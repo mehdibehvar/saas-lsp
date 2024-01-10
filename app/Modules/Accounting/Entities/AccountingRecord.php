@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $updated_at
  *
  * @property-read User $user
- * @property-read Model $entity
+ * @property-read BaseModel $entity
  * @property-read AccountingDocument $document
  * @property-read AccountingAccount $account
  */

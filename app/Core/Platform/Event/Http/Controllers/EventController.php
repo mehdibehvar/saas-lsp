@@ -1,21 +1,36 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Platform\Event\Http\Controllers;
 
-use App\Core\Platform\Event\Http\Filters\EventFilter;
-use App\Core\Platform\Event\Listeners\FetchEvents;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Event\Http\Filters\EventFilter;
+use App\Core\Platform\Event\Listeners\FetchEvents;
 use Illuminate\Http\Request;
 
 class EventController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-        $events = (new EventFilter)
+        $events = (new EventFilter())
             ->search($request->get('s'))
-            ->paginate($pageSize);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view(
             'modules.core.platform.event.list',

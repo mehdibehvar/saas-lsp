@@ -9,13 +9,13 @@ use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class ReplyPolicy extends Policy
 {
     protected string $module = 'support';
 
-    protected function isOwner(User $user, Model $entity): bool
+    protected function isOwner(User $user, BaseModel $entity): bool
     {
         /** @var Reply $entity */
         return $user->id == $entity->replier_id;
@@ -26,7 +26,7 @@ class ReplyPolicy extends Policy
         return $user->id == $topic->creator_id;
     }
 
-    public function delete(User $user, Model $entity): AccessResponse
+    public function delete(User $user, BaseModel $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user) || $this->isOwner($user, $entity)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);

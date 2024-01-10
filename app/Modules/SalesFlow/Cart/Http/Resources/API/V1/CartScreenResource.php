@@ -2,10 +2,10 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Resources\API\V1;
 
+use App\Models\BaseModel;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
 use App\Core\GalleryImage\Http\Resources\Api\V1\GalleryImageResource;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CartScreenResource extends JsonResource
@@ -56,7 +56,7 @@ class CartScreenResource extends JsonResource
         });
     }
 
-    private function getEntityData(Model $item): ?array
+    private function getEntityData(BaseModel $item): ?array
     {
         if (! $item->relationLoaded('entity') || empty($item->entity)) {
             return null;
@@ -87,7 +87,7 @@ class CartScreenResource extends JsonResource
         };
     }
 
-    private function getVariantData(Model $item): ?array
+    private function getVariantData(BaseModel $item): ?array
     {
         if (! $item->relationLoaded('variant') || empty($item->variant)) {
             return null;

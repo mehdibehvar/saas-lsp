@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $updated_at
  *
  * @property-read User $creator
- * @property-read Model $entity
+ * @property-read BaseModel $entity
  * @property-read Collection|Question[] $questions
  * @property-read Collection $answersheets
  */

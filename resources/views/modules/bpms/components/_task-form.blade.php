@@ -8,8 +8,9 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>کاربر</label>
-            <select name="user" class="user" data-ajax_select="/api/v1/users"
-                    data-jsc="ajax-request-onChange" data-after-success="replace" data-target=".task-form-wrapper"
+            <select name="user" class="select2-template" data-template="users"
+                    data-ajax_url="{{ route('api.users.list') }}" data-jsc="ajax-request-onChange"
+                    data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
                     <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
@@ -43,8 +44,8 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>انتخاب محصول</label>
-            <select name="related_to" class="related_to" required="required"
-                    data-ajax_select="{{ route('getAvailableForPurchase') }}">
+            <select name="related_to" class="select2-products" required="required"
+                    data-ajax_url="{{ route('getAvailableForPurchase') }}">
                 @if(isset($taskInfo))
                     <option value="{{ $taskInfo->merged_entity_type_entity_id }}"
                     >{{ $taskInfo->entity_title }}</option>
@@ -58,8 +59,8 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>مسئول پیگیری</label>
-            <select name="owner" class="owner"
-                    data-ajax_select="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
+            <select name="owner" class="select2-template" data-template="users"
+                    data-ajax_url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
                 @if(isset($taskInfo) && $taskInfo->owner_display_name)
                     <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
                 @elseif(isset($currentUser))

@@ -24,7 +24,7 @@ use App\Core\Bookmark\Database\Factories\BookmarkFactory;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property User $user
- * @property Model $entity
+ * @property BaseModel $entity
  */
 class Bookmark extends BaseModel
 {

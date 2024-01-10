@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
+use App\Core\Term\Entities\Term;
 use App\Modules\Shop\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -69,6 +70,20 @@ class ProductFilter extends EntityFilter
                     return $query->where('value_id', $attribute['value_id']);
                 });
             }
+        }
+
+        return $this;
+    }
+
+    public function byCategory(Request $request): static
+    {
+        if ($request->filled('category')) {
+            $categoryId        = (int) $request->get('category');
+            $categoryParentIds = Term::select(['id'])->whereParentId($categoryId)->get()->pluck('id')->toArray();
+            $this->query->whereIn('category_id', [
+                $categoryId,
+                ...$categoryParentIds,
+            ]);
         }
 
         return $this;

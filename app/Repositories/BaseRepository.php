@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\BaseModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
@@ -38,7 +39,7 @@ abstract class BaseRepository extends BaseRepo
         return QueryBuilder::for($this->model);
     }
 
-    public function findById(int $id): Model|null
+    public function findById(int $id): BaseModel|Model|null
     {
         return $this->queryWithAppliesAndWithoutFilters()->find($id);
     }

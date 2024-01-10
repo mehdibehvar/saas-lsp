@@ -3,11 +3,11 @@
 namespace App\Core\General\Services\Like;
 
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class StoreLike
 {
-    public static function store(User $user, Model $entity)
+    public static function store(User $user, BaseModel $entity)
     {
         if (in_array($user->id, $entity->likes_log->allIds())) {
             $entity->likes--;

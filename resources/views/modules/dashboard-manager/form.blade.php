@@ -13,8 +13,9 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span
-                            class="title">{{ isset($dashboard) ? 'ویرایش ' . $dashboard->name : 'افزودن پرسونا' }}</span>
+                        <span class="title">
+                            {{ isset($dashboard) ? 'ویرایش ' . $dashboard->name : 'افزودن پرسونا' }}
+                        </span>
                     </div>
                 </div>
             </div>
@@ -52,11 +53,12 @@
                             <div class="col-12">
                                 <div class="input-group">
                                     <label>نقش‌های مجاز</label>
-                                    <select name="allowed_roles[]" multiple id="allowed_roles" class="select2">
-                                        @if(isset($dashboard) && $dashboard->allowed_roles && count($dashboard->allowed_roles) > 0)
+                                    <select name="allowed_roles[]" multiple class="select2-standard"
+                                        data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                                        @if(isset($dashboard) && $dashboard->allowed_roles)
                                             @foreach($dashboard->allowedRoles() as $position)
-                                                <option value="{{ $position->name_en }}"
-                                                        selected="selected">{{ $position->name_fa }}</option>
+                                                <option value="{{ $position->name_en }}" selected="selected"
+                                                        >{{ $position->name_fa }}</option>
                                             @endforeach
                                         @endif
                                     </select>
@@ -66,12 +68,12 @@
                             <div class="col-12">
                                 <div class="input-group">
                                     <label>کاربران مجاز</label>
-                                    <select name="allowed_users[]" multiple id="allowed_users" class="select2">
-                                        @if(isset($dashboard) && $dashboard->allowed_users && count($dashboard->allowed_users) > 0)
+                                    <select name="allowed_users[]" multiple class="select2-template"
+                                            data-template="users" data-ajax_url="{{ route('api.users.list') }}">
+                                        @if(isset($dashboard) && $dashboard->allowed_users)
                                             @foreach($dashboard->allowedUsers() as $user)
-                                                <option value="{{ $user->id }}"
-                                                        selected="selected">{{ $user->display_name }}
-                                                    -{{ $user->email }}</option>
+                                                <option value="{{ $user->id }}" selected="selected"
+                                                        >{{ $user->display_name }} - {{ $user->email }}</option>
                                             @endforeach
                                         @endif
                                     </select>
@@ -122,7 +124,4 @@
 
 @section('footer')
     @include('Script::ckeditor')
-    <script src="{{ Vite::asset('resources/assets/js/pages/dashboard-manager.js')}}" type="module" id="dashboard-manager-form" data-json="{{ @json_encode(route('hr.position.getForSelect'))}}">
-
-    </script>
 @endsection

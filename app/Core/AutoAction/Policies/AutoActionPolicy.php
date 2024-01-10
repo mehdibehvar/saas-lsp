@@ -2,11 +2,11 @@
 
 namespace App\Core\AutoAction\Policies;
 
+use App\Models\BaseModel;
 use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
 
 class AutoActionPolicy
 {
@@ -56,12 +56,12 @@ class AutoActionPolicy
             $user->hasPosition('marketing_manager');
     }
 
-    private function isEntityWorkflowState(Model $entity = null): bool
+    private function isEntityWorkflowState(BaseModel $entity = null): bool
     {
         return (new WorkflowState)->getMorphClass() == ($entity?->getMorphClass() ?? request()->get('entity_type'));
     }
 
-    private function isEntityWorkflowAndUserManagerOfWorkflow(User $user, Model $entity = null): bool
+    private function isEntityWorkflowAndUserManagerOfWorkflow(User $user, BaseModel $entity = null): bool
     {
         if (!$this->isEntityWorkflowState($entity)) {
             return false;

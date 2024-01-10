@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Cart\Policies;
 
+use App\Models\BaseModel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -11,7 +12,6 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 
 // TODO: develop CartPolicy.
 class CartPolicy
@@ -26,7 +26,7 @@ class CartPolicy
         return AccessResponse::allow();
     }
 
-    public function add(User $user, Model $entity): AccessResponse
+    public function add(User $user, BaseModel $entity): AccessResponse
     {
         if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products'], true) && CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {

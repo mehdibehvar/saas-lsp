@@ -5,7 +5,7 @@ namespace App\Core\User\Contracts;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Exceptions\LSPInvalidData;
 
 abstract class Policy
@@ -18,7 +18,7 @@ abstract class Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function view(User $user, Model $entity): AccessResponse
+    public function view(User $user, BaseModel $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Reader, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
@@ -30,25 +30,25 @@ abstract class Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function update(User $user, Model $entity): AccessResponse
+    public function update(User $user, BaseModel $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user) || $this->isOwner($user, $entity)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function delete(User $user, Model $entity): AccessResponse
+    public function delete(User $user, BaseModel $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function like(User $user, Model $entity)
+    public function like(User $user, BaseModel $entity)
     {
         return has_min_access(RoleLevel::Reader, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    protected function isOwner(User $user, Model $entity): bool
+    protected function isOwner(User $user, BaseModel $entity): bool
     {
         return false;
     }

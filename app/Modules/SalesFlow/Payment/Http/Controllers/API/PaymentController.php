@@ -42,7 +42,7 @@ class PaymentController
         );
     }
 
-    public function check(PaymentModel $payment, Request $request): \Illuminate\Http\JsonResponse
+    public function check(PaymentBaseModel $payment, Request $request): \Illuminate\Http\JsonResponse
     {
         $status = $request->get('page') === 'success' ? PaymentStatus::PAID : PaymentStatus::UNPAID;
 
