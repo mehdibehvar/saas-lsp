@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -74,12 +74,20 @@ class BaseTransformer extends TransformerAbstract
         'completed_at'     => DateTimeTransformer::class,
         'visited_at'       => DateTimeTransformer::class,
         'thumbnail'        => ImageTransformer::class,
+        'thumbnail_url'    => ImageTransformer::class,
         'profile'          => ImageTransformer::class,
+        'profile_url'      => ImageTransformer::class,
         'avatar'           => ImageTransformer::class,
+        'avatar_url'       => ImageTransformer::class,
         'img'              => ImageTransformer::class,
+        'img_url'          => ImageTransformer::class,
         'image'            => ImageTransformer::class,
+        'image_url'        => ImageTransformer::class,
         'banner'           => ImageTransformer::class,
+        'banner_url'       => ImageTransformer::class,
         'description'      => LongTextTransformer::class,
+        'text'             => LongTextTransformer::class,
+        'caption'          => LongTextTransformer::class,
         'body'             => LongTextTransformer::class,
         'article'          => LongTextTransformer::class,
         'content'          => LongTextTransformer::class,
@@ -127,7 +135,7 @@ class BaseTransformer extends TransformerAbstract
      *
      * @return array
      */
-    public function transform($model): null|array|Collection
+    public function transform($model): null | array | Collection
     {
         $data = $model;
         if ($model instanceof Model) {
@@ -209,7 +217,7 @@ class BaseTransformer extends TransformerAbstract
                         throw new \Exception('transformer must passed.');
                     }
                     $value[$index] = $transformer->transformOne($item)->toArray();
-                } else if(is_array($item)) {
+                } else if (is_array($item)) {
                     if ($transformer) {
                         $value[$index] = $transformer->transformField((object) $item, $index);
                     } else {
