@@ -29,13 +29,14 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     @if(request()->is('*/edit'))
-                                        <select name="user_id">
+                                        <select name="user_id" class="select2-template" data-template="users"
+                                                data-ajax_url="{{ route('api.users.list') }}">
                                             <option value="{{ $employee['user']->id }}" selected>{{ $employee['user']->real_name }} - {{ $employee['user']->email }}</option>
                                         </select>
                                     @else
                                         <label>انتخاب کاربر</label>
-                                        <select name="user_id" id="users_list" class="select2">
-                                        </select>
+                                        <select name="user_id" class="select2-template" data-template="users"
+                                                data-ajax_url="{{ route('api.users.list') }}"></select>
                                     @endif
                                 </div>
                             </div>
@@ -55,11 +56,10 @@
                                 <div class="input-group">
                                     <label>جنسیت</label>
                                     <select name="gender" id="" class="select2">
-                                        <option value="male" {{ $employee['gender'] == 'male' ? 'selected' : '' }}>مرد
-                                        </option>
-                                        <option value="female" {{ $employee['gender'] == 'female' ? 'selected' : '' }} >
-                                            زن
-                                        </option>
+                                        <option value="male" {{ $employee['gender'] == 'male' ? 'selected' : '' }}
+                                            >مرد</option>
+                                        <option value="female" {{ $employee['gender'] == 'female' ? 'selected' : '' }}
+                                            >زن</option>
                                     </select>
                                 </div>
                             </div>
@@ -83,7 +83,8 @@
                                     <select name="status" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employee['statuses'] as $name => $persianName)
-                                            <option value="{{ $name }}" {{ $employee['status']?->value == $name ? 'selected' : '' }}>{{ $persianName }}</option>
+                                            <option {{ $employee['status']?->value == $name ? 'selected' : '' }}
+                                                    value="{{ $name }}">{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -111,8 +112,8 @@
                                     <select name="team_id" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employee['teams'] as $team)
-                                            <option
-                                                value="{{ $team->id }}" {{ in_array($employee['team_id'], $teams?->pluck('id')->toArray()) }}>{{ $team->name_fa }}</option>
+                                            <option {{ in_array($employee['team_id'], $teams?->pluck('id')->toArray()) ? 'selected' : '' }}
+                                                 value="{{ $team->id }}">{{ $team->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -123,8 +124,8 @@
                                     <select name="position_id" id="position" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employee['positions'] as $position)
-                                            <option
-                                                value="{{ $position->id }}" {{ $employee['position_id'] == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                            <option {{ $employee['position_id'] == $position->id ? 'selected' : '' }}
+                                                    value="{{ $position->id }}">{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -135,8 +136,8 @@
                                     <select name="other_positions[]" id="other_positions" class="select2" multiple>
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employee['positions'] as $position)
-                                            <option
-                                                value="{{ $position->id }}" {{ in_array($position->id, ($employee['other_positions'] ?? [])) ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                            <option {{ in_array($position->id, ($employee['other_positions'] ?? [])) ? 'selected' : '' }}
+                                                    value="{{ $position->id }}">{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -153,8 +154,8 @@
                                     <select name="contract_type" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employee['contract_types'] as $name => $persianName)
-                                            <option
-                                                value="{{ $name }}" {{ $employee['contract_type']?->value == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
+                                            <option {{ $employee['contract_type']?->value == $name  ? 'selected' : '' }}
+                                                    value="{{ $name }}">{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -162,8 +163,10 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>سرپرست</label>
-                                    <select name="supervisor" id="employees_list" class="select2">
-                                        <option value="{{ $employee['supervisor_employee_id'] }}">{{ $employee['supervisor']?->full_name ?? '' }}</option>
+                                    <select name="supervisor" id="employees_list" class="select2-standard"
+                                            data-ajax_url="{{ route('hr.employees.getForSelect') }}">
+                                        <option value="{{ $employee['supervisor_employee_id'] }}"
+                                            >{{ $employee['supervisor']?->full_name ?? '' }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -396,8 +399,7 @@
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-sm-8">
-
-                                                <div id="canvas"></div>
+                                        <div id="canvas"></div>
                                     </div>
                                 </div>
                             </div>
@@ -410,56 +412,6 @@
     </div>
 @endsection
 @section('footer')
-<script src={{ Vite::asset('resources/assets/js/charts/hr-employees-chart.js')}} type="module"></script>
-<script type="module">
-    $(document).ready(function () {
-    $('#users_list').select2({
-        ajax: {
-            url: '<?= route('api.users.list') ?>',
-            dataType: 'json',
-            data: function (params) {
-                return {
-                    s: params.term,
-                    with_chapter: true,
-                };
-            },
-            processResults: function (data) {
-                let results = data.data.data.map(item => {
-                    return {
-                        id: item.id,
-                        text: item.real_name + " - " + item.email,
-                    };
-                });
-                return {
-                    results: results,
-                };
-            }
-        }
-    });
-
-    $('#employees_list').select2({
-        ajax: {
-            url: '<?= route('hr.employees.getForSelect') ?>',
-            dataType: 'json',
-            data: function (params) {
-                return {
-                    s: params.term,
-                };
-            },
-            processResults: function (data) {
-                let results = data.data.data.data.map(item => {
-                    return {
-                        id: item.id,
-                        text: item.full_name,
-                    };
-                });
-                return {
-                    results: results,
-                };
-            }
-        }
-    });
-});
-</script>
+    <script src={{ Vite::asset('resources/assets/js/charts/hr-employees-chart.js')}} type="module"></script>
     @include('Script::date-picker')
 @endsection

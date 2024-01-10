@@ -1,10 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Persona\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Http\Filters\PersonaFilter;
 use App\Core\Persona\Utilities\PersonaUtility;
@@ -18,12 +33,12 @@ class PersonaController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-        $personas = (new PersonaFilter)
+        $personas = (new PersonaFilter())
             ->search($request->get('s'))
             ->status($request->get('status'))
             ->orderByDesc('created_at')
-            ->paginate($pageSize);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view(
             'modules.core.persona.list',
@@ -45,17 +60,17 @@ class PersonaController
     {
         $personaValidator = PersonaValidator::validateOrFail($request->all());
 
-        $persona->name = $personaValidator->get('name');
+        $persona->name        = $personaValidator->get('name');
         $persona->public_name = $personaValidator->get('public_name');
         $persona->description = $personaValidator->get('description');
-        $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
+        $persona->is_active   = $personaValidator->get('is_active') ? 1 : 0;
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
         if ($fileData) {
             $fileData['entity_type'] = $persona->getMorphClass();
-            $fileData['entity_id'] = $persona->getKey();
-            $image = Attachment::createOrUpdate($fileData, $persona->name);
+            $fileData['entity_id']   = $persona->getKey();
+            $image                   = Attachment::createOrUpdate($fileData, $persona->name);
 
             $persona->image = $image->url ?? null;
             $persona->save();
@@ -75,7 +90,7 @@ class PersonaController
     public function showQuiz(Persona $persona)
     {
         $questions = PersonaUtility::getPersonaQuestions();
-        $answers = $persona->persona_answers->personaAnswers;
+        $answers   = $persona->persona_answers->personaAnswers;
 
         return WebResponse::view('modules.core.persona.quiz', compact('questions', 'persona', 'answers'));
     }
@@ -84,7 +99,7 @@ class PersonaController
     {
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
 
-        $quiz = Quiz::query()->where('entity_type', '=', 'core_personas')->first();
+        $quiz      = Quiz::query()->where('entity_type', '=', 'core_personas')->first();
         $questions = $quiz->questions;
 
         // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]

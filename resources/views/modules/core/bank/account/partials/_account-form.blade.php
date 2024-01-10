@@ -10,7 +10,8 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="users">کاربر</label>
-            <select name="user_id" class="js-users">
+            <select name="user_id" class="select2-template" data-template="users"
+                    data-ajax_url="{{ route('api.users.list') }}">
                 @isset($account)
                     <option value="{{$account->user_id}}" selected="selected">{{$account->user->display_name}}</option>
                 @endisset
@@ -20,9 +21,10 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="cities">بانک</label>
-            <select name="bank_id" class="js-banks">
+            <select name="bank_id" class="select2-standard" data-ajax_url="{{ route('core.bank.getForSelect') }}">
                 @if(isset($account) && !is_null($account->bank_id))
-                    <option value="{{$account->bank_id}}" selected="selected">{{$account->bank->bank_name}}</option>
+                    <option value="{{ $account->bank_id }}"
+                            selected="selected">{{ $account->bank->bank_name }}</option>
                 @endif
             </select>
         </div>
@@ -82,11 +84,6 @@
     </div>
 </form>
 
-@section("footer")
-    <script src="{{ Vite::asset('resources/assets/js/pages/bank-account-form.js')}}" type="module">
-  
-    </script>
-@endsection
 @section("header")
     <style>
         span.select2-container.select2-container--default.select2-container--open {

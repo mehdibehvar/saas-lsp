@@ -7,9 +7,11 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>مشترک</label>
-            <select name="user_id">
+            <select name="user_id" class="select2-template" data-template="users"
+                    data-ajax_url="{{ route('api.users.list') }}">
                 @isset($subscription)
-                    <option value="{{ $subscription->user_id }}" selected>{{ $subscription->user->display_name }} _ {{ $subscription->user->email }}</option>
+                    <option value="{{ $subscription->user_id }}" selected
+                    >{{ $subscription->user->display_name }} _ {{ $subscription->user->email }}</option>
                 @endisset
             </select>
         </div>
@@ -18,7 +20,7 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>دوره</label>
-            <select name="course_id">
+            <select name="course_id" class="select2-standard" data-ajax_url="{{ route('hlms.course.getForSelect') }}">
                 @isset($subscription)
                     <option value="{{ $subscription->course_id }}" selected>{{ $subscription->entity->name_fa }}</option>
                 @endisset
@@ -58,55 +60,3 @@
         </div>
     </div>
 </form>
-
-@push('scripts')
-    <script type="module">
-        $(document).ready(function () {
-            $('select[name=user_id]').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('select[name=course_id]').select2({
-                ajax: {
-                    url: '{{ route('hlms.course.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.name_fa,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
-@endpush

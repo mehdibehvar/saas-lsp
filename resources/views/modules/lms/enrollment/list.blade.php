@@ -65,36 +65,12 @@
 @section('footer')
     <script type="module">
         $(document).ready(function () {
-            $('#users_list').select2({
-                ajax: {
-                    url: '<?= route('api.users.list') ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                            with_chapter: true,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.real_name + " - " + item.email,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
             $('#product_search').select2({
                 selectionCssClass: "sm w-100",
                 containerCssClass: "sm w-100",
                 placeholder: 'انتخاب دوره',
                 ajax: {
-                    url: '<?= route('lms.product.search') ?>',
+                    url: '<?php echo route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -121,7 +97,7 @@
 
             $('#product_chapter_lists').select2({
                 ajax: {
-                    url: '<?= route('lms.product.search') ?>',
+                    url: '<?php echo route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -154,7 +130,7 @@
 
             $('#src_product_id, #target_product_id').select2({
                 ajax: {
-                    url: '<?= route('lms.product.search') ?>',
+                    url: '<?php echo route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
@@ -16,8 +31,8 @@ class Position extends BaseModel
 
     protected $casts = [
         'team_ids' => 'array',
-        'meta' => 'array',
-        'roles' => 'array',
+        'meta'     => 'array',
+        'roles'    => 'array',
     ];
 
     protected $guarded = [];
@@ -30,11 +45,6 @@ class Position extends BaseModel
     public function employees(): HasMany
     {
         return $this->hasMany(Employee::class);
-    }
-
-    public static function getForSelect()
-    {
-        return static::query()->pluck('name_fa', 'name_en')->toArray();
     }
 
     public function getWorkHoursAttribute(): string
@@ -69,9 +79,10 @@ class Position extends BaseModel
 
     private function getMeta(): array
     {
-        if (is_array($this->meta)) {
+        if (\is_array($this->meta)) {
             return $this->meta;
         }
+
         return json_decode($this->meta ?? '', true) ?? [];
     }
 }

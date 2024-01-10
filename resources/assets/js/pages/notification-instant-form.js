@@ -1,6 +1,6 @@
-$(document).ready(function () {
-    $('.select-type').change(function () {
-        $(this).closest('.row').find('.select2').prop('disabled', true);
-        $(this).closest('div').find('.select2').prop('disabled', false);
+$(function () {
+    $(document).on('change', '.select-type', function () {
+        $(this).parent().parent().find('.select2-ajax').prop('disabled', true);
+        $(this).parent().find('.select2-ajax').prop('disabled', false);
     });
 });

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -14,15 +29,16 @@ class BannerContentController
 {
     public function list(PromotionPosition $promotionPosition, Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
+        $pageSize = $request->get('p', config('pagination.default_per_page'));
 
         $bannerContents = $promotionPosition->banners()->with('position');
 
         if ($request->filled('s')) {
             $searchKey = $request->get('s');
             $bannerContents->where('id', '=', $searchKey)
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('subtitle', 'LIKE', "%$searchKey%");
+                ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                ->orWhere('subtitle', 'LIKE', "%{$searchKey}%")
+            ;
         }
 
         if ($request->filled('is_active')) {
@@ -33,7 +49,6 @@ class BannerContentController
 
         return WebResponse::view('modules.marketing.promotion-position.banner.list', get_defined_vars());
     }
-
 
     public function save(Request $request)
     {
@@ -47,9 +62,9 @@ class BannerContentController
 
         $imageMobileData = json_decode($storeBannerContentValidator->get('mobile_image'), true);
         if ($imageMobileData) {
-            $imageMobileData['entity_type'] = 'marketing_banner_contents';
-            $imageMobileData['entity_id'] = $bannerContent->getKey();
-            $imageMobile = Attachment::createOrUpdate($imageMobileData, $bannerContent->title);
+            $imageMobileData['entity_type']  = 'marketing_banner_contents';
+            $imageMobileData['entity_id']    = $bannerContent->getKey();
+            $imageMobile                     = Attachment::createOrUpdate($imageMobileData, $bannerContent->title);
             $bannerContent->mobile_image_url = $imageMobile->url ?? null;
             $bannerContent->mobileImage()->associate($imageMobile);
             $bannerContent->save();
@@ -57,9 +72,9 @@ class BannerContentController
 
         $imageDesktopData = json_decode($storeBannerContentValidator->get('desktop_image'), true);
         if ($imageDesktopData) {
-            $imageDesktopData['entity_type'] = 'marketing_banner_contents';
-            $imageDesktopData['entity_id'] = $bannerContent->getKey();
-            $imageDesktop = Attachment::createOrUpdate($imageDesktopData, $bannerContent->title);
+            $imageDesktopData['entity_type']  = 'marketing_banner_contents';
+            $imageDesktopData['entity_id']    = $bannerContent->getKey();
+            $imageDesktop                     = Attachment::createOrUpdate($imageDesktopData, $bannerContent->title);
             $bannerContent->desktop_image_url = $imageDesktop->url ?? null;
             $bannerContent->desktopImage()->associate($imageDesktop);
             $bannerContent->save();

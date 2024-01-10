@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
@@ -20,7 +33,6 @@ use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowManager;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Validators\DirectPaymentValidator;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Gate;
@@ -34,11 +46,11 @@ class PaymentController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $payments = (new PaymentFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
-            ->paginate($pageSize);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view('modules.salesflow.payment.list', compact('payments'));
     }
@@ -47,14 +59,14 @@ class PaymentController
     public function directRequest(Request $request)
     {
         $validator = DirectPaymentValidator::fromRequest($request->all());
-        if ($validator->hasErrors() or $validator->hasCustomError()) {
+        if ($validator->hasErrors() || $validator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $ip = $request->ip();
+        $ip      = $request->ip();
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
-        $user = UserService::user();
+        $user   = UserService::user();
         $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
 
         $response = Gate::inspect('directPay', [PaymentModel::class, $entity]);
@@ -62,16 +74,17 @@ class PaymentController
             return redirect()->back()->withErrors($response->message());
         }
 
-        $cart = CartInitiator::init($user, $ip);
+        $cart     = CartInitiator::init($user, $ip);
         $cartItem = CartItem::newItem($cart, $entity);
         event(new AddedItemToCart($cart, $cartItem, $user));
         $cart->pending()->save();
 
         $gateway = Gateway::getCurrent($request->get('gateway'));
+
         /** @var PaymentModel $payment */
         $payment = PaymentModel::init($cart, $gateway, $request->ip());
 
-        if ($payment->amount === 0) {
+        if (0 === $payment->amount) {
             $payment->verifyPayment()->paid()->save();
 
             event(new PaymentPaid($payment, $user));
@@ -80,7 +93,7 @@ class PaymentController
             return JsonResponse::success('پرداخت با موفقیت انجام شد.');
         }
 
-        $callback = function ($driver, $transactionId) use ($payment) {
+        $callback = static function ($driver, $transactionId) use ($payment): void {
             $payment->transaction_id = $transactionId;
             $payment->save();
         };
@@ -92,8 +105,9 @@ class PaymentController
                 ->config($gateway->auth_info->data)
                 ->callbackUrl($callbackUrl)
                 ->purchase((new Invoice())->amount($payment->amount), $callback)
-                ->pay()->render();
-        } catch (Exception $e) {
+                ->pay()->render()
+            ;
+        } catch (\Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
             return WebResponse::redirectBack(501)->withErrors('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
@@ -103,7 +117,7 @@ class PaymentController
     // TODO: use pay flow manager
     public function directResponse(Request $request, PaymentModel $payment)
     {
-        $user = UserService::user();
+        $user    = UserService::user();
         $gateway = $payment->gateway;
         $backUrl = Cookie::get('payment_back_url');
         Cookie::forget('payment_back_url');
@@ -114,19 +128,21 @@ class PaymentController
                 ->config($gateway->auth_info->data)
                 ->amount($payment->amount)
                 ->transactionId($payment->transaction_id)
-                ->verify();
+                ->verify()
+            ;
 
-            $payment->ref_id = $receipt->getReferenceId();
+            $payment->ref_id    = $receipt->getReferenceId();
             $payment->authority = $request->get('Authority');
             $payment->verifyPayment()->paid()->save();
 
             event(new PaymentPaid($payment, $user));
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
 
             $payment->addErrorMessage($e->getMessage())
                 ->failed()
-                ->save();
+                ->save()
+            ;
             event(new PaymentFailed($payment, $user));
 
             $errorMessage = $e instanceof InvalidPaymentException ? $e->getMessage()
@@ -135,10 +151,10 @@ class PaymentController
             return WebResponse::view(
                 'modules.salesflow.payment.failed',
                 [
-                    'message' => $errorMessage,
+                    'message'    => $errorMessage,
                     'entityType' => $entity->getMorphClass(),
-                    'entityId' => $entity->id,
-                    'backUrl' => $backUrl,
+                    'entityId'   => $entity->id,
+                    'backUrl'    => $backUrl,
                 ]
             );
         }
@@ -148,10 +164,10 @@ class PaymentController
         return WebResponse::view(
             'modules.salesflow.payment.success',
             [
-                'message' => 'پرداخت با موفقیت انجام شد.',
+                'message'    => 'پرداخت با موفقیت انجام شد.',
                 'entityType' => $entity->getMorphClass(),
-                'entityId' => $entity->id,
-                'backUrl' => $backUrl,
+                'entityId'   => $entity->id,
+                'backUrl'    => $backUrl,
             ]
         );
     }
@@ -159,7 +175,8 @@ class PaymentController
     public function redirect(PaymentModel $payment, Request $request): View
     {
         $data = (new PayFlowManager($payment, new PayHasher()))
-            ->pay($request->get('hash'));
+            ->pay($request->get('hash'))
+        ;
 
         return WebResponse::view('redirect', $data->toArray());
     }
@@ -167,7 +184,8 @@ class PaymentController
     public function callback(PaymentModel $payment, Request $request): View
     {
         $data = (new PayFlowManager($payment, new PayHasher()))
-            ->verify($request->get('hash'), $request->except('hash'));
+            ->verify($request->get('hash'), $request->except('hash'))
+        ;
 
         return WebResponse::view('redirect', $data->toArray());
     }

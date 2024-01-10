@@ -1,3 +1,4 @@
+@php($tab = request('tab'))
 <div class="header p-0 card-info sticky-header">
     <div class="item cursor-pointer {{ !$tab || $tab == 'info' ? 'active' : '' }}">
         <i class="icon si-info-r"></i>
