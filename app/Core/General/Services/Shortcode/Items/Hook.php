@@ -33,7 +33,7 @@ class Hook extends BaseShortcode
 
         $type    = $attributes['type'];
         $hook    = HookEntity::query()->find($attributes['id']);
-        $hookUrl = Setting::query()->where('key', 'hook_url_variabled')->first()?->value;
+        $hookUrl = \setting('hook_url_variabled');
         $label   = $hook->slug;
 
         if(!$hookUrl){
