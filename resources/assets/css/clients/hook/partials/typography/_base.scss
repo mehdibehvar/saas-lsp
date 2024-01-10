@@ -1,41 +1,46 @@
-@mixin typography($fs,$fw,$lh){
-    font-size: #{$fs};
-    font-weight: #{$fw};
-    line-height: #{$lh};
+@mixin typographyVariables($type,$fs,$fw,$lh){
+    --#{$subClass}-t-#{$type}-fs: #{$fs};
+    --#{$subClass}-t-#{$type}-fw: #{$fw};
+    --#{$subClass}-t-#{$type}-lh: #{$lh};
+}
+@mixin typographyProperty($type){
+    font-size: var(--#{$subClass}-t-#{$type}-fs);
+    font-weight: var(--#{$subClass}-t-#{$type}-fw);
+    line-height: var(--#{$subClass}-t-#{$type}-lh);
 }
 @mixin typography-h1{
-    @include typography(60px,900,79px)
+    @include typographyProperty('h1');
 }
 .#{$subClass}t-h1{
     @include typography-h1
 }
 @mixin typography-h2{
-    @include typography(44px,900,74px)
+    @include typographyProperty('h2');
 }
 .#{$subClass}t-h2{
     @include typography-h2
 }
 @mixin typography-text{
-    @include typography(17px,500,38px)
+    @include typographyProperty('text');
 }
 .#{$subClass}t-text{
     @include typography-text;
     color: var(--secondary-85);
 }
 @mixin typography-text-bold{
-    @include typography(17px,800,38px)
+    @include typographyProperty('text-bold');
 }
 .#{$subClass}t-text-bold{
     @include typography-text-bold
 }
 @mixin typography-title{
-    @include typography(24px,700,40px)
+    @include typographyProperty('title');
 }
 .#{$subClass}t-title{
     @include typography-title
 }
 @mixin typography-title-sm{
-    @include typography(20px,700,40px)
+    @include typographyProperty('title-sm');
 }
 .#{$subClass}t-title-sm{
     @include typography-title-sm

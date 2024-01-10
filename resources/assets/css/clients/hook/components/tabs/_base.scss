@@ -3,7 +3,7 @@
     display: flex;
     align-items: start;
     gap: 4px;
-    margin: 74px 0 48px;
+    padding: 74px 0 48px;
     > * {
         position: relative;
         display: -webkit-flex;
@@ -11,6 +11,7 @@
         flex-direction: column;
         align-items: center;
         padding: 0 24px 41px;
+        text-align: center;
         @include typography-title;
         transition: all ease-in-out .1s;
         &:before, &:after{
@@ -44,4 +45,16 @@
             }
         }
     }
+    //&.sticky-tab{
+    //    transition: all ease-in-out .15s;
+    //    &.fixed{
+    //        position: fixed;
+    //        top: var(--radius-md);
+    //        background: white;
+    //        z-index: 1;
+    //        padding: 24px 40px;
+    //        border-radius: var(--radius-md);
+    //        box-shadow: 0 0 20px rgba(0,0,0,.15);
+    //    }
+    //}
 }

@@ -30,6 +30,7 @@
         }
         .banner{
             border-radius: var(--radius-lg);
+            width: 100%;
         }
     }
     &-image{
@@ -42,6 +43,8 @@
         .bg{
             position: absolute;
             inset: 0;
+            width: var(--w);
+            height: var(--h);
         }
         .icon{
             --size: 50px;
@@ -76,7 +79,7 @@
             }
             &.header{
                 width: 50%;
-                right: 14%;
+                right: 15%;
                 z-index: -1;
                 margin-top: -100px;
             }

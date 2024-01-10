@@ -1,0 +1,25 @@
+.#{$subClass}body{
+    padding-top: 75px;
+}
+.#{$subClass}section-header{
+    .#{$subClass}t-h1{
+        margin: 20px 0 90px;
+    }
+}
+.#{$subClass}section-form{
+    .#{$subClass}shape-svg-arrow{
+        left: -20px;
+        top: -60px;
+        width: 160px;
+    }
+    .#{$subClass}card{
+        margin-bottom: 90px;
+    }
+}
+.#{$subClass}section-footer{
+    .#{$subClass}shape-footer-pattern{
+        top: 55px;
+        width: 70%;
+        right: 0;
+    }
+}

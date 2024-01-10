@@ -17,7 +17,7 @@
     align-items: center;
     position: relative;
     padding-top: 10px;
-    .#{$subClass}t-h2{
+    .#{$subClass}form-title{
         margin: 32px 0 94px;
     }
     .#{$subClass}card{
@@ -30,7 +30,7 @@
     }
     .#{$subClass}shape-footer-line{
         position: absolute;
-        bottom: -17%;
+        bottom: -15%;
         right: -120px;
     }
 }

@@ -1,7 +1,6 @@
 $subClass: 'ls-client-hook-';
 @import "partials/partials";
 @import "components/components";
-@import "plugins/plugins";
 @import "partials/responsive";
 body{
     font-family: 'Modam';
@@ -12,4 +11,8 @@ body{
 }
 body, html{
     width: 100%;
+    overflow-x: hidden;
+}
+html {
+    scroll-behavior: smooth;
 }

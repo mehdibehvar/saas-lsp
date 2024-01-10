@@ -30,7 +30,7 @@
         border-color: var(--primary-60);
         --spinner-color: var(--primary);
     }
-    &:not(:focus, :active, .active){
+    &:not(:hover, :focus, :active, .active){
         svg{
             filter: brightness(100);
         }
@@ -38,5 +38,6 @@
     svg {
         width: 20px;
         height: 20px;
+        @include transition-fill;
     }
 }
