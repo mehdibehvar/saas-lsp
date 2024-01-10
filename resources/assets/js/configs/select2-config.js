@@ -31,34 +31,39 @@ export const select2Ajax = function (selector, callback) {
 $(function() {
     $('.select2').select2({
         placeholder: 'انتخاب کنید',
-        width: 'resolve',
-
     });
     $('.select2-sm').select2({
         placeholder: 'انتخاب کنید',
         selectionCssClass: "sm",
-        width: 'resolve',
-
     });
     $('.select2-solid').select2({
         placeholder: 'انتخاب کنید',
         selectionCssClass: "b-0",
         dropdownCssClass: "b-0",
-        width: 'resolve',
-
     });
     $('.select2-sm-solid').select2({
         placeholder: 'انتخاب کنید',
         selectionCssClass: "sm b-0",
         dropdownCssClass: "b-0",
-        width: 'resolve',
-
     });
     $(".select2-tags").select2({
         placeholder: 'تایپ کنید',
         tags: true,
-        width: 'resolve',
-
+    });
+    $(".select2-tags-sm").select2({
+        placeholder: 'تایپ کنید',
+        selectionCssClass: "sm",
+        tags: true,
+    });
+    $(".select2-tags-solid").select2({
+        placeholder: 'تایپ کنید',
+        selectionCssClass: "solid",
+        tags: true,
+    });
+    $(".select2-tags-solid-sm").select2({
+        placeholder: 'تایپ کنید',
+        selectionCssClass: "solid sm",
+        tags: true,
     });
 
     select2Ajax('.select2-ajax', function (data) {
