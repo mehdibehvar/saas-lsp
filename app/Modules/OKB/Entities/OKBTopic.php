@@ -37,7 +37,7 @@ use Illuminate\Support\Carbon;
  * relations
  * @property OKBReply[]|HasMany $replies
  * @property User $creator
- * @property Model $entity
+ * @property BaseModel $entity
  * @property SuperType $customType
  */
 class OKBTopic extends BaseModel implements HasAttachmentContract

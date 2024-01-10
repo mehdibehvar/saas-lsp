@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
+use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
@@ -28,7 +30,6 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;

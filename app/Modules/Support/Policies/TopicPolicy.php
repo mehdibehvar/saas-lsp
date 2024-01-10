@@ -6,14 +6,14 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\Support\Entities\Topic;
-use Illuminate\Database\Eloquent\Model;
 
 class TopicPolicy extends Policy
 {
     protected string $module = 'support';
 
-    public function isOwner(User $user, Model $entity): bool
+    public function isOwner(User $user, BaseModel $entity): bool
     {
         /** @var Topic $entity */
         return $entity->creator_id == $user->id;

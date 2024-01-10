@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Listeners;
 
+use App\Models\BaseModel;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\NotificationMessage;
@@ -30,7 +31,6 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class BusinessEventNotifier implements ShouldQueue
@@ -53,7 +53,7 @@ class BusinessEventNotifier implements ShouldQueue
 
     private function getNotifications(
         Event $currentEvent,
-        ?Model $eventEntity
+        ?BaseModel $eventEntity
     ): Collection {
         return NotificationMessage::query()
             ->where('event_id', '=', $currentEvent->id)

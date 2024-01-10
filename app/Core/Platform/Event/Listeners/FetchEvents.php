@@ -2,10 +2,11 @@
 
 namespace App\Core\Platform\Event\Listeners;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Exception;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
