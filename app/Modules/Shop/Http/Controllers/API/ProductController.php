@@ -56,18 +56,19 @@ class ProductController extends Controller
     public function filter(Request $request)
     {
         $filterableAttributes = [];
-        $categories           = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
-        $variants             = Variant::where('inventory', '>=', 1);
-
+        $categories           = [];
         if ($request->filled('category_id')) {
-            $categoryId           = $request->get('category_id');
+            $categoryId           = (int) $request->get('category_id');
             $category             = Term::findOrFail($categoryId);
             $filterableAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
             $categories           = Term::whereParentId($categoryId)->get();
 
-            $variants = $variants->whereHas('product', static function ($query) use ($categoryId): void {
+            $variants = Variant::whereHas('product', static function ($query) use ($categoryId): void {
                 $query->where('category_id', $categoryId);
-            });
+            })->where('inventory', '>=', 1);
+        } else {
+            $categories = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
+            $variants   = Variant::where('inventory', '>=', 1);
         }
 
         $minPrice = $variants->min('price_percent');
