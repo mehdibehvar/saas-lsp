@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\DTOs\TaskDTO;
@@ -23,10 +38,10 @@ class TaskController
 {
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser = UserService::user();
+        $currentUser  = UserService::user();
         $taskPriority = TaskPriority::cases();
-        $user = User::query()->find($request->get('user'));
-        $html = WebResponse::viewRender(
+        $user         = User::query()->find($request->get('user'));
+        $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
@@ -36,34 +51,37 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey = $request->get('s');
+        $searchKey         = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedPositions = Position::query()
+        $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
 
         $data = User::query()
-            ->whereHas('employee', function (Builder $query) use ($allowedPositions) {
+            ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
                 $query->whereIn('position_id', $allowedPositions)
-                    ->orWhere(function (Builder $query) use ($allowedPositions) {
+                    ->orWhere(static function (Builder $query) use ($allowedPositions): void {
                         foreach ($allowedPositions as $positionId) {
-                            $query->orWhereJsonContains('other_positions', "$positionId");
+                            $query->orWhereJsonContains('other_positions', "{$positionId}");
                         }
-                    });
+                    })
+                ;
             })
             ->search($searchKey)
-            ->get(['id', 'display_name']);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
 
     public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
     {
-        $updating = $task->exists;
+        $updating     = $task->exists;
         $beforeUpdate = clone $task;
-        $validator = TaskValidator::validateOrFail($request->all());
-        $currentUser = UserService::user();
+        $validator    = TaskValidator::validateOrFail($request->all());
+        $currentUser  = UserService::user();
 
         $user = TaskUtility::findUser(
             $validator->get('mobile'),
@@ -80,7 +98,8 @@ class TaskController
             ->setState($validator->get('state'))
             ->setOwner($validator->get('owner'))
             ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
-            ->setPriority(TaskPriority::from($validator->get('priority')));
+            ->setPriority(TaskPriority::from($validator->get('priority')))
+        ;
 
         if (!$updating) {
             $taskData->setCreatorId($currentUser->id);
@@ -90,7 +109,7 @@ class TaskController
 
         if ($updating) {
             event(new TaskUpdated($beforeUpdate, $task, $currentUser));
-        }else {
+        } else {
             event(new CreatedTask($task, $currentUser));
         }
 

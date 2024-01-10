@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -15,18 +30,16 @@ class PromotionPositionController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-
-        $promotionPositions = (new PromotionPositionFilter)
+        $promotionPositions = (new PromotionPositionFilter())
             ->search($request->get('s'))
-            ->paginate($pageSize);
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
-        $containers = PromotionPositionContainer::persianList();
+        $containers  = PromotionPositionContainer::persianList();
         $bannerTypes = PromotionPositionBannerType::persianList();
 
         return WebResponse::view('modules.marketing.promotion-position.list', get_defined_vars());
     }
-
 
     public function save(Request $request)
     {
@@ -37,6 +50,7 @@ class PromotionPositionController
         } else {
             PromotionPosition::create($storePromotionPositionValidator->validated());
         }
+
         return JsonResponse::success('جایگاه های پروموشن با موفقیت ذخیره شد.');
     }
 

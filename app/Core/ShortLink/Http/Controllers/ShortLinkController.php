@@ -69,7 +69,7 @@ class ShortLinkController
             ->withUtmCampaign()
             ->setCreatorId($user->id)
             ->setSource(ShortLinkSource::find($validator->get('source')))
-            ->setDomainId((int)$validator->get('domain_id'))
+            ->setDomainId((int) $validator->get('domain_id'))
             ->setSlug($validator->get('slug'))
         ;
 
@@ -97,17 +97,20 @@ class ShortLinkController
         return JsonResponse::success('لینک شما با موفقیت حذف شد.');
     }
 
-    public function getDomains(Request $request, LinkShortenerManager $manager)
+    public function getDomainsForSelect(Request $request, LinkShortenerManager $manager)
     {
+        $page      = $request->get('page', 1);
+        $searchKey = $request->get('s', '');
+
         try {
             $domains = Cache::remember(
-                'link_shortener_domains',
+                'link_shortener_domains' . $searchKey,
                 60 * 60 * 24,
-                static function () use ($manager, $request) {
-                    return $manager->getDomains(
+                static function () use ($manager, $searchKey, $page) {
+                    return $manager->getDomainsForSelect(
                         (new DomainParams())
-                            ->setPage($request->get('page', 1))
-                            ->setSearch($request->get('s'))
+                            ->setPage($page)
+                            ->setSearch($searchKey)
                             ->setSort('desc')
                     );
                 }
@@ -117,7 +120,6 @@ class ShortLinkController
 
             return [];
         }
-
 
         return JsonResponse::success('', ['data' => $domains]);
     }

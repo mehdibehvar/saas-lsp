@@ -40,8 +40,9 @@
                     <div class="col-lg-6">
                         <div class="input-group">
                             <label>ایجاد کنندگان مجاز</label>
-                            <select name="allowed_initiators[]" multiple id="allowed_initiators" class="select2">
-                                @if(isset($workflow) && $workflow->allowed_initiators && count($workflow->allowed_initiators) > 0)
+                            <select name="allowed_initiators[]" multiple id="allowed_initiators"
+                                    class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                                @if(isset($workflow) && $workflow->allowed_initiators)
                                     @foreach($workflow->getAllowedInitiators() as $position)
                                         <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
                                     @endforeach
@@ -54,7 +55,8 @@
                     <div class="col-lg-6 align-self-start">
                         <div class="input-group">
                             <label>مدیر فرایند</label>
-                            <select name="workflow_manager" id="workflow_manager" class="select2">
+                            <select name="workflow_manager" id="workflow_manager" class="select2-template"
+                                    data-template="users" data-ajax_url="{{ route('api.users.list') }}">
                                 @if(isset($workflow) && $workflow->manager)
                                     <option value="{{ $workflow->workflow_manager }}" selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif

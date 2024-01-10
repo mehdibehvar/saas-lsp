@@ -30,7 +30,8 @@
         <div class="row">
             <div class="col-3">
                 <div class="input-group">
-                    <select name="domain_id" class="ltr"
+                    <select name="domain_id" class="select2-standard" data-dir="ltr"
+                            data-ajax_url="{{ route('core.shortlink.domains') }}"
                             data-placeholder="Choose domain" {{ isset($shortLink) ? 'disabled' : '' }}>
                         @isset($shortLink)
                             <option value="{{ $shortLink->domain_id }}"

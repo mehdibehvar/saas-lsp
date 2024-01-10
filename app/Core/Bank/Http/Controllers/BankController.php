@@ -1,25 +1,41 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Bank\Http\Controllers;
 
-use App\Core\Bank\Http\Filters\BankFilter;
-use App\Core\Bank\Http\Resources\BankResource;
+use App\Core\Bank\Entities\Bank;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class BankController extends Controller
 {
-    public function list(Request $request)
+    public function getForSelect(Request $request)
     {
-        if ($request->ajax()) {
-            $banks = (new BankFilter)
-                ->select(['*'])
-                ->search($request->get('s'))
-                ->latest()
-                ->paginate();
+        $searchKey = $request->get('s');
+        $key       = $request->get('key', 'id');
+        $value     = $request->get('value', 'bank_name');
 
-            return BankResource::collection($banks);
-        }
+        $data = Bank::query()
+            ->search($searchKey)
+            ->select(["{$key} as key", "{$value} as value"])
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
+        return JsonResponse::success('', compact('data'));
     }
 }

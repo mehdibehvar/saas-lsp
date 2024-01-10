@@ -32,24 +32,27 @@ class CouponController
 {
     public function list(Request $request)
     {
-        $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $coupons         = (new CouponFilter())
+        $coupons = (new CouponFilter())
             ->withCount(['paidCarts'])
             ->with(['paidCarts'])
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->orderByDesc('created_at')
-            ->paginate($paginatePerPage)
+            ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
 
         foreach ($coupons as $coupon) {
             $coupon->total_paid_carts_price       = $coupon->carts->sum('final_price');
-            $coupon->total_applied_discount_price = ($coupon->carts->sum('total_price') - $coupon->total_paid_carts_price);
+            $coupon->total_applied_discount_price = (
+                $coupon->carts->sum('total_price') - $coupon->total_paid_carts_price
+            );
         }
+
+        $types = CouponType::cases();
 
         return WebResponse::view(
             'modules.salesflow.coupon.list',
-            compact('coupons')
+            compact('coupons', 'types')
         );
     }
 
@@ -64,8 +67,8 @@ class CouponController
             UserService::userId(),
             $validator->get('label'),
             CouponType::from($validator->get('type')),
-            (int)$validator->get('value'),
-            (int)$validator->get('capacity'),
+            (int) $validator->get('value'),
+            (int) $validator->get('capacity'),
             $availableCount
         );
         $data
@@ -73,11 +76,11 @@ class CouponController
             ->setApplicableUsers($validator->get('applicable_users'))
             ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice((int)$validator->get('min_cart_price'))
-            ->setLimitPerUser((int)$validator->get('limit_per_user'))
+            ->setMinCartPrice((int) $validator->get('min_cart_price'))
+            ->setLimitPerUser((int) $validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
-            ->setOwnerId((int)$validator->get('owner_id'))
+            ->setOwnerId((int) $validator->get('owner_id'))
         ;
 
         $coupon->prepareCoupon($data)->save();

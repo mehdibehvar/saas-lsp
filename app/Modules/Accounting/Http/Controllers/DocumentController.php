@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -19,11 +34,12 @@ class DocumentController
 {
     public function list(Request $request)
     {
-        $documents = (new DocumentFilter)
+        $documents = (new DocumentFilter())
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->orderByDesc('created_at')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view(
             'modules.accounting.document.list',
@@ -34,13 +50,14 @@ class DocumentController
     public function getForSelect(Request $request)
     {
         $currentDocumentId = $request->get('currentDocument');
-        $data = AccountingDocument::query()
-            ->when($currentDocumentId, function (Builder $query) use ($currentDocumentId) {
+        $data              = AccountingDocument::query()
+            ->when($currentDocumentId, static function (Builder $query) use ($currentDocumentId): void {
                 $query->where('id', '!=', $currentDocumentId);
             })
             ->select(['doc_id', 'id', 'description1'])
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
-            ->toArray();
+            ->toArray()
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
@@ -63,22 +80,22 @@ class DocumentController
     public function createOrUpdate(Request $request, AccountingDocument $accountingDocument)
     {
         $validator = DocumentValidator::validateOrFail($request->all());
-        $data = $validator->only([
-                                     'doc_id', 'type', 'parent_id', 'payment_id', 'user_id',
-                                     'entity_type', 'entity_id', 'description1', 'description2',
-                                     'is_temporary', 'paid_at', 'records',
-                                 ]);
+        $data      = $validator->only([
+            'doc_id', 'type', 'parent_id', 'payment_id', 'user_id',
+            'entity_type', 'entity_id', 'description1', 'description2',
+            'is_temporary', 'paid_at', 'records',
+        ]);
 
-        $accountingDocument->created_by = UserService::userId();
-        $accountingDocument->doc_id = $data['doc_id'];
-        $accountingDocument->type = $data['type'] ?? null;
-        $accountingDocument->parent_id = $data['parent_id'] ?? null;
-        $accountingDocument->payment_id = $data['payment_id'] ?? null;
-        $accountingDocument->user_id = $data['user_id'] ?? null;
+        $accountingDocument->created_by   = UserService::userId();
+        $accountingDocument->doc_id       = $data['doc_id'];
+        $accountingDocument->type         = $data['type']         ?? null;
+        $accountingDocument->parent_id    = $data['parent_id']    ?? null;
+        $accountingDocument->payment_id   = $data['payment_id']   ?? null;
+        $accountingDocument->user_id      = $data['user_id']      ?? null;
         $accountingDocument->description1 = $data['description1'] ?? null;
         $accountingDocument->description2 = $data['description2'] ?? null;
         $accountingDocument->is_temporary = $data['is_temporary'];
-        $accountingDocument->paid_at = ! empty($data['paid_at']) ? $data['paid_at'] : null;
+        $accountingDocument->paid_at      = !empty($data['paid_at']) ? $data['paid_at'] : null;
         $accountingDocument->save();
 
         $accountingDocument->records()->forceDelete();
@@ -87,10 +104,10 @@ class DocumentController
             if (!isset($record['account_id'])) {
                 continue;
             }
-            unset($record['related_entity']);
-            unset($record['related_id']);
+            unset($record['related_entity'], $record['related_id']);
+
             $record['document_id'] = $accountingDocument->id;
-            $records[] = $record;
+            $records[]             = $record;
         }
         AccountingRecord::query()->insert($records);
 
@@ -119,8 +136,8 @@ class DocumentController
         }
 
         $closure = $account->account_related_entity?->getRelatedEntities();
-        $data = $closure ? $closure($request->get('s')) : [];
-        $table = $account->account_related_entity?->toTableName();
+        $data    = $closure ? $closure($request->get('s')) : [];
+        $table   = $account->account_related_entity?->toTableName();
 
         return JsonResponse::success('', compact('data', 'table'));
     }

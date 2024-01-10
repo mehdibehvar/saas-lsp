@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-10 d-flex align-items-center">
-                    @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
+                    @foreach($types as $type)
                         <a href="{{ route('salesflow.coupon.list', ['type' => $type->value]) }}"
                            class="btn-circle m-0 sm {{ $type->toIcon() }}" title="{{ $type->toPersian() }}"></a>
                     @endforeach
@@ -54,53 +54,4 @@
 
 @section('footer')
     @include('Script::date-picker')
-    <script type="module">
-        $(document).ready(function () {
-            $('#applicable_products, #must_have_products').select2({
-                ajax: {
-                    url: '{{ route('getAvailableForPurchase') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.table + ',' + item.id,
-                                text: item.table_fa + ' > ' + item.title,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('#applicable_users').select2({
-                ajax: {
-                    url: '/api/v1/users',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            })
-        });
-    </script>
 @endsection
