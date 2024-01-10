@@ -47,13 +47,16 @@ class ProductItemTransformer extends BaseTransformer
         'publishedItems',
         'parent',
         'log',
-        'enrollmentLog',
         'rootItem',
         'kataQuestion',
         'fields',
         'children',
         'publishedChildren',
         'attachments',
+    ];
+
+    protected array $defaultIncludes = [
+        'log',
     ];
 
     /** You can un-comment fields that want never present:
@@ -140,18 +143,11 @@ class ProductItemTransformer extends BaseTransformer
         return $this->item($parent, new self($this->request), 'parent');
     }
 
-    public function includeLog(ProductItem $productItem): Item
+    public function includeLog(ProductItem $productItem): ?Item
     {
         $log = $productItem->log;
 
         return $this->item($log, new EnrollmentLogTransformer($this->request), 'log');
-    }
-
-    public function includeEnrollmentLog(ProductItem $productItem): Item
-    {
-        $enrollmentLog = $productItem->enrollmentLog;
-
-        return $this->item($enrollmentLog, new EnrollmentLogTransformer($this->request), 'enrollmentLog');
     }
 
     public function includeRootItem(ProductItem $productItem): Item
@@ -196,7 +192,7 @@ class ProductItemTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
-    public function addLocked($model)
+    public function addLocked($model): bool
     {
         return $this->productItemLockService && $this->productItemLockService->isLock($model);
     }
