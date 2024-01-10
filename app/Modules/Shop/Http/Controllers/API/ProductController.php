@@ -37,6 +37,7 @@ class ProductController extends Controller
         $productsFilter = (new ProductFilter());
         $productsFilter->byStatus(ProductStatus::OnSale->value)
             ->byAttributes($request)
+            ->byCategory($request)
             ->byPrices($request)
             ->bySort($request)
             ->with(['attributes', 'variants'])
@@ -62,9 +63,9 @@ class ProductController extends Controller
             $category             = Term::findOrFail($categoryId);
             $filterableAttributes = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
             $categories           = Term::whereParentId($categoryId)->get();
-
-            $variants = Variant::whereHas('product', static function ($query) use ($categoryId): void {
-                $query->where('category_id', $categoryId);
+            $categoryIds          = $categories->pluck('id')->toArray();
+            $variants             = Variant::whereHas('product', static function ($query) use ($categoryIds): void {
+                $query->whereIn('category_id', $categoryIds);
             })->where('inventory', '>=', 1);
         } else {
             $categories = Term::whereType('category')->whereModule('shop')->whereNull('parent_id')->get();
