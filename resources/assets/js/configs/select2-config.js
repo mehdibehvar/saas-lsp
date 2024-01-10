@@ -122,29 +122,25 @@ $(function () {
         tags: true,
     });
     $(".select2-tags-sm").select2({
-        placeholder: 'تایپ کنید',
+        placeholder: function () {
+            return $(this).data('placeholder') ?? 'تایپ کنید';
+        },
         selectionCssClass: "sm",
         tags: true,
     });
     $(".select2-tags-solid").select2({
-        placeholder: 'تایپ کنید',
+        placeholder: function () {
+            return $(this).data('placeholder') ?? 'تایپ کنید';
+        },
         selectionCssClass: "solid",
         tags: true,
     });
     $(".select2-tags-solid-sm").select2({
-        placeholder: 'تایپ کنید',
+        placeholder: function () {
+            return $(this).data('placeholder') ?? 'تایپ کنید';
+        },
         selectionCssClass: "solid sm",
         tags: true,
-
-    select2Ajax('.select2-ajax', function (data) {
-        return {
-            results: data.data.data.map(item => {
-                return {
-                    id: item.id,
-                    text: item.display_name,
-                };
-            }),
-        };
     });
 
     select2Standard();
