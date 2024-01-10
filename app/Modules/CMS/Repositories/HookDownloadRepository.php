@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Repositories;
 
 use App\Modules\CMS\Entities\HookDownload;
-use Prettus\Repository\Eloquent\BaseRepository;
+use App\Repositories\BaseRepository;
 
 class HookDownloadRepository extends BaseRepository
 {

@@ -23,13 +23,21 @@ import {count} from "@ckeditor/ckeditor5-utils";
 //     }, 2000);
 // })
 
-$(function() {
+
+$('#section-form').on('DOMSubtreeModified', function(){
+    countDown()
+});
+
+function countDown(){
     let autoDownload = $('.auto-download')
-    if (autoDownload.length) {
+    if (autoDownload.length && autoDownload.data('time')) {
         autoDownload.each(function() {
             let time = autoDownload.data('time')
+            $(this).data('time', null)
             let redirect = autoDownload.data('redirect')
+            $(this).data('redirect', null)
             let countdown = autoDownload.data('countdown')
+            $(this).data('countdown', null)
             setInterval(function (){
                 if (time !== 0) {
                     $(countdown).text(time+' ثانیه تا دانلود')
@@ -42,4 +50,4 @@ $(function() {
             }, 1000);
         });
     }
-});
+}

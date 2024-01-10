@@ -21,7 +21,7 @@ class HookDownloadDTO
         $self->mobile = $request->get('mobile');
         $self->email = $request->get('email');
         $self->fullName = $request->get('full_name');
-        $self->page = $request->headers->get('referer');
+        $self->page = $request->headers->get('referer') ?? '';
 
         return $self;
     }

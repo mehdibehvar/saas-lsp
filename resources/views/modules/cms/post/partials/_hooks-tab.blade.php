@@ -3,7 +3,7 @@
         <span>
             <i class="icon si-anchor"></i>
             <span>{{ $hook->title_fa }}</span>
-            <span class="sm copy-toast  row-icon btn-circle si-link-2-r" data-jsc="copy"
+            <span class="sm copy-toast  row-icon btn-circle si-link-2-r me-auto" data-jsc="copy"
                   data-value="{{ $hook->landing_short_url }}"></span>
             <span class="sm copy-toast  row-icon btn-circle si-keyboard" data-jsc="copy"
                   data-value="{{ $hook->form_short_code }}"></span>

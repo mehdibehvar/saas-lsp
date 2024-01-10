@@ -20,10 +20,10 @@ namespace App\Modules\CMS\Entities;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\BaseModel;
 
-class HookDownload extends Model
+class HookDownload extends BaseModel
 {
     use HasFactory;
 
