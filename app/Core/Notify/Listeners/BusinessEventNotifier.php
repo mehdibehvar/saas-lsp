@@ -31,6 +31,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class BusinessEventNotifier implements ShouldQueue
@@ -53,7 +54,7 @@ class BusinessEventNotifier implements ShouldQueue
 
     private function getNotifications(
         Event $currentEvent,
-        ?BaseModel $eventEntity
+        BaseModel|Model|null $eventEntity
     ): Collection {
         return NotificationMessage::query()
             ->where('event_id', '=', $currentEvent->id)
