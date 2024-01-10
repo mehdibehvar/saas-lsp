@@ -112,6 +112,7 @@ class SendHookFileService
             'name'      => $this->sendHookFileDTO->getFullName(),
             'email'     => $this->sendHookFileDTO->getEmail(),
             'mobile'    => $this->sendHookFileDTO->getMobile(),
+            'count'     => 0,
             'referrers' => [
                 [
                     'page' => $this->sendHookFileDTO->getPage(),

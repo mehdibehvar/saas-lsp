@@ -35,7 +35,7 @@ class AuthController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
-        
+
         return JsonResponse::success('');
     }
 
@@ -85,6 +85,13 @@ class AuthController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
         $avatar->setAfterResponse($response->user());
+        if ($request->has('from_hook')) {
+            $response->user()->update([
+                'meta' => [
+                    'from_hook' => true,
+                ]
+            ]);
+        }
 
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\CMS\DTOs\HookDownloadDTO;
 use App\Modules\CMS\Enums\HookDownloadType;
@@ -42,7 +43,7 @@ class HookDownloadController extends BaseClientAPIController
     public function store($hookId, HookDownloadStoreRequest $request): JsonResponse
     {
         $hook = $this->hookRepository->find($hookId);
-        $user = auth()->user();
+        $user = UserService::user();
         if (!$user && $hook->fields['conditions']['required_login']) {
             return $this->response->failed('ابتدا لاگین کنید');
         }
@@ -51,6 +52,9 @@ class HookDownloadController extends BaseClientAPIController
         $sendHookFileDto->setHookId($hook->id);
         if ($user) {
             $sendHookFileDto->setUserId($user->id);
+        }
+        if(isset($user->meta['from_hook'])){
+            $sendHookFileDto->setIsNewUser(true);
         }
 
         $hookDownloadType    = $hook->fields['conditions']['hook_download_type'];

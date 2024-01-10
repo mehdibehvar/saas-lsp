@@ -9,7 +9,7 @@ class HookDownloadDTO
     private ?string $mobile = null;
     private ?string $email = null;
     private ?string $fullName = null;
-    private bool $isNewUser;
+    private bool $isNewUser = false;
     private string $page;
     private ?int $hookId = null;
     private ?int $userId = null;
@@ -21,8 +21,7 @@ class HookDownloadDTO
         $self->mobile = $request->get('mobile');
         $self->email = $request->get('email');
         $self->fullName = $request->get('full_name');
-        $self->isNewUser = true === $request->get('new_user');
-        $self->page = $request->get('page');
+        $self->page = $request->headers->get('referer');
 
         return $self;
     }
