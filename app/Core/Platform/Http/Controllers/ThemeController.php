@@ -22,6 +22,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Enums\ThemeMode;
 use App\Core\Platform\Http\Filters\ThemeFilter;
+use App\Core\Platform\Utilities\ThemeVars;
 use App\Core\Platform\Validators\ThemeValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
@@ -90,7 +91,7 @@ class ThemeController
         $theme->name_fa      = $data['name_fa'];
         $theme->mode         = $data['mode'];
         $theme->variables    = $variables;
-        $theme->rendered_css = $this->renderThemeVars($variables);
+        $theme->rendered_css = ThemeVars::render($variables);
         $theme->version      = $theme->exists ? ++$theme->version : 1;
         $theme->save();
         Cache::forget('current-theme-' . $theme->mode->value);
@@ -147,20 +148,5 @@ class ThemeController
         $theme->delete();
 
         return JsonResponse::success('تم مورد نظر با موفقیت حذف شد.');
-    }
-
-    private function renderThemeVars(array $variables)
-    {
-        $rendered = '<style>:root {';
-        foreach ($variables as $attribute => $value) {
-            if (str_contains($value, '--')) {
-                $value = "var({$value})";
-            }
-            $attribute = str_replace('_', '-', $attribute);
-            $rendered .= "--{$attribute}:{$value};";
-        }
-        $rendered .= '}</style>';
-
-        return $rendered;
     }
 }
