@@ -1,3 +1,6 @@
+import { toEnNumber } from "../number-formatters";
+
+toEnNumber
 $(function () {
     var verificationForm=$('#verification-form');
     var otpInputs = $('.jump-next-input');
@@ -5,7 +8,7 @@ $(function () {
     otpInputs.on('paste', function (event) {
         if ($(this).is(':focus')) {
             var pastedData = (event.originalEvent || event).clipboardData.getData('text');
-            var otpDigits = pastedData.replace(/\D/g, '').split('').slice(0,otpInputsNum);
+            var otpDigits = toEnNumber(pastedData).replace(/\D/g, '').split('').slice(0,otpInputsNum);
             for (var i = 0; i < otpDigits.length; i++) {
                 otpInputs[i].value = otpDigits[i];
             }
