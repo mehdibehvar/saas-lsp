@@ -22,13 +22,13 @@ return [
     'cms-index-route'     => 'blog', // single post,
     'hook-landing-fields' => [
         'fullname' => [
-            'default_value' => 'label:نام,type:text',
-            'label'         => 'نام',
+            'default_value' => 'label:نام و نام خانوادگی,type:text',
+            'label'         => 'نام و نام خانوادگی',
             'checked'       => true,
         ],
         'mobile' => [
-            'default_value' => 'label:شماره تلفن همراه,type:text',
-            'label'         => 'موبایل',
+            'default_value' => 'label:شماره موبایل,type:text',
+            'label'         => 'شماره موبایل',
             'checked'       => true,
         ],
         'email' => [
