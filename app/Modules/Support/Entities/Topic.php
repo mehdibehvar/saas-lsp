@@ -60,7 +60,7 @@ use Cviebrock\EloquentSluggable\Sluggable;
  * @property-read User $creator
  * @property-read Community $community
  * @property-read User|null $lastReplier
- * @property-read Model $entity
+ * @property-read BaseModel $entity
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */

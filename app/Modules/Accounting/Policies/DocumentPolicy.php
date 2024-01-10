@@ -6,15 +6,15 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use Illuminate\Database\Eloquent\Model;
 
 class DocumentPolicy extends Policy
 {
     protected string $module = 'accounting';
 
-    protected function isOwner(User $user, Model $entity): bool
+    protected function isOwner(User $user, BaseModel $entity): bool
     {
         /** @var AccountingDocument $entity */
         return $user->id == $entity->created_by;

@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Policies;
 
+use App\Models\BaseModel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
@@ -10,7 +11,6 @@ use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 
 // TODO: develop PaymentPolicies.
 class PaymentPolicy
@@ -21,7 +21,7 @@ class PaymentPolicy
         return AccessResponse::allow();
     }
 
-    public function directPay(User $user, Model $entity)
+    public function directPay(User $user, BaseModel $entity)
     {
         if (in_array(get_class($entity), [HLMSCourse::class, LMSProduct::class]) && CartItem::query()
                 ->whereHas('cart', function (Builder $query) use ($user) {

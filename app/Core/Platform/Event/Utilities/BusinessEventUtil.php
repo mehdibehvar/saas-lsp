@@ -17,10 +17,11 @@ declare(strict_types=1);
 
 namespace App\Core\Platform\Event\Utilities;
 
+use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 use Illuminate\Support\Facades\Log;
 
 class BusinessEventUtil

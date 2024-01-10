@@ -8,11 +8,11 @@ use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\BaseModel;
 
 class ChangeStateTask implements Action
 {
-    public function handle(BusinessEvent $event, ?Model $actionEntity = null)
+    public function handle(BusinessEvent $event, ?BaseModel $actionEntity = null)
     {
         if (!$actionEntity instanceof WorkflowState) {
             return;
