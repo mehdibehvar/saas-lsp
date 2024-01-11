@@ -1529,8 +1529,22 @@
             padding: calc(var(--base-gutter) * 1.5);
             background: white;
             border-radius: var(--base-radius);
-            border: 1px solid var(--secondary-7);
 
+            &.edit-tab {
+                padding: 0;
+                min-height: 250px;
+                .row{
+                    --bs-gutter-y: 16px;
+                }
+                .alert{
+                    .icon{
+                        color: var(--primary);
+                    }
+                }
+                .card-title {
+                    gap: 4px;
+                }
+            }
             &:not(.row) {
                 gap: calc(var(--base-gutter) * 1.5);
             }
@@ -1574,6 +1588,7 @@
                 background: white;
                 padding: calc(var(--base-gutter) * 1.5);
             }
+
         }
     }
 

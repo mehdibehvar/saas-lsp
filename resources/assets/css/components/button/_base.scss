@@ -1,6 +1,9 @@
 @use "../../partials/colors";
 
-[class^="btn-"], [class*=" btn-"], button, .btn {
+[class^="btn-"],
+[class*=" btn-"],
+button,
+.btn {
     color: var(--btn-color);
     border: 1px solid var(--btn-border);
     background: var(--btn-bg);
@@ -21,6 +24,7 @@
     cursor: pointer;
     @include truncate;
     transition: var(--btn-transition);
+
     &:hover {
         color: var(--btn-color-hover);
         background: var(--btn-bg-hover);
@@ -28,14 +32,18 @@
         --spinner-color: var(--btn-color-hover);
     }
 
-    &:focus, &:active, &.active {
+    &:focus,
+    &:active,
+    &.active {
         color: var(--btn-color-focus);
         background: var(--btn-bg-focus);
         border-color: var(--btn-border-focus);
         --spinner-color: var(--btn-color-focus);
     }
 
-    &.icon, i, .icon {
+    &.icon,
+    i,
+    .icon {
         font-size: var(--btn-icon-font-size);
     }
 
@@ -44,12 +52,18 @@
         line-height: var(--btn-line-height-sm);
         font-weight: var(--btn-font-weight-sm);
 
-        &.icon, i, .icon {
+        &.icon,
+        i,
+        .icon {
             font-size: var(--btn-icon-font-size-sm);
         }
     }
 
-    &.rounded{
+    &.md {
+        --btn-padding: 0 32px;
+    }
+
+    &.rounded {
         border-radius: 50px;
     }
 
@@ -61,7 +75,8 @@
         --btn-border-hover: transparent !important;
         --btn-border-focus: transparent !important;
         --btn-color-hover: var(--secondary-70) !important;
-        &.light{
+
+        &.light {
             --btn-color: var(--secondary-50) !important;
             --btn-color-hover: var(--btn-color-hover) !important;
             --btn-color-focus: var(--btn-color-hover) !important;
@@ -94,9 +109,12 @@
 }
 
 .btn {
-    &-circle, &-circle i {
+
+    &-circle,
+    &-circle i {
         font-size: var(--btn-circle-font-size);
     }
+
     &-circle {
         align-items: center;
         justify-content: center;
@@ -109,7 +127,8 @@
         --btn-border-hover: var(--btn-bg-hover);
         --btn-border-focus: var(--btn-bg-focus);
 
-        &.sm, &.sm i {
+        &.sm,
+        &.sm i {
             font-size: var(--btn-circle-font-size-sm);
         }
 
@@ -119,7 +138,8 @@
             margin: 3px;
         }
 
-        &.xs, &.xs i {
+        &.xs,
+        &.xs i {
             font-size: var(--btn-circle-font-size-xs);
         }
 
@@ -129,7 +149,7 @@
             margin: 7px;
         }
 
-        > img.avatar {
+        >img.avatar {
             width: calc(100% - 8px);
             height: calc(100% - 8px);
             margin: 4px;
@@ -137,6 +157,7 @@
             border-radius: var(--btn-circle-radius);
         }
     }
+
     &-rounded {
         border-radius: var(--btn-rounded-radius);
     }
@@ -147,27 +168,37 @@
         &-#{$color-name} {
 
             --#{$color-name}-btn-border: var(--#{$color-name});
-            @if $color-name == 'warning' {
+
+            @if $color-name =='warning' {
                 --#{$color-name}-btn-color: var(--secondary);
                 --#{$color-name}-btn-bg: var(--#{$color-name});
-            } @else if $color-name == 'white' {
+            }
+
+            @else if $color-name =='white' {
                 --#{$color-name}-btn-color: var(--secondary);
                 --#{$color-name}-btn-bg: var(--#{$color-name});
-            } @else {
+            }
+
+            @else {
                 --#{$color-name}-btn-color: white;
                 --#{$color-name}-btn-bg: var(--#{$color-name});
             }
+
             --#{$color-name}-btn-bg-hover: white;
             --#{$color-name}-btn-bg-focus: var(--#{$color-name}-5);
             --#{$color-name}-btn-border-hover: var(--#{$color-name});
             --#{$color-name}-btn-border-focus: var(--#{$color-name});
-            @if $color-name == 'warning' {
+
+            @if $color-name =='warning' {
                 --#{$color-name}-btn-color-hover: var(--secondary);
                 --#{$color-name}-btn-color-focus: var(--secondary-70);
-            } @else if $color-name == 'white' {
+            }
+
+            @else if $color-name =='white' {
                 --#{$color-name}-btn-color-hover: var(--secondary-70);
                 --#{$color-name}-btn-color-focus: var(--secondary-50);
             }
+
             @else {
                 --#{$color-name}-btn-color-hover: var(--#{$color-name});
                 --#{$color-name}-btn-color-focus: var(--#{$color-name}-70);
@@ -185,6 +216,7 @@
             --btn-border-focus: var(--#{$color-name}-btn-border-focus);
 
         }
+
         &-outline-#{$color-name} {
             --#{$color-name}-btn-outline-bg: white;
             --#{$color-name}-btn-outline-bg-hover: var(--#{$color-name}-5);
@@ -207,6 +239,7 @@
             --btn-border-focus: var(--#{$color-name}-btn-outline-border-focus);
         }
     }
+
     @each $color-name, $code in $light-colors {
         &-light-#{$color-name} {
             --#{$color-name}-btn-light-bg: var(--#{$color-name}-5);
