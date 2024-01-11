@@ -146,12 +146,18 @@ class Coupon extends BaseModel
 
     public function isCartPriceLessThanMinCartPrice(Cart $cart): bool
     {
-        return $this->min_cart_price && $this->min_cart_price > $cart->total_price;
+        if (null === $this->min_cart_price) {
+            return false;
+        }
+
+        return $this->min_cart_price > $cart->total_price;
     }
 
     public function getAvailableCountPercentAttribute(): int
     {
-        return PercentageCalculation::part($this->capacity - $this->available_count)->whole($this->capacity)->calculate();
+        return PercentageCalculation::part($this->capacity - $this->available_count)
+            ->whole($this->capacity)
+            ->calculate();
     }
 
     public function creator(): BelongsTo
