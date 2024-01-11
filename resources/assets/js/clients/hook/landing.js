@@ -38,7 +38,7 @@ function countDown(){
             $(this).data('redirect', null)
             let countdown = autoDownload.data('countdown')
             $(this).data('countdown', null)
-            setInterval(function (){
+            let interval = setInterval(function (){
                 if (time !== 0) {
                     $(countdown).text(time+' ثانیه تا دانلود')
                     time--
@@ -46,6 +46,7 @@ function countDown(){
                 else {
                     $(countdown).text('در حال دانلود...')
                     window.location.replace(redirect)
+                    clearInterval(interval);
                 }
             }, 1000);
         });
