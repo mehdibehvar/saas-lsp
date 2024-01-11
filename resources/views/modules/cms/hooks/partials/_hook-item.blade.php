@@ -5,6 +5,12 @@
                 <span class="title">{{ $hook->title_fa }}</span>
                 <small class="subtitle">{{ $hook->title_en }}</small>
             </div>
+
+            <div class="list-col lg d-inline-block">
+                <span class="subtitle fs-13 fa-number">مجموع تعداد دانلودها: {{ $hook->file_downloads_sum }}</span>
+                <span class="subtitle fs-13 fa-number">تعداد لید ایجاد شده: </span>
+                <span class="subtitle fs-13 fa-number">تعداد کاربر جدید جذب شده: {{ $hook->new_users_count }}</span>
+            </div>
         </div>
         <div class="list-col align-items-end">
             <small class="subtitle" style="color:{{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
@@ -18,8 +24,7 @@
         <span class="sm copy-toast  row-icon btn-circle si-keyboard" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <span class="row-icon btn-circle">{{ $hook->file_download_count }}</span>
-        <span class="row-icon btn-circle">{{ $hook->download_logs_count }}</span>
+{{--        <span class="row-icon btn-circle">{{ $hook->download_logs_count }}</span>--}}
         <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"حذف"}'>
         </a>
