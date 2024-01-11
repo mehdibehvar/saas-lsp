@@ -87,6 +87,7 @@ export default defineConfig({
                 'resources/assets/js/clients-base.js',
                 // ----- Clients (Separate designs)
                 'resources/assets/js/clients/hook/landing.js',
+                'resources/assets/js/clients/hook/shortcode.js',
             ],
             refresh: true,
         }),
