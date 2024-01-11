@@ -29,7 +29,7 @@ Route::prefix('post')->name('post.')->group(static function (): void {
 Route::prefix('hook')->name('hook.')->group(static function (): void {
     Route::get('/', [HookController::class, 'index'])->name('index');
     Route::get('/{slug}', [HookController::class, 'show'])->name('show');
-    Route::patch('/{id}', [HookController::class, 'signal'])->name('signal')->middleware('auth:api');
+    Route::patch('/{id}', [HookController::class, 'customSignal'])->name('signal');
 });
 
 Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {

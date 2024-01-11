@@ -27,12 +27,12 @@ return [
             'checked'       => true,
         ],
         'mobile' => [
-            'default_value' => 'label:شماره موبایل,type:text',
+            'default_value' => 'label:شماره موبایل,type:text,class:ltr',
             'label'         => 'شماره موبایل',
             'checked'       => true,
         ],
         'email' => [
-            'default_value' => 'label:ایمیل,type:text',
+            'default_value' => 'label:ایمیل,type:text,class:ltr',
             'label'         => 'ایمیل',
             'checked'       => true,
         ],

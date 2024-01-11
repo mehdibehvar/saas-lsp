@@ -19,11 +19,15 @@ namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
+use App\Http\Requests\BaseSignalRequest;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
+use App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
 use App\Modules\CMS\Repositories\HookRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Models\BaseModel;
 
 class HookController extends BaseClientAPIController
 {
@@ -45,6 +49,18 @@ class HookController extends BaseClientAPIController
         ]);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
+    public function customSignal(int $id, HookSignalRequest $request): JsonResponse
+    {
+        /** @var Hook $hook **/
+        $hook = $this->repository->find($id);
+
+        match($request->get('type')){
+            'view' => $hook->addView($request->get('value'))->save(),
+        };
+
+        return $this->response->success();
     }
 
     /* // in base controller we have index method
@@ -86,14 +102,6 @@ class HookController extends BaseClientAPIController
         $this->repository->delete($id);
 
         return $this->response->success();
-    }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
     }
     */
 }

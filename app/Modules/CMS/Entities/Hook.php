@@ -45,6 +45,7 @@ class Hook extends BaseModel
         'status'      => HookStatus::class,
         'persona_ids' => 'array',
         'fields'      => 'array',
+        'views'       => 'int',
     ];
 
     public function getMainCategoryAttribute()
@@ -80,6 +81,13 @@ class Hook extends BaseModel
     public function getButtonShortCodeAttribute(): string
     {
         return sprintf('[hook type=button id=%s][/hook]', $this->id);
+    }
+
+    public function addView(int $value): self
+    {
+        $this->views = $this->views + $value;
+
+        return $this;
     }
 
     public function shortLinks(): HasMany
