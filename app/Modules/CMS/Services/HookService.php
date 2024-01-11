@@ -75,16 +75,10 @@ class HookService
         $hook   = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
         $file   = $this->updateFile($hook);
         $banner = $this->updateBanner($hook);
-        $data   = $this->prepareData($file, $banner);
+        $data   = $this->prepareData($file->url, $banner->url);
         $hook->update($data);
 
-        if ($file) {
-            $hook->attachments()->attach($file->id);
-        }
-
-        if ($banner) {
-            $hook->attachments()->attach($banner->id);
-        }
+        $hook->attachments()->sync([$file->id, $banner->id]);
 
         $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
@@ -93,24 +87,24 @@ class HookService
         return Hook::find($this->hookDTO->getHookId());
     }
 
-    private function updateFile(Hook $hook): string
+    private function updateFile(Hook $hook): Attachment
     {
-        $file = $hook->attachments()->whereJsonContains('payload->type', 'file')->first()->url;
+        $file = $hook->attachments()->whereJsonContains('payload->type', 'file')->first();
         if ($this->hookDTO->getFile()) {
             $file = $this->addFileAttachment();
         }
 
-        return $file->url;
+        return $file;
     }
 
-    private function updateBanner(Hook $hook): string
+    private function updateBanner(Hook $hook): Attachment
     {
-        $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first()->url;
+        $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first();
         if ($this->hookDTO->getBanner()) {
             $banner = $this->addBannerAttachments();
         }
 
-        return $banner->url;
+        return $banner;
     }
 
     private function addFileAttachment(): ?Attachment

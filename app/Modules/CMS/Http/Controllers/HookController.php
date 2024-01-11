@@ -124,7 +124,7 @@ class HookController extends Controller
 
         $hookDto = HookDTO::fromRequest($request);
         $hookDto->setHookId($hook->id);
-        $hookService = new HookService($hookDto);
+        $hookService = new HookService($hookDto, $this->termRepository);
         $hookService->save();
 
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);

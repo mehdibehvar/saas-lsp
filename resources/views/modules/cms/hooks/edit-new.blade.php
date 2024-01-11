@@ -201,7 +201,7 @@
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         نیاز به لاگین برای دانلود
                         <input type="hidden" class="switch me-2" name="login_required">
-                        <input type="checkbox" class="switch me-2" name="login_required">
+                        <input type="checkbox" class="switch me-2" name="login_required" {{ $transformer['hook']->fields['conditions']['required_login'] ? 'checked' : '' }}>
                     </label>
                 </section>
                 <section class="simple p-0">
