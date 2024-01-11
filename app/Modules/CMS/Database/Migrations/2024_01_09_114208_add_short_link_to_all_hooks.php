@@ -40,10 +40,43 @@ return new class() extends Migration {
             $linkShortenerManager = new LinkShortenerManager();
             $shortLink            = new LinkShortener($linkShortenerManager);
             $landingUrl           = setting('hook_url_variabled');
-            Hook::query()->chunkById(100, function ($hooks) use ($landingUrl, $shortLink): void {
+            $hookInputs           = config('cms.hook-landing-fields');
+            Hook::query()->chunkById(100, function ($hooks) use ($landingUrl, $shortLink, $hookInputs): void {
                 foreach ($hooks as $hook) {
                     $this->createShortLinkForHookSlug($hook, $landingUrl, $shortLink);
                     $this->createShortLinkForHookFile($hook, $shortLink);
+
+                    $hook->update([
+                        'fields' => [
+                            'inputs' => [
+                                'fullname' => [
+                                    'label'  => $hookInputs['fullname']['label'],
+                                    'type'   => 'text',
+                                    'name'   => 'fullname',
+                                    'active' => true,
+                                    'class'  =>  '',
+                                ],
+                                'email' => [
+                                    'label'  => $hookInputs['email']['label'],
+                                    'type'   => 'text',
+                                    'name'   => 'email',
+                                    'active' => true,
+                                    'class'  => '',
+                                ],
+                                'mobile' => [
+                                    'label'  => $hookInputs['mobile']['label'],
+                                    'type'   => 'text',
+                                    'name'   => 'mobile',
+                                    'active' => true,
+                                    'class'  => '',
+                                ],
+                            ],
+                            'conditions' => [
+                                'required_login'     => true,
+                                'hook_download_type' => 'sendable',
+                            ],
+                        ]
+                    ]);
                 }
             });
 
