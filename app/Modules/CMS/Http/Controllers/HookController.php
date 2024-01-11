@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\RemoteFile;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
@@ -40,6 +41,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 class HookController extends Controller
 {
@@ -94,7 +96,7 @@ class HookController extends Controller
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
-        if (!Storage::exists($hook->file)) {
+        if (!RemoteFile::exists(storage_url($hook->file))) {
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
@@ -102,7 +104,9 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        return WebResponse::download(Storage::get($hook->file));
+        return response()->streamDownload(function () use ($hook){
+            echo file_get_contents(storage_url($hook->file));
+        }, basename($hook->file));
     }
 
     public function create(Request $request)
