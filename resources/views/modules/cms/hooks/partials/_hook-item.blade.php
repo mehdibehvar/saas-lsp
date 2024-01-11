@@ -8,7 +8,7 @@
 
             <div class="list-col lg d-inline-block">
                 <span class="subtitle fs-13 fa-number">مجموع تعداد دانلودها: {{ $hook->file_downloads_sum }}</span>
-                <span class="subtitle fs-13 fa-number">تعداد لید ایجاد شده: </span>
+                <span class="subtitle fs-13 fa-number">تعداد لید ایجاد شده: {{ $hook->new_users_count }}</span>
                 <span class="subtitle fs-13 fa-number">تعداد کاربر جدید جذب شده: {{ $hook->new_users_count }}</span>
             </div>
         </div>

@@ -61,6 +61,7 @@ class HookController extends Controller
 
         foreach ($hooks->items() as $hook){
             $hook->file_downloads_sum = $hook->downloads()->sum('count');
+            $hook->hook_downloads_count = $hook->downloads()->count();
             $hook->new_users_count = $hook->downloads()->where('new_user', 1)->count();
         }
 
