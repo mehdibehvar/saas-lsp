@@ -61,14 +61,14 @@ return new class() extends Migration {
                                     'type'   => 'text',
                                     'name'   => 'email',
                                     'active' => true,
-                                    'class'  => '',
+                                    'class'  => 'ltr',
                                 ],
                                 'mobile' => [
                                     'label'  => $hookInputs['mobile']['label'],
                                     'type'   => 'text',
                                     'name'   => 'mobile',
                                     'active' => true,
-                                    'class'  => '',
+                                    'class'  => 'ltr',
                                 ],
                             ],
                             'conditions' => [

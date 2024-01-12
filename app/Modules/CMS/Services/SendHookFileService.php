@@ -124,10 +124,8 @@ class SendHookFileService
             'mobile'    => $this->sendHookFileDTO->getMobile(),
             'count'     => 0,
             'referrers' => [
-                [
                     'page' => $this->sendHookFileDTO->getPage(),
                     'date' => Carbon::now()->format('Y-m-d H:i:s'),
-                ],
             ],
         ]);
     }

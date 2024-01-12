@@ -44,6 +44,10 @@ class TermRepository extends BaseRepository
     {
         $terms = [];
 
+        if(!in_array($mainCategory, $categories)){
+            $categories[] = $mainCategory;
+        }
+
         foreach ($categories as $categoryId) {
             $terms[] = [
                 'term_id'   => $categoryId,
