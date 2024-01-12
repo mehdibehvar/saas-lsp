@@ -189,7 +189,8 @@ return [
         Creativeorange\Gravatar\GravatarServiceProvider::class,
         Cviebrock\EloquentSluggable\ServiceProvider::class,
         \Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
-
+        Maatwebsite\Excel\ExcelServiceProvider::class,
+        ElfSundae\Laravel\Hashid\HashidServiceProvider::class,
         /*
          * Application Service Providers...
          */
@@ -222,6 +223,7 @@ return [
             'UserService' => \App\Core\User\Facades\UserService::class,
             'AccessService' => \App\Core\Access\Facades\AccessService::class,
             'Gravatar' => Creativeorange\Gravatar\Facades\Gravatar::class,
+            'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         ])->toArray(),
 
     'default_message_error' => 'متاسفانه خطایی رخ داده است.' . PHP_EOL . ' %s',

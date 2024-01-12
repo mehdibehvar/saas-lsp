@@ -17,6 +17,8 @@ export default defineConfig({
                 'resources/assets/css/app.scss',
                 'resources/assets/css/client-common-components.scss',
                 'resources/assets/css/custom/hlms/style.scss',
+                // ----- Clients
+                'resources/assets/css/clients/hook/landing.scss',
                 // ----- plugins
                 'resources/assets/icons/sl/style.css',
                 'node_modules/swiper/swiper.min.css',
@@ -83,6 +85,9 @@ export default defineConfig({
                 ///for clients
                 'resources/assets/js/clients-pageEditor.js',
                 'resources/assets/js/clients-base.js',
+                // ----- Clients (Separate designs)
+                'resources/assets/js/clients/hook/landing.js',
+                'resources/assets/js/clients/hook/shortcode.js',
             ],
             refresh: true,
         }),

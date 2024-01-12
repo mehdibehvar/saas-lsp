@@ -41,6 +41,7 @@ use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
+use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
@@ -77,8 +78,12 @@ class CoreServiceProvider extends ServiceProvider
             return new UserRichCollector();
         });
 
-        $this->app->singleton(UserProductService::class, function () {
+        $this->app->singleton(UserProductService::class, static function () {
             return new UserProductService();
+        });
+
+        $this->app->singleton(HookFileHashMakerService::class, static function () {
+            return new HookFileHashMakerService();
         });
     }
 

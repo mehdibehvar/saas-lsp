@@ -128,7 +128,7 @@
                                         <p class="text">{{ $persona->description }}</p>
                                         <input class="hide" type="checkbox" name="persona_ids[]"
                                                value="{{ $persona->id }}"
-                                               @if(in_array($persona->id, json_decode($hook->persona_ids, true))) checked="checked" @endif>
+                                               @if(in_array($persona->id, $hook->persona_ids)) checked="checked" @endif>
                                     </div>
                                 </div>
                             @endforeach

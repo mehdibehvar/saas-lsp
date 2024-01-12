@@ -1,59 +1,50 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
+use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
+use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
+use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
-use App\Modules\CMS\Entities\Hook;
-use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class HookTransformer extends BaseTransformer
 {
+//    protected array $defaultIncludes = [
+//        'attachments',
+//    ];
+
     protected array $availableIncludes = [
-		'terms',
-		'attachments',
-	];
+        'terms',
+        'categories',
+        'tags',
+        'mainCategory',
+        'shortLinks',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
-		'file',
-		'banner',
-		'persona_ids',
-		'status',
-	];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
-		'file',
-		'banner',
-		'persona_ids',
-		'status',
-	];*/
+    protected array $hiddenFieldsInTransformOne = [];
 
-    /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'slug',
-		'title_fa',
-		'title_en',
-		'description',
-		'file',
-		'banner',
-		'persona_ids',
-		'status',
-	];*/
+        'file',
+        'banner',
+    ];
 
     public function includeTerms(Hook $hook): Collection
     {
@@ -61,11 +52,11 @@ class HookTransformer extends BaseTransformer
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
     }
-    public function includeAttachments(Hook $hook): Collection
+
+    public function includeAttachments(Hook $hook): Collection
     {
         $attachments = $hook->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
-
 }
