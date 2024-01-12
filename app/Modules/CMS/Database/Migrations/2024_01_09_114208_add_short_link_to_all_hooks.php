@@ -39,7 +39,7 @@ return new class() extends Migration {
         Schema::table('cms_hooks', function (Blueprint $table): void {
             $linkShortenerManager = new LinkShortenerManager();
             $shortLink            = new LinkShortener($linkShortenerManager);
-            $landingUrl           = setting('hook_url_variabled');
+            $landingUrl           = \App\Core\Platform\Entities\Setting::query()->where('key', 'hook_url_variabled')->first()->value;
             $hookInputs           = config('cms.hook-landing-fields');
             Hook::query()->chunkById(100, function ($hooks) use ($landingUrl, $shortLink, $hookInputs): void {
                 foreach ($hooks as $hook) {
