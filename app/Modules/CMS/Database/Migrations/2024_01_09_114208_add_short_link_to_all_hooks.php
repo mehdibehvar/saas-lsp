@@ -33,7 +33,12 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('core_shortlinks', static function (Blueprint $table): void {
-            $table->index('short_url');
+            $sm = Schema::getConnection()->getDoctrineSchemaManager();
+            $indexesFound = $sm->listTableIndexes('core_shortlinks');
+            if(!array_key_exists('core_shortlinks_short_url_index', $indexesFound))
+            {
+                $table->index('short_url');
+            }
         });
 
         Schema::table('cms_hooks', function (Blueprint $table): void {
