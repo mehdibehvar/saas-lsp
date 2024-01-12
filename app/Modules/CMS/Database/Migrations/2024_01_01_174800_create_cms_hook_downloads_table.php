@@ -26,7 +26,7 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::create('cms_hook_downloads', static function (Blueprint $table): void {
-            $table->id();
+            $table->bigIncrements('id');
 
             $table->unsignedBigInteger('hook_id');
             $table->foreign('hook_id')->references('id')->on('cms_hooks')->cascadeOnDelete();

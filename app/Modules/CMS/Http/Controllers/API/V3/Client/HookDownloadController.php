@@ -57,7 +57,7 @@ class HookDownloadController extends BaseClientAPIController
         if ($user) {
             $sendHookFileDto->setUserId($user->id);
         }
-        if(isset($user->meta['from_hook'])){
+        if(isset($user->meta['from_hook']) && $user->meta['from_hook'] == $hook->id){
             $sendHookFileDto->setIsNewUser(true);
         }
 

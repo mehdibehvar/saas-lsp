@@ -88,7 +88,7 @@ class AuthController
         if ($request->has('from_hook')) {
             $response->user()->update([
                 'meta' => [
-                    'from_hook' => true,
+                    'from_hook' => $request->get('from_hook'),
                 ]
             ]);
         }

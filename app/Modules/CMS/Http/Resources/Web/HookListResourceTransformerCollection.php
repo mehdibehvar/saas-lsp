@@ -51,7 +51,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'new_users_count' => to_persian((string) $this->resource->new_users_count),
             'hook_downloads_count' => to_persian((string) $this->resource->hook_downloads_count),
             'views' => to_persian((string)$this->resource->views),
-                'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
+            'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
         ];
 
         return array_merge($hook, $data);
