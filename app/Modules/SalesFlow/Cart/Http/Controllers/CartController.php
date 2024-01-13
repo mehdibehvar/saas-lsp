@@ -30,8 +30,14 @@ class CartController
     {
         $query = Cart::query()
             ->with([
-                'items', 'items.coupon', 'items.entity', 'user',
-                'payments', 'payments.gateway', 'coupon',
+                'coupon' => fn ($query) => $query->withTrashed(),
+                'items' => fn ($query) => $query->with([
+                    'entity' => fn ($query) => $query->withTrashed(),
+                    'coupon' => fn ($query) => $query->withTrashed(),
+                ]),
+                'user',
+                'payments',
+                'payments.gateway',
             ])
         ;
         $carts = (new CartFilter($query))
