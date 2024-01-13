@@ -15,8 +15,7 @@ class CampaignData
         public string $description,
         public Carbon $startsAt,
         public Carbon $endsAt,
-    )
-    {
+    ) {
     }
 
     public function setIsActive(?bool $isActive): self

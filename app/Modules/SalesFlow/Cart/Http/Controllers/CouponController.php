@@ -62,8 +62,6 @@ class CouponController
         $expiresAt      = $validator->get('expires_at');
         $expiresAt      = $expiresAt ? Carbon::parse($expiresAt) : null;
         $availableCount = $validator->get('capacity') - $coupon->paidCarts()->count();
-        $ownerId        = $validator->get('owner_id');
-        $ownerId        = null !== $ownerId ? (int) $ownerId : null;
 
         $data = new CouponData(
             UserService::userId(),
@@ -78,11 +76,11 @@ class CouponController
             ->setApplicableUsers($validator->get('applicable_users'))
             ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice((int) $validator->get('min_cart_price'))
-            ->setLimitPerUser((int) $validator->get('limit_per_user'))
+            ->setMinCartPrice($validator->get('min_cart_price'))
+            ->setLimitPerUser($validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
-            ->setOwnerId($ownerId)
+            ->setOwnerId($validator->get('owner_id'))
         ;
 
         $coupon->prepareCoupon($data)->save();
