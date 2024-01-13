@@ -33,21 +33,19 @@
             </div>
         </nav>
         <div class="content padding tab-content edit-form active">
+            <div class="alert">
+                <i class="icon si-alert-circle-r"></i>
+                <p class="text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
+                    مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
+                    و پیامکی برای شما ارسال نماید.
+                </p>
+            </div>
             <form class="ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}"
                 data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
-                    <div class="col-12">
-                        <div class="alert">
-                            <i class="icon si-alert-circle-r"></i>
-                            <p class="text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
-                                مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
-                                و پیامکی برای شما ارسال نماید.
-                            </p>
-                        </div>
-                    </div>
                     <div class="col-12 col-md-4 col-xl-3">
                         <span class="title"><i class="icon si-smartphone"></i> تغییر شماره موبایل:</span>
                     </div>
@@ -66,26 +64,23 @@
             </form>
         </div>
         <div class="content padding tab-content edit-form">
-            <form class="card-inline ajax-form" method="post"
+            <div class="alert">
+                <i class="icon si-alert-circle-r"></i>
+                <p class="text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
+                    کارت ملی و تصویر و ایمیل او را تایید
+                    نمایید. برای اینکار با ایمیل شخصی یا شرکت یک کد خاص و رندم (مثلا 8C1yXRUNZT) به
+                    آدرس iamamirsajklehi@gmail.com ارسال
+                    نمایید تا کاربر آن را به شما بدهد و از صحت دسترسی کاربر به ایمیلش مطمئن شوید. پس
+                    از این کار می توانید ایمیل یا رمز او را
+                    از فرم های زیر تغیر دهید:
+                </p>
+            </div>
+            <form class="ajax-form" method="post"
                 action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
-                    <div class="col-12">
-                        <div class="alert">
-                            <i class="icon si-alert-circle-r"></i>
-                            <p class="card-text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
-                                کارت ملی و تصویر و ایمیل او را تایید
-                                نمایید. برای اینکار با ایمیل شخصی یا شرکت یک کد خاص و رندم (مثلا 8C1yXRUNZT) به
-                                آدرس iamamirsajklehi@gmail.com ارسال
-                                نمایید تا کاربر آن را به شما بدهد و از صحت دسترسی کاربر به ایمیلش مطمئن شوید. پس
-                                از این کار می توانید ایمیل یا رمز او را
-                                از فرم های زیر تغیر دهید:
-                            </p>
-                        </div>
-
-                    </div>
                     <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
                         <span class="title"><i class="icon si-key"></i>تغیر رمز عبور :</span>
                     </div>
