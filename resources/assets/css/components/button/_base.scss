@@ -58,11 +58,7 @@ button,
             font-size: var(--btn-icon-font-size-sm);
         }
     }
-
-    &.md {
-        --btn-padding: 0 32px;
-    }
-
+    
     &.rounded {
         border-radius: 50px;
     }

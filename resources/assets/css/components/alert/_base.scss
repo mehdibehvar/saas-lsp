@@ -24,6 +24,13 @@
     --bg-hover: rgba(255,255,255,.8);
     --bg-focus: rgba(255,255,255,.65);
   }
+  &.light{
+    background: var(--primary-10);
+    color: var(--secondary);
+    i{
+      color: var(--primary);
+    }
+  }
 }
 a.c-alert:hover{
   opacity: .75;
