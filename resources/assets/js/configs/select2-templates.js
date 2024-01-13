@@ -1,5 +1,35 @@
 let templates = [];
 
+templates['default'] = {
+    selection: undefined,
+    template: undefined,
+    getResults: function (data) {
+        return {
+            results: data.map(item => {
+                return {
+                    id: item.key,
+                    text: item.value,
+                };
+            }),
+        };
+    },
+};
+
+templates['products'] = {
+    selection: undefined,
+    template: undefined,
+    getResults: function (data) {
+        return {
+            results: data.map(item => {
+                return {
+                    id: item.table + ',' + item.id,
+                    text: item.table_fa + ' > ' + item.title,
+                };
+            }),
+        };
+    },
+};
+
 templates['users'] = {
     selection: function (data) {
         if (data.text) {
@@ -23,13 +53,8 @@ templates['users'] = {
             '<i class="si-smartphone-r icon-fix"></i> ' + data.mobile + '</span>';
     },
     getResults: function (data) {
-        let values = data.data.data.data;
-        if (values == undefined) {
-            values = data.data.data;
-        }
-
         return {
-            results: values.map(item => {
+            results: data.map(item => {
                 return {
                     id: item.id,
                     // text: item.display_name + ' - ' + item.mobile + ' - ' + item.email,
@@ -40,7 +65,7 @@ templates['users'] = {
                 };
             }),
         };
-    }
+    },
 };
 
 templates['simple-users'] = {
@@ -50,7 +75,7 @@ templates['simple-users'] = {
 
         return '<div class="select2-custom-option">' + avatar + data.displayName + '</div>';
     },
-    getResults: templates['users']['getResults']
+    getResults: templates['users']['getResults'],
 };
 
 export default templates;

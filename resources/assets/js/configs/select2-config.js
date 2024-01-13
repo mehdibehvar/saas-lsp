@@ -4,17 +4,22 @@ import templates from "./select2-templates";
 
 select2();
 
-export const select2Ajax = function (selector, callback) {
+export const select2Base = function (selector, templateName = null) {
     $(selector).each(function () {
+        templateName = templateName ?? 'default';
+        let currentTemplate = $(this).data('template'),
+            templateData = templates[undefined !== currentTemplate ? currentTemplate : templateName];
+
         $(this).select2({
-            dir: $(this).data('dir') ?? 'rtl',
-            selectionCssClass: "w-100 " + $(this).data('class'),
+            selectionCssClass: $(this).data('class'),
             placeholder: $(this).data('placeholder'),
-            data: [$(this).data('default_value')],
+            escapeMarkup: function (markup) {
+                return markup;
+            },
+            templateResult: templateData.template,
+            templateSelection: templateData.selection,
             ajax: {
-                url: function () {
-                    return $(this).data('ajax_url');
-                },
+                url: $(this).data('ajax_url'),
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -22,71 +27,28 @@ export const select2Ajax = function (selector, callback) {
                     };
                 },
                 processResults: function (data) {
-                    return callback(data);
-                }
-            }
+                    let values = data.data.data.data;
+                    if (values == undefined) {
+                        values = data.data.data;
+                    }
+
+                    return templateData.getResults(values)
+                },
+            },
         });
     });
 };
 
 export const select2Template = function () {
-    $('.select2-template').each(function () {
-        let customTemplateFn = $(this).data('template'),
-            customTemplate = templates[customTemplateFn];
-
-        $(this).select2({
-            selectionCssClass: "w-100 " + $(this).data('class'),
-            placeholder: $(this).data('placeholder'),
-            escapeMarkup: function (markup) {
-                return markup;
-            },
-            templateResult: customTemplate.template,
-            templateSelection: customTemplate.selection,
-            ajax: {
-                url: function () {
-                    return $(this).data('ajax_url');
-                },
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        s: params.term,
-                    };
-                },
-                processResults: customTemplate.getResults,
-            },
-        });
-    });
+    select2Base('.select2-template');
 };
 
 export const select2Products = function () {
-    select2Ajax('.select2-products', function (data) {
-        return {
-            results: data.data.data.map(item => {
-                return {
-                    id: item.table + ',' + item.id,
-                    text: item.table_fa + ' > ' + item.title,
-                };
-            }),
-        };
-    });
+    select2Base('.select2-products', 'products');
 };
 
 export const select2Standard = function () {
-    select2Ajax('.select2-standard', function (data) {
-        let values = data.data.data.data;
-        if (values == undefined) {
-            values = data.data.data;
-        }
-
-        return {
-            results: values.map(item => {
-                return {
-                    id: item.key,
-                    text: item.value,
-                };
-            }),
-        };
-    });
+    select2Base('.select2-standard', 'default');
 };
 
 $(function () {
