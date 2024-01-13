@@ -1,141 +1,217 @@
 <div class="footer collapse-content-info">
-    <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-mobile-directly') }}" data-jsc="ajax-form">
-        @csrf
-        @method('PUT')
-        <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xxxl-2 col-md-3">
-            <span class="card-title"><i class="si-info icon"></i> تغییر شماره موبایل:</span>
-        </div>
-        <div class="col-xl-3 col-md-4 col-8">
-            <div class="input">
-                <input type="text" name="mobile" class="ltr" value="{{ $user->mobile }}">
-                <label>شماره موبایل</label>
+    <section data-jsc="tabs">
+        <nav class="header p-0 card-info sticky-header">
+            <div class="tab item active">
+                <i class="d-none d-sm-block icon si-smartphone"></i>
+                <div class="text">
+                    <span class="title">شماره موبایل</span>
+                </div>
             </div>
-        </div>
-        <div class="col-xl-1 col-md-2 col-4">
-            <button class="btn-primary w-100">ذخیره</button>
-        </div>
-        <div class="col-12">
-            <p class="card-text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
-                مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
-                و پیامکی برای شما ارسال نماید.</p>
-        </div>
-    </form>
-    <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
-        @csrf
-        @method('PUT')
-        <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info icon"></i>تغیر رمز عبور :</span>
-        </div>
-        <div class="col-xl-3 col-md-4 col-sm-7 col-7">
-            <div class="input">
-                <input type="text" name="password" class="ltr"
-                       value="{{ \Illuminate\Support\Str::random(12) }}">
-                <label>رمز عبور</label>
+            <div class="tab item">
+                <i class="d-none d-sm-block icon si-key"></i>
+                <div class="text">
+                    <span class="title">رمز عبور</span>
+                </div>
             </div>
-        </div>
-        <div class="col-xl-2 col-md-3 col-sm-3 col-5">
-            <label class="me-3 me-sm-0">
-                <input type="checkbox" name="check">
-                مطمئنم
-            </label>
-        </div>
-        <div class="col-xl-1 col-md-2 col-sm-2">
-            <button class="btn-primary w-100">ذخیره</button>
-        </div>
-        <div class="col-12">
-            <p class="card-text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
-                کارت ملی و تصویر و ایمیل او را تایید
-                نمایید. برای اینکار با ایمیل شخصی یا شرکت یک کد خاص و رندم (مثلا 8C1yXRUNZT) به
-                آدرس iamamirsajklehi@gmail.com ارسال
-                نمایید تا کاربر آن را به شما بدهد و از صحت دسترسی کاربر به ایمیلش مطمئن شوید. پس
-                از این کار می توانید ایمیل یا رمز او را
-                از فرم های زیر تغیر دهید:</p>
-        </div>
-    </form>
-    <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-email-directly') }}" data-jsc="ajax-form">
-        @csrf
-        @method('PUT')
-        <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info icon"></i>تغییر ایمیل :</span>
-        </div>
-        <div class="col-xl-3 col-md-4 col-sm-7 col-7">
-            <div class="input">
-                <input type="text" name="email" class="ltr" value="{{ $user->email }}">
-                <label>ایمیل</label>
+            <div class="tab item">
+                <i class="d-none d-sm-block icon si-email"></i>
+                <div class="text">
+                    <span class="title">ایمیل</span>
+                </div>
             </div>
-        </div>
-        <div class="col-xl-2 col-md-3 col-sm-3 col-5">
-            <label>
-                <input type="checkbox" name="check">
-                مطمئنم
-            </label>
-        </div>
-        <div class="col-xl-1 col-md-2 col-sm-2">
-            <button class="btn-primary w-100">ذخیره</button>
-        </div>
-    </form>
-    <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-name-directly') }}" data-jsc="ajax-form">
-        @csrf
-        @method('PUT')
-        <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info icon"></i>تغییر نام :</span>
-        </div>
-        <div class="col-xl-3 col-md-4 col-sm-7 col-7">
-            <div class="input">
-                <input type="text" name="real_name" value="{{ $user?->real_name }}">
-                <label>نام اصلی</label>
+            <div class="tab item">
+                <i class="d-none d-sm-block icon si-user"></i>
+                <div class="text">
+                    <span class="title">نام</span>
+                </div>
             </div>
-        </div>
-        <div class="col-xl-3 col-md-4 col-sm-7 col-7">
-            <div class="input">
-                <input type="text" name="display_name" value="{{ $user?->display_name }}">
-                <label>نام نمایشی</label>
+            <div class="tab item">
+                <i class="d-none d-sm-block icon si-user-check"></i>
+                <div class="text">
+                    <span class="title">تایید کاربر</span>
+                </div>
             </div>
+        </nav>
+        <div class="content padding tab-content  active">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}"
+                data-jsc="ajax-form">
+                <div class="row align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="user_id" value="{{ $user->id }}">
+                    <div class="col-12">
+                        <p class="alert light mb-sm-4">
+                            <i class="icon si-alert-circle-r"></i>
+                            قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
+                            مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
+                            و پیامکی برای شما ارسال نماید.
+
+                        </p>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3">
+                        <label class="lg icon-light">
+                            <i class="icon si-smartphone"> </i>
+                            تغییر شماره موبایل:
+                        </label>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="input">
+                            <input type="text" name="mobile" class="ltr" value="{{ $user->mobile }}">
+                            <label>شماره موبایل</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-success px-5">ذخیره</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-        <div class="col-xl-1 col-md-2 col-sm-2">
-            <button class="btn-primary w-100">ذخیره</button>
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-password-directly') }}"
+                data-jsc="ajax-form">
+                <div class="row align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="user_id" value="{{ $user->id }}">
+                    <div class="col-12">
+                        <div class="alert light mb-sm-4">
+                            <i class="icon si-alert-circle-r"></i>
+                            <p class="text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
+                                کارت ملی و تصویر و ایمیل او را تایید
+                                نمایید. برای اینکار با ایمیل شخصی یا شرکت یک کد خاص و رندم (مثلا 8C1yXRUNZT) به
+                                آدرس iamamirsajklehi@gmail.com ارسال
+                                نمایید تا کاربر آن را به شما بدهد و از صحت دسترسی کاربر به ایمیلش مطمئن شوید. پس
+                                از این کار می توانید ایمیل یا رمز او را
+                                از فرم های زیر تغیر دهید:
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
+                        <label class="lg icon-light"><i class="icon si-key"></i>تغیر رمز عبور :</label>
+                    </div>
+                    <div class="col-9 col-sm-7 col-md-4">
+                        <div class="input">
+                            <input type="text" name="password" class="ltr"
+                                value="{{ \Illuminate\Support\Str::random(12) }}">
+                            <label>رمز عبور</label>
+                        </div>
+                    </div>
+                    <div class="col-3 col-xl-2">
+                        <label class="d-flex align-items-center h-100">
+                            <input type="checkbox" name="check">
+                            مطمئنم
+                        </label>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-success px-5">ذخیره</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-    </form>
-    <form class="card-inline row ajax-form" method="post"
-          action="{{ route('core.user.update-verification-info') }}" data-jsc="ajax-form">
-        @csrf
-        @method('PUT')
-        <input type="hidden" name="user_id" value="{{ $user->id }}">
-        <div class="col-xl-2 col-md-3">
-            <span class="card-title"><i class="si-info icon"></i>تایید کاربر :</span>
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-email-directly') }}"
+                data-jsc="ajax-form">
+                <div class="row align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="user_id" value="{{ $user->id }}">
+                    <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
+                        <label class="lg icon-light"><i class="icon si-email"></i>تغییر ایمیل :</label>
+                    </div>
+                    <div class="col-9 col-sm-7 col-md-4">
+                        <div class="input">
+                            <input type="text" name="email" class="ltr" value="{{ $user->email }}">
+                            <label>ایمیل</label>
+                        </div>
+                    </div>
+                    <div class="col-3 col-xl-2">
+                        <label class="d-flex align-items-center h-100">
+                            <input type="checkbox" name="check">
+                            مطمئنم
+                        </label>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-success px-5">ذخیره</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-        <div class="col-xl-2 col-md-3 col-sm-3 col-5">
-            <label>
-                @if(!$user->emailVerified())
-                    <input type="checkbox" name="email_verified" value="true">
-                    تایید ایمیل
-                @else
-                    ایمیل تایید شده
-                @endif
-            </label>
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-name-directly') }}"
+                data-jsc="ajax-form">
+                <div class="row align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="user_id" value="{{ $user->id }}">
+                    <div class="col-12 col-md-4  col-xxl-2">
+                        <label class="lg icon-light"><i class="icon si-user"></i>تغییر نام :</label>
+                    </div>
+                    <div class="col-12  col-md-4 col-xxl-4">
+                        <div class="input">
+                            <input type="text" name="real_name" value="{{ $user?->real_name }}">
+                            <label>نام اصلی</label>
+                        </div>
+                    </div>
+                    <div class="col-12  col-md-4 col-xxl-4">
+                        <div class="input">
+                            <input type="text" name="display_name" value="{{ $user?->display_name }}">
+                            <label>نام نمایشی</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-success px-5">ذخیره</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-        <div class="col-xl-2 col-md-3 col-sm-3 col-5 me-2">
-            <label>
-                @if(!$user->mobileVerified())
-                    <input type="checkbox" name="mobile_verified" value="true">
-                    تایید شماره همراه
-                @else
-                    شماره تایید شده
-                @endif
-            </label>
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-verification-info') }}"
+                data-jsc="ajax-form">
+                <div class="row align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="user_id" value="{{ $user->id }}">
+                    <div class="col-12 col-sm-4 col-xxl-3">
+                        <label class="lg icon-light"><i class="icon si-user-check"></i>تایید کاربر :</label>
+                    </div>
+                    <div class="col-6 col-sm-4 col-xxl-3">
+                        <label>
+                            @if (!$user->emailVerified())
+                                <input type="checkbox" name="email_verified" value="true">
+                                تایید ایمیل
+                            @else
+                                <i class="icon si-check-circle-r text-success"></i>
+                                ایمیل تایید شده
+                            @endif
+                        </label>
+                    </div>
+                    <div class="col-6 col-sm-4 col-xxl-3">
+                        <label>
+                            @if (!$user->mobileVerified())
+                                <input type="checkbox" name="mobile_verified" value="true">
+                                تایید شماره همراه
+                            @else
+                                شماره تایید شده
+                            @endif
+                        </label>
+                    </div>
+                    @if (!$user->emailVerified() || !$user->mobileVerified())
+                        <div class="col-12 h-100">
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-success px-5">ذخیره</button>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </form>
         </div>
-        @if(!$user->emailVerified() || !$user->mobileVerified())
-            <div class="col-xl-1 col-md-2 col-sm-2">
-                <button class="btn-primary w-100">ذخیره</button>
-            </div>
-        @endif
-    </form>
+    </section>
 </div>
