@@ -26,6 +26,10 @@ $(document).on('click', '.toggle-password', function () {
     }
 });
 
+$(document).on('submit','.loading-after-submit',function () {
+    $(this).find('.send-code').trigger('focus').addClass('spinner-left')
+})
+
 // Auth
 transformTag('pre-login', 'form');
 transformTag('register-form', 'form');
