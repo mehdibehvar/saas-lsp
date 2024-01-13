@@ -20,6 +20,12 @@
                             <span class="title">افزودن قلاب</span>
                         </div>
                     </div>
+                    <div class="item py-0 me-auto padding-s">
+                        <button type="submit" class="btn-success sm">
+                            <i class="si-diskette d-none d-sm-flex"></i>
+                            ذخیره
+                        </button>
+                    </div>
                 </div>
                 <div class="content padding-x">
                     <div class="row gy-2 gx-4">
@@ -41,19 +47,25 @@
                                 <input type="text" name="slug" placeholder="Write your slug...">
                             </div>
                         </div>
-                        <div class="col-12">
-                            <label class="my-3 fw-700"> توضیحات قلاب </label>
-                            <textarea class="mini-editor" name="description"
-                                      placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
-                        </div>
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <textarea class="mini-editor" name="short_description"
+                            <textarea class="text-editor" name="short_description"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
-
                         <div class="col-12">
+                            <label class="lg text-secondary-60 fw-700">
+                                <i class="si-alert-circle-r"></i>
+                                شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.
+                            </label>
+                        </div>
+                        <div class="col-12">
+                            <label class="my-3 fw-700"> توضیحات قلاب </label>
+                            <textarea class="editor" name="description"
+                                      placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
+                        </div>
+
+                        <div class="col-sm-6">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -64,7 +76,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="col-sm-6">
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
@@ -83,13 +95,6 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
-                        <div class="col-12 d-flex flex-column">
-                            <div class="line-separator mt-0 h-fit"></div>
-                            <button type="submit" class="btn-success sm me-auto">
-                                <i class="si-diskette"></i>
-                                ذخیره
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -163,16 +168,22 @@
                     </label>
                 </section>
 
-                <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
-                        نوع دریافت فایل قلاب
-                        @foreach($transformer['hook-download-type'] as $type)
-                            <input type="radio" class=" me-2" name="hook_download_type"
-                                   {{ $type->checkedInHtmlTag() ? 'checked' : '' }}
-                                   value="{{ $type->value }}">
-                            {{ $type->toPersian() }}
-                        @endforeach
-                    </label>
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">نوع دریافت فایل</span>
+                    </div>
+                    <div class="content padding-x padding-bottom">
+                        <div class="row gap-2">
+                            @foreach($transformer['hook-download-type'] as $type)
+                                <label class="col-12">
+                                    <input type="radio" name="hook_download_type"
+                                           {{ $type->checkedInHtmlTag() ? 'checked' : '' }}
+                                           value="{{ $type->value }}">
+                                    {{ $type->toPersian() }}
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
                 </section>
                 <section class="collapse">
                     <div class="header">
@@ -192,9 +203,13 @@
                     </div>
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
+                            <label>
+                                <input class="hide" type="radio" name="persona_ids">
+                                <span class="fw-700">هیچکدام</span>
+                            </label>
                             @foreach($transformer['personas'] as $persona)
                                 <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="checkbox" name="persona_ids[]"
+                                    <input class="hide" type="radio" name="persona_ids"
                                            value="{{ $persona->id }}"
                                            @if(!empty(old('persona_ids')) && in_array($persona->id, old('persona_ids'))) checked="checked" @endif>
                                     <span class="fw-700">{{ $persona->name }}</span>

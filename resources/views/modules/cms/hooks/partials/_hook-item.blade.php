@@ -1,33 +1,28 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <div class="list-col lg">
+            <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
                 <small class="subtitle">{{ $hook->title_en }}</small>
             </div>
 
-            <div class="list-col lg d-inline-block">
-                <span class="subtitle fs-13 fa-number">مجموع تعداد دانلودها: {{ $hook->file_downloads_sum }}</span>
-                <span class="subtitle fs-13 fa-number">تعداد لید ایجاد شده: {{ $hook->new_users_count }}</span>
-                <span class="subtitle fs-13 fa-number">تعداد کاربر جدید جذب شده: {{ $hook->new_users_count }}</span>
-                <span class="subtitle fs-13 fa-number">تعداد بازدید: {{ to_persian($hook->views) }}</span>
-                <span class="subtitle fs-13 fa-number"> نرخ تبدیل: {{ to_persian($hook->conversion_rate) }}</span>
+            <div class="list-col lg">
+                <span class="subtitle">{{ to_persian($hook->views) }} بازدید <span class="op-30">|</span> {{ $hook->file_downloads_sum }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ to_persian($hook->conversion_rate) }}٪</span>
+                <span class="subtitle">۲۰ کاربر جذب شده <span class="op-30">|</span> ۱۰ دانلود امروز</span>
             </div>
         </div>
-        <div class="list-col align-items-end">
+        <div class="list-col sm  align-items-end">
+            salam
+        </div>
+        <div class="list-col sm align-items-end">
             <small class="subtitle {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
-        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-chart-bar"
+        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
            target="_blank"></a>
-        <a href="{{ $hook->file_download_link }}" data-tooltip="فایل" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
-        <a href="{{ $hook->banner_download_link }}" data-tooltip="بنر" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
-        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-tooltip="کپی شورت لینک لندینگ" data-jsc="copy"
-              data-value="{{ $hook->short_links['landing']['url'] }}"></span>
-        <span class="sm copy-toast  row-icon btn-circle si-keyboard" data-tooltip="کپی شورت کد" data-jsc="copy"
+        <a href="{{ $hook->short_links['landing']['url'] }}" class="sm copy-toast row-icon btn-circle si-laptop" data-tooltip="لندینگ" target="_blank"></a>
+        <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"حذف"}'>
-        </a>
+
     </div>
 </div>
