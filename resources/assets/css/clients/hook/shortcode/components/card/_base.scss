@@ -1,0 +1,12 @@
+.#{$subClass}card{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    .#{$subClass}header{
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+    }
+}
