@@ -55,23 +55,6 @@
   >.content .list-col {
     gap: 0;
   }
-  >.footer .card-inline{
-    &.edit-tab {
-      .row {
-        --bs-gutter-y: 8px;
-      }
-  
-      .alert {
-        flex-direction: column;
-      }
-  
-      .card-title {
-        .icon{
-          font-size: 24px;
-        }
-      }
-    }
-  }
   >.footer .card-inline .card-title {
     font-size: 15px;
   }
@@ -99,6 +82,13 @@
       }
     }
   }
+  &.active {
+    >.footer {
+        &.collapse-content-info {
+            padding-top: 12px;
+        }
+    }
+}
 }
 
 .card-grid-icons {

@@ -1,6 +1,6 @@
-<div class="footer collapse-content-info bg-primary-50 pt-3 pt-lg-4">
-    <section data-jsc="tabs" class="w-100">
-        <div class="header p-0 card-info sticky-header">
+<div class="footer collapse-content-info">
+    <section data-jsc="tabs" class="tabs">
+        <nav class="header p-0 card-info sticky-header">
             <div class="tab item active">
                 <i class="d-none d-sm-block icon si-smartphone"></i>
                 <div class="text">
@@ -31,27 +31,25 @@
                     <span class="title">تایید کاربر</span>
                 </div>
             </div>
-        </div>
-        <div class="content padding tab-content active">
-            <form class="card-inline edit-tab ajax-form" method="post"
-                action="{{ route('core.user.update-mobile-directly') }}" data-jsc="ajax-form">
+        </nav>
+        <div class="content padding tab-content edit-form active">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}"
+                data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
                     <div class="col-12">
-                        <div class="alert bg-primary-10">
+                        <div class="alert">
                             <i class="icon si-alert-circle-r"></i>
-                            <p class="card-text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
+                            <p class="text"> قبل از تایید شماره موبایل حتما از صحت و درستی موبایل کاربر
                                 مطمئن شوید و از ایشان بخواهید اطلاعات هویتی
                                 و پیامکی برای شما ارسال نماید.
                             </p>
                         </div>
                     </div>
                     <div class="col-12 col-md-4 col-xl-3">
-                        <div class="d-flex align-items-center h-100">
-                            <span class="card-title"><i class="icon si-smartphone"></i> تغییر شماره موبایل:</span>
-                        </div>
+                        <span class="title"><i class="icon si-smartphone"></i> تغییر شماره موبایل:</span>
                     </div>
                     <div class="col-12 col-md-6 col-xl-4">
                         <div class="input">
@@ -59,8 +57,6 @@
                             <label>شماره موبایل</label>
                         </div>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-12">
                         <div class="d-flex justify-content-end">
                             <button class="btn-success md">ذخیره</button>
@@ -69,15 +65,15 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content">
-            <form class="card-inline edit-tab  ajax-form" method="post"
+        <div class="content padding tab-content edit-form">
+            <form class="card-inline ajax-form" method="post"
                 action="{{ route('core.user.update-password-directly') }}" data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
                     <div class="col-12">
-                        <div class="alert bg-primary-10">
+                        <div class="alert">
                             <i class="icon si-alert-circle-r"></i>
                             <p class="card-text">قبل از تغیر ایمیل یا پسورد کاربر حتما باید اطلاعات هویتی شامل
                                 کارت ملی و تصویر و ایمیل او را تایید
@@ -91,9 +87,7 @@
 
                     </div>
                     <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
-                        <div class="d-flex align-items-center h-100">
-                            <span class="card-title"><i class="icon si-key"></i>تغیر رمز عبور :</span>
-                        </div>
+                        <span class="title"><i class="icon si-key"></i>تغیر رمز عبور :</span>
                     </div>
                     <div class="col-9 col-sm-7 col-md-4">
                         <div class="input">
@@ -108,8 +102,6 @@
                             مطمئنم
                         </label>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-12">
                         <div class="d-flex justify-content-end">
                             <button class="btn-success md">ذخیره</button>
@@ -118,17 +110,15 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content">
-            <form class="card-inline edit-tab  ajax-form" method="post"
-                action="{{ route('core.user.update-email-directly') }}" data-jsc="ajax-form">
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-email-directly') }}"
+                data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
                     <div class="col-12 col-md-4 col-xl-3 col-xxl-2">
-                        <div class="d-flex align-items-center h-100">
-                            <span class="card-title"><i class="icon si-email"></i>تغییر ایمیل :</span>
-                        </div>
+                        <span class="title"><i class="icon si-email"></i>تغییر ایمیل :</span>
                     </div>
                     <div class="col-9 col-sm-7 col-md-4">
                         <div class="input">
@@ -142,8 +132,6 @@
                             مطمئنم
                         </label>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-12">
                         <div class="d-flex justify-content-end">
                             <button class="btn-success md">ذخیره</button>
@@ -152,17 +140,15 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content">
-            <form class="card-inline edit-tab  ajax-form" method="post"
-                action="{{ route('core.user.update-name-directly') }}" data-jsc="ajax-form">
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-name-directly') }}"
+                data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
                     <div class="col-12 col-md-4  col-xxl-2">
-                        <div class="d-flex align-items-center h-100">
-                            <span class="card-title"><i class="icon si-user"></i>تغییر نام :</span>
-                        </div>
+                        <span class="title"><i class="icon si-user"></i>تغییر نام :</span>
                     </div>
                     <div class="col-12  col-md-4 col-xxl-4">
                         <div class="input">
@@ -176,8 +162,6 @@
                             <label>نام نمایشی</label>
                         </div>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-12">
                         <div class="d-flex justify-content-end">
                             <button class="btn-success md">ذخیره</button>
@@ -186,17 +170,15 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content">
-            <form class="card-inline edit-tab  ajax-form" method="post"
-                action="{{ route('core.user.update-verification-info') }}" data-jsc="ajax-form">
+        <div class="content padding tab-content edit-form">
+            <form class="ajax-form" method="post" action="{{ route('core.user.update-verification-info') }}"
+                data-jsc="ajax-form">
                 <div class="row">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
                     <div class="col-12 col-sm-4 col-xxl-3">
-                        <div class="d-flex align-items-center h-100">
-                            <span class="card-title"><i class="icon si-user-check"></i>تایید کاربر :</span>
-                        </div>
+                        <span class="title"><i class="icon si-user-check"></i>تایید کاربر :</span>
                     </div>
                     <div class="col-6 col-sm-4 col-xxl-3">
                         <label>
@@ -219,16 +201,14 @@
                             @endif
                         </label>
                     </div>
-                </div>
-                @if (!$user->emailVerified() || !$user->mobileVerified())
-                <div class="row">
-                    <div class="col-12">
-                        <div class="d-flex justify-content-end">
-                            <button class="btn-success md">ذخیره</button>
+                    @if (!$user->emailVerified() || !$user->mobileVerified())
+                        <div class="col-12 h-100">
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-success md">ذخیره</button>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
-            @endif
             </form>
         </div>
     </section>

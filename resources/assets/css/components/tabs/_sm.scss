@@ -1,0 +1,21 @@
+.tabs {
+    .tab-content {
+        &.edit-form {
+            form {
+                .row {
+                    --bs-gutter-y: 8px;
+                }
+
+                .alert {
+                    flex-direction: column;
+                }
+
+                .card-title {
+                    .icon {
+                        font-size: 24px;
+                    }
+                }
+            }
+        }
+    }
+}

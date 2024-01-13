@@ -1185,6 +1185,11 @@
 
         >.footer {
             display: flex;
+
+            &.collapse-content-info {
+                background: var(--primary-50);
+                padding-top: 24px;
+            }
         }
     }
 
@@ -1534,29 +1539,6 @@
             background: white;
             border-radius: var(--base-radius);
 
-            &.edit-tab {
-                padding: 0;
-                padding-top: 24px;
-                min-height: 200px;
-                flex-direction: column;
-                flex-wrap: nowrap;
-                justify-content: space-between;
-                align-items: stretch;
-
-                .row {
-                    --bs-gutter-y: 16px;
-                }
-
-                .alert {
-                    .icon {
-                        color: var(--primary);
-                    }
-                }
-
-                .card-title {
-                    gap: 4px;
-                }
-            }
 
             &:not(.row) {
                 gap: calc(var(--base-gutter) * 1.5);
