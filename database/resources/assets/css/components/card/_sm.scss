@@ -1,0 +1,82 @@
+.card{
+  &-info {
+    .item, .tab {
+        .text {
+            gap: 6px;
+        }
+        .icon.md {
+            font-size: 24px;
+        }
+        .title {
+            font-size: 14px;
+        }
+    }
+    &.responsive-sm {
+      .item{
+        .text{
+          display: none;
+        }
+        &.active{
+          .text{
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+    &-table {
+        .scroll .item {
+            min-width: 85%;
+        }
+        .item .header, .item .header label, .footer {
+            &.lg{
+                font-size: 16px;
+                font-weight: 700;
+                i{
+                    font-size: 24px;
+                }
+            }
+        }
+    }
+}
+.list-row {
+  > .content .list-col {
+    gap: 0;
+  }
+  > .footer .card-inline .card-title {
+    font-size: 15px;
+  }
+    .sticky-note{
+        .title {
+            font-size: 12px;
+            line-height: 10px;
+        }
+        .subtitle {
+            line-height: 8px;
+            font-size: 6px;
+        }
+        &.sm{
+            .title {
+                font-size: 11px;
+                line-height: 10px;
+            }
+            .subtitle {
+                font-size: 5px;
+                line-height: 5px;
+            }
+        }
+    }
+}
+.card-grid-icons{
+    --item-w: 110px;
+}
+.card-grid-activable{
+    --item-w: 120px;
+    i{
+        font-size: 30px;
+    }
+    .title{
+        font-size: 15px;
+        line-height: 26px;
+    }
+}

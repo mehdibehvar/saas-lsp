@@ -1,0 +1,34 @@
+.video-screen{
+  --side-w: 55%;
+  .side-overlay{
+    .simplebar-content {
+      padding-top: calc(var(--base-gutter) * 1.5) !important;
+    }
+    .side-title{
+      font-size: 17px;
+      line-height: 30px;
+    }
+    .side-subtitle{
+      display: none;
+    }
+    .video-list {
+      .list-item{
+        padding: calc(var(--base-gutter)/2.5) var(--base-gutter);
+      }
+      .icon {
+        width: 24px;
+        height: 24px;
+      }
+      .title{
+        font-size: 15px;
+      }
+    }
+    .card-info{
+      padding: var(--base-gutter) calc(var(--base-gutter)*2);
+      .title{
+        font-weight: 600;
+        font-size: 17px;
+      }
+    }
+  }
+}

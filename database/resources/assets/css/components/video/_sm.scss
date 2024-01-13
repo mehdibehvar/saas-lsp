@@ -1,0 +1,52 @@
+.video-screen {
+  .side-overlay{
+    .simplebar-content {
+      gap: calc(var(--base-gutter)/2.5);
+    }
+    .side-title {
+      font-size: 15px;
+      padding: 0 var(--base-gutter);
+    }
+    .side-subtitle {
+      font-size: 13px;
+    }
+    .video-list {
+      padding: 0 calc(var(--base-gutter) * .5) var(--base-gutter);
+      .list-item {
+        padding: 0 var(--base-gutter);
+        &:after{
+          display: none;
+        }
+      }
+      .icon{
+        width: 18px;
+        height: 18px;
+      }
+      .title{
+        font-size: 13px;
+      }
+    }
+    .card-info{
+        padding: 0 var(--base-gutter) 0 0;
+      gap: calc(var(--base-gutter) / 4);
+      position: sticky;
+      right: 100%;
+        bottom: var(--base-gutter);
+        margin-left: var(--base-gutter);
+      border-radius: 7px;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      .title{
+        display: none;
+      }
+      .subtitle{
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .countdown-circle{
+        transform: scale(.65);
+      }
+    }
+  }
+}

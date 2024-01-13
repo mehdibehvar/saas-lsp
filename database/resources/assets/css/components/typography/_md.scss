@@ -1,0 +1,23 @@
+.t{
+    &-title{
+        &.lg {
+            font-size: 19px !important;
+            --icon-size: 26px;
+        }
+        &.md {
+            font-size: 16px !important;
+            --icon-size: 20px;
+            line-height: 30px;
+        }
+    }
+    &-tags{
+        line-height: 37px;
+        ul {
+            padding-right: 0;
+        }
+        h1,h2,h3,h4,h5,h6{
+            font-size: 19px;
+            line-height: 40px;
+        }
+    }
+}

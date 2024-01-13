@@ -1,0 +1,26 @@
+@extends('layouts.base')
+@php($title = isset($workflow) ? 'ویرایش فرایند' : 'افزودن فرایند')
+@section('title', $title)
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('bpms.workflow.list') => 'فرایند‌ها', $title])
+    @endcomponent
+@endsection
+@section('content')
+    <div class="dash-content">
+        <section data-jsc="tabs">
+            @relativeInclude('partials._workflow-header')
+
+            @relativeInclude('partials.info._index')
+            @relativeInclude('partials.variable._index')
+            @relativeInclude('partials.state._index')
+            @relativeInclude('partials.distribution-plan._index')
+            @relativeInclude('partials.failure-reason._index')
+            @relativeInclude('partials.banner._index')
+        </section>
+    </div>
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
+@endsection
