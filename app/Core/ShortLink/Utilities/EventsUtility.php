@@ -19,6 +19,7 @@ namespace App\Core\ShortLink\Utilities;
 
 use App\Core\General\Utilities\UrlParser;
 use App\Modules\CMS\Events\Hooks\HookCreated;
+use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
@@ -47,7 +48,7 @@ class EventsUtility
                 $event->post,
                 setting('post_url_variabled')
             ),
-            HookCreated::class => UrlParser::parse(
+            HookCreated::class, HookUpdated::class => UrlParser::parse(
                 $event->hook,
                 setting('hook_url_variabled')
             ),

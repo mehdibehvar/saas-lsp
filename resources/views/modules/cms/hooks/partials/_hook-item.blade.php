@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="list-col align-items-end">
-            <small class="subtitle" style="color:{{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
+            <small class="subtitle {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
         <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-chart-bar"
            target="_blank"></a>

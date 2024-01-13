@@ -27,6 +27,7 @@ use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
+use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseCreated;
@@ -95,6 +96,7 @@ class CreateShortLink implements ShouldQueue
             ProductUpdated::class,
             TopicCreated::class,
             HookCreated::class,
+            HookUpdated::class,
         ], true);
     }
 
