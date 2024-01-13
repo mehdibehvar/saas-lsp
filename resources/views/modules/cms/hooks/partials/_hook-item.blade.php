@@ -11,9 +11,6 @@
                 <span class="subtitle">۲۰ کاربر جذب شده <span class="op-30">|</span> ۱۰ دانلود امروز</span>
             </div>
         </div>
-        <div class="list-col sm  align-items-end">
-            salam
-        </div>
         <div class="list-col sm align-items-end">
             <small class="subtitle {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
