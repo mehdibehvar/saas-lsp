@@ -1,0 +1,16 @@
+.dropdown {
+  .menu {
+    padding: 4px 0;
+    &.lg {
+      min-width: 75vw;
+    }
+      > :not(.separator).sm {
+          padding: 7px 16px;
+          font-size: 13px;
+          gap: 12px;
+      }
+  }
+  &.user .menu .header {
+    padding: 0 16px;
+  }
+}

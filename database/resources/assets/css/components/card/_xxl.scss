@@ -1,0 +1,27 @@
+.card{
+    &-table {
+        .item.fix,.scroll {
+            width: 100%;
+        }
+        .scroll {
+            padding-right: 0;
+            .item {
+                min-width: 50%;
+            }
+        }
+    }
+    &-info {
+        &.responsive-xxl {
+            .item{
+                .text{
+                    display: none;
+                }
+                &.active{
+                    .text{
+                        display: flex;
+                    }
+                }
+            }
+        }
+    }
+}

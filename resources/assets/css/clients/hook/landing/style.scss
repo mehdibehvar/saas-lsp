@@ -1,0 +1,18 @@
+$subClass: 'ls-client-hook-';
+@import "partials/partials";
+@import "components/components";
+@import "partials/responsive";
+body{
+    font-family: 'Modam';
+    color: var(--secondary);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+}
+body, html{
+    width: 100%;
+    overflow-x: hidden;
+}
+html {
+    scroll-behavior: smooth;
+}

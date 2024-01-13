@@ -1,0 +1,11 @@
+.breadcrumb,.list-separator{
+  &.responsive-lg{
+    font-size: 14px;
+    > :not(:first-child){
+      padding-right: 8px;
+      &:before {
+        padding-left: 4px;
+      }
+    }
+  }
+}
