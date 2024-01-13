@@ -22,7 +22,7 @@ use Carbon\Carbon;
 
 class TaskDTO
 {
-    public ?string $creatorId = null;
+    public ?int $creatorId = null;
 
     public ?string $email = null;
 
