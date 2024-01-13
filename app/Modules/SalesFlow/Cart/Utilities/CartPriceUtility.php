@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\SalesFlow\Cart\Utilities;
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 
 class CartPriceUtility
 {
@@ -17,7 +18,14 @@ class CartPriceUtility
 
     public static function calculateFinalPrice(Cart $cart): float|int
     {
-        if (! $cart->coupon) {
+
+        /**
+         * We need to reload coupon relation.
+         *
+         * @var Coupon $coupon
+         */
+        $coupon = $cart->coupon()->first();
+        if (null === $coupon) {
             return $cart->items->sum(function ($item) {
                 return $item->quantity * $item->final_price;
             });
@@ -25,8 +33,8 @@ class CartPriceUtility
 
         return CouponUtility::applyOnPrice(
             self::calculateTotalPrice($cart),
-            $cart->coupon->type,
-            $cart->coupon->value
+            $coupon->type,
+            $coupon->value
         );
     }
 }

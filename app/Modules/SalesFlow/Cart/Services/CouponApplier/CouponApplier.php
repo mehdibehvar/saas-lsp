@@ -14,8 +14,7 @@ class CouponApplier
         private Cart            $cart,
         private readonly string $couponLabel,
         private readonly User   $user,
-    )
-    {
+    ) {
     }
 
     /**

@@ -26,8 +26,7 @@ class CouponData
         public int        $value,
         public int        $capacity,
         public int        $availableCount,
-    )
-    {
+    ) {
         $this->label = strtolower($label);
         $this->applicableEntities = CouponEntities::empty();
         $this->mustHaveEntities = CouponEntities::empty();
