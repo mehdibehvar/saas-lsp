@@ -18,16 +18,18 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notify\Channels\KavenegarChannel;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Notifications\SendFileShortLinkNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Notification;
+use Kavenegar\Laravel\Facade as Kavenegar;
 
 class SendDownloadHookFile implements ShouldQueue
 {
+    private string $kavenegarSender;
     public function __construct()
     {
+        $this->kavenegarSender = config('kavenegar.general_sender_number');
     }
 
     public function handle(BusinessEvent $event): void
@@ -55,9 +57,7 @@ class SendDownloadHookFile implements ShouldQueue
 
     private function sendSMSNotification(HookDownload $hookDownload, string $fileShortLink): bool
     {
-        Notification::route(KavenegarChannel::class, $hookDownload->mobile)
-            ->notify(new SendFileShortLinkNotification(KavenegarChannel::class, $hookDownload, $fileShortLink))
-        ;
+        Kavenegar::send($this->kavenegarSender, $hookDownload->mobile, $fileShortLink);
 
         return true;
     }
