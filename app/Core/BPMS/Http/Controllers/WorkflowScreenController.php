@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\Access\Enums\RoleLevel;
@@ -21,54 +36,47 @@ class WorkflowScreenController
 {
     public function toScreen(Request $request)
     {
-        $type = $request->get('type');
-        /*$user = UserService::user();
-        if (
-            !$user->hasPosition(['platform_owner', 'manager', 'crm_manager', 'marketing_manager']) &&
-            $request->get('mode') != 'columnar'
-        ) {
-            return WebResponse::redirectWithParameter(
-                'bpms.workflow.timeline',
-                ['type' => $type, 'menu' => 'crm']
-            );
-        }*/
-
+        $type       = $request->get('type');
         $workflowId = $request->get('workflow_id');
+
         /** @var null|Workflow $workflow */
         $workflow = Workflow::query()
             ->when(
                 $workflowId,
-                function (Builder $query) use ($workflowId) {
+                static function (Builder $query) use ($workflowId): void {
                     $query->where('id', '=', $workflowId);
                 },
-                function (Builder $query) use ($type) {
+                static function (Builder $query) use ($type): void {
                     $query->where('type', '=', $type)
-                        ->orderByDesc('is_default');
+                        ->orderByDesc('is_default')
+                    ;
                 }
             )
-            ->first();
+            ->first()
+        ;
 
         if (!$workflow) {
-            return WebResponse::redirectFailed('bpms.workflow.list', "فرایندی از نوع $type یافت نشد!");
+            return WebResponse::redirectFailed(
+                'bpms.workflow.list',
+                sprintf('فرایندی از نوع %s یافت نشد!', $type)
+            );
         }
 
         return WebResponse::redirectWithParameter(
             'bpms.workflow.screen',
-            ['workflow' => $workflow->id, 'menu' => 'crm']
+            [
+                'workflow' => $workflow->id,
+                'menu'     => 'crm',
+            ]
         );
     }
 
     public function screen(Workflow $workflow, Request $request, SearchService $searchService)
     {
-        $validator = WorkflowScreenValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return WebResponse::redirectWithParameter('bpms.workflow.screen', ['workflow' => $workflow->id])
-                ->withErrors($validator->errors());
-        }
-
-        $taskPriority = TaskPriority::cases();
+        $validator     = WorkflowScreenValidator::validateOrFail($request->all());
+        $taskPriority  = TaskPriority::cases();
         $allDateRanges = TaskDateRange::all();
-        $params = (new CRMSearchParams(UserService::user()))
+        $params        = (new CRMSearchParams(UserService::user()))
             ->setSearchKey($validator->get('s'))
             ->setShowAny($validator->get('showAny'))
             ->setEntityType($validator->get('entity_type'))
@@ -77,16 +85,18 @@ class WorkflowScreenController
             ->setFromDate($validator->get('from_date'))
             ->setToDate($validator->get('to_date'))
             ->setFailureReason($validator->get('failureReason'))
-            ->setOwner($validator->get('owner'));
+            ->setOwner($validator->get('owner'))
+        ;
 
         $relatedWorkflows = Workflow::query()
             ->select('name_fa', 'id')
             ->withCount([
-                'tasks' => fn($query) => $searchService->execute($query, $params)
-                    ->whereNot('current_state_position', 'LIKE', '%final%')
+                'tasks' => static fn ($query) => $searchService->execute($query, $params)
+                    ->whereNot('current_state_position', 'LIKE', '%final%'),
             ])
             ->where('type', '=', $workflow->type)
-            ->get();
+            ->get()
+        ;
 
         $workflow->load(['variables', 'states', 'failureReasons']);
         $tasks = $searchService->execute(Task::query(), $params)
@@ -95,20 +105,28 @@ class WorkflowScreenController
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
             ->limit(1500)
-            ->get();
+            ->get()
+        ;
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
+        $owner          = $request->filled('owner') ? User::query()->find($request->get('owner')) : null;
 
         return WebResponse::view(
             'modules.bpms.screen.index',
             array_merge(
-                compact('workflow', 'relatedWorkflows', 'allDateRanges', 'separatedTasks', 'taskPriority'),
+                compact(
+                    'workflow',
+                    'relatedWorkflows',
+                    'allDateRanges',
+                    'separatedTasks',
+                    'taskPriority',
+                    'owner',
+                ),
                 [
-                    'totalTasks' => $tasks->count(),
-                    'currentUser' => $params->currentUser(),
-                    'dateRangeParam' => $params->dateRangeParam(),
-                    'relatedEntity' => $params->relatedEntity(),
+                    'totalTasks'                  => $tasks->count(),
+                    'currentUser'                 => $params->currentUser(),
+                    'dateRangeParam'              => $params->dateRangeParam(),
+                    'relatedEntity'               => $params->relatedEntity(),
                     'userHaveMinAccessSupervisor' => has_min_access(RoleLevel::Supervisor, 'bpms'),
-                    'owner' => $request->filled('owner') ? User::query()->find($request->get('owner')) : null,
                 ]
             )
         );

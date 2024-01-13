@@ -19,5 +19,6 @@
 </div>
 @include('layouts.footer')
 @stack('scripts')
+@include('components.error-messages')
 </body>
 </html>
