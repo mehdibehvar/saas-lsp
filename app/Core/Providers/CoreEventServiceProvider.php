@@ -38,6 +38,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
 use App\Modules\CMS\Events\Hooks\HookCreated;
+use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\CMS\Listeners\CreateShortLinkForHookFile;
@@ -65,6 +66,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         TopicCreated::class        => [CreateShortLink::class],
         SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
         HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
+        HookUpdated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
     ];
 

@@ -33,7 +33,7 @@ class UpdateHookValidator extends EntityValidator
             'title_fa'           => 'required|min:3',
             'title_en'           => 'required|min:3',
             'slug'               => ['required', Rule::unique('cms_hooks', 'slug')->ignore($this->requestData['id'])],
-            'persona_ids'        => 'required|exists:core_personas,id',
+            'persona_ids'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
             'short_description'        => 'nullable',

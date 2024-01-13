@@ -37,10 +37,10 @@ enum HookStatus: string
     public function color(): string
     {
         return match ($this) {
-            HookStatus::Draft     => 'pink',
-            HookStatus::Pending   => 'blue',
-            HookStatus::Published => 'green',
-            HookStatus::Archived  => 'red',
+            HookStatus::Draft     => 'text-secondary-60',
+            HookStatus::Pending   => 'text-primary',
+            HookStatus::Published => 'text-success',
+            HookStatus::Archived  => 'text-danger',
         };
     }
 
