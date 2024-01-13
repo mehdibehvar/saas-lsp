@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Notifications;
 
+use App\Modules\CMS\Entities\HookDownload;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -27,7 +28,7 @@ class SendFileShortLinkNotification extends Notification
 
     public function __construct(
         private $channel,
-        private string $toUser,
+        private HookDownload $hookDownload,
         private string $shortLink
     ) {
     }
@@ -41,7 +42,7 @@ class SendFileShortLinkNotification extends Notification
     {
         return [
             'type' => 'pattern',
-            'to'   => [$this->toUser],
+            'to'   => [$this->hookDownload->mobile],
             'data' => [
                 'token' => $this->shortLink,
             ],
@@ -53,9 +54,9 @@ class SendFileShortLinkNotification extends Notification
     {
         return (new MailMessage())
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject('Hook file')
-            ->line('Short link')
-            ->line("<p>code: <strong>{$this->shortLink}</strong></p>")
+            ->subject($this->hookDownload->hook->title_fa)
+            ->line(sprintf("%s عزیز لطفا برای دانلود %s روی لینک زیر کلیک کنید", ($this->hookDownload->name ?? 'دوست') , $this->hookDownload->hook->title_fa))
+            ->line("<p><strong>{$this->shortLink}</strong></p>")
         ;
     }
 }
