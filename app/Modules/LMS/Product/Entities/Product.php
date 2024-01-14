@@ -353,7 +353,7 @@ class Product extends BaseModel
 
     public function getTotalAttachmentsDurationsAttribute($value): int
     {
-        return $this->meta['attachment_duration_sum'] ?? 0;
+        return (int) $this->meta['attachment_duration_sum'] ?? 0;
     }
 
     public function getOverallReviewAttribute($value)
