@@ -20,8 +20,7 @@ abstract class BaseWidget
         protected Widget $widget,
         protected Request $request,
         protected User $user,
-    )
-    {
+    ) {
         $this->period = $this->request->get('period', 'day');
         [$this->startDate, $this->endDate] = $this->getDatePeriod($this->request->get('start_date'), $this->request->get('end_date'));
 
