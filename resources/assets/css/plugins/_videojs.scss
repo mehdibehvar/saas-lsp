@@ -15,4 +15,7 @@
     .vjs-play-progress:before, .vjs-slider-horizontal .vjs-volume-level:before {
         top: 0 !important;
     }
+    .vjs-playback-rate .vjs-menu {
+        width: 6em;
+    }
 }
