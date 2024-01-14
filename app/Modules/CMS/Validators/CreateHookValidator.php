@@ -36,7 +36,7 @@ class CreateHookValidator extends EntityValidator
             'persona_ids'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-            'short_description'        => 'nullable',
+            'short_description'  => 'nullable|max:200',
             'file'               => 'required',
             'banner'             => 'required',
             'login_required'     => 'nullable|in:on',

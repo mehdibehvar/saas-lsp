@@ -79,6 +79,7 @@ export const Utils = {
                     $(ajaxForm.form.data('target')).css('opacity', 1).append(response.data.html);
                     break;
                 case 'wizard':
+
                     ajaxForm.form.closest('.wizard-item').hide().fadeOut();
                     let wizard = $(ajaxForm.form.attr("data-wizard"));
                     wizard.trigger('reset');

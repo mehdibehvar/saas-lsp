@@ -18,27 +18,18 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notify\Channels\KavenegarChannel;
-use App\Core\Platform\Entities\Setting;
-use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
-use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
-use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Notifications\SendFileShortLinkNotification;
-use App\Modules\CMS\Services\HookFileHashMakerService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Notification;
+use Kavenegar\Laravel\Facade as Kavenegar;
 
 class SendDownloadHookFile implements ShouldQueue
 {
-    private HookFileHashMakerService $hookFileHashMakerService;
-
-    public function __construct(
-        private readonly LinkShortener $shortener
-    )
+    private string $kavenegarSender;
+    public function __construct()
     {
-        $this->hookFileHashMakerService = new HookFileHashMakerService();
+        $this->kavenegarSender = config('kavenegar.general_sender_number');
     }
 
     public function handle(BusinessEvent $event): void
@@ -58,7 +49,7 @@ class SendDownloadHookFile implements ShouldQueue
     private function sendEmailNotification(HookDownload $hookDownload, string $fileShortLink): bool
     {
         Notification::route('mail', $hookDownload->email)
-            ->notify(new SendFileShortLinkNotification('mail', $hookDownload->email, $fileShortLink))
+            ->notify(new SendFileShortLinkNotification('mail', $hookDownload, $fileShortLink))
         ;
 
         return true;
@@ -66,23 +57,15 @@ class SendDownloadHookFile implements ShouldQueue
 
     private function sendSMSNotification(HookDownload $hookDownload, string $fileShortLink): bool
     {
-        Notification::route(KavenegarChannel::class, $hookDownload->mobile)
-            ->notify(new SendFileShortLinkNotification(KavenegarChannel::class, $hookDownload->mobile, $fileShortLink))
-        ;
+        //TODO: Replace Kavenegar with notification service
+        Kavenegar::send(
+            $this->kavenegarSender,
+            $hookDownload->mobile,
+            sprintf("%s عزیز برای دانلود %s از لینک زیر استفاده کنید \n:",
+                ($hookDownload->name ?? 'دوست'),
+                $hookDownload->hook->title_fa)
+        );
 
         return true;
-    }
-
-    private function createShortLink(HookDownload $hookDownload, $url): ShortLink
-    {
-        $defaultDomain   = DomainUtility::getDefault();
-
-        $data = (new LinkData($url))
-            ->setEntityType('cms_hook_downloads')
-            ->setEntityId($hookDownload->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
-
-        return $this->shortener->createAndSkipDuplicateSlug($data);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
+use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Modules\CMS\Database\factories\HooksFactory;
@@ -26,6 +27,7 @@ use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
@@ -42,10 +44,9 @@ class Hook extends BaseModel
     protected $table = 'cms_hooks';
 
     protected $casts = [
-        'status'      => HookStatus::class,
-        'persona_ids' => 'array',
-        'fields'      => 'array',
-        'views'       => 'int',
+        'status' => HookStatus::class,
+        'fields' => 'array',
+        'views'  => 'int',
     ];
 
     public function getMainCategoryAttribute()
@@ -97,9 +98,24 @@ class Hook extends BaseModel
             ->where('entity_type', 'cms_hooks');
     }
 
+    public function landingShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'landing_short_url');
+    }
+
+    public function downloadShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'download_short_url');
+    }
+
     public function downloads(): HasMany
     {
         return $this->hasMany(HookDownload::class, 'hook_id', 'id');
+    }
+
+    public function persona(): HasOne
+    {
+        return $this->hasOne(Persona::class, 'id', 'persona_ids');
     }
 
     protected static function newFactory()

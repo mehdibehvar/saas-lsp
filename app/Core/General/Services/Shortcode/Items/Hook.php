@@ -35,6 +35,7 @@ class Hook extends BaseShortcode
         /** @var \App\Modules\CMS\Entities\Hook $hook **/
         $hook    = HookEntity::query()->find($attributes['id']);
         $hookUrl = \setting('hook_url_variabled');
+        $clientUrl = \setting('client_url');
         $label   = $hook->slug;
 
         if(!$hookUrl){
@@ -48,11 +49,9 @@ class Hook extends BaseShortcode
             'form'   => $url . '/download',
         };
 
-        $hook->addView(1)->save();
-
         return match ($type) {
             'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link')),
-            'form'   => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link'))
+            'form'   => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link', 'clientUrl'))
         };
     }
 }

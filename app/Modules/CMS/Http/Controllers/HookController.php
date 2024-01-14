@@ -35,13 +35,13 @@ use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 class HookController extends Controller
 {
@@ -52,17 +52,31 @@ class HookController extends Controller
     public function list(Request $request)
     {
         $hooks = (new HookFilter())
-            ->with(['shortLinks'])
+            ->with(['shortLinks', 'downloadShortUrl', 'landingShortUrl'])
             ->withCount(['downloads'])
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
             ->paginate();
 
-        foreach ($hooks->items() as $hook){
+        foreach ($hooks->items() as $hook) {
             $hook->file_downloads_sum = $hook->downloads()->sum('count');
             $hook->hook_downloads_count = $hook->downloads()->count();
             $hook->new_users_count = $hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = $hook->downloads()->whereBetween('updated_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay(),
+            ])->count();
+            $hook->leads_chart = HookDownload::query()
+                ->where('hook_id', $hook->id)
+                ->whereBetween('created_at', [Carbon::now()->subMonth(), Carbon::now()])
+                ->select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get()
+                ->pluck('count')
+                ->toArray();
+            $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -72,6 +86,7 @@ class HookController extends Controller
 
     public function addOrEdit(Request $request, Hook $hook)
     {
+        $hook->load(['downloadShortUrl', 'landingShortUrl']);
         $personas = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
         $terms = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
@@ -84,10 +99,10 @@ class HookController extends Controller
             ->transform();
 
         if ($request->is('*/edit')) {
-            return WebResponse::view('modules.cms.hooks.edit-new', compact('transformer'));
+            return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
         }
 
-        return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
+        return WebResponse::view('modules.cms.hooks.add', compact('transformer'));
     }
 
     public function download(Request $request, Hook $hook)
@@ -106,7 +121,7 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        return response()->streamDownload(function () use ($hook){
+        return response()->streamDownload(function () use ($hook) {
             echo file_get_contents(storage_url($hook->file));
         }, basename($hook->file));
     }
