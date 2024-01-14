@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,54 +25,52 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        $hook                = $this->resource->toArray();
+        $hook = $this->resource->toArray();
         $hook['short_links'] = null;
 
         $data = [
             'status' => [
                 'color' => $this->status->color(),
-                'fa'    => $this->status->toPersian(),
+                'fa' => $this->status->toPersian(),
                 'value' => $this->status->value,
             ],
-            'file_download_link'   => $this->file_download_link,
+            'file_download_link' => $this->file_download_link,
             'banner_download_link' => $this->banner_download_link,
-            'form_short_code'      => $this->form_short_code,
-            'button_short_code'    => $this->button_short_code,
-            'short_links'          => [
+            'form_short_code' => $this->form_short_code,
+            'button_short_code' => $this->button_short_code,
+            'short_links' => [
                 'landing' => [
                     'short-url' => $this->resource->landingShortUrl->short_url,
-                    'url'       => $this->resource->landingShortUrl->url,
+                    'url' => $this->resource->landingShortUrl->url,
                 ],
                 'file' => [
                     'short-url' => $this->resource->downloadShortUrl->short_url,
-                    'url'       => $this->resource->downloadShortUrl->url,
+                    'url' => $this->resource->downloadShortUrl->url,
                 ],
             ],
             'stats' => [
-                'file_downloads_sum' => to_persian((string) $this->resource->file_downloads_sum),
-                'download_logs_count' => to_persian((string) $this->resource->download_counts),
-                'new_users_count' => to_persian((string) $this->resource->new_users_count),
-                'hook_downloads_count' => to_persian((string) $this->resource->hook_downloads_count),
+                'file_downloads_sum' => to_persian((string)$this->resource->file_downloads_sum),
+                'download_logs_count' => to_persian((string)$this->resource->download_counts),
+                'new_users_count' => to_persian((string)$this->resource->new_users_count),
+                'hook_downloads_count' => to_persian((string)$this->resource->hook_downloads_count),
                 'views' => to_persian((string)$this->resource->views),
                 'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
                 'today_downloads_count' => to_persian((string)$this->resource->today_downloads_count),
-                'latest_download_date' => $this->latestDownloadDate($this->resource),
                 'leads_chart' => (new Sparkline())->generate('sparkline', $this->resource->leads_chart)
             ],
+            'subtitle' => $this->hookSubtitle($this->resource),
         ];
 
         return array_merge($hook, $data);
     }
 
-    private function latestDownloadDate($hook): array
+    private function hookSubtitle($hook): string
     {
-        $date = [];
-        if($hook->latest_download){
+        if ($hook->latest_download) {
             $date = (new DateTimeTransformer($this->request))->transform($hook->latest_download->updated_at);
-            $date['main'] = nice_date($date['main']);
-            $date['diff_for_human'] = to_persian($date['diff_for_human']);
+            return sprintf("آخرین دانلود: %s (%s)", nice_date($date['main']), to_persian($date['diff_for_human']));
         }
 
-        return empty($date) ? ['main' => null, 'diff_for_human' => null] : $date;
+        return $hook->title_fa;
     }
 }

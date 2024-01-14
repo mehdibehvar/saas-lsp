@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
-                <span class="subtitle">آخرین دانلود: {{ $hook->stats['latest_download_date']['main'] }} ({{ $hook->stats['latest_download_date']['diff_for_human'] }})</span>
+                <span class="subtitle">{{ $hook->subtitle }}</span>
             </div>
 
             <div class="list-col lg">
