@@ -115,21 +115,6 @@
                 </div>
             </section>
             <section class="parent radius sm min-h-fit full--xl">
-                {{--            <section class="simple p-0">--}}
-                {{--                <label class="title w-100 simple cursor-pointer"  for="file-file">--}}
-                {{--                    انتخاب فایل قلاب--}}
-                {{--                    <input type="file" name="file" id="file-file" class="d-none">--}}
-                {{--                    <i class="si-folder-upload me-auto"></i>--}}
-                {{--                </label>--}}
-                {{--            </section>-پسوند فایل انتخاب شده اشتباه -}}
-                {{--            <section class="simple p-0">--}}
-                {{--                <label class="title w-100 simple cursor-pointer"  for="file-banner">--}}
-                {{--                    انتخاب بنر--}}
-                {{--                    <input type="file" name="banner" id="file-banner" class="d-none">--}}
-                {{--                    <i class="si-image-upload me-auto"></i>--}}
-                {{--                </label>--}}
-                {{--            </section>--}}
-
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
                         وضعیت
@@ -177,9 +162,6 @@
                                     </a>
                                 </div>
                             @endif
-                            {{--                            <div class="col-12">--}}
-                            {{--                                <img class="mt-2 border-radius-base w-100" src="{{ Vite::asset('resources/assets/img/demo/article/5.png') }}" alt="">--}}
-                            {{--                            </div>--}}
                         </div>
                     </div>
                 </section>
@@ -259,9 +241,8 @@
                     <div class="header">
                         <span class="title">
                             پرسونا
-                            @if(count($transformer['hook']->persona_ids) != 0)
-                                <span
-                                    class="badge-primary-light sm me-2 fa-number">{{ count($transformer['hook']->persona_ids) }} عدد</span>
+                            @if($transformer['hook']->persona_id)
+                                <span class="badge-primary-light sm me-2 fa-number"></span>
                             @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -270,14 +251,14 @@
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
                             <label>
-                                <input class="hide" type="radio" name="persona_ids">
+                                <input class="hide" type="radio" name="persona_id" {{ !$transformer['hook']->persona_id ? 'checked' : '' }}>
                                 <span class="fw-700">هیچکدام</span>
                             </label>
                             @foreach($transformer['personas'] as $persona)
                                 <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="radio" name="persona_ids"
+                                    <input class="hide" type="radio" name="persona_id"
                                            value="{{ $persona->id }}"
-                                           @if(in_array($persona->id, $transformer['hook']->persona_ids)) checked="checked" @endif>
+                                           @if($persona->id == $transformer['hook']->persona_id) checked="checked" @endif>
                                     <span class="fw-700">{{ $persona->name }}</span>
                                 </label>
                             @endforeach

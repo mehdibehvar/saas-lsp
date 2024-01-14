@@ -3,12 +3,12 @@
         <div class="scrollable">
             <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
-                <span class="subtitle">آخرین دانلود: ۱۴۰۲/۱۱/۱۲ (۱هفته پیش)</span>
+                <span class="subtitle">آخرین دانلود: {{ $hook->stats['latest_download_date']['main'] }} ({{ $hook->stats['latest_download_date']['diff_for_human'] }})</span>
             </div>
 
             <div class="list-col lg">
-                <span class="subtitle">{{ to_persian($hook->views) }} بازدید <span class="op-30">|</span> {{ $hook->file_downloads_sum }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ to_persian($hook->conversion_rate) }}٪</span>
-                <span class="subtitle">{{ to_persian($hook->new_users_count) }} کاربر جذب شده <span class="op-30">|</span> {{ $hook->today_downloads_count }} دانلود امروز</span>
+                <span class="subtitle">{{ $hook->stats['views'] }} بازدید <span class="op-30">|</span> {{ $hook->stats['file_downloads_sum'] }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ $hook->stats['conversion_rate'] }}٪</span>
+                <span class="subtitle">{{ $hook->stats['new_users_count'] }} کاربر جذب شده <span class="op-30">|</span> {{ $hook->stats['today_downloads_count'] }} دانلود امروز</span>
             </div>
         </div>
         <div class="list-col sm align-items-end">

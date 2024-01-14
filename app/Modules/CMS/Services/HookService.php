@@ -141,7 +141,7 @@ class HookService
             'title_fa'    => $this->hookDTO->getTitleFa(),
             'title_en'    => $this->hookDTO->getTitleEn(),
             'slug'        => $this->hookDTO->getSlug(),
-            'persona_ids' => $this->hookDTO->getPersonaIDs(),
+            'persona_id'  => $this->hookDTO->getPersonaID(),
             'status'      => $this->hookDTO->getStatus(),
             'description' => $this->hookDTO->getDescription(),
             'short_description' => $this->hookDTO->getShortDescription(),
