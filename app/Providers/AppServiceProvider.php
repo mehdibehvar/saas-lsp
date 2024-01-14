@@ -67,7 +67,7 @@ class AppServiceProvider extends ServiceProvider
         $this->forceHttps();
         $this->registerCustomValidations();
         if ($this->app->environment('testing')) {
-            DB::listen(static function ($query): void {
+            DB::listen(function ($query): void {
                 Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
                     'time'     => $query->time,
@@ -111,7 +111,7 @@ class AppServiceProvider extends ServiceProvider
 
     private function loadCurrentUserVariableInViews(): void
     {
-        view()->composer('*', static function ($view): void {
+        view()->composer('*', function ($view): void {
             $view->with('current_user', Auth::user());
         });
     }
