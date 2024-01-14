@@ -38,6 +38,7 @@ use App\Modules\CMS\Validators\UpdateHookValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
@@ -68,6 +69,15 @@ class HookController extends Controller
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay(),
             ])->count();
+            $hook->leads_stats = HookDownload::query()
+                ->where('hook_id', $hook->id)
+                ->whereBetween('created_at', [Carbon::now()->subMonth(), Carbon::now()])
+                ->select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get()
+                ->pluck('count')
+                ->toArray();
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);

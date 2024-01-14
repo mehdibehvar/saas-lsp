@@ -49,7 +49,8 @@
         "timokoerber/laravel-one-time-operations": "dev-main",
         "tousanco/laravel-zaya": "^1.1",
         "wapmorgan/php-code-fixer": "^2.0",
-        "whichbrowser/parser": "^2.1"
+        "whichbrowser/parser": "^2.1",
+        "iamamirsalehi/sparkline" : "dev-master"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
