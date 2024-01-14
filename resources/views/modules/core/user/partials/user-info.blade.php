@@ -1,5 +1,5 @@
 <div class="footer collapse-content-info">
-    <section data-jsc="tabs">
+    <section data-jsc="tabs" class="bordered">
         <nav class="header p-0 card-info sticky-header">
             <div class="tab item active">
                 <i class="d-none d-sm-block icon si-smartphone"></i>
@@ -35,7 +35,7 @@
         <div class="content padding tab-content  active">
             <form class="ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}"
                 data-jsc="ajax-form">
-                <div class="row align-items-center">
+                <div class="row align-items-center gy-2">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -68,10 +68,10 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content edit-form">
+        <div class="content padding tab-content">
             <form class="ajax-form" method="post" action="{{ route('core.user.update-password-directly') }}"
                 data-jsc="ajax-form">
-                <div class="row align-items-center">
+                <div class="row align-items-center gy-2">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -112,10 +112,10 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content edit-form">
+        <div class="content padding tab-content">
             <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-email-directly') }}"
                 data-jsc="ajax-form">
-                <div class="row align-items-center">
+                <div class="row align-items-center gy-2">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -142,10 +142,10 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content edit-form">
+        <div class="content padding tab-content">
             <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-name-directly') }}"
                 data-jsc="ajax-form">
-                <div class="row align-items-center">
+                <div class="row align-items-center gy-2">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -172,10 +172,10 @@
                 </div>
             </form>
         </div>
-        <div class="content padding tab-content edit-form">
+        <div class="content padding tab-content">
             <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-verification-info') }}"
                 data-jsc="ajax-form">
-                <div class="row align-items-center">
+                <div class="row align-items-center gy-2">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="user_id" value="{{ $user->id }}">
@@ -199,6 +199,7 @@
                                 <input type="checkbox" name="mobile_verified" value="true">
                                 تایید شماره همراه
                             @else
+                            <i class="icon si-check-circle-r text-success"></i>
                                 شماره تایید شده
                             @endif
                         </label>
