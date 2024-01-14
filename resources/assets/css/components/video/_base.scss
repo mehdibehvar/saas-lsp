@@ -163,3 +163,10 @@ video{
         }
     }
 }
+[class^="kavimo_media_"], [class*=" kavimo_media_"]{
+    display: block;
+    width: 100%;
+}
+[class^="kavimo_vis_"], [class*=" kavimo_vis_"]{
+    position: relative;
+}
