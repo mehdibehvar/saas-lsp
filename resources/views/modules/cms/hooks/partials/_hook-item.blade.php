@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
-                <small class="subtitle">{{ $hook->title_en }}</small>
+                <span class="subtitle">آخرین دانلود: ۱۴۰۲/۱۱/۱۲ (۱هفته پیش)</span>
             </div>
 
             <div class="list-col lg">
@@ -12,7 +12,10 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            <small class="subtitle {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
+            chart
+        </div>
+        <div class="list-col sm align-items-end">
+            <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
         <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
            target="_blank"></a>
