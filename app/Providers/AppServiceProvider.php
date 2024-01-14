@@ -93,7 +93,7 @@ class AppServiceProvider extends ServiceProvider
 
         if (Cache::get('platform_modules')) {
             $modules = Cache::get('platform_modules');
-            if ($modules->count() !== Platform::query()->count()) {
+            if (null !== $modules && $modules->count() !== Platform::query()->count()) {
                 Cache::delete('platform_modules');
                 Cache::forever('platform_modules', Platform::all());
             }
