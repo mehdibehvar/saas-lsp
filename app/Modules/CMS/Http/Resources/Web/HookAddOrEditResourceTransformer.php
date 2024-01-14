@@ -85,7 +85,6 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
     {
         $hook                = $this->resource;
         $hook->term_ids      = $hook->terms->pluck('id')->all();
-        $hook->persons_count = \count($hook->persona_ids ?? []);
 
         return $hook;
     }

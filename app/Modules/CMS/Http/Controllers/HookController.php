@@ -63,10 +63,11 @@ class HookController extends Controller
             $hook->file_downloads_sum = $hook->downloads()->sum('count');
             $hook->hook_downloads_count = $hook->downloads()->count();
             $hook->new_users_count = $hook->downloads()->where('new_user', 1)->count();
-            $hook->today_downloads_count = $hook->downloads()->whereBetween('updated_at', [
+            $hook->today_downloads_count = $hook->downloads()
+                ->whereBetween('updated_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay(),
-            ])->count();
+            ])->sum('count');
             $hook->leads_chart = HookDownload::query()
                 ->where('hook_id', $hook->id)
                 ->whereBetween('created_at', [Carbon::now()->subMonth(), Carbon::now()])
