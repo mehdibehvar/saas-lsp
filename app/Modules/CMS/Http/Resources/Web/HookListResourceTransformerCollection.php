@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Resources\Web;
 
-use Amir\Sparkline\Sparkline;
+use App\Core\General\Services\Sparkline\Sparkline;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Transformers\DateTimeTransformer;
 
@@ -57,7 +57,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
                 'today_downloads_count' => to_persian((string)$this->resource->today_downloads_count),
                 'latest_download_date' => $this->latestDownloadDate($this->resource),
-//                'leads_chart' => (new Sparkline())->generate('')
+                'leads_chart' => (new Sparkline())->generate('sparkline', $this->resource->leads_chart)
             ],
         ];
 

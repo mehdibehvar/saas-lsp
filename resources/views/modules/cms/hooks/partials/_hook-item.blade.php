@@ -12,7 +12,7 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            chart
+            {!! $hook->stats['leads_chart'] !!}
         </div>
         <div class="list-col sm align-items-end">
             <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>

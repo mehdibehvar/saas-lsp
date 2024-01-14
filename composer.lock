@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcebd35062dde70f9e28edb2877377c7",
+    "content-hash": "ee0b0a9ad1658030f016d2b4d004e596",
     "packages": [
         {
             "name": "anhskohbo/no-captcha",
@@ -2899,39 +2899,6 @@
                 "source": "https://github.com/http-interop/http-factory-guzzle/tree/1.2.0"
             },
             "time": "2021-07-21T13:50:14+00:00"
-        },
-        {
-            "name": "iamamirsalehi/sparkline",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/iamamirsalehi/sparkline.git",
-                "reference": "2c6517844ae113584a15c9e62ad3809f60f42810"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/iamamirsalehi/sparkline/zipball/2c6517844ae113584a15c9e62ad3809f60f42810",
-                "reference": "2c6517844ae113584a15c9e62ad3809f60f42810",
-                "shasum": ""
-            },
-            "default-branch": true,
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Amir\\Sparkline\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "authors": [
-                {
-                    "name": "Amir Salehi",
-                    "email": "iamamirsalehi@gmail.com"
-                }
-            ],
-            "support": {
-                "source": "https://github.com/iamamirsalehi/sparkline/tree/master"
-            },
-            "time": "2024-01-14T13:05:29+00:00"
         },
         {
             "name": "imanghafoori/composer-json",
@@ -15929,8 +15896,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "phpmd/phpmd": 0,
-        "timokoerber/laravel-one-time-operations": 20,
-        "iamamirsalehi/sparkline": 20
+        "timokoerber/laravel-one-time-operations": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
