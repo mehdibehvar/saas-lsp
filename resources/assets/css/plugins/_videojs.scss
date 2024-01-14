@@ -12,4 +12,7 @@
         justify-content: center;
         font-size: calc(var(--base-gutter) * 2.5);
     }
+    .vjs-play-progress:before, .vjs-slider-horizontal .vjs-volume-level:before {
+        top: 0 !important;
+    }
 }
