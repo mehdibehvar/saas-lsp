@@ -55,6 +55,8 @@ class BaseTransformer extends TransformerAbstract
      */
     protected array $defaultIncludes = [];
 
+    protected array $defaultWithCounts = [];
+
     protected array $hiddenFieldsInTransformMany = [
         'description',
         'body',
@@ -201,6 +203,11 @@ class BaseTransformer extends TransformerAbstract
         return $this->defaultIncludes;
     }
 
+    public function getDefaultWithCounts(): array
+    {
+        return $this->defaultWithCounts;
+    }
+
     public function pushKeyValue(string $key, mixed $value, self $transformer = null): self
     {
         if (($value instanceof Model || $value instanceof \Illuminate\Database\Eloquent\Collection) && !$transformer) {
@@ -218,7 +225,7 @@ class BaseTransformer extends TransformerAbstract
                         throw new \Exception('transformer must passed.');
                     }
                     $value[$index] = $transformer->transformOne($item)->toArray();
-                } else if (is_array($item)) {
+                } elseif (\is_array($item)) {
                     if ($transformer) {
                         $value[$index] = $transformer->transformField((object) $item, $index);
                     } else {
@@ -226,7 +233,7 @@ class BaseTransformer extends TransformerAbstract
                     }
                 }
             }
-        } elseif (isset($value) && is_array($value)) {
+        } elseif (isset($value) && \is_array($value)) {
             if ($transformer) {
                 $value = $transformer->transformField((object) $value, $key);
             } else {
@@ -298,8 +305,11 @@ class BaseTransformer extends TransformerAbstract
         return $data;
     }
 
-    private function addVirtuals(array &$data, $model): array
+    private function addVirtuals(?array &$data, $model): array
     {
+        if (empty($data)) {
+            return [];
+        }
         foreach ($this->additionalFields as $name) {
             $methodName = 'add' . Str::studly($name);
             if (!method_exists($this, $methodName)) {

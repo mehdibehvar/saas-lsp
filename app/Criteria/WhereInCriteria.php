@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,12 +24,13 @@ class WhereInCriteria implements CriteriaInterface
 {
     public function __construct(
         private string $column,
-        private array $values
+        private array $values,
+        private bool $not = false
     ) {
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        return $model->whereIn($this->column, $this->values);
+        return $model->whereIn($this->column, $this->values, 'and', $this->not);
     }
 }

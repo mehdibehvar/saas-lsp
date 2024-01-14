@@ -24,6 +24,8 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });
+
+        $this->loadModuleRoutes();
     }
 
     protected function configureRateLimiting()
@@ -34,5 +36,34 @@ class RouteServiceProvider extends ServiceProvider
                 ->by($request->user()->id)
             : Limit::perMinute(config('ratelimits.per_user_ip'))->by($request->ip());
         });
+    }
+
+    private function loadModuleRoutes()
+    {
+        if (get_class($this) === __CLASS__) {
+            return;
+        }
+
+        if (! property_exists($this, 'mapRoutesModule') || empty($this->mapRoutesModule)) {
+            throw new \Exception('every route service provider implement mapRoutesModule property.');
+        }
+
+        $module = str(get_class($this))->between('Modules\\', '\\Providers')->value();
+        $lowerModule = str($module)->lower()->value();
+        foreach ($this->mapRoutesModule as $subModule => $versions) {
+            foreach ($versions as $version) {
+                $studlySubModule = str($subModule)->studly()->value();
+                foreach ([/*'admin',*/ 'client'] as $side) {
+                    $dir = module_path($module, "{$studlySubModule}/Routes/api/{$side}/{$version}.php");
+                    if (!file_exists($dir)){
+                        $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
+                    }
+                    Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
+                        ->middleware('api')
+                        ->name("{$lowerModule}.{$subModule}.")
+                        ->group($dir);
+                }
+            }
+        }
     }
 }
