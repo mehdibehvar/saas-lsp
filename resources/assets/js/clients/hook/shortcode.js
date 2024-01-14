@@ -30,11 +30,10 @@ else {
 }
 let lsClientHookShortcode = $('.ls-client-hook-shortcode');
 let lsClientHookShortcodeDataSignal = lsClientHookShortcode.data('signal');
-let lsClientHookShortcodeDataView = lsClientHookShortcode.data('view');
 
+
+//Save Shortcode Signal for Views Statistics
 $.ajax({
     url: lsClientHookShortcodeDataSignal,
-    data: "type="+lsClientHookShortcodeDataView,
     type: 'POST'
 });
-
