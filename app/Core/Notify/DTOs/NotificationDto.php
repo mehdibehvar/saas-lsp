@@ -34,7 +34,8 @@ class NotificationDto
 
     public function __construct(
         private readonly BaseNotificationTemplate $template
-    ) {}
+    ) {
+    }
 
     public function setTitle(string $title): static
     {

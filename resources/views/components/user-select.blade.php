@@ -1,7 +1,8 @@
 <div class="input-group">
     <label>کاربران</label>
-    <select name="user_id[]" id="users_list"
+    <select name="{{ $name ?? 'user_id' }}[]" id="users_list"
             data-placeholder="انتخاب کاربر" {{ isset($disable) && $disable ? 'disabled' : '' }}
-            multiple class="select2-template" data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
+            multiple class="select2-template {{ $classes ?? '' }}" data-template="users"
+            data-ajax_url="{{ route('core.user.getForSelect') }}">
     </select>
 </div>

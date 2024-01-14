@@ -100,7 +100,7 @@ class NotificationController
                 ->applyVisibilityCriteria(NotificationVisibility::from($requestVisibility))
                 ->queryWithAppliesAndWithoutFilters()
                 ->select('id')
-                ->chunk(config('Notification.chunk_size'), function (Collection $notificationUserCollection): void {
+                ->chunk(config('notification.chunk_size'), function (Collection $notificationUserCollection): void {
                     /** @var NotificationUser $notificationUser */
                     foreach ($notificationUserCollection as $notificationUser) {
                         $this->notifUserService->setReadStatus($notificationUser->id);

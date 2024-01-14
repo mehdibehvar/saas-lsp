@@ -35,9 +35,12 @@ class NotificationMailable extends Mailable
      */
     public function __construct(
         public readonly EmailTemplateAbstract $template
-    ) {}
+    ) {
+    }
 
-    public function build(): void {}
+    public function build(): void
+    {
+    }
 
     public function envelope()
     {

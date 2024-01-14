@@ -59,7 +59,7 @@ class RetryFailedNotificationCommand extends Command
         $this->notifUserRepository
             ->getRetryableFailedNotification()
             ->chunkById(
-                config('Notification.chunk_size'),
+                config('notification.chunk_size'),
                 function (Collection $collection): void {
                     $collection->each(function (NotificationUser $notificationUser): void {
                         $this->notifUserService->retrySendNotification($notificationUser);

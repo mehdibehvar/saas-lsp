@@ -48,10 +48,6 @@ abstract class BaseNotificationTemplate
 
     abstract public function getTemplate(): string;
 
-    abstract public function parse(): string;
-
-    abstract public function protectedParse(): string;
-
     public function setUser(User $user): self
     {
         $this->user = $user;
@@ -61,12 +57,12 @@ abstract class BaseNotificationTemplate
 
     final public function getLastTryTimeInHour(): ?int
     {
-        return (int) ($this->lastTryTimeInHour ?? config('Notification.last_try_time_in_hour'));
+        return (int) ($this->lastTryTimeInHour ?? config('notification.last_try_time_in_hour'));
     }
 
     final public function getMaxTryCount(): ?int
     {
-        return (int) ($this->maxTryCount ?? config('Notification.max_try_count'));
+        return (int) ($this->maxTryCount ?? config('notification.max_try_count'));
     }
 
     public function getLocale(): string
@@ -77,6 +73,42 @@ abstract class BaseNotificationTemplate
         }
 
         return $local;
+    }
+
+    /**
+     * @throws MissingIdentifierOnlineTemplateException
+     */
+    public function parse(): string
+    {
+        $this->validate();
+
+        $message = $this->messages[config('app.locale')];
+        if (\array_key_exists($this->user->selected_language_key, $this->messages)) {
+            $message = $this->messages[$this->user->selected_language_key];
+        }
+        $message = $this->compileMessage($message);
+
+        return str_replace('{{message}}', $message, $this->getTemplate());
+    }
+
+    /**
+     * @throws MissingIdentifierOnlineTemplateException
+     */
+    public function protectedParse(): string
+    {
+        $this->validate();
+        $message = $this->messages[config('app.locale')];
+
+        return str_replace('{{message}}', $message, $this->getTemplate());
+    }
+
+    protected function compileMessage(string $message): string
+    {
+        foreach (config('notification.variables') as $key => $closure) {
+            $message = str_replace($key, (string) $closure($this->user), $message);
+        }
+
+        return $message;
     }
 
     /**

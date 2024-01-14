@@ -52,24 +52,4 @@ class GeneralInAppNotificationTemplate extends BaseNotificationTemplate implemen
     {
         return '{{message}}';
     }
-
-    public function parse(): string
-    {
-        $this->validate();
-
-        $message = $this->messages[config('app.locale')];
-        if (\array_key_exists($this->user->selected_language_key, $this->messages)) {
-            $message = $this->messages[$this->user->selected_language_key];
-        }
-
-        return str_replace('{{message}}', $message, $this->getTemplate());
-    }
-
-    public function protectedParse(): string
-    {
-        $this->validate();
-        $message = $this->messages[config('app.locale')];
-
-        return str_replace('{{message}}', $message, $this->getTemplate());
-    }
 }

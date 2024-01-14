@@ -27,7 +27,7 @@ class Telegram
 
     public function __construct()
     {
-        $token      = config('Notification.telegram_bot_token');
+        $token      = config('notification.telegram_bot_token');
         $this->http = Http::baseUrl('https://api.telegram.org/bot' . $token . '/');
     }
 

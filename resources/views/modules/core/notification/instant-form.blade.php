@@ -13,8 +13,9 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span
-                            class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن ارسال آنی' }}</span>
+                        <span class="title">
+                            {{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن ارسال آنی' }}
+                        </span>
                     </div>
                 </div>
             </div>

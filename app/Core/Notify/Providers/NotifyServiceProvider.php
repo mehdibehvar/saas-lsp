@@ -24,6 +24,8 @@ class NotifyServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->register(NotifyEventServiceProvider::class);
+
+        $this->mergeConfigFrom(core_path('Notify/Config/notification.php'), 'notification');
     }
 
     public function boot(): void
