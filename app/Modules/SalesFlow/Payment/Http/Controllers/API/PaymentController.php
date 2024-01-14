@@ -8,7 +8,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Http\Resources\PaymentResource;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowStarter;
@@ -42,7 +41,7 @@ class PaymentController
         );
     }
 
-    public function check(PaymentBaseModel $payment, Request $request): \Illuminate\Http\JsonResponse
+    public function check(Payment $payment, Request $request): \Illuminate\Http\JsonResponse
     {
         $status = $request->get('page') === 'success' ? PaymentStatus::PAID : PaymentStatus::UNPAID;
 
