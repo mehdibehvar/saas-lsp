@@ -11,9 +11,13 @@ $(function () {
             var pastedData = (event.originalEvent || event).clipboardData.getData('text');
             otpDigits = toEnNumber(pastedData).replace(/\D/g, '').split('').slice(0, otpInputsNum);
             for (let i = 0; i < otpDigits.length; i++) {
-                otpInputs[i].value = otpDigits[i];
+                    otpInputs[i].value = otpDigits[i];
             }
-            otpInputs[otpDigits.length - 1].focus();
+
+            if (otpDigits.length > 0 && otpDigits.length <= otpInputsNum) {
+                otpInputs[otpDigits.length - 1].focus();
+            }
+            
             updateOtpInput();
         }
     });
