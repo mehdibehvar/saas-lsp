@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
-                <small class="subtitle">{{ $hook->title_en }}</small>
+                <span class="subtitle">آخرین دانلود: ۱۴۰۲/۱۱/۱۲ (۱هفته پیش)</span>
             </div>
 
             <div class="list-col lg">
