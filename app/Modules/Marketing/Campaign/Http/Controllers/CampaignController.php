@@ -52,7 +52,7 @@ class CampaignController
             Carbon::parse($validator->get('starts_at')),
             Carbon::parse($validator->get('ends_at')),
         );
-        $data->setIsActive($validator->get('is_active'));
+        $data->setIsActive((bool)$validator->get('is_active'));
         $beforeUpdate = clone $campaign;
         $campaign->prepareCampaign($data)->save();
         if (!$campaign->wasRecentlyCreated) {

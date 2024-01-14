@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Controllers\API;
 
 use App\Core\BPMS\DTOs\TaskDTO;
@@ -17,9 +32,11 @@ class WorkflowFormController
 {
     public function prepareForm(Workflow $workflow)
     {
-        $workflow->load(['variables' => function ($query) {
-            $query->where('display_in_client_form', '=', true);
-        }]);
+        $workflow->load([
+            'variables' => static function ($query): void {
+                $query->where('display_in_client_form', '=', true);
+            },
+        ]);
 
         return WorkflowResource::make($workflow);
     }
@@ -43,8 +60,9 @@ class WorkflowFormController
             ->setDescription($validator->get('description'))
             ->setPayload([
                 'timeToCall' => $validator->get('time2call'),
-                'source' => $validator->get('source')
-            ]);
+                'source'     => $validator->get('source'),
+            ])
+        ;
 
         $task->prepareTask($workflow, $taskData)->save();
         event(new CreatedTask($task));
@@ -55,7 +73,7 @@ class WorkflowFormController
             'درخواست مشاوره شما با موفقیت ثبت شد.',
             [
                 'next_followup_date' => $task->next_followup_date?->format('Y-m-d H:i:s'),
-                'owner' => $task->owner?->display_name,
+                'owner'              => $task->owner?->display_name,
             ]
         );
     }

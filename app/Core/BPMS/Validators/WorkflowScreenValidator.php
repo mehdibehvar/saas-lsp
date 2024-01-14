@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Validators;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\General\Contracts\EntityValidator;
 
 class WorkflowScreenValidator extends EntityValidator
@@ -25,30 +26,36 @@ class WorkflowScreenValidator extends EntityValidator
     {
         return [
             'failureReason' => 'nullable|exists:bpms_workflow_failure_reasons,id',
+            'entity_type'   => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_items',
         ];
     }
 
     public function hasCustomError(): bool
     {
+        return $this->validateDateRange();
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'entity_type' => 'محصول',
+        ];
+    }
+
+    private function validateDateRange(): bool
+    {
         $dateRange = $this->get('date_range');
-        if (!empty($dateRange)) {
-            $dateRange = explode(',', $dateRange);
-            if (!isset($dateRange[0]) || !isset($dateRange[1])) {
-                $this->setError('فیلتر اعمال شده معتبر نمی باشد.');
-
-                return true;
-            }
+        if (empty($dateRange)) {
+            return false;
         }
 
-        $entityType = $this->get('entity_type');
-        if (!empty($entityType)) {
-            if (!\in_array($entityType, ['lms_products', 'shop_products', 'hlms_courses', 'survey_items'], true)) {
-                $this->setError('فیلتر اعمال شده معتبر نمی باشد.');
-
-                return true;
-            }
+        $dateRange = explode(DateRange::DATE_SEPARATOR, $dateRange);
+        if (isset($dateRange[0], $dateRange[1])) {
+            return false;
         }
 
-        return false;
+        $this->setError('فیلتر اعمال شده معتبر نمی باشد.');
+
+        return true;
     }
 }

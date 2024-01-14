@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\DTOs;
 
 use Illuminate\Contracts\Support\Arrayable;
@@ -12,8 +27,7 @@ class DateRange implements Arrayable
     public function __construct(
         public Carbon $start,
         public Carbon $end
-    )
-    {
+    ) {
     }
 
     public function toArray(): array
@@ -25,12 +39,12 @@ class DateRange implements Arrayable
     {
         return implode(self::DATE_SEPARATOR, [
             $this->start->format($format),
-            $this->end->format($format)
+            $this->end->format($format),
         ]);
     }
 
     /**
-     * construct name method
+     * construct name method.
      */
     public static function custom(string $start, string $end): self
     {
@@ -41,11 +55,11 @@ class DateRange implements Arrayable
     }
 
     /**
-     * construct name method
+     * construct name method.
      */
     public static function fromString(string $dateRange): self
     {
-        [$start, $end] = explode(self::DATE_SEPARATOR, $dateRange);
+        list($start, $end) = explode(self::DATE_SEPARATOR, $dateRange);
 
         return self::custom($start, $end);
     }

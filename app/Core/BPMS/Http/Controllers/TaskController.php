@@ -86,7 +86,7 @@ class TaskController
         $user = TaskUtility::findUser(
             $validator->get('mobile'),
             $validator->get('email'),
-            $validator->get('user')
+            $validator->get('user'),
         );
         $taskData = (new TaskDTO($validator->get('full_name'), $validator->get('mobile')))
             ->setEmail($validator->get('email'))
@@ -104,14 +104,14 @@ class TaskController
         if (!$updating) {
             $taskData->setCreatorId($currentUser->id);
         }
-
         $task->prepareTask($workflow, $taskData)->save();
 
         if ($updating) {
             event(new TaskUpdated($beforeUpdate, $task, $currentUser));
-        } else {
-            event(new CreatedTask($task, $currentUser));
+
+            return JsonResponse::success('تسک با موفقیت بروزرسانی شد.');
         }
+        event(new CreatedTask($task, $currentUser));
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }
