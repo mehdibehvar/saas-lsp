@@ -28,6 +28,13 @@ if ($headLinkLast.length){
 else {
     $head.append(linkElement);
 }
+let lsClientHookShortcode = $('.ls-client-hook-shortcode');
+let lsClientHookShortcodeDataSignal = lsClientHookShortcode.data('signal');
+let lsClientHookShortcodeDataView = lsClientHookShortcode.data('view');
 
-
+$.ajax({
+    url: lsClientHookShortcodeDataSignal,
+    data: "type="+lsClientHookShortcodeDataView,
+    type: 'POST'
+});
 
