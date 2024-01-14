@@ -65,5 +65,9 @@ class RouteServiceProvider extends ServiceProvider
                 }
             }
         }
+
+        if (method_exists($this, 'map')) {
+            $this->map();
+        }
     }
 }

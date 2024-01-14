@@ -51,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
         //            'lms_products' => Product::class,
         //            'lms_product_items' => ProductItem::class,
         //        ]);
-        Vite::macro('image', static function (string $asset) {
+        Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
