@@ -59,7 +59,7 @@ class HookDTO
         $hookDto->titleFa      = $request->get('title_fa');
         $hookDto->titleEn      = $request->get('title_en');
         $hookDto->slug         = $request->get('slug');
-        $hookDto->personaID    = $request->has('persona_id') ? (int)$request->get('persona_id') : null;
+        $hookDto->personaID    = $request->get('persona_id') != 'none' ? (int)$request->get('persona_id') : null;
         $hookDto->status       = HookStatus::from($request->get('status'));
         $hookDto->description  = $request->get('description');
         $hookDto->shortDescription  = $request->get('short_description');
