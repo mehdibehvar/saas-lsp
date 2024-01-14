@@ -57,7 +57,14 @@ class SendDownloadHookFile implements ShouldQueue
 
     private function sendSMSNotification(HookDownload $hookDownload, string $fileShortLink): bool
     {
-        Kavenegar::send($this->kavenegarSender, $hookDownload->mobile, $fileShortLink);
+        //TODO: Replace Kavenegar with notification service
+        Kavenegar::send(
+            $this->kavenegarSender,
+            $hookDownload->mobile,
+            sprintf("%s عزیز برای دانلود %s از لینک زیر استفاده کنید \n:",
+                ($hookDownload->name ?? 'دوست'),
+                $hookDownload->hook->title_fa)
+        );
 
         return true;
     }
