@@ -1,20 +1,22 @@
 import { toEnNumber } from "../number-formatters";
+import { updateOtpInput } from "../otp";
 
-toEnNumber
 $(function () {
-    var verificationForm=$('#verification-form');
-    var otpInputs = $('.jump-next-input');
-    const otpInputsNum=verificationForm.find('.jump-next-input').length;
-    otpInputs.on('paste', function (event) {
+    const verificationForm = $('#verification-form');
+    const otpInputs =verificationForm.find('.jump-next-input');
+    const otpInputsNum = otpInputs.length;
+    otpInputs.on("paste", function (event) {
         if ($(this).is(':focus')) {
-            var pastedData = (event.originalEvent || event).clipboardData.getData('text');
-            var otpDigits = toEnNumber(pastedData).replace(/\D/g, '').split('').slice(0,otpInputsNum);
-            for (var i = 0; i < otpDigits.length; i++) {
-                otpInputs[i].value = otpDigits[i];
+            const pastedData = (event.originalEvent || event).clipboardData.getData('text');
+            const otpDigits = toEnNumber(pastedData).replace(/\D/g, '').split('').slice(0, otpInputsNum);
+            for (let i = 0; i < otpDigits.length; i++) {
+                    otpInputs[i].value = otpDigits[i];
             }
-            otpInputs[otpDigits.length-1].focus()
-            event.preventDefault(); 
-        }
 
+            if (otpDigits.length > 0 && otpDigits.length <= otpInputsNum) {
+                otpInputs[otpDigits.length - 1].focus();
+            }
+            updateOtpInput();
+        }
     });
 });

@@ -39,7 +39,15 @@ $(function() {
         }
         updateOtpInput();
         if ($('input[name=otp]').val().length == 6) {
-            _this.parent().parent().parent().find('button.btn-submit').trigger('click');
+            const submitButton = $(this).closest('form').find('button.btn-submit');
+
+            submitButton.trigger('click');
+            
+            submitButton.prop('disabled', true);
+
+            setTimeout(function () {
+                submitButton.prop('disabled', false);
+            }, 1000);
         }
     });
 
