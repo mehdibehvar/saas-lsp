@@ -35,6 +35,7 @@ use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
@@ -52,17 +53,21 @@ class HookController extends Controller
     public function list(Request $request)
     {
         $hooks = (new HookFilter())
-            ->with(['shortLinks'])
+            ->with(['shortLinks', 'downloadShortUrl', 'landingShortUrl'])
             ->withCount(['downloads'])
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
             ->paginate();
 
-        foreach ($hooks->items() as $hook){
+        foreach ($hooks->items() as $hook) {
             $hook->file_downloads_sum = $hook->downloads()->sum('count');
             $hook->hook_downloads_count = $hook->downloads()->count();
             $hook->new_users_count = $hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = $hook->downloads()->whereBetween('updated_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay(),
+            ])->count();
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -72,6 +77,7 @@ class HookController extends Controller
 
     public function addOrEdit(Request $request, Hook $hook)
     {
+        $hook->load(['downloadShortUrl', 'landingShortUrl']);
         $personas = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
         $terms = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
@@ -106,7 +112,7 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        return response()->streamDownload(function () use ($hook){
+        return response()->streamDownload(function () use ($hook) {
             echo file_get_contents(storage_url($hook->file));
         }, basename($hook->file));
     }

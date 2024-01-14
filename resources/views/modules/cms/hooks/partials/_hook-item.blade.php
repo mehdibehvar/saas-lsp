@@ -8,7 +8,7 @@
 
             <div class="list-col lg">
                 <span class="subtitle">{{ to_persian($hook->views) }} بازدید <span class="op-30">|</span> {{ $hook->file_downloads_sum }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ to_persian($hook->conversion_rate) }}٪</span>
-                <span class="subtitle">۲۰ کاربر جذب شده <span class="op-30">|</span> ۱۰ دانلود امروز</span>
+                <span class="subtitle">{{ to_persian($hook->new_users_count) }} کاربر جذب شده <span class="op-30">|</span> {{ $hook->today_downloads_count }} دانلود امروز</span>
             </div>
         </div>
         <div class="list-col sm align-items-end">

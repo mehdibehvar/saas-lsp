@@ -25,7 +25,9 @@ use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
@@ -95,6 +97,16 @@ class Hook extends BaseModel
         return $this
             ->hasMany(ShortLink::class, 'entity_id', 'id')
             ->where('entity_type', 'cms_hooks');
+    }
+
+    public function landingShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'landing_short_url');
+    }
+
+    public function downloadShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'download_short_url');
     }
 
     public function downloads(): HasMany

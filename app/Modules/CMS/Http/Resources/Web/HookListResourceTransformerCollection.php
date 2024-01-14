@@ -38,12 +38,12 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'button_short_code'    => $this->button_short_code,
             'short_links'          => [
                 'landing' => [
-                    'short-url' => $this->resource->shortLinks->first()?->short_url,
-                    'url'       => $this->resource->shortLinks->first()?->url,
+                    'short-url' => $this->resource->landingShortUrl->short_url,
+                    'url'       => $this->resource->landingShortUrl->url,
                 ],
                 'file' => [
-                    'short-url' => $this->resource->shortLinks->last()?->short_url,
-                    'url'       => $this->resource->shortLinks->last()?->url,
+                    'short-url' => $this->resource->downloadShortUrl->short_url,
+                    'url'       => $this->resource->downloadShortUrl->url,
                 ],
             ],
             'file_downloads_sum' => to_persian((string) $this->resource->file_downloads_sum),
@@ -52,6 +52,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'hook_downloads_count' => to_persian((string) $this->resource->hook_downloads_count),
             'views' => to_persian((string)$this->resource->views),
             'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
+            'today_downloads_count' => to_persian((string)$this->resource->today_downloads_count),
         ];
 
         return array_merge($hook, $data);
