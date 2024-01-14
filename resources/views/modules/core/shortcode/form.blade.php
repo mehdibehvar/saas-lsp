@@ -35,3 +35,4 @@
         </button>
     </form>
 </div>
+<script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode.js') }}"></script>
