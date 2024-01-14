@@ -31,7 +31,7 @@ class HookDTO
 
     private string $slug;
 
-    private array $personaIDs;
+    private ?int $personaID;
 
     private HookStatus $status;
 
@@ -59,7 +59,7 @@ class HookDTO
         $hookDto->titleFa      = $request->get('title_fa');
         $hookDto->titleEn      = $request->get('title_en');
         $hookDto->slug         = $request->get('slug');
-        $hookDto->personaIDs   = $request->get('persona_ids', []);
+        $hookDto->personaID    = $request->has('persona_id') ? (int)$request->get('persona_id') : null;
         $hookDto->status       = HookStatus::from($request->get('status'));
         $hookDto->description  = $request->get('description');
         $hookDto->shortDescription  = $request->get('short_description');
@@ -190,14 +190,14 @@ class HookDTO
         return $this;
     }
 
-    public function getPersonaIDs(): array
+    public function getPersonaID(): ?int
     {
-        return $this->personaIDs;
+        return $this->personaID;
     }
 
-    public function setPersonaIDs(array $personaIDs): self
+    public function setPersonaIDs(int $personaID): self
     {
-        $this->personaIDs = $personaIDs;
+        $this->personaID = $personaID;
 
         return $this;
     }

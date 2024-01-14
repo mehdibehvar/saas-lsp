@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Resources\Web;
 
+use Amir\Sparkline\Sparkline;
 use App\Http\Resources\BaseResourceTransformer;
+use App\Transformers\DateTimeTransformer;
 
 class HookListResourceTransformerCollection extends BaseResourceTransformer
 {
@@ -46,15 +48,31 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                     'url'       => $this->resource->downloadShortUrl->url,
                 ],
             ],
-            'file_downloads_sum' => to_persian((string) $this->resource->file_downloads_sum),
-            'download_logs_count' => to_persian((string) $this->resource->download_counts),
-            'new_users_count' => to_persian((string) $this->resource->new_users_count),
-            'hook_downloads_count' => to_persian((string) $this->resource->hook_downloads_count),
-            'views' => to_persian((string)$this->resource->views),
-            'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
-            'today_downloads_count' => to_persian((string)$this->resource->today_downloads_count),
+            'stats' => [
+                'file_downloads_sum' => to_persian((string) $this->resource->file_downloads_sum),
+                'download_logs_count' => to_persian((string) $this->resource->download_counts),
+                'new_users_count' => to_persian((string) $this->resource->new_users_count),
+                'hook_downloads_count' => to_persian((string) $this->resource->hook_downloads_count),
+                'views' => to_persian((string)$this->resource->views),
+                'conversion_rate' => ($this->resource->file_downloads_sum != 0) ? to_persian((string)round(($this->resource->views / $this->resource->file_downloads_sum), 2)) : to_persian("0"),
+                'today_downloads_count' => to_persian((string)$this->resource->today_downloads_count),
+                'latest_download_date' => $this->latestDownloadDate($this->resource),
+//                'leads_chart' => (new Sparkline())->generate('')
+            ],
         ];
 
         return array_merge($hook, $data);
+    }
+
+    private function latestDownloadDate($hook): array
+    {
+        $date = [];
+        if($hook->latest_download){
+            $date = (new DateTimeTransformer($this->request))->transform($hook->latest_download->updated_at);
+            $date['main'] = nice_date($date['main']);
+            $date['diff_for_human'] = to_persian($date['diff_for_human']);
+        }
+
+        return empty($date) ? ['main' => null, 'diff_for_human' => null] : $date;
     }
 }

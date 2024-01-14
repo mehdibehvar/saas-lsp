@@ -39,11 +39,9 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 class HookController extends Controller
 {
@@ -69,7 +67,7 @@ class HookController extends Controller
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay(),
             ])->count();
-            $hook->leads_stats = HookDownload::query()
+            $hook->leads_chart = HookDownload::query()
                 ->where('hook_id', $hook->id)
                 ->whereBetween('created_at', [Carbon::now()->subMonth(), Carbon::now()])
                 ->select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
@@ -78,6 +76,7 @@ class HookController extends Controller
                 ->get()
                 ->pluck('count')
                 ->toArray();
+            $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -100,10 +99,10 @@ class HookController extends Controller
             ->transform();
 
         if ($request->is('*/edit')) {
-            return WebResponse::view('modules.cms.hooks.edit-new', compact('transformer'));
+            return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
         }
 
-        return WebResponse::view('modules.cms.hooks.add-new', compact('transformer'));
+        return WebResponse::view('modules.cms.hooks.add', compact('transformer'));
     }
 
     public function download(Request $request, Hook $hook)

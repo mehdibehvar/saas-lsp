@@ -1,4 +1,4 @@
-<div class="ls-client-hook-card">
+<div class="ls-client-hook-shortcode ls-client-hook-card" data-signal="{{ $clientUrl}}/hook/{{ $hook->slug }}/signal?type=view" data-type="">
     <div class="row align-items-center">
         <div class="col-lg-6">
             <div class="ls-client-hook-shape-side">
@@ -35,3 +35,4 @@
         </button>
     </form>
 </div>
+<script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode.js') }}" type="module"></script>
