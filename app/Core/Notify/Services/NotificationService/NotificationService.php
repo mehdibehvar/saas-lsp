@@ -31,7 +31,8 @@ class NotificationService
     public function __construct(
         private readonly NotificationRepository $notifRepository,
         private readonly NotificationTemplateService $notifTemplateService
-    ) {}
+    ) {
+    }
 
     public function createNotification(NotificationDto $notificationDto): Notification
     {

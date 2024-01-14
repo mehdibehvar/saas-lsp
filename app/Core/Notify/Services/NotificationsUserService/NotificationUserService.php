@@ -36,7 +36,8 @@ class NotificationUserService
     public function __construct(
         private readonly NotificationUserRepository $notifUserRepository,
         private readonly NotificationRepository $notifRepository
-    ) {}
+    ) {
+    }
 
     public function setQueuedStatus(int $notificationUserId): NotificationUser
     {

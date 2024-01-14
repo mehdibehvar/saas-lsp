@@ -33,7 +33,7 @@ class NotificationManager extends Manager
 
     public function getDefaultDriver(): NotificationChannelInterface|string
     {
-        return config('Notification.default_channel');
+        return config('notification.default_channel');
     }
 
     public function createSmsDriver(): NotificationChannelInterface

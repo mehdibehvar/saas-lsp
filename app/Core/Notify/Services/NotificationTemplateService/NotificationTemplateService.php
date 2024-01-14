@@ -25,7 +25,8 @@ class NotificationTemplateService
 {
     public function __construct(
         private readonly NotificationTemplateRepository $notifTemplateRepo
-    ) {}
+    ) {
+    }
 
     public function createTemplate(BaseNotificationTemplate $template): NotificationTemplate
     {

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,24 +19,30 @@ namespace App\Core\Notify\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notify\Enums\NotificationChannel;
-use Illuminate\Validation\Rule;
 
 class NotificationInstantValidator extends EntityValidator
 {
     public function rules(): array
     {
         return [
-            'type' => ['required', Rule::in(['positions', 'roles', 'users'])],
-            'position_id' => 'required_if:type,positions,exists:hr_positions,id',
-            'user_id' => 'required_if:type,users,array',
-            'user_id.*' => 'exists:users,id',
-            'title' => 'required|string|max:2048',
-            'channels' => 'required|array',
-            'channels.*' => 'string|in:'.implode(',', array_column(NotificationChannel::cases(), 'value')),
-            'content_sms' => 'nullable|string',
-            'content_mail' => 'nullable|string',
-            'content_app' => 'nullable|string',
+            'type'             => 'required|in:positions,users,entities',
+            'position_ids'     => 'required_if:type,positions|array',
+            'position_ids.*'   => 'exists:hr_positions,id',
+            'user_ids'         => 'required_if:type,users|array',
+            'user_ids.*'       => 'exists:users,id',
+            'title'            => 'required|string|max:2048',
+            'channels'         => 'required|array',
+            'channels.*'       => [
+                'string',
+                'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
+            ],
+            'content_sms'      => 'nullable|string',
+            'content_mail'     => 'nullable|string',
+            'content_app'      => 'nullable|string',
             'content_telegram' => 'nullable|string',
+            'entity_type'      => 'required_if:type,entities|in:lms_products,shop_products,hlms_products',
+            'ids'              => 'required_if:type,entities|array',
+            'ids.*'            => 'numeric',
         ];
     }
 }
