@@ -42,6 +42,7 @@
             @endif
         >
             @csrf
+            <input type="hidden" name="from" value="shortcode">
             @foreach($hook->fields['inputs'] as $input)
                 @if($input['active'])
                     <input type="{{ $input['type'] }}" name="{{ $input['name'] }}" placeholder="{{ $input['label'] }} را وارد کنید...">
