@@ -16,7 +16,7 @@
         {!! $hook->short_description !!}
     </div>
     @if($showLoginForm)
-        <form action="{{ $clientUrl.'/auth' }}"
+        <form id="hook-login-form" data-cookie-value="{{ $hook->id }}" action="{{ $clientUrl.'/auth' }}"
               class="{{ $subClass }}card-body {{ $subClass }}gap-md ajax-form">
             <span class="{{ $subClass }}t-title-sm {{ $subClass }}text-primary {{ $subClass }}hr-line">
             <span>ابتدا وارد سایت شوید</span>
@@ -29,6 +29,7 @@
             </button>
         </form>
 
+        <script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode-form-login.js') }}" type="module"></script>
     @else
         <span class="{{ $subClass }}t-title-sm {{ $subClass }}hr-line">
         <span>برای دریافت <span class="{{ $subClass }}text-primary">{{ $hook->title_fa }}</span> فرم زیر رو پر کن</span>
