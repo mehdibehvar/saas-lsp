@@ -15,12 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
-use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
-use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
-use App\Core\ShortLink\Utilities\DomainUtility;
-use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Modules\CMS\Entities\Hook;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -42,15 +36,9 @@ return new class() extends Migration {
         });
 
         Schema::table('cms_hooks', function (Blueprint $table): void {
-            $linkShortenerManager = new LinkShortenerManager();
-            $shortLink            = new LinkShortener($linkShortenerManager);
-            $landingUrl           = \App\Core\Platform\Entities\Setting::query()->where('key', 'hook_url_variabled')->first()->value;
             $hookInputs           = config('cms.hook-landing-fields');
-            Hook::query()->chunkById(100, function ($hooks) use ($landingUrl, $shortLink, $hookInputs): void {
+            Hook::query()->chunkById(100, function ($hooks) use ($hookInputs): void {
                 foreach ($hooks as $hook) {
-                    $this->createShortLinkForHookSlug($hook, $landingUrl, $shortLink);
-                    $this->createShortLinkForHookFile($hook, $shortLink);
-
                     $hook->update([
                         'fields' => [
                             'inputs' => [
@@ -61,17 +49,17 @@ return new class() extends Migration {
                                     'active' => true,
                                     'class'  =>  '',
                                 ],
-                                'email' => [
-                                    'label'  => $hookInputs['email']['label'],
-                                    'type'   => 'text',
-                                    'name'   => 'email',
-                                    'active' => true,
-                                    'class'  => 'ltr',
-                                ],
                                 'mobile' => [
                                     'label'  => $hookInputs['mobile']['label'],
                                     'type'   => 'text',
                                     'name'   => 'mobile',
+                                    'active' => true,
+                                    'class'  => 'ltr',
+                                ],
+                                'email' => [
+                                    'label'  => $hookInputs['email']['label'],
+                                    'type'   => 'text',
+                                    'name'   => 'email',
                                     'active' => true,
                                     'class'  => 'ltr',
                                 ],
@@ -84,9 +72,6 @@ return new class() extends Migration {
                     ]);
                 }
             });
-
-            $table->foreign('landing_short_url')->on('core_shortlinks')->references('short_url')->cascadeOnDelete();
-            $table->foreign('download_short_url')->on('core_shortlinks')->references('short_url')->cascadeOnDelete();
         });
     }
 
@@ -97,53 +82,5 @@ return new class() extends Migration {
     {
         Schema::table('cms_hooks', static function (Blueprint $table): void {
         });
-    }
-
-    private function createShortLinkForHookSlug(Hook $hook, $landingUrl, LinkShortener $linkShortener): bool
-    {
-        if (EntitiesUtility::haveShortLink($hook)) {
-            return false;
-        }
-        $url           = str_replace('{{slug}}', $hook->slug, $landingUrl);
-        $defaultDomain = DomainUtility::getDefault();
-        $data          = (new LinkData($url))
-            ->setSlug($hook->slug)
-            ->setEntityType('cms_hooks')
-            ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
-        $shortLink = $linkShortener->createAndSkipDuplicateSlug($data);
-        if (!$shortLink) {
-            $this->createShortLinkForHookSlug($hook, $landingUrl, $linkShortener);
-        }
-
-        return $hook->update([
-            'landing_short_url' => $shortLink->short_url,
-        ]);
-    }
-
-    private function createShortLinkForHookFile(Hook $hook, LinkShortener $linkShortener): bool
-    {
-        $defaultDomain   = DomainUtility::getDefault();
-        $url             = route('cms.hook.download', $hook->id);
-        $shortLinkExists = ShortLink::query()->where('url', $url)->exists();
-        if ($shortLinkExists) {
-            return false;
-        }
-
-        $data = (new LinkData($url))
-            ->setEntityType($hook->getMorphClass())
-            ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
-
-        $shortLink = $linkShortener->createAndSkipDuplicateSlug($data);
-        if (!$shortLink) {
-            $this->createShortLinkForHookFile($hook, $linkShortener);
-        }
-
-        return $hook->update([
-            'download_short_url' => $shortLink->short_url,
-        ]);
     }
 };
