@@ -9,7 +9,7 @@
             </span>
         </div>
     </div>
-    <div class="ls-client-hook-t-text ls-client-hook-text-center">
+    <div class="ls-client-hook-t-tags">
         {!! $hook->short_description !!}
     </div>
     <span class="ls-client-hook-t-title-sm ls-client-hook-hr-line">
