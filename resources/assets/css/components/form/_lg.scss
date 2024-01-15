@@ -8,6 +8,9 @@ select{
 }
 label{
   font-size: 14px;
+  &.lg {
+    font-size: 16px;
+}
 }
 .input{
   label, &.lg label{

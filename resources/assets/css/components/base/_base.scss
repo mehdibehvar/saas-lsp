@@ -211,6 +211,9 @@
       border-radius: var(--base-radius);
       flex-direction: column;
       gap: var(--base-gutter);
+      &.bordered {
+        border: 1px solid var(--secondary-7);
+      }
       &.no-header > * {
         border-radius: var(--base-radius) !important;
         margin-top: 0 !important;
