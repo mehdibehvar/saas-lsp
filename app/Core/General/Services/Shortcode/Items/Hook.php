@@ -45,13 +45,11 @@ class Hook extends BaseShortcode
         }
 
         $url = UrlParser::parse($hook, $hookUrl);
-
+        $user = UserService::user();
         $link = match ($type) {
             'button' => $url,
             'form' => $url . '/download',
         };
-
-        $showLoginForm = $this->showLoginForm($hook, $type, UserService::user());
 
         return match ($type) {
             'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link', 'labelFa')),
@@ -60,28 +58,8 @@ class Hook extends BaseShortcode
                     'hook',
                     'link',
                     'clientUrl',
-                    'showLoginForm'
+                    'user'
                 ))
         };
-    }
-
-    private function showLoginForm(HookEntity $hook, string $type, User $user = null): bool
-    {
-        $showLoginForm = false;
-
-        if ($type != 'form') {
-            return $showLoginForm;
-        }
-
-        if (!empty($user)) {
-            setcookie($this->hookCookieName, (string)$hook->id, (time() - 3600), '/');
-        } else {
-            if ($hook['fields']['conditions']['required_login']) {
-                setcookie($this->hookCookieName, (string)$hook->id, (time() + (60 * 12)), '/');
-                $showLoginForm = true;
-            }
-        }
-
-        return $showLoginForm;
     }
 }
