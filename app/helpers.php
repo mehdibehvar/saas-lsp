@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 
 if (!function_exists('menu')) {
     function menu(): MenuService
@@ -277,7 +278,7 @@ if (!function_exists('setting')) {
         if (is_array($key)) {
             return app('setting')->set($key);
         }
-        
+
         try {
             $data = Setting::query()->where('key', $key)->first();
             if(is_null($data)) {
@@ -485,12 +486,12 @@ if (!function_exists('getFavIcon')) {
     {
         $name      = strtolower($name);
         $extension = 'referrers' === $folder ? 'ico' : 'svg';
-        $file      = public_path("img/icons/{$folder}/{$name}.{$extension}");
-        if (!file_exists($file)) {
-            return asset("img/icons/{$folder}/default.{$extension}");
-        }
 
-        return asset("img/icons/{$folder}/{$name}.{$extension}");
+        try {
+            return Vite::asset("resources/assets/img/icons/{$folder}/{$name}.{$extension}");
+        } catch (\Exception $e) {
+            return Vite::asset("resources/assets/img/icons/{$folder}/default.{$extension}");
+        }
     }
 }
 

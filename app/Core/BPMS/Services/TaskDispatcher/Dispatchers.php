@@ -34,7 +34,7 @@ enum Dispatchers: string
         return self::MostIdleEmployee === $this;
     }
 
-    public function isSelectedFor(?array $distributionPlan, string $planName): bool
+    public function isSelectedFor(string $planName, ?array $distributionPlan): bool
     {
         if (null === $distributionPlan) {
             return false;
