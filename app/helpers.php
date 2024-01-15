@@ -27,6 +27,7 @@ use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
 use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Exceptions\LSPInvalidData;
@@ -35,6 +36,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 if (!function_exists('menu')) {
@@ -275,10 +277,16 @@ if (!function_exists('setting')) {
         if (is_array($key)) {
             return app('setting')->set($key);
         }
-
+        
         try {
-            return app('setting')->get($key, $default);
-        } catch (\PDOException $e) {
+            $data = Setting::query()->where('key', $key)->first();
+            if(is_null($data)) {
+                return $default;
+            }
+            app('setting')->offsetSet($key, $data->value);
+            return $data->value;
+        } catch (\Exception $e) {
+            Log::error($e);
             return $default;
         }
     }

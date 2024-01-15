@@ -1,5 +1,5 @@
 import { toEnNumber } from "../number-formatters";
-import { updateOtpInput } from "../otp";
+import { otpInput, submitOtpForm, updateOtpInput } from "../otp";
 
 $(function () {
     const verificationForm = $('#verification-form');
@@ -16,7 +16,12 @@ $(function () {
             if (otpDigits.length > 0 && otpDigits.length <= otpInputsNum) {
                 otpInputs[otpDigits.length - 1].focus();
             }
+
             updateOtpInput();
+        
+            if (otpInput.val().length == 6) {
+                submitOtpForm($(this).closest('form'));
+            }
         }
     });
 });
