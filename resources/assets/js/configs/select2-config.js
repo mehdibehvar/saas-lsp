@@ -31,7 +31,6 @@ export const select2Base = function (selector, templateName = null) {
                     if (values == undefined) {
                         values = data.data.data;
                     }
-                    console.log(templateData.getResults(values));
 
                     return templateData.getResults(values)
                 },

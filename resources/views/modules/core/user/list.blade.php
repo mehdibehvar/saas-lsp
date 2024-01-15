@@ -39,31 +39,3 @@
     @relativeInclude('partials._modal-add-user')
 @endsection
 
-@push('scripts')
-    <script type="module">
-        // $(document).ready(function () {
-        //     $('select[name=position_id], select[name=position], select[name^=other_positions]').select2({
-        //         ajax: {
-        //             url: '{{ route('hr.position.getForSelect', ['column' => 'id']) }}',
-        //             dataType: 'json',
-        //             data: function (params) {
-        //                 return {
-        //                     s: params.term,
-        //                 };
-        //             },
-        //             processResults: function (data) {
-        //                 let results = data.data.data.map(item => {
-        //                     return {
-        //                         id: item.id,
-        //                         text: item.name_fa,
-        //                     };
-        //                 });
-        //                 return {
-        //                     results: results,
-        //                 };
-        //             }
-        //         }
-        //     });
-        // });
-    </script>
-@endpush
