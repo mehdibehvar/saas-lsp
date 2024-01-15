@@ -46,6 +46,7 @@ class Hook extends BaseShortcode
 
         $url = UrlParser::parse($hook, $hookUrl);
         $user = UserService::user();
+        $showLoginForm = !is_null($user) ? false : $hook->fields['conditions']['required_login'];
         $link = match ($type) {
             'button' => $url,
             'form' => $url . '/download',
@@ -58,7 +59,7 @@ class Hook extends BaseShortcode
                     'hook',
                     'link',
                     'clientUrl',
-                    'user'
+                    'showLoginForm'
                 ))
         };
     }
