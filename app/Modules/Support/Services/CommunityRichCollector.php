@@ -200,7 +200,7 @@ class CommunityRichCollector extends RichCollector
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
         return match ($methodName) {
-            'bestTopics' => CommunityBestTopicsDto::arguments($requestData),
+            'bestTopics' => (new CommunityBestTopicsDto)->setId($requestData['id'] ?? null),
             default => null,
         };
     }

@@ -23,13 +23,14 @@ use App\Repositories\BaseRepository;
 class ProductItemRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-        'product_id' => '=',
-        'type'       => 'in',
-        'title'      => 'like',
-        'is_demo'    => '=',
-        'is_wrapper' => '=',
-        'order'      => '=',
-        'creator_id' => '=',
+        'product_id'   => '=',
+        'type'         => 'in',
+        'title'        => 'like',
+        'is_demo'      => '=',
+        'is_wrapper'   => '=',
+        'order'        => '=',
+        'creator_id'   => '=',
+        'published_at' => '=',
     ];
 
     public function model()

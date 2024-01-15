@@ -6,23 +6,17 @@ use App\Core\General\Contracts\RichCollectorDTOs;
 
 class CommunityBestTopicsDto implements RichCollectorDTOs
 {
-    private int $id;
-    public static function arguments(array $data): self
-    {
-        $self = new self();
-
-        $self->id = $data['id'];
-
-        return $self;
-    }
+    private ?int $id;
 
     public function getId(): int
     {
         return $this->id;
     }
 
-    public function setId(int $id): void
+    public function setId(?int $id): self
     {
         $this->id = $id;
+
+        return $this;
     }
 }

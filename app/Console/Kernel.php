@@ -190,7 +190,7 @@ class Kernel extends ConsoleKernel
         $cacheContent = isset($cacheContent) && \is_array($cacheContent) ? $cacheContent : [];
         if ($needToBeRunAgain) {
             $command = "/usr/bin/php -c {$basePath}/php.ini {$basePath}/artisan queue:listen";
-            $command .= "--queue={$queue} --tries=3 > /dev/null & echo $!";
+            $command .= " --queue={$queue} --tries=3 > /dev/null & echo $!";
             $processId            = exec($command);
             $cacheContent[$queue] = $processId;
             file_put_contents($cacheFile, json_encode($cacheContent));

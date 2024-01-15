@@ -27,6 +27,7 @@ use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Core\BPMS\Services\TaskSeparator\TaskSeparator;
 use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
@@ -77,7 +78,7 @@ class WorkflowScreenController
         $taskPriority  = TaskPriority::cases();
         $allDateRanges = TaskDateRange::all();
         $params        = (new CRMSearchParams(UserService::user()))
-            ->setSearchKey($validator->get('s'))
+            ->setSearchKey(OrNull::stringOrNull($validator->get('s')))
             ->setShowAny((bool)$validator->get('showAny'))
             ->setEntityType($validator->get('entity_type'))
             ->setEntityId($validator->get('entity_id'))
