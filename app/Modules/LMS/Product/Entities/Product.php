@@ -356,9 +356,9 @@ class Product extends BaseModel
         return (int) $this->meta['attachment_duration_sum'] ?? 0;
     }
 
-    public function getOverallReviewAttribute($value)
+    public function getOverallReviewAttribute($value): float
     {
-        $rate = $this->meta['review_rate_avg'] ?? 0;
+        $rate = (float) $this->meta['review_rate_avg'] ?? 0;
 
         return ceil(round($rate, 1));
     }
@@ -582,9 +582,9 @@ class Product extends BaseModel
         return collect($this->teachers)->pluck('share')->toArray();
     }
 
-    public function getAttachmentDurationSumAttribute()
+    public function getAttachmentDurationSumAttribute(): int
     {
-        return $this->meta['attachment_duration_sum'] ?? 0;
+        return (int) $this->meta['attachment_duration_sum'] ?? 0;
     }
 
     public function getScreenUrlAttribute(): string
