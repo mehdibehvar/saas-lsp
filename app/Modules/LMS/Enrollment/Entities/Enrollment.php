@@ -1,27 +1,42 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Enrollment\Entities;
 
-use App\Modules\Marketing\UtmLog\Entities\UtmLog;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\Marketing\UtmLog\Entities\UtmLog;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
-use App\Core\User\Entities\User;
-use App\Core\General\Utilities\Lang;
-use App\Models\BaseModel;
-use App\Core\General\Utilities\DateTime;
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 
 /**
  * @property int id
@@ -39,31 +54,36 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
  * @property int progress_percent
  * @property array payload
  * @property bool is_active
- * @property Carbon|null expiration_date
- * @property Carbon|null support_expiration_date
- * @property Carbon|null refunded_at
+ * @property null|Carbon expiration_date
+ * @property null|Carbon support_expiration_date
+ * @property null|Carbon refunded_at
  *
  * relations
- * @property-read Product product
- * @property-read Cart|null cart
- * @property-read User user
- * @property-read User $creator
+ * @property Product product
+ * @property null|Cart cart
+ * @property User user
+ * @property User $creator
  *
  * accessor
- * @property-read int remained_amount
+ * @property int remained_amount
  */
 class Enrollment extends BaseModel
 {
     use HasFactory;
+
+    /**
+     * In month.
+     */
+    private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
     public $table = 'lms_enrollments';
 
     protected $guarded = ['id'];
 
     protected $attributes = [
-        'access_percent' => 0,
-        'is_active' => true,
-        'expiration_date' => null
+        'access_percent'  => 0,
+        'is_active'       => true,
+        'expiration_date' => null,
     ];
 
     protected $dates = [
@@ -74,106 +94,86 @@ class Enrollment extends BaseModel
 
     protected $casts = [
         'is_active' => 'boolean',
-        'payload' => 'array',
-        'type' => EnrollmentType::class,
+        'payload'   => 'array',
+        'type'      => EnrollmentType::class,
     ];
 
-    /**
-     * In month
-     */
-    private const GIFT_SUBSCRIPTION_PERIOD = 1;
-
-    protected static function newFactory()
-    {
-        return EnrollmentFactory::new();
-    }
-
-    protected static function boot()
-    {
-        parent::boot();
-        static::saving(function ($model) {
-            if ($model->isDirty()) {
-                $model->last_log_date = Carbon::now();
-            }
-        });
-    }
-
-    public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
+    public static function gift(Product $product, User $user, self $giftedBy): self
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
-        $enrollment = new self;
-        $enrollment->type = EnrollmentType::Product;
+        $enrollment             = new self();
+        $enrollment->type       = EnrollmentType::Product;
         $enrollment->pay_amount = 0;
         $enrollment->user()->associate($user);
         $enrollment->entity_type = 'lms_products';
-        $enrollment->entity_id = $product->id;
-        $enrollment->payload = [
+        $enrollment->entity_id   = $product->id;
+        $enrollment->payload     = [
             'gift_because_of' => $giftedBy->id,
-            'gift_source' => $product->getMorphClass(),
+            'gift_source'     => $product->getMorphClass(),
         ];
-        $enrollment->access_percent = 100;
-        $enrollment->hash = EnrollmentHashGenerator::generate();
+        $enrollment->access_percent          = 100;
+        $enrollment->hash                    = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
 
         return $enrollment;
     }
 
-    public static function haveAlreadyEnrolled(Product|ProductItem|HlmsCourse $entity, User $user): bool
+    public static function haveAlreadyEnrolled(HlmsCourse|Product|ProductItem $entity, User $user): bool
     {
-        return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
+        return self::query()
+            ->whereNull('refunded_at')
+            ->where('user_id', $user->getKey())
+            ->where('entity_id', $entity->getKey())
+            ->where('entity_type', $entity->getMorphClass())
+            ->exists();
     }
 
     public static function exists(int $userId, int $entityId, $entityType = 'lms_products'): bool
     {
-        return self::query()
+        return (bool) self::query()
             ->where('user_id', $userId)
             ->where('entity_type', $entityType)
             ->where('entity_id', $entityId)
             ->whereNull('refunded_at')
-            ->count();
+            ->count()
+        ;
     }
 
     public static function findByUserAndProduct(int $userId, int $productId)
     {
-        return Enrollment::query()
+        return self::query()
             ->where('user_id', $userId)
             ->where('entity_type', 'lms_products')
             ->where('entity_id', $productId)
             ->where('is_active', true)
             ->whereNull('refunded_at')
-            ->first();
+            ->first()
+        ;
     }
 
-    public static function updateMainItemsCount($product)
+    public static function updateMainItemsCount($product): void
     {
         $count = $product->items->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
-            ->count();
+            ->count()
+        ;
 
-        Enrollment::where(['entity_id' => $product->id, 'entity_type' => 'lms_products'])->update(['main_items_count' => $count]);
+        self::where([
+            'entity_id'   => $product->id,
+            'entity_type' => 'lms_products',
+        ])->update([
+            'main_items_count' => $count,
+        ]);
     }
 
-    /*Functions*/
+    // Functions
 
     public function toggleActive()
     {
         return $this->isActive() ? $this->deactivate() : $this->activate();
-    }
-
-    public function recalculateAmounts(): self
-    {
-        $this->must_paid = intval($this->invoices()->sum('amount'));
-        $this->current_paid = intval($this->invoices()->paid()->sum('amount'));
-        $this->settled_at = $this->invoices()->paid()->count() === $this->invoices()->count() ? Carbon::now() : null;
-        if ($this->isSettled()) {
-            $this->access_percent = 100;
-        } else {
-            $this->access_percent = intval(round($this->invoices()->paid()->count() * 100 / $this->invoices()->count()));
-        }
-        return $this;
     }
 
     public function isActive(): bool
@@ -183,39 +183,37 @@ class Enrollment extends BaseModel
 
     public function deactivate($description = ''): self
     {
-        $payload = $this->getPayloadAsArray();
+        $payload                             = $this->getPayloadAsArray();
         $payload['inactivation_description'] = $description;
-        $this->payload = json_encode($payload);
-        $this->is_active = false;
-        return $this;
-    }
+        $this->payload                       = json_encode($payload);
+        $this->is_active                     = false;
 
-    private function isGifted(): bool
-    {
-        return isset($this->payload['gifted_because_of']) ?? false;
+        return $this;
     }
 
     public function activate(): self
     {
-        $payload = $this->getPayloadAsArray();
-        $this->is_active = true;
+        $payload                             = $this->getPayloadAsArray();
+        $this->is_active                     = true;
         $payload['inactivation_description'] = '';
-        $this->payload = json_encode($payload);
+        $this->payload                       = json_encode($payload);
+
         return $this;
     }
 
-    public function refund(Carbon $date): Enrollment
+    public function refund(Carbon $date): self
     {
         $this->refunded_at = $date;
-        $description = "انصرافی " . $this->isGifted() ? '(هدیه)' : '';
+        $description       = 'انصرافی ' . $this->isGifted() ? '(هدیه)' : '';
         $this->deactivate($description);
-//        $this->causes('enrollment.refunded', $this);
+
+        //        $this->causes('enrollment.refunded', $this);
         return $this;
     }
 
     public function isRefunded(): bool
     {
-        return !is_null($this->refunded_at);
+        return null !== $this->refunded_at;
     }
 
     public function isExpired(): bool
@@ -225,25 +223,23 @@ class Enrollment extends BaseModel
 
     public function incrementVisitedCount(): self
     {
-        $this->visited_count++;
+        ++$this->visited_count;
+
         return $this;
     }
 
     public function incrementStartedCount(): self
     {
-        $this->started_count++;
+        ++$this->started_count;
+
         return $this;
     }
 
     public function incrementCompletedCount(): self
     {
-        $this->completed_count++;
-        return $this;
-    }
+        ++$this->completed_count;
 
-    private function isSettled(): bool
-    {
-        return !is_null($this->settled_at);
+        return $this;
     }
 
     public function isOnetime(): bool
@@ -256,7 +252,7 @@ class Enrollment extends BaseModel
         return $this->payment_type instanceof Installment;
     }
 
-    public function updateLogCounts()
+    public function updateLogCounts(): void
     {
         // ProductItem::where('item_id')->...
     }
@@ -264,33 +260,34 @@ class Enrollment extends BaseModel
     public function progressPercent()
     {
         $publishedItemsCount = $this->entity->publishedItems->count();
-        if ($publishedItemsCount == 0) {
+        if (0 === $publishedItemsCount) {
             return 0;
         }
 
         return $this->completed_count / $this->entity->publishedItems->count();
     }
 
-    public function registerLicence(string $licence): Enrollment
+    public function registerLicence(string $licence): self
     {
         $this->licence = $licence;
+
         return $this;
     }
 
     public function getPayloadAsArray(): array
     {
-        if(is_array($this->payload) and empty($this->payload)){
+        if (\is_array($this->payload) && empty($this->payload)) {
             $payload = '';
-        }else{
+        } else {
             $payload = $this->payload;
         }
 
         return json_decode($payload, true) ?? [];
     }
 
-    /*Accessors*/
+    // Accessors
 
-    public function setGiftBecauseOfAttribute($value)
+    public function setGiftBecauseOfAttribute($value): void
     {
         $payload = $this->attributes['payload'] ?? [];
 
@@ -299,7 +296,7 @@ class Enrollment extends BaseModel
         $this->attributes['payload'] = $payload;
     }
 
-    public function setGiftSourceAttribute($value)
+    public function setGiftSourceAttribute($value): void
     {
         $payload = $this->attributes['payload'] ?? [];
 
@@ -310,9 +307,11 @@ class Enrollment extends BaseModel
 
     public function getGiftedByProduct()
     {
-        $gbo_enrollment = Enrollment::find($this->gifted_because_of);
-        if (!$gbo_enrollment)
+        $gbo_enrollment = self::find($this->gifted_because_of);
+        if (!$gbo_enrollment) {
             return null;
+        }
+
         return $gbo_enrollment->entity;
     }
 
@@ -326,29 +325,14 @@ class Enrollment extends BaseModel
         return $this->entity->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
     }
 
-    public function getRemainingInvoicesCountAttribute(): int
-    {
-        return $this->invoices()->count() - $this->invoices()->whereNotNull('paid_at')->count();
-    }
-
-    public function getPaidInvoicesCountAttribute(): int
-    {
-        return $this->invoices()->whereNotNull('paid_at')->count();
-    }
-
-    public function getInvoicesCountAttribute(): int
-    {
-        return $this->invoices()->count();
-    }
-
     public function getIsActiveInPersianAttribute(): string
     {
-        return $this->attributes['is_active'] == 1 ? 'فعال' : 'غیر فعال';
+        return 1 === $this->attributes['is_active'] ? 'فعال' : 'غیر فعال';
     }
 
     public function getPayAmountInPersianAttribute(): string
     {
-        return !is_null($this->attributes['pay_amount'])
+        return null !== $this->attributes['pay_amount']
             ? Lang::toPersianPrice($this->attributes['pay_amount'])
             : '۰';
     }
@@ -360,12 +344,12 @@ class Enrollment extends BaseModel
 
     public function getSupportExpirationDateInPersianAttribute(): string
     {
-        return is_null($this->attributes['support_expiration_date']) ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['support_expiration_date']);
+        return null === $this->attributes['support_expiration_date'] ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['support_expiration_date']);
     }
 
     public function getExpirationDateInPersianAttribute(): string
     {
-        return is_null($this->attributes['expiration_date']) ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['expiration_date']);
+        return null === $this->attributes['expiration_date'] ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['expiration_date']);
     }
 
     public function getInactivationDescriptionAttribute(): string
@@ -375,29 +359,14 @@ class Enrollment extends BaseModel
 
     public function getProgressPercentInPersianAttribute()
     {
-        return Lang::toPersian(($this->attributes['progress_percent'] ?? 0));
+        return Lang::toPersian($this->attributes['progress_percent'] ?? 0);
     }
 
-    /*Relations*/
-
-    public function scopeForUser($query, User $user)
-    {
-        return $query->where('user_id', $user->getKey());
-    }
-
-    public function scopeForEntity($query, Product|ProductItem|HlmsCourse $entity)
-    {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', $entity->getMorphClass());
-    }
-
-    public function scopeNotRefunded($query)
-    {
-        return $query->whereNull('refunded_at');
-    }
+    // Relations
 
     public function gifts(): HasMany
     {
-        return $this->hasMany(Enrollment::class, 'gifted_because_of');
+        return $this->hasMany(self::class, 'gifted_because_of');
     }
 
     public function campaign(): BelongsTo
@@ -435,13 +404,38 @@ class Enrollment extends BaseModel
         return $this->belongsTo(User::class, 'aff_id');
     }
 
-    public function invoices(): HasMany
-    {
-        return $this->hasMany(Invoice::class);
-    }
-
     public function enrollmentLogs(): HasMany
     {
         return $this->hasMany(EnrollmentLog::class);
+    }
+
+    public function completedEnrollmentLogs(): HasMany
+    {
+        return $this->enrollmentLogs()->whereNotNull('completed_at');
+    }
+
+    protected static function newFactory()
+    {
+        return EnrollmentFactory::new();
+    }
+
+    protected static function boot(): void
+    {
+        parent::boot();
+        static::saving(static function ($model): void {
+            if ($model->isDirty()) {
+                $model->last_log_date = Carbon::now();
+            }
+        });
+    }
+
+    private function isGifted(): bool
+    {
+        return isset($this->payload['gifted_because_of']) ?? false;
+    }
+
+    private function isSettled(): bool
+    {
+        return null !== $this->settled_at;
     }
 }

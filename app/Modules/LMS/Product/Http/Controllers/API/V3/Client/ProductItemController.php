@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,17 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
+use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
-use App\Criteria\WhereCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Repositories\ProductItemRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ProductItemController extends BaseClientAPIController
 {
@@ -41,29 +41,22 @@ class ProductItemController extends BaseClientAPIController
 
     public function index(Request $request): JsonResponse
     {
-        if (!$request->product_id) {
+        if (! $request->product_id) {
             return $this->response->failed('must be send product_id param.');
         }
 
         $enrollment = $this->enrollmentRepository
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'user_id',
-                'value'  => Auth::id(),
-            ]))
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'entity_id',
-                'value'  => $request->product_id,
-            ]))
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'entity_type',
-                'value'  => 'lms_products',
-            ]))
-            ->first()
-        ;
+            ->where('user_id', UserService::userId())
+            ->where('entity_id', $request->product_id)
+            ->where('entity_type', (new Product())->getMorphClass())
+            ->first();
 
         if ($enrollment) {
             $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
         }
+
+        $this->repository->where('product_id', $request->product_id)
+            ->whereNot('published_at', null);
 
         return parent::index($request);
     }
@@ -74,28 +67,22 @@ class ProductItemController extends BaseClientAPIController
 
         $model = $this->repository->find($id);
 
-        $nextItem = (new ProductItemNavigationService())->nextCourse($model);
-        $prevItem = (new ProductItemNavigationService())->prevCourse($model);
-
         $enrollment = $this->enrollmentRepository
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'user_id',
-                'value'  => Auth::id(),
-            ]))
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'entity_id',
-                'value'  => $model->product_id,
-            ]))
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'entity_type',
-                'value'  => 'lms_products',
-            ]))
-            ->first()
-        ;
+            ->where('user_id', UserService::userId())
+            ->where('entity_id', $model->product_id)
+            ->where('entity_type', (new Product())->getMorphClass())
+            ->first();
 
+        $productItemLockService = null;
         if ($enrollment) {
-            $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
+            $productItemLockService = new ProductItemLockService($enrollment);
+            $this->transformer->productItemLockService = $productItemLockService;
         }
+
+        $productItemNavigationService = new ProductItemNavigationService($productItemLockService);
+
+        $nextItem = $productItemNavigationService->nextCourse($model);
+        $prevItem = $productItemNavigationService->prevCourse($model);
 
         $this->transformer->pushKeyValue('next_item', $nextItem, $this->transformer);
         $this->transformer->pushKeyValue('prev_item', $prevItem, $this->transformer);

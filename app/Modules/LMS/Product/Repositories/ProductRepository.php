@@ -23,6 +23,7 @@ use App\Repositories\BaseRepository;
 class ProductRepository extends BaseRepository
 {
     protected $fieldSearchable = [
+        'id'                   => 'in',
         'type'                 => 'in',
         'age_range'            => 'in',
         'support_type'         => 'in',

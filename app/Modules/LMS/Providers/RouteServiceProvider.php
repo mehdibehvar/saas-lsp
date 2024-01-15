@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 class RouteServiceProvider extends ServiceProvider
@@ -38,6 +38,11 @@ class RouteServiceProvider extends ServiceProvider
     protected $facultyNamespace = 'modules\LMS\Faculty\Http\Controllers';
 
     protected $qcNamespace = 'modules\LMS\QC\Http\Controllers';
+
+    protected $mapRoutesModule = [
+        'product' => ['v3'],
+        'enrollment' => ['v3'],
+    ];
 
     /**
      * Called before routes are registered.
@@ -145,15 +150,5 @@ class RouteServiceProvider extends ServiceProvider
             ->namespace($this->sharedNamespace)
             ->group(module_path('LMS', 'Shared/Routes/web.php'))
         ;
-
-        Route::prefix('api/client/v3/lms/product/')
-            ->middleware('api')
-            ->name('lms.')
-            ->group(module_path('LMS', 'Product/Routes/api/client/v3.php'))
-        ;
-        Route::prefix('api/admin/v3/lms/product/')
-            ->middleware('api')
-            ->name('lms.')
-            ->group(module_path('LMS', 'Product/Routes/api/admin/v3.php'));
     }
 }
