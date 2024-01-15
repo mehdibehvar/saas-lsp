@@ -1,7 +1,7 @@
 :root{
-    --radius-sm: 14px;
-    --radius-md: 24px;
-    --radius-lg: 28px;
+    --#{$subClass}radius-sm: 14px;
+    --#{$subClass}radius-md: 24px;
+    --#{$subClass}radius-lg: 28px;
     --input-padding: 8px 16px;
     @include typographyVariables('h1',40px,900,60px);
     @include typographyVariables('h2',26px,900,44px);

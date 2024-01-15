@@ -1,8 +1,8 @@
 :root{
     @include colors;
-    --radius-sm: 16px;
-    --radius-md: 30px;
-    --radius-lg: 40px;
+    --#{$subClass}radius-sm: 16px;
+    --#{$subClass}radius-md: 30px;
+    --#{$subClass}radius-lg: 40px;
     --#{$subClass}input-padding: 10px 20px;
     --base-gutter: .5rem !important;
     @include typographyVariables('h1',60px,900,79px);

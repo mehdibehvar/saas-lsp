@@ -78,6 +78,6 @@ class HookSparkChartGeneratorService
 
         $chartNumbers = collect($data)->sortBy('date')->pluck('count')->toArray();
 
-        return $this->sparkline->setLineColor('#028df7')->generate('sparkline', $chartNumbers);
+        return $this->sparkline->setLineColor('var(--primary-70)')->generate('sparkline', [$chartNumbers]);
     }
 }

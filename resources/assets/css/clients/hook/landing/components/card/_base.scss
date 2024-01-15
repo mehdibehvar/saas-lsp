@@ -1,6 +1,6 @@
 .#{$subClass}card{
     background-color: white;
-    border-radius: var(--radius-lg);
+    border-radius: var(--#{$subClass}radius-lg);
     --px: 90px;
     --py: 80px;
     padding: var(--py) var(--px);

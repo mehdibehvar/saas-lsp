@@ -34,15 +34,15 @@
     }
 
     .#{$subClass}border-radius-lg#{$mediaQuery}{
-        border-radius: var(--radius-lg) !important;
+        border-radius: var(--#{$subClass}radius-lg) !important;
     }
 
     .#{$subClass}border-radius-md#{$mediaQuery}{
-        border-radius: var(--radius-md) !important;
+        border-radius: var(--#{$subClass}radius-md) !important;
     }
 
     .#{$subClass}border-radius-sm#{$mediaQuery}{
-        border-radius: var(--radius-sm) !important;
+        border-radius: var(--#{$subClass}radius-sm) !important;
     }
 
     .#{$subClass}border-radius-inherit#{$mediaQuery}{

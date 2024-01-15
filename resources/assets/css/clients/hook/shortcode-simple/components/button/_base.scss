@@ -2,8 +2,8 @@
     color: white;
     border: 1px solid var(--primary);
     background: var(--primary);
-    -moz-border-radius: var(--radius-sm);
-    border-radius: var(--radius-sm);
+    -moz-border-radius: var(--#{$subClass}radius-sm);
+    border-radius: var(--#{$subClass}radius-sm);
     padding: var(--#{$subClass}input-padding);
     width: fit-content;
     max-width: 100%;

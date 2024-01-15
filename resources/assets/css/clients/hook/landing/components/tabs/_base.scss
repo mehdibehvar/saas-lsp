@@ -49,11 +49,11 @@
     //    transition: all ease-in-out .15s;
     //    &.fixed{
     //        position: fixed;
-    //        top: var(--radius-md);
+    //        top: var(--#{$subClass}radius-md);
     //        background: white;
     //        z-index: 1;
     //        padding: 24px 40px;
-    //        border-radius: var(--radius-md);
+    //        border-radius: var(--#{$subClass}radius-md);
     //        box-shadow: 0 0 20px rgba(0,0,0,.15);
     //    }
     //}
