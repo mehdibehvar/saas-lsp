@@ -33,35 +33,11 @@
         }
     </style>
     <script type="module">
+        /*TODO: Refactor js*/
         $(document).ready(function () {
-            $('#parent_id').select2({
-                placeholder: "سند مادر",
-                ajax: {
-                    url: '{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.description1,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
             buildAccount($('.account_id'));
 
             buildRelatedEntity($('.related_entity'));
-
         });
 
         function buildAccount(elm) {
