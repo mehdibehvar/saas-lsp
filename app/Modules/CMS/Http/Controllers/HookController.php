@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -33,21 +33,21 @@ use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
 use App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection;
 use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
+use App\Modules\CMS\Services\HookSparkChartGeneratorService;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
 
 class HookController extends Controller
 {
-    public function __construct(private TermRepository $termRepository)
-    {
-    }
+    public function __construct(
+        private TermRepository $termRepository
+    ) {}
 
     public function list(Request $request)
     {
@@ -57,26 +57,20 @@ class HookController extends Controller
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
-            ->paginate();
+            ->paginate()
+        ;
 
         foreach ($hooks->items() as $hook) {
-            $hook->file_downloads_sum = $hook->downloads()->sum('count');
-            $hook->hook_downloads_count = $hook->downloads()->count();
-            $hook->new_users_count = $hook->downloads()->where('new_user', 1)->count();
-            $hook->today_downloads_count = $hook->downloads()
+            $hook->file_downloads_sum    = (int)$hook->downloads()->sum('count');
+            $hook->hook_downloads_count  = (int)$hook->downloads()->count();
+            $hook->new_users_count       = (int)$hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = (int)$hook->downloads()
                 ->whereBetween('updated_at', [
-                Carbon::today()->startOfDay(),
-                Carbon::today()->endOfDay(),
-            ])->sum('count');
-            $hook->leads_chart = HookDownload::query()
-                ->where('hook_id', $hook->id)
-                ->whereBetween('created_at', [Carbon::now()->subMonth(), Carbon::now()])
-                ->select(DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as count'))
-                ->groupBy('date')
-                ->orderBy('date')
-                ->get()
-                ->pluck('count')
-                ->toArray();
+                    Carbon::today()->startOfDay(),
+                    Carbon::today()->endOfDay(),
+                ])->sum('count')
+            ;
+            $hook->leads_chart     = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
         }
 
@@ -88,16 +82,17 @@ class HookController extends Controller
     public function addOrEdit(Request $request, Hook $hook)
     {
         $hook->load(['downloadShortUrl', 'landingShortUrl']);
-        $personas = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
-        $terms = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
+        $personas   = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
+        $terms      = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
+        $tags       = $terms->where('type', TermType::Tag->value);
 
         $transformer = (new HookAddOrEditResourceTransformer($request, $hook))
             ->setPersonas($personas)
             ->setTags($tags)
             ->setCategories($categories)
-            ->transform();
+            ->transform()
+        ;
 
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
@@ -108,7 +103,7 @@ class HookController extends Controller
 
     public function download(Request $request, Hook $hook)
     {
-        $hash = $request->get('h');
+        $hash        = $request->get('h');
         $decodedHash = (new HookFileHashMakerService())->decode($hash);
         if (empty($decodedHash)) {
             abort(403, 'شما به این فایل دسترسی ندارید');
@@ -118,11 +113,11 @@ class HookController extends Controller
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
-        $hookDownload = HookDownload::query()->findOrFail($decodedHash[0]);
+        $hookDownload        = HookDownload::query()->findOrFail($decodedHash[0]);
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        return response()->streamDownload(function () use ($hook) {
+        return response()->streamDownload(static function () use ($hook): void {
             echo file_get_contents(storage_url($hook->file));
         }, basename($hook->file));
     }
@@ -130,12 +125,12 @@ class HookController extends Controller
     public function create(Request $request)
     {
         $validator = CreateHookValidator::validateOrFail($request->all());
-        if($validator->hasCustomError()){
+        if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
-        $hookDto = HookDTO::fromRequest($request);
+        $hookDto     = HookDTO::fromRequest($request);
         $hookService = new HookService($hookDto, $this->termRepository);
-        $hook = $hookService->save();
+        $hook        = $hookService->save();
 
         return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
@@ -145,7 +140,7 @@ class HookController extends Controller
     public function update(Request $request, Hook $hook)
     {
         $validator = UpdateHookValidator::validateOrFail($request->all());
-        if($validator->hasCustomError()){
+        if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
         $hookDto = HookDTO::fromRequest($request);
@@ -165,7 +160,7 @@ class HookController extends Controller
 
     public function exportLog(Request $request, Hook $hook)
     {
-        $fileExtension = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
+        $fileExtension    = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
         $allowedExtension = config('cms.allowed-hook-export-extensions');
         if (!\in_array($fileExtension, $allowedExtension, true)) {
             throw ValidationException::withMessages([
