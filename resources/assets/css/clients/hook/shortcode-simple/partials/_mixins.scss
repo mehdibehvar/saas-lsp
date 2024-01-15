@@ -1,0 +1,56 @@
+@mixin truncate{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.#{$subClass}truncate{
+    @include truncate
+}
+@mixin transition-fill{
+    transition: color .1s ease-in-out,background-color .15s ease-in-out,filter .15s ease-in-out;
+}
+@mixin shadow{
+    box-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.03);
+}
+.#{$subClass}shadow{
+    @include shadow
+}
+@mixin utilityClass($mediaQuery){
+    .#{$subClass}d-none#{$mediaQuery}{
+        display: none !important;
+    }
+
+    .#{$subClass}d-flex#{$mediaQuery}{
+        display: flex !important;
+    }
+
+    .#{$subClass}mx-auto#{$mediaQuery}{
+        margin-right: auto !important;
+        margin-left: auto !important;
+    }
+
+    .#{$subClass}w-100#{$mediaQuery}{
+        width: 100% !important;
+    }
+
+    .#{$subClass}border-radius-lg#{$mediaQuery}{
+        border-radius: var(--radius-lg) !important;
+    }
+
+    .#{$subClass}border-radius-md#{$mediaQuery}{
+        border-radius: var(--radius-md) !important;
+    }
+
+    .#{$subClass}border-radius-sm#{$mediaQuery}{
+        border-radius: var(--radius-sm) !important;
+    }
+
+    .#{$subClass}border-radius-inherit#{$mediaQuery}{
+        border-radius: inherit !important;
+    }
+
+    .#{$subClass}text-center#{$mediaQuery}{
+        text-align: center !important;
+    }
+
+}

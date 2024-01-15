@@ -1,0 +1,12 @@
+.#{$subClass}shape{
+    &-svg{
+        &-pattern{
+            &.header {
+                right: 7%;
+            }
+            &.description{
+                left: -8%;
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+.#{$subClass}text-primary{
+    color: var(--primary) !important;
+}
+.#{$subClass}text-center{
+    text-align: center !important;
+}
+@include utilityClass('');
