@@ -37,7 +37,7 @@ class Hook extends BaseShortcode
         $hookUrl = \setting('hook_url_variabled');
         $clientUrl = \setting('client_url');
         $label   = $hook->slug;
-
+        $labelFa = $hook->title_fa;
         if(!$hookUrl){
             return '';
         }
@@ -50,7 +50,7 @@ class Hook extends BaseShortcode
         };
 
         return match ($type) {
-            'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link')),
+            'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link', 'labelFa')),
             'form'   => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link', 'clientUrl'))
         };
     }
