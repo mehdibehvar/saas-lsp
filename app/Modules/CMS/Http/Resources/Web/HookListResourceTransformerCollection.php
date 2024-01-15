@@ -71,6 +71,6 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             return sprintf("آخرین دانلود: %s (%s)", nice_date($date['main']), to_persian($date['diff_for_human']));
         }
 
-        return $hook->title_fa;
+        return '-- بدون دانلود --';
     }
 }

@@ -22,7 +22,7 @@
                         </div>
                     </div>
                     <div class="item py-0 me-auto padding-s">
-                        <a href="{{ $transformer['hook']->landingShortUrl->url }}" target="_blank" class="btn-primary sm">
+                        <a href="{{ $transformer['hook']->landingShortUrl?->url }}" target="_blank" class="btn-primary sm">
                             <i class="si-laptop d-none d-sm-flex"></i>
                             <span class="d-none d-sm-flex ms-neg-4">نمایش </span> لندینگ
                         </a>
@@ -142,7 +142,7 @@
                         <div class="row">
                             @if(!empty($transformer['attachments']['file']))
                                 <div class="col-12">
-                                    <a class="hoverable" target="_blank" href="{{ storage_url($transformer['attachments']['file']->url) }}" data-tooltip="دانلود فایل">
+                                    <a class="hoverable" target="_blank" href="{{ storage_url($transformer['attachments']['file']?->url) }}" data-tooltip="دانلود فایل">
                                         <img class="w-100 border-radius-base" src="{{ Vite::asset('resources/assets/img/thumbnail-file.png') }}" alt="دانلود فایل">
                                     </a>
                                 </div>
@@ -156,7 +156,7 @@
                             </div>
                             @if(!empty($transformer['attachments']['file']))
                                 <div class="col-6">
-                                    <a href="{{ storage_url($transformer['attachments']['file']->url) }}" target="_blank" class="btn btn-success sm w-100">
+                                    <a href="{{ storage_url($transformer['attachments']['file']?->url) }}" target="_blank" class="btn btn-success sm w-100">
                                         <i class="si-folder-download"></i>
                                         دانلود فایل
                                     </a>
@@ -180,8 +180,8 @@
                         <div class="row">
                             @if(!empty($transformer['attachments']['banner']))
                                 <div class="col-12">
-                                    <a class="hoverable" target="_blank" href="{{ storage_url($transformer['attachments']['banner']->url) }}" data-tooltip="دانلود بنر">
-                                        <img class="w-100 border-radius-base" src="{{ storage_url($transformer['attachments']['banner']->url) }}" alt="دانلود بنر">
+                                    <a class="hoverable" target="_blank" href="{{ storage_url($transformer['attachments']['banner']?->url) }}" data-tooltip="دانلود بنر">
+                                        <img class="w-100 border-radius-base" src="{{ storage_url($transformer['attachments']['banner']?->url) }}" alt="دانلود بنر">
                                     </a>
                                 </div>
                             @endif
@@ -194,7 +194,7 @@
                             </div>
                             @if(!empty($transformer['attachments']['banner']))
                                 <div class="col-6">
-                                    <a href="{{ storage_url($transformer['attachments']['banner']->url) }}" target="_blank" class="btn btn-success sm w-100">
+                                    <a href="{{ storage_url($transformer['attachments']['banner']?->url) }}" target="_blank" class="btn btn-success sm w-100">
                                         <i class="si-folder-download"></i>
                                         دانلود بنر
                                     </a>
