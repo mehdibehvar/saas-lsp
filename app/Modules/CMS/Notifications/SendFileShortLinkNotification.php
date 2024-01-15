@@ -55,7 +55,7 @@ class SendFileShortLinkNotification extends Notification
         return (new MailMessage())
             ->from(config('mail.from.address'), config('mail.from.name'))
             ->subject($this->hookDownload->hook->title_fa)
-            ->line(sprintf("%s عزیز لطفا برای دانلود %s روی لینک زیر کلیک کنید", ($this->hookDownload->name ?? 'دوست') , $this->hookDownload->hook->title_fa))
+            ->line(sprintf("%s عزیز لطفا برای دانلود چیت شیت %s روی لینک زیر کلیک کنید", ($this->hookDownload->name ?? 'دوست') , $this->hookDownload->hook->title_fa))
             ->line("<p><strong>{$this->shortLink}</strong></p>")
         ;
     }
