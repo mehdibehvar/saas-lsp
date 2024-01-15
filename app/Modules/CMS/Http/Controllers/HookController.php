@@ -104,6 +104,9 @@ class HookController extends Controller
 
     public function download(Request $request, Hook $hook)
     {
+        if(!$request->has('h')){
+            abort(403, 'شما به این فایل دسترسی ندارید');
+        }
         $hash        = $request->get('h');
         $decodedHash = (new HookFileHashMakerService())->decode($hash);
         if (empty($decodedHash)) {

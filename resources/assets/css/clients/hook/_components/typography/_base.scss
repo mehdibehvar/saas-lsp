@@ -1,0 +1,71 @@
+.#{$subClass}t-tags{
+    --lh: 44px;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: var(--lh);
+    > * {
+        overflow-wrap: break-word;
+    }
+    h1,h2,h3,h4,h5,h6, figure{
+        padding-top: 40px;
+    }
+    h1,h2,h3,h4,h5,h6{
+        font-size: 22px;
+        font-weight: bold;
+        line-height: 50px;
+    }
+    a:not(.alert), u{
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 600;
+    }
+    a:not(.alert){
+        color: var(--primary);
+        &:hover{
+            color: var(--primary-70);
+        }
+    }
+    img {
+        max-width: 100%;
+        height: fit-content;
+        border-radius: var(--base-radius);
+        margin-top: 40px;
+    }
+    figure {
+        margin-right: auto;
+        margin-left: auto;
+    }
+    ol,ul{
+        li{
+            display: block;
+            line-height: var(--lh);
+            &:before{
+                position: relative;
+                width: 8px;
+                height: 8px;
+                content: "";
+                background: var(--primary-40);
+                float: right;
+                top: 19px;
+                margin-left: 14px;
+            }
+        }
+    }
+
+    pre{
+        margin-top: 34px;
+        margin-bottom: 34px;
+    }
+    ol,ul{
+        display: block;
+        li{
+            display: block;
+        }
+    }
+    > :first-child{
+        margin-top: 0;
+    }
+    > :last-child{
+        margin-bottom: 0;
+    }
+}

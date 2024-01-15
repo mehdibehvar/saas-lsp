@@ -61,7 +61,7 @@ class Sparkline
     {
         return empty($this->options) ? [
             'strokeWidth' => 3,
-            'width' => 100,
+            'width' => 80,
             'height' => 30,
         ] : $this->options;
     }
@@ -107,7 +107,8 @@ class Sparkline
 
     private function initSvg(Options $options, string $svgClass): string
     {
-        return '<svg style="width:' . $options->getWidth() . 'px;height:' . $options->getHeight() . 'px" class="' . $svgClass . '">';
+        return '<svg class="' . $svgClass . '">';
+//        return '<svg style="width:' . $options->getWidth() . 'px;height:' . $options->getHeight() . 'px" class="' . $svgClass . '">';
     }
 
     private function generatePathCoords(Options $options): string
