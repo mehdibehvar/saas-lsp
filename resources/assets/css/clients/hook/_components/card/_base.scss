@@ -1,14 +1,19 @@
+.#{$subClass}card,.#{$subClass}card-body{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    &.#{$subClass}gap-md{
+        gap: 45px;
+    }
+}
 .#{$subClass}card{
     background-color: white;
     border-radius: var(--#{$subClass}radius-lg);
     --px: 90px;
     --py: 80px;
     padding: var(--py) var(--px);
-    display: -webkit-flex;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
     @include shadow;
     .magnet-bottom{
         margin: calc((var(--py) * .5)) 0 calc((var(--py) + 40px)  * -1)
@@ -16,9 +21,6 @@
     &.#{$subClass}p-sm{
         --px: 60px;
         --py: 60px;
-    }
-    &.#{$subClass}gap-md{
-        gap: 45px;
     }
     &.#{$subClass}bordered{
         border: solid 1px var(--secondary-5)
