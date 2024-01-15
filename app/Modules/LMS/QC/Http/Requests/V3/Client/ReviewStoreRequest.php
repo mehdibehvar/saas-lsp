@@ -8,11 +8,11 @@ class ReviewStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'user_id' => 'required',
-		'status' => 'required',
-	];*/
+        return [
+            'product_id' => 'required|exists:lms_products,id',
+            'item_id' => 'required|exists:lms_product_items,id',
+            'rate' => 'required_without:comment|numeric',
+            'comment' => 'required_without:rate|string:min:3',
+        ];
     }
 }
