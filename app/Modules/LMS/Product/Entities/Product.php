@@ -366,7 +366,7 @@ class Product extends BaseModel
     public function setOverallReviewAttribute($value): void
     {
         $meta                    = $this->meta;
-        $meta['review_rate_avg'] = ceil(round($value, 1));
+        $meta['review_rate_avg'] = ceil(round((float)$value, 1));
         $this->meta              = $meta;
     }
 

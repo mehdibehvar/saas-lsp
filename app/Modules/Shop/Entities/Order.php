@@ -64,7 +64,7 @@ class Order extends BaseModel
 
     public static function direct(CartItem $item, User $user, Payment $payment)
     {
-        $order = new self();
+        $order = self::query();
         $order->where('user_id', $user->id)
             ->where('cart_id', $item->cart_id)
             ->where('payment_id', $payment->id)
