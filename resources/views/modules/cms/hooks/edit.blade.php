@@ -56,15 +56,15 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <textarea class="text-editor" name="short_description"
-                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
-                        </div>
-                        <div class="col-12">
                             <label class="lg text-secondary-60 fw-700">
                                 <i class="si-alert-circle-r"></i>
                                 شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.
                             </label>
+                        </div>
+                        <div class="col-12">
+                            <label class="my-3 fw-400"> توضیحات کوتاه </label>
+                            <textarea class="text-editor" name="short_description"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
                         </div>
 
                         <div class="col-12">

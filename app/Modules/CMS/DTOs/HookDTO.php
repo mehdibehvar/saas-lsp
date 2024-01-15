@@ -87,19 +87,19 @@ class HookDTO
                 'active' => !empty($fullNameField),
                 'class'  => $fullNameField['class'] ?? '',
             ],
-            'email' => [
-                'label'  => $emailField['label'] ?? '',
-                'type'   => $emailField['type']   ?? '',
-                'name'   => 'email',
-                'active' => !empty($emailField),
-                'class'  => $emailField['class'] ?? '',
-            ],
             'mobile' => [
                 'label'  => $mobileField['label'] ?? '',
                 'type'   => $mobileField['type']   ?? '',
                 'name'   => 'mobile',
                 'active' => !empty($mobileField),
                 'class'  => $mobileField['class'] ?? '',
+            ],
+            'email' => [
+                'label'  => $emailField['label'] ?? '',
+                'type'   => $emailField['type']   ?? '',
+                'name'   => 'email',
+                'active' => !empty($emailField),
+                'class'  => $emailField['class'] ?? '',
             ],
         ];
 

@@ -47,17 +47,16 @@
                                 <input type="text" name="slug" placeholder="Write your slug...">
                             </div>
                         </div>
-
-                        <div class="col-12">
-                            <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <textarea class="text-editor" name="short_description"
-                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
-                        </div>
                         <div class="col-12">
                             <label class="lg text-secondary-60 fw-700">
                                 <i class="si-alert-circle-r"></i>
                                 شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.
                             </label>
+                        </div>
+                        <div class="col-12">
+                            <label class="my-3 fw-400"> توضیحات کوتاه </label>
+                            <textarea class="text-editor" name="short_description"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
@@ -195,9 +194,9 @@
                             </label>
                             @foreach($transformer['personas'] as $persona)
                                 <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="radio" name="persona_ids"
+                                    <input class="hide" type="radio" name="persona_id"
                                            value="{{ $persona->id }}"
-                                           @if(!empty(old('persona_ids')) && in_array($persona->id, old('persona_ids'))) checked="checked" @endif>
+                                           @if(!empty(old('persona_id')) && in_array($persona->id, old('persona_id'))) checked="checked" @endif>
                                     <span class="fw-700">{{ $persona->name }}</span>
                                 </label>
                             @endforeach

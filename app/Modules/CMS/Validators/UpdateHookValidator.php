@@ -36,7 +36,7 @@ class UpdateHookValidator extends EntityValidator
             'persona_ids'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-            'short_description'  => 'nullable|max:200',
+//            'short_description'  => 'nullable|max:200',
             'file'               => 'nullable',
             'banner'             => 'nullable',
             'login_required'     => 'nullable|in:on',
@@ -48,5 +48,24 @@ class UpdateHookValidator extends EntityValidator
             'categories'         => 'nullable|exists:core_terms,id',
             'main_category'      => 'required|exists:core_terms,id',
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!isset($this->requestData['email-field'])
+            && !isset($this->requestData['mobile-field'])
+        ) {
+            $this->setError('ایمیل یا شماره تماس باید انتخاب شده باشند');
+
+            return true;
+        }
+
+        if(isset($this->requestData['short_description']) && mb_strlen($this->requestData['short_description']) > 200){
+            $this->setError('توضیحات کوتاه نباید بیشتر از 200 کاراکتر داشته باشد.');
+
+            return true;
+        }
+
+        return false;
     }
 }
