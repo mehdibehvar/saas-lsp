@@ -65,8 +65,16 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e)
     {
+        if ($e instanceof LSPInvalidData) {
+            if ($request->ajax() || $request->is('api/*')) {
+                return JsonResponse::unprocessableEntity($e->getMessage());
+            }
+
+            return back()->withErrors($e->getMessage());
+        }
+
         // Handle Entity Validator exceptions.
-        if ($e instanceof ValidateException || $e instanceof LSPInvalidData) {
+        if ($e instanceof ValidateException) {
             if ($request->ajax() || $request->is('api/*')) {
                 return JsonResponse::unprocessableEntity($e->firstError());
             }
@@ -77,7 +85,7 @@ class Handler extends ExceptionHandler
         if ($request->is('api/*')) {
             if ($e instanceof ModelNotFoundException) {
                 return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
-            } else if ($e instanceof HttpResponseException) {
+            } elseif ($e instanceof HttpResponseException) {
                 return JsonResponse::json($e->getResponse()->getData()->message, $e->getResponse()->getStatusCode());
             }
 

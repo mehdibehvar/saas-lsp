@@ -1,12 +1,26 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Providers;
 
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
-    public function register()
+    public function register(): void
     {
         if ($this->app->environment('local')) {
             $this->app->register(IdeHelperServiceProvider::class);
@@ -30,7 +44,7 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot()
+    public function boot(): void
     {
         //        Relation::enforceMorphMap([
         //            'cms_posts' => Post::class,
@@ -43,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
             if (file_exists($imagePath)) {
                 return Vite::asset("resources/assets/img/{$asset}");
             }
+
             // Return a default value
             return 'Image not found';
         });
@@ -52,18 +67,51 @@ class AppServiceProvider extends ServiceProvider
         $this->forceHttps();
         $this->registerCustomValidations();
         if ($this->app->environment('testing')) {
-            DB::listen(function ($query) {
-                Log::info('DB QUERY: '.$query->sql, [
+            DB::listen(function ($query): void {
+                Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
-                    'time' => $query->time,
+                    'time'     => $query->time,
                 ]);
             });
         }
+
+        // issue: https://github.com/laravel/framework/pull/39210
+        // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten
+        Builder::macro(
+            'withNotOverwritten',
+            function ($relations, $callback = null) {
+                // @var Builder $this
+                if ($callback instanceof \Closure) {
+                    $prepareEagerLoads = $this->parseWithRelations(
+                        [
+                            $relations => $callback,
+                        ]
+                    );
+                } else {
+                    $prepareEagerLoads = $this->parseWithRelations(
+                        \is_string($relations) ? \func_get_args() : $relations
+                    );
+                }
+
+                $eagerLoads = $this->getEagerLoads();
+
+                // Not Overwritten eagerLoad
+                foreach ($prepareEagerLoads as $name => $constraints) {
+                    // Already exists relationships?
+                    if (isset($eagerLoads[$name])) {
+                        // Ignore
+                        unset($prepareEagerLoads[$name]);
+                    }
+                }
+
+                return $this->setEagerLoads(array_merge($eagerLoads, $prepareEagerLoads));
+            }
+        );
     }
 
     private function loadCurrentUserVariableInViews(): void
     {
-        view()->composer('*', function ($view) {
+        view()->composer('*', function ($view): void {
             $view->with('current_user', Auth::user());
         });
     }
@@ -82,10 +130,10 @@ class AppServiceProvider extends ServiceProvider
 
     private function cachePlatformModules(): void
     {
-        if (! Schema::hasTable('core_platform')) {
+        if (!Schema::hasTable('core_platform')) {
             return;
         }
-        if (! Cache::get('platform_modules')) {
+        if (!Cache::get('platform_modules')) {
             if (Platform::query()->count() > 1) {
                 Cache::forever('platform_modules', Platform::all());
             }
@@ -93,7 +141,7 @@ class AppServiceProvider extends ServiceProvider
 
         if (Cache::get('platform_modules')) {
             $modules = Cache::get('platform_modules');
-            if ($modules->count() !== Platform::query()->count()) {
+            if (null !== $modules && $modules->count() !== Platform::query()->count()) {
                 Cache::delete('platform_modules');
                 Cache::forever('platform_modules', Platform::all());
             }

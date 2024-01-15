@@ -1,7 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Repositories;
 
+use App\Criteria\WhereCriteria;
+use App\Criteria\WhereInCriteria;
 use App\Models\BaseModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
@@ -71,5 +88,61 @@ abstract class BaseRepository extends BaseRepo
         $this->queryWithAppliesAndFilter()->dd();
     }
 
-    abstract public function model();
+    public function where(string $column, mixed $value = null, string $operator = '='): self
+    {
+        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'value', 'operator')));
+
+        return $this;
+    }
+
+    public function whereNot(string $column, mixed $value = null): self
+    {
+        $operator = '!=';
+        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'value', 'operator')));
+
+        return $this;
+    }
+
+    public function whereIn(string $column, array $values, bool $not = false): self
+    {
+        $this->pushCriteria(resolve(WhereInCriteria::class, compact('column', 'values', 'not')));
+
+        return $this;
+    }
+
+    public function with($relations)
+    {
+        if (empty($relations)) {
+            return $this;
+        }
+
+        $this->model = $this->model->withNotOverwritten($relations);
+
+        return $this;
+    }
+
+    public function withCount($relations)
+    {
+        if (empty($relations)) {
+            return $this;
+        }
+
+        if (\is_string($relations)) {
+            $relations = [$relations];
+        }
+
+        foreach ($relations as $relation) {
+            if (str($relation)->contains('.')) {
+                $with = str($relation)->beforeLast('.')->value();
+                $withCount = str($relation)->afterLast('.')->value();
+                $this->model = $this->model->withNotOverwritten([
+                    $with => static fn ($query) => $query->withCount($withCount),
+                ]);
+            } else {
+                $this->model = $this->model->withCount($relation);
+            }
+        }
+
+        return $this;
+    }
 }

@@ -65,8 +65,8 @@ class CommunityController extends Controller
 
     public function bestTopics(Request $request, $id)
     {
-        $communityBestTopics = new CommunityBestTopicsDto();
-        $communityBestTopics->setId($id);
+        $communityBestTopics = (new CommunityBestTopicsDto())
+            ->setId($id);
         $this->communityRichCollector->bestTopics($request, $communityBestTopics);
 
         return JsonResponse::success('', $this->communityRichCollector->result('best_topics'));

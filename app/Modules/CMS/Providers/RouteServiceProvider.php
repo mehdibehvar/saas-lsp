@@ -3,7 +3,7 @@
 namespace App\Modules\CMS\Providers;
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -13,6 +13,10 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $moduleNamespace = 'Modules\CMS\Http\Controllers';
+
+    protected $mapRoutesModule = [
+        'post' => ['v3'],
+    ];
 
     /**
      * Called before routes are registered.
@@ -65,14 +69,5 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->moduleNamespace)
             ->group(module_path('CMS', '/Routes/api/v1.php'));
-
-        Route::prefix('api/client/v3/cms/')
-            ->middleware('api')
-            ->name('cms.')
-            ->group(module_path('CMS', '/Routes/api/client/v3.php'));
-        Route::prefix('api/admin/v3/cms/')
-            ->middleware('api')
-            ->name('cms.')
-            ->group(module_path('CMS', '/Routes/api/admin/v3.php'));
     }
 }
