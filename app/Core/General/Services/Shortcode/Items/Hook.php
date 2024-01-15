@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,8 +20,10 @@ namespace App\Core\General\Services\Shortcode\Items;
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\Platform\Entities\Setting;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook as HookEntity;
+use Illuminate\Support\Facades\Cookie;
 
 class Hook extends BaseShortcode
 {
@@ -46,12 +48,25 @@ class Hook extends BaseShortcode
 
         $link = match ($type) {
             'button' => $url,
-            'form'   => $url . '/download',
+            'form' => $url . '/download',
         };
+
+        $showLoginForm = $this->showLoginForm($hook, UserService::user());
 
         return match ($type) {
             'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link', 'labelFa')),
-            'form'   => WebResponse::viewRender('modules.core.shortcode.form', compact('hook', 'link', 'clientUrl'))
+            'form' => WebResponse::viewRender('modules.core.shortcode.form',
+                compact(
+                    'hook',
+                    'link',
+                    'clientUrl',
+                    'showLoginForm'
+                ))
         };
+    }
+
+    private function showLoginForm(HookEntity $hook, User $user = null): bool
+    {
+        return !is_null($user) ? false : $hook->fields['conditions']['required_login'];
     }
 }
