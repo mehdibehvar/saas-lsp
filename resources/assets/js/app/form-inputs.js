@@ -1,4 +1,4 @@
-import {updateOtpInput} from './otp';
+import {otpInput, submitOtpForm, updateOtpInput} from './otp';
 $(function() {
     $(document).on('keyup', '.jump-next-input', function (e) {
         e.preventDefault();
@@ -38,8 +38,9 @@ $(function() {
             _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
         }
         updateOtpInput();
-        if ($('input[name=otp]').val().length == 6) {
-            _this.parent().parent().parent().find('button.btn-submit').trigger('click');
+       
+        if (otpInput.val().length == 6) {
+            submitOtpForm($(this).closest('form'));
         }
     });
 
