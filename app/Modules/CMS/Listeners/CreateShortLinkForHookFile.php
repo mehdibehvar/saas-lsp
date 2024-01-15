@@ -56,7 +56,9 @@ class CreateShortLinkForHookFile implements ShouldQueue
         ;
 
         $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
-
+        if(!$shortLink){
+           return;
+        }
         $hook->update([
             'download_short_url' => $shortLink->short_url,
         ]);

@@ -34,7 +34,7 @@ class HookService
     ) {
     }
 
-    public function save(): Hook
+    public function save(): ?Hook
     {
         if ($this->hookDTO->getHookId()) {
             return $this->updateHook();
@@ -70,7 +70,7 @@ class HookService
         return $hook;
     }
 
-    private function updateHook(): Hook
+    private function updateHook(): ?Hook
     {
         $hook   = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
         $file   = $this->updateFile($hook);
@@ -94,6 +94,10 @@ class HookService
             $file = $this->addFileAttachment();
         }
 
+        if (!$file) {
+            throw HookApplicationException::fileAttachmentIsRequired();
+        }
+
         return $file;
     }
 
@@ -102,6 +106,10 @@ class HookService
         $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first();
         if ($this->hookDTO->getBanner()) {
             $banner = $this->addBannerAttachments();
+        }
+
+        if (!$banner) {
+            throw HookApplicationException::bannerAttachmentIsRequired();
         }
 
         return $banner;

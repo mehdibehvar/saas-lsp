@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers;
 
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
@@ -128,9 +129,13 @@ class HookController extends Controller
         if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
-        $hookDto     = HookDTO::fromRequest($request);
-        $hookService = new HookService($hookDto, $this->termRepository);
-        $hook        = $hookService->save();
+        try {
+            $hookDto     = HookDTO::fromRequest($request);
+            $hookService = new HookService($hookDto, $this->termRepository);
+            $hook        = $hookService->save();
+        }catch (BusinessException $businessException){
+            return JsonResponse::badRequest($businessException->getMessage());
+        }
 
         return JsonResponse::json('قلاب با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
@@ -143,10 +148,14 @@ class HookController extends Controller
         if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
-        $hookDto = HookDTO::fromRequest($request);
-        $hookDto->setHookId($hook->id);
-        $hookService = new HookService($hookDto, $this->termRepository);
-        $hookService->save();
+        try {
+            $hookDto = HookDTO::fromRequest($request);
+            $hookDto->setHookId($hook->id);
+            $hookService = new HookService($hookDto, $this->termRepository);
+            $hookService->save();
+        }catch (BusinessException $businessException){
+            return JsonResponse::badRequest($businessException->getMessage());
+        }
 
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }

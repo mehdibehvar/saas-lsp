@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Resources\Web;
 
+use App\Core\General\Utilities\UrlParser;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookDownloadType;
@@ -85,6 +86,7 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
     {
         $hook                = $this->resource;
         $hook->term_ids      = $hook->terms->pluck('id')->all();
+        $hook->landing_url   = UrlParser::parse($hook, setting('hook_url_variabled'));
 
         return $hook;
     }
