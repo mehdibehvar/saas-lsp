@@ -32,8 +32,9 @@
                     <td class="text-start">
                         <div class="d-flex align-items-center justify-content-end gap-2">
                             <span class="badge-secondary-light sm fa-number">{{ $country['count'] }}</span>
-                            <small class="text-secondary-40 fa-number">{{ round($country['count'] / $stats['total'] * 100) }}
-                                ٪</small>
+                            <small class="text-secondary-40 fa-number">
+                                {{ round($country['count'] / $stats['total'] * 100) }}٪
+                            </small>
                         </div>
                     </td>
                 </tr>
