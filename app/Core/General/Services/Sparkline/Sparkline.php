@@ -91,7 +91,7 @@ class Sparkline
             'd' => $pathCoords,
             'fill' => 'none',
             'stroke-width' => $strokeWidth,
-            'stroke' => $this->lineColor
+            'stroke' => $this->getLineColor()
         ]);
     }
 
@@ -101,7 +101,7 @@ class Sparkline
             'class' => 'sparkline--fill',
             'd' => $fillCoords,
             'stroke' => 'none',
-            'fill' => $this->fillColor
+            'fill' => $this->getFillColor()
         ]);
     }
 

@@ -22,7 +22,7 @@
                         </div>
                     </div>
                     <div class="item py-0 me-auto padding-s">
-                        <a href="{{ $transformer['hook']->landingShortUrl?->url }}" target="_blank" class="btn-primary sm">
+                        <a href="{{ $transformer['hook']->landingShortUrl?->short_url ??  $transformer['hook']->landing_url }}" target="_blank" class="btn-primary sm">
                             <i class="si-laptop d-none d-sm-flex"></i>
                             <span class="d-none d-sm-flex ms-neg-4">نمایش </span> لندینگ
                         </a>

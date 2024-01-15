@@ -19,7 +19,11 @@
         </div>
         <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
            target="_blank"></a>
-        <a href="{{ $hook->short_links['landing']['url'] }}" class="sm copy-toast row-icon btn-circle si-laptop" data-tooltip="لندینگ" target="_blank"></a>
+        <a href="{{ $hook->short_links['landing']['short-url'] ?? $hook->short_links['landing']['url'] }}"
+           class="sm copy-toast row-icon btn-circle si-laptop {{ !$hook->short_links['landing']['short-url'] ? 'text-danger' : '' }}"
+           data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لندینگ' : 'لینک مستقیم را به کاربر ندهید' }}"
+           target="_blank"
+        ></a>
         <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Resources\Web;
 
+use App\Core\General\Utilities\UrlParser;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Transformers\DateTimeTransformer;
 
@@ -40,7 +41,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'short_links'          => [
                 'landing' => [
                     'short-url' => $this->resource->landingShortUrl?->short_url,
-                    'url'       => $this->resource->landingShortUrl?->url,
+                    'url'       => UrlParser::parse($hook, setting('hook_url_variabled')),
                 ],
                 'file' => [
                     'short-url' => $this->resource->downloadShortUrl?->short_url,

@@ -61,7 +61,7 @@ class CreateShortLink implements ShouldQueue
 
         $shortLink         = $this->shortener->createAndSkipDuplicateSlug($data);
         $urlColumnInEntity = $this->entityColumnForGeneratedShortLink($entity);
-        if ($urlColumnInEntity) {
+        if ($shortLink && $urlColumnInEntity) {
             $this->addLinkToEntity($entity, $shortLink, $urlColumnInEntity);
         }
     }
