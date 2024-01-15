@@ -4,4 +4,7 @@
 .#{$subClass}text-center{
     text-align: center !important;
 }
+.#{$subClass}mt-neg-md{
+    margin-top: -20px !important;
+}
 @include utilityClass('');
