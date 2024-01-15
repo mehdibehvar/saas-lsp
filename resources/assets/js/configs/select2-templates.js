@@ -77,5 +77,23 @@ templates['simple-users'] = {
     },
     getResults: templates['users']['getResults'],
 };
-
+templates['categories'] = {
+    selection: undefined,
+    template: undefined,
+    getResults: function (data) {
+        if (data.length == 0) {
+            var startButton = document.getElementById("start");
+            $("#create-category").css('display','inline-flex');
+            startButton.style.display = 'none';
+        }
+        return {
+            results: data.map(item => {
+                return {
+                    id: item.id,
+                    text: item.id + ' > ' + item.name_fa,
+                };
+            }),
+        };
+    },
+};
 export default templates;

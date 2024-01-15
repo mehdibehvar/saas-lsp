@@ -132,7 +132,6 @@
 
             lastRecord.after(html);
             html.find('.row_id').trigger('change');
-            // $('select.select2').select2()
             buildAccount(account);
             account.parent().find('span.select2').css('width', account.parent().width())
             buildRelatedEntity(relatedEntity);
