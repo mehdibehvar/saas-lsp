@@ -19,8 +19,7 @@ export default defineConfig({
                 'resources/assets/css/custom/hlms/style.scss',
                 // ----- Clients
                 'resources/assets/css/clients/hook/landing/style.scss',
-                'resources/assets/css/clients/hook/shortcode-simple/style.scss',
-                'resources/assets/css/clients/hook/shortcode/style.scss',
+                'resources/assets/css/clients/hook/shortcode-native/style.scss',
                 // ----- plugins
                 'resources/assets/icons/sl/style.css',
                 'node_modules/swiper/swiper.min.css',
