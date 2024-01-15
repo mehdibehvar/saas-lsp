@@ -46,7 +46,7 @@
                 @if($hook['fields']['conditions']['hook_download_type'] != 'sendable')
                     <input type="hidden" name="from" value="shortcode">
                 @endif
-                @foreach($hook->fields['inputs'] as $input)
+                @foreach(array_reverse($hook->fields['inputs']) as $input)
                     @if($input['active'])
                         <input type="{{ $input['type'] }}" name="{{ $input['name'] }}" placeholder="{{ $input['label'] }} را وارد کنید...">
                     @endif
