@@ -398,16 +398,24 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int $tooman, string $format = '%.1f %s'): string
+    function nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
     {
-        return PriceFormatter::normal($tooman, $format);
+        if (!is_numeric($tooman)) {
+            throw new \InvalidArgumentException('The toman param is invalid!');
+        }
+
+        return PriceFormatter::normal((int)$tooman, $format);
     }
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
     {
-        return PriceFormatter::summary($tooman, $format);
+        if (!is_numeric($tooman)) {
+            throw new \InvalidArgumentException('The toman param is invalid!');
+        }
+
+        return PriceFormatter::summary((int)$tooman, $format);
     }
 }
 

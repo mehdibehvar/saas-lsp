@@ -21,6 +21,7 @@ use App\Core\BI\Services\Contracts\WidgetTabable;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Listing;
 use App\Core\BI\Services\Types\Structure;
+use App\Core\General\Utilities\OrNull;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\LMS\Product\Entities\Product;
 use Carbon\Carbon;
@@ -36,7 +37,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
 
     public function list(): Listing
     {
-        $productIds = $this->getProductIds($this->request->course);
+        $productIds = $this->getProductIds(OrNull::intOrNull($this->request->course));
 
         $search = $this->request->search;
 
@@ -86,7 +87,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
         return $list;
     }
 
-    private function getProductIds(int $courseId = null): array
+    private function getProductIds(?int $courseId = null): array
     {
         $query = Product::query()
             ->where(
@@ -100,7 +101,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
             )
         ;
 
-        if ($courseId) {
+        if (null !== $courseId) {
             $query->where('id', $courseId);
         }
 
