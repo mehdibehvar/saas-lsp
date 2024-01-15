@@ -9,7 +9,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>نقش فعلی</label>
-                <select name="position_id" class="select2">
+                <select name="position_id" class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['column' => 'id']) }}">
                     @if(!is_null($user->employee?->position))
                         <option selected value="{{ $user->employee->position->id }}">{{ $user->employee->position->name_fa }}</option>
                     @endif
@@ -19,7 +19,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>نقش های جایگزین</label>
-                <select name="other_positions[]" multiple class="select2">
+                <select name="other_positions[]" multiple class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['column' => 'id']) }}">
                     @if(!is_null($user->employee))
                         @foreach($user->employee->otherPositions($positions) as $position)
                             <option selected value="{{ $position->id }}" >{{ $position->name_fa }}</option>
