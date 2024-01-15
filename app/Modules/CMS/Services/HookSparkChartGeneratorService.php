@@ -64,6 +64,7 @@ class HookSparkChartGeneratorService
 
     private function generateSparklineChart(Collection $data): string
     {
+        $data = $data->keyBy('date')->toArray();
         $currentDate = $this->startDate;
         while ($currentDate <= $this->endDate) {
             $toDateString        = $currentDate->toDateString();
