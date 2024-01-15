@@ -61,9 +61,7 @@ class SendDownloadHookFile implements ShouldQueue
         Kavenegar::send(
             $this->kavenegarSender,
             $hookDownload->mobile,
-            sprintf("%s عزیز برای دانلود %s از لینک زیر استفاده کنید \n:",
-                ($hookDownload->name ?? 'دوست'),
-                $hookDownload->hook->title_fa)
+            sprintf("%s عزیز برای دانلود‌ %s از لینک زیر استفاده کنید:\n %s", ($hookDownload->name ?? 'دوست'), $hookDownload->hook->title_fa,$fileShortLink)
         );
 
         return true;
