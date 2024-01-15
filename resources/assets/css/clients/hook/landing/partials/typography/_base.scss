@@ -4,9 +4,9 @@
     --#{$subClass}-t-#{$type}-lh: #{$lh};
 }
 @mixin typographyProperty($type){
-    font-size: var(--#{$subClass}-t-#{$type}-fs);
-    font-weight: var(--#{$subClass}-t-#{$type}-fw);
-    line-height: var(--#{$subClass}-t-#{$type}-lh);
+    font-size: var(--#{$subClass}-t-#{$type}-fs) !important;
+    font-weight: var(--#{$subClass}-t-#{$type}-fw) !important;
+    line-height: var(--#{$subClass}-t-#{$type}-lh) !important;
 }
 @mixin typography-h1{
     @include typographyProperty('h1');
