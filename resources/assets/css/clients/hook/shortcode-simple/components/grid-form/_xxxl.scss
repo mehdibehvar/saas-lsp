@@ -1,0 +1,10 @@
+.#{$subClass}form-grid-items{
+    > * {
+        width: calc(50% - .5rem) !important;
+    }
+    &.#{$subClass}1{
+        button{
+            width: fit-content !important;
+        }
+    }
+}
