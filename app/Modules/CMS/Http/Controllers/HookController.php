@@ -129,8 +129,10 @@ class HookController extends Controller
 
     public function create(Request $request)
     {
-        CreateHookValidator::validateOrFail($request->all());
-
+        $validator = CreateHookValidator::validateOrFail($request->all());
+        if($validator->hasCustomError()){
+            return JsonResponse::badRequest($validator->errorsForApi()[0]);
+        }
         $hookDto = HookDTO::fromRequest($request);
         $hookService = new HookService($hookDto, $this->termRepository);
         $hook = $hookService->save();
@@ -142,8 +144,10 @@ class HookController extends Controller
 
     public function update(Request $request, Hook $hook)
     {
-        UpdateHookValidator::validateOrFail($request->all());
-
+        $validator = UpdateHookValidator::validateOrFail($request->all());
+        if($validator->hasCustomError()){
+            return JsonResponse::badRequest($validator->errorsForApi()[0]);
+        }
         $hookDto = HookDTO::fromRequest($request);
         $hookDto->setHookId($hook->id);
         $hookService = new HookService($hookDto, $this->termRepository);

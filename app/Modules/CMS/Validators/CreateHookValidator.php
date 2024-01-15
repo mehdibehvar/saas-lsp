@@ -33,10 +33,10 @@ class CreateHookValidator extends EntityValidator
             'title_fa'           => 'required|min:3',
             'title_en'           => 'required|min:3',
             'slug'               => 'required|unique:cms_hooks,slug',
-            'persona_ids'        => 'nullable|exists:core_personas,id',
+            'persona_id'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-            'short_description'  => 'nullable|max:200',
+//            'short_description'  => 'nullable|max:200',
             'file'               => 'required',
             'banner'             => 'required',
             'login_required'     => 'nullable|in:on',
@@ -56,6 +56,12 @@ class CreateHookValidator extends EntityValidator
             && !isset($this->requestData['mobile-field'])
         ) {
             $this->setError('ایمیل یا شماره تماس باید انتخاب شده باشند');
+
+            return true;
+        }
+
+        if(isset($this->requestData['short_description']) && mb_strlen($this->requestData['short_description']) > 200){
+            $this->setError('توضیحات کوتاه نباید بیشتر از 200 کاراکتر داشته باشد.');
 
             return true;
         }

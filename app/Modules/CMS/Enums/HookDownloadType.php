@@ -10,8 +10,8 @@ enum HookDownloadType: string
     public function toPersian(): string
     {
         return match($this){
-            self::Showable => 'نمایشی',
-            self::Sendable => 'ارسالی',
+            self::Showable => 'دانلود سریع بدون ارسال لینک',
+            self::Sendable => 'ارسال به ایمیل / موبایل کاربر',
         };
     }
 
