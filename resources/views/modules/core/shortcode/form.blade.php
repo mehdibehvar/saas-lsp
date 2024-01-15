@@ -34,7 +34,13 @@
         <span class="{{ $subClass }}t-title-sm {{ $subClass }}hr-line">
         <span>برای دریافت <span class="{{ $subClass }}text-primary">{{ $hook->title_fa }}</span> فرم زیر رو پر کن</span>
     </span>
-        <form class="{{ $subClass }}form-grid-items ajax-form {{ $subClass }}{{ count($hook->fields['inputs'])-1 }}" action="{{ $link }}" method="POST" data-jsc="ajax-form">
+        <form class="{{ $subClass }}form-grid-items ajax-form {{ $subClass }}{{ count($hook->fields['inputs'])-1 }}"
+        @if($hook['fields']['conditions']['hook_download_type'] == 'sendable')
+            @include('modules.core.shortcode.hook._partials._form-sendable-attribute')
+            @else
+            @include('modules.core.shortcode.hook._partials._form-showable-attribute')
+            @endif
+        >
             @csrf
             @foreach($hook->fields['inputs'] as $input)
                 @if($input['active'])
