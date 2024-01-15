@@ -31,30 +31,33 @@
 
         <script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode-form-login.js') }}" type="module"></script>
     @else
+        <div class="{{ $subClass }}card-body {{ $subClass }}gap-md" id="section-form">
         <span class="{{ $subClass }}t-title-sm {{ $subClass }}hr-line">
         <span>برای دریافت <span class="{{ $subClass }}text-primary">{{ $hook->title_fa }}</span> فرم زیر رو پر کن</span>
     </span>
-        <form class="{{ $subClass }}form-grid-items ajax-form {{ $subClass }}{{ count($hook->fields['inputs'])-1 }}"
-        @if($hook['fields']['conditions']['hook_download_type'] == 'sendable')
-            @include('modules.core.shortcode.hook._partials._form-sendable-attribute')
-            @else
-            @include('modules.core.shortcode.hook._partials._form-showable-attribute')
-            @endif
-        >
-            @csrf
-            @if($hook['fields']['conditions']['hook_download_type'] != 'sendable')
-                <input type="hidden" name="from" value="shortcode">
-            @endif
-            @foreach($hook->fields['inputs'] as $input)
-                @if($input['active'])
-                    <input type="{{ $input['type'] }}" name="{{ $input['name'] }}" placeholder="{{ $input['label'] }} را وارد کنید...">
+            <form class="{{ $subClass }}form-grid-items ajax-form {{ $subClass }}{{ count($hook->fields['inputs'])-1 }}"
+            @if($hook['fields']['conditions']['hook_download_type'] == 'sendable')
+                @include('modules.core.shortcode.hook._partials._form-sendable-attribute')
+                @else
+                @include('modules.core.shortcode.hook._partials._form-showable-attribute')
                 @endif
-            @endforeach
-            <button type="submit">
-                ارسال و دریافت
-            </button>
-        </form>
+            >
+                @csrf
+                @if($hook['fields']['conditions']['hook_download_type'] != 'sendable')
+                    <input type="hidden" name="from" value="shortcode">
+                @endif
+                @foreach($hook->fields['inputs'] as $input)
+                    @if($input['active'])
+                        <input type="{{ $input['type'] }}" name="{{ $input['name'] }}" placeholder="{{ $input['label'] }} را وارد کنید...">
+                    @endif
+                @endforeach
+                <button type="submit">
+                    ارسال و دریافت
+                </button>
+            </form>
+        </div>
     @endif
 </div>
 <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/clients/hook/shortcode-native/style.scss') }}">
+<script src="{{ Vite::asset('resources/assets/js/clients/hook/landing.js') }}" type="module"></script>
 <script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode.js') }}" type="module"></script>

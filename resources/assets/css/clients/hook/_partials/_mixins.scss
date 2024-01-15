@@ -24,6 +24,10 @@
         display: flex !important;
     }
 
+    .#{$subClass}d-inline#{$mediaQuery}{
+        display: inline !important;
+    }
+
     .#{$subClass}mx-auto#{$mediaQuery}{
         margin-right: auto !important;
         margin-left: auto !important;
