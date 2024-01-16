@@ -83,7 +83,7 @@ templates['categories'] = {
     getResults: function (data) {
         if (data.length == 0) {
             var startButton = document.getElementById("start");
-            $("#create-category").css('display','inline-flex');
+            $("#create-category").css('display', 'inline-flex');
             startButton.style.display = 'none';
         }
         return {
@@ -91,6 +91,26 @@ templates['categories'] = {
                 return {
                     id: item.id,
                     text: item.id + ' > ' + item.name_fa,
+                };
+            }),
+        };
+    },
+};
+templates['with-icon'] = {
+    selection: function (data) {
+        return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
+    },
+    template: function (data) {
+        return `<div class='select2-template with-icon'> <i class='icon ${data.class}'></i><span class='title'> ${data.title}</span></div>`;
+    },
+    getResults: function (data) {
+        return {
+            results: data.map(item => {
+
+                return {
+                    id: item.icon ? item.icon+'_'+item.title+'_'+item.url : item.class,
+                    title: item.title?item.title:item.class,
+                    class:item.icon ? item.icon : item.class
                 };
             }),
         };

@@ -178,3 +178,24 @@
 .select2-container{
     display: block !important;
 }
+// select2 custom styles for templates
+.select2-template{
+    &.with-icon{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .title{
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .icon{
+            font-size: 24px;
+        }
+        &.selected{
+            .icon{
+                color: var(--success);
+            }
+        }
+    }
+
+}
