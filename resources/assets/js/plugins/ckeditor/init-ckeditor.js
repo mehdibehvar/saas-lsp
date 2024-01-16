@@ -30,6 +30,7 @@ import {CKEditorUploadAdapterPlugin} from "./uploader-adapter";
 import '@ckeditor/ckeditor5-build-classic/build/translations/fa'
 
 import "./content-styles.css";
+import {toFaNumber} from "../../app/number-formatters";
 
 export const editor = ClassicEditor;
 export const plugins = [
@@ -235,6 +236,21 @@ let textOptions = {
             { model: 'heading6', view: 'h6', title: 'Heading 6' },
         ]
     },
+    wordCount: {
+        onUpdate: stats => {
+            const maxCharacters = 150;
+            const isLimitExceeded = stats.characters > maxCharacters;
+            const charactersBox = document.querySelector( '.demo-update__chart__characters' );
+            charactersBox.textContent = `شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
+
+
+            if ( isLimitExceeded ) {
+                charactersBox.textContent = `شما بیش از۲۰۰ کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
+            }else{
+                charactersBox.textContent = `شما ${ toFaNumber(stats.characters) } از ۲۰۰ کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
+            }
+        }
+    }
 };
 
 if (document.getElementById('initCkeditor_script')) {
@@ -289,8 +305,4 @@ export const textEditorConfig = {
     plugins: textPlugins,
     toolbar: textToolbar,
     ...textOptions,
-    wordCount: {
-        container: document.getElementById( 'text-editor-word-count' ),
-        displayWords: false,
-    }
 }

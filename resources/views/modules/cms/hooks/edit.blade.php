@@ -56,13 +56,11 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <label class="lg text-secondary-60 fw-700">
+                            <label class="my-3 fw-700"> توضیحات کوتاه </label>
+                            <label class="d-flex text-secondary-60 mb-4 pb-2">
                                 <i class="si-alert-circle-r"></i>
-                                شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.
+                                <span class="demo-update__chart__characters"></span>
                             </label>
-                        </div>
-                        <div class="col-12">
-                            <label class="my-3 fw-400"> توضیحات کوتاه </label>
                             <textarea class="text-editor" name="short_description"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
                         </div>
@@ -74,7 +72,7 @@
                                       data-et="{{ $transformer['hook']->getMorphClass() }}"
                                       placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -87,7 +85,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
@@ -241,9 +239,6 @@
                     <div class="header">
                         <span class="title">
                             پرسونا
-                            @if($transformer['hook']->persona_id)
-                                <span class="badge-primary-light sm me-2 fa-number"></span>
-                            @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
