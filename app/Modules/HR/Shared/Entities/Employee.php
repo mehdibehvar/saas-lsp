@@ -16,6 +16,10 @@ use App\Modules\HR\Shared\Database\factories\EmployeeFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
+/**
+ * @method static Builder active()
+ * @method static Builder notUser()
+ */
 class Employee extends BaseModel
 {
     use HasFactory;
@@ -38,18 +42,23 @@ class Employee extends BaseModel
 
     public static function managers()
     {
-        $roles = Role::where('name_en', 'like', "%manager%")->pluck('id')->toArray();
+        $rolesManagement = Role::query()
+            ->where('name_en', 'like', "%manager%")
+            ->pluck('id')
+            ->toArray();
 
-        $positions = Position::whereNotNull('roles')->get();
-        $managerPositions = [];
+        $rolesManagement = json_encode($rolesManagement);
+        $positionIds = Position::query()
+            ->whereNotNull('roles')
+            ->whereRaw("JSON_OVERLAPS(roles, '{$rolesManagement}')")
+            ->pluck('id');
 
-        foreach ($positions as $position) {
-            if (isset($position->roles[0]) && in_array($position->roles[0], $roles)) {
-                $managerPositions[] = $position->id;
-            }
-        }
+        $positionIdsJson = json_encode($positionIds);
 
-        return self::whereIn('position_id', $managerPositions)->get();
+        return self::active()
+            ->whereIn('position_id', $positionIds)
+            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$positionIdsJson}')")
+            ->get();
     }
 
     public static function findByUserId(int $id): ?Employee
@@ -61,22 +70,19 @@ class Employee extends BaseModel
 
     public static function findByUserAndPosition(int $userId, array $positionIds): ?Employee
     {
+        $jsonPositionIds = json_encode($positionIds);
+
         return Employee::query()
             ->where('user_id', $userId)
-            ->where(function ($query) use ($positionIds) {
-                $query->whereIn('position_id', $positionIds)
-                    ->orWhere(function ($query) use ($positionIds) {
-                        foreach ($positionIds as $id) {
-//                            $query->orWhereRaw('JSON_UNQUOTE(JSON_EXTRACT(other_positions, "$[0]")) = ?', [$id]);
-                            $query->orWhereJsonContains('other_positions', "$id");
-                        }
-                    });
-            })->first();
+            ->whereIn('position_id', $positionIds)
+            ->whereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')")
+            ->first();
     }
 
     public function scopeActive(Builder $query)
     {
-        return $query->where('status', '=', EmployeeStatus::Hired->value)
+        return $query
+            ->whereIn('status', [EmployeeStatus::Hired, EmployeeStatus::Test])
             ->where(function (Builder $query) {
                 $query->whereNull('ends_at')
                     ->orWhereDate('ends_at', '>', now());
