@@ -18,7 +18,21 @@ class SettingStore implements ArrayAccess
 
     public function get($key, $default = null)
     {
-        return $this->settings->get($key) ?? $default;
+        $value = $this->settings->get($key);
+        if (null !== $value) {
+            return $value;
+        }
+
+        /** @var Setting $valueObject */
+        $valueObject = Setting::query()
+            ->where('key', $key)
+            ->first();
+        if(null === $valueObject || null === $valueObject->value) {
+            return $default;
+        }
+        $this->offsetSet($key, $valueObject->value);
+
+        return $valueObject->value;
     }
 
     public function set($settings = [])

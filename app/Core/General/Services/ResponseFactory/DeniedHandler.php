@@ -29,7 +29,7 @@ class DeniedHandler
 
         $routeName = self::getRouteName($response);
         if (null !== $routeName) {
-            return WebResponse::redirectForbidden($routeName, $response->message());
+            return WebResponse::redirect($routeName)->withErrors($response->message());
         }
 
         return abort(403, $response->message() ?? '');

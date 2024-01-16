@@ -215,8 +215,10 @@ class ProductItemNavigationService
         }
 
         if (!$this->productItemLockService && $user) {
-            $enrollment                   = Enrollment::findByUserAndProduct($user->id, $item->product_id);
-            $this->productItemLockService = (new ProductItemLockService($enrollment));
+            $enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id);
+            if (null !== $enrollment) {
+                $this->productItemLockService = (new ProductItemLockService($enrollment));
+            }
         }
 
         $item->locked = false;
