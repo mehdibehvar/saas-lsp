@@ -280,14 +280,10 @@ if (!function_exists('setting')) {
         }
 
         try {
-            $data = Setting::query()->where('key', $key)->first();
-            if(is_null($data)) {
-                return $default;
-            }
-            app('setting')->offsetSet($key, $data->value);
-            return $data->value;
+            return app('setting')->get($key, $default);
         } catch (\Exception $e) {
-            Log::error($e);
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+
             return $default;
         }
     }

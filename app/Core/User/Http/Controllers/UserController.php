@@ -91,7 +91,7 @@ class UserController extends Controller
     public function loginAsAnotherUser(Request $request, User $user)
     {
         if (!UserService::user()) {
-            return WebResponse::redirectFailed(route('auth.login'));
+            return WebResponse::redirect('auth.login');
         }
         session()->put('login_as_yourself', UserService::user()->id);
 
