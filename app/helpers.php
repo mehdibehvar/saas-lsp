@@ -138,9 +138,12 @@ if (!function_exists('has_access')) {
     function has_access(string $permission, string $module, User $user = null): bool
     {
         $user ??= UserService::user();
-        $accessControl = new AccessControl($user);
+        if (null === $user) {
+            return false;
+        }
 
-        return $accessControl->hasAccess($permission, $module);
+        return (new AccessControl($user))
+            ->hasAccess($permission, $module);
     }
 }
 
