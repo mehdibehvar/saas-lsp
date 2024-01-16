@@ -1,0 +1,76 @@
+.#{$subClass}body{
+    padding-top: 102px;
+}
+.#{$subClass}section-header{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .#{$subClass}t-h1{
+        margin: 28px 0 98px;
+    }
+}
+.#{$subClass}section-form{
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 10px;
+    .#{$subClass}form-title{
+        margin: 32px 0 94px;
+    }
+    .#{$subClass}card{
+        margin-bottom: 124px;
+    }
+    .#{$subClass}shape-svg-arrow{
+        position: absolute;
+        left: -40px;
+        top: -90px;
+    }
+    .#{$subClass}shape-footer-line{
+        position: absolute;
+        bottom: -15%;
+        right: -120px;
+    }
+}
+.#{$subClass}section-footer{
+    position: relative;
+    padding: 133px 0 235px;
+    overflow: hidden;
+    .#{$subClass}shape-bg{
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        z-index: -1;
+        top: 193px;
+        right: 0;
+        left: 0;
+        &:after{
+            position: relative;
+            content: '';
+            width: 100%;
+            height: 2000px;
+            background: var(--primary-5);
+        }
+        svg{
+            width: 100%;
+            height: fit-content;
+            right: 0;
+            left: 0;
+        }
+    }
+    .#{$subClass}shape-footer-pattern{
+        position: absolute;
+        top: 15px;
+        z-index: -1;
+        width: 30%;
+        right: 20%;
+        height: fit-content;
+    }
+}
+
+    .#{$subClass}section-description{
+        position: relative;
+    }

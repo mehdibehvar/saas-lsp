@@ -1,0 +1,16 @@
+.#{$subClass}shape{
+    &-svg{
+        &-header-bg{
+            width: 82%;
+            right: -28%;
+        }
+        &-pattern{
+            &.header {
+                right: 1%;
+            }
+            &.description{
+                left: -15%;
+            }
+        }
+    }
+}

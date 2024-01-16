@@ -1,4 +1,4 @@
-import {editor, editorConfig, miniEditorConfig} from "./init-ckeditor";
+import {editor, editorConfig, miniEditorConfig, textEditorConfig} from "./init-ckeditor";
 
 export const initCkeditor = () => {
     document.querySelectorAll('.editor').forEach(function (elm) {
@@ -40,5 +40,25 @@ export const initCkeditorMini = () => {
     });
 };
 
+export const initCkeditorText = () => {
+    document.querySelectorAll('.text-editor').forEach(function (elm) {
+        editor
+            .create(elm, textEditorConfig)
+            .then(editor => {
+                editor.editing.view.change(writer => {
+                    writer.setStyle('min-height', '150px', editor.editing.view.document.getRoot());
+                });
+                window.editor = editor;
+                const wordCountPlugin = editor.plugins.get( 'WordCount' );
+                const wordCountWrapper = document.getElementById( 'text-editor-word-count' );
+                wordCountWrapper.appendChild( wordCountPlugin.wordCountContainer );
+            })
+            .catch(error => {
+                console.error(error.stack);
+            });
+    });
+};
+
 initCkeditor();
 initCkeditorMini();
+initCkeditorText();

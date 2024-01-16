@@ -1,0 +1,94 @@
+.#{$subClass}shape{
+    &-side{
+        position: relative;
+        --move: calc(var(--#{$subClass}radius-lg) * .8 * -1);
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+        &:before{
+            position: absolute;
+            content: '';
+            background-color: var(--primary-20);
+            border-radius: var(--#{$subClass}radius-lg);
+        }
+        &.top-vertical{
+            &:before{
+                width: 143px;
+                height: calc(90% + var(--move));
+                top: var(--move);
+                left: var(--move);
+            }
+        }
+        &.top-horizontal{
+            &:before{
+                width: 50%;
+                height: 143px;
+                top: var(--move);
+                right: var(--move);
+            }
+        }
+        .banner{
+            border-radius: var(--#{$subClass}radius-lg);
+            width: 100%;
+        }
+    }
+    &-image{
+        position: relative;
+        display: block;
+        --w: 136.5px;
+        --h: 138.5px;
+        width: var(--w);
+        height: var(--h);
+        .bg{
+            position: absolute;
+            inset: 0;
+            width: var(--w);
+            height: var(--h);
+        }
+        .icon{
+            --size: 50px;
+            width: var(--size);
+            height: var(--size);
+            position: absolute;
+            right: calc(47% - (var(--size) / 2));
+            top: calc(47% - (var(--size) / 2));
+            filter: brightness(100);
+        }
+        &.magnet-top{
+            position: absolute;
+            right: calc(50% - (var(--w) / 2));
+            top: calc(var(--h) / 2 * -1);
+        }
+        &.shadow{
+            -webkit-filter: drop-shadow(0px 0px 30px #FFF);
+            filter: drop-shadow(0px 0px 30px #FFF);
+        }
+    }
+    &-svg{
+        &-header-bg{
+            position: absolute;
+            top: -70px;
+            width: 50%;
+            z-index: -1;
+        }
+        &-pattern{
+            position: absolute;
+            svg{
+                width: 100%;
+            }
+            &.header{
+                width: 50%;
+                right: 15%;
+                z-index: -1;
+                margin-top: -100px;
+            }
+            &.description{
+                width: 40%;
+                left: 6%;
+                top: -420px;
+                z-index: -1;
+            }
+        }
+    }
+}

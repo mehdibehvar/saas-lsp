@@ -35,7 +35,7 @@ class WebResponse
     public static function redirect(
         string $toRoute,
         array $with = [],
-        int $statusCode = Response::HTTP_OK
+        int $statusCode = Response::HTTP_FOUND
     ): RedirectResponse {
         if (is_valid_url($toRoute)) {
             return redirect()
