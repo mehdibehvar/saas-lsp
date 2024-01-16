@@ -44,7 +44,7 @@ class Employee extends BaseModel
         $managerPositions = [];
 
         foreach ($positions as $position) {
-            if (in_array($position->roles[0], $roles)) {
+            if (isset($position->roles[0]) && in_array($position->roles[0], $roles)) {
                 $managerPositions[] = $position->id;
             }
         }
