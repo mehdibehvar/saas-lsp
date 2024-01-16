@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -12,22 +14,23 @@ use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\CMS\Events\PostCreated;
-use App\Modules\CMS\Events\PostDeleted;
-use App\Modules\CMS\Events\PostPublished;
-use App\Modules\CMS\Events\PostUpdated;
-use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
 use App\Modules\CMS\DTOs\UpdatePostDTO;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
-use Illuminate\Http\Request;
 use App\Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Events\Posts\PostCreated;
+use App\Modules\CMS\Events\Posts\PostDeleted;
+use App\Modules\CMS\Events\Posts\PostPublished;
+use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Validators\CreatePostValidator;
-use App\Modules\CMS\Validators\UpdatePostValidator;
 use App\Modules\CMS\Validators\PartialUpdatePostValidator;
+use App\Modules\CMS\Validators\UpdatePostValidator;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -37,7 +40,7 @@ class PostController extends Controller
 
     public function list(Request $request)
     {
-        $posts = (new PostFilter)
+        $posts = (new PostFilter())
             ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
@@ -46,31 +49,34 @@ class PostController extends Controller
             ->with([
                 'comments:id,entity_id,entity_type',
                 'terms:id,name_fa',
-                'user:id,display_name'
+                'user:id,display_name',
             ])
             ->latest()
             ->paginate();
 
-
         $postsCount = Post::groupBy('status')->select('status', DB::raw('count(*) as total'));
-        if (empty($request->get('type')) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom($request->get('type'))))
+        if (empty($request->get('type')) || \App\Modules\CMS\Enums\PostType::tryFrom($request->get('type')) === null) {
             $postsCount->where('type', '!=', PostType::Page->value);
-        else
+        } else {
             $postsCount->where('type', $request->get('type'));
+        }
 
-        if (!empty($request->get('category')))
+        if (! empty($request->get('category'))) {
             $postsCount->whereHas('terms', function ($query) {
                 $query->where('term_id', \request()->get('category'));
             });
+        }
 
-        if (!empty($searchKey = $request->get('s')))
+        $searchKey = $request->get('s');
+        if (! empty($searchKey)) {
             $postsCount->where(function ($query) use ($searchKey) {
-                $query->where('title', 'LIKE', "%$searchKey%")
-                    ->orWhere('slug', 'LIKE', "%$searchKey%")
-                    ->orWhere('note', 'LIKE', "%$searchKey%")
-                    ->orWhere('content', 'LIKE', "%$searchKey%")
-                    ->orWhere('meta', 'LIKE', "%$searchKey%");
+                $query->where('title', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('note', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('content', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('meta', 'LIKE', "%{$searchKey}%");
             });
+        }
 
         $postsCount = $postsCount->toBase()->get();
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
@@ -85,22 +91,23 @@ class PostController extends Controller
 
     public function contentCalendar(Request $request)
     {
-        $posts = (new PostFilter)
+        $posts = (new PostFilter())
             ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
             ->search($request->get('s'))
             ->byMultipleStatus([
                 PostStatus::Draft->value,
                 PostStatus::Pending->value,
-                PostStatus::Verified->value
+                PostStatus::Verified->value,
             ])
             ->between('deadline', $request->get('start'), $request->get('end'))
             ->with([
                 'terms:id,name_fa',
-                'user:id,display_name,email,avatar_url'
+                'user:id,display_name,email,avatar_url',
             ])
             ->orderByDesc('deadline')
             ->latest()
             ->paginate();
+
         return WebResponse::view('modules.cms.content-calendar.list', compact('posts'));
     }
 
@@ -132,7 +139,7 @@ class PostController extends Controller
         event(new PostCreated($post, UserService::find($post->author_id), UserService::user()));
 
         return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('cms.post.edit', $post->id)
+            'backUrl' => route('cms.post.edit', $post->id),
         ]);
     }
 
@@ -146,7 +153,8 @@ class PostController extends Controller
         $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
         $postTerms = $post->terms->pluck('id')->toArray();
-        $relatedHooks = DB::table('cms_hooks')
+        //        $relatedHooks = DB::table('cms_hooks')
+        $relatedHooks = Hook::query()
             ->select('cms_hooks.*')
             ->where('cms_hooks.deleted_at', null)
             ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
@@ -155,12 +163,17 @@ class PostController extends Controller
             ->groupBy('cms_hooks.id')
             ->orderBy('created_at', 'DESC')
             ->get();
+
         return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas', 'relatedHooks'));
+    }
+
+    public function show(Post $post)
+    {
+        do_shortcode($post->content);
     }
 
     public function update(Request $request, Post $post)
     {
-
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
@@ -182,18 +195,22 @@ class PostController extends Controller
             $thumbnail['type'] = 'thumbnail';
             $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
             $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
-            $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
+            $returnHtml = [
+                'html' => "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>",
+            ];
             $post->attachments()->attach($attachmentThumbnail);
         }
 
         $published_at = $post->published_at;
-        if ($post->status->value != PostStatus::Published->value and $request->get('status') == PostStatus::Published->value) {
+        if ($post->status->value !== PostStatus::Published->value and $request->get('status') === PostStatus::Published->value) {
             $published_at = now();
             event(new PostPublished($post, UserService::user()));
         }
-        if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
+        if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value], true)) {
             $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
-            $returnHtml = ['html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>$text</div>"];
+            $returnHtml = [
+                'html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>{$text}</div>",
+            ];
         }
 
         $post->update(
@@ -201,7 +218,7 @@ class PostController extends Controller
                 $request->all(),
                 [
                     'thumbnail' => $thumbnailFullUrl ?? $post->thumbnail,
-                    'published_at' => $published_at
+                    'published_at' => $published_at,
                 ]
             )
         );
@@ -214,13 +231,16 @@ class PostController extends Controller
 
         event(new PostUpdated($post, UserService::user()));
 
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? ['html' => '']);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? [
+            'html' => '',
+        ]);
     }
 
     public function delete(Post $post)
     {
         $post->delete();
         event(new PostDeleted($post, UserService::user()));
+
         return JsonResponse::json('پست با موفقیت  حذف شد!', Response::HTTP_ACCEPTED);
     }
 
@@ -230,7 +250,7 @@ class PostController extends Controller
             $this->terms[] = [
                 'term_id' => $term,
                 'term_type' => $type->value,
-                'is_main' => $mainTerm == $term
+                'is_main' => $mainTerm === $term,
             ];
         }
     }
@@ -238,25 +258,29 @@ class PostController extends Controller
     public function featuredPost(Request $request, Post $post)
     {
         $meta['is_featured'] = filter_var($request->get('is_featured') ?? false, FILTER_VALIDATE_BOOLEAN);
-        $post->update(['meta' => $meta]);
+        $post->update([
+            'meta' => $meta,
+        ]);
+
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
-
 
     public function uploadMedia(Post $post, Request $request)
     {
         $media = json_decode($request->get('media'), true);
         $types = [AttachmentType::ATTACHMENT, AttachmentType::IMAGE];
         $infoTitle = 'نمایش در گالری';
-        if (in_array($media['extension'], ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg']))
+        if (in_array($media['extension'], ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg'], true)) {
             $media['type'] = 'audio';
-        if (in_array($media['extension'], ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv']))
+        }
+        if (in_array($media['extension'], ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv'], true)) {
             $media['type'] = 'video';
-        if (in_array($media['extension'], ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff']))
+        }
+        if (in_array($media['extension'], ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff'], true)) {
             $media['type'] = 'image';
+        }
 
-
-        if (in_array($media['type'], ['video', 'audio'])) {
+        if (in_array($media['type'], ['video', 'audio'], true)) {
             $types = [AttachmentType::VIDEO, AttachmentType::AUDIO];
             $infoTitle = 'نمایش در مقاله';
         }
@@ -270,7 +294,10 @@ class PostController extends Controller
         $post->attachments()->attach($attachmentMedia);
         $attachments = $post->attachments()->whereIn('type', $types)->latest()->get();
         $returnHtml = WebResponse::view('modules.cms.post.upload-media', compact('attachments', 'post', 'infoTitle'))->render();
-        return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
+
+        return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, [
+            'html' => $returnHtml ?? '',
+        ]);
     }
 
     public function updateMediaStatus(Attachment $attachment, Request $request)
@@ -281,8 +308,9 @@ class PostController extends Controller
             'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? $payload['is_gallery_item'], FILTER_VALIDATE_BOOLEAN),
         ];
         $attachment->update([
-            'payload' => json_encode(array_merge($payload, $mediaStatus))
+            'payload' => json_encode(array_merge($payload, $mediaStatus)),
         ]);
+
         return JsonResponse::json('با موفقیت بروز شد', Response::HTTP_ACCEPTED);
     }
 }

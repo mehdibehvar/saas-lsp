@@ -1,58 +1,125 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
-use App\Core\Term\Entities\Term;
+use App\Core\Persona\Entities\Persona;
+use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\Term\Entities\HasTerm;
+use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
 class Hook extends BaseModel
 {
-    use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
+    use DatesInFa;
+    use HasAttachment;
+    use HasFactory;
+    use HasTerm;
+    use SoftDeletes;
 
-    protected $fillable = [
-        'title_fa',
-        'title_en',
-        'slug',
-        'description',
-        'file',
-        'banner',
-        'status',
-        'persona_ids'
-    ];
+    protected $guarded = [];
+
     protected $table = 'cms_hooks';
+
     protected $casts = [
         'status' => HookStatus::class,
+        'fields' => 'array',
+        'views'  => 'int',
     ];
-
-    protected static function newFactory()
-    {
-        return \App\Modules\CMS\Database\factories\HooksFactory::new();
-    }
-
-    public function terms(): MorphToMany
-    {
-        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
-    }
 
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
     }
 
-    public function getBannerDownloadLinkAttribute()
+    public function getBannerDownloadLinkAttribute(): string
     {
         return Storage::url($this->attributes['banner']);
     }
 
-    public function getFileDownloadLinkAttribute()
+    public function getFileDownloadLinkAttribute(): string
     {
         return Storage::url($this->attributes['file']);
+    }
+
+    public function getFileDownloadCountAttribute(): int
+    {
+        return (int)$this->downloads()->sum('count');
+    }
+
+    public function getDownloadLogsCountAttribute(): int
+    {
+        return $this->downloads()->count();
+    }
+
+    public function getFormShortCodeAttribute(): string
+    {
+        return sprintf('[hook type=form id=%s][/hook]', $this->id);
+    }
+
+    public function getButtonShortCodeAttribute(): string
+    {
+        return sprintf('[hook type=button id=%s][/hook]', $this->id);
+    }
+
+    public function addView(int $value): self
+    {
+        $this->views = $this->views + $value;
+
+        return $this;
+    }
+
+    public function shortLinks(): HasMany
+    {
+        return $this
+            ->hasMany(ShortLink::class, 'entity_id', 'id')
+            ->where('entity_type', 'cms_hooks');
+    }
+
+    public function landingShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'landing_short_url');
+    }
+
+    public function downloadShortUrl(): HasOne
+    {
+        return $this->hasOne(ShortLink::class, 'short_url', 'download_short_url');
+    }
+
+    public function downloads(): HasMany
+    {
+        return $this->hasMany(HookDownload::class, 'hook_id', 'id');
+    }
+
+    public function persona(): HasOne
+    {
+        return $this->hasOne(Persona::class, 'id', 'persona_ids');
+    }
+
+    protected static function newFactory()
+    {
+        return HooksFactory::new();
     }
 }

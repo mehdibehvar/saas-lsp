@@ -49,7 +49,7 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 $kernel = $app->make(Kernel::class);
 
 /* **********************************************
-*   overwrite real user IP and user agent 
+*   overwrite real user IP and user agent
 *   when request from LSP client SDK
 * ***********************************************/
 if(isset($_SERVER['HTTP_REAL_HTTP_CLIENT_IP'])) {
@@ -57,6 +57,11 @@ if(isset($_SERVER['HTTP_REAL_HTTP_CLIENT_IP'])) {
     $_SERVER['REMOTE_ADDR'] = $_SERVER['HTTP_REAL_HTTP_CLIENT_IP'];
     $_SERVER['HTTP_X_FORWARDED_FOR'] = $_SERVER['HTTP_REAL_HTTP_CLIENT_IP'];
     $_SERVER['HTTP_CLIENT_IP'] = $_SERVER['HTTP_REAL_HTTP_CLIENT_IP'];
+}
+
+
+if(isset($_SERVER['HTTP_REAL_HTTP_CLIENT_REFERRER'])) {
+    $_SERVER['HTTP_REFERER'] = $_SERVER['HTTP_REAL_HTTP_CLIENT_REFERRER'];
 }
 
 if(isset($_SERVER['HTTP_REAL_HTTP_CLIENT_AGENT'])) {

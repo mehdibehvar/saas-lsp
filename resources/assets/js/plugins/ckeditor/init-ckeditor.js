@@ -166,6 +166,22 @@ export const miniPlugins = [
     Underline,
     WordCount,
 ];
+// text ckeditor
+export const textPlugins = [
+    Alignment,
+    Bold,
+    CodeBlock,
+    Essentials,
+    Heading,
+    HorizontalLine,
+    Italic,
+    Link,
+    List,
+    ListProperties,
+    Paragraph,
+    Underline,
+    WordCount,
+];
 
 let miniOptions = {
     contentsLangDirection: 'rtl',
@@ -176,6 +192,30 @@ let miniOptions = {
             types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
         }
     },
+    alignment: {
+        options: [
+            {name: 'left', className: 'ltr'},
+            {name: 'right', className: 'rtl'},
+            {name: 'center', className: 'text-center'},
+            {name: 'justify', className: 'text-justify'},
+        ]
+    },
+    heading: {
+        options: [
+            { model: 'paragraph', title: 'Paragraph' },
+            { model: 'heading1', view: 'h1', title: 'Heading 1' },
+            { model: 'heading2', view: 'h2', title: 'Heading 2' },
+            { model: 'heading3', view: 'h3', title: 'Heading 3' },
+            { model: 'heading4', view: 'h4', title: 'Heading 4' },
+            { model: 'heading5', view: 'h5', title: 'Heading 5' },
+            { model: 'heading6', view: 'h6', title: 'Heading 6' },
+        ]
+    },
+};
+
+let textOptions = {
+    contentsLangDirection: 'rtl',
+    language: 'fa',
     alignment: {
         options: [
             {name: 'left', className: 'ltr'},
@@ -227,4 +267,30 @@ export const miniEditorConfig = {
     plugins: miniPlugins,
     toolbar: miniToolbar,
     ...miniOptions,
+}
+
+
+export const textToolbar = {
+    items: [
+        'heading',
+        '|',
+        'bold',
+        'alignment',
+        'bulletedList',
+        'numberedList',
+        '|',
+        'link',
+        '|',
+        'undo',
+        'redo'
+    ]
+};
+export const textEditorConfig = {
+    plugins: textPlugins,
+    toolbar: textToolbar,
+    ...textOptions,
+    wordCount: {
+        container: document.getElementById( 'text-editor-word-count' ),
+        displayWords: false,
+    }
 }

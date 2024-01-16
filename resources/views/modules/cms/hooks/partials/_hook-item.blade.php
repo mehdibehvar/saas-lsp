@@ -1,20 +1,32 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <div class="list-col lg">
+            <div class="list-col md">
                 <span class="title">{{ $hook->title_fa }}</span>
-                <small class="subtitle">{{ $hook->title_en }}</small>
+                <span class="subtitle">{{ $hook->subtitle }}</span>
+            </div>
+
+            <div class="list-col lg">
+                <span class="subtitle">{{ $hook->stats['views'] }} بازدید <span class="op-30">|</span> {{ $hook->stats['file_downloads_sum'] }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ $hook->stats['conversion_rate'] }}٪</span>
+                <span class="subtitle">{{ $hook->stats['new_users_count'] }} کاربر جذب شده <span class="op-30">|</span> {{ $hook->stats['today_downloads_count'] }} دانلود امروز</span>
             </div>
         </div>
-        <div class="list-col align-items-end">
-            <span class="title">وضعیت</span>
-            <small class="subtitle">{{ $hook->status->toPersian() }}</small>
+        <div class="list-col sm align-items-end">
+            {!! $hook->stats['leads_chart'] !!}
         </div>
-        <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
-        <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
+        <div class="list-col sm align-items-end">
+            <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
+        </div>
+        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
+           target="_blank"></a>
+        <a href="{{ $hook->short_links['landing']['short-url'] ?? $hook->short_links['landing']['url'] }}"
+           class="sm copy-toast row-icon btn-circle si-laptop {{ !$hook->short_links['landing']['short-url'] ? 'text-danger' : '' }}"
+           data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لندینگ' : 'لینک مستقیم را به کاربر ندهید' }}"
+           target="_blank"
+        ></a>
+        <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
+              data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
-        </a>
+
     </div>
 </div>

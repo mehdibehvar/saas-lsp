@@ -1,0 +1,17 @@
+.#{$subClass}body{
+    padding-top: 65px;
+}
+.#{$subClass}section-header{
+    .#{$subClass}t-h1{
+        margin: 16px 0 80px;
+    }
+}
+.#{$subClass}section-form{
+    .#{$subClass}shape-svg-arrow{
+        display: none;
+    }
+}
+.#{$subClass}section-footer{
+    padding: 150px 0 70px;
+    margin-top: -50px;
+}

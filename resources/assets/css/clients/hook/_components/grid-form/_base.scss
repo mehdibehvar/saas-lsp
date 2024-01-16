@@ -1,0 +1,21 @@
+.#{$subClass}form-grid-items{
+    gap: 1rem;
+    display: -webkit-flex;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    &.#{$subClass}1,&.#{$subClass}2{
+        input{
+            width: calc(33.33% - .5rem);
+        }
+        button{
+            width: fit-content;
+        }
+    }
+    &.#{$subClass}3{
+        > * {
+            width: calc(50% - .5rem)
+        }
+    }
+}

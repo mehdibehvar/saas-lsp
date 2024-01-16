@@ -45,6 +45,7 @@ class GloballyRouteAccessor extends BaseVerifier
         'auth.reset-password.verify',
         'auth.reset-password.form',
         'auth.reset-password',
+        'cms.hook.download',
     ];
 
     public function __construct()
