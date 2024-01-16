@@ -248,11 +248,6 @@ export const Utils = {
                         wizard.find('[data-jsc=countdown]').text(parseInt(wizard.find('[data-jsc=countdown]').data('start')));
                         break;
                 }
-                if ($.isFunction('select2')) {
-                    $('select.select2').select2({
-                        placeholder: 'انتخاب کنید'
-                    });
-                }
             },
             error: function (response) {
                 target.css('opacity', 1);

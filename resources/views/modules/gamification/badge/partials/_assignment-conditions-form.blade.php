@@ -37,7 +37,10 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>در دسترس چه کاربرانی باشد؟</label>
-                        <select name="assignment_conditions[positions][]" multiple multiple class="assignment_conditions">
+                        <select name="assignment_conditions[positions][]"
+                          multiple 
+                           class="select2-standard"
+                          data-ajax-url="{{ route('hr.position.getForSelect') }}">
                             @isset($badge)
                                 @foreach($badge->getAssignmentConditionsPositions() as $position)
                                     <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
@@ -46,7 +49,6 @@
                         </select>
                     </div>
                 </div>
-{{--                <x-section-role-selector :selectedRoles="$badge->assignment_conditions ?? []" :inputName="'assignment_conditions'"></x-section-role-selector>--}}
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2">
                     <button type="submit" class="btn-primary w-100">ذخیره
                         <i class="si-arrow-left-r"></i>
@@ -67,31 +69,6 @@
            } else {
                _this.parent().next('.equivalent_unit').attr('disabled', true)
            }
-        });
-
-        $(document).ready(function () {
-            $('.assignment_conditions').select2({
-                ajax: {
-                    url: '{{ route('hr.position.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.name_en,
-                                text: item.name_fa,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
         });
     </script>
 @endsection

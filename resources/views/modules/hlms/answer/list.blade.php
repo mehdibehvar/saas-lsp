@@ -15,10 +15,9 @@
 
                         <div class="col-4">
                             <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
-                                <select name="course" id="course" class="select2 w-100"
-                                        data-placeholder="فیلتر دوره ها">
+                                <select name="course" id="course" class="select2 w-100" data-placeholder="فیلتر دوره ها">
                                     <option value=""></option>
-                                    @foreach($courses as $id => $name)
+                                    @foreach ($courses as $id => $name)
                                         <option value="{{ $id }}"
                                             {{ request('course') == $id ? 'selected' : '' }}>{{ $name }}</option>
                                     @endforeach
@@ -28,24 +27,28 @@
 
                         <div class="col-4">
                             <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
-                                <select name="subscriber" data-placeholder="فیلتر دانش‌پذیران"></select>
+                                <select class="select2-standard" data-template="users"
+                                    data-ajax-url="{{ route('hlms.subscription.getForSelect') }}"
+                                    data-placeholder="فیلتر دانش‌ پذیران"></select>
                             </form>
                         </div>
 
                         <div class="col-4">
                             <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
-                                <select name="question" data-placeholder="فیلتر سوالات"></select>
+                                <select name="question" class="select2-standard"
+                                    data-ajax-url="{{ route('core.quiz.question.getForSelect', ['et' => ' hlms_sections']) }}"
+                                    data-placeholder="فیلتر سوالات">
+                                </select>
                             </form>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-sm-4 col-4 me-auto d-flex">
                     <div class="me-auto" id="question-type-filter">
-                        @foreach(\App\Core\Quiz\Enums\QuestionType::cases() as $case)
+                        @foreach (\App\Core\Quiz\Enums\QuestionType::cases() as $case)
                             <label class="me-2 fs-14" data-baseurl="{{ route('hlms.answersheet.list') }}">
-                                <input type="checkbox" name="type"
-                                       {{ in_array($case->value, $types) ? 'checked' : '' }}
-                                       value="{{ $case->value }}">
+                                <input type="checkbox" name="type" {{ in_array($case->value, $types) ? 'checked' : '' }}
+                                    value="{{ $case->value }}">
                                 <span>{{ $case->toPersian() }}</span>
                             </label>
                         @endforeach
@@ -53,7 +56,7 @@
                 </div>
             </div>
             <div class="content">
-                @foreach($answers as $answer)
+                @foreach ($answers as $answer)
                     @relativeInclude('partials._answer-item')
                 @endforeach
                 <div class="row row-fix-m">
@@ -72,7 +75,7 @@
 
 @section('footer')
     <script type="module">
-        $(document).on('change', '#question-type-filter input', function (e) {
+        $(document).on('change', '#question-type-filter input', function(e) {
             e.preventDefault();
 
             let _this = $(this).parent().parent(),
@@ -81,76 +84,28 @@
                 baseUrl = currentUrl.split('?')[0],
                 values = [];
 
-            inputs.each(function (key, input) {
+            inputs.each(function(key, input) {
                 let _input = $(input);
                 if (_input.is(':checked')) {
                     values.push(_input.val())
                 }
             });
 
-            location.replace(baseUrl + '?' + $.param({type: values.join('-')}));
+            location.replace(baseUrl + '?' + $.param({
+                type: values.join('-')
+            }));
         });
 
-        $(document).on('change', 'textarea.result', function () {
+        $(document).on('change', 'textarea.result', function() {
             let _this = $(this)
 
             _this.parent().find('[data-jsc=copy]').attr('data-value', _this.val())
         });
 
-        $(document).on('keyup', 'textarea.result', function () {
+        $(document).on('keyup', 'textarea.result', function() {
             let _this = $(this)
 
             _this.parent().find('[data-jsc=copy]').attr('data-value', _this.val())
-        });
-
-        $(document).ready(function () {
-            $('select[name=subscriber]').select2({
-                ajax: {
-                    url: '{{ route('hlms.subscription.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.display_name + ' - ' + item.email,
-                            };
-                        });
-
-                        return {results: results};
-                    }
-                }
-            });
-
-            $('select[name=question]').select2({
-                ajax: {
-                    url: '{{ route('core.quiz.question.getForSelect', ['et' => ' hlms_sections']) }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            let div = document.createElement("div");
-                            div.innerHTML = item.question;
-                            let text = div.textContent || div.innerText || item.question;
-
-                            return {
-                                id: item.id,
-                                text: text,
-                            };
-                        });
-
-                        return {results: results};
-                    }
-                }
-            });
         });
 
         function addAnswerToData(data) {
@@ -171,6 +126,5 @@
             _this.parent().find('textarea.result').html(responseData.html)
             _this.parent().find('textarea.result').trigger('change')
         }
-
     </script>
 @endsection

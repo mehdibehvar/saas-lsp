@@ -45,12 +45,18 @@ templates['users'] = {
     },
     template: function (data) {
         let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
-
-        return '<span class="select2-custom-option">' + avatar + data.displayName + '</span>' +
-            '<span class="pt-2 d-block t-subtitle ltr select2-custom-option">' +
-            '<i class="si-email-r icon-fix"></i> ' + data.email + '</span>' +
-            '<span class="t-subtitle d-block ltr select2-custom-option">' +
-            '<i class="si-smartphone-r icon-fix"></i> ' + data.mobile + '</span>';
+        const mobile=data.mobile ? data.mobile : "ندارد";
+        const email=data.email ? data.email : "ندارد";
+        return `<div class="select2-template users-template">
+           <div class="header">
+               <span class="select2-custom-option"> ${avatar} ${data.displayName} </span>
+               <span class="text"> <i class="si-smartphone-r icon"></i>${mobile}</span>
+           </div>
+            <div class="email-section">
+              <i class="si-email-r icon"></i>
+              <span class="text">${email}</span>
+            </div> 
+        </div>`;
     },
     getResults: function (data) {
         return {
