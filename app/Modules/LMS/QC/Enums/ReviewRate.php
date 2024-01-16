@@ -2,39 +2,48 @@
 
 namespace App\Modules\LMS\QC\Enums;
 
+use Illuminate\Support\Facades\Vite;
+
 enum ReviewRate: int
 {
-    case DeeplyObjector = 1;
-    case Objector = 2;
-    case DeeplyDissatisfied = 3;
-    case Dissatisfied = 4;
-    case Neutral = 5;
-    case AlmostSatisfied = 6;
-    case Satisfied = 7;
-    case Promoter = 8;
+    case VeryBad = 1;
+    case Bad = 2;
+    case Goodish = 3;
+    case Good = 4;
+    case Excellent = 5;
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::DeeplyObjector => 'ناجور شاکی',
-            self::Objector => 'شاکی',
-            self::DeeplyDissatisfied => 'خیلی ناراضی',
-            self::Dissatisfied => 'ناراضی',
-            self::Neutral => 'خنثی',
-            self::AlmostSatisfied => 'نیمه راضی',
-            self::Satisfied => 'راضی',
-            self::Promoter => 'پروموتر',
+            self::VeryBad => 'خیلی بد',
+            self::Bad => 'بد',
+            self::Goodish => 'نسبتا خوب',
+            self::Good => 'خوب',
+            self::Excellent => 'عالی',
         };
     }
 
     public function toIcon(): string
     {
         return match ($this) {
-            self::DeeplyObjector, self::Objector => 'si-emotion-neutral text-danger-70',
-            self::DeeplyDissatisfied, self::Dissatisfied => 'si-emotion-sad text-warning-70',
-            self::Neutral => 'si-emotion-neutral text-secondary-70',
-            self::Satisfied, self::AlmostSatisfied => 'si-emotion-smile text-primary-70',
-            self::Promoter => 'si-emotion-happy text-success-70',
+            self::VeryBad => 'si-emotion-neutral text-danger-70',
+            self::Bad => 'si-emotion-sad text-warning-70',
+            self::Goodish => 'si-emotion-neutral text-secondary-70',
+            self::Good => 'si-emotion-smile text-primary-70',
+            self::Excellent => 'si-emotion-happy text-success-70',
         };
+    }
+
+    public function toEmoji(): string
+    {
+        $emoji = match ($this) {
+            self::VeryBad => 'angry',
+            self::Bad => 'bad',
+            self::Goodish => 'meh',
+            self::Good => 'smile',
+            self::Excellent => 'hearts',
+        };
+
+        return Vite::asset("resources/assets/img/face/{$emoji}.svg");
     }
 }

@@ -18,7 +18,8 @@ Route::prefix('lms/note')->group(function () {
 
 Route::prefix('lms/qc')->group(function () {
     Route::get('list', function () {
-        return view('modules.lms.qc.list');
+        abort(404);
+//        return view('modules.lms.qc.list');
     })->name('lms-qc-list');
 });
 
