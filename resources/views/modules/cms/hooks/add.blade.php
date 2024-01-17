@@ -49,11 +49,11 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 pb-2">
-                                <i class="si-alert-circle-r"></i>
-                                <span class="demo-update__chart__characters"></span>
+                            <label class="d-flex text-secondary-60 mb-4 pb-2 ckeditor-word-count-label" data-max-characters="200" data-target="#text-editor">
+                                <i class="icon si-alert-circle-r"></i>
+                                <span class="title"></span>
                             </label>
-                            <textarea class="text-editor" name="short_description"
+                            <textarea class="text-editor" name="short_description" data-id="text-editor"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">

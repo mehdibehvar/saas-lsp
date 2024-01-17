@@ -46,12 +46,12 @@ export const initCkeditorText = () => {
             .create(elm, textEditorConfig)
             .then(editor => {
                 editor.editing.view.change(writer => {
-                    writer.setStyle('min-height', '150px', editor.editing.view.document.getRoot());
+                    let editorToot = editor.editing.view.document.getRoot()
+                    writer.setStyle('min-height', '150px',editorToot );
+                    writer.setAttribute('id', $(elm).data('id'),editorToot );
+                    writer.addClass( $(elm).data('class'),editorToot );
                 });
                 window.editor = editor;
-                const wordCountPlugin = editor.plugins.get( 'WordCount' );
-                const wordCountWrapper = document.getElementById( 'text-editor-word-count' );
-                wordCountWrapper.appendChild( wordCountPlugin.wordCountContainer );
             })
             .catch(error => {
                 console.error(error.stack);

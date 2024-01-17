@@ -238,16 +238,30 @@ let textOptions = {
     },
     wordCount: {
         onUpdate: stats => {
-            const maxCharacters = 150;
+            const charactersParent = document.querySelector( '.ckeditor-word-count-label' );
+            const maxCharacters = $(charactersParent).data('max-characters');
+            const charactersTitle = $(charactersParent).find('.title');
+            const charactersIcon = $(charactersParent).find('.icon');
+            const editorTarget = $(charactersParent).data('target');
+            const ckEditor = $(editorTarget).closest('.ck-editor');
+            const ckToolbar = $(ckEditor).find('.ck-toolbar');
+
             const isLimitExceeded = stats.characters > maxCharacters;
-            const charactersBox = document.querySelector( '.demo-update__chart__characters' );
-            charactersBox.textContent = `شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
-
-
-            if ( isLimitExceeded ) {
-                charactersBox.textContent = `شما بیش از۲۰۰ کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
+            if ( stats.characters === 0  ) {
+                $(charactersTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+            }
+            else if ( isLimitExceeded ) {
+                $(charactersTitle).html(`شما بیش از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(charactersTitle).addClass('text-danger')
+                $(charactersIcon).addClass('text-danger')
+                $(ckEditor).css('--ck-focus-ring','solid 1px var(--danger)').css('--ck-color-base-border','var(--danger)')
+                $(ckToolbar).css('background','var(--danger-3)').css('--ck-color-toolbar-border','var(--danger)')
             }else{
-                charactersBox.textContent = `شما ${ toFaNumber(stats.characters) } از ۲۰۰ کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`;
+                $(charactersTitle).html(`شما ${ toFaNumber(stats.characters) } از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(charactersTitle).removeClass('text-danger')
+                $(charactersIcon).removeClass('text-danger')
+                $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
+                $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
             }
         }
     }
