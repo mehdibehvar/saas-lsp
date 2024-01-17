@@ -31,6 +31,7 @@ import '@ckeditor/ckeditor5-build-classic/build/translations/fa'
 
 import "./content-styles.css";
 import {toFaNumber} from "../../app/number-formatters";
+import ckeditor from "../../../../views/ckeditor.vue";
 
 export const editor = ClassicEditor;
 export const plugins = [
@@ -63,6 +64,40 @@ export const plugins = [
     VideoUploader,
     VideoUploaderProgress,
 ];
+
+let wordCount = {
+    onUpdate: stats => {
+        $('.ckeditor-word-count.ck-focused').each(function (){
+            const ckContent = $(this);
+            const ckEditor = $(ckContent).closest('.ck-editor');
+            const ckToolbar =  $(ckEditor).find('.ck-toolbar');
+            const labelParent = $(ckContent).data( 'label' );
+            const maxCharacters = $(ckContent).data('max-characters');
+            const labelTitle = $(labelParent).find('.title');
+            const labelIcon = $(labelParent).find('.icon');
+            const isLimitExceeded = stats.characters > maxCharacters;
+
+            $(labelTitle).removeClass('text-danger')
+            $(labelIcon).removeClass('text-danger')
+            $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
+            $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
+
+            if ( stats.characters === 0 ) {
+                $(labelTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+            }
+            else if ( isLimitExceeded ) {
+                $(labelTitle).html(`شما ${ toFaNumber(stats.characters - maxCharacters) } کاراکتر بیشتر از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(labelTitle).addClass('text-danger')
+                $(labelIcon).addClass('text-danger')
+                $(ckEditor).css('--ck-focus-ring','solid 1px var(--danger)').css('--ck-color-base-border','var(--danger)')
+                $(ckToolbar).css('background','var(--danger-3)').css('--ck-color-toolbar-border','var(--danger)')
+            }
+            else{
+                $(labelTitle).html(`شما ${ toFaNumber(stats.characters) } از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+            }
+        })
+    }
+}
 
 let options = {
     contentsLangDirection: 'rtl',
@@ -97,6 +132,7 @@ let options = {
             {model: 'heading6', view: 'h6', title: 'Heading 6'},
         ]
     },
+    wordCount
 };
 
 if (document.getElementById('initCkeditor_script')) {
@@ -212,6 +248,7 @@ let miniOptions = {
             { model: 'heading6', view: 'h6', title: 'Heading 6' },
         ]
     },
+    wordCount
 };
 
 let textOptions = {
@@ -236,37 +273,7 @@ let textOptions = {
             { model: 'heading6', view: 'h6', title: 'Heading 6' },
         ]
     },
-    wordCount: {
-        onUpdate: stats => {
-            const charactersParent = document.querySelector( '.ckeditor-word-count-label' );
-            const maxCharacters = $(charactersParent).data('max-characters');
-            const charactersTitle = $(charactersParent).find('.title');
-            const charactersIcon = $(charactersParent).find('.icon');
-            const editorTarget = $(charactersParent).data('target');
-            const ckEditor = $(editorTarget).closest('.ck-editor');
-            const ckToolbar = $(ckEditor).find('.ck-toolbar');
-            const isLimitExceeded = stats.characters > maxCharacters;
-
-            $(charactersTitle).removeClass('text-danger')
-            $(charactersIcon).removeClass('text-danger')
-            $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
-            $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
-
-            if ( stats.characters === 0  ) {
-                $(charactersTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
-            }
-            else if ( isLimitExceeded ) {
-                $(charactersTitle).html(`شما بیش از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
-                $(charactersTitle).addClass('text-danger')
-                $(charactersIcon).addClass('text-danger')
-                $(ckEditor).css('--ck-focus-ring','solid 1px var(--danger)').css('--ck-color-base-border','var(--danger)')
-                $(ckToolbar).css('background','var(--danger-3)').css('--ck-color-toolbar-border','var(--danger)')
-            }
-            else{
-                $(charactersTitle).html(`شما ${ toFaNumber(stats.characters) } از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
-            }
-        }
-    }
+    wordCount
 };
 
 if (document.getElementById('initCkeditor_script')) {

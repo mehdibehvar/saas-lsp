@@ -10,7 +10,12 @@ export const initCkeditor = () => {
             .create(elm, editorConfig)
             .then(editor => {
                 editor.editing.view.change(writer => {
-                    writer.setStyle('min-height', '350px', editor.editing.view.document.getRoot());
+                    let editorRoot = editor.editing.view.document.getRoot()
+                    writer.setStyle('min-height', '350px', editorRoot);
+                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
+                    writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
+                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })
@@ -30,7 +35,12 @@ export const initCkeditorMini = () => {
             .create(elm, miniEditorConfig)
             .then(editor => {
                 editor.editing.view.change(writer => {
-                    writer.setStyle('min-height', '150px', editor.editing.view.document.getRoot());
+                    let editorRoot = editor.editing.view.document.getRoot()
+                    writer.setStyle('min-height', '150px', editorRoot);
+                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
+                    writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
+                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })
@@ -49,6 +59,8 @@ export const initCkeditorText = () => {
                     let editorRoot = editor.editing.view.document.getRoot()
                     writer.setStyle('min-height', '150px',editorRoot );
                     writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
+                    writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
                     writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
