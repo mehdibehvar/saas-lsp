@@ -43,7 +43,6 @@ export const initCkeditorMini = () => {
                     writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
-                console.log(editor)
             })
             .catch(error => {
                 console.error(error.stack);
