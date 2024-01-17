@@ -68,6 +68,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property string $code
  * @property string $real_name
  * @property string $display_name
+ * @property-read  string $full_name
  * @property array $roles
  * @property boolean $is_blocked
  * @property FunnelMeta $funnel_meta
