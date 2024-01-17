@@ -161,24 +161,25 @@ class ProductItem extends BaseModel
             ->first();
     }
 
-    public function firstItemOfChapter(): self
+    public function firstItemOfChapter(): ?self
     {
-        if ($this->type == ProductItemType::Chapter) {
-            $firstItemOfChapter = self::query()
+        if ($this->type != ProductItemType::Chapter) {
+            return self::query()
                 ->where('product_id', $this->product_id)
-                ->where('parent_id', $this->id)
+                ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                 ->orderBy('order')
                 ->whereNotNull('published_at')
                 ->first();
+        }
 
-            if (is_null($firstItemOfChapter)) {
-                return self::query()
-                    ->where('product_id', $this->product_id)
-                    ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-                    ->orderBy('order')
-                    ->whereNotNull('published_at')
-                    ->first();
-            }
+        $firstItemOfChapter = self::query()
+            ->where('product_id', $this->product_id)
+            ->where('parent_id', $this->id)
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
+
+        if (null !== $firstItemOfChapter) {
             return $firstItemOfChapter;
         }
 
@@ -211,19 +212,21 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
-        if (($this->type == ProductItemType::Chapter) and ($this->publishedChildren()->count() <= 0)) {
+        if ($this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
-        if ($this->isPublished()) {
-            $this->published_at = null;
-            if ($this->type == ProductItemType::Chapter) {
-                $this->items()->update(['published_at' => null]);
-            }
-
-        } else {
+        if (!$this->isPublished()) {
             $this->published_at = Carbon::now();
+            $this->save();
+            return;
         }
+
+        $this->published_at = null;
+        if ($this->type == ProductItemType::Chapter) {
+            $this->items()->update(['published_at' => null]);
+        }
+
         $this->save();
     }
 
@@ -243,12 +246,12 @@ class ProductItem extends BaseModel
 
     public function isChapter()
     {
-        return in_array($this->type, [ProductItemType::Chapter]);
+        return $this->type == ProductItemType::Chapter;
     }
 
     public function isHeading()
     {
-        return in_array($this->type, [ProductItemType::Heading]);
+        return $this->type == ProductItemType::Heading;
     }
 
     public function remove()
@@ -300,12 +303,18 @@ class ProductItem extends BaseModel
 
     public function userCompletedChapterItems(int $enrollmentId): int
     {
-        if (!in_array($this->type, [ProductItemType::Chapter])) {
+        if ($this->type != ProductItemType::Chapter) {
             return 0;
         }
+
         return EnrollmentLog::query()
-            ->join('lms_product_items', fn ($join) => $join
-                ->on('lms_product_items.id', '=', 'lms_enrollment_logs.product_item_id')
+            ->join(
+                'lms_product_items',
+                fn ($join) => $join->on(
+                    'lms_product_items.id',
+                    '=',
+                    'lms_enrollment_logs.product_item_id'
+                )
                 ->where('lms_product_items.parent_id', $this->id)
                 ->whereNotNull('lms_product_items.published_at')
             )
@@ -316,7 +325,7 @@ class ProductItem extends BaseModel
 
     public function userChapterProgressPercent(int $enrollmentId): int
     {
-        if (!in_array($this->type, [ProductItemType::Chapter])) {
+        if ($this->type != ProductItemType::Chapter) {
             return 0;
         }
 
@@ -331,11 +340,13 @@ class ProductItem extends BaseModel
     /* Accessors */
     public function getUriAttribute(): string
     {
-        if ($this->type == ProductItemType::Quiz)
+        if ($this->type == ProductItemType::Quiz) {
             return "/app/quiz/{$this->id}/welcome";
+        }
 
-        if ($this->type == ProductItemType::Kata)
+        if ($this->type == ProductItemType::Kata) {
             return "/app/kata/{$this->id}/welcome";
+        }
 
         return "/app/product/{$this->product->slug}/item/$this->id";
     }
@@ -454,7 +465,9 @@ class ProductItem extends BaseModel
 
     public function publishedItems(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id')->whereNotNull('published_at')->orderBy('order');
+        return $this->hasMany(ProductItem::class, 'parent_id')
+            ->whereNotNull('published_at')
+            ->orderBy('order');
     }
 
     public function parent(): BelongsTo
@@ -464,7 +477,8 @@ class ProductItem extends BaseModel
 
     public function log(): HasOne
     {
-        return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')->where('user_id', UserService::userId());
+        return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
+            ->where('user_id', UserService::userId());
     }
 
     public function enrollmentLog(): HasOne
@@ -486,7 +500,11 @@ class ProductItem extends BaseModel
     {
         $quizProductItem = self::where('parent_id', $this->id)
             ->orWhere('id', $this->id)
-            ->where('type', ProductItemType::Quiz)->orderBy('order', 'asc')->pluck('id')->toArray();
+            ->where('type', ProductItemType::Quiz)
+            ->orderBy('order', 'asc')
+            ->pluck('id')
+            ->toArray();
+
         return QuizQuestion::whereIn('product_item_id', $quizProductItem);
     }
 
