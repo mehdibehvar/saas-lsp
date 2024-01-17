@@ -40,6 +40,7 @@ class UserEnrollmentController
     public function list(Request $request)
     {
         $enrollments = Enrollment::query()
+            ->has('entity')
             ->where('entity_type', 'lms_products')
             ->with(['entity'])
             ->where('user_id', $request->user()->id)
@@ -232,31 +233,43 @@ class UserEnrollmentController
 
     public function completeItem(Request $request, Product $product, $itemId)
     {
-        $productItem = ProductItem::find($itemId);
+        /** @var ProductItem $productItem */
+        $productItem = ProductItem::query()->find($itemId);
+        $user = UserService::user();
 
         $enrollmentLogDto = new EnrollmentLogDTO(
             $product,
             $productItem,
-            UserService::user(),
+            $user,
             $request->ip(),
             EnrollmentLogType::Completed,
         );
         $this->enrollmentLogService->log($enrollmentLogDto);
 
         if ($request->has('rate')) {
-            $currentItem = ProductItem::find($itemId);
-            $review = Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+            $currentItem = $productItem;
+            $review = Review::newForItem(
+                $currentItem,
+                $user->id,
+                (string)$request->get('comment'),
+                (int)$request->get('rate')
+            );
             $review->status = ReviewStatus::PublicReview;
             $review->save();
         }
 
-        $chapter = ProductItem::where('id', $productItem->parent_id)->first();
+        $chapter = ProductItem::query()
+            ->where('id', $productItem->parent_id)
+            ->first();
         $nextItem = $productItem->next();
-        if ($nextItem->parent_id != $chapter->id) {
+        if ($nextItem === null || $nextItem->parent_id != $chapter->id) {
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('نظر شما با موفقیت ثبت شد', ['backUrl' => route('course.item', [$product->slug, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success(
+            'نظر شما با موفقیت ثبت شد',
+            ['backUrl' => route('course.item', [$product->slug, $chapter->id, $nextItem->id])]
+        );
     }
 
     public function stats(Request $request)
