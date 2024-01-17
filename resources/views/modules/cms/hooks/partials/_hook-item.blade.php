@@ -12,7 +12,9 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            {!! $hook->stats['leads_chart'] !!}
+            <a href="{{ !is_null($hook->short_links['landing']['id']) ? route('core.shortlink.stats', $hook->short_links['landing']['id']) : "#" }}" target="_blank">
+                {!! $hook->stats['leads_chart'] !!}
+            </a>
         </div>
         <div class="list-col sm align-items-end">
             <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
