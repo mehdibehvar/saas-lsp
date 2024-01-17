@@ -38,7 +38,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>مدیر</label>
-                                    <select name="manger_id" class="select2">
+                                    <select name="manger_id" class="select2" data-placeholder="انتخاب کنید...">
                                         <option></option>
                                         @foreach($managers as $manager)
                                             <option value="{{ $manager->id }}">{{ $manager->full_name }}</option>

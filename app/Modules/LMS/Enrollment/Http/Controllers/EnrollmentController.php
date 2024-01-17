@@ -38,23 +38,22 @@ class EnrollmentController extends Controller
 {
     public function __construct(
         private UserProductService $userProductService
-    )
-    {
+    ) {
     }
 
     public function list(Request $request)
     {
         $enrollments = (new EnrollmentFilter())
             ->with([
-                'user.enrollments.entity',
-                'entity',
+                'user.enrollments.entity' => fn ($query) => $query->withTrashed(),
+                'entity' => fn ($query) => $query->withTrashed(),
             ])
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->where('entity_type', '=', 'lms_products')
             ->progressPercent((int)$request->get('min_progress'))
             ->orderByDesc('id')
-            ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+            ->paginate(config('pagination.default_per_page'));
 
         $products = Product::query()
             ->select(['id', 'title'])

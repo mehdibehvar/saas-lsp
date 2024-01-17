@@ -12,14 +12,14 @@ use Illuminate\Http\Request;
 
 class TeamController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
         $teams = Team::all();
 
         return WebResponse::view('modules.hr.team.list', compact('teams'));
     }
 
-    public function add(Request $request)
+    public function add()
     {
         $managers = Employee::managers();
 
@@ -45,8 +45,10 @@ class TeamController extends Controller
         return JsonResponse::successfullyCreated('تیم ایجاد شد');
     }
 
-    public function edit(Request $request)
+    public function edit()
     {
-        return WebResponse::view('modules.hr.team.form-add');
+        $managers = Employee::managers();
+
+        return WebResponse::view('modules.hr.team.form-add', compact('managers'));
     }
 }

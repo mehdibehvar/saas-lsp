@@ -110,6 +110,6 @@ class LanguageApiController
      */
     public function getMultiLangImages()
     {
-        return JsonResponseUtility::success('', config('language.images'));
+        return JsonResponseUtility::success('', config('language.images', []));
     }
 }

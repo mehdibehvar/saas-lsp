@@ -208,7 +208,8 @@ class ProductRichCollector extends RichCollector
     {
         $product = Product::find($data['product_id']);
         if (!$product) {
-            throw new InvalidArgumentException('Invalid product id');
+            $this->data['chapters'] = ['items' => []];
+            return;
         }
 
         $chapters = isset($data['without_headers']) && $data['without_headers']
@@ -280,10 +281,12 @@ class ProductRichCollector extends RichCollector
 
     public function faculty(Request $request, array $data)
     {
+        /** @var Product $product */
         $product = Product::query()->find($data['product_id']);
+        $mainTeacher = $product?->mainTeacher();
 
         $this->data['faculty'] = [
-            'main_teacher' => new UserResourceCollection($product?->mainTeacher()),
+            'main_teacher' => null !== $mainTeacher ? new UserResourceCollection($mainTeacher) : [],
             'others' => $product?->allFacultyMembersExceptsMainTeacher(),
         ];
     }
