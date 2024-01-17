@@ -109,7 +109,7 @@ class ProductItem extends BaseModel
         return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->first();
     }
 
-    public function next()
+    public function next(): ?self
     {
         $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
             [ProductItemType::Chapter, ProductItemType::Heading] :
