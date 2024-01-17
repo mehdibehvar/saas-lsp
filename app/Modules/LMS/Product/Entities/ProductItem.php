@@ -377,14 +377,23 @@ class ProductItem extends BaseModel
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
     }
 
-    public function getAttachmentDurationSumAttribute()
+    public function getAttachmentDurationSumAttribute(): int
     {
-        return (json_decode($this->payload ?? '', true) ?? [])['attachment_duration_sum'] ?? 0;
+        $payload = json_decode($this->payload ?? '', true);
+        if (empty($payload)) {
+            return 0;
+        }
+
+        return (int)($payload['attachment_duration_sum'] ?? 0);
     }
 
     public function getChapterUrlAttribute(): string
     {
-        return is_null($this->parent_id) ? route('course.chapter', [$this->product->slug, $this->id]) : route('course.chapter', [$this->product->slug, $this->parent_id]);
+        if (null === $this->parent_id) {
+            return route('course.chapter', [$this->product->slug, $this->id]);
+        }
+
+        return route('course.chapter', [$this->product->slug, $this->parent_id]);
     }
 
     public function getItemUrlAttribute(): string
