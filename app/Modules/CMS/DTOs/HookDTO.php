@@ -69,7 +69,7 @@ class HookDTO
         $hookDto->categories   = $request->get('categories', []);
         $hookDto->mainCategory = (int) $request->get('main_category');
 
-        $requiredLogin = $request->has('login_required');
+        $requiredLogin = !is_null($request->get('login_required'));
         $fullNameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
         $emailField    = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
         $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
