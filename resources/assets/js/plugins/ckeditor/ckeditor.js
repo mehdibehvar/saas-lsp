@@ -46,10 +46,10 @@ export const initCkeditorText = () => {
             .create(elm, textEditorConfig)
             .then(editor => {
                 editor.editing.view.change(writer => {
-                    let editorToot = editor.editing.view.document.getRoot()
-                    writer.setStyle('min-height', '150px',editorToot );
-                    writer.setAttribute('id', $(elm).data('id'),editorToot );
-                    writer.addClass( $(elm).data('class'),editorToot );
+                    let editorRoot = editor.editing.view.document.getRoot()
+                    writer.setStyle('min-height', '150px',editorRoot );
+                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })

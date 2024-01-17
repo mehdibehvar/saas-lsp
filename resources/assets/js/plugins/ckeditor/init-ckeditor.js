@@ -245,8 +245,13 @@ let textOptions = {
             const editorTarget = $(charactersParent).data('target');
             const ckEditor = $(editorTarget).closest('.ck-editor');
             const ckToolbar = $(ckEditor).find('.ck-toolbar');
-
             const isLimitExceeded = stats.characters > maxCharacters;
+
+            $(charactersTitle).removeClass('text-danger')
+            $(charactersIcon).removeClass('text-danger')
+            $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
+            $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
+
             if ( stats.characters === 0  ) {
                 $(charactersTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
             }
@@ -256,12 +261,9 @@ let textOptions = {
                 $(charactersIcon).addClass('text-danger')
                 $(ckEditor).css('--ck-focus-ring','solid 1px var(--danger)').css('--ck-color-base-border','var(--danger)')
                 $(ckToolbar).css('background','var(--danger-3)').css('--ck-color-toolbar-border','var(--danger)')
-            }else{
+            }
+            else{
                 $(charactersTitle).html(`شما ${ toFaNumber(stats.characters) } از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
-                $(charactersTitle).removeClass('text-danger')
-                $(charactersIcon).removeClass('text-danger')
-                $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
-                $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
             }
         }
     }
