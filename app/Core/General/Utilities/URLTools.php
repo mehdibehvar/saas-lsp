@@ -50,4 +50,11 @@ class URLTools
 
         return $currentHost != $hostURL;
     }
+
+    public static function isUrl(string $url): bool
+    {
+        $regex = '/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/';
+
+        return preg_match($regex, $url);
+    }
 }

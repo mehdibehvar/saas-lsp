@@ -25,6 +25,7 @@ use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
 use App\Modules\CMS\Repositories\HookRepository;
+use App\Modules\CMS\Services\HookCustomSignal;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Models\BaseModel;
@@ -55,9 +56,13 @@ class HookController extends BaseClientAPIController
     {
         /** @var Hook $hook **/
         $hook = $this->repository->find($id);
+        $hookCustomSignal = new HookCustomSignal($hook);
 
         match($request->get('type')){
-            'view' => $hook->addView($request->get('value'))->save(),
+            'view' => $hookCustomSignal->view(
+                (int)$request->get('value'),
+                $request->get('url'),
+            ),
         };
 
         return $this->response->success();
