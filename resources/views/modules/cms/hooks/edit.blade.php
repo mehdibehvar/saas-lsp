@@ -57,7 +57,7 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 pb-2 ckeditor-word-count-label" data-max-characters="200" data-target="#text-editor">
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label" data-max-characters="200" data-target="#text-editor">
                                 <i class="icon si-alert-circle-r"></i>
                                 <span class="title"></span>
                             </label>
