@@ -27,7 +27,7 @@ import {HorizontalLine} from "@ckeditor/ckeditor5-horizontal-line";
 import VideoUploader from "ckeditor5-video-uploader/src/videouploader";
 import VideoUploaderProgress from "ckeditor5-video-uploader/src/ui/progressbar/videouploaderprogress";
 import {CKEditorUploadAdapterPlugin} from "./uploader-adapter";
-import '@ckeditor/ckeditor5-build-classic/build/translations/fa'
+import './translations/fa'
 
 import "./content-styles.css";
 
