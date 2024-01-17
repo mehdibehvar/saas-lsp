@@ -251,7 +251,7 @@
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
                             <label>
-                                <input class="hide" type="radio" name="persona_id" {{ !$transformer['hook']->persona_id ? 'checked' : '' }}>
+                                <input class="hide" type="radio" name="persona_id" value="" {{ !$transformer['hook']->persona_id ? 'checked' : '' }}>
                                 <span class="fw-700">هیچکدام</span>
                             </label>
                             @foreach($transformer['personas'] as $persona)
