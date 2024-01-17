@@ -64,6 +64,8 @@ import './app/custom-nestable.js';
 
 import './app/utilities/video-drm-text';
 
+import './app/utilities/otp-paste-event.js'
+
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;

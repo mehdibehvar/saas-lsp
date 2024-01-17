@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Services;
 
 use App\Core\User\Entities\User;
@@ -11,13 +26,19 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class ProductItemNavigationService
 {
+    public function __construct(
+        private ?ProductItemLockService $productItemLockService = null
+    ) {
+    }
+
     public function firstChapterOfProduct(Product $product, ?User $user = null): ?ProductItem
     {
         $item = $product->items()
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderBy('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -28,7 +49,8 @@ class ProductItemNavigationService
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderByDesc('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -39,7 +61,8 @@ class ProductItemNavigationService
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderBy('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -50,7 +73,8 @@ class ProductItemNavigationService
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderByDesc('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -63,7 +87,8 @@ class ProductItemNavigationService
             ->where('type', ProductItemType::Chapter)
             ->where('order', '>', $chapter->order)
             ->orderBy('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -76,25 +101,27 @@ class ProductItemNavigationService
             ->where('type', ProductItemType::Chapter)
             ->where('order', '<', $chapter->order)
             ->orderByDesc('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
 
     public function nextCourse(ProductItem $course, ?User $user = null, bool $repeat = false): ?ProductItem
     {
-        if (! $course->parent) {
+        if (!$course->parent) {
             return null;
         }
 
         $nextCourse = $this->nextCourseOfChapter($course->parent, $course->order, $user);
 
-        if (! $nextCourse) {
-            if ($chapter = $this->nextChapter($course->parent)) {
+        if (!$nextCourse) {
+            $chapter = $this->nextChapter($course->parent);
+            if ($chapter) {
                 return $this->nextCourseOfChapter($chapter, $course->order, $user);
             }
             if ($repeat) {
-                $chapter = $this->firstChapterOfProduct($course->product);
+                $chapter    = $this->firstChapterOfProduct($course->product);
                 $nextCourse = $this->firstCourseOfChapter($chapter, $user);
             }
         }
@@ -104,18 +131,19 @@ class ProductItemNavigationService
 
     public function prevCourse(ProductItem $course, ?User $user = null, bool $repeat = false): ?ProductItem
     {
-        if (! $course->parent) {
+        if (!$course->parent) {
             return null;
         }
 
         $prevCourse = $this->prevCourseOfChapter($course->parent, $course->order, $user);
 
-        if (! $prevCourse) {
-            if ($chapter = $this->prevChapter($course->parent)) {
+        if (!$prevCourse) {
+            $chapter = $this->prevChapter($course->parent);
+            if ($chapter) {
                 return $this->prevCourseOfChapter($chapter, $course->order, $user);
             }
             if ($repeat) {
-                $chapter = $this->firstChapterOfProduct($course->product);
+                $chapter    = $this->firstChapterOfProduct($course->product);
                 $prevCourse = $this->firstCourseOfChapter($chapter, $user);
             }
         }
@@ -130,7 +158,8 @@ class ProductItemNavigationService
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '>', $orderId)
             ->orderBy('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -142,7 +171,8 @@ class ProductItemNavigationService
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $orderId)
             ->orderByDesc('order')
-            ->first();
+            ->first()
+        ;
 
         return $this->addIsLocked($item, $user);
     }
@@ -153,21 +183,25 @@ class ProductItemNavigationService
             ->select('lms_product_items.*')
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->join('lms_enrollment_logs', fn ($join) => $join
-                ->on('lms_enrollment_logs.product_item_id', '=', 'lms_product_items.id')
-                ->where('user_id', $user->id)
-                ->where('enrollment_id', $enrollment->id)
-                ->whereNotNull($type->resumeConditionField())
+            ->join(
+                'lms_enrollment_logs',
+                static fn ($join) => $join
+                    ->on('lms_enrollment_logs.product_item_id', '=', 'lms_product_items.id')
+                    ->where('user_id', $user->id)
+                    ->where('enrollment_id', $enrollment->id)
+                    ->whereNotNull($type->resumeConditionField())
             )
             ->orderByDesc($type->resumeOrderField())
-            ->first();
+            ->first()
+        ;
 
-        if (! $course) {
+        if (!$course) {
             $chapter = $this->firstChapterOfProduct($enrollment->entity);
+
             return $this->firstCourseOfChapter($chapter, $user);
         }
 
-        if ($type === EnrollmentLogType::Visited) {
+        if (EnrollmentLogType::Visited === $type) {
             return $course;
         }
 
@@ -176,13 +210,20 @@ class ProductItemNavigationService
 
     private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem
     {
-        if (! $item) {
+        if (!$item) {
             return null;
         }
 
+        if (!$this->productItemLockService && $user) {
+            $enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id);
+            if (null !== $enrollment) {
+                $this->productItemLockService = (new ProductItemLockService($enrollment));
+            }
+        }
+
         $item->locked = false;
-        if ($user && ($enrollment = Enrollment::findByUserAndProduct($user->id, $item->product_id))) {
-            $item->locked = (new ProductItemLockService($enrollment))->isLock($item);
+        if ($this->productItemLockService) {
+            $item->locked = $this->productItemLockService->isLock($item);
         }
 
         return $item;

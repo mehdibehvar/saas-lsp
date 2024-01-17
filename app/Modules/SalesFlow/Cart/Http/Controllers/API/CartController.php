@@ -62,6 +62,8 @@ class CartController extends Controller
 
         $cart = CartInitiator::init($user, $request->ip());
         $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
+        event(new AddedItemToCart($cart, $cartItem, $user));
+
         if ($request->filled('additive')) {
             Additive::query()->updateOrCreate([
                 'cart_item_id' => $cartItem->id,
@@ -70,18 +72,17 @@ class CartController extends Controller
             ]);
         }
 
+        $message = 'آیتم مورد نظر به سبد افزوده شد.';
         if ($request->filled('coupon')) {
             try {
-                (new CouponApplier($cart, $request->get('coupon'), UserService::user()))->apply();
+                (new CouponApplier($cart, $request->get('coupon'), $user))->apply();
             } catch (CouponApplierException $e) {
-                return JsonResponse::unprocessableEntity($e->getMessage());
+                $message = $e->getMessage();
             }
         }
 
-        event(new AddedItemToCart($cart, $cartItem, $user));
-
         return JsonResponse::success(
-            'آیتم مورد نظر به سبد افزوده شد.',
+            $message,
             [
                 'cart_id' => $cart->getKey(),
                 'cart_item' => $cartItem->getKey(),

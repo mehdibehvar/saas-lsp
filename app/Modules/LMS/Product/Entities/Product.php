@@ -1,38 +1,52 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
+use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\LMS\Product\Enums\ProductAccessType;
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\Support\Entities\Community;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use App\Core\Term\Entities\Term;
-use App\Core\User\Entities\User;
-use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
-use App\Modules\LMS\Product\Enums\ProductType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use Illuminate\Support\Facades\Vite;
-use function PHPUnit\Framework\isEmpty;
 
 /**
  * @property int id
@@ -72,30 +86,34 @@ use function PHPUnit\Framework\isEmpty;
  * @property string url
  * @property array faculty
  * @property string interviewers
+ *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Product extends BaseModel
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasAttachment;
+    use HasFactory;
+    use SoftDeletes;
 
     public $table = 'lms_products';
+
     public $perPage = 100;
 
     protected $casts = [
-        'pre_reqs' => 'array',
-        'status' => ProductStatus::class,
-        'type' => ProductType::class,
-        'tags' => 'array',
+        'pre_reqs'        => 'array',
+        'status'          => ProductStatus::class,
+        'type'            => ProductType::class,
+        'tags'            => 'array',
         'interviewer_ids' => 'array',
-        'gift_products' => 'array',
-        'faculty' => 'array',
-        'free_access' => 'array',
-        'persona_ids' => 'array',
-        'teachers' => 'array',
-        'mentors' => 'array',
-        'meta' => 'array',
-        'seo' => 'array',
-        'is_on_sale' => 'boolean',
+        'gift_products'   => 'array',
+        'faculty'         => 'array',
+        'free_access'     => 'array',
+        'persona_ids'     => 'array',
+        'teachers'        => 'array',
+        'mentors'         => 'array',
+        'meta'            => 'array',
+        'seo'             => 'array',
+        'is_on_sale'      => 'boolean',
     ];
 
     protected $dates = ['starts_at', 'sale_starts_at'];
@@ -114,19 +132,15 @@ class Product extends BaseModel
         'seo', 'community_id', 'creator_id',
     ];
 
-    protected static function newFactory()
-    {
-        return ProductFactory::new();
-    }
-
     public static function getOnSaleProducts($type = 'all'): Collection
     {
-        return Product::query()
+        return self::query()
             ->where('is_on_sale', '=', true)
-            ->when(!is_null($type) && $type != 'all', function (Builder $query) use ($type) {
+            ->when(null !== $type && 'all' !== $type, static function (Builder $query) use ($type): void {
                 $query->where('type', '=', $type);
             })
-            ->get();
+            ->get()
+        ;
     }
 
     public static function getOnSaleProductAndChapters(): Collection
@@ -141,24 +155,27 @@ class Product extends BaseModel
 
     public static function getUpcomingWebinar($hours = 48): ?Model
     {
-        return Product::query()
+        return self::query()
             ->where('type', '=', ProductType::OnlineWebinar)
             ->where('is_on_sale', '=', true)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
             ->where('starts_at', '>', Carbon::now()->subHours(2))
-            ->first();
+            ->first()
+        ;
     }
 
     public static function getForSelect(?string $searchKey = null): array
     {
         return self::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
+            ->when($searchKey, static function (Builder $query) use ($searchKey): void {
                 $query->where('id', '=', $searchKey)
-                    ->orWhere('title', 'LIKE', "%$searchKey%");
-            })->get(['title', 'id'])->toArray();
+                    ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                ;
+            })->get(['title', 'id'])->toArray()
+        ;
     }
 
-    /*Functions*/
+    // Functions
     public function mainTeacher(): ?User
     {
         $teachers = $this->teachers;
@@ -167,20 +184,20 @@ class Product extends BaseModel
             return null;
         }
 
-        return User::with(['employee.position', 'resume'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
+        return User::with(['employee.position', 'resume'])->find($teachers[array_key_first($teachers)]['id'] ?? null);
     }
 
     public function allFacultyMembersExceptsMainTeacher(): array
     {
         $teachers = $this->teachers ?? [];
-        $mentors = $this->mentors ?? [];
+        $mentors  = $this->mentors  ?? [];
 
         if (isset($teachers[array_key_first($teachers)])) {
             unset($teachers[array_key_first($teachers)]);
         }
 
-        $teachers = array_filter(array_column($teachers, 'id'));
-        $mentors = array_filter($mentors);
+        $teachers  = array_filter(array_column($teachers, 'id'));
+        $mentors   = array_filter($mentors);
         $faculties = array_merge($teachers, $mentors);
 
         return Faculty::with(['user.resume'])->whereIn('user_id', $faculties)->get()->toArray();
@@ -196,17 +213,17 @@ class Product extends BaseModel
 
     public function isPurchasable(): bool
     {
-        return $this->status != ProductStatus::InProgress;
+        return ProductStatus::InProgress !== $this->status;
     }
 
     public function isCompleted(): bool
     {
-        return $this->status == ProductStatus::Completed || $this->status == ProductStatus::Archived;
+        return ProductStatus::Completed === $this->status || ProductStatus::Archived === $this->status;
     }
 
     public function isFree(): bool
     {
-        return $this->price == 0;
+        return 0 === $this->price;
     }
 
     public function canBeDemoed(): bool
@@ -217,6 +234,7 @@ class Product extends BaseModel
     public function lastItemOrderPosition(): int
     {
         $lastItemByOrderPosition = $this->items()->orderBy('order', 'desc')->first();
+
         return $lastItemByOrderPosition ? $lastItemByOrderPosition->order : 0;
     }
 
@@ -229,7 +247,7 @@ class Product extends BaseModel
     {
         $allItems = $this->items->where('deleted_at', null)->sortBy('order');
 
-        $chapterItems = $allItems->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+        $chapterItems      = $allItems->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
         $organizedChapters = [];
         foreach ($chapterItems as $chapter) {
             $organizedChapters[$chapter->id] = $chapter;
@@ -237,8 +255,9 @@ class Product extends BaseModel
         foreach ($organizedChapters as $chapter) {
             $chapterChildren = [];
             foreach ($allItems as $item) {
-                if ($item->parent_id == $chapter->id)
+                if ($item->parent_id === $chapter->id) {
                     $chapterChildren[] = $item;
+                }
             }
             $chapter->children = $chapterChildren;
         }
@@ -259,6 +278,7 @@ class Product extends BaseModel
         if ($enrollment->created_at->gte($this->sale_starts_at) && $enrollment->created_at->lt($this->starts_at)) {
             return false;
         }
+
         return true;
     }
 
@@ -277,7 +297,7 @@ class Product extends BaseModel
     {
         $faculty = $this->faculty ?? [];
 
-        if (in_array($mentorId, $faculty['mentors'] ?? [])) {
+        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
             throw ProductApplicationException::mentorAlreadyExists();
         }
 
@@ -292,7 +312,7 @@ class Product extends BaseModel
     {
         $faculty = $this->faculty ?? [];
 
-        if (!in_array($mentorId, $faculty['mentors'] ?? [])) {
+        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
             throw ProductApplicationException::mentorDoesNotExists();
         }
         $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
@@ -305,22 +325,25 @@ class Product extends BaseModel
     public function itemsCount(string $itemType): int
     {
         // TODO: cache results
-        $product_item_types = $this->items->groupBy(function ($item, $key) {
+        $product_item_types = $this->items->groupBy(static function ($item, $key) {
             return $item->type->key();
-        })->map(function ($item, $key) {
-            return count($item);
+        })->map(static function ($item, $key) {
+            return \count($item);
         })->toArray();
-        return array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
+
+        return \array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
     }
 
     public function firstItem($type = null): ?Model
     {
-        if (is_null($type))
+        if (null === $type) {
             $type = ProductItemType::Video;
+        }
+
         return $this->items->where('type', $type)->sortBy('order')->first();
     }
 
-    /*Accessors*/
+    // Accessors
     public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
@@ -330,21 +353,21 @@ class Product extends BaseModel
 
     public function getTotalAttachmentsDurationsAttribute($value): int
     {
-        return $this->meta['attachment_duration_sum'] ?? 0;
+        return (int) ($this->meta['attachment_duration_sum'] ?? 0);
     }
 
-    public function getOverallReviewAttribute($value)
+    public function getOverallReviewAttribute($value): float
     {
-        $rate = $this->meta['review_rate_avg'] ?? 0;
+        $rate = (float) ($this->meta['review_rate_avg'] ?? 0);
 
         return ceil(round($rate, 1));
     }
 
-    public function setOverallReviewAttribute($value)
+    public function setOverallReviewAttribute($value): void
     {
-        $meta = $this->meta;
-        $meta['review_rate_avg'] = ceil(round($value, 1));
-        $this->meta = $meta;
+        $meta                    = $this->meta;
+        $meta['review_rate_avg'] = ceil(round((float)$value, 1));
+        $this->meta              = $meta;
     }
 
     public function getGiftProductsIdsAttribute(): array
@@ -362,11 +385,11 @@ class Product extends BaseModel
         return $this->faculty['teachers'] ?? [];
     }
 
-    public function setBannerUrlAttribute($value)
+    public function setBannerUrlAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta               = $this->meta;
         $meta['banner_url'] = $value;
-        $this->meta = $meta;
+        $this->meta         = $meta;
     }
 
     public function getBannerUrlAttribute(): string
@@ -379,11 +402,11 @@ class Product extends BaseModel
         return $this->meta['banner_url']['title'] ?? '';
     }
 
-    public function setCatalogueUrlAttribute($value)
+    public function setCatalogueUrlAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                  = $this->meta;
         $meta['catalogue_url'] = $value;
-        $this->meta = $meta;
+        $this->meta            = $meta;
     }
 
     public function getCatalogueUrlAttribute(): string
@@ -396,11 +419,11 @@ class Product extends BaseModel
         return $this->meta['catalogue_url']['title'] ?? '';
     }
 
-    public function setIntroVideoAttribute($value)
+    public function setIntroVideoAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                = $this->meta;
         $meta['intro_video'] = $value;
-        $this->meta = $meta;
+        $this->meta          = $meta;
     }
 
     public function getIntroVideoAttribute(): string
@@ -413,11 +436,11 @@ class Product extends BaseModel
         return $this->meta['intro_video']['title'] ?? '';
     }
 
-    public function setColorAttribute($value)
+    public function setColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta          = $this->meta;
         $meta['color'] = $value;
-        $this->meta = $meta;
+        $this->meta    = $meta;
     }
 
     public function getColorAttribute()
@@ -430,11 +453,11 @@ class Product extends BaseModel
         return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/lms/default-icon.svg');
     }
 
-    public function setIconSingleColorAttribute($value)
+    public function setIconSingleColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                      = $this->meta;
         $meta['icon_single_color'] = $value;
-        $this->meta = $meta;
+        $this->meta                = $meta;
     }
 
     public function getIconSingleColorAttribute(): string
@@ -442,11 +465,11 @@ class Product extends BaseModel
         return $this->meta['icon_single_color'] ?? '';
     }
 
-    public function setIconMultiColorAttribute($value)
+    public function setIconMultiColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                     = $this->meta;
         $meta['icon_multi_color'] = $value;
-        $this->meta = $meta;
+        $this->meta               = $meta;
     }
 
     public function getIconMultiColorAttribute(): string
@@ -457,11 +480,12 @@ class Product extends BaseModel
     public function getChaptersAttribute(): Collection
     {
         $items = $this->items->sortBy('order')->groupBy('parent_id');
-        if ($items->count() == 0) {
+        if (0 === $items->count()) {
             return $items;
         }
         $items['roots'] = $items[''];
         unset($items['']);
+
         return $items;
     }
 
@@ -474,11 +498,12 @@ class Product extends BaseModel
     {
         $badges = [
             ProductStatus::InProgress->value => '<span class="row-status text-secondary">در حال آماده سازی</span>',
-//            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
+            //            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
             ProductStatus::InProgress->value => '<span class="row-status text-warning">در حال برگزاری</span>',
-            ProductStatus::Completed->value => '<span class="row-status text-success">تکمیل شده</span>',
-            ProductStatus::Archived->value => '<span class="row-status text-danger">آرشیو شده</span>',
+            ProductStatus::Completed->value  => '<span class="row-status text-success">تکمیل شده</span>',
+            ProductStatus::Archived->value   => '<span class="row-status text-danger">آرشیو شده</span>',
         ];
+
         return $badges[$this->status->value];
     }
 
@@ -509,7 +534,7 @@ class Product extends BaseModel
 
     public function getShortUrlAttribute(): string
     {
-        return site_url("p/$this->id");
+        return site_url("p/{$this->id}");
     }
 
     public function getTitleEnAttribute(): string
@@ -557,9 +582,9 @@ class Product extends BaseModel
         return collect($this->teachers)->pluck('share')->toArray();
     }
 
-    public function getAttachmentDurationSumAttribute()
+    public function getAttachmentDurationSumAttribute(): int
     {
-        return $this->meta['attachment_duration_sum'] ?? 0;
+        return (int) ($this->meta['attachment_duration_sum'] ?? 0);
     }
 
     public function getScreenUrlAttribute(): string
@@ -574,16 +599,16 @@ class Product extends BaseModel
 
     public function getCategoryAttribute()
     {
-        return $this->terms->where('id', ($this->attributes['category_id'] ?? null))->first() ?? null;
+        return $this->terms->where('id', $this->attributes['category_id'] ?? null)->first() ?? null;
     }
 
-    /*Scopes*/
+    // Scopes
     public function scopeCourses($query)
     {
         return $query->whereIn('type', [
             ProductType::OnlineCourse,
             ProductType::OnlineWebinar,
-            ProductType::SubscriptionChannel
+            ProductType::SubscriptionChannel,
         ]);
     }
 
@@ -607,7 +632,7 @@ class Product extends BaseModel
         $query->where('tsf', 's');
     }
 
-    /*Relations*/
+    // Relations
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
@@ -616,26 +641,23 @@ class Product extends BaseModel
         }
 
         return $query
-            ->when(!$inClient, function (Builder $query) use ($searchKey) {
+            ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
                 $query->where('id', '=', $searchKey);
             })
-            ->orWhere('slug', 'like', "%$searchKey%")
-            ->orWhere('title', 'like', "%$searchKey%")
+            ->orWhere('slug', 'like', "%{$searchKey}%")
+            ->orWhere('title', 'like', "%{$searchKey}%")
             ->orWhere('supertype', $searchKey)
-            ->orWhere('stream_service', 'like', "%$searchKey%")
-            ->orWhere('price', 'like', "%$searchKey%")
-            ->orWhere('age_range', 'like', "%$searchKey%");
-    }
-
-    public function publishedItems(): HasMany
-    {
-        return $this->items()->whereNotNull('published_at');
+            ->orWhere('stream_service', 'like', "%{$searchKey}%")
+            ->orWhere('price', 'like', "%{$searchKey}%")
+            ->orWhere('age_range', 'like', "%{$searchKey}%")
+        ;
     }
 
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')
-            ->withPivot(['is_main', 'term_type']);
+            ->withPivot(['is_main', 'term_type'])
+        ;
     }
 
     public function assessment(): HasOne
@@ -648,6 +670,21 @@ class Product extends BaseModel
         return $this->hasMany(ProductItem::class);
     }
 
+    public function publishedItems(): HasMany
+    {
+        return $this->items()->whereNotNull('published_at');
+    }
+
+    public function publishedItemsExceptChapterAndHeading(): HasMany
+    {
+        return $this->publishedItems()->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+    }
+
+    public function publishedDemoItems(): HasMany
+    {
+        return $this->publishedItemsExceptChapterAndHeading()->where('is_demo', true);
+    }
+
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
@@ -658,16 +695,13 @@ class Product extends BaseModel
         return $this->morphMany(Comment::class, 'entity');
     }
 
-    public function publishedDemoItems(): HasMany
-    {
-        return $this->items()
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->where('is_demo', true)
-            ->whereNotNull('published_at');
-    }
-
     public function community(): BelongsTo
     {
         return $this->belongsTo(Community::class);
+    }
+
+    protected static function newFactory()
+    {
+        return ProductFactory::new();
     }
 }

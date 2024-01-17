@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Criteria;
 
 use App\Transformers\BaseTransformer;
@@ -9,23 +24,28 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 
 class RequestCriteria extends \Prettus\Repository\Criteria\RequestCriteria
 {
-    public function __construct(public BaseTransformer $transformer, Request $request)
-    {
+    public function __construct(
+        public BaseTransformer $transformer,
+        Request $request
+    ) {
         parent::__construct($request);
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        $model = parent::apply($model, $repository);
         $defaultIncludes = $this->transformer->getDefaultIncludes();
-        $includes = explode(',', $this->request->get('includes', ''));
-        $excludes = explode(',', $this->request->get('excludes', ''));
-        $includes = array_unique(array_merge($defaultIncludes, $includes));
+        $includes        = explode(',', $this->request->get('includes', ''));
+        $excludes        = explode(',', $this->request->get('excludes', ''));
+        $includes        = array_unique(array_merge($defaultIncludes, $includes));
 
-        $withItems = collect(array_diff($includes, $excludes))->map(function ($i) {
+        $withItems = collect(array_diff($includes, $excludes))->map(static function ($i) {
             return Str::camel($i);
         })->filter()->values()->toArray();
 
-        return $model->with($withItems);
+        $withsCount = $this->transformer->getDefaultWithCounts();
+
+        $model = $repository->with($withItems)->withCount($withsCount)->getModel();
+
+        return parent::apply($model, $repository);
     }
 }

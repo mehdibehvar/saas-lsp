@@ -1,13 +1,16 @@
 .card {
   &-info {
-    .item, .tab {
+
+    .item,
+    .tab {
       padding: 14px;
+
       .icon {
         font-size: 20px;
 
-          &.md {
-              font-size: 32px;
-          }
+        &.md {
+          font-size: 32px;
+        }
       }
     }
 
@@ -28,14 +31,16 @@
 }
 
 .list-row {
-  > .content {
+  >.content {
 
 
-    .title, .title.md {
+    .title,
+    .title.md {
       font-size: 15px;
       font-weight: 500;
     }
-    .title.lg{
+
+    .title.lg {
       font-size: 15px;
       font-weight: 600;
     }
@@ -66,28 +71,34 @@
       }
     }
   }
-  &.type-text > .content .options {
+
+  &.type-text>.content .options {
     margin-top: 8px;
   }
-    .sticky-note {
-        .title {
-            font-size: 18px;
-            font-weight: 600;
-            line-height: 15px;
-        }
-        .subtitle {
-            line-height: 12px;
-            font-size: 9px;
-        }
-        &.sm{
-            .title {
-                font-size: 10px;
-                line-height: 8px;
-            }
-            .subtitle {
-                font-size: 7px;
-                line-height: 6px;
-            }
-        }
+
+  .sticky-note {
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 15px;
     }
+
+    .subtitle {
+      line-height: 12px;
+      font-size: 9px;
+    }
+
+    &.sm {
+      .title {
+        font-size: 10px;
+        line-height: 8px;
+      }
+
+      .subtitle {
+        font-size: 7px;
+        line-height: 6px;
+      }
+    }
+  }
+
 }

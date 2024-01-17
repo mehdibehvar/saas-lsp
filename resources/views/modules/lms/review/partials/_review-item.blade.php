@@ -9,7 +9,7 @@
             <div class="separator si-star-r d-none d-md-flex"></div>
             <div class="list-col sm">
                 <small class="subtitle">امتیاز</small>
-                <span class="title">{{ $review->rate->toPersian() }}</span>
+                <span class="title">{{ $review->rate ? \App\Modules\LMS\QC\Enums\ReviewRate::tryFrom($review->rate)->toPersian() : '-' }}</span>
             </div>
             <div class="list-col lg">
                 <small class="subtitle">دوره</small>
@@ -27,7 +27,7 @@
                 <select name="rate" name="rate">
                     <option value="" selected="selected">انتخاب کنید ...</option>
                     @foreach($reviewRate as $rate)
-                        <option value="{{ $rate->value }}" {{ $review?->rate == $rate->value ? 'selected' :''  }}>{{ $rate->toPersian() }}</option>
+                        <option value="{{ $rate->value }}" {{ $review->rate && \App\Modules\LMS\QC\Enums\ReviewRate::tryFrom($review->rate) == $rate->value ? 'selected' :''  }}>{{ $rate->toPersian() }}</option>
                     @endforeach
                 </select>
             </div>

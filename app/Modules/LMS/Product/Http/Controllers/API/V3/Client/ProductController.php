@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,57 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
+use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
+use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ProductController extends BaseClientAPIController
 {
-    public function __construct(ProductRepository $repository, ProductTransformer $transformer)
-    {
+    public function __construct(
+        ProductRepository $repository,
+        ProductTransformer $transformer,
+        private EnrollmentRepository $enrollmentRepository
+    ) {
         parent::__construct($repository, $transformer);
+    }
+
+    public function show(int $itemId, Request $request): JsonResponse
+    {
+        $enrollment = $this->enrollmentRepository
+            ->where('user_id', UserService::userId())
+            ->where('entity_id', $itemId)
+            ->where('entity_type', (new Product())->getMorphClass())
+            ->withCount('completedEnrollmentLogs')
+            ->first();
+
+        if ($enrollment) {
+            $type = EnrollmentLogType::Completed;
+            if ($enrollment->progress_percent === 100) {
+                $type = EnrollmentLogType::Visited;
+            }
+
+            $productItemLockService = new ProductItemLockService($enrollment);
+
+            $chapterService = (new ProductItemNavigationService($productItemLockService));
+            $course = $chapterService->resumeCourse($enrollment, UserService::user(), $type);
+
+            $productItemTransformer = resolve(ProductItemTransformer::class, compact('request'));
+            $enrollmentTransformer = resolve(EnrollmentTransformer::class, compact('request'));
+            $productItemTransformer->productItemLockService = $productItemLockService;
+            $this->transformer->pushKeyValue('resume_item', $course, $productItemTransformer);
+            $this->transformer->pushKeyValue('enrollment', $enrollment, $enrollmentTransformer);
+        }
+
+        return parent::show($itemId, $request);
     }
 }

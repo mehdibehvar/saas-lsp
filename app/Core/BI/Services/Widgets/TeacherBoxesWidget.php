@@ -175,7 +175,7 @@ class TeacherBoxesWidget extends BaseWidget
 
     private function getIncomeTotal(): int
     {
-        return AccountingRecord::query()
+        return (int)AccountingRecord::query()
             ->where('entity_type', 'users')
             ->where('entity_id', $this->user->id)
             ->where('account_id', 30)

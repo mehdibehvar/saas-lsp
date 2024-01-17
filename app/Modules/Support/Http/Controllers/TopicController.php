@@ -137,7 +137,7 @@ class TopicController
             ;
         }
 
-        $fileData   = json_decode($request->get('attachment'), true);
+        $fileData   = json_decode($request->get('attachment', ""), true);
         $attachment = Attachment::createOrUpdate($fileData, $data['title']);
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);

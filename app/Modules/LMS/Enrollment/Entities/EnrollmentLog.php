@@ -1,50 +1,57 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read int id
- * @property-read int product_item_id
- * @property-read int enrollment_id
- * @property-read int user_id
+ * @property int id
+ * @property int product_item_id
+ * @property int enrollment_id
+ * @property int user_id
  * @property int visit_count
- * @property Carbon|null first_visited_at
- * @property Carbon|null first_played_at
- * @property Carbon|null last_visited_at
- * @property Carbon|null last_played_at
- * @property Carbon|null completed_at
+ * @property null|Carbon first_visited_at
+ * @property null|Carbon first_played_at
+ * @property null|Carbon last_visited_at
+ * @property null|Carbon last_played_at
+ * @property null|Carbon completed_at
  * @property string ip
- * @property-read Carbon|null updated_at
- * @property-read Carbon|null created_at
+ * @property null|Carbon updated_at
+ * @property null|Carbon created_at
  */
 class EnrollmentLog extends BaseModel
 {
     public $table = 'lms_enrollment_logs';
 
-    protected $guarded = [];
+    protected $guarded = [
+        'id'
+    ];
 
-    public static function logs(int $enrollmentId, int $userId, int $productItemId = null): Collection
-    {
-        $query = self::query()
-            ->where('enrollment_id', $enrollmentId)
-            ->where('user_id', $userId);
-
-        if ($productItemId) {
-            $query->where('product_item_id', $productItemId);
-        }
-
-        return $query->get();
-    }
+    protected $casts = [
+        'completed_at' => 'datetime',
+    ];
 
     public static function visited(ProductItem $productItem, Enrollment $enrollment, User $user, string $ip): self
     {

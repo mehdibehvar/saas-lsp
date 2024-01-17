@@ -1,60 +1,81 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Enrollment\Http\Transformers\V3\Client;
 
+use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
+use App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class EnrollmentTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'gifts',
-		'campaign',
-		'cart',
-		'entity',
-		'user',
-		'creator',
-		'affiliateAgent',
-		'enrollmentLogs',
-	];
+        'gifts',
+        'campaign',
+        'cart',
+        'entity',
+        'user',
+        'creator',
+        'affiliateAgent',
+        'enrollmentLogs',
+        'completedEnrollmentLogs',
+    ];
+
+    protected array $defaultIncludes = [
+        'entity',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
+    protected array $hiddenFieldsInTransformMany = [
+    'id',
+    'user_id',
+    'entity_type',
+    'entity_id',
+    'is_active',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
+    'id',
+    'user_id',
+    'entity_type',
+    'entity_id',
+    'is_active',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'user_id',
-		'entity_type',
-		'entity_id',
-		'is_active',
-	];*/
+    'id',
+    'user_id',
+    'entity_type',
+    'entity_id',
+    'is_active',
+    ];*/
 
     public function includeGifts(Enrollment $enrollment): Collection
     {
         $gifts = $enrollment->gifts;
 
-        return $this->collection($gifts, new EnrollmentTransformer($this->request), 'gifts');
+        return $this->collection($gifts, new self($this->request), 'gifts');
     }
 
     public function includeCampaign(Enrollment $enrollment): Item
@@ -75,7 +96,7 @@ class EnrollmentTransformer extends BaseTransformer
     {
         $entity = $enrollment->entity;
 
-        return $this->item($entity, new EnrollmentTransformer($this->request), 'entity');
+        return $this->item($entity, new ProductTransformer($this->request), 'entity');
     }
 
     public function includeUser(Enrollment $enrollment): Item
@@ -106,4 +127,10 @@ class EnrollmentTransformer extends BaseTransformer
         return $this->collection($enrollmentLogs, new EnrollmentLogTransformer($this->request), 'enrollmentLogs');
     }
 
+    public function includeCompletedEnrollmentLogs(Enrollment $enrollment): Collection
+    {
+        $completedEnrollmentLogs = $enrollment->completedEnrollmentLogs;
+
+        return $this->collection($completedEnrollmentLogs, new EnrollmentLogTransformer($this->request), 'completedEnrollmentLogs');
+    }
 }

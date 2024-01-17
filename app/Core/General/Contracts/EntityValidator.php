@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\General\Contracts;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
@@ -16,31 +31,37 @@ abstract class EntityValidator
 
     public function __construct()
     {
-        $this->validator = new Validator;
+        $this->validator = new Validator();
     }
 
-    public function rules(): array
-    {
-        return [];
-    }
-
+    /**
+     * @param mixed $data
+     *
+     * @throws ValidateException
+     */
     public static function validateOrFail($data): static
     {
-        $validator = new static;
+        $validator              = new static();
         $validator->requestData = $data;
 
-        $validation = $validator->validator::make($validator->requestData, $validator->rules(), $validator->messages(), $validator->attributes());
+        $validation = $validator->validator::make(
+            $validator->requestData,
+            $validator->rules(),
+            $validator->messages(),
+            $validator->attributes(),
+        );
         $validator->errors += $validation->errors()->messages();
 
         if ($validation->fails() || $validator->hasCustomError()) {
             $validator->failValidation();
         }
+
         return $validator;
     }
 
     public static function fromRequest($data): static
     {
-        $validator = new static;
+        $validator              = new static();
         $validator->requestData = $data;
 
         return $validator;
@@ -48,7 +69,12 @@ abstract class EntityValidator
 
     public function hasErrors(): bool
     {
-        $validation = $this->validator::make($this->requestData, $this->rules(), $this->messages(), $this->attributes());
+        $validation = $this->validator::make(
+            $this->requestData,
+            $this->rules(),
+            $this->messages(),
+            $this->attributes(),
+        );
         $this->errors += $validation->errors()->messages();
 
         if ($validation->fails() || $this->hasCustomError()) {
@@ -63,10 +89,16 @@ abstract class EntityValidator
      */
     public function validated(): ?array
     {
-        $validation = $this->validator::make($this->requestData, $this->rules(), $this->messages(), $this->attributes());
+        $validation = $this->validator::make(
+            $this->requestData,
+            $this->rules(),
+            $this->messages(),
+            $this->attributes(),
+        );
         if ($validation->fails() || $this->hasCustomError()) {
             return null;
         }
+
         return $validation->validated();
     }
 
@@ -75,17 +107,7 @@ abstract class EntityValidator
         return false;
     }
 
-    public function messages(): array
-    {
-        return [];
-    }
-
-    public function attributes(): array
-    {
-        return [];
-    }
-
-    public function setError($errorMessage)
+    public function setError($errorMessage): void
     {
         $this->errors[] = $errorMessage;
     }
@@ -97,7 +119,13 @@ abstract class EntityValidator
 
     public function get(string $key, mixed $default = null): mixed
     {
-        return $this->requestData[$key] ?? $default;
+        $result = $this->requestData[$key] ?? $default;
+
+        if (is_numeric($result) && ($result == 0 || substr($result, 0, 1) != 0)) {
+            return (int) $result;
+        }
+
+        return $result;
     }
 
     public function only(array $keys): array
@@ -105,7 +133,7 @@ abstract class EntityValidator
         $data = [];
 
         foreach ($this->requestData as $key => $value) {
-            if (in_array($key, $keys)) {
+            if (\in_array($key, $keys, true)) {
                 $data[$key] = $value;
             }
         }
@@ -133,17 +161,31 @@ abstract class EntityValidator
     {
         $errors = [];
         foreach ($this->errors as $key => $error) {
-            if(is_array($error)){
-                $errors [] = $error[0];
-            }else{
-                $errors [] = $error;
-            }
+            $errors[] = \is_array($error) ? $error[0] : $error;
         }
 
         return $errors;
     }
 
-    public function failValidation(): void
+    protected function rules(): array
+    {
+        return [];
+    }
+
+    protected function messages(): array
+    {
+        return [];
+    }
+
+    protected function attributes(): array
+    {
+        return [];
+    }
+
+    /**
+     * @throws ValidateException
+     */
+    protected function failValidation(): void
     {
         throw new ValidateException($this->errors());
     }

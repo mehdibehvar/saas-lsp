@@ -17,8 +17,13 @@ trait HasEnrollment
         return $this->morphMany(Enrollment::class, 'entity');
     }
 
-    public function haveAlreadyEnrolled(User $user)
+    public function haveAlreadyEnrolled(User $user): bool
     {
-        return $this->enrollments()->notRefunded()->forEntity($this)->forUser($user)->exists();
+        return $this->enrollments()
+            ->whereNull('refunded_at')
+            ->where('user_id', $user->getKey())
+            ->where('entity_id', $this->getKey())
+            ->where('entity_type', $this->getMorphClass())
+            ->exists();
     }
 }
