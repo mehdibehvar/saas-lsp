@@ -31,7 +31,6 @@ import './translations/fa'
 
 import "./content-styles.css";
 import {toFaNumber} from "../../app/number-formatters";
-import ckeditor from "../../../../views/ckeditor.vue";
 
 export const editor = ClassicEditor;
 export const plugins = [
