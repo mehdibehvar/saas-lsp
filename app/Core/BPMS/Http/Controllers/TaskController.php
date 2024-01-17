@@ -83,12 +83,13 @@ class TaskController
         $validator    = TaskValidator::validateOrFail($request->all());
         $currentUser  = UserService::user();
 
+        $mobile = (string)$validator->get('mobile');
         $user = TaskUtility::findUser(
-            $validator->get('mobile'),
+            $mobile,
             $validator->get('email'),
             $validator->get('user'),
         );
-        $taskData = (new TaskDTO($validator->get('full_name'), $validator->get('mobile')))
+        $taskData = (new TaskDTO($validator->get('full_name'), $mobile))
             ->setEmail($validator->get('email'))
             ->setUserId($user?->id)
             ->setEntityType($validator->get('entity_type'))
