@@ -76,8 +76,11 @@ export const pluginsJsInputs = [
 
 ///for clients
 export const forClientsInputs = [
-    // Ckeditor - for clients (Temporary)
+    //css for clients
+    'resources/assets/css/clients/hook/landing/style.scss',
+    'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
+    // Ckeditor - for clients (Temporary)
     'resources/assets/js/clients-pageEditor.js',
     'resources/assets/js/clients-base.js',
     // ----- Clients (Separate designs)
