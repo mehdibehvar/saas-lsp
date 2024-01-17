@@ -57,14 +57,14 @@ class Position extends BaseModel
         return Lang::toPersian($this->getWorkHoursAttribute());
     }
 
-    public function getMaxSalaryAttribute(): string
+    public function getMaxSalaryAttribute(): int
     {
-        return isset($this->getMeta()['min_salary']) ? $this->getMeta()['min_salary'] : '';
+        return isset($this->getMeta()['min_salary']) ? (int)$this->getMeta()['min_salary'] : 0;
     }
 
-    public function getMinSalaryAttribute(): string
+    public function getMinSalaryAttribute(): int
     {
-        return isset($this->getMeta()['min_salary']) ? $this->getMeta()['min_salary'] : '';
+        return isset($this->getMeta()['min_salary']) ? (int)$this->getMeta()['min_salary'] : 0;
     }
 
     public function getMinSalaryInPersianAttribute(): string

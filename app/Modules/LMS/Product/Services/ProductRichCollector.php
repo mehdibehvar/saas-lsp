@@ -208,7 +208,8 @@ class ProductRichCollector extends RichCollector
     {
         $product = Product::find($data['product_id']);
         if (!$product) {
-            throw new InvalidArgumentException('Invalid product id');
+            $this->data['chapters'] = ['items' => []];
+            return;
         }
 
         $chapters = isset($data['without_headers']) && $data['without_headers']
