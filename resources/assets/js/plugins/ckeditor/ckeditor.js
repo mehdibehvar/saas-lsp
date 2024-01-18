@@ -12,10 +12,14 @@ export const initCkeditor = () => {
                 editor.editing.view.change(writer => {
                     let editorRoot = editor.editing.view.document.getRoot()
                     writer.setStyle('min-height', '350px', editorRoot);
-                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    if (typeof $(elm).data('id') !== 'undefined'){
+                        writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    }
+                    if (typeof $(elm).data('class') !== 'undefined'){
+                        writer.addClass( $(elm).data('class'),editorRoot );
+                    }
                     writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
                     writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
-                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })
@@ -37,10 +41,14 @@ export const initCkeditorMini = () => {
                 editor.editing.view.change(writer => {
                     let editorRoot = editor.editing.view.document.getRoot()
                     writer.setStyle('min-height', '150px', editorRoot);
-                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    if (typeof $(elm).data('id') !== 'undefined'){
+                        writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    }
+                    if (typeof $(elm).data('class') !== 'undefined'){
+                        writer.addClass( $(elm).data('class'),editorRoot );
+                    }
                     writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
                     writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
-                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })
@@ -58,10 +66,14 @@ export const initCkeditorText = () => {
                 editor.editing.view.change(writer => {
                     let editorRoot = editor.editing.view.document.getRoot()
                     writer.setStyle('min-height', '150px',editorRoot );
-                    writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    if (typeof $(elm).data('id') !== 'undefined'){
+                        writer.setAttribute('id', $(elm).data('id'),editorRoot );
+                    }
+                    if (typeof $(elm).data('class') !== 'undefined'){
+                        writer.addClass( $(elm).data('class'),editorRoot );
+                    }
                     writer.setAttribute('data-label', $(elm).data('label'),editorRoot );
                     writer.setAttribute('data-max-characters', $(elm).data('max-characters'),editorRoot );
-                    writer.addClass( $(elm).data('class'),editorRoot );
                 });
                 window.editor = editor;
             })
