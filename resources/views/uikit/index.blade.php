@@ -25,5 +25,4 @@
 
 @section('footer')
     @include('Script::uikit-just-validate')
-    @include('Script::uikit-select2')
 @endsection
