@@ -62,6 +62,7 @@ class UpdateShortLink implements ShouldQueue
         $url = EventsUtility::getUrl($event);
         // If the url of the entity has not changed, the process terminates.
         if ($shortLink->url === $url) {
+            $this->addEntityToShortLink($entity, $shortLink);
             return;
         }
 
