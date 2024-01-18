@@ -93,7 +93,8 @@ class CommunityRichCollector extends RichCollector
             ->whereIn('community_id', $communitiesId);
 
         $topics = match (($data['filter_by'] ?? null)) {
-            CommunityTopicOrder::MostControversial->value => $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
+            CommunityTopicOrder::MostControversial->value => $topics
+                ->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
                 ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
                 ->orderByDesc('topic_replies_count')
                 ->groupBy('support_topics.id'),
@@ -108,7 +109,7 @@ class CommunityRichCollector extends RichCollector
             ($data['per_page'] ?? config('pagination.default_per_page')),
             ['*'],
             'page',
-            ($data['page'] ?? 1)
+            (int)($data['page'] ?? 1)
         );
 
         TopicResourceCollection::collection($topics);
