@@ -240,6 +240,15 @@ class ResponseBuilder
         return $this->build();
     }
 
+    /**
+     * @param string $message
+     * @return JsonResponse
+     */
+    public function unprocessableEntity(string $message = 'Failed'): JsonResponse
+    {
+        return $this->failed($message, Response::HTTP_UNPROCESSABLE_ENTITY);
+    }
+
 
     /**
      * @param string $message

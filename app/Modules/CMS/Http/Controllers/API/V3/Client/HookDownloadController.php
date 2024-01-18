@@ -45,15 +45,15 @@ class HookDownloadController extends BaseClientAPIController
         $hook = $this->hookRepository->find($hookId);
         $user = UserService::user();
         if(!$hook->download_short_url){
-            return $this->response->failed('لینک دانلود یافت نشد');
+            return $this->response->unprocessableEntity('لینک دانلود یافت نشد');
         }
 
         if (!$user && $hook->fields['conditions']['required_login']) {
-            return $this->response->failed('ابتدا لاگین کنید');
+            return $this->response->forbidden('ابتدا لاگین کنید');
         }
 
         if($hook->fields['inputs']['fullname']['active'] && strlen($request->get('full_name')) < 3){
-            return $this->response->failed('نام و نام خانوادگی حداقل باید ۳ کاراکتر باشد');
+            return $this->response->unprocessableEntity('نام و نام خانوادگی حداقل باید ۳ کاراکتر باشد');
         }
 
         $sendHookFileDto = HookDownloadDTO::fromRequest($request);
