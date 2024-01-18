@@ -53,11 +53,13 @@ class Employee extends BaseModel
             ->whereRaw("JSON_OVERLAPS(roles, '{$rolesManagement}')")
             ->pluck('id');
 
-        $positionIdsJson = json_encode($positionIds);
 
         return self::active()
-            ->whereIn('position_id', $positionIds)
-            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$positionIdsJson}')")
+            ->where(function (Builder $query) use ($positionIds) {
+                $positionIdsJson = json_encode($positionIds);
+                $query->whereIn('position_id', $positionIds)
+                    ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$positionIdsJson}')");
+            })
             ->get();
     }
 
@@ -70,12 +72,13 @@ class Employee extends BaseModel
 
     public static function findByUserAndPosition(int $userId, array $positionIds): ?Employee
     {
-        $jsonPositionIds = json_encode($positionIds);
-
         return Employee::query()
             ->where('user_id', $userId)
-            ->whereIn('position_id', $positionIds)
-            ->whereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')")
+            ->where(function (Builder $query) use ($positionIds) {
+                $jsonPositionIds = json_encode($positionIds);
+                $query->whereIn('position_id', $positionIds)
+                    ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");
+            })
             ->first();
     }
 

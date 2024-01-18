@@ -121,7 +121,7 @@ abstract class EntityValidator
     {
         $result = $this->requestData[$key] ?? $default;
 
-        if (is_numeric($result) && ($result == 0 || substr($result, 0, 1) != 0)) {
+        if (is_string($result) && is_numeric($result) && ($result == 0 || substr($result, 0, 1) != 0)) {
             return (int) $result;
         }
 

@@ -281,10 +281,12 @@ class ProductRichCollector extends RichCollector
 
     public function faculty(Request $request, array $data)
     {
+        /** @var Product $product */
         $product = Product::query()->find($data['product_id']);
+        $mainTeacher = $product?->mainTeacher();
 
         $this->data['faculty'] = [
-            'main_teacher' => new UserResourceCollection($product?->mainTeacher()),
+            'main_teacher' => null !== $mainTeacher ? new UserResourceCollection($mainTeacher) : [],
             'others' => $product?->allFacultyMembersExceptsMainTeacher(),
         ];
     }

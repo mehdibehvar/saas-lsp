@@ -23,7 +23,7 @@ class PostTest extends TestCase
         $post->signal($expectedSignal,$expectedCount);
 
         //arrange
-        $postMeta = $post->getMetaAsArray();
+        $postMeta = $post->meta;
         $this->assertEquals($expectedCount,$postMeta[$expectedSignal]);
 
     }
