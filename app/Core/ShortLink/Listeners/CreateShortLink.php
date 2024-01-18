@@ -19,6 +19,7 @@ namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\ShortLink\Entities\AddShortLinkToEntity;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
@@ -39,6 +40,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CreateShortLink implements ShouldQueue
 {
+    use AddShortLinkToEntity;
+
     public function __construct(
         private readonly LinkShortener $shortener
     ) {
@@ -60,10 +63,7 @@ class CreateShortLink implements ShouldQueue
         $data = $this->prepareShortLinkData($event, $entity);
 
         $shortLink         = $this->shortener->createAndSkipDuplicateSlug($data);
-        $urlColumnInEntity = $this->entityColumnForGeneratedShortLink($entity);
-        if ($shortLink && $urlColumnInEntity) {
-            $this->addLinkToEntity($entity, $shortLink, $urlColumnInEntity);
-        }
+        $this->addEntityToShortLink($entity, $shortLink);
     }
 
     private function prepareShortLinkData($event, $entity): LinkData

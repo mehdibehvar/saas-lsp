@@ -44,6 +44,10 @@ class HookDownloadController extends BaseClientAPIController
     {
         $hook = $this->hookRepository->find($hookId);
         $user = UserService::user();
+        if(!$hook->download_short_url){
+            return $this->response->failed('لینک دانلود یافت نشد');
+        }
+
         if (!$user && $hook->fields['conditions']['required_login']) {
             return $this->response->failed('ابتدا لاگین کنید');
         }
