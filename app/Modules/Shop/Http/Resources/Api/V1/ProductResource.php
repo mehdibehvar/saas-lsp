@@ -41,7 +41,7 @@ class ProductResource extends JsonResource
             'slug'                 => $this->slug,
             'short_description'    => $this->short_description,
             'long_description'     => $this->long_description,
-            'recommended_products' => self::collection($this->recommended_products),
+            'recommended_products' => $this->recommended_products,
             'main_image'           => $this->main_image,
             'images'               => GalleryImageResource::collection($this->whenLoaded('images')),
             'variants'             => VariantResource::collection($this->whenLoaded('variants')),
