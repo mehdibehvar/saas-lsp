@@ -59,7 +59,7 @@
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
                             <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text" >
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title">شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.</span>
+                                <span class="title" data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.</span>
                             </label>
                             <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count" data-label=".ckeditor-word-count-label-text" data-max-characters="200"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
