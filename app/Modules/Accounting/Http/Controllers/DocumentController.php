@@ -49,13 +49,24 @@ class DocumentController
 
     public function getForSelect(Request $request)
     {
+        $searchKey         = $request->get('s');
+        $key               = $request->get('key', 'id');
+        $value             = $request->get('value', 'description1');
         $currentDocumentId = $request->get('currentDocument');
+
         $data              = AccountingDocument::query()
+            ->when($searchKey, function (Builder $query) use ($searchKey) {
+                $query->where('id', '=', $searchKey)
+                    ->orWhere('doc_id', '=', $searchKey)
+                    ->orWhereHas('user', function (Builder $query) use ($searchKey) {
+                        $query->search($searchKey);
+                    });
+            })
             ->when($currentDocumentId, static function (Builder $query) use ($currentDocumentId): void {
                 $query->where('id', '!=', $currentDocumentId);
             })
-            ->select(['doc_id', 'id', 'description1'])
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
+            ->select(["{$key} as key", "{$value} as value"])
+            ->paginate($request->get('p', config('pagination.default_per_page')))
             ->toArray()
         ;
 

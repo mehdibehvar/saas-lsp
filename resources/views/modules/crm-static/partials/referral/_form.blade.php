@@ -30,36 +30,4 @@
         </div>
     </form>
 </div>
-@push('scripts')
-    <script type="module">
-        $(document).ready(function () {
-        //User template
-        var data_template_users = [
-                @for($i=0;$i<=20;$i++)
-                    <?php
-                    $full_name = FAKER('full_name');
-                    $avatar = $i+1;
-                    ?>
-            {
-                id: {{ $i+1 }},
-                selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                result: '<div class="select2-custom-option"> <img class="avatar" src="{{ Vite::asset('resources/assets/img/demo/avatar/'.$avatar.'.png') }}"> {{ $full_name }}</div>',
-                title: '{{ $full_name }}'
-            },
-            @endfor
-        ];
-        $(".select2_users").select2({
-            data: data_template_users,
-            escapeMarkup: function(markup) {
-                return markup;
-            },
-            templateResult: function(data) {
-                return data.result;
-            },
-            templateSelection: function(data) {
-                return data.selection;
-            }
-        })
-        })
-    </script>
-@endpush
+

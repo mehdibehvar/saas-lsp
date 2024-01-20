@@ -45,12 +45,18 @@ templates['users'] = {
     },
     template: function (data) {
         let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
-
-        return '<span class="select2-custom-option">' + avatar + data.displayName + '</span>' +
-            '<span class="pt-2 d-block t-subtitle ltr select2-custom-option">' +
-            '<i class="si-email-r icon-fix"></i> ' + data.email + '</span>' +
-            '<span class="t-subtitle d-block ltr select2-custom-option">' +
-            '<i class="si-smartphone-r icon-fix"></i> ' + data.mobile + '</span>';
+        const mobile=data.mobile ? data.mobile : "ندارد";
+        const email=data.email ? data.email : "ندارد";
+        return `<div class="select2-template users-template">
+           <div class="header">
+               <span class="select2-custom-option"> ${avatar} ${data.displayName} </span>
+               <span class="text"> <i class="si-smartphone-r icon"></i>${mobile}</span>
+           </div>
+            <div class="email-section">
+              <i class="si-email-r icon"></i>
+              <span class="text">${email}</span>
+            </div> 
+        </div>`;
     },
     getResults: function (data) {
         return {
@@ -77,5 +83,43 @@ templates['simple-users'] = {
     },
     getResults: templates['users']['getResults'],
 };
+templates['categories'] = {
+    selection: undefined,
+    template: undefined,
+    getResults: function (data) {
+        if (data.length == 0) {
+            var startButton = document.getElementById("start");
+            $("#create-category").css('display', 'inline-flex');
+            startButton.style.display = 'none';
+        }
+        return {
+            results: data.map(item => {
+                return {
+                    id: item.id,
+                    text: item.id + ' > ' + item.name_fa,
+                };
+            }),
+        };
+    },
+};
+templates['with-icon'] = {
+    selection: function (data) {
+        return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
+    },
+    template: function (data) {
+        return `<div class='select2-template with-icon'> <i class='icon ${data.class}'></i><span class='title'> ${data.title}</span></div>`;
+    },
+    getResults: function (data) {
+        return {
+            results: data.map(item => {
 
+                return {
+                    id: item.icon ? item.icon+'_'+item.title+'_'+item.url : item.class,
+                    title: item.title?item.title:item.class,
+                    class:item.icon ? item.icon : item.class
+                };
+            }),
+        };
+    },
+};
 export default templates;

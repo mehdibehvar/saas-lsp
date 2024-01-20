@@ -54,7 +54,7 @@ class WorkflowFormValidator extends EntityValidator
             return true;
         }
 
-        $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))
+        $taskData = (new TaskDTO($this->get('full_name'), (string)$this->get('mobile')))
             ->setEntityType($this->get('entity_type'))
             ->setEntityId($this->get('entity_id'))
             ->setEmail($this->get('email'));

@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Helpers\ResponseBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -11,6 +12,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Sentry\Laravel\Integration;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
+use Illuminate\Http\Response as HttpResponse;
 
 class Handler extends ExceptionHandler
 {
@@ -76,6 +78,10 @@ class Handler extends ExceptionHandler
         // Handle Entity Validator exceptions.
         if ($e instanceof ValidateException) {
             if ($request->ajax() || $request->is('api/*')) {
+                if ($request->is('api/*/v3/*')) {
+                    $resp = resolve(ResponseBuilder::class);
+                    return $resp->failed($e->firstError(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
+                }
                 return JsonResponse::unprocessableEntity($e->firstError());
             }
 
@@ -83,10 +89,31 @@ class Handler extends ExceptionHandler
         }
 
         if ($request->is('api/*')) {
+            $resp = resolve(ResponseBuilder::class);
+            $resp->setResult((config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []));
+
             if ($e instanceof ModelNotFoundException) {
+                if ($request->is('api/*/v3/*')) {
+                    return $resp->notFound('آیتم مورد نظر یافت نشد!');
+                }
+
                 return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
             } elseif ($e instanceof HttpResponseException) {
+                if ($request->is('api/*/v3/*')) {
+                    return $resp->failed(
+                        $e->getResponse()->getData()->message,
+                        $e->getResponse()->getStatusCode()
+                    );
+                }
+
                 return JsonResponse::json($e->getResponse()->getData()->message, $e->getResponse()->getStatusCode());
+            }
+
+            if ($request->is('api/*/v3/*')) {
+                return $resp->failed(sprintf(
+                    config('app.default_message_error', '%s'),
+                    Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
+                ));
             }
 
             return JsonResponse::error(

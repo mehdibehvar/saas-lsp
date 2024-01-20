@@ -38,6 +38,10 @@ class GloballyRouteAccessor extends BaseVerifier
         'api.auth.verify.verification.code',
         // CMS
         'api.cms.signal',
+        // Hook
+        'cms.post.hook-download.store',
+        'cms.post.hook.show',
+        'cms.post.hook.signal',
         // CRM
         'api.workflow.form.store',
         // Comment

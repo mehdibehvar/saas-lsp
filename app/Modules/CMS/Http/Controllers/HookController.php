@@ -40,6 +40,7 @@ use App\Modules\CMS\Validators\UpdateHookValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
@@ -121,9 +122,13 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
+        $fileName = basename($hook->file);
         return response()->streamDownload(static function () use ($hook): void {
             echo file_get_contents(storage_url($hook->file));
-        }, basename($hook->file));
+        }, $fileName, [
+            'Content-Type'        => pathinfo(storage_url($hook->file))['extension'],
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ]);
     }
 
     public function create(Request $request)

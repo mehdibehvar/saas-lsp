@@ -8,7 +8,11 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>یک آیتم را انتخاب کنید</label>
-            <select name="menu_item" class="menu-items">
+            <select
+             name="menu_item" 
+             class="select2-template"
+             data-template="with-icon"
+            data-ajax-url="{{ route('platform.quickbar.menuForSelect') }}">
                 @isset($quickbarLink)
                     <option value="{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}_{{ $quickbarLink->url }}">{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}</option>
                 @endisset
