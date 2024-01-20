@@ -435,7 +435,7 @@ class ProductItem extends BaseModel
 
     public function reviews(): MorphMany
     {
-        return $this->morphMany(Review::class, 'reviewable');
+        return $this->morphMany(Review::class, 'entity');
     }
 
     public function items(): HasMany

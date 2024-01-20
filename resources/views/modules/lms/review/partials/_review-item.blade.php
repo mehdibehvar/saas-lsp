@@ -13,7 +13,7 @@
             </div>
             <div class="list-col lg">
                 <small class="subtitle">دوره</small>
-                <span class="title">{{ $review->product->title }}</span>
+                <span class="title">{{ $review->entity_type === \App\Modules\LMS\QC\Enums\ReviewType::ItemReview->getMorphClass() ? $review->entity->product->title : $review->entity->title }}</span>
             </div>
         </div>
         <span class="title text-success d-none d-lg-flex">{{ $review->status_in_persian }}</span>

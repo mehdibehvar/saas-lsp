@@ -244,8 +244,7 @@ class UserEnrollmentController
         $this->enrollmentLogService->log($enrollmentLogDto);
 
         if ($request->has('rate')) {
-            $currentItem = ProductItem::find($itemId);
-            $review = Review::newForItem($currentItem, UserService::userId(), (string)$request->get('comment'), (int)$request->get('rate'));
+            $review = Review::for($productItem, UserService::userId(), (int)$request->get('rate'), $request->get('comment'));
             $review->status = ReviewStatus::PublicReview;
             $review->save();
         }

@@ -12,6 +12,7 @@ use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Events\UpdateProductOverallReview;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -20,7 +21,11 @@ class ReviewController extends Controller
     {
         $reviewsFilter = new ReviewFilter();
         $reviewQuery = $reviewsFilter
-            ->with(['user', 'product'])
+            ->with(['user', 'entity' => function (MorphTo $morphTo) {
+                $morphTo->morphWith([
+                    ProductItem::class => ['product'],
+                ]);
+            }])
             ->search($request->get('s'))
             ->cloneQuery();
 
@@ -54,11 +59,11 @@ class ReviewController extends Controller
             $user = $request->user();
 
             $productItem = ProductItem::find($addReviewValidator->get('item_id'));
-            $review = Review::newForItem(
+            $review = Review::for(
                 $productItem,
                 $user->id,
-                $addReviewValidator->get('comment') ?? '',
-                $addReviewValidator->get('rate')
+                $addReviewValidator->get('rate'),
+                $addReviewValidator->get('comment'),
             );
 
             $review->status = ReviewStatus::PublicReview;
@@ -70,14 +75,7 @@ class ReviewController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        $createdReview = Review::query()
-            ->where('type', ReviewType::ItemReview)
-            ->where('item_id', $productItem->id)
-            ->where('product_id', $productItem->product_id)
-            ->where('user_id', $user->id)
-            ->first();
-
-        return JsonResponse::success('ایجاد شد', $createdReview->toArray());
+        return JsonResponse::success('ایجاد شد', $review->toArray());
     }
 
     public function update(Request $request)
@@ -120,10 +118,14 @@ class ReviewController extends Controller
             ->orderByDesc('created_at')
             ->cloneQuery();
 
-        if ($type == ReviewType::ItemReview->value) {
-            $review = $review->where('type', ReviewType::ItemReview->value)->where('item_id', $id)->get();
+        if ($type === ReviewType::ItemReview->value) {
+            $review = $review->where('entity_type', ReviewType::ItemReview->getMorphClass())
+                ->where('entity_id', $id)
+                ->get();
         } else {
-            $review = $review->where('type', ReviewType::ProductReview->value)->where('product_id', $id)->get();
+            $review = $review->where('entity_type', ReviewType::ProductReview->getMorphClass())
+                ->whereHas('entity', fn ($query) => $query->where('product_id', $id))
+                ->get();
         }
 
         return JsonResponse::success('', $review->toArray());
@@ -133,12 +135,15 @@ class ReviewController extends Controller
     {
         $stats = Review::query()
             ->selectRaw('rate, count(user_id) as users_count')
-            ->where('type', ReviewType::ItemReview)
-            ->where('item_id', $id)
+            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
+            ->where('entity_id', $id)
             ->groupBy('rate')
-            ->get()
-            ->keyBy('rate')
-            ->toArray();
+            ->get();
+
+        $stats = $stats->map(fn ($item) => [
+            'rate' => $item['rate']->value,
+            'users_count' => $item['users_count'],
+        ])->keyBy('rate')->toArray();
 
         return JsonResponse::success('', $stats);
     }

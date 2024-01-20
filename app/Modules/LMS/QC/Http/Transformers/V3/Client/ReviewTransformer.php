@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\QC\Http\Transformers\V3\Client;
 
+use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -14,8 +15,7 @@ class ReviewTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'user',
-		'product',
-		'productItem',
+		'entity',
 		'parent',
 	];
 
@@ -47,18 +47,15 @@ class ReviewTransformer extends BaseTransformer
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
 
-    public function includeProduct(Review $review): Item
+    public function includeEntity(Review $review): Item
     {
-        $product = $review->product;
+        $entity = $review->entity;
 
-        return $this->item($product, new ProductTransformer($this->request), 'product');
-    }
+        if ($review->entity_type === ReviewType::ItemReview->getMorphClass()) {
+            return $this->item($entity, new ProductItemTransformer($this->request), 'entity');
+        }
 
-    public function includeProductItem(Review $review): Item
-    {
-        $productItem = $review->productItem;
-
-        return $this->item($productItem, new ProductItemTransformer($this->request), 'productItem');
+        return $this->item($entity, new ProductTransformer($this->request), 'entity');
     }
 
     public function includeParent(Review $review): Item

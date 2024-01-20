@@ -2,6 +2,9 @@
 
 namespace App\Modules\LMS\QC\Entities;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -9,20 +12,14 @@ use App\Core\General\Utilities\DateTime;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int id
- * @property ReviewType type
+ * @property string entity_type
+ * @property int entity_id
  * @property int user_id
- * @property int product_id
- * @property int item_id
  * @property string comment
- * @property string criticism
- * @property string audio_url
- * @property string video_url
  * @property ReviewRate rate
  * @property int parent_id
  * @property ReviewStatus status
@@ -30,31 +27,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Review extends BaseModel
 {
+    use SoftDeletes;
+
     public $table = 'lms_reviews';
 
     protected $guarded = [];
 
     protected $casts = [
-        'type' => ReviewType::class,
         'status' => ReviewStatus::class,
         'rate' => ReviewRate::class,
     ];
-
-    public static function productReviews(int $product_id, $status = null, $randomOrder = true)
-    {
-        $reviews = self::where('product_id', $product_id);
-        if (is_null($status))
-            $reviews = $reviews->where('status', ReviewStatus::PublicReview);
-        if ($randomOrder)
-            return $reviews->inRandomOrder()->get();
-        return $reviews->get();
-    }
 
     public static function itemReviews(int $itemId, $status = null, array $with = [])
     {
         $reviews = self::query()
             ->with($with)
-            ->where('item_id', $itemId);
+            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
+            ->where('entity_id', $itemId);
         if (is_null($status)) {
             $reviews = $reviews->where('status', ReviewStatus::PublicReview);
         }
@@ -64,29 +53,14 @@ class Review extends BaseModel
         return $reviews->get();
     }
 
-    public static function newForItem(ProductItem $item, int $user_id, string $comment, int $rate): self
+    public static function for(Model $item, int $userId, int $rate, string $comment = null): self
     {
         $review = new static;
-        $review->type = ReviewType::ItemReview;
-        $review->user_id = $user_id;
-        $review->product_id = $item->product_id;
-        $review->item_id = $item->id;
-        $review->comment = $comment;
-        $review->rate = $rate;
-        return $review;
-    }
-
-    public static function newForProduct(int $productId, int $userId, string $comment, int $rate, string $audioUrl = null, string $videoUrl = null): self
-    {
-        $review = new static;
-        $review->type = ReviewType::ProductReview;
-        $review->product_id = $productId;
+        $review->entity_type = $item->getMorphClass();
+        $review->entity_id = $item->getKey();
         $review->user_id = $userId;
         $review->comment = $comment;
         $review->rate = $rate;
-        $review->audio_url = $audioUrl;
-        $review->video_url = $videoUrl;
-
         return $review;
     }
 
@@ -113,14 +87,9 @@ class Review extends BaseModel
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function product(): BelongsTo
+    public function entity():MorphTo
     {
-        return $this->belongsTo(Product::class, 'product_id');
-    }
-
-    public function productItem(): BelongsTo
-    {
-        return $this->belongsTo(ProductItem::class, 'item_id');
+        return $this->morphTo();
     }
 
     public function parent(): BelongsTo
