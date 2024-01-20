@@ -33,35 +33,11 @@
         }
     </style>
     <script type="module">
+        /*TODO: Refactor js*/
         $(document).ready(function () {
-            $('#parent_id').select2({
-                placeholder: "سند مادر",
-                ajax: {
-                    url: '{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
-                            return {
-                                id: item.id,
-                                text: item.description1,
-                            };
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
             buildAccount($('.account_id'));
 
             buildRelatedEntity($('.related_entity'));
-
         });
 
         function buildAccount(elm) {
@@ -156,7 +132,6 @@
 
             lastRecord.after(html);
             html.find('.row_id').trigger('change');
-            // $('select.select2').select2()
             buildAccount(account);
             account.parent().find('span.select2').css('width', account.parent().width())
             buildRelatedEntity(relatedEntity);

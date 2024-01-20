@@ -183,9 +183,9 @@ class Enrollment extends BaseModel
 
     public function deactivate($description = ''): self
     {
-        $payload                             = $this->getPayloadAsArray();
+        $payload                             = $this->payload;
         $payload['inactivation_description'] = $description;
-        $this->payload                       = json_encode($payload);
+        $this->payload                       = $payload;
         $this->is_active                     = false;
 
         return $this;
@@ -193,10 +193,10 @@ class Enrollment extends BaseModel
 
     public function activate(): self
     {
-        $payload                             = $this->getPayloadAsArray();
-        $this->is_active                     = true;
+        $payload                             = $this->payload;
         $payload['inactivation_description'] = '';
-        $this->payload                       = json_encode($payload);
+        $this->payload                       = $payload;
+        $this->is_active                     = true;
 
         return $this;
     }
@@ -272,17 +272,6 @@ class Enrollment extends BaseModel
         $this->licence = $licence;
 
         return $this;
-    }
-
-    public function getPayloadAsArray(): array
-    {
-        if (\is_array($this->payload) && empty($this->payload)) {
-            $payload = '';
-        } else {
-            $payload = $this->payload;
-        }
-
-        return json_decode($payload, true) ?? [];
     }
 
     // Accessors

@@ -26,6 +26,8 @@ use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
 use Qirolab\Laravel\Reactions\Traits\Reactable;
 
 /**
+ * @property array $meta
+ *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Post extends BaseModel implements ReactableInterface
@@ -91,7 +93,7 @@ class Post extends BaseModel implements ReactableInterface
     /*Functions*/
     public function signal(string $type, int $value): self
     {
-        $meta = $this->getMetaAsArray();
+        $meta = $this->meta;
 
         match ($type) {
             'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
@@ -101,7 +103,7 @@ class Post extends BaseModel implements ReactableInterface
             'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
-        $this->attributes['meta'] = json_encode($meta);
+        $this->meta = $meta;
 
         return $this;
     }
@@ -136,8 +138,8 @@ class Post extends BaseModel implements ReactableInterface
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
-//            ->where('status', CommentStatus::Approved->value)
-//            ->orderByDesc('created_at');
+        //            ->where('status', CommentStatus::Approved->value)
+        //            ->orderByDesc('created_at');
     }
 
     public function approvedComments(): MorphMany
@@ -155,31 +157,29 @@ class Post extends BaseModel implements ReactableInterface
     /*Accessor*/
     public function getViewsAttribute()
     {
-        return $this->getMetaAsArray()['views'] ?? 0;
+        return $this->meta['views'] ?? 0;
     }
 
     public function getRatesAttribute()
     {
-        return $this->getMetaAsArray()['rates'] ?? 0;
+        return $this->meta['rates'] ?? 0;
     }
 
     public function setRatesAttribute($value)
     {
-        $meta = $this->getMetaAsArray();
-
+        $meta = $this->meta;
         $meta['rates'] = $value;
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->meta = $meta;
     }
 
     public function getLikesAttribute()
     {
-        return $this->getMetaAsArray()['likes'] ?? 0;
+        return $this->meta['likes'] ?? 0;
     }
 
     public function getDislikesAttribute()
     {
-        return $this->getMetaAsArray()['dislikes'] ?? 0;
+        return $this->meta['dislikes'] ?? 0;
     }
 
     public function getCreatedAtInPersianAttribute(): string
@@ -206,7 +206,9 @@ class Post extends BaseModel implements ReactableInterface
 
     public function getDeadlineInPersianAttribute(): string
     {
-        if (is_null($this->attributes['deadline'])) return '';
+        if (is_null($this->attributes['deadline'])) {
+            return '';
+        }
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
@@ -228,9 +230,11 @@ class Post extends BaseModel implements ReactableInterface
 
     public function getIsFeaturedAttribute(): bool
     {
-        $postMeta = json_decode($this->attributes['meta'], true);
-        if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
+        $postMeta = $this->meta;
+        if (isset($postMeta['is_featured']) && $postMeta['is_featured'] == 'true') {
             return true;
+        }
+
         return false;
     }
 
@@ -243,11 +247,6 @@ class Post extends BaseModel implements ReactableInterface
             AttachmentType::ATTACHMENT,
         ])->toBase()->get();
         return $attachments->groupBy('type');
-    }
-
-    public function getMetaAsArray(): array
-    {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder

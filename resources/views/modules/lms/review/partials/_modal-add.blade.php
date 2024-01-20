@@ -11,7 +11,11 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <label>کاربر</label>
-                        <select name="user_id" class="select2" id="users_list">
+                        <select name="user_id" 
+                        class="select2-template"
+                         data-template="users"
+                         data-ajax-url="{{ route('api.users.list') }}"
+                        >
                         </select>
                     </div>
                 </div>

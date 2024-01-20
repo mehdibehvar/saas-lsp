@@ -36,7 +36,6 @@ class UpdateHookValidator extends EntityValidator
             'persona_ids'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-//            'short_description'  => 'nullable|max:200',
             'file'               => 'nullable',
             'banner'             => 'nullable',
             'login_required'     => 'nullable|in:on',

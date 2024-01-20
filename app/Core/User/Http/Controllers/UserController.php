@@ -81,7 +81,7 @@ class UserController extends Controller
         $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
         $employeeService->save();
         if ($validator->get('send_login_info')) {
-            $createdUser->notify(new UserRegistrationSMSNotification($validator->get('mobile'), $password));
+            $createdUser->notify(new UserRegistrationSMSNotification((string)$validator->get('mobile'), $password));
         }
         $avatar->setAfterResponse($createdUser);
 
@@ -167,7 +167,7 @@ class UserController extends Controller
             return JsonResponse::badRequest('امکان تغییر شماره موبایل این کاربر وجود ندارد');
         }
 
-        $user->mobile = $updateMobileDirectlyValidator->get('mobile');
+        $user->mobile = (string)$updateMobileDirectlyValidator->get('mobile');
         $user->verifyMobile();
         $user->save();
 

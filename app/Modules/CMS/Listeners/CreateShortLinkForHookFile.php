@@ -44,8 +44,13 @@ class CreateShortLinkForHookFile implements ShouldQueue
 
         $defaultDomain   = DomainUtility::getDefault();
         $url             = route('cms.hook.download', $hook->id);
-        $shortLinkExists = ShortLink::query()->where('url', $url)->exists();
+        $shortLinkExists = ShortLink::query()->where('url', $url)->first();
         if ($shortLinkExists) {
+            if(!$hook->download_short_url){
+                $hook->update([
+                    'download_short_url' => $shortLinkExists->short_url,
+                ]);
+            }
             return;
         }
 

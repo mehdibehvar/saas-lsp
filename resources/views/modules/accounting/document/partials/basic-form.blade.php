@@ -30,7 +30,8 @@
                     </div>
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
-                    <select name="parent_id" id="parent_id" class="sm select2"></select>
+                    <select name="parent_id" class="sm select2-standard" data-placeholder="سند مادر"
+                            data-ajax_url="{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}"></select>
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
                     <input type="text" name="paid_at" placeholder="تاریخ پرداخت" class="datepicker pdp-el"

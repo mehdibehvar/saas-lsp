@@ -25,16 +25,19 @@ return [
             'default_value' => 'label:نام و نام خانوادگی,type:text',
             'label'         => 'نام و نام خانوادگی',
             'checked'       => true,
+            'icon'          => 'si-user-circle-r'
         ],
         'mobile' => [
             'default_value' => 'label:شماره موبایل,type:text,class:ltr',
             'label'         => 'شماره موبایل',
             'checked'       => true,
+            'icon'          => 'si-tablet-r'
         ],
         'email' => [
             'default_value' => 'label:ایمیل,type:text,class:ltr',
             'label'         => 'ایمیل',
             'checked'       => true,
+            'icon'          => 'si-email-r'
         ],
     ],
     'allowed-hook-export-extensions' => [

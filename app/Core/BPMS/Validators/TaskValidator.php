@@ -82,7 +82,7 @@ class TaskValidator extends EntityValidator
         /** @var Task $task */
         $task = request()->route('task');
 
-        $taskData = (new TaskDTO($this->get('full_name'), $this->get('mobile')))
+        $taskData = (new TaskDTO($this->get('full_name'), (string)$this->get('mobile')))
             ->setUserId($this->get('user'))
             ->setEntityType($this->get('entity_type'))
             ->setEntityId($this->get('entity_id'))

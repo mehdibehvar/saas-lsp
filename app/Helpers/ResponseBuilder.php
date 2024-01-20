@@ -240,14 +240,23 @@ class ResponseBuilder
         return $this->build();
     }
 
+    /**
+     * @param string $message
+     * @return JsonResponse
+     */
+    public function unprocessableEntity(string $message = 'Failed'): JsonResponse
+    {
+        return $this->failed($message, Response::HTTP_UNPROCESSABLE_ENTITY);
+    }
+
 
     /**
      * @param string $message
      * @return JsonResponse
      */
-    public function failed(string $message = 'Failed'): JsonResponse
+    public function failed(string $message = 'Failed', int $code = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
     {
-        $this->setStatusCode(Response::HTTP_INTERNAL_SERVER_ERROR);
+        $this->setStatusCode($code);
         $this->setStatus(false);
         $this->setMessage($message);
 

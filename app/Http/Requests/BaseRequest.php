@@ -19,6 +19,7 @@ class BaseRequest extends FormRequest
 
         $response = resolve(ResponseBuilder::class)
             ->setErrors($errors)
+            ->setMessage('اطلاعات وارد شده نامعتبر است')
             ->setStatusCode(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->build();
 
