@@ -73,6 +73,7 @@ let wordCount = {
             const labelParent = $(ckContent).data( 'label' );
             const maxCharacters = $(ckContent).data('max-characters');
             const labelTitle = $(labelParent).find('.title');
+            const labelTitleStableText = $(labelTitle).data('stable-text');
             const labelIcon = $(labelParent).find('.icon');
             const isLimitExceeded = stats.characters > maxCharacters;
 
@@ -82,7 +83,7 @@ let wordCount = {
             $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
 
             if ( stats.characters === 0 ) {
-                $(labelTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(labelTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید${labelTitleStableText}`);
             }
             else if ( isLimitExceeded ) {
                 $(labelTitle).html(`شما ${ toFaNumber(stats.characters - maxCharacters) } کاراکتر بیشتر از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
