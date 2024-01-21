@@ -6,11 +6,13 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\DTOs\ReviewDTO;
 use App\Modules\LMS\QC\Entities\Review;
-use App\Modules\LMS\QC\Enums\ReviewStatus;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Events\UpdateProductOverallReview;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
+use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
@@ -59,15 +61,14 @@ class ReviewController extends Controller
             $user = $request->user();
 
             $productItem = ProductItem::find($addReviewValidator->get('item_id'));
-            $review = Review::for(
+
+            $dto = new ReviewDTO(
                 $productItem,
                 $user->id,
-                $addReviewValidator->get('rate'),
+                ReviewRate::tryFrom($addReviewValidator->get('rate')),
                 $addReviewValidator->get('comment'),
             );
-
-            $review->status = ReviewStatus::PublicReview;
-            $review->save();
+            $review = resolve(ReviewRepository::class)->createReview($dto);
 
             UpdateProductOverallReview::dispatch($productItem);
 

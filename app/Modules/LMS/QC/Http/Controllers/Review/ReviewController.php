@@ -6,10 +6,12 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\DTOs\ReviewDTO;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
+use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\LMS\QC\Validators\Review\CreateNewReviewValidator;
 use App\Modules\LMS\QC\Validators\Review\EditReviewValidator;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -44,12 +46,14 @@ class ReviewController extends Controller
         $createNewReviewValidator = CreateNewReviewValidator::validateOrFail($request->all());
 
         $product = Product::query()->find($createNewReviewValidator->get('product_id'));
-        Review::for(
+
+        $dto = new ReviewDTO(
             $product,
             $createNewReviewValidator->get('user_id'),
-            $createNewReviewValidator->get('rate'),
+            ReviewRate::tryFrom($createNewReviewValidator->get('rate')),
             $createNewReviewValidator->get('comment'),
-        )->save();
+        );
+        resolve(ReviewRepository::class)->createReview($dto);
 
         return JsonResponse::success('ریویو ثبت شد');
     }

@@ -21,8 +21,12 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\QC\DTOs\ReviewDTO;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
+use App\Modules\LMS\QC\Enums\ReviewType;
+use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -185,7 +189,14 @@ class UserEnrollmentController
             ->orderByDesc('id')
             ->get();
 
-        $reviews = Review::itemReviews($item->id, null, ['user']);
+        $reviews = Review::query()
+            ->with('user')
+            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
+            ->where('entity_id', $itemId)
+            ->where('status', ReviewStatus::PublicReview)
+            ->orderByDesc('id')
+            ->get();
+
         $reviewsCount = $reviews->groupBy('rate');
 
         $enrollmentLogDto = new EnrollmentLogDTO(
@@ -247,9 +258,13 @@ class UserEnrollmentController
         $this->enrollmentLogService->log($enrollmentLogDto);
 
         if ($request->has('rate')) {
-            $review = Review::for($productItem, UserService::userId(), (int)$request->get('rate'), $request->get('comment'));
-            $review->status = ReviewStatus::PublicReview;
-            $review->save();
+            $dto = new ReviewDTO(
+                $productItem,
+                UserService::userId(),
+                ReviewRate::tryFrom($request->get('rate')),
+                $request->get('comment'),
+            );
+            resolve(ReviewRepository::class)->createReview($dto);
         }
 
         $chapter = ProductItem::query()
