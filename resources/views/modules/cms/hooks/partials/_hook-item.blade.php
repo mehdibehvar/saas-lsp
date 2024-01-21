@@ -26,8 +26,8 @@
            data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لندینگ' : 'لینک مستقیم را به کاربر ندهید' }}"
            target="_blank"
         ></a>
-        <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت لینک" data-jsc="copy"
-              data-value="{{ $hook->form_short_code }}"></span>
+        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-tooltip="کپی شورت لینک" data-jsc="copy"
+              data-value="{{ $hook->short_links['landing']['short-url'] ?? $hook->short_links['landing']['url'] }}"></span>
         <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

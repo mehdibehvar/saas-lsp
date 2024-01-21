@@ -25,9 +25,9 @@ use League\Fractal\Resource\Collection;
 
 class HookTransformer extends BaseTransformer
 {
-//    protected array $defaultIncludes = [
-//        'attachments',
-//    ];
+    protected array $defaultIncludes = [
+        'attachments',
+    ];
 
     protected array $availableIncludes = [
         'terms',
@@ -46,6 +46,10 @@ class HookTransformer extends BaseTransformer
         'banner',
     ];
 
+    protected array $additionalFields = [
+        'default_hook_logo'
+    ];
+
     public function includeTerms(Hook $hook): Collection
     {
         $terms = $hook->terms;
@@ -58,5 +62,10 @@ class HookTransformer extends BaseTransformer
         $attachments = $hook->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function addDefaultHookLogo(): ?string
+    {
+        return setting('hook_landing_default_logo');
     }
 }

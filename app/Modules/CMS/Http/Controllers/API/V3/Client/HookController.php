@@ -44,10 +44,10 @@ class HookController extends BaseClientAPIController
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-        $model = $this->repository->findWhere([
-            'slug' => $slug,
-            'status' => HookStatus::Published,
-        ]);
+        $model = $this->repository
+            ->where('slug', $slug)
+            ->where('status', HookStatus::Published)
+            ->first();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

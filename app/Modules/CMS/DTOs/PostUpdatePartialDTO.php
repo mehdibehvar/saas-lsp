@@ -1,0 +1,236 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Modules\CMS\DTOs;
+
+use App\Core\User\Entities\User;
+use App\Modules\CMS\Enums\PostType;
+use Illuminate\Http\Request;
+
+class PostUpdatePartialDTO
+{
+    private ?string $title;
+
+    private ?string $slug;
+
+    private ?string $type;
+
+    private ?string $content;
+
+    private ?string $thumbnail;
+
+    private ?string $media;
+
+    private ?string $mediaName;
+
+    private array $tags;
+
+    private array $categories;
+
+    private ?int $mainCategory;
+
+    private ?string $status;
+
+    private array $personaIds;
+
+    private User $user;
+
+    public static function fromRequest(Request $request): self
+    {
+        $self               = new self();
+        $self->title        = $request->get('title');
+        $self->slug         = $request->get('slug');
+        $self->type         = $request->get('type');
+        $self->content      = $request->get('content');
+        $self->thumbnail    = $request->get('thumbnail');
+        $self->media        = $request->get('media');
+        $self->mediaName    = $request->get('media_name');
+        $self->tags         = $request->get('tags', []);
+        $self->categories   = $request->get('categories', []);
+        $self->mainCategory = $request->get('main_category');
+        $self->status       = $request->get('status');
+        $self->personaIds   = $request->get('persona_ids', []);
+
+        return $self;
+    }
+
+    public function getThumbnail(): ?string
+    {
+        return $this->thumbnail;
+    }
+
+    public function setThumbnail(string $thumbnail): self
+    {
+        $this->thumbnail = $thumbnail;
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): self
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(string $type): self
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): self
+    {
+        $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getContent(): ?string
+    {
+        return $this->content;
+    }
+
+    public function setContent(string $content): self
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+
+    public function getMedia(): ?string
+    {
+        return $this->media;
+    }
+
+    public function setMedia(string $media): self
+    {
+        $this->media = $media;
+
+        return $this;
+    }
+
+    public function getMediaName(): string
+    {
+        return $this->mediaName;
+    }
+
+    public function setMediaName(string $mediaName): self
+    {
+        $this->mediaName = $mediaName;
+
+        return $this;
+    }
+
+    public function getTags(): array
+    {
+        return $this->tags;
+    }
+
+    public function setTags(array $tags): self
+    {
+        $this->tags = $tags;
+
+        return $this;
+    }
+
+    public function getCategories(): array
+    {
+        return $this->categories;
+    }
+
+    public function setCategories(array $categories): self
+    {
+        $this->categories = $categories;
+
+        return $this;
+    }
+
+    public function getMainCategory(): ?int
+    {
+        return $this->mainCategory;
+    }
+
+    public function setMainCategory(int $mainCategory): self
+    {
+        $this->mainCategory = $mainCategory;
+
+        return $this;
+    }
+
+    public function setUser(User $user): self
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function getPersonaIds(): array
+    {
+        return $this->personaIds;
+    }
+
+    public function setPersonaIds(array $personaIds): void
+    {
+        $this->personaIds = $personaIds;
+    }
+
+    public function isTypePodcastOrVideo(): bool
+    {
+        if (!$this->getType()) {
+            return false;
+        }
+
+        return \in_array($this->getType(), [
+            PostType::Video->value,
+            PostType::Podcast->value,
+        ], true);
+    }
+}

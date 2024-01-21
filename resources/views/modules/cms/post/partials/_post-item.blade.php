@@ -8,11 +8,13 @@
                 <a href="#" data-jsc="footer.edit-post">ویرایش سریع</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
+                       data-method="DELETE"
                        data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">حذف برای همیشه</a>
                 @else
                     <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
+                       data-method="PUT"
+                       data-ajax='{"route": "{{ route('cms.post.move-to-trash', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">افزودن به زباله‌دان</a>
                 @endif
             </div>
@@ -66,6 +68,7 @@
                   data-jsc="ajax-form"
                   data-after-success="refresh">
                 @csrf
+                @method('PUT')
                 <input type="hidden" name="id" value="{{ $post->id }}">
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
@@ -76,7 +79,7 @@
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
                         <label>اسلاگ</label>
-                        <input type="text" name="title" value="{{ $post->slug }}" placeholder="اسلاگ" class="ltr">
+                        <input type="text" name="slug" value="{{ $post->slug }}" placeholder="اسلاگ" class="ltr">
                     </div>
                 </div>
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
