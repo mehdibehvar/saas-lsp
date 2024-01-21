@@ -53,8 +53,6 @@ class URLTools
 
     public static function isUrl(string $url): bool
     {
-        $regex = '/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/';
-
-        return preg_match($regex, $url);
+        return filter_var($url, FILTER_VALIDATE_URL);
     }
 }
