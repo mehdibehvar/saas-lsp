@@ -8,7 +8,9 @@ class CommunityBestTopicsDto implements RichCollectorDTOs
 {
     private ?int $id;
 
-    public function getId(): int
+    private ?string $slug;
+
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -16,6 +18,18 @@ class CommunityBestTopicsDto implements RichCollectorDTOs
     public function setId(?int $id): self
     {
         $this->id = $id;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(?string $slug): self
+    {
+        $this->slug = $slug;
 
         return $this;
     }
