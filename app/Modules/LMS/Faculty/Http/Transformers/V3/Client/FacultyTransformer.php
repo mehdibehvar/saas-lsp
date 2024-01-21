@@ -14,6 +14,10 @@ class FacultyTransformer extends BaseTransformer
 		'user',
 	];
 
+    protected array $defaultIncludes = [
+        'user'
+    ];
+
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
 		'id',

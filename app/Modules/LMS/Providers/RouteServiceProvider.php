@@ -43,6 +43,7 @@ class RouteServiceProvider extends ServiceProvider
         'Product' => ['v3'],
         'Enrollment' => ['v3'],
         'QC' => ['v3'],
+        'Faculty' => ['v3'],
     ];
 
     /**
