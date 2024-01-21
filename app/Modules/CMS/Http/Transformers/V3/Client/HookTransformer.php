@@ -47,7 +47,7 @@ class HookTransformer extends BaseTransformer
     ];
 
     protected array $additionalFields = [
-        'default_hook_logo'
+        'hook_logo'
     ];
 
     public function includeTerms(Hook $hook): Collection
@@ -64,8 +64,8 @@ class HookTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
-    public function addDefaultHookLogo(): ?string
+    public function addHookLogo(): ?string
     {
-        return setting('hook_landing_default_logo');
+        return setting('logo_url') ?? setting('hook_landing_default_logo');
     }
 }
