@@ -2,74 +2,36 @@
 
 namespace App\Modules\LMS\Faculty\Http\Controllers\API\V3\Client;
 
+use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Faculty\Repositories\FacultyRepository;
 use App\Modules\LMS\Faculty\Http\Transformers\V3\Client\FacultyTransformer;
-use App\Modules\LMS\Faculty\Http\Requests\V3\Client\FacultyStoreRequest;
-use App\Modules\LMS\Faculty\Http\Requests\V3\Client\FacultyUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class FacultyController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(FacultyRepository $repository, FacultyTransformer $transformer)
     {
-        parent::__construct(resolve(FacultyRepository::class), resolve(FacultyTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
+        $this->repository->where('status', true);
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
+        return parent::index($request);
     }
-    */
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int $itemId, Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
-    }
-    */
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-    public function store(FacultyStoreRequest $request): JsonResponse
-    {
-        $model = $this->repository->create($request->validated());
+        $model = $this->repository
+            ->where('status', true)
+            ->where('user_id', $itemId)
+            ->first();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
-
-    public function update(int $id, FacultyUpdateRequest $request): JsonResponse
-    {
-        $model = $this->repository->update($request->validated(), $id);
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function delete(int $id): JsonResponse
-    {
-        $this->repository->delete($id);
-
-        return $this->response->success();
-    }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
-    }
-    */
 }
