@@ -47,8 +47,8 @@ class ReviewController extends Controller
         Review::for(
             $product,
             $createNewReviewValidator->get('user_id'),
-            $createNewReviewValidator->get('comment'),
             $createNewReviewValidator->get('rate'),
+            $createNewReviewValidator->get('comment'),
         )->save();
 
         return JsonResponse::success('ریویو ثبت شد');
