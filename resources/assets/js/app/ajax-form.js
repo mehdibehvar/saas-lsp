@@ -109,7 +109,7 @@ $(function () {
     $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
         let form = $(this);
-        if (form.data('after-success') == 'replace') {
+        if (form.data('after-success') === 'replace' && form.attr('data-stable') !== 'true') {
             $(form.data('target')).css('opacity', .4);
         }
         let ajaxForm = new AjaxForm(form);

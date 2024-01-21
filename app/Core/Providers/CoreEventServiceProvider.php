@@ -66,7 +66,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         TopicCreated::class        => [CreateShortLink::class],
         SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
         HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
-        HookUpdated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
+        HookUpdated::class         => [UpdateShortLink::class, CreateShortLinkForHookFile::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
     ];
 

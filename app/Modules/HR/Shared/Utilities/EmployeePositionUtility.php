@@ -30,19 +30,13 @@ class EmployeePositionUtility
             return false;
         }
 
-        return Employee::query()
+        return Employee::active()
             ->whereHas('position', static function (Builder $query): void {
                 $query->where('name_en', '=', 'user')
                     ->orWhere('name_en', '=', 'employee')
                 ;
             })
             ->where('user_id', $user->id)
-            ->where(static function (Builder $query): void {
-                $query->whereNull('ends_at')
-                    ->orWhereDate('ends_at', '>', now())
-                ;
-            })
-            ->where('status', '!=', EmployeeStatus::Exited)
             ->exists()
         ;
     }
@@ -53,7 +47,7 @@ class EmployeePositionUtility
             return false;
         }
 
-        return Employee::query()
+        return Employee::active()
             ->whereHas('position', static function (Builder $query): void {
                 $query
                     ->where('name_en', '!=', 'user')
@@ -61,12 +55,7 @@ class EmployeePositionUtility
                 ;
             })
             ->where('user_id', $user->id)
-            ->where(static function (Builder $query): void {
-                $query->whereNull('ends_at')
-                    ->orWhereDate('ends_at', '>', now())
-                ;
-            })
-            ->where('status', '!=', EmployeeStatus::Exited)
-            ->exists();
+            ->exists()
+        ;
     }
 }

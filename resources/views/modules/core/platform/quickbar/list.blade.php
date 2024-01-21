@@ -34,18 +34,6 @@
                     @csrf
                     <input type="hidden" id="nestable-output" name="output" value="">
                 </form>
-
-                {{--Test block--}}
-                {{--<div class="padding-x mt-4 dd" id="nestable2">
-                    <ol class="dd-list">
-                        @foreach($quickbarLinks as $quickbarLink)
-                            <li class="dd-item" data-id="{{ $quickbarLink->id }}">
-                                <div class="dd-handle w-100">{{ $quickbarLink->title }}</div>
-                            </li>
-                        @endforeach
-                    </ol>
-                </div>--}}
-
             </div>
         </section>
     </div>
@@ -170,69 +158,4 @@
             content: "\e968";
         }
     </style>
-
-    <script type="module">
-        $(document).ready(function () {
-            $(".select2_template_icon").select2({
-                ajax: {
-                    url: '{{ route('platform.icon.getForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.data.map(item => {
-                            return {
-                                id: item.class,
-                                class: item.class,
-                                text: $("<div class='select2-custom-option'><i class='"+item.class+"'></i>"+item.class+"</div>"),
-                            };
-                        });
-
-                        return {results: results};
-                    }
-                },
-                templateSelection: function (data) {
-                    let icon = data.class ?? data.text;
-
-                    return $("<div class='select2-custom-option'><i class='"+icon+"'></i>"+icon+"</div>");
-                }
-            });
-
-            $(".menu-items").select2({
-                ajax: {
-                    url: '{{ route('platform.quickbar.menuForSelect') }}',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            s: params.term,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.data.map(item => {
-                            return {
-                                id: item.icon+'_'+item.title+'_'+item.url,
-                                icon: item.icon,
-                                title: item.title,
-                                text: $("<div class='select2-custom-option'><i class='"+item.icon+"'></i>"+item.title+"</div>"),
-                            };
-                        });
-
-                        return {results: results};
-                    },
-                },
-                templateSelection: function (data) {
-                    if(data.title && data.icon) {
-                        return $("<div class='select2-custom-option'><i class='"+data.icon+"'></i>"+data.title+"</div>");
-                    }
-
-                    data = data.text.split('_');
-
-                    return $("<div class='select2-custom-option'><i class='"+data[0]+"'></i>"+data[1]+"</div>");
-                }
-            });
-        });
-    </script>
 @endsection

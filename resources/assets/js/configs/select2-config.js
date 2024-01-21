@@ -3,7 +3,6 @@ import "../../../../node_modules/select2/dist/css/select2.css";
 import templates from "./select2-templates";
 
 select2();
-
 export const select2Base = function (selector, templateName = null) {
     $(selector).each(function () {
         templateName = templateName ?? 'default';
@@ -27,11 +26,10 @@ export const select2Base = function (selector, templateName = null) {
                     };
                 },
                 processResults: function (data) {
-                    let values = data.data.data.data;
+                    let values = data.data.terms ? data.data.terms : data.data.data.data;
                     if (values == undefined) {
                         values = data.data.data;
                     }
-
                     return templateData.getResults(values)
                 },
             },

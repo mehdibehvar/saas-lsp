@@ -59,5 +59,4 @@
     @endif
 </div>
 <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/clients/hook/shortcode-native/style.scss') }}">
-<script src="{{ Vite::asset('resources/assets/js/clients/hook/landing.js') }}" type="module"></script>
 <script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode.js') }}" type="module"></script>

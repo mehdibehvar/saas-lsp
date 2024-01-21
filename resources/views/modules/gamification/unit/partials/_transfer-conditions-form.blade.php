@@ -37,18 +37,6 @@
                         </select>
                     </div>
                 </div>
-{{--                <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="transfer_conditions[min]" value="{{ $unit->transfer_conditions['min'] ?? '' }}">
-                        <label>حداقل مقدار قابل انتقال</label>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="transfer_conditions[max]" value="{{ $unit->transfer_conditions['max'] ?? '' }}">
-                        <label>حداکثر مقدار قابل انتقال</label>
-                    </div>
-                </div>--}}
                 <div class="col-4">
                     <button type="submit" class="btn-primary w-100">ذخیره</button>
                 </div>

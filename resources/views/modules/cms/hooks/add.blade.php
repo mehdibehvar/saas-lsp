@@ -48,14 +48,12 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <label class="lg text-secondary-60 fw-700">
-                                <i class="si-alert-circle-r"></i>
-                                شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.
+                            <label class="my-3 fw-700"> توضیحات کوتاه </label>
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text" >
+                                <i class="icon si-alert-circle-r"></i>
+                                <span class="title" data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.</span>
                             </label>
-                        </div>
-                        <div class="col-12">
-                            <label class="my-3 fw-400"> توضیحات کوتاه </label>
-                            <textarea class="text-editor" name="short_description"
+                            <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count" data-label=".ckeditor-word-count-label-text" data-max-characters="200"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
@@ -64,7 +62,7 @@
                                       placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
 
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
@@ -75,7 +73,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
@@ -189,7 +187,7 @@
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
                             <label>
-                                <input class="hide" type="radio" name="persona_id" checked>
+                                <input class="hide" type="radio" name="persona_id" value="" checked>
                                 <span class="fw-700">هیچکدام</span>
                             </label>
                             @foreach($transformer['personas'] as $persona)

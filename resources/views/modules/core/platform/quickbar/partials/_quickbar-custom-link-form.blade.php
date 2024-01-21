@@ -8,7 +8,12 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label style="min-width: auto">ایکون</label>
-            <select name="icon_class" class="select2_template_icon">
+            <select name="icon_class"
+             class="select2-template"
+             data-template="with-icon"
+             data-ajax-url="{{ route('platform.icon.getForSelect') }}"
+             
+             >
                 @isset($quickbarLink)
                     <option value="{{ $quickbarLink->icon_class }}">{{ $quickbarLink->icon_class }}</option>
                 @endisset
