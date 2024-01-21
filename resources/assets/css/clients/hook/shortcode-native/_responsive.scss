@@ -8,6 +8,7 @@
     @import "../_components/grid-form/xxxl";
     @import "../_components/hr/xxxl";
     @import "../_components/typography/xxxl";
+    @import "../_components/truncate-toggle/xxxl";
 }
 @media (max-width: 1399.98px){
     //partials
@@ -19,6 +20,7 @@
     @import "../_components/grid-form/xxl";
     @import "../_components/hr/xxl";
     @import "../_components/typography/xxl";
+    @import "../_components/truncate-toggle/xxl";
     ////plugins
 }
 @media (max-width: 1199.98px){
@@ -31,6 +33,7 @@
     @import "../_components/grid-form/xl";
     @import "../_components/hr/xl";
     @import "../_components/typography/xl";
+    @import "../_components/truncate-toggle/xl";
     ////plugins
 }
 @media (max-width: 991.98px){
@@ -43,6 +46,7 @@
     @import "../_components/grid-form/lg";
     @import "../_components/hr/lg";
     @import "../_components/typography/lg";
+    @import "../_components/truncate-toggle/lg";
     ////plugins
 }
 @media (max-width: 767.98px){
@@ -55,6 +59,7 @@
     @import "../_components/grid-form/md";
     @import "../_components/hr/md";
     @import "../_components/typography/md";
+    @import "../_components/truncate-toggle/md";
     ////plugins
 }
 @media (max-width: 575.98px){
@@ -67,6 +72,7 @@
     @import "../_components/grid-form/sm";
     @import "../_components/hr/sm";
     @import "../_components/typography/sm";
+    @import "../_components/truncate-toggle/sm";
     ////plugins
 }
 @media (max-width: 399.98px){
@@ -79,5 +85,6 @@
     @import "../_components/grid-form/xs";
     @import "../_components/hr/xs";
     @import "../_components/typography/xs";
+    @import "../_components/truncate-toggle/xs";
     ////plugins
 }

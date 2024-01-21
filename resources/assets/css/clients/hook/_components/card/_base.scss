@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 20px;
+    gap: 10px;
     &.#{$subClass}gap-md{
         gap: 45px;
     }
@@ -11,8 +11,8 @@
 .#{$subClass}card{
     background-color: white;
     border-radius: var(--#{$subClass}radius-lg);
-    --px: 90px;
-    --py: 80px;
+    --px: 60px;
+    --py: 60px;
     padding: var(--py) var(--px);
     @include shadow;
     .magnet-bottom{

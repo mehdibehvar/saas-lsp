@@ -1,8 +1,5 @@
 .#{$subClass}t-tags{
-    --lh: 44px;
-    font-weight: 400;
-    font-size: 17px;
-    line-height: var(--lh);
+    @include typography-text;
     > * {
         overflow-wrap: break-word;
     }
@@ -38,7 +35,6 @@
     ol,ul{
         li{
             display: block;
-            line-height: var(--lh);
             &:before{
                 position: relative;
                 width: 8px;

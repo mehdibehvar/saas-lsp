@@ -1,7 +1,7 @@
 <?php
     $subClass = 'ls-client-hook-';
     ?>
-<div class="{{ $subClass }}shortcode {{ $subClass }}card {{ $subClass }}p-sm {{ $subClass }}gap-md {{ $subClass }}bordered" data-signal="{{ $clientUrl}}/hook/{{ $hook->slug }}/signal?type=view">
+<div class="{{ $subClass }}shortcode {{ $subClass }}card {{ $subClass }}p-sm {{ $subClass }}gap-md {{ $subClass }}bordered hook-signal" data-hook-signal="{{ $clientUrl}}/hook/{{ $hook->slug }}/signal?type=view">
     <div class="row align-items-center g-4 g-md-5">
         <div class="col-xxl-6">
             <img class="{{ $subClass }}banner" src="{{ storage_url($hook->banner) }}" alt="">
