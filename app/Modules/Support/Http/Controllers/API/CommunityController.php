@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\OrNull;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Services\CommunityRichCollector;
@@ -63,10 +64,13 @@ class CommunityController extends Controller
         return JsonResponse::success('', $this->communityRichCollector->result('best_users'));
     }
 
-    public function bestTopics(Request $request, $id)
+    public function bestTopics(Request $request, $idOrSlug)
     {
+        $id = is_numeric($idOrSlug) ? $idOrSlug : null;
+        $slug = !is_numeric($idOrSlug) ? $idOrSlug : null;
         $communityBestTopics = (new CommunityBestTopicsDto())
-            ->setId($id);
+            ->setId(OrNull::intOrNull($id))
+            ->setSlug(OrNull::stringOrNull($slug));
         $this->communityRichCollector->bestTopics($request, $communityBestTopics);
 
         return JsonResponse::success('', $this->communityRichCollector->result('best_topics'));
