@@ -1,0 +1,6 @@
+.#{$subClass}fixed-bottom{
+    bottom: calc(var(--#{$subClass}gutter) * .75);
+    .#{$subClass}content {
+        padding: var(--#{$subClass}gutter);
+    }
+}
