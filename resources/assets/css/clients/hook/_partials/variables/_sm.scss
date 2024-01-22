@@ -3,7 +3,7 @@
     --#{$subClass}radius-md: 24px;
     --#{$subClass}radius-lg: 28px;
     --#{$subClass}input-padding: 8px 16px;
-    @include typographyVariables('h1',40px,900,60px);
+    @include typographyVariables('h1',34px,900,50px);
     @include typographyVariables('h2',26px,900,44px);
     @include typographyVariables('title',21px,700,35px);
     @include typographyVariables('title-sm',17px,700,36px);

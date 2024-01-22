@@ -29,15 +29,6 @@ $(function() {
     else {
         $head.append(linkElement);
     }
-    let lsClientHookShortcode = $('.ls-client-hook-shortcode');
-    let lsClientHookShortcodeDataSignal = lsClientHookShortcode.data('signal');
-
-
-//Save Shortcode Signal for Views Statistics
-    $.ajax({
-        url: lsClientHookShortcodeDataSignal,
-        type: 'POST'
-    });
 });
 
 import './functions'
