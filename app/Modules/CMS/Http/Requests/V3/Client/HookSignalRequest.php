@@ -10,7 +10,6 @@ class HookSignalRequest extends BaseSignalRequest
     {
         return [
             'type' => ['required', 'in:view'],
-            'value' => ['integer'],
             'url' => 'nullable|url',
         ];
     }

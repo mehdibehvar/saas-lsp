@@ -63,18 +63,20 @@ class PostPartialUpdateService
         }
 
         if (
-            $this->post->status->value        !== PostStatus::Published->value
-            && $this->partialDTO->getStatus() !== PostStatus::Published->value) {
-            $this->post->status = PostStatus::tryFrom($this->partialDTO->getStatus());
+            $this->post->status        !== PostStatus::Published
+            && $this->partialDTO->getStatus() !== PostStatus::Published) {
+            $this->post->status = $this->partialDTO->getStatus();
+            $this->post->save();
 
             return true;
         }
 
-        event(new PostPublished($this->post, $this->partialDTO->getUser()));
-
         $this->post->update([
             'published_at' => now(),
         ]);
+        $this->post->refresh();
+
+        event(new PostPublished($this->post, $this->partialDTO->getUser()));
 
         return true;
     }

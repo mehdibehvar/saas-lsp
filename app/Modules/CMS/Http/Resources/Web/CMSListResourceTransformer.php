@@ -39,21 +39,34 @@ class CMSListResourceTransformer extends BaseResourceTransformer
 
     private ?Collection $relatedHooks = null;
 
+    private ?Collection $postCategories = null;
+
+    private ?Collection $postTags;
+
+    private int $postCategoriesCount = 0;
+
+    private int $postTagsCount = 0;
+
     public function transform(): array
     {
         return [
             'post'       => $this->resource,
             'categories' => [
                 'data'    => $this->getCategories(),
-                'count'   => $this->getCategoriesCount(),
+                'count'   => $this->getPostCategoriesCount(),
                 'inline'  => implode(' | ', $this->getCategories()?->pluck('name_fa')->toArray() ?? []),
                 'parents' => $this->getCategories()?->whereNull('parent'),
+                'ids'     => $this->postCategories?->pluck('id')->toArray() ?? [],
             ],
             'tags' => [
                 'data'   => $this->getTags(),
-                'count'  => $this->getTagsCount(),
+                'count'  => $this->getPostTagsCount(),
                 'inline' => implode(' | ', $this->getTags()?->pluck('name_fa')->toArray() ?? []),
-                'ids'    => $this->getTags()?->pluck('id')->toArray(),
+                'ids'    => $this->postTags?->pluck('id')->toArray() ?? [],
+            ],
+            'terms' => [
+                'data' => $this->getTerms(),
+                'ids'  => $this->getTerms()?->pluck('id')->toArray(),
             ],
             'podcast_videos' => $this->getPodcastVideos(),
             'galleries'      => $this->getGalleries(),
@@ -62,6 +75,30 @@ class CMSListResourceTransformer extends BaseResourceTransformer
             'statuses'       => PostStatus::cases(),
             'types'          => PostType::cases(),
         ];
+    }
+
+    public function getPostCategories(): ?Collection
+    {
+        return $this->postCategories;
+    }
+
+    public function setPostCategories(?Collection $postCategories): self
+    {
+        $this->postCategories = $postCategories;
+
+        return $this;
+    }
+
+    public function getPostTags(): ?Collection
+    {
+        return $this->postTags;
+    }
+
+    public function setPostTags(?Collection $postTags): self
+    {
+        $this->postTags = $postTags;
+
+        return $this;
     }
 
     public function getCategories(): ?Collection
@@ -156,13 +193,27 @@ class CMSListResourceTransformer extends BaseResourceTransformer
         return $this;
     }
 
-    private function getCategoriesCount(): int
+    public function setPostCategoriesCount(int $count): self
     {
-        return $this->getCategories()?->count() ?? 0;
+        $this->postCategoriesCount = $count;
+
+        return $this;
     }
 
-    private function getTagsCount(): int
+    public function getPostCategoriesCount(): int
     {
-        return $this->getTags()?->count() ?? 0;
+        return $this->postCategoriesCount;
+    }
+
+    public function setPostTagsCount(int $count): self
+    {
+       $this->postTagsCount = $count;
+
+       return $this;
+    }
+
+    public function getPostTagsCount(): int
+    {
+        return $this->postTagsCount;
     }
 }

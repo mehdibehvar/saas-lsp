@@ -19,16 +19,14 @@ namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Http\Requests\BaseSignalRequest;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\HookUsage;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
 use App\Modules\CMS\Repositories\HookRepository;
-use App\Modules\CMS\Services\HookCustomSignal;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Models\BaseModel;
 
 class HookController extends BaseClientAPIController
 {
@@ -56,14 +54,16 @@ class HookController extends BaseClientAPIController
     {
         /** @var Hook $hook **/
         $hook = $this->repository->find($id);
-        $hookCustomSignal = new HookCustomSignal($hook);
 
         match($request->get('type')){
-            'view' => $hookCustomSignal->view(
-                (int)$request->get('value'),
-                $request->get('url'),
-            ),
+            'view' => $hook->addView(1)->save(),
         };
+
+        dispatch(function () use ($hook, $request){
+            if($request->has('url')){
+                HookUsage::log($hook, $request->get('url'));
+            }
+        })->afterResponse();
 
         return $this->response->success();
     }

@@ -1,56 +1,68 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\DTOs;
 
-use App\Core\User\Facades\UserService;
-use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\OrNull;
 use App\Modules\CMS\Enums\PostType;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class CreatePostDTO
 {
     private string $title;
 
     private string $slug;
-    private PostType|string $type;
+
+    private ?PostType $type;
+
     private array $categories;
+
     private array $tags;
-    private string $mainCategory;
-    private array $persona_ids;
+
+    private int $mainCategory;
+
+    private array $personaIds;
+
     private Carbon $deadline;
-    private array|string $author_id;
-    private string $note;
 
-    public static function fromRequest(array $data): self
-    {
-        $newCreatePostDTO = new self();
-        $newCreatePostDTO->title = $data['title'];
-        $newCreatePostDTO->slug = $data['slug'];
-        $newCreatePostDTO->type = PostType::tryFrom($data['type']) ?? '';
-        $newCreatePostDTO->categories = $data['categories'] ?? [];
-        $newCreatePostDTO->tags = $data['tags'] ?? [];
-        $newCreatePostDTO->mainCategory = $data['main_category'];
-        $newCreatePostDTO->persona_ids = $data['persona_ids'] ?? [];
-        $newCreatePostDTO->deadline = Carbon::parse($data['deadline']);
-        $newCreatePostDTO->author_id = $data['author_id'];
-        $newCreatePostDTO->note = $data['note'] ?? '';
-        if (!in_array($newCreatePostDTO->mainCategory, $newCreatePostDTO->categories))
-            $newCreatePostDTO->categories[] = $newCreatePostDTO->mainCategory;
-        return $newCreatePostDTO;
-    }
+    private array|string $authorId;
 
-    public function getCreationData(): array
+    private ?string $note;
+
+    public static function fromRequest(Request $request): self
     {
-        return [
-            'title' => $this->getTitle(),
-            'slug' => $this->getSlug(),
-            'type' => $this->getType(),
-            'persona_ids' => $this->getPersonaIds(),
-            'deadline' => $this->getDeadline(),
-            'author_id' => $this->getAuthorId(),
-            'note' => $this->getNote(),
-            'creator_id' => $this->getCreatorId(),
-            'meta' => ['is_featured' => false]
-        ];
+        $self = new self();
+
+        $self->title        = $request->get('title');
+        $self->slug         = $request->get('slug');
+        $self->type         = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
+        $self->categories   = $request->get('categories', []);
+        $self->tags         = $request->get('tags', []);
+        $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
+        $self->personaIds   = $request->get('persona_ids', []);
+        $self->deadline     = Carbon::parse($request->get('deadline'));
+        $self->authorId     = $request->get('author_id');
+        $self->note         = $request->get('note');
+        if (!\in_array($self->mainCategory, $self->categories, true)) {
+            $self->categories[] = $self->mainCategory;
+        }
+
+        return $self;
     }
 
     public function getCategories(): array
@@ -63,7 +75,7 @@ class CreatePostDTO
         return $this->tags;
     }
 
-    public function getMainCategory(): string
+    public function getMainCategory(): int
     {
         return $this->mainCategory;
     }
@@ -78,18 +90,15 @@ class CreatePostDTO
         return $this->slug;
     }
 
-
-    public function getType(): PostType|string
+    public function getType(): ?PostType
     {
         return $this->type;
     }
 
-
-    public function getPersonaIds(): string
+    public function getPersonaIds(): array
     {
-        return json_encode($this->persona_ids);
+        return $this->personaIds;
     }
-
 
     public function getDeadline(): Carbon
     {
@@ -98,16 +107,11 @@ class CreatePostDTO
 
     public function getAuthorId(): array|string
     {
-        return is_array($this->author_id) ? $this->author_id[0] : $this->author_id;
+        return \is_array($this->authorId) ? $this->authorId[0] : $this->authorId;
     }
 
     public function getNote(): string
     {
         return $this->note;
-    }
-
-    public function getCreatorId(): int
-    {
-        return UserService::user()->id;
     }
 }

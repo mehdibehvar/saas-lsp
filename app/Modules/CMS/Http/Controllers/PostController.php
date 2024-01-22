@@ -37,10 +37,24 @@ class PostController extends Controller
 
     public function create(Request $request)
     {
-        $storePostValidator = CreatePostValidator::validateOrFail($request->all());
-        $createPostDTO      = CreatePostDTO::fromRequest($storePostValidator->all());
+        CreatePostValidator::validateOrFail($request->all());
+        $createPostDTO     = CreatePostDTO::fromRequest($request);
 
-        $post = Post::query()->create($createPostDTO->getCreationData());
+        $data = [
+            'title'       => $createPostDTO->getTitle(),
+            'slug'        => $createPostDTO->getSlug(),
+            'type'        => $createPostDTO->getType(),
+            'persona_ids' => $createPostDTO->getPersonaIds(),
+            'deadline'    => $createPostDTO->getDeadline(),
+            'author_id'   => $createPostDTO->getAuthorId(),
+            'note'        => $createPostDTO->getNote(),
+            'creator_id'  => UserService::userId(),
+            'meta'        => [
+                'is_featured' => false,
+            ],
+        ];
+
+        $post = Post::query()->create($data);
 
         $this->termRepository->syncTerms(
             $post,

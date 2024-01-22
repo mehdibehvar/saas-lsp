@@ -1,7 +1,7 @@
 @foreach($categories as $category)
     <label>
         <input type="checkbox" name="categories[]" value="{{ $category->id }}"
-               @if(in_array($category->id, $transformer['post']->terms->pluck('id')->toArray())) checked="checked" @endif>
+               @if(in_array($category->id, $transformer['terms']['ids'])) checked="checked" @endif>
         @if(is_null($category->parent_id))
             <span class="fw-700">{{ $category->name_fa }}</span>
         @else

@@ -27,7 +27,6 @@ use App\Modules\CMS\DTOs\PostUpdatePartialDTO;
 use App\Modules\CMS\DTOs\UpdatePostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Enums\PostType;
 use App\Modules\CMS\Services\PostPartialUpdateService;
 use App\Modules\CMS\Validators\PartialUpdatePostValidator;
 use App\Modules\CMS\Validators\UpdatePostValidator;
@@ -61,7 +60,7 @@ class PostUpdateController
         $postPartialUpdate = new PostPartialUpdateService($post, $partialUpdateDto, $this->termRepository);
         $htmlResponse      = [];
         if ($partialUpdateDto->isTypePodcastOrVideo()) {
-            $text                 = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($partialUpdateDto->getType())->toPersian());
+            $text                 = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', $partialUpdateDto->getType()?->toPersian());
             $htmlResponse['html'] = "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>{$text}</div>";
         }
 

@@ -32,6 +32,7 @@ use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -165,6 +166,14 @@ class Post extends BaseModel implements ReactableInterface
     }
 
     // Accessor
+    public function personaIds(): Attribute
+    {
+        return new Attribute(
+            get: fn() => json_decode(($this->attributes['persona_ids'] ?? ''), true) ?? [],
+            set: fn(array $value) => $this->attributes['persona_ids'] = json_encode($value)
+        );
+    }
+
     public function getViewsAttribute()
     {
         return $this->meta['views'] ?? 0;

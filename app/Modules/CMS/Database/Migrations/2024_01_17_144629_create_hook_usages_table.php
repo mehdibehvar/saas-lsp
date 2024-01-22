@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('url');
             $table->unsignedBigInteger('hook_id');
 
+            $table->unique(['url', 'hook_id']);
+
             $table->timestamps();
         });
     }

@@ -182,6 +182,9 @@ class PostShowController
             ->get()
         ;
 
+        $postCategories = $post->categories()->count();
+        $postTagsCount = $post->tags()->count();
+
         $transformer = new CMSListResourceTransformer($request, $post);
         $transformer->setCategories($categories)
             ->setTags($tags)
@@ -189,6 +192,11 @@ class PostShowController
             ->setGalleries($galleries)
             ->setPersonas($personas)
             ->setRelatedHooks($relatedHooks)
+            ->setTerms($post->terms)
+            ->setPostCategoriesCount($postCategories)
+            ->setPostTagsCount($postTagsCount)
+            ->setPostCategories($post->categories)
+            ->setPostTags($post->tags)
         ;
 
         $transformer = $transformer->transform();

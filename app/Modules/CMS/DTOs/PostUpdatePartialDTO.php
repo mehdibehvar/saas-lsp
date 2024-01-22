@@ -17,17 +17,28 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\DTOs;
 
+use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
+use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Illuminate\Http\Request;
 
 class PostUpdatePartialDTO
 {
+
+    private array $personaIds;
+
+    private User $user;
+
+    private array $tags;
+
+    private array $categories;
+
     private ?string $title;
 
     private ?string $slug;
 
-    private ?string $type;
+    private ?PostType $type;
 
     private ?string $content;
 
@@ -37,32 +48,24 @@ class PostUpdatePartialDTO
 
     private ?string $mediaName;
 
-    private array $tags;
-
-    private array $categories;
-
     private ?int $mainCategory;
 
-    private ?string $status;
-
-    private array $personaIds;
-
-    private User $user;
+    private ?PostStatus $status;
 
     public static function fromRequest(Request $request): self
     {
         $self               = new self();
         $self->title        = $request->get('title');
         $self->slug         = $request->get('slug');
-        $self->type         = $request->get('type');
+        $self->type         = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
         $self->content      = $request->get('content');
         $self->thumbnail    = $request->get('thumbnail');
         $self->media        = $request->get('media');
         $self->mediaName    = $request->get('media_name');
         $self->tags         = $request->get('tags', []);
         $self->categories   = $request->get('categories', []);
-        $self->mainCategory = $request->get('main_category');
-        $self->status       = $request->get('status');
+        $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
+        $self->status       = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
         $self->personaIds   = $request->get('persona_ids', []);
 
         return $self;
@@ -80,24 +83,24 @@ class PostUpdatePartialDTO
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): ?PostStatus
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): self
+    public function setStatus(PostStatus $status): self
     {
         $this->status = $status;
 
         return $this;
     }
 
-    public function getType(): ?string
+    public function getType(): ?PostType
     {
         return $this->type;
     }
 
-    public function setType(string $type): self
+    public function setType(PostType $type): self
     {
         $this->type = $type;
 
@@ -229,8 +232,8 @@ class PostUpdatePartialDTO
         }
 
         return \in_array($this->getType(), [
-            PostType::Video->value,
-            PostType::Podcast->value,
+            PostType::Video,
+            PostType::Podcast,
         ], true);
     }
 }
