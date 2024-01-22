@@ -2,12 +2,15 @@
     padding-top: 65px;
 }
 .#{$subClass}section-header{
-    .#{$subClass}t-h1{
-        margin: 16px 0 80px;
+    .#{$subClass}shape-side{
+        margin: 60px 0 50px;
     }
 }
 .#{$subClass}section-form{
     .#{$subClass}shape-svg-arrow{
+        display: none;
+    }
+    .#{$subClass}shape-footer-line {
         display: none;
     }
 }

@@ -1,5 +1,6 @@
 :root{
     @include colors;
+    --#{$subClass}gutter: 14px;
     --#{$subClass}radius-sm: 16px;
     --#{$subClass}radius-md: 30px;
     --#{$subClass}radius-lg: 40px;
