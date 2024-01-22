@@ -40,4 +40,10 @@
         height: 20px;
         @include transition-fill;
     }
+    &.#{$subClass}icon-lg{
+        svg {
+            width: 25px;
+            height: 25px;
+        }
+    }
 }

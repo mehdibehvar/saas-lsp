@@ -15,6 +15,14 @@
 .#{$subClass}shadow{
     @include shadow
 }
+
+@mixin shadow-mix{
+    box-shadow: 0 0 50px rgba(66, 141, 237, 0.1) , 0 0 14px rgba(66, 141, 237, 0.1);
+}
+.#{$subClass}shadow-mix{
+    @include shadow-mix
+}
+
 @mixin utilityClass($mediaQuery){
     .#{$subClass}d-none#{$mediaQuery}{
         display: none !important;

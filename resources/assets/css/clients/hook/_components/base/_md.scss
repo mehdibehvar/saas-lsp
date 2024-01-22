@@ -3,7 +3,10 @@
 }
 .#{$subClass}section-header{
     .#{$subClass}t-h1{
-        margin: 20px 0 90px;
+        margin-top: 20px;
+    }
+    .#{$subClass}shape-side{
+        margin: 60px 0 60px;
     }
 }
 .#{$subClass}section-form{
@@ -14,6 +17,9 @@
     }
     .#{$subClass}card{
         margin-bottom: 90px;
+    }
+    .#{$subClass}shape-footer-line {
+        right: -70px;
     }
 }
 .#{$subClass}section-footer{
