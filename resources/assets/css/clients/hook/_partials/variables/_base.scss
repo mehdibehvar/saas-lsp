@@ -1,6 +1,7 @@
 :root{
     @include colors;
     --#{$subClass}gutter: 14px;
+    --#{$subClass}radius-xs: 12px;
     --#{$subClass}radius-sm: 16px;
     --#{$subClass}radius-md: 30px;
     --#{$subClass}radius-lg: 40px;
@@ -8,6 +9,7 @@
     --base-gutter: .5rem !important;
     @include typographyVariables('h1',60px,900,79px);
     @include typographyVariables('h2',44px,900,74px);
+    @include typographyVariables('h3',34px,800,58px);
     @include typographyVariables('text',17px,500,38px);
     @include typographyVariables('text-bold',17px,800,38px);
     @include typographyVariables('title',24px,700,40px);
