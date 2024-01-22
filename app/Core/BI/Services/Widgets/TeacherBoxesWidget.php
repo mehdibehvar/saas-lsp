@@ -28,6 +28,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\Support\Entities\Topic;
 
 class TeacherBoxesWidget extends BaseWidget
@@ -51,7 +52,7 @@ class TeacherBoxesWidget extends BaseWidget
 
         $topicCount = $this->getTopicCount($productItemIds);
 
-        list($reviewCount, $rate) = $this->getReviewCountAndSum($productIds, $productItemIds);
+        list($reviewCount, $rate) = $this->getReviewCountAndSum($productItemIds);
 
         $incomeTotal = $this->getIncomeTotal();
 
@@ -156,12 +157,12 @@ class TeacherBoxesWidget extends BaseWidget
         ;
     }
 
-    private function getReviewCountAndSum(array $productIds, array $productItemIds): array
+    private function getReviewCountAndSum(array $productItemIds): array
     {
         $review = Review::query()
             ->selectRaw('SUM(rate) as sum_rate, COUNT(id) as total_count')
-            ->whereIn('product_id', $productIds)
-            ->whereIn('item_id', $productItemIds)
+            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
+            ->whereIn('entity_id', $productItemIds)
             ->first()
         ;
 

@@ -169,7 +169,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         $allCount = $result->count();
 
         $query = Review::query()
-            ->where('product_id', $courseId)
+            ->wherehas('entity', fn ($query) => $query->where('product_id', $courseId))
         ;
 
         $sumRate   = $query->sum('rate');

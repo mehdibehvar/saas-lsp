@@ -9,11 +9,11 @@
             <div class="separator si-star-r d-none d-md-flex"></div>
             <div class="list-col sm">
                 <small class="subtitle">امتیاز</small>
-                <span class="title">{{ $review->rate ? \App\Modules\LMS\QC\Enums\ReviewRate::tryFrom($review->rate)->toPersian() : '-' }}</span>
+                <span class="title">{{ $review->rate->toPersian() }}</span>
             </div>
             <div class="list-col lg">
                 <small class="subtitle">دوره</small>
-                <span class="title">{{ $review->product->title }}</span>
+                <span class="title">{{ $review->entity_type === \App\Modules\LMS\QC\Enums\ReviewType::ItemReview->getMorphClass() ? $review->entity->product->title : $review->entity->title }}</span>
             </div>
         </div>
         <span class="title text-success d-none d-lg-flex">{{ $review->status_in_persian }}</span>
@@ -27,14 +27,14 @@
                 <select name="rate" name="rate">
                     <option value="" selected="selected">انتخاب کنید ...</option>
                     @foreach($reviewRate as $rate)
-                        <option value="{{ $rate->value }}" {{ $review->rate && \App\Modules\LMS\QC\Enums\ReviewRate::tryFrom($review->rate) == $rate->value ? 'selected' :''  }}>{{ $rate->toPersian() }}</option>
+                        <option value="{{ $rate->value }}" {{ $review->rate === $rate ? 'selected' : ''  }}>{{ $rate->toPersian() }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="col-sm-6">
                 <select name="status">
                     @foreach($reviewStatus as $status)
-                        <option value="{{ $status->value }}" {{ $review?->status == $status->value ? 'selected' :''  }}>{{ $status->toPersian() }}</option>
+                        <option value="{{ $status->value }}" {{ $review->status == $status ? 'selected' :''  }}>{{ $status->toPersian() }}</option>
                     @endforeach
                 </select>
             </div>

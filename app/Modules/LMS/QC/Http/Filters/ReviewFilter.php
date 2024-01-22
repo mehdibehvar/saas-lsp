@@ -14,11 +14,9 @@ class ReviewFilter extends EntityFilter
 
     public function search(string $keyword = null): self
     {
-        $this->query
-            ->orWhere('comment', 'like', "%$keyword%")
-            ->orWhere('criticism', 'like', "%$keyword%")
-            ->orWhere('audio_url', 'like', "%$keyword%")
-            ->orWhere('video_url', 'like', "%$keyword%");
+        if ($keyword) {
+            $this->query->where('comment', 'like', "%$keyword%");
+        }
 
         return $this;
     }
