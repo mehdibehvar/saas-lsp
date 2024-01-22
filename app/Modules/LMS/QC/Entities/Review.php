@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\QC\Entities;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -10,7 +9,6 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Core\General\Utilities\DateTime;
 use App\Modules\LMS\QC\Enums\ReviewRate;
-use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -27,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Review extends BaseModel
 {
-    use SoftDeletes;
+//    use SoftDeletes;
 
     public $table = 'lms_reviews';
 
@@ -37,32 +35,6 @@ class Review extends BaseModel
         'status' => ReviewStatus::class,
         'rate' => ReviewRate::class,
     ];
-
-    public static function itemReviews(int $itemId, $status = null, array $with = [])
-    {
-        $reviews = self::query()
-            ->with($with)
-            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
-            ->where('entity_id', $itemId);
-        if (is_null($status)) {
-            $reviews = $reviews->where('status', ReviewStatus::PublicReview);
-        }
-
-        $reviews->orderByDesc('id');
-
-        return $reviews->get();
-    }
-
-    public static function for(Model $item, int $userId, int $rate, string $comment = null): self
-    {
-        $review = new static;
-        $review->entity_type = $item->getMorphClass();
-        $review->entity_id = $item->getKey();
-        $review->user_id = $userId;
-        $review->comment = $comment;
-        $review->rate = $rate;
-        return $review;
-    }
 
     /*Accessors*/
 
