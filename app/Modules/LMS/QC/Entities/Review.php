@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Review extends BaseModel
 {
-    use SoftDeletes;
+//    use SoftDeletes;
 
     public $table = 'lms_reviews';
 
