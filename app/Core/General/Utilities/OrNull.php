@@ -21,7 +21,7 @@ class OrNull
 {
     public static function intOrNull(null|int|string $input): ?int
     {
-        if (null === $input) {
+        if (!is_numeric($input)) {
             return null;
         }
 

@@ -128,6 +128,7 @@ class AppServiceProvider extends ServiceProvider
         (new CustomRequestValidation())->extendValidation();
     }
 
+    // TODO: remove core platform table.
     private function cachePlatformModules(): void
     {
         if (!Schema::hasTable('core_platform')) {
