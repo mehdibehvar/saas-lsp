@@ -7,7 +7,7 @@ $(function() {
     let truncateBtn = $('.ls-client-hook-toggle-btn')
 
     if($(truncateToggle).height() > 800){
-        $(truncateToggle).addClass('active')
+        // $(truncateToggle).addClass('active')
         $('.ls-client-hook-sticky-bottom').removeClass('ls-client-hook-d-none')
     }
 
