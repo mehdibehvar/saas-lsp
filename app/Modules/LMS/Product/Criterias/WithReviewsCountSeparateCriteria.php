@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Product\Criterias;
 
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
@@ -25,13 +26,11 @@ class WithReviewsCountSeparateCriteria implements CriteriaInterface
 {
     public function apply($model, RepositoryInterface $repository)
     {
-        return $model->withCount([
-            'reviews',
-            'reviews as reviews_excellent' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', 5),
-            'reviews as reviews_very_good' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', 4),
-            'reviews as reviews_good' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', 3),
-            'reviews as reviews_bad' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', 2),
-            'reviews as reviews_very_bad' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', 1),
-        ]);
+        $eager = ['reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)];
+        foreach (ReviewRate::cases() as $case) {
+            $name = 'reviews as reviews_'.str($case->name)->snake()->value().'_count';
+            $eager[$name] = fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', $case);
+        }
+        return $model->withCount($eager);
     }
 }
