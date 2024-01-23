@@ -53,15 +53,16 @@ class Hook extends BaseShortcode
 
     private function form(HookEntity $hook, string $hookUrl): ?string
     {
-        $clientUrl       = setting('client_url');
-        $user            = UserService::user();
-        $showLoginForm   = null !== $user ? false : $hook->fields['conditions']['required_login'];
-        $downloadHookUrl = sprintf('%s/download', $hookUrl);
-        $subClass        = $this->subClass;
+        $clientUrl         = setting('client_url');
+        $user              = UserService::user();
+        $showLoginForm     = null !== $user ? false : $hook->fields['conditions']['required_login'];
+        $downloadHookUrl   = sprintf('%s/download', $hookUrl);
+        $subClass          = $this->subClass;
+        $activeInputsCount = collect($hook->fields['inputs'])->where('active', true)->count();
 
         return WebResponse::viewRender(
             'modules.core.shortcode.hook.hook',
-            compact('hook', 'downloadHookUrl', 'clientUrl', 'showLoginForm', 'subClass')
+            compact('hook', 'downloadHookUrl', 'clientUrl', 'showLoginForm', 'subClass', 'activeInputsCount')
         );
     }
 
