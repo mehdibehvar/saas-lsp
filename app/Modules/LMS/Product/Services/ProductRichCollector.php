@@ -16,6 +16,7 @@ use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -283,11 +284,25 @@ class ProductRichCollector extends RichCollector
     {
         /** @var Product $product */
         $product = Product::query()->find($data['product_id']);
-        $mainTeacher = $product?->mainTeacher();
+
+        $teachers = $product->userFaculty()
+            ->with('employee.position', 'resume')
+            ->get();
+
+        $mainTeacher = $teachers->where('pivot.is_main', true)
+            ->where('pivot.type', FacultyType::Teacher->value)
+            ->first();
+
+        $others = [];
+        $otherTeacher = $teachers->where('pivot.is_main', false)->values();
+        foreach ($otherTeacher as $index => $item) {
+            $others[$index]['type'] = $item->pivot->type === FacultyType::Teacher->value ? 'teacher' : 'mentor';
+            $others[$index]['user'] = $item->toArray();
+        }
 
         $this->data['faculty'] = [
             'main_teacher' => null !== $mainTeacher ? new UserResourceCollection($mainTeacher) : [],
-            'others' => $product?->allFacultyMembersExceptsMainTeacher(),
+            'others' => $others,
         ];
     }
 

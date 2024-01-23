@@ -182,6 +182,32 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
 
     private function product(): array
     {
+        $teachers = [];
+        $ordinal = ['main', 'second', 'third'];
+        foreach ($this->product->userFaculty as $key => $item) {
+            $numberWord = $ordinal[$key];
+            if ($item->pivot->is_main) {
+                $teachers["{$numberWord}_teacher"] = [
+                    'id' => $item->id,
+                    'share' => $item->pivot->share,
+                    'type' => $item->pivot->type,
+                    'level' => $item->pivot->level,
+                ];
+            } else {
+                $teachers["{$numberWord}_teacher"] = [
+                    'id' => $item->id,
+                    'share' => $item->pivot->share,
+                    'type' => $item->pivot->type,
+                    'level' => $item->pivot->level,
+                ];
+            }
+        }
+        $teacherCount = count($teachers);
+        for ($i = $teacherCount; $i < 3; $i++) {
+            $numberWord = $ordinal[$i];
+            $teachers["{$numberWord}_teacher"] = null;
+        }
+
         return [
             'id' => $this->product->id,
             'type' => $this->product->type,
@@ -201,9 +227,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'tags' => $this->product->tags,
             'gift_products' => $this->product->gift_products,
             'gift_products_ids' => !is_null($this->product->gift_products) ? implode(', ', $this->product->gift_products_ids) : null,
-            'mentors' => $this->product->mentors,
             'estimated_time' => $this->product->estimated_time,
-            'faculty' => $this->product->faculty,
             'price' => $this->product->price ?? '',
             'max_discount_percent' => $this->product->max_discount_percent,
             'status' => $this->product->status,
@@ -217,20 +241,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'cycle_days' => $this->product->cycle_days,
             'community_id' => $this->product->community_id,
             'creator_id' => $this->product->creator_id,
-            'teachers' => [
-                'main_teacher' => isset($this->product->teachers_id[0]) ? [
-                    'id' => ($this->product->teachers_id[0] ?? ''),
-                    'share' => ($this->product->teachers_share[0] ?? '')
-                ] : null,
-                'second_teacher' => isset($this->product->teachers_id[1]) ? [
-                    'id' => ($this->product->teachers_id[1] ?? ''),
-                    'share' => ($this->product->teachers_share[1] ?? ''),
-                ] : null,
-                'third_teacher' => isset($this->product->teachers_id[2]) ? [
-                    'id' => ($this->product->teachers_id[2] ?? ''),
-                    'share' => ($this->product->teachers_share[2] ?? ''),
-                ] : null,
-            ],
+            'teachers' => $teachers,
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
         ];

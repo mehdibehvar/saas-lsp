@@ -275,8 +275,8 @@
                             <div class="line-separator">
                                 اطلاعات مدرس
                             </div>
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
+                            <div class="row align-items-center mt-3 mt-sm-0">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <label for="teacher_id">مدرس اصلی </label>
                                         <select name="teacher_id" id="teacher_id">
@@ -288,19 +288,41 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xl-2 col-sm-2 col-3">
-                                    <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['main_teacher']['share'] ?? null }}" autocomplete="off">
+                                <div class="col-sm-3 col-3">
+                                    <div class="input-group">
+                                        <label for="teacher_share">
+                                            <span class="d-none d-sm-flex">درصد</span>
+                                            <span class="d-sm-none">٪</span>
+                                        </label>
+                                        <input type="number" name="teacher_share" id="teacher_share" class="text-center ltr" placeholder="سهم"
+                                               value="{{ $productTransformer['product']['teachers']['main_teacher']['share'] ?? null }}" autocomplete="off">
+                                    </div>
                                 </div>
-                                <div class="col-sm-2 col-1">
-                                    <label>
-                                        <span class="d-none d-sm-flex">درصد</span>
-                                        <span class="d-sm-none">٪</span>
-                                    </label>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher_type">مدرس یا منتور</label>
+                                        <select name="teacher_type" id="teacher_type">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyType::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['main_teacher']['type'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher_level">سطح</label>
+                                        <select name="teacher_level" id="teacher_level">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyLevel::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['main_teacher']['level'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row align-items-center mt-3 mt-sm-0">
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <label for="teacher2_id">مدرس دوم </label>
                                         <select name="teacher2_id" id="teacher2_id">
@@ -312,18 +334,41 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xl-2 col-sm-2 col-3">
-                                    <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['second_teacher']['share'] ?? null }}" autocomplete="off"></div>
-                                <div class="col-sm-2 col-1">
-                                    <label>
-                                        <span class="d-none d-sm-flex">درصد</span>
-                                        <span class="d-sm-none">٪</span>
-                                    </label>
+                                <div class="col-sm-3 col-3">
+                                    <div class="input-group">
+                                        <label for="teacher2_share">
+                                            <span class="d-none d-sm-flex">درصد</span>
+                                            <span class="d-sm-none">٪</span>
+                                        </label>
+                                        <input type="number" name="teacher2_share" id="teacher2_share" class="text-center ltr" placeholder="سهم"
+                                               value="{{ $productTransformer['product']['teachers']['second_teacher']['share'] ?? null }}" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher2_type">مدرس یا منتور</label>
+                                        <select name="teacher2_type" id="teacher2_type">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyType::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['second_teacher']['type'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher2_level">سطح</label>
+                                        <select name="teacher2_level" id="teacher2_level">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyLevel::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['second_teacher']['level'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row align-items-center mt-3 mt-sm-0">
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <div class="input-group">
                                         <label for="teacher3_id">مدرس سوم </label>
                                         <select name="teacher3_id" id="teacher3_id">
@@ -335,15 +380,37 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xl-2 col-sm-2 col-3">
-                                    <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
-                                           value="{{ $productTransformer['product']['teachers']['third_teacher']['share'] ?? null }}" autocomplete="off">
+                                <div class="col-sm-3 col-3">
+                                    <div class="input-group">
+                                        <label for="teacher3_share">
+                                            <span class="d-none d-sm-flex">درصد</span>
+                                            <span class="d-sm-none">٪</span>
+                                        </label>
+                                        <input type="number" name="teacher3_share" id="teacher3_share" class="text-center ltr" placeholder="سهم"
+                                               value="{{ $productTransformer['product']['teachers']['third_teacher']['share'] ?? null }}" autocomplete="off">
+                                    </div>
                                 </div>
-                                <div class="col-sm-2 col-1">
-                                    <label>
-                                        <span class="d-none d-sm-flex">درصد</span>
-                                        <span class="d-sm-none">٪</span>
-                                    </label>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher3_type">مدرس یا منتور</label>
+                                        <select name="teacher3_type" id="teacher3_type">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyType::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['third_teacher']['type'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-2">
+                                    <div class="input-group">
+                                        <label for="teacher3_level">سطح</label>
+                                        <select name="teacher3_level" id="teacher3_level">
+                                            @foreach(\App\Modules\LMS\Faculty\Enums\FacultyLevel::cases() as $case)
+                                                <option value="{{ $case->value }}"
+                                                        {{ ($productTransformer['product']['teachers']['third_teacher']['level'] ?? null) === $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
 
@@ -405,6 +472,7 @@
                         <div class="ajax-response mt-4"></div>
                     </div>
                 </div>
+
             </form>
         </section>
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Services;
 
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
@@ -24,7 +25,12 @@ class ProductParamService
                 },
                 'enrollments'
             ])
-            ->with(array_merge(['terms'], $this->productParamDTO->getWith()))
+            ->with(array_merge([
+                'terms',
+                'userFaculty' => fn ($query) => $query->wherePivot('is_main', true)
+                    ->wherePivot('type', FacultyType::Teacher)
+                    ->with('employee.position', 'resume')
+            ], $this->productParamDTO->getWith()))
             ->search($this->productParamDTO->getSearchKey())
             ->onSale()
             ->superType($this->productParamDTO->getSuperType())
@@ -39,7 +45,7 @@ class ProductParamService
             ->paginate($this->productParamDTO->getPerPage(), ['*'], 'page', $this->productParamDTO->getPage());
 
         $products->each(function ($product) {
-            $product->main_teacher = $product->mainTeacher();
+            $product->main_teacher = $product->userFaculty->first();
         });
 
         ProductsResource::collection($products);

@@ -6,6 +6,7 @@ use App\Core\BI\Services\Enums\CardTypeEnum;
 use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -74,7 +75,10 @@ class MentorBoxesWidget extends BaseWidget
     private function getProductIds(): array
     {
         return Product::query()
-            ->whereJsonContains('mentors', $this->user->id)
+            ->whereHas('userFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+                    ->where('lms_product_faculty.type', FacultyType::Mentor)
+            )
             ->get(['id'])
             ->pluck('id')
             ->toArray();

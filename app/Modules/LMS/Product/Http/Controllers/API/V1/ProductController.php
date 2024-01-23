@@ -8,6 +8,7 @@ use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\DTOs\ProductParamDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -371,6 +372,7 @@ class ProductController extends Controller
             return DB::transaction(function () use ($productInfo, $request, $productSaveService) {
                 $product = $productSaveService->save();
                 $product->terms()->sync($this->terms);
+                $product->userFaculty()->sync($productInfo->getTeachers());
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
@@ -452,10 +454,24 @@ class ProductController extends Controller
 
     public function getFaculty(Request $request, Product $product)
     {
+        $teachers = $product->userFaculty()
+            ->with('employee.position', 'resume')
+            ->get();
+
+        $mainTeacher = $teachers->where('pivot.is_main', true)
+            ->where('pivot.type', FacultyType::Teacher->value)
+            ->first();
+
+        $others = [];
+        $otherTeacher = $teachers->where('pivot.is_main', false)->values();
+        foreach ($otherTeacher as $index => $item) {
+            $others[$index]['type'] = $item->pivot->type === FacultyType::Teacher->value ? 'teacher' : 'mentor';
+            $others[$index]['user'] = $item->toArray();
+        }
         //TODO: Avatar
         return JsonResponse::success('', [
-            'main_teacher' => $product->mainTeacher(),
-            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+            'main_teacher' => $mainTeacher,
+            'others' => $others,
         ]);
     }
 

@@ -15,6 +15,7 @@ use App\Modules\LMS\Enrollment\Http\Resources\FreeProductForEmployeeResourceTran
 use App\Modules\LMS\Enrollment\Http\Resources\StartItemTransformerResourceCollection;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -72,10 +73,15 @@ class UserEnrollmentController
             ->where(function (Builder $query) use ($enrollments) {
                 $query->whereNotIn('id', $enrollments->pluck('entity_id')->toArray());
             })
+            ->with([
+                'userFaculty' => fn ($query) => $query->wherePivot('is_main', true)
+                    ->wherePivot('type', FacultyType::Teacher)
+                    ->with('employee.position', 'resume')
+            ])
             ->get();
 
         $freeProductsForCurrentUser->each(function ($product) {
-            $product->main_teacher = $product->mainTeacher();
+            $product->main_teacher = $product->userFaculty->first();
         });
 
         $freeProductsForCurrentUser = FreeProductForEmployeeResourceTransformer::collection($request, $freeProductsForCurrentUser);
@@ -108,7 +114,11 @@ class UserEnrollmentController
                 $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                     ->whereNotNull('published_at');
             }
+        ])->load([
+            'userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)->wherePivot('is_main', true)
         ]);
+        $product->main_teacher = $product->userFaculty->first();
+
         $chapters = ProductItem::query()
             ->withCount(['items'])
             ->where('product_id', $product->id)
@@ -174,7 +184,19 @@ class UserEnrollmentController
         $nextChapter = $chapter->next();
         $prevChapter = $chapter->prev();
 
-        $item = ProductItem::with(['attachments', 'log'])->whereNotNull('published_at')->findOrFail($itemId);
+        $eagerCount = ['reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)];
+        foreach (ReviewRate::cases() as $case) {
+            $name = str($case->name)->snake()->value();
+            $eagerCount["reviews as {$name}"] = fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', $case);
+        }
+        $item = ProductItem::with([
+            'attachments',
+            'log',
+            'reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)
+        ])
+            ->withCount($eagerCount)
+            ->whereNotNull('published_at')
+            ->findOrFail($itemId);
         $nextItem = $item->next();
         $prevItem = $item->prev();
 
@@ -188,16 +210,6 @@ class UserEnrollmentController
             ->where('entity_id', $item->id)
             ->orderByDesc('id')
             ->get();
-
-        $reviews = Review::query()
-            ->with('user')
-            ->where('entity_type', ReviewType::ItemReview->getMorphClass())
-            ->where('entity_id', $itemId)
-            ->where('status', ReviewStatus::PublicReview)
-            ->orderByDesc('id')
-            ->get();
-
-        $reviewsCount = $reviews->groupBy(fn ($item) => $item->rate->value);
 
         $enrollmentLogDto = new EnrollmentLogDTO(
             $product,
@@ -217,8 +229,6 @@ class UserEnrollmentController
             ->setChapterItemsLogCount($chapterItemsLogCount)
             ->setChapter($chapter)
             ->setTopics($topics)
-            ->setReviews($reviews)
-            ->setReviewsCount($reviewsCount)
             ->setUser($user);
 
         if ($nextChapter) {

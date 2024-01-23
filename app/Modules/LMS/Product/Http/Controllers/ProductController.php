@@ -14,6 +14,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\Positions;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -59,10 +60,15 @@ class ProductController extends Controller
                 },
                 'enrollments'
             ])
+            ->with(['userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)->wherePivot('is_main', true)])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
+
+        foreach ($products as $product) {
+            $product->main_teacher = $product->userFaculty->first();
+        }
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -92,7 +98,7 @@ class ProductController extends Controller
         $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $personas = Persona::all();
-        $product->load('terms');
+        $product->load(['terms', 'userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)]);
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()
