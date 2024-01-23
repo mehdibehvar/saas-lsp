@@ -1,0 +1,9 @@
+.#{$subClass}t-hr.#{$subClass}responsive-xxxl{
+    text-align: center;
+    &:before{
+        right: calc(50% - 70px);
+    }
+    &:after{
+        right: calc(50% - 49px);
+    }
+}

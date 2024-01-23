@@ -11,4 +11,25 @@
     margin-top: 20px !important;
     margin-bottom: 20px !important;
 }
+.#{$subClass}pt-0{
+    padding-top: 0 !important;
+}
+.#{$subClass}op-50{
+    opacity: .5 !important;
+}
+.#{$subClass}op-65{
+    opacity: .65 !important;
+}
+.#{$subClass}op-75{
+    opacity: .75 !important;
+}
+.#{$subClass}fw-700{
+    font-weight: 700 !important;
+}
+.#{$subClass}fw-800{
+    font-weight: 800 !important;
+}
+.#{$subClass}fw-900{
+    font-weight: 900 !important;
+}
 @include utilityClass('');

@@ -20,6 +20,12 @@
 .#{$subClass}t-h2{
     @include typography-h2
 }
+@mixin typography-h3{
+    @include typographyProperty('h3');
+}
+.#{$subClass}t-h3{
+    @include typography-h3
+}
 @mixin typography-text{
     @include typographyProperty('text');
 }
