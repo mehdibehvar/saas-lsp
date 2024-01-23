@@ -21,6 +21,7 @@ use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Product\Criterias\WithReviewsCountSeparateCriteria;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Repositories\ProductItemRepository;
@@ -63,7 +64,8 @@ class ProductItemController extends BaseClientAPIController
 
     public function show(int $id, Request $request): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->pushCriteria(resolve(WithReviewsCountSeparateCriteria::class));
 
         $model = $this->repository->find($id);
 

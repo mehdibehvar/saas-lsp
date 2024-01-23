@@ -51,16 +51,16 @@ class RouteServiceProvider extends ServiceProvider
         $module = str(get_class($this))->between('Modules\\', '\\Providers')->value();
         $lowerModule = str($module)->lower()->value();
         foreach ($this->mapRoutesModule as $subModule => $versions) {
+            $lowerSubModule = str($subModule)->lower()->value();
             foreach ($versions as $version) {
-                $studlySubModule = str($subModule)->studly()->value();
                 foreach ([/*'admin',*/ 'client'] as $side) {
-                    $dir = module_path($module, "{$studlySubModule}/Routes/api/{$side}/{$version}.php");
-                    if (!file_exists($dir)){
+                    $dir = module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php");
+                    if ($lowerModule === $lowerSubModule){
                         $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
                     }
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
                         ->middleware('api')
-                        ->name("{$lowerModule}.{$subModule}.")
+                        ->name("{$lowerModule}.{$lowerSubModule}.")
                         ->group($dir);
                 }
             }
