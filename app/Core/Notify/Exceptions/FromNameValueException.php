@@ -17,4 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Exceptions;
 
-class FromNameValueException extends \Exception {}
+class FromNameValueException extends \Exception
+{
+}

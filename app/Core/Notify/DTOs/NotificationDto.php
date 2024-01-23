@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Contracts\EmailTemplateAbstract;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
 
 class NotificationDto
 {

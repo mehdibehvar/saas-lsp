@@ -20,13 +20,13 @@ namespace App\Core\Notify\Services\InstantNotify;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\DTOs\NotificationInstantDTO;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\NotificationService\NotificationService;
+use App\Core\Notify\Services\Notifications\NotificationCreator;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use http\Exception\RuntimeException;
+use RuntimeException;
 use Illuminate\Database\Eloquent\Builder;
 
 class InstantNotify
@@ -148,8 +148,8 @@ class InstantNotify
                 ->setType($notificationChannel->getNotificationType()->name)
                 ->setUsers($userIds);
 
-            resolve(NotificationService::class)
-                ->createNotification($notificationDto);
+            resolve(NotificationCreator::class)
+                ->create($notificationDto);
         }
     }
 }

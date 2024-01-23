@@ -23,6 +23,7 @@ use App\Core\Notify\Criteria\Notification\PublicVisibilityCriteria;
 use App\Core\Notify\Criteria\NotificationUser\RetryableNotificationUserCriteria;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -86,5 +87,12 @@ class NotificationUserRepository extends BaseRepository
         };
 
         return $this;
+    }
+
+    public function setTemplate(int $notificationUserId, BaseNotificationTemplate $template): NotificationUser
+    {
+        return $this->update([
+            'template' => $template,
+        ], $notificationUserId);
     }
 }
