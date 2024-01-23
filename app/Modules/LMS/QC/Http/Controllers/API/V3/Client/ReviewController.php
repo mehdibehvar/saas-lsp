@@ -9,6 +9,7 @@ use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\LMS\QC\Http\Requests\V3\Client\ReviewStoreRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ReviewController extends BaseClientAPIController
 {
@@ -17,13 +18,20 @@ class ReviewController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $this->repository->where('status' , true);
+
+        return parent::index($request);
+    }
+
     public function store(ReviewStoreRequest $request): JsonResponse
     {
         $data = $request->validated();
         $data['user_id'] = UserService::userId();
         $data['type'] = ReviewType::ItemReview;
 
-        $model = $this->repository->create($data);
+        $model = $this->repository->create($data + ['status' => true]);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
