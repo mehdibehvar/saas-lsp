@@ -15,32 +15,25 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\CMS\Http\Controllers\CalendarController;
 use App\Modules\CMS\Http\Controllers\HookController;
 use App\Modules\CMS\Http\Controllers\PostController;
+use App\Modules\CMS\Http\Controllers\PostShowController;
+use App\Modules\CMS\Http\Controllers\PostUpdateController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
-    Route::get('list', [PostController::class, 'list'])->name('list');
-
-    Route::get('add', [PostController::class, 'add'])->name('add');
-
+    Route::get('list', [PostShowController::class, 'list'])->name('list');
+    Route::get('add', [PostShowController::class, 'add'])->name('add');
+    Route::get('{post}/edit', [PostShowController::class, 'edit'])->name('edit');
     Route::post('create', [PostController::class, 'create'])->name('create');
-
-    Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
-
-    Route::get('{post}/show', [PostController::class, 'show'])->name('show');
-
-    Route::post('{post}/update', [PostController::class, 'update'])->name('update');
-
-    Route::post('{post}/featured', [PostController::class, 'featuredPost'])->name('featured');
-
-    Route::post('{post}/uploadMedia', [PostController::class, 'uploadMedia'])->name('upload.media');
-
-    Route::post('{attachment}/updateMediaStatus', [PostController::class, 'updateMediaStatus'])->name('update.media.status');
-
-    Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
-
-    Route::post('{post}/delete', [PostController::class, 'delete'])->name('delete');
+    Route::delete('{post}/delete', [PostController::class, 'delete'])->name('delete');
+    Route::put('{post}/update', [PostUpdateController::class, 'update'])->name('update');
+    Route::put('{post}/featured', [PostUpdateController::class, 'featuredPost'])->name('featured');
+    Route::put('{post}/upload-media', [PostUpdateController::class, 'uploadMedia'])->name('upload.media');
+    Route::put('{post}/partial-update', [PostUpdateController::class, 'partialUpdate'])->name('partial.update');
+    Route::put('{post}/move-to-trash', [PostUpdateController::class, 'moveToTrash'])->name('move-to-trash');
+    Route::put('{attachment}/update-media-status', [PostUpdateController::class, 'updateMediaStatus'])->name('update.media.status');
 });
 
 Route::prefix('cms/hook')->name('cms.hook.')->group(static function (): void {
@@ -64,7 +57,7 @@ Route::prefix('cms')->name('cms.')->group(static function (): void {
 });
 
 Route::prefix('cms/content-calendar')->name('cms.')->group(static function (): void {
-    Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
+    Route::get('/', [CalendarController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
 Route::prefix('core/action-log')->name('core.action.log.')->group(static function (): void {

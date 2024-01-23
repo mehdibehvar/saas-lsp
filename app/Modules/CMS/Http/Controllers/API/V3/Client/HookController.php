@@ -19,15 +19,15 @@ namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Http\Requests\BaseSignalRequest;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\HookUsage;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
+use App\Modules\CMS\Jobs\LogHookUsageJob;
 use App\Modules\CMS\Repositories\HookRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Models\BaseModel;
 
 class HookController extends BaseClientAPIController
 {
@@ -43,10 +43,10 @@ class HookController extends BaseClientAPIController
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-        $model = $this->repository->findWhere([
-            'slug' => $slug,
-            'status' => HookStatus::Published,
-        ]);
+        $model = $this->repository
+            ->where('slug', $slug)
+            ->where('status', HookStatus::Published)
+            ->first();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
@@ -57,8 +57,15 @@ class HookController extends BaseClientAPIController
         $hook = $this->repository->find($id);
 
         match($request->get('type')){
-            'view' => $hook->addView($request->get('value'))->save(),
+            'view' => $hook->addView(1)->save(),
         };
+
+        $url = $request->get('url');
+        dispatch(function () use ($hook, $url){
+            if($url){
+                HookUsage::log($hook, $url);
+            }
+        })->afterResponse();
 
         return $this->response->success();
     }

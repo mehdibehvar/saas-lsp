@@ -40,10 +40,12 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'button_short_code'    => $this->button_short_code,
             'short_links'          => [
                 'landing' => [
+                    'id'        => $this->resource->landingShortUrl?->id,
                     'short-url' => $this->resource->landingShortUrl?->short_url,
                     'url'       => UrlParser::parse($hook, setting('hook_url_variabled')),
                 ],
                 'file' => [
+                    'id'        => $this->resource->downloadShortUrl?->id,
                     'short-url' => $this->resource->downloadShortUrl?->short_url,
                     'url'       => $this->resource->downloadShortUrl?->url,
                 ],

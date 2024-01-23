@@ -8,9 +8,10 @@
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
-            <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+            <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
-                <input type="hidden" name="id" value="{{ $post->id }}">
+                @method('PUT')
+                <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
                 <div class="row d-lg-none">
                     <div class="col-12 d-flex align-items-center">
                         <button class="btn-success sm me-2">
@@ -27,9 +28,9 @@
                         ویرایش محتوا</span>
                         <div class="me-auto mt-2 mt-sm-0 d-none d-lg-inline-flex">
                             <select name="status">
-                                @foreach(\App\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
+                                @foreach($transformer['statuses'] as $postStatus)
                                     <option value="{{ $postStatus->value }}"
-                                            @if($postStatus->value == $post->status->value) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
+                                            @if($postStatus->value == $transformer['post']->status->value) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -44,21 +45,21 @@
                                 <div class="input-group">
                                     <label>عنوان</label>
                                     <input type="text" name="title" placeholder="عنوان را اینجا بنویسید..."
-                                           value="{{ $post->title }}">
+                                           value="{{ $transformer['post']->title }}">
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input-group">
                                     <input class="ltr" type="text" name="slug" placeholder="type..."
-                                           value="{{ $post->slug }}">
+                                           value="{{ $transformer['post']->slug }}">
                                     <label class="ltr">slug</label>
                                 </div>
                             </div>
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10"
-                                          data-et="{{ $post->getMorphClass() }}" data-ei="{{ $post->id }}"
+                                          data-et="{{ $transformer['post']->getMorphClass() }}" data-ei="{{ $transformer['post']->id }}"
                                           style="min-height: 650px">
-                                    {{ $post->content }}
+                                    {{ $transformer['post']->content }}
                                 </textarea>
                             </div>
                         </div>
@@ -77,8 +78,8 @@
                         <i class="icon si-anchor"></i>
                         <div class="text">
                             <span class="title">قلاب
-                            @if(count($relatedHooks) > 0)
-                                    <span class="badge-primary sm me-2 fa-number">{{ count($relatedHooks) }}</span>
+                            @if(count($transformer['related_hooks']) > 0)
+                                    <span class="badge-primary sm me-2 fa-number">{{ count($transformer['related_hooks']) }}</span>
                                 @endif
                             </span>
                         </div>
@@ -87,9 +88,9 @@
                         <i class="icon si-video-queue"></i>
                         <div class="text">
                             <span class="title">پادکست / ویدیو
-                                @if(count($podcastVideoAttachments) > 0)
+                                @if(count($transformer['podcast_videos']) > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($podcastVideoAttachments) }}</span>
+                                        class="badge-primary sm me-2 fa-number">{{ count($transformer['podcast_videos']) }}</span>
                                 @endif
                             </span>
                         </div>
@@ -98,30 +99,25 @@
                         <i class="icon si-image-check"></i>
                         <div class="text">
                             <span class="title">گالری / پیوست ها
-                                @if(count($galleryAttachments) > 0)
+                                @if(count($transformer['galleries']) > 0)
                                     <span
-                                        class="badge-primary sm me-2 fa-number">{{ count($galleryAttachments) }}</span>
+                                        class="badge-primary sm me-2 fa-number">{{ count($transformer['galleries']) }}</span>
                                 @endif
                             </span>
                         </div>
                     </a>
-                    {{--                    <a class="item">--}}
-                    {{--                        <i class="icon si-chart-bar"></i>--}}
-                    {{--                        <div class="text">--}}
-                    {{--                            <span class="title">مقالات مرتبط</span>--}}
-                    {{--                        </div>--}}
-                    {{--                    </a>--}}
                 </div>
                 <div class="content padding-x tab-content active" data-jsc="tabs">
                     @relativeInclude('partials._seo-tab')
                 </div>
                 <div class="content tab-content padding">
-                    @relativeInclude('partials._hooks-tab', ['hooks' => $relatedHooks])
+                    @relativeInclude('partials._hooks-tab', ['hooks' => $transformer['related_hooks']])
                 </div>
                 <div class="content padding-x tab-content">
-                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                    <form method="post" action="{{ route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#podcast-video-section">
                         @csrf
+                        @method('PUT')
                         <input type="hidden" name="backurl" value="">
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <div class="input-group mt-2">
@@ -140,13 +136,14 @@
                         </div>
                     </form>
                     <div id="podcast-video-section">
-                        @relativeInclude('upload-media', ['attachments' => $podcastVideoAttachments, 'infoTitle' => 'نمایش در مقاله'])
+                        @relativeInclude('upload-media', ['post' => $transformer['post'], 'attachments' => $transformer['podcast_videos'], 'infoTitle' => 'نمایش در مقاله'])
                     </div>
                 </div>
                 <div class="content padding-x tab-content">
-                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                    <form method="post" action="{{ route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#post-media-section">
                         @csrf
+                        @method('PUT')
                         <input type="hidden" name="backurl" value="">
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <div class="input-group mt-2">
@@ -165,16 +162,9 @@
                         </div>
                     </form>
                     <div id="post-media-section">
-                        @relativeInclude('upload-media', ['attachments' => $galleryAttachments , 'infoTitle' => 'نمایش در گالری'])
+                        @relativeInclude('upload-media', ['post' => $transformer['post'], 'attachments' => $transformer['galleries'] , 'infoTitle' => 'نمایش در گالری'])
                     </div>
                 </div>
-                {{--                <div class="content tab-content">--}}
-                {{--                    <div class="list hoverable-list">--}}
-                {{--                        @for($i = 1; $i <= 6; $i++)--}}
-                {{--                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>--}}
-                {{--                        @endfor--}}
-                {{--                    </div>--}}
-                {{--                </div>--}}
             </section>
         </section>
         <section class="parent radius sm drawer-lg drawer-section">
@@ -182,48 +172,50 @@
                 <div class="row g-0">
                     <div class="col-4">
                         <span
-                            class="t-subtitle fw-700 text-primary">{{ $post->status->toPersian() }}</span>
+                            class="t-subtitle fw-700 text-primary">{{ $transformer['post']->status->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
-                            ددلاین: {{ $post->deadlineInPersian }}
+                            ددلاین: {{ $transformer['post']->deadlineInPersian }}
                         </span>
                     </div>
                 </div>
             </section>
             <section class="simple p-0">
-                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100"
+                <form action="{{ route('cms.post.featured', $transformer['post']->id) }}" class="w-100"
                       data-jsc="ajax-form-onChange"
                       method="post">
+                    @method('PUT')
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         مقاله ویژه
                         <input type="hidden" class="switch me-2" name="is_featured" value="false">
                         <input type="checkbox" class="switch me-2" name="is_featured" value="true"
-                               @if($post->is_featured) checked="checked" @endif>
+                               @if($transformer['post']->is_featured) checked="checked" @endif>
                     </label>
                 </form>
             </section>
-            <section class="collapse @if(!is_null($post->type)) collapsed @endif">
+            <section class="collapse @if(!is_null($transformer['post']->type)) collapsed @endif">
                 <div class="header">
                     <span class="title">
                         نوع مقاله
-                        @if(!is_null($post->type))
-                            <span class="badge-primary-light sm me-2 fa-number">{{ $post->type->toPersian() }}</span>
+                        @if(!is_null($transformer['post']->type))
+                            <span class="badge-primary-light sm me-2 fa-number">{{ $transformer['post']->type->toPersian() }}</span>
                         @endif
                     </span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content pb-0">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form"
+                    <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#type-response">
                         @csrf
-                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @method('PUT')
+                        <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
                         <div class="list hoverable-list p-sm">
-                            @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
+                            @foreach($transformer['types'] as $postType)
                                 <label>
                                     <input type="radio" name="type" value="{{ $postType }}"
-                                           @if($postType->value == $post->type->value) checked="checked" @endif>
+                                           @if($postType->value == $transformer['post']->type->value) checked="checked" @endif>
                                     {{ $postType->toPersian() }}
                                     <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                 </label>
@@ -240,17 +232,18 @@
                     </form>
                 </div>
             </section>
-            <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+            <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
-                <input type="hidden" name="id" value="{{ $post->id }}">
-                <section class="collapse  @if($post->terms->where('type','category')->count() != 0) collapsed @endif">
+                @method('PUT')
+                <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
+                <section class="collapse  @if($transformer['categories']['count'] != 0) collapsed @endif">
                     <div class="header">
                         <span class="title">
                             دسته‌بندی
-                            @if($post->terms->where('type','category')->count() != 0)
+                            @if($transformer['categories']['count'] != 0)
                                 <span
                                     class="badge-primary-light sm me-2 fa-number"
-                                    title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
+                                    title="{{ $transformer['categories']['inline'] }}">{{ $transformer['categories']['count'] }} عدد</span>
                             @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -265,8 +258,8 @@
                         </div>
                         <div class="list hoverable-list p-xs t-sm scrollable" style="max-height: 250px;">
                             @relativeInclude('partials._categories-item', [
-                            'categories' => $categories->where('parent_id', null),
-                            'allCategories' => $categories
+                            'categories' => $transformer['categories']['parents'],
+                            'allCategories' => $transformer['categories']['data']
                             ])
                         </div>
                         <div class="padding">
@@ -277,14 +270,14 @@
                         </div>
                     </div>
                 </section>
-                <section class="collapse mt-3 @if($post->terms->where('type','tag')->count() != 0) collapsed @endif">
+                <section class="collapse mt-3 @if($transformer['tags']['count']) collapsed @endif">
                     <div class="header">
                         <span class="title">
                             برچسب‌ها
-                            @if($post->terms->where('type','tag')->count() != 0)
+                            @if($transformer['tags']['count'])
                                 <span
                                     class="badge-primary-light sm me-2 fa-number"
-                                    title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
+                                    title="{{ $transformer['tags']['inline'] }}">{{ $transformer['tags']['count'] }} عدد</span>
                             @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -293,9 +286,9 @@
                     <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
                             <select name="tags[]" class="select2" multiple="multiple">
-                                @foreach($tags as $tag)
+                                @foreach($transformer['tags']['data'] as $tag)
                                     <option value="{{ $tag->id }}"
-                                            @if((in_array($tag->id, $post->terms->pluck('id')->all()))) selected="selected" @endif>{{ $tag->name_fa }}</option>
+                                            @if((in_array($tag->id, $transformer['tags']['ids'] ))) selected="selected" @endif>{{ $tag->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -308,31 +301,31 @@
                     </div>
                 </section>
             </form>
-            <section class="collapse @if(!is_null($post->persona_ids)) collapsed @endif">
+            <section class="collapse @if(!is_null($transformer['post']->persona_ids)) collapsed @endif">
                 <div class="header">
                     <span class="title">پرسونا
-                    @if(sizeof(json_decode($post->persona_ids ?? '[]')) != 0)
+                    @if(sizeof($transformer['post']->persona_ids) != 0)
                             <span
-                                class="badge-primary-light sm me-2 fa-number">{{ sizeof(json_decode($post->persona_ids ?? '[]')) }} عدد</span>
+                                class="badge-primary-light sm me-2 fa-number">{{ sizeof($transformer['post']->persona_ids) }} عدد</span>
                         @endif
                     </span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                    <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                         @csrf
-                        <input type="hidden" name="id" value="{{ $post->id }}">
-                        @foreach($personas as $persona)
+                        @method('PUT')
+                        <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
+                        @foreach($transformer['personas'] as $persona)
                             <div class="list hoverable-list p-xs t-sm scrollable">
                                 {{--                                <div class="card-checked">--}}
                                 <label data-tooltip="{{ $persona->description }}">
                                     <input class="hide" type="checkbox" name="persona_ids[]"
                                            value="{{ $persona->id }}"
-                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
+                                           @if(in_array($persona->id, $transformer['post']->persona_ids)) checked="checked" @endif>
                                     <span class="fw-700">{{ $persona->name }}</span>
                                 </label>
-                                {{--                                </div>--}}
                             </div>
                         @endforeach
                         <div class="padding">
@@ -341,7 +334,7 @@
                     </form>
                 </div>
             </section>
-            <section class="collapse @if(!is_null($post->thumbnail)) collapsed @endif">
+            <section class="collapse @if(!is_null($transformer['post']->thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -349,10 +342,11 @@
                 </div>
                 <div class="content collapse-content padding-x pb-0">
 
-                    <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form"
+                    <form method="POST" action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#thumbnail-container">
                         @csrf
-                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @method('PUT')
+                        <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
                         <label class="btn sm w-100 position-relative" for="file-thumbnail">
                             <i class="si-image-download"></i>
                             قرار دادن به‌عنوان تصویر شاخص
@@ -363,8 +357,8 @@
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <div id="thumbnail-container" class="d-flex mt-4">
-                            @if(isset($post->thumbnail))
-                                <img class="radius-3" width="250" src="{{ $post->thumbnail }}" alt="">
+                            @if(isset($transformer['post']->thumbnail))
+                                <img class="radius-3" width="250" src="{{ $transformer['post']->thumbnail }}" alt="">
                             @endif
                         </div>
 
@@ -372,15 +366,10 @@
                             <button type="submit" class="btn-primary sm w-100">ارسال</button>
                         </div>
 
-                        {{--                        <span class="t-subtitle mt-4 ltr">--}}
-                        {{--                        <i class="si-info fs-18"></i>--}}
-                        {{--                                                     حداکثر اندازه پرونده برای بارگذاری: 500 مگابایت.--}}
-                        {{--                        </span>--}}
-
                     </form>
                 </div>
             </section>
-            @if(strlen(strip_tags($post->note)) > 10)
+            @if(strlen(strip_tags($transformer['post']->note)) > 10)
                 <section class="collapse">
                     <div class="header">
                         <span class="title">راهنمای نویسنده</span>
@@ -388,14 +377,10 @@
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content">
-                        <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
+                        <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($transformer['post']->note) }}</p>
                     </div>
                 </section>
             @endif
-            {{--            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">--}}
-            {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
-            {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
-            {{--            </span>--}}
         </section>
     </div>
 @endsection
