@@ -20,7 +20,7 @@ namespace App\Modules\Support\Services\Notifier\Contracts;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\NotificationService\NotificationService;
+use App\Core\Notify\Services\Notifications\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
@@ -126,8 +126,8 @@ abstract class BaseHandler
             ->setType($notificationChannel->getNotificationType()->name)
             ->setUsers([$user->id]);
 
-        resolve(NotificationService::class)
-            ->createNotification($notificationDto);
+        resolve(NotificationCreator::class)
+            ->create($notificationDto);
     }
 
     private function needSendNotifyForMentors(mixed $mentorCount): bool

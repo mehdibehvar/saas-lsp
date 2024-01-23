@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Enums;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
-use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
-use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralTelegramNotificationTemplate;
 
 enum NotificationChannel: string
 {

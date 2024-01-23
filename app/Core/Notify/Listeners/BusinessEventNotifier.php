@@ -21,7 +21,7 @@ use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\NotificationMessage;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\NotificationService\NotificationService;
+use App\Core\Notify\Services\Notifications\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -130,8 +130,8 @@ class BusinessEventNotifier implements ShouldQueue
                 ->setUsers([$user->id])
             ;
 
-            resolve(NotificationService::class)
-                ->createNotification($notificationDto)
+            resolve(NotificationCreator::class)
+                ->create($notificationDto)
             ;
         }
     }

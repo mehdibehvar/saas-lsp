@@ -21,7 +21,7 @@ use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Services\NotificationsUserService\NotificationUserService;
+use App\Core\Notify\Repositories\NotificationUserRepository;
 use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -64,12 +64,12 @@ class PrepareNotificationJob implements ShouldQueue
             ]);
         }
 
-        $notifUserService = app(NotificationUserService::class);
+        $notificationUserRepo = app(NotificationUserRepository::class);
         $this->notification->notifiers()->createMany($usersNotification);
         $this->notification
             ->notifiers
-            ->each(function (NotificationUser $notificationUser) use ($notifUserService): void {
-                $notifUserService->setTemplate($notificationUser->id, $this->notificationDto->getTemplate());
+            ->each(function (NotificationUser $notificationUser) use ($notificationUserRepo): void {
+                $notificationUserRepo->setTemplate($notificationUser->id, $this->notificationDto->getTemplate());
                 SendNotificationJob::dispatch($notificationUser, $this->notificationDto->getTemplate());
             })
         ;

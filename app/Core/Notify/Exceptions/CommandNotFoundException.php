@@ -17,4 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Exceptions;
 
-class CommandNotFoundException extends \Exception {}
+class CommandNotFoundException extends \Exception
+{
+}

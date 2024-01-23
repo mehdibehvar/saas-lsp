@@ -29,7 +29,7 @@ use App\Core\Notify\Enums\NotificationVisibility;
 use App\Core\Notify\Http\Requests\Client\ReadAllNotificationRequest;
 use App\Core\Notify\Http\Resources\API\V1\NotificationUserResource;
 use App\Core\Notify\Repositories\NotificationUserRepository;
-use App\Core\Notify\Services\NotificationsUserService\NotificationUserService;
+use App\Core\Notify\Services\Notifications\StatusManager;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Log;
@@ -39,8 +39,9 @@ class NotificationController
 {
     public function __construct(
         private readonly NotificationUserRepository $notifUserRepository,
-        private readonly NotificationUserService $notifUserService
-    ) {}
+        private readonly StatusManager $statusManager
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
@@ -77,7 +78,7 @@ class NotificationController
             }
 
             /** @var NotificationUser $userNotifications */
-            $userNotifications = $this->notifUserService->setReadStatus($userNotifications->id);
+            $userNotifications = $this->statusManager->setReadStatus($userNotifications->id);
 
             return NotificationUserResource::make($userNotifications);
         } catch (\Exception $exception) {
@@ -103,7 +104,7 @@ class NotificationController
                 ->chunk(config('notification.chunk_size'), function (Collection $notificationUserCollection): void {
                     /** @var NotificationUser $notificationUser */
                     foreach ($notificationUserCollection as $notificationUser) {
-                        $this->notifUserService->setReadStatus($notificationUser->id);
+                        $this->statusManager->setReadStatus($notificationUser->id);
                     }
                 })
             ;

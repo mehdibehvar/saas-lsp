@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Database\factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;

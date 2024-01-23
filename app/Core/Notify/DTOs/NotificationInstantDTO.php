@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use http\Exception\InvalidArgumentException;
+use InvalidArgumentException;
 use Illuminate\Contracts\Support\Arrayable;
 
 class NotificationInstantDTO implements Arrayable
