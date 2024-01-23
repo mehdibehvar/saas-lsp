@@ -633,7 +633,7 @@
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
-                                <img class="avatar lg" src="{{ Vite::image('demo/avatar').'/'.FAKER('avatar') }}"
+                                <img class="avatar lg" src="{{ Vite::image('demo/avatar'.'/'.FAKER('avatar')) }}"
                                      alt="{{ FAKER('full_name') }}">
                                 <div class="list-col">
                                     <span class="title text-primary">{{ FAKER('full_name') }}</span>

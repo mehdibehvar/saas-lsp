@@ -4,6 +4,7 @@ namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
+use App\Core\General\Utilities\OrNull;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
@@ -92,7 +93,8 @@ class CommunityRichCollector extends RichCollector
             ->whereIn('community_id', $communitiesId);
 
         $topics = match (($data['filter_by'] ?? null)) {
-            CommunityTopicOrder::MostControversial->value => $topics->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
+            CommunityTopicOrder::MostControversial->value => $topics
+                ->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
                 ->selectRaw('support_topics.*, count(support_replies.topic_id) as topic_replies_count')
                 ->orderByDesc('topic_replies_count')
                 ->groupBy('support_topics.id'),
@@ -104,10 +106,11 @@ class CommunityRichCollector extends RichCollector
         };
 
         $topics = $topics->paginate(
-           ($data['per_page'] ?? config('pagination.default_per_page')),
+            ($data['per_page'] ?? config('pagination.default_per_page')),
             ['*'],
             'page',
-            ($data['page'] ?? 1));
+            (int)($data['page'] ?? 1)
+        );
 
         TopicResourceCollection::collection($topics);
 
@@ -142,10 +145,15 @@ class CommunityRichCollector extends RichCollector
 
     public function bestTopics(Request $request, CommunityBestTopicsDto $communityBestTopicsDto)
     {
-        $community = Community::query()
-            ->where('id', $communityBestTopicsDto->getId())
-            ->orWhere('slug', $communityBestTopicsDto->getId())
-            ->first();
+        $communityId = $communityBestTopicsDto->getId();
+        $communitySlug = $communityBestTopicsDto->getSlug();
+        if (null === $communityId && null === $communitySlug) {
+            $this->data['best_topics'] = [];
+            return;
+        }
+        $community = null !== $communityId
+            ? Community::query()->find($communityId)
+            : Community::query()->where('slug', '=', $communitySlug)->first();
         if (!$community) {
             $this->data['best_topics'] = [];
             return;
@@ -199,8 +207,14 @@ class CommunityRichCollector extends RichCollector
 
     public function getDtoOfMethod(string $methodName, array $requestData): ?RichCollectorDTOs
     {
+        $idOrSlug = $requestData['id'] ?? null;
+        $id = is_numeric($idOrSlug) ? $idOrSlug : null;
+        $slug = !is_numeric($idOrSlug) ? $idOrSlug : null;
+
         return match ($methodName) {
-            'bestTopics' => (new CommunityBestTopicsDto)->setId($requestData['id'] ?? null),
+            'bestTopics' => (new CommunityBestTopicsDto)
+                ->setId(OrNull::intOrNull($id))
+                ->setSlug(OrNull::stringOrNull($slug)),
             default => null,
         };
     }

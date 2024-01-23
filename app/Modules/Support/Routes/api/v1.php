@@ -40,5 +40,5 @@ Route::prefix('support/community')->group(function () {
     Route::get('{id}', [CommunityController::class, 'find']);
     Route::get('{id}/topics', [CommunityController::class, 'topics']);
     Route::get('{id}/best-users', [CommunityController::class, 'bestUsers']);
-    Route::get('{id}/best-topics', [CommunityController::class, 'bestTopics']);
+    Route::get('{idOrSlug}/best-topics', [CommunityController::class, 'bestTopics']);
 });

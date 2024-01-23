@@ -1,0 +1,45 @@
+.#{$subClass}fixed-bottom{
+    position: fixed;
+    bottom: calc(var(--#{$subClass}gutter) * 1.5);
+    z-index: 10000;
+    width: 100%;
+    transition: .6s;
+    .#{$subClass}content{
+        position: relative;
+        background: white;
+        padding: calc(var(--#{$subClass}gutter) * 1.5);
+        padding-right: calc(var(--#{$subClass}gutter) * 2);
+        border-radius: 7px 7px 0 0;
+        border-bottom: solid 2px var(--primary);
+        @include shadow-mix;
+        &:before{
+            position: absolute;
+            content: '';
+            height: 100%;
+            right: 0;
+            left: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 20%, rgba(255,255,255,1) 80%, rgba(255,255,255,0) 100%);
+            z-index: -1;
+            bottom: calc(var(--#{$subClass}gutter) * 1.5 * -1);
+        }
+        &:after{
+            position: absolute;
+            bottom: calc(var(--#{$subClass}gutter) * 1.5 * -1);
+            height: calc(var(--#{$subClass}gutter) * 1.5);
+            content: '';
+            right: 0;
+            left: 0;
+            z-index: -1;
+            opacity: .25;
+        }
+    }
+    .row{
+        --bs-gutter-x: calc(var(--#{$subClass}gutter) * 1.5);
+        --bs-gutter-y: calc(var(--#{$subClass}gutter) * 1.5);
+    }
+    &.#{$subClass}scroll-slide-in{
+        &:not(.slide-in), &.slide-out{
+            bottom: var(--fixed-bottom-scroll-slide-out, -100vh);
+        }
+    }
+}
