@@ -21,7 +21,7 @@ class ProductSearchResource extends JsonResource
             'meta' => $this->resource->meta,
             // with count relation
             'items_count' => $this->resource->published_items_count_without_chapters_and_headings,
-            'main_teacher' => $this->resource->mainTeacher(),
+            'main_teacher' => $this->resource->userFaculty->first(),
         ];
     }
 

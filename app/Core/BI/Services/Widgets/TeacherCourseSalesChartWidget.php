@@ -24,6 +24,7 @@ use App\Core\BI\Services\Types\Structure;
 use App\Core\BI\Services\Types\Table;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Support\Collection;
 
@@ -40,12 +41,10 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
     public function init(): void
     {
         $productIds = Product::query()
-            ->whereJsonContains('teachers', [
-                'id' => (string) $this->user->id,
-            ])
-            ->orWhereJsonContains('teachers', [
-                'id' => $this->user->id,
-            ])
+            ->whereHas('userFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+                    ->where('lms_product_faculty.type', FacultyType::Teacher)
+            )
             ->get(['id'])->pluck('id')->toArray()
         ;
 

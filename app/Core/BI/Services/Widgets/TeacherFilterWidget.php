@@ -4,6 +4,7 @@ namespace App\Core\BI\Services\Widgets;
 
 use App\Core\BI\Services\Types\Filter;
 use App\Core\BI\Services\Types\Structure;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 
 class TeacherFilterWidget extends BaseWidget
@@ -17,8 +18,10 @@ class TeacherFilterWidget extends BaseWidget
     public function filter(): Filter
     {
         $options = Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
-            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
+            ->whereHas('userFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+                    ->where('lms_product_faculty.type', FacultyType::Teacher)
+            )
             ->get(['id', 'title'])
             ->pluck('title_short', 'id')
             ->toArray();

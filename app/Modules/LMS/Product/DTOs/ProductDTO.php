@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
+use App\Modules\LMS\Faculty\Enums\FacultyLevel;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use Carbon\Carbon;
 
 class ProductDTO
@@ -70,9 +72,22 @@ class ProductDTO
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
         $updateProduct->communityId = $data['community_id'] ?? null;
 
-        !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
-        !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
-        !isset($data['teacher3_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher3_id'], 'share' => $data['teacher3_share']];
+        !isset($data['teacher_id']) ?: $updateProduct->teachers[$data['teacher_id']] = [
+            'is_main' => true,
+            'share' => $data['teacher_share'],
+            'type' => $data['teacher_type'],
+            'level' => $data['teacher_level']
+        ];
+        !isset($data['teacher2_id']) ?: $updateProduct->teachers[$data['teacher2_id']] = [
+            'share' => $data['teacher2_share'],
+            'type' => $data['teacher2_type'],
+            'level' => $data['teacher2_level']
+        ];
+        !isset($data['teacher3_id']) ?: $updateProduct->teachers[$data['teacher3_id']] = [
+            'share' => $data['teacher3_share'],
+            'type' => $data['teacher3_type'],
+            'level' => $data['teacher3_level']
+        ];
 
         return $updateProduct;
     }
