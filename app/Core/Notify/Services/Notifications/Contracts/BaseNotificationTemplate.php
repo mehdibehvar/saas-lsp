@@ -39,7 +39,7 @@ abstract class BaseNotificationTemplate
 
     final public function getIdentifier(): null|string
     {
-        return static::TEMPLATE_IDENTIFIER;
+        return $this->templateIdentifier;
     }
 
     abstract public function getVars(): array;
@@ -82,13 +82,22 @@ abstract class BaseNotificationTemplate
     {
         $this->validate();
 
-        $message = $this->messages[config('app.locale')];
-        if (\array_key_exists($this->user->selected_language_key, $this->messages)) {
-            $message = $this->messages[$this->user->selected_language_key];
+        if (!empty($this->messages)) {
+            $message = $this->messages[config('app.locale')];
+            if (null !== $this->user && \array_key_exists($this->user->selected_language_key, $this->messages)) {
+                $message = $this->messages[$this->user->selected_language_key];
+            }
         }
-        $message = $this->compileMessage($message);
 
-        return str_replace('{{message}}', $message, $this->getTemplate());
+        $templateMessage = $this->getTemplate();
+        foreach ($this->getVars() as $key => $value) {
+            if ('message' === $key && isset($message)) {
+                $templateMessage = str_replace('{{message}}', $message, $templateMessage);
+            }
+            $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
+        }
+
+        return $this->compileMessage($templateMessage);
     }
 
     /**
@@ -97,13 +106,20 @@ abstract class BaseNotificationTemplate
     public function protectedParse(): string
     {
         $this->validate();
-        $message = $this->messages[config('app.locale')];
+        $templateMessage = $this->getTemplate();
+        foreach ($this->getVars() as $key => $value) {
+            $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
+        }
 
-        return str_replace('{{message}}', $message, $this->getTemplate());
+        return $this->compileMessage($templateMessage);
     }
 
     protected function compileMessage(string $message): string
     {
+        if (null === $this->user) {
+            return $message;
+        }
+
         foreach (config('notification.variables') as $key => $closure) {
             $message = str_replace($key, (string) $closure($this->user), $message);
         }

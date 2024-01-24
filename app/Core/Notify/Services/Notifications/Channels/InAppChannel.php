@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Channels;
 
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notifications\Contracts\Channels\InAppChannelInterface;
@@ -26,8 +27,14 @@ use App\Core\User\Entities\User;
 
 class InAppChannel implements NotificationChannelInterface, InAppChannelInterface
 {
-    public function send(NotificationUser $notification, BaseNotificationTemplate $template): bool
-    {
+    public function send(
+        AnonymousNotificationDto|NotificationUser $notification,
+        BaseNotificationTemplate $template
+    ): bool {
+        if ($notification instanceof AnonymousNotificationDto) {
+            throw new \RuntimeException('You cannot send in-app notifications to guests');
+        }
+
         return $this->sendInApp($notification->user, $template);
     }
 

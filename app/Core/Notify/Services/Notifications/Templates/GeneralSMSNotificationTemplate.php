@@ -25,7 +25,7 @@ class GeneralSMSNotificationTemplate extends BaseNotificationTemplate implements
 {
     protected const TEMPLATE_NAME = 'generalTextTemplate';
 
-    protected const TEMPLATE_IDENTIFIER = null;
+    protected null|string $templateIdentifier = null;
 
     protected array $messages = [];
 

@@ -24,14 +24,14 @@ class GeneralEmailNotificationTemplate extends EmailTemplateAbstract
 {
     protected const TEMPLATE_NAME = 'generalEmailTemplate';
 
-    protected const TEMPLATE_IDENTIFIER = null;
+    protected null|string $templateIdentifier = null;
 
     protected array $messages = [];
 
     public function getVars(): array
     {
         return [
-            'message' => $this->messages,
+            'message' => $this->messages[config('app.locale')],
         ];
     }
 

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Channels;
 
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notifications\Contracts\Channels\NotificationChannelInterface;
@@ -38,9 +39,18 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
     /**
      * @throws MissingIdentifierOnlineTemplateException|TelegramSenderException|UserDoesNotHasTelegramAccountException
      */
-    public function send(NotificationUser $notification, BaseNotificationTemplate $template): bool
-    {
-        return $this->sendTelegram($notification->user, $template);
+    public function send(
+        AnonymousNotificationDto|NotificationUser $notification,
+        BaseNotificationTemplate $template
+    ): bool {
+        if ($notification instanceof NotificationUser) {
+            return $this->sendTelegram($notification->user, $template);
+        }
+
+        $chatId = $notification->getInput();
+        $this->telegramRequest->sendRawMessage($chatId, $template->protectedParse());
+
+        return true;
     }
 
     /**
@@ -51,7 +61,9 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
     public function sendTelegram(User $user, TelegramTemplateInterface $template): bool
     {
         if (null === $user->telegram) {
-            throw new UserDoesNotHasTelegramAccountException(__('Notification::telegram-webhook-handler.user_has_not_telegram_account'));
+            throw new UserDoesNotHasTelegramAccountException(
+                __('Notification::telegram-webhook-handler.user_has_not_telegram_account')
+            );
         }
 
         $this->telegramRequest->sendRawMessage($user->telegram->chat_id, $template->parse());

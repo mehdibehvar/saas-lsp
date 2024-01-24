@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\DB;
 class NotificationCreator
 {
     public function __construct(
-        private readonly NotificationRepository         $notifyRepo,
+        private readonly NotificationRepository $notifyRepo,
         private readonly NotificationTemplateRepository $notifyTemplateRepo
     ) {
     }
@@ -53,7 +53,7 @@ class NotificationCreator
                     ->addHours($notificationDto->getTemplate()->getLastTryTimeInHour()),
 
                 'max_try_count' => $notificationDto->getTemplate()->getMaxTryCount(),
-                'type'          => $notificationDto->getType(),
+                'type'          => $notificationDto->getType()->value,
             ]);
 
             PrepareNotificationJob::dispatch($notification, $notificationDto);
