@@ -1,4 +1,4 @@
-<div class="d-none {{ $subClass }}shortcode {{ $subClass }}card {{ $subClass }}p-sm {{ $subClass }}gap-md {{ $subClass }}bordered hook-signal" data-hook-signal="{{ $clientUrl}}/hook/{{ $hook->slug }}/signal?type=view">
+<div class="{{ $subClass }}shortcode {{ $subClass }}card {{ $subClass }}p-sm {{ $subClass }}gap-md {{ $subClass }}bordered hook-signal" data-hook-signal="{{ $clientUrl}}/hook/{{ $hook->slug }}/signal?type=view">
     @include('modules.core.shortcode.hook._partials._header')
     @if($showLoginForm)
         @include('modules.core.shortcode.hook.hook-login')
