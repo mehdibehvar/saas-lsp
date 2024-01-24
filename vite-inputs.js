@@ -55,6 +55,7 @@ export const chartsInputs = [
     'resources/assets/js/charts/chart-small.js',
     'resources/assets/js/charts/hr-employees-chart.js',
     'resources/assets/js/charts/hr-position-chart.js',
+    'resources/assets/js/charts/chart-activity.js',
 ];
 
 export const pluginsJsInputs = [

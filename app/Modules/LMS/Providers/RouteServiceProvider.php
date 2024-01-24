@@ -40,8 +40,9 @@ class RouteServiceProvider extends ServiceProvider
     protected $qcNamespace = 'modules\LMS\QC\Http\Controllers';
 
     protected $mapRoutesModule = [
-        'product' => ['v3'],
-        'enrollment' => ['v3'],
+        'Product' => ['v3'],
+        'Enrollment' => ['v3'],
+        'QC' => ['v3'],
     ];
 
     /**

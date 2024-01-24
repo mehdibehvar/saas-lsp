@@ -15,7 +15,7 @@ class RouteServiceProvider extends ServiceProvider
     protected $moduleNamespace = 'Modules\CMS\Http\Controllers';
 
     protected $mapRoutesModule = [
-        'post' => ['v3'],
+        'CMS' => ['v3'],
     ];
 
     /**

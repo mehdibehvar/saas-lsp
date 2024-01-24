@@ -27,18 +27,15 @@ use Illuminate\Http\Request;
 
 class ProductTypeController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(ProductRepository $repository,ProductTypeTransformer $transformer)
     {
-        parent::__construct(resolve(ProductRepository::class), resolve(ProductTypeTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
     public function index(Request $request): JsonResponse
     {
         $collection = $this->repository
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'is_on_sale',
-                'value'  => true,
-            ]))
+            ->where('is_on_sale', true)
             ->pushCriteria(resolve(GroupByTypeAndCountCriteria::class))
             ->get()
         ;
