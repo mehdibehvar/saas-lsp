@@ -29,7 +29,9 @@ class Review extends BaseModel
 
     public $table = 'lms_reviews';
 
-    protected $guarded = [];
+    protected $guarded = [
+        'id'
+    ];
 
     protected $casts = [
         'status' => ReviewStatus::class,
@@ -37,7 +39,6 @@ class Review extends BaseModel
     ];
 
     /*Accessors*/
-
     public function getRateInPersianAttribute(): string
     {
         return ReviewRate::from($this->attributes['rate'])->toPersian();
