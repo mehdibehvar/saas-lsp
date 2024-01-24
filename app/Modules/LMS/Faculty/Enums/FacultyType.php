@@ -25,4 +25,14 @@ enum FacultyType: int
     {
         return implode('; ', array_map(fn ($case) => "{$case->value} => {$case->name}", static::cases()));
     }
+
+    public static function tryFromName(string $name)
+    {
+        $enumClass = __CLASS__;
+        $constName = $enumClass . '::' . ucfirst($name);
+
+        return is_subclass_of($enumClass, \BackedEnum::class) && defined($constName)
+            ? constant($constName)
+            : null;
+    }
 }
