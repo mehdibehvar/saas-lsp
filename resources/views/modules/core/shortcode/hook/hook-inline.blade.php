@@ -6,10 +6,10 @@
             <small class="{{ $subClass }}set-theme {{ $subClass }}t-text {{ $subClass }}op-65">راهنمایی جامع برای تمام نیازهای شما</small>
         </div>
     </div>
-    <button class="{{ $subClass }}me-auto {{ $subClass }}ms {{ $subClass }}mx-auto-xxxl">
+    <button class="link-redirect {{ $subClass }}me-auto {{ $subClass }}ms {{ $subClass }}mx-auto-xxxl" data-redirect="">
         دانلود
     </button>
 </div>
 
 <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/clients/hook/shortcode-native/style.scss') }}">
-<script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode.js') }}" type="module"></script>
+<script src="{{ Vite::asset('resources/assets/js/clients/hook/shortcode-inline.js') }}" type="module"></script>
