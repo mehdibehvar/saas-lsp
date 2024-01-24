@@ -17,12 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Channels;
 
+use App\Core\General\Utilities\CustomValidator;
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notifications\Contracts\Channels\EmailChannelInterface;
 use App\Core\Notify\Services\Notifications\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
-use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\Mail;
 
 class EmailChannel implements NotificationChannelInterface, EmailChannelInterface
@@ -30,15 +31,25 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
     /**
      * @throws \Exception
      */
-    public function send(NotificationUser $notification, BaseNotificationTemplate $template): bool
-    {
-        return $this->sendEmail($notification->user, $template);
+    public function send(
+        AnonymousNotificationDto|NotificationUser $notification,
+        BaseNotificationTemplate $template
+    ): bool {
+        if ($notification instanceof NotificationUser) {
+            return $this->sendEmail($notification->user->email, $template);
+        }
+        $email = $notification->getInput();
+        if (!CustomValidator::isEmailValid($email)) {
+            throw new \InvalidArgumentException('The email entered is not valid');
+        }
+
+        return $this->sendEmail($email, $template);
     }
 
-    public function sendEmail(User $user, EmailTemplateAbstract $template): bool
+    public function sendEmail(string $email, EmailTemplateAbstract $template): bool
     {
         $mailable = new Mailable($template);
-        Mail::to($user->email)->send($mailable);
+        Mail::to($email)->send($mailable);
 
         return true;
     }

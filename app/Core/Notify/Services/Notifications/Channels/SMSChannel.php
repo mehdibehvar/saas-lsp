@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Channels;
 
+use App\Core\General\Utilities\CustomValidator;
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
@@ -37,9 +39,24 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     /**
      * @throws \Exception
      */
-    public function send(NotificationUser $notification, BaseNotificationTemplate $template): mixed
-    {
-        return $this->sendSMS($notification, $template);
+    public function send(
+        AnonymousNotificationDto|NotificationUser $notification,
+        BaseNotificationTemplate $template
+    ): mixed {
+        if ($notification instanceof NotificationUser) {
+            return $this->sendSMS($notification, $template);
+        }
+
+        $mobile = $notification->getInput();
+        if (!CustomValidator::isMobileValid($mobile)) {
+            throw new \InvalidArgumentException('The mobile entered is not valid');
+        }
+
+        return $this->sendForOnlineTemplate(
+            $mobile,
+            $template->getIdentifier(),
+            $template->getVars()
+        );
     }
 
     public function sendSMS(NotificationUser $notification, SMSTemplateInterface $template): bool
@@ -50,23 +67,26 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         $notification->refresh();
 
         return match ($notification->notification->template->type) {
-            NotificationTemplateType::LOCAL  => $this->sendForLocalTemplate($notification, $template->parse()),
+            NotificationTemplateType::LOCAL => $this->sendForLocalTemplate(
+                $notification->user->mobile,
+                $template->parse()
+            ),
             NotificationTemplateType::ONLINE => $this->sendForOnlineTemplate(
-                $notification,
+                $notification->user->mobile,
                 $template->getIdentifier(),
                 $template->getVars()
             ),
         };
     }
 
-    private function sendForLocalTemplate(NotificationUser $userNotification, string $message): bool
+    private function sendForLocalTemplate(string $mobile, string $message): bool
     {
-        Kavenegar::send($this->sender, $userNotification->user->mobile, $message);
+        Kavenegar::send($this->sender, $mobile, $message);
 
         return true;
     }
 
-    private function sendForOnlineTemplate(NotificationUser $userNotification, string $identifier, array $vars): bool
+    private function sendForOnlineTemplate(string $mobile, string $identifier, array $vars): bool
     {
         $vars   = array_values($vars);
         $tokens = [];
@@ -79,7 +99,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         }
 
         Kavenegar::VerifyLookup(
-            $userNotification->user->mobile,
+            $mobile,
             $tokens[0],
             $tokens[1],
             $tokens[2],

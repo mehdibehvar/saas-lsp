@@ -29,14 +29,11 @@ enum NotificationType: int
 
     case EMAIL = 3;
 
-    /**
-     * @throws FromNameValueException
-     */
-    public static function fromName(string $name): int
+    public static function fromName(string $name): self
     {
         foreach (self::cases() as $status) {
             if ($name === $status->name) {
-                return $status->value;
+                return $status;
             }
         }
 

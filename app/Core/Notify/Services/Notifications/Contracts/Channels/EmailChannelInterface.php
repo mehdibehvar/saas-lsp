@@ -18,9 +18,8 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\Notifications\Contracts\Channels;
 
 use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
-use App\Core\User\Entities\User;
 
 interface EmailChannelInterface
 {
-    public function sendEmail(User $user, EmailTemplateAbstract $template);
+    public function sendEmail(string $email, EmailTemplateAbstract $template);
 }
