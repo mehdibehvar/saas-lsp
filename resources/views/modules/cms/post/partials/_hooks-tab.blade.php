@@ -8,7 +8,9 @@
             <span class="sm copy-toast  row-icon btn-circle si-file-code" data-jsc="copy"
                   data-value="{{ $hook->form_short_code }}"></span>
             <span class="sm copy-toast  row-icon btn-circle si-terminal" data-jsc="copy"
-                              data-value="{{ $hook->button_short_code }}"></span>
+                  data-value="{{ $hook->button_short_code }}"></span>
+            <span class="sm copy-toast  row-icon btn-circle si-captions-r" data-jsc="copy"
+                  data-value="{{ $hook->inline_short_code }}"></span>
         </span>
     @endforeach
     @if(sizeof($hooks) == 0)

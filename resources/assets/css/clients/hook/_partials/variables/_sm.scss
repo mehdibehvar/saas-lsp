@@ -5,6 +5,7 @@
     --#{$subClass}input-padding: 8px 16px;
     @include typographyVariables('h1',34px,900,50px);
     @include typographyVariables('h2',26px,900,44px);
+    @include typographyVariables('h3',22px,800,38px);
     @include typographyVariables('title',21px,700,35px);
     @include typographyVariables('title-sm',17px,700,36px);
 }

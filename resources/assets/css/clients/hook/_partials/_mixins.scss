@@ -24,6 +24,15 @@
 }
 
 @mixin utilityClass($mediaQuery){
+
+    .#{$subClass}flex-grow-1#{$mediaQuery}{
+        flex-grow: 1 !important;
+    }
+
+    .#{$subClass}justify-content-space-between#{$mediaQuery}{
+        justify-content: space-between !important;
+    }
+
     .#{$subClass}d-none#{$mediaQuery}{
         display: none !important;
     }
@@ -36,9 +45,51 @@
         display: inline !important;
     }
 
+    .#{$subClass}flex-wrap#{$mediaQuery}{
+        flex-wrap: wrap !important;
+    }
+
     .#{$subClass}mx-auto#{$mediaQuery}{
         margin-right: auto !important;
         margin-left: auto !important;
+    }
+
+    .#{$subClass}me-auto#{$mediaQuery}{
+        margin-right: auto !important;
+    }
+
+    .#{$subClass}ms-auto#{$mediaQuery}{
+        margin-left: auto !important;
+    }
+
+    .#{$subClass}me#{$mediaQuery}{
+        margin-right: var(--#{$subClass}gutter) !important;
+    }
+
+    .#{$subClass}ms#{$mediaQuery}{
+        margin-left: var(--#{$subClass}gutter) !important;
+    }
+
+    .#{$subClass}m-0#{$mediaQuery}{
+        margin: 0 !important;
+    }
+
+    .#{$subClass}my-0#{$mediaQuery}{
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .#{$subClass}mx-0#{$mediaQuery}{
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    .#{$subClass}me-0#{$mediaQuery}{
+        margin-right: 0 !important;
+    }
+
+    .#{$subClass}ms-0#{$mediaQuery}{
+        margin-left: 0 !important;
     }
 
     .#{$subClass}w-100#{$mediaQuery}{

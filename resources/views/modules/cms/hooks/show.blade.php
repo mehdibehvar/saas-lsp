@@ -10,7 +10,7 @@
 <body>
 
 @if($user)
-    @include('modules.core.shortcode.form', ['hook' => $hook, 'user' => $user])
+    @include('modules.core.shortcode.hook.form', ['hook' => $hook, 'user' => $user])
 @endif
 
 @if(!$user && $hook->fields['conditions']['required_login'])
