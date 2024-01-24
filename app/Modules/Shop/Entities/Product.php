@@ -23,9 +23,13 @@ use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends BaseModel
 {
+
+    use SoftDeletes;
+
     protected $table = 'shop_products';
 
     protected $guarded = ['id'];

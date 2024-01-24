@@ -17,6 +17,11 @@ class BaseRequest extends FormRequest
             $errors[] = ['field' => $field, 'message' => reset($message)];
         }
 
+        $this->throwExceptionResponse($errors);
+    }
+
+    protected function throwExceptionResponse(array $errors)
+    {
         $response = resolve(ResponseBuilder::class)
             ->setErrors($errors)
             ->setMessage('اطلاعات وارد شده نامعتبر است')
