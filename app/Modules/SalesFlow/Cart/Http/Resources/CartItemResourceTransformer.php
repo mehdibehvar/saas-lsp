@@ -9,7 +9,7 @@ class CartItemResourceTransformer extends BaseResourceTransformer
     public function transform(): array
     {
         if ($this->entity_type === 'shop_products') {
-            $entityTitle = $this->entity->title_fa;
+            $entityTitle = $this->entity->title_fa ?? '';
         } elseif ($this->entity_type === 'lms_products') {
             $entityTitle = $this->entity->title;
         } else {
