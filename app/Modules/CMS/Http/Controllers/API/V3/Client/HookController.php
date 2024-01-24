@@ -24,7 +24,6 @@ use App\Modules\CMS\Entities\HookUsage;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Http\Requests\V3\Client\HookSignalRequest;
 use App\Modules\CMS\Http\Transformers\V3\Client\HookTransformer;
-use App\Modules\CMS\Jobs\LogHookUsageJob;
 use App\Modules\CMS\Repositories\HookRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

@@ -21,7 +21,7 @@ return [
     'cms-post-route'      => 'blog/{slug}/', // single post,
     'cms-index-route'     => 'blog', // single post,
     'hook-landing-fields' => [
-        'fullname' => [
+        'full_name' => [
             'default_value' => 'label:نام و نام خانوادگی,type:text',
             'label'         => 'نام و نام خانوادگی',
             'checked'       => true,
