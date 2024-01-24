@@ -115,7 +115,7 @@ class HookController extends Controller
         }
 
         if (!RemoteFile::exists(storage_url($hook->file))) {
-            abort(403, 'شما به این فایل دسترسی ندارید');
+            abort(404, 'فایل مورد نظر وجود ندارد');
         }
 
         $hookDownload        = HookDownload::query()->findOrFail($decodedHash[0]);
