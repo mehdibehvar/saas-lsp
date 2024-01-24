@@ -6,7 +6,7 @@
             <small class="{{ $subClass }}set-theme {{ $subClass }}t-text {{ $subClass }}op-65">راهنمایی جامع برای تمام نیازهای شما</small>
         </div>
     </div>
-    <button class="link-redirect {{ $subClass }}me-auto {{ $subClass }}ms {{ $subClass }}mx-auto-xxxl" data-redirect="">
+    <button class="link-redirect {{ $subClass }}me-auto {{ $subClass }}ms {{ $subClass }}mx-auto-xxxl" data-redirect="{{ $hookUrl }}">
         دانلود
     </button>
 </div>
