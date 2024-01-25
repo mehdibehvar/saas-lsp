@@ -17,6 +17,7 @@ use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\Shop\Repositories\ProductRepository as ShopProductRespository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Predis\Command\Redis\COMMAND as RedisCOMMAND;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -80,15 +81,23 @@ class AbandonedCart extends Command
             'payments',
         ]);
 
-        $workflow = $this->workflowRepo->where('type', WorkflowType::Sale)->first();
+        $workflow = $this->workflowRepo
+            ->where('type', WorkflowType::Sale)
+            ->where('name_en', 'abandoned-cart')
+            ->first();
+
+        if(is_null($workflow)) {
+            $this->error('Workflow not found!');
+            return Command::FAILURE;
+        }
 
         $this->cartRepo
             ->chunk(15, function ($results, $page) use ($workflow) {
 
                 foreach ($results as $cart) {
-                    if(is_null($cart->user->mobile)) {
+                    if (is_null($cart->user->mobile)) {
                         $this->warn(
-                            $cart->user->id.
+                            $cart->user->id .
                             ' has not mobile. tasks need mobile'
                         );
                         continue;
@@ -103,31 +112,28 @@ class AbandonedCart extends Command
                             ],
                         ])
                     )->first();
-                    
+
                     if (!is_null($old)) {
                         continue;
                     }
 
                     $task = new Task();
 
-                    $productIDs   = $cart->items->pluck('entity_id')
-                        ->toArray();
-                        
+                    $productID = $cart->items->sortByDesc('price')
+                        ->first()->entity_id;
+            
                     $expenProduct = match ($cart->items->first()->entity_type) {
                         'lms_products' =>
                         $this->productRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
+                            ->where('id', $productID)
                             ->first(),
                         'shop_products' =>
                         $this->shopProductRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
+                            ->where('id', $productID)
                             ->first(),
                         'hlms_products' =>
                         $this->hlmsProductRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
+                            ->where('id', $productID)
                             ->first(),
                         default         => null
                     };
@@ -137,15 +143,25 @@ class AbandonedCart extends Command
                     }
 
                     $desc = 'کاربر این سبد خرید را ' . nice_remaining_time($cart->created_at) . ' ایجاد کرده است.';
-                    $desc .= '\n\n آیتم‌های سبد ایشان عبارت است از:';
+                    $desc .= '<br />آیتم‌های سبد ایشان عبارت است از:';
                     foreach ($cart->items as $key => $value) {
-                        $desc .= '\n -' . $key . ': ';
-                        $desc .= $value->title;
+                        $desc .= '<br /> -' . $key . ': ';
+                        $desc .= match ($cart->items->first()->entity_type) {
+                            'lms_products'  =>
+                            $value->entity->title,
+                            'shop_products' =>
+                            $value->entity->title_fa,
+                            'hlms_products' =>
+                            $value->entity->name_fa,
+                        };
+                        $desc .= ' به قیمت ' . nice_price($value->price);
                     }
                     if (!empty($cart->payments)) {
                         foreach ($cart->payments as $payment) {
-                            $desc .= '\n\n ایشان یکبار برای پرداخت ' . nice_remaining_time($payment->created_at) . ' اقدام کرده است.';
-                            $desc .= '\n --- وضعیت پرداخت: ' . $payment->status->toPersian();
+                            $desc .= '<br /><br /> ایشان یکبار برای پرداخت ' . nice_remaining_time($payment->created_at) .'('.
+                            to_jalali_date($payment->created_at)
+                            .')' . ' اقدام کرده است.';
+                            $desc .= '<br /> --- وضعیت این پرداخت: ' . $payment->status->toPersian();
                         }
                     }
 
@@ -156,7 +172,6 @@ class AbandonedCart extends Command
                         ->setEntityId($expenProduct->id)
                         ->setDescription($desc)
                         ->setVariableValues([
-                            'target' => 'cart',
                             'source' => 'cart',
                         ])
                         ->setPayload([
