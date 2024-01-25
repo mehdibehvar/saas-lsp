@@ -86,6 +86,14 @@ class AbandonedCart extends Command
             ->chunk(15, function ($results, $page) use ($workflow) {
 
                 foreach ($results as $cart) {
+                    if(is_null($cart->user->mobile)) {
+                        $this->warn(
+                            $cart->user->id.
+                            ' has not mobile. tasks need mobile'
+                        );
+                        continue;
+                    }
+
                     $this->taskRepo->newQuery();
                     $old = $this->taskRepo->pushCriteria(
                         resolve(JsonContainsCriteria::class, [
@@ -96,7 +104,7 @@ class AbandonedCart extends Command
                         ])
                     )->first();
                     
-                    if ($old) {
+                    if (!is_null($old)) {
                         continue;
                     }
 
@@ -107,15 +115,18 @@ class AbandonedCart extends Command
                         
                     $expenProduct = match ($cart->items->first()->entity_type) {
                         'lms_products' =>
-                        $this->productRepo->orderBy('price', 'DESC')
+                        $this->productRepo->newQuery()
+                            ->orderBy('price', 'DESC')
                             ->whereIn('id', $productIDs)
                             ->first(),
                         'shop_products' =>
-                        $this->shopProductRepo->orderBy('price', 'DESC')
+                        $this->shopProductRepo->newQuery()
+                            ->orderBy('price', 'DESC')
                             ->whereIn('id', $productIDs)
                             ->first(),
                         'hlms_products' =>
-                        $this->hlmsProductRepo->orderBy('price', 'DESC')
+                        $this->hlmsProductRepo->newQuery()
+                            ->orderBy('price', 'DESC')
                             ->whereIn('id', $productIDs)
                             ->first(),
                         default         => null
