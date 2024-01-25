@@ -86,6 +86,7 @@ class AbandonedCart extends Command
             ->chunk(15, function ($results, $page) use ($workflow) {
 
                 foreach ($results as $cart) {
+                    $this->taskRepo->newQuery();
                     $old = $this->taskRepo->pushCriteria(
                         resolve(JsonContainsCriteria::class, [
                             'column' => 'payload',
