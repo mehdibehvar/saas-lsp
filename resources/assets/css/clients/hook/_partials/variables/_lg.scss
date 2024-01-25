@@ -1,4 +1,5 @@
 :root{
     @include typographyVariables('h1',50px,900,65px);
     @include typographyVariables('h2',35px,900,58px);
+    @include typographyVariables('h3',28px,800,46px);
 }

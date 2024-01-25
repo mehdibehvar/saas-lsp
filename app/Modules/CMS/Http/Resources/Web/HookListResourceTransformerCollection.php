@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Resources\Web;
 
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\UrlParser;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Transformers\DateTimeTransformer;
@@ -40,10 +41,12 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'button_short_code'    => $this->button_short_code,
             'short_links'          => [
                 'landing' => [
+                    'id'        => $this->resource->landingShortUrl?->id,
                     'short-url' => $this->resource->landingShortUrl?->short_url,
                     'url'       => UrlParser::parse($hook, setting('hook_url_variabled')),
                 ],
                 'file' => [
+                    'id'        => $this->resource->downloadShortUrl?->id,
                     'short-url' => $this->resource->downloadShortUrl?->short_url,
                     'url'       => $this->resource->downloadShortUrl?->url,
                 ],
@@ -54,7 +57,9 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 'new_users_count'       => to_persian((string) $this->resource->new_users_count),
                 'hook_downloads_count'  => to_persian((string) $this->resource->hook_downloads_count),
                 'views'                 => to_persian((string) $this->resource->views),
-                'conversion_rate'       => (0 !== $this->resource->file_downloads_sum) ? to_persian((string) round($this->resource->views / $this->resource->file_downloads_sum, 2)) : to_persian('0'),
+                'conversion_rate'       => (0 !== $this->resource->file_downloads_sum)
+                    ? to_persian((string) PercentageCalculation::part($this->resource->file_downloads_sum)->whole($this->resource->views)->calculate())
+                    : to_persian('0'),
                 'today_downloads_count' => to_persian((string) $this->resource->today_downloads_count),
                 'leads_chart'           => $this->resource->leads_chart,
             ],

@@ -7,6 +7,18 @@
     &.#{$subClass}gap-md{
         gap: 45px;
     }
+    &.#{$subClass}gap-sm{
+        gap: 6px;
+    }
+    &.#{$subClass}inline{
+        border-radius: var(--#{$subClass}radius-sm);
+        --px: 24px;
+        --py: 24px;
+        flex-direction: row;
+        align-items: center;
+        gap: 34px;
+        overflow: hidden;
+    }
 }
 .#{$subClass}card{
     background-color: white;
@@ -14,6 +26,7 @@
     --px: 60px;
     --py: 60px;
     padding: var(--py) var(--px);
+    position: relative;
     @include shadow;
     .magnet-bottom{
         margin: calc((var(--py) * .5)) 0 calc((var(--py) + 40px)  * -1)
@@ -28,6 +41,33 @@
     .#{$subClass}banner{
         width: 100%;
         border-radius: var(--#{$subClass}radius-md);
-        margin: 0 !important;
+        &.#{$subClass}sm{
+            width: 160px;
+            border-radius: var(--#{$subClass}radius-xs);
+        }
+    }
+    &.#{$subClass}theme{
+        border: none;
+        &:before, &:after{
+            position: absolute;
+            content: '';
+            z-index: 0;
+            background: var(--ls-client-hook--color-primary);
+        }
+        &:before{
+            inset: 0;
+            opacity: .1;
+        }
+        &:after{
+            opacity: .4;
+            height: 7px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        > * {
+            position: relative;
+            z-index: 1;
+        }
     }
 }

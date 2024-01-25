@@ -52,8 +52,11 @@ class HookDownloadController extends BaseClientAPIController
             return $this->response->forbidden('ابتدا لاگین کنید');
         }
 
-        if($hook->fields['inputs']['fullname']['active'] && strlen($request->get('full_name')) < 3){
-            return $this->response->unprocessableEntity('نام و نام خانوادگی حداقل باید ۳ کاراکتر باشد');
+        if($hook->fields['inputs']['full_name']['active']){
+            if(null === $request->get('full_name') || strlen($request->get('full_name')) < 3)
+            {
+                return $this->response->unprocessableEntity('نام و نام خانوادگی حداقل باید ۳ کاراکتر باشد');
+            }
         }
 
         $sendHookFileDto = HookDownloadDTO::fromRequest($request);

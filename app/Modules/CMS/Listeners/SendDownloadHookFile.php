@@ -41,7 +41,14 @@ class SendDownloadHookFile implements ShouldQueue
 
     private function sendNotification(HookDownload $hookDownload, string $fileShortLink): bool
     {
-        return (($hookDownload->mobile && $hookDownload->email) || $hookDownload->mobile)
+        if(($hookDownload->mobile && $hookDownload->email)){
+            $this->sendSMSNotification($hookDownload, $fileShortLink);
+            $this->sendEmailNotification($hookDownload, $fileShortLink);
+
+            return true;
+        }
+
+        return $hookDownload->mobile
             ? $this->sendSMSNotification($hookDownload, $fileShortLink)
             : $this->sendEmailNotification($hookDownload, $fileShortLink);
     }

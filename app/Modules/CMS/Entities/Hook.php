@@ -79,6 +79,11 @@ class Hook extends BaseModel
         return sprintf('[hook type=form id=%s][/hook]', $this->id);
     }
 
+    public function getInlineShortCodeAttribute(): string
+    {
+        return sprintf('[hook type=inline id=%s][/hook]', $this->id);
+    }
+
     public function getButtonShortCodeAttribute(): string
     {
         return sprintf('[hook type=button id=%s][/hook]', $this->id);

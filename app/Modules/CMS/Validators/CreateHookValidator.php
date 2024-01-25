@@ -40,7 +40,7 @@ class CreateHookValidator extends EntityValidator
             'banner'             => 'required',
             'login_required'     => 'nullable|in:on',
             'hook_download_type' => ['required', Rule::in($hookDownloadType)],
-            'fullname-field'     => 'nullable|string',
+            'full_name-field'     => 'nullable|string',
             'email-field'        => 'required_without:mobile-field|nullable|string',
             'mobile-field'       => 'required_without:email-field|nullable|string',
             'tags'               => 'nullable|exists:core_terms,id',

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,47 +20,70 @@ namespace App\Core\General\Services\Shortcode\Items;
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook as HookEntity;
 
 class Hook extends BaseShortcode
 {
     public string $name = 'hook';
-    private string $hookCookieName = 'from_hook';
+
+    private string $subClass = 'ls-client-hook-';
 
     public function toHml()
     {
         $attributes = $this->attributes();
 
         $type = $attributes['type'];
-        /** @var \App\Modules\CMS\Entities\Hook $hook * */
-        $hook = HookEntity::query()->find($attributes['id']);
-        $hookUrl = \setting('hook_url_variabled');
-        $clientUrl = \setting('client_url');
-        $label = $hook->slug;
-        $labelFa = $hook->title_fa;
-        if (!$hookUrl) {
+
+        /** @var HookEntity $hook * */
+        $hook    = HookEntity::query()->find($attributes['id']);
+        $hookUrl = setting('hook_url_variabled');
+        if (!$hook || !$type || !$hookUrl) {
             return '';
         }
 
-        $url = UrlParser::parse($hook, $hookUrl);
-        $user = UserService::user();
-        $showLoginForm = !is_null($user) ? false : $hook->fields['conditions']['required_login'];
-        $link = match ($type) {
-            'button' => $url,
-            'form' => $url . '/download',
-        };
+        $hookUrl = UrlParser::parse($hook, $hookUrl);
 
         return match ($type) {
-            'button' => WebResponse::viewRender('modules.core.shortcode.button', compact('label', 'link', 'labelFa')),
-            'form' => WebResponse::viewRender('modules.core.shortcode.form',
-                compact(
-                    'hook',
-                    'link',
-                    'clientUrl',
-                    'showLoginForm'
-                ))
+            'button' => $this->button($hook, $hookUrl),
+            'form'   => $this->form($hook, $hookUrl),
+            'inline' => $this->inline($hook, $hookUrl),
         };
+    }
+
+    private function form(HookEntity $hook, string $hookUrl): ?string
+    {
+        $clientUrl         = setting('client_url');
+        $user              = UserService::user();
+        $showLoginForm     = null !== $user ? false : $hook->fields['conditions']['required_login'];
+        $downloadHookUrl   = sprintf('%s/download', $hookUrl);
+        $subClass          = $this->subClass;
+        $activeInputsCount = collect($hook->fields['inputs'])->where('active', true)->count();
+
+        return WebResponse::viewRender(
+            'modules.core.shortcode.hook.hook',
+            compact('hook', 'downloadHookUrl', 'clientUrl', 'showLoginForm', 'subClass', 'activeInputsCount')
+        );
+    }
+
+    private function inline(HookEntity $hook, string $hookUrl): ?string
+    {
+        $subClass = $this->subClass;
+
+        return WebResponse::viewRender(
+            'modules.core.shortcode.hook.hook-inline',
+            compact('hook', 'subClass', 'hookUrl')
+        );
+    }
+
+    private function button(HookEntity $hook, string $hookUrl): ?string
+    {
+        $subClass = $this->subClass;
+        $link     = $hookUrl;
+        $labelFa  = $hook->title_fa;
+
+        return WebResponse::viewRender('modules.core.shortcode.button',
+            compact('labelFa', 'link', 'subClass')
+        );
     }
 }

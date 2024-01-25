@@ -50,7 +50,7 @@ class TermRepository extends BaseRepository
 
         foreach ($categories as $categoryId) {
             $terms[] = [
-                'term_id'   => $categoryId,
+                'term_id'   => (int)$categoryId,
                 'term_type' => TermType::Category->value,
                 'is_main'   => $mainCategory == $categoryId,
             ];
@@ -58,7 +58,7 @@ class TermRepository extends BaseRepository
 
         foreach ($tags as $tagId) {
             $terms[] = [
-                'term_id'   => $tagId,
+                'term_id'   => (int)$tagId,
                 'term_type' => TermType::Tag->value,
             ];
         }

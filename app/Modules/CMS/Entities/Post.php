@@ -1,38 +1,77 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\Comment\Enums\CommentStatus;
-use App\Core\Term\Entities\Term;
-use App\Core\Term\Enums\TermType;
-use App\Core\User\Entities\User;
-use App\Modules\CMS\Enums\PostType;
-use App\Core\General\Utilities\Lang;
-use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
-use Illuminate\Database\Eloquent\Builder;
-use App\Models\BaseModel;
+use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Core\Term\Entities\HasTerm;
+use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\CMS\Database\factories\PostFactory;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
 use Qirolab\Laravel\Reactions\Traits\Reactable;
 
 /**
- * @property array $meta
+ * @property int        $id
+ * @property string     $slug
+ * @property string     $wp_slug
+ * @property string     $type
+ * @property int        $creator_id
+ * @property int        $author_id
+ * @property int        $title
+ * @property string     $content
+ * @property string     $thumbnail
+ * @property array      $seo
+ * @property array      $media
+ * @property array      $meta
+ * @property array      $properties
+ * @property PostStatus $status
+ * @property string     $note
+ * @property Carbon     $deadline
+ * @property array      $persona_ids
+ * @property Carbon     $created_at
+ * @property Carbon     $updated_at
+ * @property Carbon     $published_at
+ * @property Carbon     $deleted_at
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Post extends BaseModel implements ReactableInterface
 {
-    use HasFactory, SoftDeletes, HasAttachment, Reactable;
+    use HasAttachment;
+    use HasFactory;
+    use HasTerm;
+    use Reactable;
+    use SoftDeletes;
 
     protected $table = 'cms_posts';
 
@@ -56,50 +95,46 @@ class Post extends BaseModel implements ReactableInterface
     ];
 
     protected $casts = [
-        'seo' => 'array',
-        'type' => PostType::class,
-        'status' => PostStatus::class,
+        'seo'          => 'array',
+        'type'         => PostType::class,
+        'status'       => PostStatus::class,
         'published_at' => 'datetime',
-        'meta' => 'array',
+        'meta'         => 'array',
+        'persona_ids'  => 'array',
     ];
-
-    protected static function newFactory()
-    {
-        return PostFactory::new();
-    }
 
     public static function reactionOptions(): array
     {
         return [
             'view' => [
-                'aggression' => false,
-                'aggression_type' => 'count'
+                'aggression'      => false,
+                'aggression_type' => 'count',
             ],
             'rate' => [
-                'aggression' => false,
-                'aggression_type' => 'avg'
+                'aggression'      => false,
+                'aggression_type' => 'avg',
             ],
             'like' => [
-                'aggression' => false,
-                'aggression_type' => 'count'
+                'aggression'      => false,
+                'aggression_type' => 'count',
             ],
             'dislike' => [
-                'aggression' => false,
-                'aggression_type' => 'count'
+                'aggression'      => false,
+                'aggression_type' => 'count',
             ],
         ];
     }
 
-    /*Functions*/
+    // Functions
     public function signal(string $type, int $value): self
     {
         $meta = $this->meta;
 
         match ($type) {
-            'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
-            'rates' => isset($meta['rates']) ? $meta['rates'] += $value : $meta['rates'] = $value,
-            'likes' => isset($meta['likes']) ? $meta['likes'] += $value : $meta['likes'] = $value,
-            'dislikes' => isset($meta['dislikes']) ? $meta['dislikes'] += $value : $meta['dislikes'] = $value,
+            'views'     => isset($meta['views']) ? $meta['views']             += $value : $meta['views']                 = $value,
+            'rates'     => isset($meta['rates']) ? $meta['rates']             += $value : $meta['rates']                 = $value,
+            'likes'     => isset($meta['likes']) ? $meta['likes']             += $value : $meta['likes']                 = $value,
+            'dislikes'  => isset($meta['dislikes']) ? $meta['dislikes']    += $value : $meta['dislikes']     = $value,
             'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
@@ -108,32 +143,7 @@ class Post extends BaseModel implements ReactableInterface
         return $this;
     }
 
-    /*Relations*/
-    public function terms(): MorphToMany
-    {
-        return $this->morphToMany(Term::class, 'entity', 'termmables')
-            ->withPivot(['is_main', 'term_type']);
-    }
-
-    public function categories(): MorphToMany
-    {
-        return $this->terms()->where('type', '=', TermType::Category);
-    }
-
-    public function tags(): MorphToMany
-    {
-        return $this->terms()->where('type', '=', TermType::Tag);
-    }
-
-    public function mainCategories(): MorphToMany
-    {
-        return $this->categories()->wherePivot('is_main', '=', true);
-    }
-
-    public function mainCategory(): MorphToMany
-    {
-        return $this->mainCategories()->limit(1);
-    }
+    // Relations
 
     public function comments(): MorphMany
     {
@@ -146,7 +156,8 @@ class Post extends BaseModel implements ReactableInterface
     {
         return $this
             ->morphMany(Comment::class, 'entity')
-            ->where('status', CommentStatus::Approved->value);
+            ->where('status', CommentStatus::Approved->value)
+        ;
     }
 
     public function user(): BelongsTo
@@ -154,7 +165,15 @@ class Post extends BaseModel implements ReactableInterface
         return $this->belongsTo(User::class, 'author_id', 'id');
     }
 
-    /*Accessor*/
+    // Accessor
+    public function personaIds(): Attribute
+    {
+        return new Attribute(
+            get: fn() => json_decode(($this->attributes['persona_ids'] ?? ''), true) ?? [],
+            set: fn(array $value) => $this->attributes['persona_ids'] = json_encode($value)
+        );
+    }
+
     public function getViewsAttribute()
     {
         return $this->meta['views'] ?? 0;
@@ -165,11 +184,18 @@ class Post extends BaseModel implements ReactableInterface
         return $this->meta['rates'] ?? 0;
     }
 
-    public function setRatesAttribute($value)
+    public function setRatesAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta          = $this->meta;
         $meta['rates'] = $value;
-        $this->meta = $meta;
+        $this->meta    = $meta;
+    }
+
+    public function setIsFeaturedAttribute(bool $value): void
+    {
+        $meta                = $this->meta;
+        $meta['is_featured'] = $value;
+        $this->meta          = $meta;
     }
 
     public function getLikesAttribute()
@@ -195,20 +221,23 @@ class Post extends BaseModel implements ReactableInterface
     public function getPostStatusInPersianAttribute(): string
     {
         $status = $this->attributes['status'];
+
         return PostStatus::list()[$status];
     }
 
     public function getPostTypeInPersianAttribute(): string
     {
         $type = $this->attributes['type'];
+
         return PostType::list()[$type];
     }
 
     public function getDeadlineInPersianAttribute(): string
     {
-        if (is_null($this->attributes['deadline'])) {
+        if (null === $this->attributes['deadline']) {
             return '';
         }
+
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
@@ -225,13 +254,14 @@ class Post extends BaseModel implements ReactableInterface
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
+
+        return (int) ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
     public function getIsFeaturedAttribute(): bool
     {
         $postMeta = $this->meta;
-        if (isset($postMeta['is_featured']) && $postMeta['is_featured'] == 'true') {
+        if (isset($postMeta['is_featured']) && true === $postMeta['is_featured']) {
             return true;
         }
 
@@ -246,18 +276,25 @@ class Post extends BaseModel implements ReactableInterface
             AttachmentType::IMAGE,
             AttachmentType::ATTACHMENT,
         ])->toBase()->get();
+
         return $attachments->groupBy('type');
     }
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
-        return $query->when($searchKey, function (Builder $query) use ($searchKey, $inClient) {
+        return $query->when($searchKey, static function (Builder $query) use ($searchKey, $inClient): void {
             $query
-                ->when(! $inClient, function (Builder $query) use ($searchKey) {
+                ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
                     $query->where('id', '=', $searchKey);
                 })
-                ->orWhere('title', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%");
+                ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+            ;
         });
+    }
+
+    protected static function newFactory()
+    {
+        return PostFactory::new();
     }
 }
