@@ -54,6 +54,7 @@
                         <form action="{{ route('cms.post.update.media.status', $attachment->id) }}" method="post"
                               data-jsc="ajax-form-onChange">
                             @csrf
+                            @method('PUT')
                             <label class="title cursor-pointer">
                                 @if(in_array($attachment->type, [\App\Core\Attachment\Enums\AttachmentType::VIDEO, \App\Core\Attachment\Enums\AttachmentType::AUDIO]))
                                     <input type="hidden" class="switch me-2" name="is_displayed" value="false">

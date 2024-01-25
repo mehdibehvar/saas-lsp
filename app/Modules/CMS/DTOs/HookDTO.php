@@ -70,7 +70,7 @@ class HookDTO
         $hookDto->mainCategory = (int) $request->get('main_category');
 
         $requiredLogin = !is_null($request->get('login_required'));
-        $fullNameField = $request->has('fullname-field') ? $hookDto->extractField($request->get('fullname-field')) : [];
+        $fullNameField = $request->has('full_name-field') ? $hookDto->extractField($request->get('full_name-field')) : [];
         $emailField    = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
         $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
 
@@ -80,10 +80,10 @@ class HookDTO
         ];
 
         $hookDto->inputs = [
-            'fullname' => [
+            'full_name' => [
                 'label'  => $fullNameField['label'] ?? '',
                 'type'   => $fullNameField['type']   ?? '',
-                'name'   => 'fullname',
+                'name'   => 'full_name',
                 'active' => !empty($fullNameField),
                 'class'  => $fullNameField['class'] ?? '',
             ],

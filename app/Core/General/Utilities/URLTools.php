@@ -50,4 +50,9 @@ class URLTools
 
         return $currentHost != $hostURL;
     }
+
+    public static function isUrl(string $url): bool
+    {
+        return filter_var($url, FILTER_VALIDATE_URL);
+    }
 }

@@ -55,12 +55,14 @@ class RouteServiceProvider extends ServiceProvider
             foreach ($versions as $version) {
                 foreach ([/*'admin',*/ 'client'] as $side) {
                     $dir = module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php");
+                    $routeName = "{$lowerModule}.{$lowerSubModule}.";
                     if ($lowerModule === $lowerSubModule){
                         $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
+                        $routeName = "{$lowerModule}.";
                     }
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
                         ->middleware('api')
-                        ->name("{$lowerModule}.{$lowerSubModule}.")
+                        ->name($routeName)
                         ->group($dir);
                 }
             }

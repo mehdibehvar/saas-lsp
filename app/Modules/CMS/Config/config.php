@@ -21,23 +21,23 @@ return [
     'cms-post-route'      => 'blog/{slug}/', // single post,
     'cms-index-route'     => 'blog', // single post,
     'hook-landing-fields' => [
-        'fullname' => [
+        'full_name' => [
             'default_value' => 'label:نام و نام خانوادگی,type:text',
             'label'         => 'نام و نام خانوادگی',
             'checked'       => true,
-            'icon'          => 'si-user-circle-r'
+            'icon'          => 'si-user-circle-r',
         ],
         'mobile' => [
             'default_value' => 'label:شماره موبایل,type:text,class:ltr',
             'label'         => 'شماره موبایل',
             'checked'       => true,
-            'icon'          => 'si-tablet-r'
+            'icon'          => 'si-tablet-r',
         ],
         'email' => [
             'default_value' => 'label:ایمیل,type:text,class:ltr',
             'label'         => 'ایمیل',
             'checked'       => true,
-            'icon'          => 'si-email-r'
+            'icon'          => 'si-email-r',
         ],
     ],
     'allowed-hook-export-extensions' => [
@@ -46,4 +46,7 @@ return [
     'default-hook-export-extensions' => 'xlsx',
     'hash-key'                       => env('CMS_HOOK_HASH_KEY', 'hook-a'),
     'hook-hash-min-length'           => 4,
+    'cms-audio-allowed-extensions'   => ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg'],
+    'cms-video-allowed-extensions'   => ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv'],
+    'cms-image-allowed-extensions'   => ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff'],
 ];

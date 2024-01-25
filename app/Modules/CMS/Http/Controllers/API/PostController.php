@@ -68,7 +68,7 @@ class PostController extends Controller
 
         $postCommentService = new PostCommentService($post);
         $post->comments = $postCommentService->comments();
-        $post->mainCategory = $post->mainCategories()->first();
+        $post->mainCategory = $post->mainCategory;
         $post->related_posts = RelatedEntity::query()
             ->where('entity_type', 'cms_posts')
             ->where('entity_id', $post->id)

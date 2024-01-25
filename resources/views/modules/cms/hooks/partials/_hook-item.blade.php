@@ -12,18 +12,22 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            {!! $hook->stats['leads_chart'] !!}
+            <a href="{{ !is_null($hook->short_links['landing']['id']) ? route('core.shortlink.stats', $hook->short_links['landing']['id']) : "#" }}" target="_blank">
+                {!! $hook->stats['leads_chart'] !!}
+            </a>
         </div>
         <div class="list-col sm align-items-end">
             <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
         <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
            target="_blank"></a>
-        <a href="{{ $hook->short_links['landing']['short-url'] ?? $hook->short_links['landing']['url'] }}"
-           class="sm copy-toast row-icon btn-circle si-laptop {{ !$hook->short_links['landing']['short-url'] ? 'text-danger' : '' }}"
-           data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لندینگ' : 'لینک مستقیم را به کاربر ندهید' }}"
+        <a href="{{ $hook->short_links['landing']['url'] }}"
+           class="sm row-icon btn-circle si-laptop {{ 'text-danger' }}"
+           data-tooltip="{{ 'لینک مستقیم را به کاربر ندهید' }}"
            target="_blank"
         ></a>
+        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'کپی شورت لینک' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
+              data-value="{{ $hook->short_links['landing']['short-url'] }}"></span>
         <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
