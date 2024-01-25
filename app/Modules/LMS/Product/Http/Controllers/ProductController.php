@@ -98,7 +98,10 @@ class ProductController extends Controller
         $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $personas = Persona::all();
-        $product->load(['terms', 'userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)]);
+        $product->load([
+            'terms',
+            'userFaculty' => fn ($query) => $query->orderByPivot('share', 'desc')->orderByPivot('is_main', 'desc')
+        ]);
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()

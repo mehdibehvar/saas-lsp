@@ -182,30 +182,16 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
 
     private function product(): array
     {
-        $teachers = [];
-        $ordinal = ['main', 'second', 'third'];
-        foreach ($this->product->userFaculty as $key => $item) {
-            $numberWord = $ordinal[$key];
-            if ($item->pivot->is_main) {
-                $teachers["{$numberWord}_teacher"] = [
-                    'id' => $item->id,
-                    'share' => $item->pivot->share,
-                    'type' => $item->pivot->type,
-                    'level' => $item->pivot->level,
-                ];
-            } else {
-                $teachers["{$numberWord}_teacher"] = [
-                    'id' => $item->id,
-                    'share' => $item->pivot->share,
-                    'type' => $item->pivot->type,
-                    'level' => $item->pivot->level,
-                ];
-            }
-        }
-        $teacherCount = count($teachers);
-        for ($i = $teacherCount; $i < 3; $i++) {
-            $numberWord = $ordinal[$i];
-            $teachers["{$numberWord}_teacher"] = null;
+        $faculty = [];
+        foreach ($this->product->userFaculty as $userFaculty) {
+            $faculty[] = [
+                'id' => $userFaculty->id,
+                'name' => $userFaculty->full_name,
+                'type' => $userFaculty->pivot->type,
+                'level' => $userFaculty->pivot->level,
+                'share' => $userFaculty->pivot->share,
+                'is_main' => $userFaculty->pivot->is_main
+            ];
         }
 
         return [
@@ -241,7 +227,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'cycle_days' => $this->product->cycle_days,
             'community_id' => $this->product->community_id,
             'creator_id' => $this->product->creator_id,
-            'teachers' => $teachers,
+            'faculty' => $faculty,
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
         ];

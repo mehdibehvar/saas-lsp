@@ -72,22 +72,17 @@ class ProductDTO
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
         $updateProduct->communityId = $data['community_id'] ?? null;
 
-        !isset($data['teacher_id']) ?: $updateProduct->teachers[$data['teacher_id']] = [
-            'is_main' => true,
-            'share' => $data['teacher_share'],
-            'type' => $data['teacher_type'],
-            'level' => $data['teacher_level']
-        ];
-        !isset($data['teacher2_id']) ?: $updateProduct->teachers[$data['teacher2_id']] = [
-            'share' => $data['teacher2_share'],
-            'type' => $data['teacher2_type'],
-            'level' => $data['teacher2_level']
-        ];
-        !isset($data['teacher3_id']) ?: $updateProduct->teachers[$data['teacher3_id']] = [
-            'share' => $data['teacher3_share'],
-            'type' => $data['teacher3_type'],
-            'level' => $data['teacher3_level']
-        ];
+        foreach ($data['faculty_id'] as $key => $facultyId) {
+            if (!$facultyId) {
+                continue;
+            }
+            $updateProduct->teachers[$facultyId] = [
+                'type' => $data['faculty_type'][$key],
+                'level' => $data['faculty_level'][$key],
+                'share' => $data['faculty_share'][$key],
+                'is_main' => $data['faculty_is_main'][$key],
+            ];
+        }
 
         return $updateProduct;
     }
