@@ -48,12 +48,12 @@ class NationalCodeValidator
 
     private static function isValidFormat(string $nationalCode): bool
     {
-        return preg_match('/^[0-9]{10}$/', $nationalCode);
+        return preg_match('/^[0-9]{10}$/', $nationalCode) > 0;
     }
 
     private static function hasRepeatedDigits(string $nationalCode): bool
     {
-        return preg_match('/^(\d)\1{9}$/', $nationalCode);
+        return preg_match('/^(\d)\1{9}$/', $nationalCode) > 0;
     }
 
     private static function calculateSum(string $nationalCode): int
