@@ -81,9 +81,9 @@ class LinkData implements Arrayable
         return $this;
     }
 
-    public function withUtmCampaign(): self
+    public function withoutUtmCampaign(): self
     {
-        $this->withUtmCampaign = true;
+        $this->withUtmCampaign = false;
 
         return $this;
     }
