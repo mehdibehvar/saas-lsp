@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\User\Entities\User;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Core\User\Http\Controllers\ResumeController;
