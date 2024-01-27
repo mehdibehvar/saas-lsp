@@ -15,12 +15,9 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\User\Entities\User;
 use App\Core\User\Http\Controllers\API\V1\UserActionController;
 use App\Core\User\Http\Controllers\API\V1\UserInformationController;
-use App\Core\User\Http\Controllers\API\V1\UserRequestsController;
 use App\Core\User\Http\Controllers\API\V1\UserResumeController;
-use App\Core\User\Http\Controllers\API\V1\UsersController;
 use App\Core\User\Http\Controllers\UserController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\ChapterEnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentController;
@@ -39,30 +36,6 @@ Route::prefix('user')->middleware('auth:sanctum')->group(static function (): voi
 
     Route::put('send-otp-for-mobile-number', [UserActionController::class, 'sendOtpForMobileNumber']);
     Route::put('verify-mobile-verification-code', [UserActionController::class, 'verifyCodeForUpdatingMobileNumber']);
-});
-
-Route::prefix('users')->group(static function (): void {
-    Route::post('verify/mobile', [UsersController::class, 'verifyMobile']);
-    Route::post('change/password', [UsersController::class, 'changePassword']);
-    Route::post('change/email', [UsersController::class, 'changeEmail']);
-    Route::post('set-roles', [UsersController::class, 'setRoles']);
-});
-
-Route::prefix('app')->group(static function (): void {
-    Route::post('request/add-and-verify', [UserRequestsController::class, 'addAndVerify']);
-    Route::get('create-new-user', [UsersController::class, 'create']);
-});
-
-Route::prefix('users')->group(static function (): void {
-    Route::get('', [UserInformationController::class, 'list'])
-        ->can('viewAny', User::class)
-        ->name('api.users.list')
-    ;
-
-    Route::get('{id}', [UserInformationController::class, 'find'])
-        ->can('view', User::class)
-        ->name('api.users.find')
-    ;
 });
 
 Route::prefix('user/resume')->group(static function (): void {
