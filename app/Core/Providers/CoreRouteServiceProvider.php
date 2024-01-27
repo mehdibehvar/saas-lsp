@@ -17,12 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class CoreRouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'User' => ['v3'],
+    ];
+
     public function map(): void
     {
         $this->mapApiRoutes();
