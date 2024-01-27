@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
+use Morilog\Jalali\Jalalian;
 
 if (!function_exists('menu')) {
     function menu(): MenuService
@@ -83,6 +84,20 @@ if (!function_exists('convert_seconds_to_persian_time')) {
         ;
 
         return Lang::toPersian($time);
+    }
+}
+
+if (!function_exists('to_jalali_date')) {
+    function to_jalali_date(string | Carbon $datetime, string $format = 'Y-m-d H:m')
+    {
+        if (is_string($datetime)) {
+            $datetime = Carbon::parse($datetime);
+        }
+
+
+        return Lang::toPersian(
+            Jalalian::fromCarbon($datetime)->format($format)
+        );
     }
 }
 
@@ -183,7 +198,7 @@ if (!function_exists('to_persian')) {
 }
 
 if (!function_exists('can')) {
-    function can(array|string $permission, User $user = null, string $guard = null): bool
+    function can(array | string $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() && null === $user) {
             throw new LSPInvalidData('User is not login');
@@ -319,7 +334,7 @@ if (!function_exists('get_user_login_fields')) {
         $userLoginFields = json_decode(setting('user_login_fields'), true);
 
         return !is_array($userLoginFields) || empty($userLoginFields)
-            ? config('platform.default_user_login_fields') : $userLoginFields;
+        ? config('platform.default_user_login_fields') : $userLoginFields;
     }
 }
 
@@ -406,24 +421,24 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
+    function nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::normal((int)$tooman, $format);
+        return PriceFormatter::normal((int) $tooman, $format);
     }
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::summary((int)$tooman, $format);
+        return PriceFormatter::summary((int) $tooman, $format);
     }
 }
 
@@ -435,7 +450,7 @@ if (!function_exists('nice_date')) {
 }
 
 if (!function_exists('nice_remaining_time')) {
-    function nice_remaining_time(Carbon|string $date): string
+    function nice_remaining_time(Carbon | string $date): string
     {
         if (is_string($date)) {
             $date = Carbon::parse($date);

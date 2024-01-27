@@ -21,6 +21,7 @@ use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use App\Models\BaseModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -144,5 +145,27 @@ abstract class BaseRepository extends BaseRepo
         }
 
         return $this;
+    }
+
+    public function chunk(int $limit, callable $callback)
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        $presenterFunction = \Closure::bind(function ($results, $page) use (&$callback) {
+            return $callback($this->parserResult($results), $page);
+        }, $this);
+
+        return $this->model->chunk($limit, $presenterFunction);
+    }
+
+    public function getQuery(): string
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        $query = str_replace(['?'], ['\'%s\''], $this->model->toSql());
+
+        return vsprintf($query, $this->model->getBindings());
     }
 }
