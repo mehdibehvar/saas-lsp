@@ -17,11 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Services\ResponseFactory;
 
+use Illuminate\Auth\Access\Response;
 use Illuminate\Http\Request;
 
 class DeniedHandler
 {
-    public static function handle(Request $request, AccessResponse $response)
+    public static function handle(Request $request, Response $response)
     {
         if (self::isApiRequest($request) || $request->ajax()) {
             return JsonResponse::forbidden($response->message() ?? 'شما دسترسی ندارید.');
@@ -35,9 +36,9 @@ class DeniedHandler
         return abort(403, $response->message() ?? '');
     }
 
-    private static function getRouteName(AccessResponse $response): ?string
+    private static function getRouteName(Response $response): ?string
     {
-        if (!method_exists($response, 'getRouteName') || null === $response->getRouteName()) {
+        if (!method_exists($response, 'getRouteName')) {
             return null;
         }
 

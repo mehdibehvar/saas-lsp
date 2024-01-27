@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Providers;
 
 use App\Core\Announcement\Entities\Announcement;
@@ -36,31 +51,34 @@ use App\Core\Quiz\Policies\QuestionPolicy;
 use App\Core\Quiz\Policies\QuizPolicy;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Policies\ShortLinkPolicy;
+use App\Core\User\Entities\User;
+use App\Core\User\Policies\UserPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
 {
     protected $policies = [
-        Persona::class => PersonaPolicy::class,
-        Attachment::class => AttachmentPolicy::class,
-        Event::class => EventPolicy::class,
+        User::class                => UserPolicy::class,
+        Persona::class             => PersonaPolicy::class,
+        Attachment::class          => AttachmentPolicy::class,
+        Event::class               => EventPolicy::class,
         NotificationMessage::class => NotificationMessagePolicy::class,
         LaravelNotification::class => NotificationInstantPolicy::class,
-        Announcement::class => AnnouncementPolicy::class,
-        Theme::class => ThemePolicy::class,
-        Quiz::class => QuizPolicy::class,
-        Question::class => QuestionPolicy::class,
-        Answer::class => AnswerPolicy::class,
-        Icon::class => IconPolicy::class,
-        QuickbarLink::class => QuickbarLinkPolicy::class,
-        Workflow::class => WorkflowPolicy::class,
-        Task::class => TaskPolicy::class,
-        Followup::class => FollowupPolicy::class,
-        WorkflowState::class => StatePolicy::class,
-        ShortLink::class => ShortLinkPolicy::class,
+        Announcement::class        => AnnouncementPolicy::class,
+        Theme::class               => ThemePolicy::class,
+        Quiz::class                => QuizPolicy::class,
+        Question::class            => QuestionPolicy::class,
+        Answer::class              => AnswerPolicy::class,
+        Icon::class                => IconPolicy::class,
+        QuickbarLink::class        => QuickbarLinkPolicy::class,
+        Workflow::class            => WorkflowPolicy::class,
+        Task::class                => TaskPolicy::class,
+        Followup::class            => FollowupPolicy::class,
+        WorkflowState::class       => StatePolicy::class,
+        ShortLink::class           => ShortLinkPolicy::class,
     ];
 
-    public function boot()
+    public function boot(): void
     {
         $this->registerPolicies();
     }
