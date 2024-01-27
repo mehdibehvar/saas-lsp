@@ -1,0 +1,1 @@
+<script src="{{ Vite::asset('resources/assets/js/pages/lms/lms-add-faculty.js')}}" type="module"></script>
