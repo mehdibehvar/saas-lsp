@@ -1,9 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Console\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -12,11 +28,13 @@ use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
 use App\Criteria\JsonContainsCriteria;
 use App\Modules\HLMS\Repositories\CourseRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\Shop\Repositories\ProductRepository as ShopProductRespository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -29,14 +47,14 @@ class AbandonedCart extends Command
      */
     protected $signature = 'abandoned-cart:task-it {from=6} {for=6}';
 
-    private ProgressBar $progressBar;
-
     /**
      * The console command description.
      *
      * @var string
      */
     protected $description = 'Command description';
+
+    private ProgressBar $progressBar;
 
     public function __construct(
         private CartRepository $cartRepo,
@@ -68,9 +86,10 @@ class AbandonedCart extends Command
             )
             ->where(
                 'created_at',
-                Carbon::now()->addHours(-1 * ($from)),
+                Carbon::now()->addHours(-1 * $from),
                 '<='
-            );
+            )
+        ;
 
         $this->progressBar->start($this->cartRepo->count());
 
@@ -80,102 +99,135 @@ class AbandonedCart extends Command
             'payments',
         ]);
 
-        $workflow = $this->workflowRepo->where('type', WorkflowType::Sale)->first();
+        $workflow = $this->workflowRepo
+            ->where('type', WorkflowType::Sale)
+            ->where('name_en', 'abandoned-cart')
+            ->first()
+        ;
+
+        if (null === $workflow) {
+            $this->error('Workflow not found!');
+
+            return Command::FAILURE;
+        }
 
         $this->cartRepo
-            ->chunk(15, function ($results, $page) use ($workflow) {
-
+            ->chunk(15, function ($results, $page) use ($workflow): void {
                 foreach ($results as $cart) {
-                    if(is_null($cart->user->mobile)) {
+                    if (null === $cart->user->mobile) {
                         $this->warn(
-                            $cart->user->id.
+                            $cart->user->id .
                             ' has not mobile. tasks need mobile'
                         );
+
                         continue;
                     }
 
-                    $this->taskRepo->newQuery();
-                    $old = $this->taskRepo->pushCriteria(
-                        resolve(JsonContainsCriteria::class, [
-                            'column' => 'payload',
-                            'expr'   => [
-                                'source' => 'cart:' . $cart->id,
-                            ],
-                        ])
-                    )->first();
-                    
-                    if (!is_null($old)) {
+                    if ($this->taskExists($cart)) {
                         continue;
                     }
 
-                    $task = new Task();
-
-                    $productIDs   = $cart->items->pluck('entity_id')
-                        ->toArray();
-                        
-                    $expenProduct = match ($cart->items->first()->entity_type) {
-                        'lms_products' =>
-                        $this->productRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
-                            ->first(),
-                        'shop_products' =>
-                        $this->shopProductRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
-                            ->first(),
-                        'hlms_products' =>
-                        $this->hlmsProductRepo->newQuery()
-                            ->orderBy('price', 'DESC')
-                            ->whereIn('id', $productIDs)
-                            ->first(),
-                        default         => null
-                    };
-
-                    if (is_null($expenProduct)) {
-                        continue;
+                    $task = $this->generateTask($cart, $workflow);
+                    if (null !== $task) {
+                        $this->progressBar->advance();
                     }
-
-                    $desc = 'کاربر این سبد خرید را ' . nice_remaining_time($cart->created_at) . ' ایجاد کرده است.';
-                    $desc .= '\n\n آیتم‌های سبد ایشان عبارت است از:';
-                    foreach ($cart->items as $key => $value) {
-                        $desc .= '\n -' . $key . ': ';
-                        $desc .= $value->title;
-                    }
-                    if (!empty($cart->payments)) {
-                        foreach ($cart->payments as $payment) {
-                            $desc .= '\n\n ایشان یکبار برای پرداخت ' . nice_remaining_time($payment->created_at) . ' اقدام کرده است.';
-                            $desc .= '\n --- وضعیت پرداخت: ' . $payment->status->toPersian();
-                        }
-                    }
-
-                    $taskData = (new TaskDTO($cart->user->fullname, $cart->user->mobile))
-                        ->setEmail($cart->user->email)
-                        ->setUserId($cart->user->id)
-                        ->setEntityType($cart->items->first()->entity_type)
-                        ->setEntityId($expenProduct->id)
-                        ->setDescription($desc)
-                        ->setVariableValues([
-                            'target' => 'cart',
-                            'source' => 'cart',
-                        ])
-                        ->setPayload([
-                            'timeToCall' => null,
-                            'source'     => 'cart:' . $cart->id,
-                        ])
-                    ;
-
-                    $task->prepareTask($workflow, $taskData)->save();
-                    event(new CreatedTask($task));
-                    AutomaticTaskDispatcher::dispatch($task);
-
-                    $this->progressBar->advance();
                 }
-
-            });
+            })
+        ;
 
         $this->info('');
 
         return Command::SUCCESS;
+    }
+
+    private function taskExists(Cart $cart): bool
+    {
+        $this->taskRepo->newQuery();
+        $old = $this->taskRepo->pushCriteria(
+            resolve(JsonContainsCriteria::class, [
+                'column' => 'payload',
+                'expr'   => [
+                    'source' => 'cart:' . $cart->id,
+                ],
+            ])
+        )->first();
+
+        return null !== $old;
+    }
+
+    private function generateTask(Cart $cart, Workflow $workflow): ?Task
+    {
+        $expenProduct = $this->getExpensiveCartProduct($cart);
+        if (null === $expenProduct) {
+            return null;
+        }
+
+        $desc     = $this->generateTaskDescription($cart);
+        $taskData = (new TaskDTO($cart->user->fullname, $cart->user->mobile))
+            ->setEmail($cart->user->email)
+            ->setUserId($cart->user->id)
+            ->setEntityType($cart->items->first()->entity_type)
+            ->setEntityId($expenProduct->id)
+            ->setDescription($desc)
+            ->setVariableValues([
+                'source' => 'cart',
+            ])
+            ->setPayload([
+                'timeToCall' => null,
+                'source'     => 'cart:' . $cart->id,
+            ])
+        ;
+
+        $task = new Task();
+        $task->prepareTask($workflow, $taskData)->save();
+        event(new CreatedTask($task));
+        AutomaticTaskDispatcher::dispatch($task);
+
+        return $task;
+    }
+
+    private function getExpensiveCartProduct(Cart $cart): ?Model
+    {
+        $productID = $cart->items->sortByDesc('price')
+            ->first()->entity_id
+        ;
+
+        return match ($cart->items->first()->entity_type) {
+            'lms_products' => $this->productRepo->newQuery()
+                ->where('id', $productID)
+                ->first(),
+            'shop_products' => $this->shopProductRepo->newQuery()
+                ->where('id', $productID)
+                ->first(),
+            'hlms_products' => $this->hlmsProductRepo->newQuery()
+                ->where('id', $productID)
+                ->first(),
+            default => null
+        };
+    }
+
+    private function generateTaskDescription(Cart $cart): string
+    {
+        $desc = 'کاربر این سبد خرید را ' . nice_remaining_time($cart->created_at) . ' ایجاد کرده است.';
+        $desc .= '<br />آیتم‌های سبد ایشان عبارت است از:';
+        foreach ($cart->items as $key => $value) {
+            $desc .= '<br /> -' . $key . ': ';
+            $desc .= match ($cart->items->first()->entity_type) {
+                'lms_products'  => $value->entity->title,
+                'shop_products' => $value->entity->title_fa,
+                'hlms_products' => $value->entity->name_fa,
+            };
+            $desc .= ' به قیمت ' . nice_price($value->price);
+        }
+        if (!empty($cart->payments)) {
+            foreach ($cart->payments as $payment) {
+                $desc .= '<br /><br /> ایشان یکبار برای پرداخت ' . nice_remaining_time($payment->created_at) . '(' .
+                to_jalali_date($payment->created_at)
+                    . ') اقدام کرده است.';
+                $desc .= '<br /> --- وضعیت این پرداخت: ' . $payment->status->toPersian();
+            }
+        }
+
+        return $desc;
     }
 }
