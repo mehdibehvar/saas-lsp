@@ -60,14 +60,14 @@ class ProductController extends Controller
                 },
                 'enrollments'
             ])
-            ->with(['userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)->wherePivot('is_main', true)])
+            ->with(['mainTeacherFaculty'])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
         foreach ($products as $product) {
-            $product->main_teacher = $product->userFaculty->first();
+            $product->main_teacher = $product->mainTeacherFaculty->first();
         }
 
         if ($request->ajax()) {
@@ -100,7 +100,9 @@ class ProductController extends Controller
         $personas = Persona::all();
         $product->load([
             'terms',
-            'userFaculty' => fn ($query) => $query->orderByPivot('share', 'desc')->orderByPivot('is_main', 'desc')
+            'userFaculty' => fn ($query) => $query
+                ->orderByPivot('share', 'desc')
+                ->orderByPivot('is_main', 'desc')
         ]);
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();

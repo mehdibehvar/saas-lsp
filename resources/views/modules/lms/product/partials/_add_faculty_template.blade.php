@@ -1,12 +1,12 @@
-<div id="faculty-template"  class="row d-none faculty-item align-items-center mt-3 mt-sm-0 position-relative"
-    style="border: solid 1px var(--input-border);border-radius: 5px;padding: 5px 0;}">
+<div id="{{!isset($id) ? 'faculty-template' : ''}}"  class="row {{!isset($id) ? 'd-none' : ''}} faculty-item align-items-center mt-3 mt-sm-0 position-relative"
+     style="border: solid 1px var(--input-border);border-radius: 5px;padding: 5px 0;}">
     <i class="btn-circle btn-light-secondary xs m-0 position-absolute si-cross-r delete-faculty"
-        style="left: -18px; top: 41px; z-index: 10;"></i>
+       style="left: -18px; top: 41px; z-index: 10;"></i>
     <div class="col-sm-6">
         <div class="input-group">
             <label for="faculty_id">کاربر</label>
             <select name="faculty_id[]" class="user-faculty" data-template="users"
-                data-ajax_url="{{ route('api.users.list') }}">
+                    data-ajax_url="{{ route('core.user.getForSelect') }}">
                 @if (isset($id))
                     <option value="{{ $id }}" selected>{{ $name }}</option>
                 @endif

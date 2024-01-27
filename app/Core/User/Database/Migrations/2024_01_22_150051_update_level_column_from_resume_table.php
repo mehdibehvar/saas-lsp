@@ -5,6 +5,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Faculty\Enums\FacultyLevel;
 use App\Modules\LMS\Faculty\Enums\Level;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 return new class extends Migration
@@ -18,8 +19,8 @@ return new class extends Migration
     {
         $levelEnum = new ReflectionEnum(FacultyLevel::class);
 
-        foreach (Resume::query()->select(['id', 'user_id'])->cursor() as $resume) {
-            $faculty = Faculty::query()
+        foreach (DB::table('user_resumes')->select(['id', 'user_id'])->cursor() as $resume) {
+            $faculty = DB::table('lms_faculty')
                 ->where('user_id', $resume->user_id)
                 ->first();
 
@@ -31,9 +32,11 @@ return new class extends Migration
             }
             $level = str($level->name)->lower()->ucfirst()->value();
 
-            $resume->update([
-                'level' => $levelEnum->getCase($level)->getValue()
-            ]);
+            DB::table('lms_faculty')
+                ->where('id', $faculty->id)
+                ->update([
+                    'level' => $levelEnum->getCase($level)->getValue()
+                ]);
         }
     }
 

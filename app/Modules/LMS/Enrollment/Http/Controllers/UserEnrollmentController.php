@@ -23,10 +23,8 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\DTOs\ReviewDTO;
-use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
-use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
@@ -73,16 +71,7 @@ class UserEnrollmentController
             ->where(function (Builder $query) use ($enrollments) {
                 $query->whereNotIn('id', $enrollments->pluck('entity_id')->toArray());
             })
-            ->with([
-                'userFaculty' => fn ($query) => $query->wherePivot('is_main', true)
-                    ->wherePivot('type', FacultyType::Teacher)
-                    ->with('employee.position', 'resume')
-            ])
             ->get();
-
-        $freeProductsForCurrentUser->each(function ($product) {
-            $product->main_teacher = $product->userFaculty->first();
-        });
 
         $freeProductsForCurrentUser = FreeProductForEmployeeResourceTransformer::collection($request, $freeProductsForCurrentUser);
 
@@ -114,10 +103,8 @@ class UserEnrollmentController
                 $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                     ->whereNotNull('published_at');
             }
-        ])->load([
-            'userFaculty' => fn ($query) => $query->wherePivot('type', FacultyType::Teacher)->wherePivot('is_main', true)
-        ]);
-        $product->main_teacher = $product->userFaculty->first();
+        ])->load(['mainTeacherFaculty']);
+        $product->main_teacher = $product->mainTeacherFaculty->first();
 
         $chapters = ProductItem::query()
             ->withCount(['items'])
@@ -187,7 +174,9 @@ class UserEnrollmentController
         $eagerCount = ['reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)];
         foreach (ReviewRate::cases() as $case) {
             $name = str($case->name)->snake()->value();
-            $eagerCount["reviews as {$name}"] = fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', $case);
+            $eagerCount["reviews as {$name}"] = fn ($query) => $query
+                ->where('status', ReviewStatus::PublicReview)
+                ->where('rate', $case);
         }
         $item = ProductItem::with([
             'attachments',

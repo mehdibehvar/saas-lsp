@@ -24,7 +24,6 @@ use App\Core\BI\Services\Types\Structure;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -97,9 +96,8 @@ class TeacherBoxesWidget extends BaseWidget
     private function getProductIds(): array
     {
         return Product::query()
-            ->whereHas('userFaculty',
+            ->whereHas('teacherFaculty',
                 fn ($query) => $query->where('user_id', $this->user->id)
-                    ->where('lms_product_faculty.type', FacultyType::Teacher)
             )
             ->get(['id'])
             ->pluck('id')

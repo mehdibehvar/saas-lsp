@@ -23,7 +23,6 @@ use App\Core\BI\Services\Types\Listing;
 use App\Core\BI\Services\Types\Structure;
 use App\Core\General\Utilities\OrNull;
 use App\Modules\Accounting\Entities\AccountingDocument;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use Carbon\Carbon;
 
@@ -91,11 +90,9 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
     private function getProductIds(?int $courseId = null): array
     {
         $query = Product::query()
-            ->whereHas('userFaculty',
+            ->whereHas('teacherFaculty',
                 fn ($query) => $query->where('user_id', $this->user->id)
-                    ->where('lms_product_faculty.type', FacultyType::Teacher)
-            )
-        ;
+            );
 
         if (null !== $courseId) {
             $query->where('id', $courseId);

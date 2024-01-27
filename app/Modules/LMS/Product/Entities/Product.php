@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
@@ -657,5 +658,21 @@ class Product extends BaseModel
         return $this->belongsToMany(User::class, 'lms_product_faculty', 'product_id', 'user_id')
             ->withPivot(['type', 'level', 'is_main', 'share'])
             ->withTimestamps();
+    }
+
+    public function teacherFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher);
+    }
+
+    public function mentorFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Mentor);
+    }
+
+    public function mainTeacherFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
+            ->where('lms_product_faculty.is_main', true);
     }
 }
