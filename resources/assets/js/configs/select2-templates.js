@@ -55,7 +55,7 @@ templates['users'] = {
             <div class="email-section">
               <i class="si-email-r icon"></i>
               <span class="text">${email}</span>
-            </div> 
+            </div>
         </div>`;
     },
     getResults: function (data) {
@@ -63,7 +63,6 @@ templates['users'] = {
             results: data.map(item => {
                 return {
                     id: item.id,
-                    // text: item.display_name + ' - ' + item.mobile + ' - ' + item.email,
                     avatarUrl: item.avatar_url,
                     displayName: item.display_name,
                     mobile: item.mobile,

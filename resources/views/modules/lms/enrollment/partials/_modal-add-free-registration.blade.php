@@ -11,7 +11,7 @@
             <div class="input-group">
                 <label>کاربر</label>
                 <select name="user_id" class="select2-template" data-template="users"
-                        data-ajax_url="{{ route('api.users.list') }}"></select>
+                        data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
             </div>
             <div class="input-group">
                 <label>دوره</label>
