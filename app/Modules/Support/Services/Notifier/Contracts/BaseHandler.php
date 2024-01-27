@@ -86,10 +86,7 @@ abstract class BaseHandler
 
         $product = $this->getProduct();
 
-        return $product->userFaculty()
-            ->where('pivot.is_main', true)
-            ->where('pivot.type', FacultyType::Teacher->value)
-            ->first();
+        return $product->mainTeacherFaculty()->first();
     }
 
     protected function getMentors(): Collection
@@ -101,8 +98,7 @@ abstract class BaseHandler
 
         $product = $this->getProduct();
 
-        return $product->userFaculty()
-            ->where('pivot.is_main', false)
+        return $product->mentorFaculty()
             ->withCount('replies')
             ->orderByDesc('replies_count')
             ->limit($mentorCount)

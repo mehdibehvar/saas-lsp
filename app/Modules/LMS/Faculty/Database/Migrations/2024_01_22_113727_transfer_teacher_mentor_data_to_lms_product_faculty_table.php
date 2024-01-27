@@ -1,12 +1,10 @@
 <?php
 
-use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Entities\ProductFaculty;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\FacultyLevel;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
-use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 return new class extends Migration
@@ -20,52 +18,10 @@ return new class extends Migration
     {
         $levelEnum = new ReflectionEnum(FacultyLevel::class);
 
-        foreach (Product::query()->select(['id', 'teachers', 'mentors'])->cursor() as $product) {
+        foreach (DB::table('lms_products')->select(['id', 'teachers', 'mentors'])->cursor() as $product) {
             $firstTeacher = true;
-            foreach ($product->teachers ?? [] as $teacher) {
-                $share = (int) $teacher['share'];
-                $user = User::query()->find($teacher['id'], ['id']);
-                if ($user) {
-                    if (! $user->faculty) {
-                        $level = Level::SENIOR;
-                        Log::channel('stderr')->info("teacher with user_id: {$user->id} doesnt level exist for product: {$product->id}");
-                    } else {
-                        $level = $user->faculty->level;
-                    }
-                    $level = str($level->name)->lower()->ucfirst()->value();
-                    ProductFaculty::query()->create([
-                        'product_id' => $product->id,
-                        'user_id' => $user->id,
-                        'type' => FacultyType::Teacher,
-                        'level' => $levelEnum->getCase($level)->getValue(),
-                        'is_main' => $firstTeacher,
-                        'share' => $share
-                    ]);
-                    $firstTeacher = false;
-                } else {
-                    Log::channel('stderr')->info("teacher doesnt exist: {$teacher['id']} for product: {$product->id}");
-                }
-            }
-            foreach ($product->mentors ?? [] as $mentor) {
-                $user = User::query()->find($mentor, ['id']);
-                if ($user) {
-                    if (! $user->faculty) {
-                        $level = Level::SENIOR;
-                        Log::channel('stderr')->info("mentor with user_id: {$user->id} doesnt level exist for product: {$product->id}");
-                    } else {
-                        $level = $user->faculty->level;
-                    }
-                    $level = str($level->name)->lower()->ucfirst()->value();
-                    ProductFaculty::query()->create([
-                        'product_id' => $product->id,
-                        'user_id' => $user->id,
-                        'type' => FacultyType::Mentor,
-                        'level' => $levelEnum->getCase($level)->getValue(),
-                    ]);
-                } else {
-                    Log::channel('stderr')->info("mentor doesnt exist: {$mentor} for product: {$product->id}");
-                }
-            }
+            $this->transferTeacher($levelEnum, $product, $firstTeacher);
+            $this->transferMentor($levelEnum, $product);
         }
     }
 
@@ -76,5 +32,61 @@ return new class extends Migration
      */
     public function down()
     {
+    }
+
+    private function transferTeacher(ReflectionEnum $levelEnum, $product, bool $firstTeacher)
+    {
+        foreach ($product->teachers ?? [] as $teacher) {
+            $share = (int) $teacher['share'];
+            $user = DB::table('users')->find($teacher['id'], ['id']);
+            if ($user) {
+                if (! $user->faculty) {
+                    $level = Level::SENIOR;
+                    Log::channel('stderr')->info("teacher with user_id: {$user->id} doesnt level exist for product: {$product->id}");
+                } else {
+                    $level = $user->faculty->level;
+                }
+                $level = str($level->name)->lower()->ucfirst()->value();
+                DB::table('lms_product_faculty')->insert([
+                    'product_id' => $product->id,
+                    'user_id' => $user->id,
+                    'type' => FacultyType::Teacher,
+                    'level' => $levelEnum->getCase($level)->getValue(),
+                    'is_main' => $firstTeacher,
+                    'share' => $share,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                $firstTeacher = false;
+            } else {
+                Log::channel('stderr')->info("teacher doesnt exist: {$teacher['id']} for product: {$product->id}");
+            }
+        }
+    }
+
+    private function transferMentor(ReflectionEnum $levelEnum, $product)
+    {
+        foreach ($product->mentors ?? [] as $mentor) {
+            $user = DB::table('users')->find($mentor, ['id']);
+            if ($user) {
+                if (! $user->faculty) {
+                    $level = Level::SENIOR;
+                    Log::channel('stderr')->info("mentor with user_id: {$user->id} doesnt level exist for product: {$product->id}");
+                } else {
+                    $level = $user->faculty->level;
+                }
+                $level = str($level->name)->lower()->ucfirst()->value();
+                DB::table('lms_product_faculty')->insert([
+                    'product_id' => $product->id,
+                    'user_id' => $user->id,
+                    'type' => FacultyType::Mentor,
+                    'level' => $levelEnum->getCase($level)->getValue(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            } else {
+                Log::channel('stderr')->info("mentor doesnt exist: {$mentor} for product: {$product->id}");
+            }
+        }
     }
 };

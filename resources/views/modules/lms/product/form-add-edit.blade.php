@@ -6,17 +6,6 @@
         @slot('items', [route('lms.product.list') => 'محصولات', $title])
     @endcomponent
 @endsection
-@section('header')
-    <style>
-        .faculty-template input,
-        .faculty-template select,
-        .faculty-template .select2-container
-        {
-            pointer-events: none;
-            opacity: .3;
-        }
-    </style>
-@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -308,26 +297,19 @@
                             </div>
 
                             <div id="faculty-content" class="row">
-<<<<<<< HEAD
-                                @foreach ($productTransformer['product']['faculty'] as $index => $faculty)
-                                    @relativeInclude('partials._add_faculty_record', ['index' => $index, 'teachers' => $productTransformer['teachers']] + $faculty)
+                                @foreach ($productTransformer['product']['faculty'] as $faculty)
+                                    @relativeInclude('partials._add_faculty_template', $faculty)
                                 @endforeach
-
                             </div>
+
                             <div class="row">
                                 <div class="col-12 w-100 d-flex justify-content-end">
-                                    <button class="btn add-faculty bg-primary">
+                                    <button class="btn add-faculty bg-success">
                                         <i class="icon si-plus-r"></i>
                                     </button>
-                                </div>
-                                @relativeInclude('partials._add_faculty_template')
-=======
-                                @foreach($productTransformer['product']['faculty'] as $index => $faculty)
-                                    @relativeInclude('partials._add_faculty_record', ['index' => $index, 'teachers' => $productTransformer['teachers']] + $faculty)
-                                @endforeach
 
-                                @relativeInclude('partials._add_faculty_record', ['index' => '$index', 'teachers' => $productTransformer['teachers']])
->>>>>>> 9dbd4fbad (add teacher and mentor for product dynamically)
+                                    @relativeInclude('partials._add_faculty_template')
+                                </div>
                             </div>
 
                         </div>

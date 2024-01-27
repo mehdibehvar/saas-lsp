@@ -22,7 +22,6 @@ use App\Core\BI\Services\Types\Card;
 use App\Core\BI\Services\Types\Structure;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 
 class TeacherSalesBoxesWidget extends BaseWidget
@@ -81,9 +80,8 @@ class TeacherSalesBoxesWidget extends BaseWidget
     private function getProductIds(int $courseId = null): array
     {
         $query = Product::query()
-            ->whereHas('userFaculty',
+            ->whereHas('teacherFaculty',
                 fn ($query) => $query->where('user_id', $this->user->id)
-                    ->where('lms_product_faculty.type', FacultyType::Teacher)
             )
         ;
 

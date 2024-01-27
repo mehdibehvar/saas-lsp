@@ -454,16 +454,16 @@ class ProductController extends Controller
 
     public function getFaculty(Request $request, Product $product)
     {
-        $teachers = $product->userFaculty()
+        $faculty = $product->userFaculty()
             ->with('employee.position', 'resume')
             ->get();
 
-        $mainTeacher = $teachers->where('pivot.is_main', true)
+        $mainTeacher = $faculty->where('pivot.is_main', true)
             ->where('pivot.type', FacultyType::Teacher->value)
             ->first();
 
         $others = [];
-        $otherTeacher = $teachers->where('pivot.is_main', false)->values();
+        $otherTeacher = $faculty->where('pivot.is_main', false)->values();
         foreach ($otherTeacher as $index => $item) {
             $others[$index]['type'] = $item->pivot->type === FacultyType::Teacher->value ? 'teacher' : 'mentor';
             $others[$index]['user'] = $item->toArray();

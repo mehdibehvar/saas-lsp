@@ -27,9 +27,7 @@ class ProductParamService
             ])
             ->with(array_merge([
                 'terms',
-                'userFaculty' => fn ($query) => $query->wherePivot('is_main', true)
-                    ->wherePivot('type', FacultyType::Teacher)
-                    ->with('employee.position', 'resume')
+                'mainTeacherFaculty' => fn ($query) => $query->with('employee.position', 'resume')
             ], $this->productParamDTO->getWith()))
             ->search($this->productParamDTO->getSearchKey())
             ->onSale()
@@ -45,7 +43,7 @@ class ProductParamService
             ->paginate($this->productParamDTO->getPerPage(), ['*'], 'page', $this->productParamDTO->getPage());
 
         $products->each(function ($product) {
-            $product->main_teacher = $product->userFaculty->first();
+            $product->main_teacher = $product->mainTeacherFaculty->first();
         });
 
         ProductsResource::collection($products);

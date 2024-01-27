@@ -12,7 +12,6 @@ use App\Core\BI\Services\Types\Structure;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -43,11 +42,12 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
         $this->labels = $periodicWidgetMaker->makeLabels($this->getDisplayFormat());
 
         $productIds = Product::query()
-            ->whereHas('userFaculty',
+            ->whereHas('teacherFaculty',
                 fn ($query) => $query->where('user_id', $this->user->id)
-                    ->where('lms_product_faculty.type', FacultyType::Teacher)
             )
-            ->get(['id'])->pluck('id')->toArray();
+            ->get(['id'])
+            ->pluck('id')
+            ->toArray();
 
         $this->sales = $periodicWidgetMaker->makeData($this->getSaleData());
         $this->students = $periodicWidgetMaker->makeData($this->getStudentData($productIds));

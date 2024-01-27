@@ -21,9 +21,7 @@ class ProductGlobalSearchService extends GloballySearch
                 },
             ])
             ->with([
-                'userFaculty' => fn ($query) => $query->wherePivot('is_main', true)
-                    ->wherePivot('type', FacultyType::Teacher)
-                    ->with('employee.position', 'resume')
+                'mainTeacherFaculty' => fn ($query) => $query->with('employee.position', 'resume')
             ])
             ->search($searchKey)
             ->onSale()
