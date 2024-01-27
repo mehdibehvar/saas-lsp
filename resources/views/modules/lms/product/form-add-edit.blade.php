@@ -84,7 +84,9 @@
                                 <div class="col-6 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="select-course-list" class="select2" name="pre_reqs[]" multiple></select>
+                                        <select id="select-course-list" class="select2" 
+                                        data-ajax-url={{ route('api.lms.product.search') }}
+                                        name="pre_reqs[]" multiple></select>
                                     </div>
                                 </div>
                                 @if (!$productTransformer['communities']->isEmpty())
@@ -105,7 +107,10 @@
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های هدیه</label>
-                                        <select id="gift-courses" class="select2" name="gift_products[]"
+                                        <select id="gift-courses" class="select2" 
+                                        data-ajax-url={{ route('api.lms.product.search') }}
+                                        
+                                        name="gift_products[]"
                                             data-default-ids="[{{ $productTransformer['product']['gift_products_ids'] }}]"
                                             multiple></select>
                                     </div>
@@ -392,53 +397,4 @@
 @section('footer')
     @include('Script::date-picker')
     @include('Script::lms.lms-add-faculty')
-    <script type="module">
-        $('#gift-courses').select2({
-            ajax: {
-                url: '<?= route('api.lms.product.search') ?>',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        s: params.term,
-                        with_chapter: true,
-                    };
-                },
-                processResults: function(data) {
-                    let results = data.data.map(item => {
-                        return {
-                            id: item.id + "-" + item.item_type,
-                            text: item.title,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-
-        $('#select-course-list').select2({
-            ajax: {
-                url: '<?= route('api.lms.product.search') ?>',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        s: params.term,
-                        with_chapter: true,
-                    };
-                },
-                processResults: function(data) {
-                    let results = data.data.map(item => {
-                        return {
-                            id: item.id,
-                            text: item.title,
-                        };
-                    });
-                    return {
-                        results: results,
-                    };
-                }
-            }
-        });
-    </script>
 @endsection
