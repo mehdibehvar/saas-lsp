@@ -87,7 +87,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
     }
 }
 
-if (!function_exists('to_persian_date')) {
+if (!function_exists('to_jalali_date')) {
     function to_jalali_date(string | Carbon $datetime, string $format = 'Y-m-d H:m')
     {
         if (is_string($datetime)) {
