@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Core\User\Entities\User;
 use App\Core\User\Http\Controllers\API\V1\UserActionController;
 use App\Core\User\Http\Controllers\API\V1\UserInformationController;
 use App\Core\User\Http\Controllers\API\V1\UserRequestsController;
@@ -40,8 +41,13 @@ Route::prefix('app')->group(function () {
 });
 
 Route::prefix('users')->group(function () {
-    Route::get('', [UserInformationController::class, 'list'])->name('api.users.list');
-    Route::get('{id}', [UserInformationController::class, 'find']);
+    Route::get('', [UserInformationController::class, 'list'])
+        ->can('viewAny', User::class)
+        ->name('api.users.list');
+
+    Route::get('{id}', [UserInformationController::class, 'find'])
+        ->can('view', User::class)
+        ->name('api.users.find');
 });
 
 Route::prefix('user/resume')->group(function () {

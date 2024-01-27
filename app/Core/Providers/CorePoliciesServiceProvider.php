@@ -36,11 +36,14 @@ use App\Core\Quiz\Policies\QuestionPolicy;
 use App\Core\Quiz\Policies\QuizPolicy;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Policies\ShortLinkPolicy;
+use App\Core\User\Entities\User;
+use App\Core\User\Policies\UserPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
 {
     protected $policies = [
+        User::class => UserPolicy::class,
         Persona::class => PersonaPolicy::class,
         Attachment::class => AttachmentPolicy::class,
         Event::class => EventPolicy::class,
