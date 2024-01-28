@@ -33,7 +33,7 @@ return [
     'disks'      => [
 
         'uploader' => [
-            'driver'   => 'ftp',
+            'driver'   => 'local',
             'base_url' => env('UPLOADER_BASE_URL', 'https://up.7learn.com/z'),
             'url'      => env('STATICS_BASE_URL', 'https://up.7learn.com/z/s'),
             'throw'    => false,
