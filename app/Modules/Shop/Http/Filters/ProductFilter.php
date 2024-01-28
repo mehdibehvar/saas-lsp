@@ -32,14 +32,7 @@ class ProductFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->where(static function (Builder $query) use ($searchKey): void {
-            $query->where('id', '=', $searchKey)
-                ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
-                ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
-                ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
-                ->orWhere('long_description', 'LIKE', "%{$searchKey}%")
-            ;
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }

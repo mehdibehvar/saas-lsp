@@ -25,14 +25,10 @@ class NotificationInstantValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'type'             => 'required|in:positions,users,entities',
-            'position_ids'     => 'required_if:type,positions|array',
-            'position_ids.*'   => 'exists:hr_positions,id',
-            'user_ids'         => 'required_if:type,users|array',
-            'user_ids.*'       => 'exists:users,id',
-            'title'            => 'required|string|max:2048',
-            'channels'         => 'required|array',
-            'channels.*'       => [
+            // Message content
+            'title'      => 'required|string|max:2048',
+            'channels'   => 'required|array',
+            'channels.*' => [
                 'string',
                 'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
             ],
@@ -40,9 +36,56 @@ class NotificationInstantValidator extends EntityValidator
             'content_mail'     => 'nullable|string',
             'content_app'      => 'nullable|string',
             'content_telegram' => 'nullable|string',
-            'entity_type'      => 'required_if:type,entities|in:lms_products,shop_products,hlms_products',
-            'ids'              => 'required_if:type,entities|array',
-            'ids.*'            => 'numeric',
+
+            // Send to
+            'send_to_type'       => 'required|in:batches,users',
+            'send_to_batches'    => 'required_if:send_to_type,batches|array',
+            'send_to_batches.*'  => 'string',
+            'send_to_user_ids'   => 'required_if:send_to_type,users|array',
+            'send_to_user_ids.*' => 'exists:users,id',
+
+            // Except
+            'except_type'       => 'required|in:batches,users',
+            'except_batches'    => 'nullable|array',
+            'except_batches.*'  => 'string',
+            'except_user_ids'   => 'nullable|array',
+            'except_user_ids.*' => 'exists:users,id',
+
+            'with_duplicate_users' => 'nullable|in:on',
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        $sendToBatches = $this->get('send_to_batches');
+        $exceptBatches = $this->get('except_batches');
+        if ('batches' === $this->get('send_to_type') && null !== $exceptBatches) {
+            foreach ($sendToBatches as $batch) {
+                if (\in_array($batch, $exceptBatches, true)) {
+                    $this->setError(
+                        'دسته انتخاب شده نمی تواند هم به عنوان استثنا و هم به عنوان ارسال به انتخاب شود. '
+                    );
+
+                    return true;
+                }
+            }
+        }
+
+        $sendToUserIds = $this->get('send_to_user_ids');
+        $exceptUserIds = $this->get('except_user_ids');
+        if ('users' === $this->get('send_to_type') && null !== $exceptUserIds) {
+            foreach ($sendToUserIds as $userId) {
+                if (\in_array($userId, $exceptUserIds, true)) {
+                    $this->setError(
+                        "کاربر انتخاب شده با شناسه {$userId}" .
+                        ' نمی تواند هم به عنوان استثنا و هم به عنوان ارسال به انتخاب شود. '
+                    );
+
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

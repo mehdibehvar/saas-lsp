@@ -41,10 +41,6 @@ export const select2Template = function () {
     select2Base('.select2-template');
 };
 
-export const select2Products = function () {
-    select2Base('.select2-products', 'products');
-};
-
 export const select2Standard = function () {
     select2Base('.select2-standard', 'default');
 };
@@ -106,8 +102,6 @@ $(function () {
     select2Standard();
 
     select2Template();
-
-    select2Products();
 
     //Select2 rtl
     let $eventSelect = $(".select2.custom-dropdown");

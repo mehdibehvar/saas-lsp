@@ -31,7 +31,7 @@ enum NotificationStatus: int
 
     case TRYING_TO_SEND = 5;
 
-    public function locale(): array|string
+    public function toPersian(): array|string
     {
         return match ($this) {
             NotificationStatus::INIT           => __('Notification::statuses.init'),

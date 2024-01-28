@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\DTOs\NotificationInstantDTO;
+use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -33,14 +33,11 @@ class InstantNotificationJob implements ShouldQueue
 
     public function __construct(
         private readonly array $userIds,
-        private readonly NotificationInstantDTO $notification
+        private readonly ContentDto $notification
     ) {
     }
 
     public function handle(): void
     {
-
     }
-
-
 }

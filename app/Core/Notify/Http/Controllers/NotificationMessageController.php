@@ -36,7 +36,7 @@ class NotificationMessageController extends Controller
     {
         $notificationMessages = (new NotificationMessageFilter())
             ->search($request->get('s'))
-            ->paginate($request->get('p', config('pagination.default_per_page')))
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
         ;
 
         return WebResponse::view(
@@ -50,7 +50,8 @@ class NotificationMessageController extends Controller
         $events               = BusinessEventUtil::getEvents(BusinessEvent::class);
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::cases())
-            ->toArray();
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.core.notification.form',
@@ -70,7 +71,8 @@ class NotificationMessageController extends Controller
         $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys($event);
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::cases())
-            ->toArray();
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.core.notification.form',

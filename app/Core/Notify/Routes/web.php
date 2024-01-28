@@ -1,52 +1,76 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Core\Notify\Entities\NotificationMessage;
 use App\Core\Notify\Http\Controllers\NotificationInstantController;
 use App\Core\Notify\Http\Controllers\NotificationMessageController;
-use App\Core\Notify\Entities\LaravelNotification;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/notification-templates')
     ->name('core.notificationMessage.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('list', [NotificationMessageController::class, 'list'])
             ->can('viewAny', NotificationMessage::class)
-            ->name('list');
+            ->name('list')
+        ;
 
         Route::get('add', [NotificationMessageController::class, 'add'])
             ->can('create', NotificationMessage::class)
-            ->name('add');
+            ->name('add')
+        ;
 
         Route::post('add', [NotificationMessageController::class, 'createOrUpdate'])
             ->can('create', NotificationMessage::class)
-            ->name('store');
+            ->name('store')
+        ;
 
         Route::post('update-form', [NotificationMessageController::class, 'updateForm'])
             ->can('create', NotificationMessage::class)
-            ->name('updateForm');
+            ->name('updateForm')
+        ;
 
         Route::get('{notificationMessage}/edit', [NotificationMessageController::class, 'edit'])
             ->can('update', 'notificationMessage')
-            ->name('edit');
+            ->name('edit')
+        ;
 
         Route::post('{notificationMessage}/edit', [NotificationMessageController::class, 'createOrUpdate'])
             ->can('update', 'notificationMessage')
-            ->name('update');
+            ->name('update')
+        ;
 
         Route::post('{notificationMessage}/delete', [NotificationMessageController::class, 'delete'])
             ->can('delete', 'notificationMessage')
-            ->name('delete');
-    });
+            ->name('delete')
+        ;
+    })
+;
+
 Route::prefix('core/notification-instant')
     ->name('core.notification-instant.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('add', [NotificationInstantController::class, 'add'])
-            ->can('create', LaravelNotification::class)
-            ->name('add');
+            ->name('add')
+        ;
 
-        Route::post('add', [NotificationInstantController::class, 'create'])
-            ->can('create', LaravelNotification::class)
-            ->name('store');
+        Route::post('send', [NotificationInstantController::class, 'send'])
+            ->name('send')
+        ;
 
+        Route::get('get-for-select/entities', [NotificationInstantController::class, 'getForSelect'])
+            ->name('getForSelect');
     });
-

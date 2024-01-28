@@ -15,12 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\DTOs;
+namespace App\Core\Notify\Services\InstantNotify\DTOs;
 
-use InvalidArgumentException;
 use Illuminate\Contracts\Support\Arrayable;
 
-class NotificationInstantDTO implements Arrayable
+class ContentDto implements Arrayable
 {
     // Notify options
     public ?string $mailTitle;
@@ -33,23 +32,10 @@ class NotificationInstantDTO implements Arrayable
 
     public ?string $telegramContent;
 
-    // Other options
-    public ?array $userIds;
-
-    public ?array $positionIds;
-
-    public ?string $entityType;
-
-    public ?array $entityIds;
-
     public function __construct(
-        public string $type,
         public array $channels,
         public string $title
     ) {
-        if (!\in_array($this->type, ['positions', 'users', 'entities'], true)) {
-            throw new InvalidArgumentException('Notification instant type is invalid!');
-        }
     }
 
     public function setMailTitle(?string $mailTitle): self
@@ -83,34 +69,6 @@ class NotificationInstantDTO implements Arrayable
     public function setTelegramContent(?string $telegramContent): self
     {
         $this->telegramContent = $telegramContent;
-
-        return $this;
-    }
-
-    public function setUserIds(?array $userIds): self
-    {
-        $this->userIds = $userIds;
-
-        return $this;
-    }
-
-    public function setPositionIds(?array $positionIds): self
-    {
-        $this->positionIds = $positionIds;
-
-        return $this;
-    }
-
-    public function setEntityType(?string $entityType): self
-    {
-        $this->entityType = $entityType;
-
-        return $this;
-    }
-
-    public function setEntityIds(?array $entityIds): self
-    {
-        $this->entityIds = $entityIds;
 
         return $this;
     }

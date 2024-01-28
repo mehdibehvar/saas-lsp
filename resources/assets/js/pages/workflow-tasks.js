@@ -1,4 +1,4 @@
-import {select2Products, select2Standard, select2Template} from '../configs/select2-config';
+import {select2Standard, select2Template} from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 
@@ -10,8 +10,6 @@ function updateRelatedTo(_this) {
 }
 
 function initializeSelect2() {
-    select2Products();
-
     select2Template();
 
     select2Standard();
