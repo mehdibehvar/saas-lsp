@@ -2,6 +2,6 @@
     <label>کاربران</label>
     <select name="user_id[]" id="users_list"
             data-placeholder="انتخاب کاربر" {{ isset($disable) && $disable ? 'disabled' : '' }}
-            multiple class="select2-template" data-template="users" data-ajax_url="{{ route('api.users.list') }}">
+            multiple class="select2-template" data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
     </select>
 </div>

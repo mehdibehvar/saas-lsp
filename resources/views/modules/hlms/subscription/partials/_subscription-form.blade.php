@@ -8,7 +8,7 @@
         <div class="input-group">
             <label>مشترک</label>
             <select name="user_id" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('api.users.list') }}">
+                    data-ajax_url="{{ route('core.user.getForSelect') }}">
                 @isset($subscription)
                     <option value="{{ $subscription->user_id }}" selected
                     >{{ $subscription->user->display_name }} _ {{ $subscription->user->email }}</option>

@@ -56,7 +56,7 @@
                         <div class="input-group">
                             <label>مدیر فرایند</label>
                             <select name="workflow_manager" id="workflow_manager" class="select2-template"
-                                    data-template="users" data-ajax_url="{{ route('api.users.list') }}">
+                                    data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
                                 @if(isset($workflow) && $workflow->manager)
                                     <option value="{{ $workflow->workflow_manager }}" selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif
