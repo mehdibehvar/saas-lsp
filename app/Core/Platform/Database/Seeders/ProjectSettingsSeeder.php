@@ -69,6 +69,14 @@ class ProjectSettingsSeeder extends Seeder
             'payload' => ['is_ltr' => 1],
             'value' => config('filesystems.disks.uploader.base_url'),
         ]);
+        Setting::query()->firstOrCreate(['key' => '_env_statics_base_url'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'آدرس فایل های استاتیک شامل تصاویر و ...',
+            'payload' => ['is_ltr' => 1],
+            'value' => config('filesystems.disks.uploader.url'),
+        ]);
         Setting::query()->firstOrCreate(['key' => 'site_description'], [
             'module' => 'platform',
             'hidden' => 1,
