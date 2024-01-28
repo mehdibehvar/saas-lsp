@@ -4,10 +4,11 @@
     <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
-                <button class="btn bg-primary" data-disable-time="5">
+                <button onclick="startTimer()" class="btn bg-primary" data-disable-time="10">
                     برو به
-                    <i class="timer-display">
+                    <i class="timer-display">                       
                     </i>
+                    <i class="icon si-copy-r"></i>
                 </button>
                 @relativeInclude('partials.card-table')
                 @relativeInclude('partials.filter-box')
