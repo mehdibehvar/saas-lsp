@@ -66,7 +66,6 @@ class ShortLinkController
         $validator = ShortLinkValidator::validateOrFail($request->all());
         $user      = UserService::user();
         $data      = (new LinkData($validator->get('url')))
-            ->withUtmCampaign()
             ->setCreatorId($user->id)
             ->setSource(ShortLinkSource::find($validator->get('source')))
             ->setDomainId((int) $validator->get('domain_id'))
