@@ -26,9 +26,9 @@
            data-tooltip="{{ 'لینک مستقیم را به کاربر ندهید' }}"
            target="_blank"
         ></a>
-        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'کپی شورت لینک' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
+        <span class="sm copy-toast row-icon btn-circle si-external-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'کپی شورت لینک' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
               data-value="{{ $hook->short_links['landing']['short-url'] }}"></span>
-        <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
+        <span class="sm copy-toast row-icon btn-circle si-code-r" data-tooltip="کپی شورت کد" data-jsc="copy"
               data-value="{{ $hook->form_short_code }}"></span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
 
