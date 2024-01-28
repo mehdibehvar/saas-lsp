@@ -3,9 +3,9 @@
         <span>
             <i class="icon si-anchor"></i>
             <span>{{ $hook->title_fa }}</span>
-            <span class="sm copy-toast  row-icon btn-circle si-link-2-r me-auto" data-jsc="copy"
+            <span class="sm copy-toast  row-icon btn-circle si-external-link-2-r me-auto" data-jsc="copy"
                   data-value="{{ $hook->landing_url }}"></span>
-            <span class="sm copy-toast  row-icon btn-circle si-file-code" data-jsc="copy"
+            <span class="sm copy-toast  row-icon btn-circle si-code-r" data-jsc="copy"
                   data-value="{{ $hook->form_short_code }}"></span>
             <span class="sm copy-toast  row-icon btn-circle si-terminal" data-jsc="copy"
                   data-value="{{ $hook->button_short_code }}"></span>
