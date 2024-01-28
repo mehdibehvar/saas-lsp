@@ -51,8 +51,11 @@ abstract class BaseResourceTransformer
             : $transformed;
     }
 
-    public static function make(Request $request, object $data): object
+    public static function make(Request $request, object|null $data): object|null
     {
+        if ($data == null){
+            return  null;
+        }
         return (new static($request, $data))->resolve();
     }
 }

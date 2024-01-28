@@ -83,12 +83,12 @@ class CartItem extends BaseModel
 
     public function entity(): MorphTo
     {
-        return $this->morphTo('entity');
+        return $this->morphTo('entity')->withTrashed();
     }
 
     public function variant(): MorphTo
     {
-        return $this->morphTo();
+        return $this->morphTo()->withTrashed();
     }
 
     public function cart(): BelongsTo

@@ -20,7 +20,7 @@ class CouponApplier
     /**
      * @throws CouponApplierException
      */
-    public function apply(): bool
+    public function apply(): Coupon
     {
         /** @var Coupon $coupon */
         $coupon = Coupon::query()
@@ -59,7 +59,7 @@ class CouponApplier
 
         event(new CouponApplied($coupon, $this->cart, $this->user));
 
-        return true;
+        return $coupon;
     }
 
     public function resetCart(): bool

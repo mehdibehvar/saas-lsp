@@ -10,7 +10,7 @@
     <div class="list-row">
         <div class="content">
             <div class="scrollable">
-                {{ $item->entity->title ?? ($item->entity->name_fa ?? ($item->entity->title_fa ?? 'نامشخص')) }}
+                {{ $item->entity->title ?? ($item->entity->name_fa ?? ( $item->entity_title ?? ($item->entity->title_fa ?? 'نامشخص'))) }}
             </div>
             <div class="list-col sm">{{ $item->coupon->label ?? '_' }}</div>
             <div class="list-col sm fa-number">{{ $item->quantity }}</div>
