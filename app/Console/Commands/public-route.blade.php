@@ -60,6 +60,7 @@
     <div class="container">
         <div class="row">
             <h1>{{$routeCount}} public routes found!</h1>
+            <h3>There is about a 30% error rate.</h3>
         </div>
         <div class="row">
 

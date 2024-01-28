@@ -16,6 +16,8 @@ declare(strict_types = 1);
  */
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::view('ckeditor', 'ckeditor');
@@ -53,3 +55,18 @@ Route::view('/my-points/{id}', 'widgets.mypoints.index')->name('my-points');
 Route::get('/ui-shortlinks', static function () {
     return view('modules.core.shortlinks-ui.modal');
 });
+
+Route::get('/lsp-public-routes', function() {
+    $has = Auth::user()->hasPosition([
+        'developer',
+        'dev_team_lead',
+        'platform_owner',
+        'system_admin',
+    ]);
+
+    if(!$has) {
+        return response('', Response::HTTP_FORBIDDEN);
+    }
+
+    return view('status.public_routes');
+})->middleware('auth:api')->name('status');

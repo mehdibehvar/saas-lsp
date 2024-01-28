@@ -29,17 +29,13 @@ class PublicRoutes extends Command
      */
     public function handle()
     {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', '0');
+
         $routeCollection = Route::getRoutes();
 
         $routes = [];
         foreach ($routeCollection as $value) {
-            // dump($value->getControllerClass());
-            // dump($value->hasParameters());
-            // dump($value->parameterNames());
-            // dump($value->getActionName());
-            // dump($value->getActionMethod());
-            // dump($value->uri());
-            // dump($value->methods());
             $this->info('check: ' . $value->uri());
             $info = $this->request(
                 $value->methods()[0],
@@ -54,17 +50,18 @@ class PublicRoutes extends Command
                 )
             ) {
                 // dd($info);
-                $routes[]   = $info;
+                $routes[] = $info;
             }
         }
-        
+
         $this->info(count($routes) . ' public routes...');
         $routeCount = count($routes);
-        View::addLocation(app_path().'/Console/Commands');
-        $html       = view('public-route')->with('routes', $routes)
+        View::addLocation(app_path() . '/Console/Commands');
+        $html = view('public-route')->with('routes', $routes)
             ->with('routeCount', $routeCount)
             ->render();
-        file_put_contents(base_path('/public/public_routes.html'), $html);
+
+        file_put_contents(base_path('/resources/views/status/public_routes.blade.php'), $html);
 
         return Command::SUCCESS;
     }
