@@ -10,21 +10,21 @@
             <div class="separator si-receipt d-none d-lg-flex"></div>
             <div class="list-col lg">
                 <span class="title">
-                    @if($order->cart->items->count() >= 2)
-                        {{ $order->cart->items->count() }} آیتم
+                    @if($order->cart?->items->count() >= 2)
+                        {{ $order->cart?->items->count() }} آیتم
                     @else
-                        {{ $order->cart->items->first()->entity->title ?? $order->cart->items->first()->entity->title_fa ?? 'نامشخص' }}
+                        {{ $order->cart?->items->first()->entity->title ?? $order->cart?->items->first()->entity_title ?? 'نامشخص' }}
                     @endif
                 </span>
                 <small class="subtitle">
-                    @if($order->cart->total_price != $order->cart->final_price)
-                        <del>{{ number_format($order->cart->total_price) }} تومان</del>
+                    @if($order->cart?->total_price != $order->cart?->final_price)
+                        <del>{{ number_format($order->cart?->total_price) }} تومان</del>
                     @endif
-                    <span>{{ number_format($order->cart->final_price) }} تومان</span>
+                    <span>{{ number_format($order->cart?->final_price) }} تومان</span>
                 </small>
             </div>
             <div class="list-col-md">
-                <span class="text-primary" title="">{{ $order->cart->coupon->label ?? '' }}</span>
+                <span class="text-primary" title="">{{ $order->cart?->coupon->label ?? '' }}</span>
             </div>
         </div>
         <span class="title d-none d-xl-block text-center">
@@ -44,17 +44,19 @@
                     {{ $order->status->name_fa }}
                 </span>
             </span>
-            <span class="fs-12 text-secondary-50" data-tooltip="{{ nice_remaining_time($order->cart->created_at) }}">
-                {{ nice_date($order->cart->created_at, '%d %B Y h:i') }}
+            <span class="fs-12 text-secondary-50"
+                  data-tooltip="{{ nice_remaining_time($order->cart?->created_at??'') }}">
+                {{ nice_date($order->cart?->created_at, '%d %B Y h:i') }}
             </span>
         </span>
-        <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card" data-tooltip="جزئیات پرداخت"></span>
+        <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card"
+              data-tooltip="جزئیات پرداخت"></span>
         <span data-jsc="footer.items" class="row-icon btn-circle sm si-info" data-tooltip="جزییات سبد"></span>
         <span data-jsc="footer.edit" class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش"></span>
     </div>
     <div class="footer items" style="display: none;">
         <div class="mt-3">
-            @include('modules.salesflow.shared.cart-items', ['items' => $order->cart->items])
+            @include('modules.salesflow.shared.cart-items', ['items' => $order->cart?->items??[]])
         </div>
     </div>
     <div class="footer payments" style="display: none;">
