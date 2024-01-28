@@ -30,13 +30,13 @@
                                 <div class="input-group">
                                     @if(request()->is('*/edit'))
                                         <select name="user_id" class="select2-template" data-template="users"
-                                                data-ajax_url="{{ route('api.users.list') }}">
+                                                data-ajax_url="{{ route('core.user.getForSelect') }}">
                                             <option value="{{ $employee['user']->id }}" selected>{{ $employee['user']->real_name }} - {{ $employee['user']->email }}</option>
                                         </select>
                                     @else
                                         <label>انتخاب کاربر</label>
                                         <select name="user_id" class="select2-template" data-template="users"
-                                                data-ajax_url="{{ route('api.users.list') }}"></select>
+                                                data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
                                     @endif
                                 </div>
                             </div>

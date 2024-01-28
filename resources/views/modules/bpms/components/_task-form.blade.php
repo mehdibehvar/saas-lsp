@@ -9,7 +9,7 @@
         <div class="input-group">
             <label>کاربر</label>
             <select name="user" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('api.users.list') }}" data-jsc="ajax-request-onChange"
+                    data-ajax_url="{{ route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)

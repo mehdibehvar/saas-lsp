@@ -41,10 +41,7 @@ class HookTransformer extends BaseTransformer
 
     protected array $hiddenFieldsInTransformOne = [];
 
-    protected array $blackListFields = [
-        'file',
-        'banner',
-    ];
+    protected array $blackListFields = [];
 
     protected array $additionalFields = [
         'hook_logo'

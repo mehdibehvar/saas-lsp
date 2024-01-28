@@ -31,6 +31,7 @@ use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\Shop\Repositories\ProductRepository as ShopProductRespository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -208,10 +209,9 @@ class AbandonedCart extends Command
 
     private function generateTaskDescription(Cart $cart): string
     {
-        $desc = 'کاربر این سبد خرید را ' . nice_remaining_time($cart->created_at) . ' ایجاد کرده است.';
-        $desc .= '<br />آیتم‌های سبد ایشان عبارت است از:';
+        $desc = 'این سبد در ' . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i') . ' شامل آیتم‌های زیر ایجاد شده است:';
         foreach ($cart->items as $key => $value) {
-            $desc .= '<br /> -' . $key . ': ';
+            $desc .= '<br /> ' . ($key+1) . '- ';
             $desc .= match ($cart->items->first()->entity_type) {
                 'lms_products'  => $value->entity->title,
                 'shop_products' => $value->entity->title_fa,
@@ -220,11 +220,14 @@ class AbandonedCart extends Command
             $desc .= ' به قیمت ' . nice_price($value->price);
         }
         if (!empty($cart->payments)) {
+            $desc .= '<br />';
             foreach ($cart->payments as $payment) {
-                $desc .= '<br /><br /> ایشان یکبار برای پرداخت ' . nice_remaining_time($payment->created_at) . '(' .
-                to_jalali_date($payment->created_at)
-                    . ') اقدام کرده است.';
-                $desc .= '<br /> --- وضعیت این پرداخت: ' . $payment->status->toPersian();
+                $desc .= '<br /> در تاریخ '
+                    . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i')
+                    . ' برای پرداخت اقدام '
+                    . ($payment->status == PaymentStatus::UNPAID ? ' ناموفق ':' موفق ')
+                    . ' کرده است.'
+                    . ' شناسه پرداخت:'. $payment->id;
             }
         }
 
