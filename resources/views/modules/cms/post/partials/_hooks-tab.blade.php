@@ -5,7 +5,7 @@
                 <i class="icon si-anchor"></i>
                 <span>{{ $hook->title_fa }}</span>
             </div>
-            @if ( $hook->status != "waiting")
+            @if ( $hook->status == \App\Modules\CMS\Enums\HookStatus::Published )
                 <div class="collapseddd d-none d-md-flex gap-1">
                     @relativeInclude('._hooks-copy-btns',['hooks' => $hook])
                 </div>
@@ -16,9 +16,9 @@
                     </div>
                 </div>
             @else
-                <a href="#" class="d-flex gap-1">
+                <a href="{{ route('cms.hook.edit', $hook->id) }}" class="d-flex gap-1">
                     <i class="icon si-external-link-r text-warning"></i>
-                    منتظر تایید
+                    {{ $hook->status->toPersian() }}
                 </a>
             @endif
         </div>
