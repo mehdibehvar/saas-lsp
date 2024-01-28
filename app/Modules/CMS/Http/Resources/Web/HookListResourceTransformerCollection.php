@@ -55,7 +55,6 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 'file_downloads_sum'    => to_persian((string) $this->resource->file_downloads_sum),
                 'download_logs_count'   => to_persian((string) $this->resource->hook_downloads_count),
                 'new_users_count'       => to_persian((string) $this->resource->new_users_count),
-                'hook_downloads_count'  => to_persian((string) $this->resource->hook_downloads_count),
                 'views'                 => to_persian((string) $this->resource->views),
                 'conversion_rate'       => (0 !== $this->resource->file_downloads_sum)
                     ? to_persian((string) PercentageCalculation::part($this->resource->file_downloads_sum)->whole($this->resource->views)->calculate())
