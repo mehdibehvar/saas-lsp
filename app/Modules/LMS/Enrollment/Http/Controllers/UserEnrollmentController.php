@@ -197,7 +197,7 @@ class UserEnrollmentController
             ->orderByDesc('id')
             ->get();
 
-        $reviewsCount = $reviews->groupBy('rate');
+        $reviewsCount = $reviews->groupBy(fn ($item) => $item->rate->value);
 
         $enrollmentLogDto = new EnrollmentLogDTO(
             $product,
