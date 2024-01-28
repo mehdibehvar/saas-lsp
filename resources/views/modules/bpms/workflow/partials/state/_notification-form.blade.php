@@ -32,7 +32,7 @@
     </div>
 
     @include(
-        'modules.core.notification.partials._notification-global-section-form',
+        'Component::_notification-global-section-form',
          ['notificationMessage' => $notification ?? null]
     )
 

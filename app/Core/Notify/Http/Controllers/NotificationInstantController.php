@@ -17,11 +17,18 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Controllers;
 
+use App\Core\General\Services\CustomSelect\EnumSelectors;
+use App\Core\General\Services\CustomSelect\SelectorManager;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notify\DTOs\NotificationInstantDTO;
+use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
+use App\Core\Notify\Services\InstantNotify\DTOs\ExceptDto;
+use App\Core\Notify\Services\InstantNotify\DTOs\SendToDto;
 use App\Core\Notify\Services\InstantNotify\InstantNotify;
+use App\Core\Notify\Services\InstantNotify\UserFinder;
 use App\Core\Notify\Validators\NotificationInstantValidator;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
@@ -33,19 +40,28 @@ class NotificationInstantController extends Controller
     {
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::cases())
-            ->toArray();
+            ->toArray()
+        ;
+        $notifications = Notification::query()
+            ->has('notifier', '>=', 2)
+            ->withCount([
+                'notifier',
+                'notifier as notifier_sent_count' => function ($query) {
+                    $query->whereIn('status', [NotificationStatus::SENT, NotificationStatus::READ]);
+                },
+            ])
+            ->paginate((int)$request->get('p', config('pagination.default_per_page')));
 
         return WebResponse::view(
-            'modules.core.notification.instant-form',
-            compact('notificationChannels')
+            'modules.core.instant-notification.form',
+            compact('notificationChannels', 'notifications')
         );
     }
 
-    public function create(Request $request)
+    public function send(Request $request)
     {
-        $validator    = NotificationInstantValidator::validateOrFail($request->all());
-        $notification = (new NotificationInstantDTO(
-            $request->get('type'),
+        $validator = NotificationInstantValidator::validateOrFail($request->all());
+        $content   = (new ContentDto(
             $validator->get('channels'),
             $validator->get('title'),
         ))
@@ -54,16 +70,56 @@ class NotificationInstantController extends Controller
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
             ->setTelegramContent($validator->get('content_telegram'))
-            ->setPositionIds($validator->get('position_ids'))
-            ->setUserIds($validator->get('user_ids'))
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityIds($validator->get('ids'))
         ;
 
-        (new InstantNotify($notification))
-            ->handle()
-        ;
+        $sendTo = new SendToDto(
+            $validator->get('send_to_type'),
+            $validator->get('send_to_batches'),
+            $validator->get('send_to_user_ids'),
+        );
 
-        return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
+        $except = new ExceptDto(
+            $validator->get('except_type'),
+            $validator->get('except_batches'),
+            $validator->get('except_user_ids'),
+        );
+
+        $userIds = (new UserFinder($sendTo, $except))->getUserIds();
+        if (null !== $validator->get('with_duplicate_users')) {
+            $userIds = array_unique($userIds);
+        }
+        (new InstantNotify($content, $userIds))->send();
+
+        return JsonResponse::success('نوتیفیکیشن ها با موفقیت ارسال شدند.');
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $perPage   = 5;
+        $searchKey = $request->get('s');
+        $data      = empty($searchKey) ? [
+            [
+                'key'   => 'users_of_the_last_seven_days',
+                'value' => 'کاربران هفت روز اخیر',
+            ],
+            [
+                'key'   => 'users_of_the_last_thirty_days',
+                'value' => 'کاربران سی روز اخیر',
+            ],
+        ] : [];
+        $selectors = [
+            // prefix => selector
+            'دانشجویان دوره'    => EnumSelectors::LmsProduct,
+            'خریداران محصول'    => EnumSelectors::ShopProduct,
+            'لیدهای قلاب'       => EnumSelectors::Hook,
+            'کاربران با نقش'    => EnumSelectors::Role,
+            'کاربران با جایگاه' => EnumSelectors::Position,
+        ];
+        $data = array_merge(
+            $data,
+            (new SelectorManager($selectors, $perPage, $searchKey))->getSelectors()
+        );
+
+        return JsonResponse::success('', compact('data'));
     }
 }

@@ -29,6 +29,16 @@ enum NotificationType: int
 
     case EMAIL = 3;
 
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::INAPP => 'درون برنامه ای',
+            self::TELEGRAM => 'تلگرام',
+            self::SMS => 'اس ام اس',
+            self::EMAIL => 'ایمیل',
+        };
+    }
+
     public static function fromName(string $name): self
     {
         foreach (self::cases() as $status) {
