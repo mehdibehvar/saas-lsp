@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -52,47 +52,52 @@ final class PhpMetrix extends Command
      */
     public function handle()
     {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', '0');
+
         $baseTemplate = "'<h1>LSP app php-metrix</h1><hr/><hr/>'";
-        $command = ['echo ' . $baseTemplate . ' > ' . public_path('metrix/index.html')];
+        // @mkdir(public_path('status/metrix'), 0775, true);
+        // file_put_contents(public_path('status/metrix/index.html'), $baseTemplate);
+        $command = ['echo', $baseTemplate, ' > ', public_path('status/metrix/index.html')];
         $process = new Process($command);
         $process->run();
-        if (! $process->isSuccessful()) {
+        if (!$process->isSuccessful()) {
             throw new ProcessFailedException($process);
         }
 
         foreach ($this->getAllSubDirectories(base_path('app/'), '/') as $dir) {
-            $dirTitle = str_replace(base_path(), '', $dir);
-            $publicURL = url('metrix' . str_replace(base_path(), '', $dir) . 'all/index.html');
-            $publicPath = public_path('metrix' . str_replace(base_path(), '', $dir));
-            $command1 = ['mkdir -p ' . $publicPath . 'all'];
-            $command2 = ['mkdir -p ' . $publicPath . 'classes'];
+            $dirTitle   = str_replace(base_path(), '', $dir);
+            $publicURL  = url('status/metrix' . str_replace(base_path(), '', $dir) . 'all/index.html');
+            $publicPath = public_path('status/metrix' . str_replace(base_path(), '', $dir));
+            $command1   = ['mkdir', '-p', $publicPath . 'all'];
+            $command2   = ['mkdir', '-p', $publicPath . 'classes'];
 
             $process = new Process($command1);
             $process->run();
 
-            if (! $process->isSuccessful()) {
+            if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
             }
 
             $process = new Process($command2);
             $process->run();
 
-            if (! $process->isSuccessful()) {
+            if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
             }
 
-            $command = ['php ./vendor/bin/phpmetrics --report-html=' . $publicPath . 'all ' . $dir];
+            $command = ['php', base_path('vendor/bin/phpmetrics'), '--report-html=' . $publicPath . 'all', $dir];
             $process = new Process($command);
             $process->run();
-            if (! $process->isSuccessful()) {
+            if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
             }
 
             $linkTemplate = "'<ol><a href=\"{$publicURL}\">{$dirTitle}</a></ol>'";
-            $command = ['echo ' . $linkTemplate . ' >> ' . public_path('metrix/index.html')];
-            $process = new Process($command);
+            $command      = ['echo', $linkTemplate, ' >> ', public_path('status/metrix/index.html')];
+            $process      = new Process($command);
             $process->run();
-            if (! $process->isSuccessful()) {
+            if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
             }
         }
