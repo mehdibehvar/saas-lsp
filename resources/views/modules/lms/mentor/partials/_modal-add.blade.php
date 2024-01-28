@@ -9,10 +9,10 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="user_id" 
+                <select name="user_id"
                  class="select2-standard"
                  data-template="users"
-                 data-ajax-url="{{ route('api.users.list') }}"
+                 data-ajax-url="{{ route('core.user.getForSelect') }}"
                  >
                 </select>
             </div>

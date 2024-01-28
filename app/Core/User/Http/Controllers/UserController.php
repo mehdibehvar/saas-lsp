@@ -53,6 +53,19 @@ class UserController extends Controller
         );
     }
 
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+
+        $data = User::query()
+            ->search($searchKey)
+            ->select(['id', 'avatar_url', 'display_name', 'mobile', 'email'])
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
+        ;
+
+        return JsonResponse::success('', compact('data'));
+    }
+
     public function create(Request $request, Employee $employee, Avatar $avatar)
     {
         // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value

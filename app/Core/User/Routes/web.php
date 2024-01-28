@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\User\Entities\User;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Core\User\Http\Controllers\ResumeController;
@@ -9,18 +10,49 @@ Route::prefix('me')->name('me.')->group(function () {
 });
 
 Route::prefix('core/user')->name('core.user.')->group(function () {
-    Route::get('list', [UserController::class, 'list'])->name('list');
-    Route::post('create', [UserController::class, 'create'])->name('create');
-    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->middleware('login-as.is-not.platform-owner')->name('login-as');
-    Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('login-as-yourself');
-    Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
-    Route::put('update-info', [UserController::class, 'updateInfo'])->name('update-info');
-    Route::put('update-mobile-directly', [UserController::class, 'updateMobileDirectly'])->name('update-mobile-directly');
-    Route::put('update-password-directly', [UserController::class, 'updatePasswordDirectly'])->name('update-password-directly');
-    Route::put('update-email-directly', [UserController::class, 'updateEmailDirectly'])->name('update-email-directly');
-    Route::put('update-name-directly', [UserController::class, 'updateNameDirectly'])->name('update-name-directly');
-    Route::put('update-verification-info', [UserController::class, 'updateVerificationInfo'])->name('update-verification-info');
-    Route::get('import', [UserController::class, 'importFrom'])->name('import');
+    Route::get('list', [UserController::class, 'list'])
+        ->can('viewAny', User::class)
+        ->name('list');
+
+    Route::get('get-for-select', [UserController::class, 'getForSelect'])
+        ->can('viewAny', User::class)
+        ->name('getForSelect');
+
+    Route::post('create', [UserController::class, 'create'])
+        ->can('create', User::class)
+        ->name('create');
+
+    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])
+        ->middleware('login-as.is-not.platform-owner')
+        ->name('login-as');
+
+    Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])
+        ->name('login-as-yourself');
+
+    Route::put('update-password', [UserController::class, 'updatePassword'])
+        ->name('update-password');
+
+    Route::put('update-info', [UserController::class, 'updateInfo'])
+        ->name('update-info');
+
+    Route::put('update-mobile-directly', [UserController::class, 'updateMobileDirectly'])
+        ->name('update-mobile-directly');
+
+    Route::put('update-password-directly', [UserController::class, 'updatePasswordDirectly'])
+        ->name('update-password-directly');
+
+    Route::put('update-email-directly', [UserController::class, 'updateEmailDirectly'])
+        ->name('update-email-directly');
+
+    Route::put('update-name-directly', [UserController::class, 'updateNameDirectly'])
+        ->name('update-name-directly');
+
+    Route::put('update-verification-info', [UserController::class, 'updateVerificationInfo'])
+        ->name('update-verification-info');
+
+    Route::get('import', [UserController::class, 'importFrom'])
+        ->name('import');
+
     Route::post('import', [UserController::class, 'import']);
 });
 

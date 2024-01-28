@@ -17,9 +17,31 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Policies;
 
+use App\Core\Access\Enums\RoleLevel;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
+use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 
 class UserPolicy extends Policy
 {
-    private string $module = 'user';
+    protected string $module = 'user';
+
+    public function viewAny(User $user): AccessResponse
+    {
+        return has_min_access(RoleLevel::Editor, $this->module, $user)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
+    public function view(User $user, BaseModel $entity): AccessResponse
+    {
+        return has_min_access(RoleLevel::Editor, $this->module, $user)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
+    public function create(User $user): AccessResponse
+    {
+        return has_min_access(RoleLevel::Editor, $this->module, $user)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
 }

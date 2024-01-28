@@ -69,7 +69,7 @@
                                 <div class="input-group">
                                     <label>کاربران مجاز</label>
                                     <select name="allowed_users[]" multiple class="select2-template"
-                                            data-template="users" data-ajax_url="{{ route('api.users.list') }}">
+                                            data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
                                         @if(isset($dashboard) && $dashboard->allowed_users)
                                             @foreach($dashboard->allowedUsers() as $user)
                                                 <option value="{{ $user->id }}" selected="selected"

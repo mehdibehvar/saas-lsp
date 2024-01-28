@@ -43,7 +43,7 @@
                 <label for="applicable_users">فقط برای کاربران خاص</label>
                 <select name="applicable_users[]" multiple id="applicable_users"
                         class="select2-template" data-template="users"
-                        data-ajax_url="{{ route('api.users.list') }}"></select>
+                        data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
             </div>
         </div>
         <div class="col-12">
