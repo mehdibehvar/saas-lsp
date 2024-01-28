@@ -63,9 +63,9 @@ import './app/text-copy.js';
 import './app/custom-nestable.js';
 
 import './app/utilities/video-drm-text';
-
+/////utilities
 import './app/utilities/otp-paste-event.js'
-
+import './app/utilities/btn-disable-timer.js'
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;

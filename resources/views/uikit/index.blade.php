@@ -4,7 +4,11 @@
     <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
-
+                <button class="btn bg-primary" data-disable-time="5">
+                    برو به
+                    <i class="timer-display">
+                    </i>
+                </button>
                 @relativeInclude('partials.card-table')
                 @relativeInclude('partials.filter-box')
                 @relativeInclude('partials.video-overlay')
