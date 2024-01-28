@@ -4,10 +4,10 @@
         <small class="t-subtitle">تاکنون {{ !is_null($startItemTransformer['reviews']) ? to_persian(sizeof($startItemTransformer['reviews'])) : '' }} کاربر امتیاز ثبت
             کرده‌اند</small>
     </div>
-    @foreach(config('product.videos_feedbacks_emojis') as $key => $emojis)
-        <div class="float-right" data-tooltip="{{ $emojis['title'] }}">
-            <img src="{{ $emojis['icon_url'] }}" alt="{{ $emojis['title'] }}" class="icon">
-            <span class="count">{{ isset($reviewsCount[$key]) ? to_persian($reviewsCount[$key]->count()) : '۰' }}</span>
+    @foreach($startItemTransformer['reviewsCount'] as $rate)
+        <div class="float-right" data-tooltip="{{ $rate['title'] }}">
+            <img src="{{ $rate['icon_url'] }}" alt="{{ $rate['title'] }}" class="icon">
+            <span class="count">{{ to_persian($rate['count']) }}</span>
         </div>
     @endforeach
 </div>

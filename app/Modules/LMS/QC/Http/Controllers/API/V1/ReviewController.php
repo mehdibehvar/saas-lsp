@@ -141,10 +141,7 @@ class ReviewController extends Controller
             ->groupBy('rate')
             ->get();
 
-        $stats = $stats->map(fn ($item) => [
-            'rate' => $item['rate']->value,
-            'users_count' => $item['users_count'],
-        ])->keyBy('rate')->toArray();
+        $stats->groupBy(fn ($item) => $item->rate->value)->toArray();
 
         return JsonResponse::success('', $stats);
     }

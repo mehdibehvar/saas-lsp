@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use Illuminate\Database\Eloquent\Collection;
 
 class StartItemTransformerResourceCollection extends BaseResourceTransformer
@@ -18,7 +19,7 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
     private Collection $chapterItems;
     private Collection $topics;
     private Collection $reviews;
-    private Collection $reviewsCount;
+    private array $reviewsCount;
     private ProductItem $chapter;
     private ?ProductItem $nextChapter = null;
     private ?ProductItem $prevChapter = null;
@@ -145,7 +146,13 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
 
     public function setReviewsCount(Collection $reviewsCount): self
     {
-        $this->reviewsCount = $reviewsCount;
+        foreach (ReviewRate::cases() as $case) {
+            $this->reviewsCount[] = [
+                'title' => $case->toPersian(),
+                'icon_url' => $case->toEmoji(),
+                'count' => isset($reviewsCount[$case->value]) ? $reviewsCount[$case->value]->count() : 0,
+            ];
+        }
 
         return $this;
     }
