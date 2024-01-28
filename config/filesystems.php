@@ -11,9 +11,9 @@ return [
     | by the framework. The "local" disk, as well as a variety of cloud
     | based disks are available to your application. Just store away!
     |
-    */
+     */
 
-    'default' => 'uploader',
+    'default'    => 'uploader',
 
     'jwt_secret' => 'LSibA',
 
@@ -28,47 +28,47 @@ return [
     |
     | Supported Drivers: "local", "ftp", "sftp", "s3"
     |
-    */
+     */
 
-    'disks' => [
+    'disks'      => [
 
         'uploader' => [
-            'driver' => 'local',
-            'base_url' => $base = env('UPLOADER_BASE_URL', 'https://storage.7learn.com'),
-            'url' => "$base/s/",
-            'root' => public_path('uploader/s/'),
-            'throw' => false,
+            'driver'   => 'local',
+            'base_url' => env('UPLOADER_BASE_URL', 'https://up.7learn.com/z'),
+            'url'      => env('STATICS_BASE_URL', 'https://up.7learn.com/z/s'),
+            'root'     => public_path('uploader/s/'),
+            'throw'    => false,
         ],
 
-        'local' => [
+        'local'    => [
             'driver' => 'local',
-            'root' => storage_path('app'),
-            'throw' => false,
+            'root'   => storage_path('app'),
+            'throw'  => false,
         ],
 
-        'public' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public'),
+        'public'   => [
+            'driver'     => 'local',
+            'root'       => storage_path('app/public'),
             'visibility' => 'public',
-            'throw' => false,
+            'throw'      => false,
         ],
 
-        's3' => [
-            'driver' => 's3',
-            'key' => env('AWS_ACCESS_KEY_ID'),
-            'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => env('AWS_BUCKET'),
-            'url' => env('AWS_URL'),
-            'endpoint' => env('AWS_ENDPOINT'),
+        's3'       => [
+            'driver'                  => 's3',
+            'key'                     => env('AWS_ACCESS_KEY_ID'),
+            'secret'                  => env('AWS_SECRET_ACCESS_KEY'),
+            'region'                  => env('AWS_DEFAULT_REGION'),
+            'bucket'                  => env('AWS_BUCKET'),
+            'url'                     => env('AWS_URL'),
+            'endpoint'                => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'throw'                   => false,
         ],
 
-        'uploads' => [
-            'driver' => 'local',
-            'root' => storage_path(sprintf('app/public/uploads/%s/%s', now()->year, now()->month)),
-            'url' => sprintf('/storage/uploads/%s/%s', now()->year, now()->month),
+        'uploads'  => [
+            'driver'     => 'local',
+            'root'       => storage_path(sprintf('app/public/uploads/%s/%s', now()->year, now()->month)),
+            'url'        => sprintf('/storage/uploads/%s/%s', now()->year, now()->month),
             'visibility' => 'public',
         ],
     ],
@@ -82,9 +82,9 @@ return [
     | `storage:link` Artisan command is executed. The array keys should be
     | the locations of the links and the values should be their targets.
     |
-    */
+     */
 
-    'links' => [
+    'links'      => [
         public_path('storage') => storage_path('app/public'),
     ],
 

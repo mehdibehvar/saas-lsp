@@ -49,17 +49,15 @@ class RouteServiceProvider extends ServiceProvider
         }
 
         $module = str(get_class($this))->between('Modules\\', '\\Providers')->value();
+        if ($module === 'App\Core') {
+            $module = 'Core';
+        }
         $lowerModule = str($module)->lower()->value();
         foreach ($this->mapRoutesModule as $subModule => $versions) {
             $lowerSubModule = str($subModule)->lower()->value();
             foreach ($versions as $version) {
                 foreach ([/*'admin',*/ 'client'] as $side) {
-                    $dir = module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php");
-                    $routeName = "{$lowerModule}.{$lowerSubModule}.";
-                    if ($lowerModule === $lowerSubModule){
-                        $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
-                        $routeName = "{$lowerModule}.";
-                    }
+                    list($dir, $routeName) = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
                         ->middleware('api')
                         ->name($routeName)
@@ -71,5 +69,25 @@ class RouteServiceProvider extends ServiceProvider
         if (method_exists($this, 'map')) {
             $this->map();
         }
+    }
+
+    private function getRoutePathModule(string $module, string $subModule, string $side, string $version, string $lowerModule, string $lowerSubModule): array
+    {
+        if ($module === 'Core') {
+            $dir = core_path("{$subModule}/Routes/api/{$side}/{$version}.php");
+        } else {
+            $dir = module_path($module, "{$subModule}/Routes/api/{$side}/{$version}.php");
+        }
+        $routeName = "{$lowerModule}.{$lowerSubModule}.";
+        if ($lowerModule === $lowerSubModule) {
+            if ($module === 'Core') {
+                $dir = core_path("Routes/api/{$side}/{$version}.php");
+            } else {
+                $dir = module_path($module, "Routes/api/{$side}/{$version}.php");
+            }
+            $routeName = "{$lowerModule}.";
+        }
+
+        return [$dir, $routeName];
     }
 }
