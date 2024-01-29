@@ -33,6 +33,12 @@ class UserPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
+    public function getForSelect(User $user): AccessResponse
+    {
+        return has_min_access(RoleLevel::Reader, $this->module, $user)
+            ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
     public function view(User $user, BaseModel $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user)
