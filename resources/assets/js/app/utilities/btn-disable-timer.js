@@ -1,6 +1,7 @@
+import { toFaNumber } from "../number-formatters";
+
 export const startDisableTimer = function () {
     const timerButtons = $("[data-disable-time]");
-    console.log("this is test");
     timerButtons.each(function () {
         const button = $(this);
         const timerDisplay = button.find(".timer-display");
@@ -18,7 +19,7 @@ export const startDisableTimer = function () {
                 button.prop("disabled", false);
                 icon.show();
             } else {
-                timerDisplay.text(currentTime + "s");
+                timerDisplay.text(toFaNumber(currentTime) + "s");
             }
         }, 1000);
     });
