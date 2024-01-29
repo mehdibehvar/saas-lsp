@@ -2,48 +2,50 @@ import JustValidate from 'just-validate';
 
 $(function () {
     let fileForm = $('#file-manager-form')[0];
-    const FileManagerValidation = new JustValidate('#file-manager-form');
+    if (fileForm.getAttribute('data-jsc') !== 'ajax-form') {
 
-    if (fileForm.elements['title']) {
-        FileManagerValidation
-            .addField('input[name=title]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام پرسونا را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 250,
-                    errorMessage: 'نام بسیار طولانی است.',
-                },
-            ])
-    }
+        const FileManagerValidation = new JustValidate('#file-manager-form');
 
-    if (fileForm.elements['file']) {
-        FileManagerValidation
-            .addField('input[name=file]', [
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
-                        },
+        if (fileForm.elements['title']) {
+            FileManagerValidation
+                .addField('input[name=title]', [
+                    {
+                        rule: 'required',
+                        errorMessage: 'نام پرسونا را وارد کنید.',
                     },
-                    errorMessage: 'فرمت فایل معتبر نمی باشد.',
-                },
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            // Bytes => 1000B == 1KB
-                            maxSize: (1048576)*10, //10MB
-                            minSize: 1 * 1000,
-                        },
+                    {
+                        rule: 'maxLength',
+                        value: 250,
+                        errorMessage: 'نام بسیار طولانی است.',
                     },
-                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگاباید باشد.',
-                },
-            ])
+                ])
+        }
+
+        if (fileForm.elements['file']) {
+            FileManagerValidation
+                .addField('input[name=file]', [
+                    {
+                        rule: 'files',
+                        value: {
+                            files: {
+                                types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
+                                    'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                            },
+                        },
+                        errorMessage: 'فرمت فایل معتبر نمی باشد.',
+                    },
+                    {
+                        rule: 'files',
+                        value: {
+                            files: {
+                                // Bytes => 1000B == 1KB
+                                maxSize: (1048576) * 10, //10MB
+                            },
+                        },
+                        errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگابایت باشد.',
+                    },
+                ])
+        }
     }
 
     let forms = $('form[data-jsc=ajax-form]');
@@ -87,10 +89,9 @@ $(function () {
                         files: {
                             // Bytes => 1000B == 1KB
                             maxSize: (1048576) * 10, //10MB
-                            minSize: 1 * 1000,
                         },
                     },
-                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگاباید باشد.',
+                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگابایت باشد.',
                 },
             ]);
         }
