@@ -21,6 +21,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
@@ -149,7 +150,15 @@ class EnrollmentService
             throw EnrollmentApplicationException::payAmountCanNotBeMoreThanProduct($this->payAmount, $this->entity->price);
         }
 
-        return Enrollment::query()->create($data);
+        $enrollment = Enrollment::query()->create($data);
+
+        event(new EnrollmentRegistered(
+            $enrollment,
+            $this->user,
+            request()->ip()
+        ));
+
+        return $enrollment;
     }
 
     private function enrollGiftsOfEntity(Enrollment $mainEnrollment): bool
