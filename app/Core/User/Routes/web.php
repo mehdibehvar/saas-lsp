@@ -15,7 +15,7 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
         ->name('list');
 
     Route::get('get-for-select', [UserController::class, 'getForSelect'])
-        ->can('viewAny', User::class)
+        ->can('getForSelect', User::class)
         ->name('getForSelect');
 
     Route::post('create', [UserController::class, 'create'])
