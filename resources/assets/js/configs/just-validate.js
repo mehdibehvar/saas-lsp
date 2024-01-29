@@ -37,11 +37,11 @@ $(function () {
                     value: {
                         files: {
                             // Bytes => 1000B == 1KB
-                            maxSize: 1024 * 1000,
+                            maxSize: (1048576)*10, //10MB
                             minSize: 1 * 1000,
                         },
                     },
-                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
+                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگاباید باشد.',
                 },
             ])
     }
@@ -86,11 +86,11 @@ $(function () {
                     value: {
                         files: {
                             // Bytes => 1000B == 1KB
-                            maxSize: 1024 * 1000,
+                            maxSize: (1048576) * 10, //10MB
                             minSize: 1 * 1000,
                         },
                     },
-                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
+                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگاباید باشد.',
                 },
             ]);
         }
