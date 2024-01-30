@@ -43,7 +43,7 @@ class ForceUpdateShortLink implements ShouldQueue
         $url = EventsUtility::getUrl($event);
 
         $data = $this->prepareData($url, $event, $entity);
-
+        $this->emptyColumn($entity);
         $this->updateShortLink($shortLink, $data);
         $this->addEntityToShortLink($entity, $shortLink);
     }
@@ -51,7 +51,7 @@ class ForceUpdateShortLink implements ShouldQueue
     private function updateShortLink($shortLink, $data): ?ShortLink
     {
         try {
-            $this->shortener->update($shortLink, $data);
+            return $this->shortener->update($shortLink, $data);
         } catch (ShortenerExceptions $e) {
             Log::error($e->getMessage(), array_merge(
                 $data->toArray(),

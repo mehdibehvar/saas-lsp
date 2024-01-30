@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
+use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
@@ -76,6 +77,7 @@ class Kernel extends ConsoleKernel
         UpdateFacultyMembersUsername::class,
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
         SetCommunityIdForTopicsCommand::class,
+        UpdateShortLink::class,
     ];
 
     /**
