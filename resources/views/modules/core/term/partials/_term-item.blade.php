@@ -2,7 +2,7 @@
     <div class="list-row sm grid">
         <div class="content {{ $term->terms->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
-                <div class="list-col lg d-flex">
+                <div class="list-col md d-flex">
                     <div class="title fw-700">
                         <span>
                             <div class="md">{{ $term->name_fa }}</div>
@@ -12,10 +12,22 @@
                 </div>
                 <i class="separator"></i>
                 <div
-                    class="list-col md fs-14 fw-700 text-secondary">
+                    class="list-col sm fs-14 fw-700 text-secondary">
                     <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $term->module->toPersian() }}
                 </div>
+                <i class="separator"></i>
+                @if(request('module') === 'shop')
+                    <div
+                        class="list-col md fs-14 fw-700 text-secondary">
+                        <span class="text-secondary-20">تعداد محصولات : </span>
+                        <a href="{{route('shop.product.list',['ci'=> $term->id])}}">
+                            {{
+    $term->parent_id == null ? collect(App\Core\Term\Utilities\TermUtility::flatDescendants($term->load('childrenNodes','shopProducts'),'shopProducts','childrenNodes'))->flatten()->count() : $term->shopProducts()->count()
+}}
+                            محصول </a>
+                    </div>
+                @endif
             </div>
             @if($term->terms->count() > 0)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle" data-tooltip="فرزندها"></button>
