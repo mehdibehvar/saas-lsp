@@ -64,7 +64,7 @@ class ProductItemResourceCollection extends JsonResource
 
         return [
             'title'     => $mainVideo->title,
-            'full_url'  => Storage::url($mainVideo->url),
+            'full_url'  => storage_url($mainVideo->url),
             'stream_id' => $mainVideo->stream_id,
             'duration'  => $mainVideo->duration,
         ];
@@ -72,18 +72,18 @@ class ProductItemResourceCollection extends JsonResource
 
     private function getAttachmentsWithout(AttachmentType ...$type): array
     {
-        $otherAttachments = $this->attachments->whereNotIn('type', $type);
+        $otherAttachments = $this->attachments->whereNotIn('type', $type)->toArray();
 
         foreach ($otherAttachments as $key => $attachment) {
-            if (null !== $attachment && null === $attachment->url) {
+            if (null !== $attachment && null === $otherAttachments[$key]['url']) {
                 $otherAttachments[$key]['full_url'] = '';
 
                 continue;
             }
 
-            $otherAttachments[$key]['full_url'] = Storage::url($attachment->url);
+            $otherAttachments[$key]['full_url'] = storage_url($otherAttachments[$key]['url']);
         }
 
-        return $otherAttachments->toArray();
+        return $otherAttachments;
     }
 }
