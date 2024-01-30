@@ -47,6 +47,7 @@ class CustomStatusController
         $storeCustomStatusValidator = CreateOrUpdateCustomStatusValidator::validateOrFail($request->all());
         if ($request->filled('custom_status_id')) {
             $customStatus = CustomStatus::find($request->get('custom_status_id'));
+            dd($storeCustomStatusValidator->validated());
             $customStatus->update($storeCustomStatusValidator->validated());
         } else {
             CustomStatus::create($storeCustomStatusValidator->validated());

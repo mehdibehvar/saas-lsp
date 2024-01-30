@@ -24,6 +24,12 @@
             <input type="number" name="sort_order" value="{{ $customStatus->sort_order ?? '' }}">
         </div>
     </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>رنگ</label>
+            <input type="color" name="color" style="height:unset" value="{{ $customStatus->color ?? '' }}">
+        </div>
+    </div>
     @if(request()->filled('et'))
         <input type="hidden" name="entity_type" value="{{request('et')}}">
     @else

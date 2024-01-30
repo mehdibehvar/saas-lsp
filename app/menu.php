@@ -35,7 +35,7 @@ return [
         ["icon" => "si-shopping-cart-2-r", "title" => "محصولات", "url" => route('shop.product.list'), 'min_access' => RoleLevel::Author],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['module' => 'shop', 'type' => 'category', 'menu' => 'shop', 'et' => 'shop_products']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-shopping-bag-2-r", "title" => "سفارشات", "url" => route('shop.order.list'), 'min_access' => RoleLevel::Author],
-        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list', ['et' => 'shop_orders']), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-stack-r", "title" => "وضعیت های سفارشی", "url" => route('core.custom-status.list', ['et' => 'shop_orders', 'menu' => 'shop']), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'shop', 'menu' => 'shop']), 'min_access' => RoleLevel::Manager],
     ],
     "lms" => [

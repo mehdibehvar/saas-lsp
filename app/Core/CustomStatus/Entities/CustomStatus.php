@@ -4,6 +4,7 @@ namespace App\Core\CustomStatus\Entities;
 
 use App\Core\CustomStatus\Enums\CustomStatusEntity;
 use App\Models\BaseModel;
+use App\Modules\Shop\Entities\Order as ShopOrder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class CustomStatus extends BaseModel
@@ -17,4 +18,9 @@ class CustomStatus extends BaseModel
     protected $casts = [
       'entity_type'=> CustomStatusEntity::class,
     ];
+
+    public function orders()
+    {
+        return $this->hasMany(ShopOrder::class, 'current_status_id');
+    }
 }
