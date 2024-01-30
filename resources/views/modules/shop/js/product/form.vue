@@ -251,9 +251,8 @@ export default {
         return {
             editor,
             editorConfig,
-            authToken: '',
-            categoryId: null,
             isLoading: false,
+            categoryId: null,
             categories: [],
             attributes: [],
             effectiveAttribute: {},
@@ -279,7 +278,6 @@ export default {
     },
     mounted() {
         let self = this;
-        self.authToken = this.$cookies.get('token');
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
             axios.get(`/shop/product/${this.$props.productId}/edit`).then(res => {
@@ -303,7 +301,6 @@ export default {
                 self.isLoading = false;
             });
         }
-
     },
     methods: {
         save() {
@@ -328,55 +325,38 @@ export default {
                 }
             })
         },
+        // Search Entities
         searchCategory(event) {
             let self = this;
-            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.categories = res.data.data.terms.data;
-            }, res => {
+            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`).then(res => {
+                self.categories = res.data.data.terms;
             });
         },
         selectCategory() {
             let self = this;
             self.isLoading = true;
-            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`).then(res => {
                 self.isLoading = false;
-                self.attributes = res.data.data.attributes.data;
+                self.attributes = res.data.data.attributes;
             }, res => {
                 self.isLoading = false;
             });
         },
         searchBrand(event) {
             let self = this;
-            axios.get(`/core/brand/list?s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(`/core/brand/list?s=${event.query}`).then(res => {
                 self.brands = res.data.data.brands.data;
-            }, res => {
             });
         },
+        // Recommend Product Management
         searchRecommendProduct(event) {
             let self = this;
             let nti = '';
             self.fields.recommended_products.forEach((item) => {
                 nti += `nti[]=${item.id}&`;
             })
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.recommendProducts = res.data.data.products.data;
-            }, res => {
+            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`).then(res => {
+                self.recommendProducts = res.data.data.products;
             });
         },
         addRecommendProduct() {
@@ -389,6 +369,7 @@ export default {
         deleteRecommendProduct(index) {
             this.fields.recommended_products.splice(index, 1);
         },
+        // Image Management
         uploadImage() {
             let self = this;
             const onUploadProgress = (progressEvent) => {
@@ -405,7 +386,7 @@ export default {
             formData.append("api_key", this.$props.storageApiKey);
             axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
-                    if (headers.common != undefined) {
+                    if (headers.common !== undefined) {
                         delete headers.common['X-Requested-With'];
                     } else {
                         delete headers['X-Requested-With']
@@ -445,6 +426,17 @@ export default {
                 },
             });
         },
+        // Variant Management
+        createVariant() {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].show(attribute);
+        },
+        editVariant(variant, index) {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
+        },
         deleteVariant(index) {
             this.$confirm.require({
                 message: `آیا از حذف این قیمت بر اساس ${this.effectiveAttribute.name_fa} مطمئنید ؟`,
@@ -456,16 +448,6 @@ export default {
                 },
             });
 
-        },
-        createVariant() {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].show(attribute);
-        },
-        editVariant(variant, index) {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
         },
         storage_action_url() {
             return $('link#storage_url').attr('href');
@@ -498,10 +480,6 @@ export default {
 </script>
 
 <style>
-.input-group span.p-dropdown-label.p-inputtext {
-    margin-top: -9px !important;
-}
-
 .p-dropdown .p-dropdown-clear-icon {
     right: unset !important;
     left: 3rem !important;
@@ -510,5 +488,4 @@ export default {
 .ck-content {
     height: 200px;
 }
-
 </style>
