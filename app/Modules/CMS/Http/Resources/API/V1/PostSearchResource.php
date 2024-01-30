@@ -21,7 +21,7 @@ class PostSearchResource extends JsonResource
             // from meta
             'views' => $this->resource->views,
             // relations
-            'mainCategory' => TermResource::make($this->resource->mainCategories()->first())
+            'mainCategory' => TermResource::make($this->resource->mainCategory)
         ];
     }
 
