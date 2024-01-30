@@ -318,7 +318,7 @@ if (!function_exists('setting')) {
 if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
-        return build_full_url(setting('_env_uploader_base_url'), $uri);
+        return build_full_url(setting('_env_statics_base_url'), $uri);
     }
 }
 
