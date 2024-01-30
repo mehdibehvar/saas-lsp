@@ -13,7 +13,7 @@ class PostSearchService extends GloballySearch
         $columns = ['id', 'title', 'slug', 'thumbnail', 'published_at', 'meta'];
 
         return (new PostFilter)
-            ->with('mainCategories')
+            ->with(['mainCategory'])
             ->search($searchKey)
             ->byStatus(PostStatus::Published->value)
             ->orderByDesc('published_at')
