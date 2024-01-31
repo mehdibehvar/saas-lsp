@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Database\factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -40,10 +40,18 @@ use Illuminate\Support\Facades\Auth;
  * @property int                      $try_count
  * @property NotificationStatus       $status
  * @property string                   $error
+ * @property null|Carbon              $sent_at
  * @property null|Carbon              $send_at
  * @property null|Carbon              $read_at
  * @property Carbon                   $created_at
  * @property Carbon                   $updated_at
+ *
+ * Accessors
+ * @property string $notification_title
+ * @property string $notification_subject
+ * @property string $notification_message
+ * @property string $notification_type
+ * @property string $notification_visibility
  */
 class NotificationUser extends BaseModel
 {
@@ -63,6 +71,7 @@ class NotificationUser extends BaseModel
     ];
 
     protected $casts = [
+        'sent_at' => 'datetime',
         'send_at' => 'datetime',
         'read_at' => 'datetime',
         'status'  => NotificationStatus::class,
@@ -140,7 +149,7 @@ class NotificationUser extends BaseModel
 
     public function isLastTryTimePast(): bool
     {
-        return $this->notification->isLastTryTimeValid();
+        return $this->notification->isLastTryTimePast();
     }
 
     protected static function newFactory(): NotificationUserFactory

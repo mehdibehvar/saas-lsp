@@ -1,110 +1,132 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Entities;
 
+use App\Core\Access\Entities\Role;
+use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
+use App\Core\General\Utilities\Lang;
 use App\Core\Location\Entities\Address;
+use App\Core\Notify\Traits\Notifiable;
+use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
+use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\Calendar\Entities\Occasion;
+use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Jobs\UpdateUserPostComments;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
-use App\Modules\HR\Shared\Enums\EmployeeContractType;
-use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
+use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
+use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 use App\Modules\SalesFlow\Cart\Traits\HasCart;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Support\Entities\Reply;
 use Creativeorange\Gravatar\Facades\Gravatar;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
-use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
-use App\Core\Access\Entities\Role;
-use App\Core\General\Utilities\Lang;
-use Illuminate\Support\Facades\Hash;
-use App\Modules\LMS\QC\Entities\Note;
-use App\Core\Notify\Traits\Notifiable;
-use App\Core\User\Entities\Casts\UserAnswers;
-use App\Core\User\Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use App\Core\Access\Exceptions\Business\RoleApplicationException;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
-use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
 use Qirolab\Laravel\Reactions\Traits\Reacts;
 
 /**
- * @property-read int $id
- * @property string $email
- * @property string $username
- * @property string $national_code
- * @property string $password
- * @property string $mobile
- * @property string $slug
- * @property string $code
- * @property string $real_name
- * @property string $display_name
- * @property-read  string $full_name
- * @property array $roles
- * @property boolean $is_blocked
- * @property FunnelMeta $funnel_meta
- * @property Badge $badges
- * @property UserAnswers $user_answer
+ * @property int          $id
+ * @property string       $email
+ * @property string       $username
+ * @property string       $national_code
+ * @property string       $password
+ * @property string       $mobile
+ * @property string       $slug
+ * @property string       $code
+ * @property string       $real_name
+ * @property string       $display_name
+ * @property string       $full_name
+ * @property array        $roles
+ * @property bool         $is_blocked
+ * @property FunnelMeta   $funnel_meta
+ * @property Badge        $badges
+ * @property UserAnswers  $user_answer
  * @property PersonaMatch $persona_match
- * @property int $wallet_balance
- * @property string $gender
- * @property Carbon $birth_date
- * @property int $city
- * @property string $activation_key
- * @property string $avatar_url
- * @property array $meta
- * @property int $payment_count
- * @property int $payment_sum
- * @property int $payment_avg
- * @property Carbon $last_payment_at
- * @property Carbon $last_enrollment_at
- * @property Carbon $last_login_at
- * @property Carbon $created_at_fa
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property int          $wallet_balance
+ * @property string       $gender
+ * @property Carbon       $birth_date
+ * @property int          $city
+ * @property string       $activation_key
+ * @property string       $avatar_url
+ * @property array        $meta
+ * @property int          $payment_count
+ * @property int          $payment_sum
+ * @property int          $payment_avg
+ * @property Carbon       $last_payment_at
+ * @property Carbon       $last_enrollment_at
+ * @property Carbon       $last_login_at
+ * @property Carbon       $created_at_fa
+ * @property Carbon       $created_at
+ * @property Carbon       $updated_at
  *
  * accessor
- * @property-read Position $position
- * @property-read array $permissions
- * @property-read int $total_spent
- * @property-read string $aff_id
- * @property-read Collection|Enrollment[] $enrollments
- * @property-read Collection|UserSetting[] $userSettings
+ * @property Position                 $position
+ * @property array                    $permissions
+ * @property int                      $total_spent
+ * @property string                   $aff_id
+ * @property Collection|Enrollment[]  $enrollments
+ * @property Collection|UserSetting[] $userSettings
  */
 class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
 {
-    use HasFactory, HasApiTokens, Reacts,
-        MessengerReports, Notifiable, HasAttachment,
-        HasHlmsCourse, HasTask, HasCart, SoftDeletes;
+    use HasApiTokens;
+    use HasAttachment;
+    use HasCart;
+    use HasFactory;
+    use HasHlmsCourse;
+    use HasTask;
+    use MessengerReports;
+    use Notifiable;
+    use Reacts;
+    use SoftDeletes;
 
     public const SYSTEM_ID = 7;
 
@@ -121,82 +143,71 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     ];
 
     protected $casts = [
-        'user_answer' => UserAnswers::class,
-        'permissions' => 'array',
+        'user_answer'    => UserAnswers::class,
+        'permissions'    => 'array',
         'last_active_at' => 'datetime',
-        'created_at' => 'datetime',
-        'meta' => 'array',
+        'created_at'     => 'datetime',
+        'meta'           => 'array',
     ];
-
-    protected static function newFactory()
-    {
-        return UserFactory::new();
-    }
-
-    protected static function boot()
-    {
-        parent::boot();
-        $userSlugService = app(UserSlugService::class);
-        static::creating(function ($model) use ($userSlugService) {
-            $model->slug = $userSlugService->make($model);
-        });
-    }
 
     public static function new(array $data): self
     {
         $createdUser = self::query()
             ->create([
-                'mobile' => $data['mobile'] ?? null,
-                'email' => $data['email'] ?? null,
+                'mobile'        => $data['mobile']        ?? null,
+                'email'         => $data['email']         ?? null,
                 'national_code' => $data['national_code'] ?? null,
-                'username' => $data['username'] ?? null,
-                'display_name' => $data['name'] ?? ($data['display_name'] ?? null),
-                'real_name' => $data['real_name'] ?? ($data['name'] ?? $data['display_name'] ?? null),
-                'password' => isset($data['password']) ? Hash::make($data['password']) : null,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+                'username'      => $data['username']      ?? null,
+                'display_name'  => $data['name']          ?? ($data['display_name'] ?? null),
+                'real_name'     => $data['real_name']     ?? ($data['name'] ?? $data['display_name'] ?? null),
+                'password'      => isset($data['password']) ? Hash::make($data['password']) : null,
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ])
+        ;
 
         UpdateUserPostComments::dispatch($createdUser);
 
         return $createdUser;
     }
 
-    public static function findByEmail(string $email): ?User
+    public static function findByEmail(string $email): ?self
     {
         return self::where('email', $email)->first();
     }
 
-    public static function findByMobile(string $mobile): ?User
+    public static function findByMobile(string $mobile): ?self
     {
         return self::where('mobile', $mobile)->first();
     }
 
-    public static function findByCode(string $code): ?User
+    public static function findByCode(string $code): ?self
     {
         return self::where('code', $code)->first();
     }
 
     public static function findByRole(...$roles)
     {
-        return User::whereJsonContains('roles', $roles)->get();
+        return self::whereJsonContains('roles', $roles)->get();
     }
 
     public static function findByPosition(array $ids)
     {
         $userIds = Employee::query()
-            ->where(function ($query) use ($ids) {
+            ->where(static function ($query) use ($ids): void {
                 $query->whereIn('position_id', $ids)
-                    ->orWhere(function (Builder $query) use ($ids) {
+                    ->orWhere(static function (Builder $query) use ($ids): void {
                         foreach ($ids as $id) {
-                            $query->orWhereJsonContains('other_positions', "$id");
+                            $query->orWhereJsonContains('other_positions', "{$id}");
                         }
-                    });
+                    })
+                ;
             })
             ->pluck('user_id')
-            ->toArray();
+            ->toArray()
+        ;
 
-        return !is_null($userIds) ? User::query()->findMany($userIds) : null;
+        return null !== $userIds ? self::query()->findMany($userIds) : null;
     }
 
     public static function getTeachers($params = [])
@@ -204,16 +215,17 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return self::findByRole('teacher');
     }
 
-    public static function system(): User
+    public static function system(): self
     {
         return self::find(0);
     }
 
     public static function getCrmUsers()
     {
-        $position = Position::where('name_en', 'crm_manager')->first();
+        $position    = Position::where('name_en', 'crm_manager')->first();
         $employeeIds = Employee::where('position_id', $position->id)->pluck('id');
-        return User::findMany($employeeIds);
+
+        return self::findMany($employeeIds);
     }
 
     public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
@@ -222,7 +234,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
         foreach ($employees as $employee) {
             (new EmployeeService($employee->user, EmployeeDTO::fromRequest(Request::capture())))
-                ->assignPermissions($roles);
+                ->assignPermissions($roles)
+            ;
         }
     }
 
@@ -236,7 +249,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return self::query()
             ->search($searchKey)
             ->select('id', 'email', 'display_name')
-            ->paginate(config('pagination.default_per_page'))->toArray();
+            ->paginate(config('pagination.default_per_page'))->toArray()
+        ;
     }
 
     public static function generateCodeWithId(int $id)
@@ -246,12 +260,12 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public function hasMobile(): bool
     {
-        return $this->mobile !== null;
+        return null !== $this->mobile;
     }
 
     public function hasEmail(): bool
     {
-        return $this->email !== null;
+        return null !== $this->email;
     }
 
     public function generateCode()
@@ -261,38 +275,43 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public function getDefaultUsername()
     {
-        return $this->email ?? ($this->mobile ?? ($this->national_code ?? "user$this->id"));
+        return $this->email ?? ($this->mobile ?? ($this->national_code ?? "user{$this->id}"));
     }
 
     public function getDefaultDisplayName()
     {
-        return "کاربر";
+        return 'کاربر';
     }
 
-    public function assignDefaultPosition()
+    public function assignDefaultPosition(): void
     {
         $defaultPosition = setting('default_position', 'user');
-        $position = Position::query()
+        $position        = Position::query()
             ->where('name_en', '=', $defaultPosition)
-            ->first();
-        Employee::query()->updateOrCreate(['user_id' => $this->id], [
-            'full_name' => $this->real_name ?? $this->display_name,
-            'salary' => 1000000,
+            ->first()
+        ;
+        Employee::query()->updateOrCreate([
+            'user_id' => $this->id,
+        ], [
+            'full_name'     => $this->real_name ?? $this->display_name,
+            'salary'        => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
-            'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'status'        => EmployeeStatus::Hired->value,
+            'position_id'   => $position->id,
         ]);
     }
 
     public function hasPosition(array|string $positionName): bool
     {
-        if (is_array($positionName)) {
+        if (\is_array($positionName)) {
             $positionIds = Position::query()->whereIn('name_en', $positionName)->pluck('id')->toArray();
-            return !is_null(Employee::findByUserAndPosition($this->id, $positionIds));
+
+            return null !== Employee::findByUserAndPosition($this->id, $positionIds);
         }
 
         $positionId = Position::query()->where('name_en', $positionName)->first()->id;
-        return !is_null(Employee::findByUserAndPosition($this->id, [$positionId]));
+
+        return null !== Employee::findByUserAndPosition($this->id, [$positionId]);
     }
 
     public function updateDescription($description)
@@ -302,28 +321,36 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this;
     }
 
-    /*Scopes*/
+    // Scopes
     public function scopeAdmins($query)
     {
         return $query->whereJsonContains('roles', 'admin');
     }
 
-    public function scopeSearch($query, ?string $searchKey = null)
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
-        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where(function (Builder $query) use ($searchKey) {
-                $query->where('id', '=', $searchKey)
-                    ->orWhere('mobile', 'like', "%$searchKey%")
-                    ->orWhere('email', 'like', "%$searchKey%")
-                    ->orWhere('display_name', 'like', "%$searchKey%")
-                    ->orWhere('real_name', 'like', "%$searchKey%")
-                    ->orWhere('slug', 'like', "%$searchKey%")
-                    ->orWhere('city', 'like', "%$searchKey%");
-            });
-        });
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('mobile', 'like', "%{$searchKey}%")
+                    ->orWhere('email', 'like', "%{$searchKey}%")
+                    ->orWhere('display_name', 'like', "%{$searchKey}%")
+                    ->orWhere('real_name', 'like', "%{$searchKey}%")
+                    ->orWhere('slug', 'like', "%{$searchKey}%")
+                    ->orWhere('city', 'like', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 
-    /*Relations*/
+    // Relations
     public function faculty(): HasOne
     {
         return $this->hasOne(Faculty::class, 'user_id');
@@ -394,9 +421,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
                 'latest_delivery_at',
                 'latest_seen_at',
             ])
-            //->has('messages')
+            // ->has('messages')
             ->using(ConversationUserPivot::class)
-            ->withTimestamps();
+            ->withTimestamps()
+        ;
     }
 
     public function messages(): HasMany
@@ -404,8 +432,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasMany(Message::class);
     }
 
-    /*Methods*/
-    public function regeneratePermissions()
+    // Methods
+    public function regeneratePermissions(): void
     {
     }
 
@@ -419,13 +447,13 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasRole(['administrator', 'marketing_manager', 'marketing_agent', 'education_manager']);
     }
 
-    public function updatePassword(string $newPassword)
+    public function updatePassword(string $newPassword): void
     {
         $this->password = Hash::make($newPassword);
         $this->save();
     }
 
-    public function updateEmail(string $email)
+    public function updateEmail(string $email): void
     {
         $this->email = $email;
         $this->save();
@@ -441,11 +469,11 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->meta['email_verified'] ?? false;
     }
 
-    public function hasRole(string|array $role, $operator = 'or'): bool
+    public function hasRole(array|string $role, $operator = 'or'): bool
     {
-        if ($operator == 'or') {
-            foreach ((array)$role as $roleItem) {
-                if (in_array($roleItem, $this->roles)) {
+        if ('or' === $operator) {
+            foreach ((array) $role as $roleItem) {
+                if (\in_array($roleItem, $this->roles, true)) {
                     return true;
                 }
             }
@@ -453,8 +481,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             return false;
         }
 
-        foreach ((array)$role as $roleItem) {
-            if (!in_array($roleItem, $this->roles)) {
+        foreach ((array) $role as $roleItem) {
+            if (!\in_array($roleItem, $this->roles, true)) {
                 return false;
             }
         }
@@ -505,7 +533,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     public function canResetPassword()
     {
         return isset($this->meta['allow_to_password_reset']) && Carbon::parse($this->meta['allow_to_password_reset'])
-                ->gt(Carbon::now());
+            ->gt(Carbon::now())
+        ;
     }
 
     public function allowToPasswordReset()
@@ -536,7 +565,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this;
     }
 
-    /*Accessors*/
+    // Accessors
     public function getPositionAttribute()
     {
         return $this->employee?->position;
@@ -573,9 +602,9 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     public function getAvatarUrlAttribute()
     {
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);
-        $hasEmail = is_valid_email($this->attributes['email']);
+        $hasEmail  = is_valid_email($this->attributes['email']);
 
-        if (!$hasAvatar and !$hasEmail) {
+        if (!$hasAvatar && !$hasEmail) {
             return Vite::asset('resources/assets/img/gravatar.jpeg');
         }
 
@@ -604,7 +633,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             if (!Role::where('name_en', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
-            if (!in_array($role, $roles)) {
+            if (!\in_array($role, $roles, true)) {
                 $roles[] = $role;
             }
         }
@@ -618,11 +647,12 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     {
         if ($this->hasRole('teacher')) {
             return site_url("teacher/{$this->user_login}");
-        } elseif ($this->hasRole('mentor')) {
-            return site_url("mentor/{$this->user_login}");
-        } else {
-            return site_url("cv/{$this->user_login}");
         }
+        if ($this->hasRole('mentor')) {
+            return site_url("mentor/{$this->user_login}");
+        }
+
+        return site_url("cv/{$this->user_login}");
     }
 
     public function getOtpAttribute()
@@ -668,11 +698,11 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     public function getCreatedAtInPersianAttribute(): string
     {
         $createdAtInPersian = verta($this->attributes['created_at']);
-        $day = Lang::toPersian($createdAtInPersian->format('%d'));
-        $month = $createdAtInPersian->format('%B');
-        $year = Lang::toPersian($createdAtInPersian->format('%Y'));
+        $day                = Lang::toPersian($createdAtInPersian->format('%d'));
+        $month              = $createdAtInPersian->format('%B');
+        $year               = Lang::toPersian($createdAtInPersian->format('%Y'));
 
-        return sprintf("%s %s %s", $day, $month, $year);
+        return sprintf('%s %s %s', $day, $month, $year);
     }
 
     /*public function getAvatarUrlAttribute($value)
@@ -697,14 +727,16 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $value;
     }*/
 
-    public function addMeta($key, $value)
+    public function addMeta($key, $value): void
     {
         $meta = $this->meta ?? [];
-        $meta = array_merge($meta, [$key => $value]);
+        $meta = array_merge($meta, [
+            $key => $value,
+        ]);
         $this->meta = $meta;
     }
 
-    public function unsetMeta($key)
+    public function unsetMeta($key): void
     {
         $meta = $this->meta;
         if (!isset($meta[$key])) {
@@ -723,9 +755,15 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     {
         return UserSetting::query()
             ->updateOrCreate(
-                ['meta_key' => $key, 'user_id' => $this->id],
-                ['meta_value' => $value]
-            );
+                [
+                    'meta_key' => $key,
+                    'user_id'  => $this->id,
+                ],
+                [
+                    'meta_value' => $value,
+                ]
+            )
+        ;
     }
 
     public function dropSetting(string $key)
@@ -733,7 +771,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return UserSetting::query()
             ->where('user_id', '=', $this->id)
             ->where('meta_key', '=', $key)
-            ->delete();
+            ->delete()
+        ;
     }
 
     public function getSetting(string $key): ?string
@@ -741,7 +780,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         /** @var null|UserSetting $setting */
         $setting = $this->userSettings()
             ->where('meta_key', '=', $key)
-            ->first();
+            ->first()
+        ;
 
         return $setting?->meta_value;
     }
@@ -749,5 +789,19 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'replier_id');
+    }
+
+    protected static function newFactory()
+    {
+        return UserFactory::new();
+    }
+
+    protected static function boot(): void
+    {
+        parent::boot();
+        $userSlugService = app(UserSlugService::class);
+        static::creating(static function ($model) use ($userSlugService): void {
+            $model->slug = $userSlugService->make($model);
+        });
     }
 }

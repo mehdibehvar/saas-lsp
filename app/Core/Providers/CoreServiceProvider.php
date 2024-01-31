@@ -26,6 +26,7 @@ use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
+use App\Core\General\Utilities\CustomRequestValidator;
 use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
@@ -92,6 +93,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->enforceMorphMap();
         $this->loadMigrations();
         $this->registerTranslations();
+        $this->registerCustomValidations();
         $this->commands([
             FetchEvents::class,
             FetchEntitiesMap::class,
@@ -189,5 +191,11 @@ class CoreServiceProvider extends ServiceProvider
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);
         }
+    }
+
+    private function registerCustomValidations(): void
+    {
+        CustomRequestValidator::registerMobileValidation();
+        CustomRequestValidator::registerFullNameValidation();
     }
 }

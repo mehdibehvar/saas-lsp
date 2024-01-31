@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Providers;
 
-use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Illuminate\Database\Eloquent\Builder;
@@ -51,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
         //            'lms_products' => Product::class,
         //            'lms_product_items' => ProductItem::class,
         //        ]);
-        Vite::macro('image', function (string $asset) {
+        Vite::macro('image', static function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
@@ -65,9 +64,8 @@ class AppServiceProvider extends ServiceProvider
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
         $this->forceHttps();
-        $this->registerCustomValidations();
         if ($this->app->environment('testing')) {
-            DB::listen(function ($query): void {
+            DB::listen(static function ($query): void {
                 Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
                     'time'     => $query->time,
@@ -111,7 +109,7 @@ class AppServiceProvider extends ServiceProvider
 
     private function loadCurrentUserVariableInViews(): void
     {
-        view()->composer('*', function ($view): void {
+        view()->composer('*', static function ($view): void {
             $view->with('current_user', Auth::user());
         });
     }
@@ -121,11 +119,6 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             \URL::forceScheme('https');
         }
-    }
-
-    private function registerCustomValidations(): void
-    {
-        (new CustomRequestValidation())->extendValidation();
     }
 
     // TODO: remove core platform table.

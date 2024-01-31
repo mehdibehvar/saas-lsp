@@ -29,14 +29,21 @@ enum NotificationType: int
 
     case EMAIL = 3;
 
-    /**
-     * @throws FromNameValueException
-     */
-    public static function fromName(string $name): int
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::INAPP => 'درون برنامه ای',
+            self::TELEGRAM => 'تلگرام',
+            self::SMS => 'اس ام اس',
+            self::EMAIL => 'ایمیل',
+        };
+    }
+
+    public static function fromName(string $name): self
     {
         foreach (self::cases() as $status) {
             if ($name === $status->name) {
-                return $status->value;
+                return $status;
             }
         }
 

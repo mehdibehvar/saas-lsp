@@ -1,9 +1,8 @@
 ### How to send notification using this module
 Pay attention to the code below
+
 ```php
-use App\Core\Notify\DTOs\NotificationDto;
-use App\Core\Notify\Services\NotificationService\NotificationService;
-use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\DTOs\NotificationDto;use App\Core\Notify\Enums\NotificationType;use App\Core\Notify\Services\Notifications\NotificationCreator;
 
 $notificationDto = (new NotificationDto($templateNotification))
     ->setTitle('The title of your notification')
@@ -11,8 +10,8 @@ $notificationDto = (new NotificationDto($templateNotification))
     ->setType(NotificationType::INAPP->name)
     ->setUsers([$user->id]);
 
-resolve(NotificationService::class)
-    ->createNotification($notificationDto);
+resolve(NotificationCreator::class)
+    ->create($notificationDto);
 ```
 ### Notes
 - به همین راحتی می تونید اطلاعیه های خودتون رو ارسال کنید فقط دقت داشته باشید که برای هر channel باید این فرآیند رو تکرار کنید.

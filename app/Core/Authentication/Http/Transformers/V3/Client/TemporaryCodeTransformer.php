@@ -1,51 +1,48 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Authentication\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class TemporaryCodeTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'user',
-	];
+        'user',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'code',
-		'type',
-		'value',
-		'expires_at',
-	];*/
+     * 'expires_at',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'code',
-		'type',
-		'value',
-		'expires_at',
-	];*/
+     * 'expires_at',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'code',
-		'type',
-		'value',
-		'expires_at',
-	];*/
-
+     * 'expires_at',
+     * ];*/
     public function includeUser(TemporaryCode $temporaryCode): Item
     {
         $user = $temporaryCode->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-
 }

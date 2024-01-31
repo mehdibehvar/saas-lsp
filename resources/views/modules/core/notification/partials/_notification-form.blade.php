@@ -50,7 +50,7 @@
                     </div>
                 </div>
 
-                @relativeInclude('_notification-global-section-form')
+                @include('Component::_notification-global-section-form')
 
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>

@@ -21,9 +21,9 @@ use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -79,7 +79,7 @@ class Notification extends BaseModel
         return $this->belongsTo(NotificationTemplate::class, 'notification_template_id');
     }
 
-    public function isLastTryTimeValid(): bool
+    public function isLastTryTimePast(): bool
     {
         return $this->last_try_time->isPast();
     }

@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Authentication\Utilities;
+
+use App\Core\Authentication\Entities\TemporaryCode;
+use App\Core\Authentication\NotificationTemplates\EmailOTPTemplate;
+use App\Core\Authentication\NotificationTemplates\SmsOTPTemplate;
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Services\Notifications\AnonymousNotification;
+
+class OTPSender
+{
+    public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
+    {
+        $template = $otp->type->isEmail()
+            ? (new EmailOTPTemplate($otp->code))
+            : new SmsOTPTemplate($otp->code, $signature);
+        $notifyData = (new AnonymousNotificationDto($template, $input))
+            ->setType($otp->type->isEmail() ? NotificationType::EMAIL : NotificationType::SMS)
+            ->setSubject('Verification code')
+        ;
+
+        return AnonymousNotification::sendNow($notifyData);
+    }
+}

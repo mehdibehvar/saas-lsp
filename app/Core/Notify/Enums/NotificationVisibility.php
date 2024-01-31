@@ -23,7 +23,7 @@ enum NotificationVisibility: int
 
     case PRIVATE = 1;
 
-    public function locale(): array|string
+    public function toPersian(): array|string
     {
         return match ($this) {
             NotificationVisibility::PUBLIC  => 'عمومی',

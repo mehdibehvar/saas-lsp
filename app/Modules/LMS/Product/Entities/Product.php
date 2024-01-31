@@ -17,14 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
@@ -39,6 +38,7 @@ use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -166,12 +166,9 @@ class Product extends BaseModel
 
     public static function getForSelect(?string $searchKey = null): array
     {
-        return self::query()
-            ->when($searchKey, static function (Builder $query) use ($searchKey): void {
-                $query->where('id', '=', $searchKey)
-                    ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                ;
-            })->get(['title', 'id'])->toArray()
+        return self::search($searchKey)
+            ->get(['title', 'id'])
+            ->toArray()
         ;
     }
 
@@ -366,7 +363,7 @@ class Product extends BaseModel
     public function setOverallReviewAttribute($value): void
     {
         $meta                    = $this->meta;
-        $meta['review_rate_avg'] = ceil(round((float)$value, 1));
+        $meta['review_rate_avg'] = ceil(round((float) $value, 1));
         $this->meta              = $meta;
     }
 
@@ -636,20 +633,24 @@ class Product extends BaseModel
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
-        if (!$searchKey) {
+        if (empty($searchKey)) {
             return $query;
         }
 
         return $query
-            ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
-                $query->where('id', '=', $searchKey);
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('slug', 'like', "%{$searchKey}%")
+                    ->orWhere('title', 'like', "%{$searchKey}%")
+                    ->orWhere('supertype', $searchKey)
+                    ->orWhere('stream_service', 'like', "%{$searchKey}%")
+                    ->orWhere('price', 'like', "%{$searchKey}%")
+                    ->orWhere('age_range', 'like', "%{$searchKey}%")
+                ;
             })
-            ->orWhere('slug', 'like', "%{$searchKey}%")
-            ->orWhere('title', 'like', "%{$searchKey}%")
-            ->orWhere('supertype', $searchKey)
-            ->orWhere('stream_service', 'like', "%{$searchKey}%")
-            ->orWhere('price', 'like', "%{$searchKey}%")
-            ->orWhere('age_range', 'like', "%{$searchKey}%")
         ;
     }
 

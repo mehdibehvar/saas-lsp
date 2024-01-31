@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Controllers\API\V1\Webhooks;
 
-use App\Core\Notify\Services\TelegramWebhookHandler\TelegramWebhookHandler;
+use App\Core\Notify\Services\Telegram\TelegramWebhookHandler;
 
 class TelegramWebhookController
 {
