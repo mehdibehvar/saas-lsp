@@ -63,6 +63,10 @@ return [
         'api_key' => env('VIDEO_STREAMING_API_KEY')
     ],
 
+    'video_streaming_arvan' => [
+        'convert_mode' =>   env('VIDEO_STREAMING_ARVAN_CONVERT_MODE', 'auto'),
+    ],
+
     'sms' => [
         'provider' => env('SMS_PROVIDER', 'kavenegar'),
         'api_key' => env('SMS_API_KEY'),
