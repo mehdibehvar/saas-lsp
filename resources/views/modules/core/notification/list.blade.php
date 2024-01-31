@@ -17,9 +17,9 @@
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
 
-                <div class="col-lg-5 col-sm-2 col-2">
+{{--                <div class="col-lg-5 col-sm-2 col-2">
                     <a class="btn-success sm px-5 d-flex me-auto" href="{{ route('core.notificationMessage.add') }}">قالب‌های آماده</a>
-                </div>
+                </div>--}}
             </div>
             <div class="content">
                 <div class="row mx-0">

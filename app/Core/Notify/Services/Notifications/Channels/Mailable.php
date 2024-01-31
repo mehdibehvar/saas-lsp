@@ -60,7 +60,7 @@ class Mailable extends BaseMailable
         );
 
         return new Content(
-            markdown: 'vendor.notifications.email',
+            markdown: $this->template->getTheme()->getView(),
             with: [
                 'level'      => null,
                 'introLines' => $lines,

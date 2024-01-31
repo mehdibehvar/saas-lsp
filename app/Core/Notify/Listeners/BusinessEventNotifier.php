@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\NotificationMessage;
 use App\Core\Notify\Enums\NotificationChannel;
@@ -110,7 +111,7 @@ class BusinessEventNotifier implements ShouldQueue
         User $user,
         NotificationMessage $notificationMessage,
         array $messages,
-    ) {
+    ): void {
         foreach ($notificationMessage->channels as $channel) {
             if (!isset($messages[$channel])) {
                 continue;
@@ -119,11 +120,12 @@ class BusinessEventNotifier implements ShouldQueue
             if (!NotificationChecker::isPossibleToSendNotification($notificationChannel, $user)) {
                 continue;
             }
-            $templateNotification = $notificationChannel->getNotificationTemplate();
-            $templateNotification->setMessages([
+            $theme    = $notificationMessage->payload['mail_theme'] ?? null;
+            $template = $notificationChannel->getNotificationTemplate(EmailTheme::from($theme));
+            $template->setMessages([
                 config('app.locale') => $messages[$channel],
             ]);
-            $notificationDto = (new NotificationDto($templateNotification))
+            $notificationDto = (new NotificationDto($template))
                 ->setTitle($notificationMessage->title)
                 ->setSubject($notificationMessage->mailTitle)
                 ->setType($notificationChannel->getNotificationType()->name)
