@@ -23,12 +23,12 @@ class CouponController extends Controller
         }
 
         try {
-           $coupon = (new CouponApplier($cart, $validator->get('coupon'), UserService::user()))->apply();
-        }catch (CouponApplierException $e) {
+            $coupon = (new CouponApplier($cart, $validator->get('coupon'), UserService::user()))->apply();
+        } catch (CouponApplierException $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('کدتخفیف برروی سبد شما اعمال شد.',[
+        return JsonResponse::success('کدتخفیف برروی سبد شما اعمال شد.', [
             'coupon_id'=> $coupon->id,
         ]);
     }
