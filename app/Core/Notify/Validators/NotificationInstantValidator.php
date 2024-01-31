@@ -56,7 +56,7 @@ class NotificationInstantValidator extends EntityValidator
             'timing_type' => [
                 'required',
                 'string',
-                'in:' . implode(',', array_column(TimingType::cases(), 'value'))
+                'in:' . implode(',', array_column(TimingType::cases(), 'value')),
             ],
             'send_at_date' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|date',
             'send_at_hour' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|string',

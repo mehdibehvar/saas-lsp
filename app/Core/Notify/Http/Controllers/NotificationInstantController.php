@@ -50,11 +50,12 @@ class NotificationInstantController extends Controller
             ->has('notifier', '>=', 2)
             ->withCount([
                 'notifier',
-                'notifier as notifier_sent_count' => function ($query) {
+                'notifier as notifier_sent_count' => static function ($query): void {
                     $query->whereIn('status', [NotificationStatus::SENT, NotificationStatus::READ]);
                 },
             ])
-            ->paginate((int)$request->get('p', config('pagination.default_per_page')));
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
+        ;
 
         return WebResponse::view(
             'modules.core.instant-notification.form',
@@ -89,13 +90,13 @@ class NotificationInstantController extends Controller
         );
 
         $timingType = TimingType::from($validator->get('timing_type'));
-        $timing = new TimingDto(
+        $timing     = new TimingDto(
             $timingType,
             new BundleDto($validator->get('bundle_size'), $validator->get('bundle_delay'))
         );
         if ($timingType->isSpecialDate()) {
             $timing->setSendAt(
-                Carbon::parse($validator->get('send_at_date').$validator->get('send_at_hour'))
+                Carbon::parse($validator->get('send_at_date') . $validator->get('send_at_hour'))
             );
         }
 

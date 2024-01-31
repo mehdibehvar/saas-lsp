@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Services\Notifications\Commands;
 
 use App\Core\Notify\Entities\Notification;
@@ -27,33 +42,36 @@ class NotificationScanner extends Command
         $this->progressBar = new ProgressBar(new ConsoleOutput());
     }
 
-    public function handle()
+    public function handle(): void
     {
         $this->info(' ');
-        $statusManager = app(StatusManager::class);
-        $notificationUserTable = (new NotificationUser)->getTable();
-        $notificationTable = (new Notification)->getTable();
+        $statusManager   = app(StatusManager::class);
+        $notifyUserTable = (new NotificationUser())->getTable();
+        $notifyTable     = (new Notification())->getTable();
 
         $baseQuery = NotificationUser::query()
-            ->select(["{$notificationUserTable}.*", "{$notificationTable}.max_try_count"])
+            ->select(["{$notifyUserTable}.*", "{$notifyTable}.max_try_count", "{$notifyTable}.last_try_time"])
             ->join(
-                $notificationTable,
-                "{$notificationUserTable}.notification_id",
+                $notifyTable,
+                "{$notifyUserTable}.notification_id",
                 '=',
-                "{$notificationTable}.id"
+                "{$notifyTable}.id"
             )
-            ->where("{$notificationUserTable}.status", '=', NotificationStatus::INIT)
-            ->whereRaw("{$notificationTable}.max_try_count >= {$notificationUserTable}.try_count")
-            ->whereNull("{$notificationUserTable}.sent_at")
-            ->where(function (Builder $query) use ($notificationUserTable) {
-                $query->whereNull("{$notificationUserTable}.send_at")
-                    ->orWhere("{$notificationUserTable}.send_at", '<=', now());
-            });
+            ->where("{$notifyUserTable}.status", '=', NotificationStatus::INIT)
+            ->where("{$notifyTable}.last_try_time", '>=', now())
+            ->whereRaw("{$notifyTable}.max_try_count >= {$notifyUserTable}.try_count")
+            ->whereNull("{$notifyUserTable}.sent_at")
+            ->where(static function (Builder $query) use ($notifyUserTable): void {
+                $query->whereNull("{$notifyUserTable}.send_at")
+                    ->orWhere("{$notifyUserTable}.send_at", '<=', now())
+                ;
+            })
+        ;
 
         $this->progressBar->start($baseQuery->count());
         $baseQuery->chunkById(
             config('notification.chunk_size'),
-            function ($results) use ($statusManager) {
+            function ($results) use ($statusManager): void {
                 foreach ($results as $notificationUser) {
                     QueueNotification::createAQueue($statusManager, $notificationUser);
                     $this->progressBar->advance();

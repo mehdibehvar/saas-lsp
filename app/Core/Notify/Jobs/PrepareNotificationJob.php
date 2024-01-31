@@ -66,11 +66,21 @@ class PrepareNotificationJob implements ShouldQueue
         $this->createQueueForNotifiers($this->notification->notifiers);
     }
 
-    private function createQueueForNotifiers(Collection $notifiers)
+    public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
+    {
+        $notifiers->add([
+            'user_id'  => $userId,
+            'status'   => NotificationStatus::INIT,
+            'template' => $this->notificationDto->getTemplate(),
+            'send_at'  => $sendAt,
+        ]);
+    }
+
+    private function createQueueForNotifiers(Collection $notifiers): void
     {
         $statusManager = app(StatusManager::class);
         $notifiers
-            ->each(function (NotificationUser $notificationUser) use ($statusManager): void {
+            ->each(static function (NotificationUser $notificationUser) use ($statusManager): void {
                 if (null !== $notificationUser->send_at && $notificationUser->send_at > now()) {
                     return;
                 }
@@ -90,8 +100,8 @@ class PrepareNotificationJob implements ShouldQueue
             return $notifiers;
         }
 
-        $bundle = $this->timing->getBundle();
-        $sendAt = $this->timing->getSendAt();
+        $bundle        = $this->timing->getBundle();
+        $sendAt        = $this->timing->getSendAt();
         $bundleUserIds = array_chunk($userIds, $bundle->getSize());
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {
@@ -102,15 +112,5 @@ class PrepareNotificationJob implements ShouldQueue
         }
 
         return $notifiers;
-    }
-
-    public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
-    {
-        $notifiers->add([
-            'user_id' => $userId,
-            'status' => NotificationStatus::INIT,
-            'template' => $this->notificationDto->getTemplate(),
-            'send_at' => $sendAt,
-        ]);
     }
 }

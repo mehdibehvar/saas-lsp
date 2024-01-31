@@ -34,7 +34,7 @@
         <div class="list-col sm fs-14">{{ $notification->type->toPersian() }}</div>
         <div class="list-col sm fs-14 text-success">{{ $notification->success_count }}</div>
         <div class="list-col sm fs-14 text-danger">{{ $notification->failed_count }}</div>
-        <div class="list-col sm fs-14">{{ nice_remaining_time($notification->last_try_time) }}</div>
+        <div class="list-col sm fs-14">{{ nice_date($notification->last_try_time, '%d %B Y H:i:s') }}</div>
         <div class="d-flex align-items-center">
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         </div>

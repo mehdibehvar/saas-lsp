@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Services\Notifications;
 
 use App\Core\Notify\Entities\Notification;
@@ -16,7 +31,7 @@ class StatusManager
 {
     public function __construct(
         private readonly NotificationUserRepository $notifyUserRepository,
-        private readonly NotificationRepository     $notifyRepository
+        private readonly NotificationRepository $notifyRepository
     ) {
     }
 
@@ -47,9 +62,9 @@ class StatusManager
         return DB::transaction(function () use ($notificationUserId) {
             /** @var NotificationUser $notificationUser */
             $notificationUser = $this->notifyUserRepository->update([
-                'status'    => NotificationStatus::SENT,
-                'error'     => null,
-                'send_at'   => Carbon::now(),
+                'status'  => NotificationStatus::SENT,
+                'error'   => null,
+                'send_at' => Carbon::now(),
             ], $notificationUserId);
             $notificationUser->increment('try_count');
 
@@ -120,7 +135,6 @@ class StatusManager
     public function setRetryToSendStatus(int $notificationUserId): NotificationUser
     {
         return DB::transaction(function () use ($notificationUserId) {
-
             /** @var NotificationUser $notificationUser */
             $notificationUser = $this->notifyUserRepository->update([
                 'status' => NotificationStatus::TRYING_TO_SEND,
@@ -201,8 +215,8 @@ class StatusManager
         string $error
     ): Notification {
         $this->notifyUserRepository->update([
-            'status' => NotificationStatus::FAILED,
-            'error'  => $error,
+            'status'  => NotificationStatus::FAILED,
+            'error'   => $error,
             'send_at' => null,
             'read_at' => null,
         ], $notificationUserId);

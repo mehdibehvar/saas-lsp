@@ -47,11 +47,11 @@ use Illuminate\Support\Facades\Auth;
  * @property Carbon                   $updated_at
  *
  * Accessors
- * @property-read string $notification_title
- * @property-read string $notification_subject
- * @property-read string $notification_message
- * @property-read string $notification_type
- * @property-read string $notification_visibility
+ * @property string $notification_title
+ * @property string $notification_subject
+ * @property string $notification_message
+ * @property string $notification_type
+ * @property string $notification_visibility
  */
 class NotificationUser extends BaseModel
 {
