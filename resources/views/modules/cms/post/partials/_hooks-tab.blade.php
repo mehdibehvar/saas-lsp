@@ -1,19 +1,29 @@
 <div class="list lg inline b-0 hoverable-list padding-top">
-    @foreach($hooks as $hook)
-        <span>
-            <i class="icon si-anchor"></i>
-            <span>{{ $hook->title_fa }}</span>
-            <span class="sm copy-toast  row-icon btn-circle si-link-2-r me-auto" data-jsc="copy"
-                  data-value="{{ $hook->landing_url }}"></span>
-            <span class="sm copy-toast  row-icon btn-circle si-file-code" data-jsc="copy"
-                  data-value="{{ $hook->form_short_code }}"></span>
-            <span class="sm copy-toast  row-icon btn-circle si-terminal" data-jsc="copy"
-                  data-value="{{ $hook->button_short_code }}"></span>
-            <span class="sm copy-toast  row-icon btn-circle si-captions-r" data-jsc="copy"
-                  data-value="{{ $hook->inline_short_code }}"></span>
-        </span>
+    @foreach ($hooks as $hook)
+        <div class="justify-content-between">
+            <div class="d-flex g-1">
+                <i class="icon si-anchor"></i>
+                <span>{{ $hook->title_fa }}</span>
+            </div>
+            @if ( $hook->status == \App\Modules\CMS\Enums\HookStatus::Published )
+                <div class="collapseddd d-none d-md-flex gap-1">
+                    @relativeInclude('._hooks-copy-btns',['hooks' => $hook])
+                </div>
+                <div class="dropdown left border-radius-50 d-block d-md-none">
+                    <button class="row-icon btn-circle sm si-copy-r"></button>
+                    <div class="menu p-2 gap-2">
+                        @relativeInclude('._hooks-copy-btns',['hooks' => $hook])
+                    </div>
+                </div>
+            @else
+                <a href="{{ route('cms.hook.edit', $hook->id) }}" class="d-flex gap-1">
+                    <i class="icon si-external-link-r text-warning"></i>
+                    {{ $hook->status->toPersian() }}
+                </a>
+            @endif
+        </div>
     @endforeach
-    @if(sizeof($hooks) == 0)
+    @if (sizeof($hooks) == 0)
         <span class="text-secondary-30 justify-content-center">
             <span>هیچ قلاب مرتبطی یافت نشد!</span>
         </span>

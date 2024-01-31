@@ -39,6 +39,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'banner_download_link' => $this->banner_download_link,
             'form_short_code'      => $this->form_short_code,
             'button_short_code'    => $this->button_short_code,
+            'inline_short_code'    => $this->inline_short_code,
             'short_links'          => [
                 'landing' => [
                     'id'        => $this->resource->landingShortUrl?->id,
