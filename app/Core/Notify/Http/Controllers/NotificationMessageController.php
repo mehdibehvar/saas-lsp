@@ -36,6 +36,7 @@ class NotificationMessageController extends Controller
     {
         $notificationMessages = (new NotificationMessageFilter())
             ->search($request->get('s'))
+            ->latest()
             ->paginate((int) $request->get('p', config('pagination.default_per_page')))
         ;
 
@@ -132,18 +133,28 @@ class NotificationMessageController extends Controller
     public function updateForm(Request $request)
     {
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
-
-        $event = Event::query()->find($request->get('event'));
+        $event  = Event::query()->find($request->get('event'));
         if (!BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
+        $notificationChannels = (new EnumTransformer($request))
+            ->transformMany(NotificationChannel::cases())
+            ->toArray()
+        ;
         $conditions         = BusinessEventUtil::getConditions($event);
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
         $columns            = $event->payload['columns'] ?? [];
         $html               = WebResponse::viewRender(
             'modules.core.notification.partials._notification-form',
-            compact('event', 'events', 'columns', 'conditions', 'customVariableKeys')
+            compact(
+                'event',
+                'events',
+                'columns',
+                'conditions',
+                'customVariableKeys',
+                'notificationChannels'
+            )
         );
 
         return JsonResponse::success('', [

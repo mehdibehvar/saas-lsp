@@ -47,10 +47,11 @@ class StatusManager
         return DB::transaction(function () use ($notificationUserId) {
             /** @var NotificationUser $notificationUser */
             $notificationUser = $this->notifyUserRepository->update([
-                'status'  => NotificationStatus::SENT,
-                'error'   => null,
-                'send_at' => Carbon::now(),
+                'status'    => NotificationStatus::SENT,
+                'error'     => null,
+                'send_at'   => Carbon::now(),
             ], $notificationUserId);
+            $notificationUser->increment('try_count');
 
             $notification = $notificationUser->notification;
             match ($notification->visibility) {
@@ -97,6 +98,7 @@ class StatusManager
                 'send_at' => null,
                 'read_at' => null,
             ], $notificationUserId);
+            $notificationUser->increment('try_count');
 
             $notification = $notificationUser->notification;
             match ($notification->visibility) {

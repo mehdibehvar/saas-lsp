@@ -20,6 +20,7 @@ namespace App\Core\Notify\Services\InstantNotify;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
+use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
 use App\Core\Notify\Services\Notifications\NotificationCreator;
 
 /**
@@ -29,6 +30,7 @@ class InstantNotify
 {
     public function __construct(
         private readonly ContentDto $notificationData,
+        private readonly TimingDto $timing,
         private readonly array $userIds,
     ) {
     }
@@ -53,7 +55,7 @@ class InstantNotify
             ;
 
             resolve(NotificationCreator::class)
-                ->create($notificationDto)
+                ->create($notificationDto, $this->timing)
             ;
         }
     }

@@ -15,7 +15,8 @@ class NotificationResender
 
     public function resend(NotificationUser $notificationUser)
     {
-        if ($notificationUser->isLastTryTimePast() || $notificationUser->isReachToMaxTryCount()) {
+        // $notificationUser->isLastTryTimePast() ||
+        if ($notificationUser->isReachToMaxTryCount()) {
             return NotificationUserResource::make($notificationUser);
         }
 

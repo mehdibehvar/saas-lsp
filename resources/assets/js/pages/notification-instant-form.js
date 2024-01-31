@@ -1,13 +1,11 @@
 const updateSelectType = (_this) => {
-    _this.parent().parent().find('select').prop('disabled', true);
-    _this.parent().find('select').prop('disabled', false);
+    _this.parent().parent().find('select,.input').prop('disabled', true).val(null).trigger('change');
+    _this.parent().find('select,.input').prop('disabled', false).val(null).trigger('change');
 }
 
 $(function () {
     updateSelectType($('.select-type:checked'))
     $(document).on('change', '.select-type', function () {
-        let _this = $(this);
-
-        updateSelectType(_this);
+        updateSelectType($(this));
     });
 });

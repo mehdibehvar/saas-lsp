@@ -50,32 +50,33 @@ class SendNotificationJob implements ShouldQueue
     /**
      * Execute the job.
      *
-     * @throws \Exception
+     * @throws NotifStatusInvalidForSendException
      */
     public function handle(): void
     {
-        if (!\in_array(
-            $this->notificationUser->status,
-            [NotificationStatus::TRYING_TO_SEND, NotificationStatus::INIT],
-            true
-        )) {
+        if (!$this->isStatusValid()) {
             throw new NotifStatusInvalidForSendException();
         }
 
         $statusManager = app(StatusManager::class);
-
         try {
-            $statusManager->setQueuedStatus($this->notificationUser->id);
             $template = $this->template->setUser($this->notificationUser->user);
-
             NotificationSender::channel($this->notificationUser->notification->type->name)
                 ->send($this->notificationUser, $template)
             ;
-
             $statusManager->setSendStatus($this->notificationUser->id);
         } catch (\Exception $exception) {
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $statusManager->setFailedStatus($this->notificationUser->id, $exception->getMessage());
         }
+    }
+
+    public function isStatusValid(): bool
+    {
+        return \in_array(
+            $this->notificationUser->status,
+            [NotificationStatus::TRYING_TO_SEND, NotificationStatus::QUEUED, NotificationStatus::INIT],
+            true
+        );
     }
 }

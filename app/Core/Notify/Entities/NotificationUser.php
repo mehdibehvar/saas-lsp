@@ -40,10 +40,18 @@ use Illuminate\Support\Facades\Auth;
  * @property int                      $try_count
  * @property NotificationStatus       $status
  * @property string                   $error
+ * @property null|Carbon              $sent_at
  * @property null|Carbon              $send_at
  * @property null|Carbon              $read_at
  * @property Carbon                   $created_at
  * @property Carbon                   $updated_at
+ *
+ * Accessors
+ * @property-read string $notification_title
+ * @property-read string $notification_subject
+ * @property-read string $notification_message
+ * @property-read string $notification_type
+ * @property-read string $notification_visibility
  */
 class NotificationUser extends BaseModel
 {
@@ -63,6 +71,7 @@ class NotificationUser extends BaseModel
     ];
 
     protected $casts = [
+        'sent_at' => 'datetime',
         'send_at' => 'datetime',
         'read_at' => 'datetime',
         'status'  => NotificationStatus::class,
@@ -140,7 +149,7 @@ class NotificationUser extends BaseModel
 
     public function isLastTryTimePast(): bool
     {
-        return $this->notification->isLastTryTimeValid();
+        return $this->notification->isLastTryTimePast();
     }
 
     protected static function newFactory(): NotificationUserFactory
