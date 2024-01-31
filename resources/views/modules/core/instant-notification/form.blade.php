@@ -28,12 +28,17 @@
                             <i class="icon si-user-cross-r"></i>
                             <span class="title">به جز</span>
                         </div>
+                        <div class="item timing cursor-pointer">
+                            <i class="icon si-time-r"></i>
+                            <span class="title">زمان بندی و روش ارسال</span>
+                        </div>
                     </div>
                 </div>
                 {{--Steps--}}
                 @relativeInclude('partials.message-form')
                 @relativeInclude('partials.send-to-form')
                 @relativeInclude('partials.except-form')
+                @relativeInclude('partials.timing-form')
             </section>
 
             @if($notifications->count() > 0)
@@ -50,5 +55,6 @@
 @endsection
 
 @push('scripts')
+    @include('Script::date-picker')
     <script src="{{ Vite::asset('resources/assets/js/pages/notification-instant-form.js') }}" type="module"></script>
 @endpush

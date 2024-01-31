@@ -24,13 +24,17 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Services\InstantNotify\DTOs\BundleDto;
 use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
 use App\Core\Notify\Services\InstantNotify\DTOs\ExceptDto;
 use App\Core\Notify\Services\InstantNotify\DTOs\SendToDto;
+use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
 use App\Core\Notify\Services\InstantNotify\InstantNotify;
+use App\Core\Notify\Services\InstantNotify\TimingType;
 use App\Core\Notify\Services\InstantNotify\UserFinder;
 use App\Core\Notify\Validators\NotificationInstantValidator;
 use App\Transformers\EnumTransformer;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -84,11 +88,22 @@ class NotificationInstantController extends Controller
             $validator->get('except_user_ids'),
         );
 
+        $timingType = TimingType::from($validator->get('timing_type'));
+        $timing = new TimingDto(
+            $timingType,
+            new BundleDto($validator->get('bundle_size'), $validator->get('bundle_delay'))
+        );
+        if ($timingType->isSpecialDate()) {
+            $timing->setSendAt(
+                Carbon::parse($validator->get('send_at_date').$validator->get('send_at_hour'))
+            );
+        }
+
         $userIds = (new UserFinder($sendTo, $except))->getUserIds();
         if (null !== $validator->get('with_duplicate_users')) {
             $userIds = array_unique($userIds);
         }
-        (new InstantNotify($content, $userIds))->send();
+        (new InstantNotify($content, $timing, $userIds))->send();
 
         return JsonResponse::success('نوتیفیکیشن ها با موفقیت ارسال شدند.');
     }

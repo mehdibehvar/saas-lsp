@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Providers;
 
+use App\Core\Notify\Services\Notifications\Commands\NotificationScanner;
+use App\Core\Notify\Services\Notifications\Commands\RetryFailedNotification;
 use Illuminate\Support\ServiceProvider;
 
 class NotifyServiceProvider extends ServiceProvider
@@ -31,6 +33,10 @@ class NotifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerTranslations();
+        $this->commands([
+            NotificationScanner::class,
+            RetryFailedNotification::class,
+        ]);
     }
 
     /**

@@ -23,6 +23,7 @@ use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Jobs\PrepareNotificationJob;
 use App\Core\Notify\Repositories\NotificationRepository;
 use App\Core\Notify\Repositories\NotificationTemplateRepository;
+use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -34,9 +35,9 @@ class NotificationCreator
     ) {
     }
 
-    public function create(NotificationDto $notificationDto): Notification
+    public function create(NotificationDto $notificationDto, ?TimingDto $timing = null): Notification
     {
-        return DB::transaction(function () use ($notificationDto) {
+        return DB::transaction(function () use ($notificationDto, $timing) {
             $notificationTemplate = $this->notifyTemplateRepo->createTemplate($notificationDto->getTemplate());
 
             /** @var Notification $notification */
@@ -56,7 +57,7 @@ class NotificationCreator
                 'type'          => $notificationDto->getType()->value,
             ]);
 
-            PrepareNotificationJob::dispatch($notification, $notificationDto);
+            PrepareNotificationJob::dispatch($notification, $notificationDto, $timing);
 
             return $notification->fresh();
         });

@@ -79,7 +79,7 @@ class Notification extends BaseModel
         return $this->belongsTo(NotificationTemplate::class, 'notification_template_id');
     }
 
-    public function isLastTryTimeValid(): bool
+    public function isLastTryTimePast(): bool
     {
         return $this->last_try_time->isPast();
     }

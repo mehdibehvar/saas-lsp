@@ -21,7 +21,8 @@
             'id' => 'except_user_ids',
         ])
     </div>
-    <div class="col-12">
-        <button type="submit" class="btn-primary d-flex me-auto px-5">ارسال</button>
+    <div class="col-12 d-flex">
+        <button type="button" data-target_tab=".timing"
+                class="btn-outline-primary d-flex me-auto px-4">مرحله بعد</button>
     </div>
 </div>

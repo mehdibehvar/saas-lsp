@@ -19,6 +19,7 @@ namespace App\Core\Notify\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Services\InstantNotify\TimingType;
 
 class NotificationInstantValidator extends EntityValidator
 {
@@ -50,6 +51,17 @@ class NotificationInstantValidator extends EntityValidator
             'except_batches.*'  => 'string',
             'except_user_ids'   => 'nullable|array',
             'except_user_ids.*' => 'exists:users,id',
+
+            // Timing
+            'timing_type' => [
+                'required',
+                'string',
+                'in:' . implode(',', array_column(TimingType::cases(), 'value'))
+            ],
+            'send_at_date' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|date',
+            'send_at_hour' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|string',
+            'bundle_size'  => 'required|numeric',
+            'bundle_delay' => 'required|numeric',
 
             'with_duplicate_users' => 'nullable|in:on',
         ];
