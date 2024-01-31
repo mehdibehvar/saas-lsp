@@ -20,11 +20,14 @@ namespace App\Core\Notify\Validators;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\InstantNotify\TimingType;
+use Illuminate\Validation\Rule;
 
 class NotificationInstantValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $channels = $this->get('channels');
+
         return [
             // Message content
             'title'      => 'required|string|max:2048',
@@ -33,10 +36,31 @@ class NotificationInstantValidator extends EntityValidator
                 'string',
                 'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
             ],
-            'content_sms'      => 'nullable|string',
-            'content_mail'     => 'nullable|string',
-            'content_app'      => 'nullable|string',
-            'content_telegram' => 'nullable|string',
+            'content_sms' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::SMS->value, $channels)),
+                'nullable',
+                'string'
+            ],
+            'payload.mail_title' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'string'
+            ],
+            'payload.mail_theme' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'string'
+            ],
+            'content_mail' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'string'
+            ],
+            'content_app' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::APP->value, $channels)),
+                'string'
+            ],
+            'content_telegram' => [
+                Rule::requiredIf(fn () => in_array(NotificationChannel::TELEGRAM->value, $channels)),
+                'string'
+            ],
 
             // Send to
             'send_to_type'       => 'required|in:batches,users',
@@ -99,5 +123,16 @@ class NotificationInstantValidator extends EntityValidator
         }
 
         return false;
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'timing_type' => 'نوع زمان بندی',
+            'send_at_date' => 'تاریخ ارسال',
+            'send_at_hour' => 'ساعت ارسال',
+            'bundle_size' => 'اندازه بسته',
+            'bundle_delay' => 'تاخیر',
+        ];
     }
 }

@@ -193,5 +193,13 @@ return [
         'success_probability'   => 'احتمال موفقیت پیگیری',
         'order'                 => 'ترتیب',
         'user'                  => 'کاربر',
+        // Notifications
+        'channels'              => 'چنل',
+        'payload.mail_title'    => 'عنوان ایمیل',
+        'payload.mail_theme'    => 'قالب ایمیل',
+        'content_sms'           => 'محتوای اس ام اس',
+        'content_mail'          => 'محتوای ایمیل',
+        'content_app'           => 'محتوای پیام درون برنامه‌ای',
+        'content_telegram'      => 'محتوای پیام تلگرام',
     ],
 ];

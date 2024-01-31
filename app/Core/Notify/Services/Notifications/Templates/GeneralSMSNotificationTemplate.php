@@ -32,7 +32,7 @@ class GeneralSMSNotificationTemplate extends BaseNotificationTemplate implements
     public function getVars(): array
     {
         return [
-            'message' => $this->messages,
+            'message' => $this->messages[config('app.locale')],
         ];
     }
 

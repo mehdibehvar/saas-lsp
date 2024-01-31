@@ -116,7 +116,7 @@ abstract class BaseNotificationTemplate
         $this->validate();
         $templateMessage = $this->getTemplate();
         foreach ($this->getVars() as $key => $value) {
-            $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
+            $templateMessage = str_replace("{{{$key}}}", (string)$value, $templateMessage);
         }
 
         return $this->compileMessage($templateMessage);
