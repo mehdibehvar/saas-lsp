@@ -167,6 +167,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
     {
         $data['title'] = $title;
         $data['video_url'] = $url;
+        $data['convert_mode'] = 'auto';
         if (!is_null($payload)) {
             $data = array_merge($data, $payload);
         }
