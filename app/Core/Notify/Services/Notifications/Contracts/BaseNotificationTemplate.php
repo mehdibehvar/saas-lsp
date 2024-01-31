@@ -48,6 +48,19 @@ abstract class BaseNotificationTemplate
 
     abstract public function getTemplate(): string;
 
+    public function getLanguageMessage(): ?string
+    {
+        if (empty($this->messages)) {
+            return null;
+        }
+        $message = $this->messages[config('app.locale')];
+        if (null !== $this->user && \array_key_exists($this->user->selected_language_key, $this->messages)) {
+            $message = $this->messages[$this->user->selected_language_key];
+        }
+
+        return $message;
+    }
+
     public function setUser(User $user): self
     {
         $this->user = $user;
@@ -81,19 +94,14 @@ abstract class BaseNotificationTemplate
     public function parse(): string
     {
         $this->validate();
-
-        if (!empty($this->messages)) {
-            $message = $this->messages[config('app.locale')];
-            if (null !== $this->user && \array_key_exists($this->user->selected_language_key, $this->messages)) {
-                $message = $this->messages[$this->user->selected_language_key];
-            }
+        $vars    = $this->getVars();
+        $message = $this->getLanguageMessage();
+        if (null !== $message) {
+            $vars['message'] = $message;
         }
 
         $templateMessage = $this->getTemplate();
-        foreach ($this->getVars() as $key => $value) {
-            if ('message' === $key && isset($message)) {
-                $templateMessage = str_replace('{{message}}', $message, $templateMessage);
-            }
+        foreach ($vars as $key => $value) {
             $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
         }
 

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Contracts;
 
+use App\Core\Notify\DTOs\EmailTheme;
 use Illuminate\Mail\Attachment;
 
 abstract class EmailTemplateAbstract extends BaseNotificationTemplate
@@ -24,6 +25,14 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     protected string $mailSubject;
 
     protected array $attachments;
+
+    public function __construct(
+        protected ?EmailTheme $theme = null
+    ) {
+        if (null === $this->theme) {
+            $this->theme = EmailTheme::Simple;
+        }
+    }
 
     public function getAttachments(): array
     {
@@ -52,5 +61,10 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     public function getMailSubject(): string
     {
         return $this->mailSubject;
+    }
+
+    public function getTheme(): EmailTheme
+    {
+        return $this->theme;
     }
 }

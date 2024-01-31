@@ -25,7 +25,6 @@ use App\Core\Notify\Services\InstantNotify\Batches\ShopProductBatch;
 use App\Core\Notify\Services\InstantNotify\Batches\UserOfTheLastSevenDays;
 use App\Core\Notify\Services\InstantNotify\Batches\UserOfTheLastThirtyDays;
 use App\Core\Notify\Services\InstantNotify\Contracts\Batch;
-use http\Exception\InvalidArgumentException;
 
 class BatchHandler
 {
@@ -49,7 +48,7 @@ class BatchHandler
         $userIds = [];
         foreach ($this->normalizeBatches() as $table => $ids) {
             if (!\array_key_exists($table, $this->map)) {
-                throw new InvalidArgumentException("Param {$table} is not valid!");
+                throw new \InvalidArgumentException("Param {$table} is not valid!");
             }
 
             /** @var Batch $batch */
