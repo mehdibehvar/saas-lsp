@@ -40,22 +40,36 @@ class UpdateShortLink extends Command
 {
     use AddShortLinkToEntity;
 
-    protected $signature = 'shortlink:update {entity}';
+    protected $signature = 'shortlink:update {entity_type}';
 
     protected $description = 'Update short links of a model';
+
+    private string $hookMorphClass;
+
+    private string $postMorphClass;
+
+    private string $productMorphClass;
+
+    private string $courseMorphClass;
+
+    private string $topicMorphClass;
 
     public function __construct(
         private readonly LinkShortener $shortener
     ) {
+        $this->hookMorphClass    = (new Hook())->getMorphClass();
+        $this->postMorphClass    = (new Post())->getMorphClass();
+        $this->productMorphClass = (new Product())->getMorphClass();
+        $this->courseMorphClass  = (new Course())->getMorphClass();
+        $this->topicMorphClass   = (new Topic())->getMorphClass();
         parent::__construct();
     }
 
     public function handle(): void
     {
-        $entity               = $this->argument('entity');
-        $entityMorphClassName = $this->getEntityMorphClassName($entity);
-        if (null === $entityMorphClassName) {
-            $this->error('entity namespace is invalid, please enter like: App\\\Modules\\\CMS\\\Entities\\\Hook');
+        $entityType = $this->argument('entity_type');
+        if (!$this->isValidEntityType($entityType)) {
+            $this->error('entity type is invalid, please enter like: cms_hooks');
 
             return;
         }
@@ -66,16 +80,16 @@ class UpdateShortLink extends Command
 
         $output          = new ConsoleOutput();
         $progressBar     = new ProgressBar($output);
-        $shortLinksCount = ShortLink::query()->where('entity_type', $entityMorphClassName)->count();
+        $shortLinksCount = ShortLink::query()->where('entity_type', $entityType)->count();
         $progressBar->start($shortLinksCount);
 
         ShortLink::query()
             ->with(['entity'])
-            ->where('entity_type', $entityMorphClassName)
+            ->where('entity_type', $entityType)
             ->orderBy('id')
-            ->chunk(10, function ($shortLinks) use ($progressBar, $entity): void {
+            ->chunk(10, function ($shortLinks) use ($progressBar, $entityType): void {
                 foreach ($shortLinks as $shortLink) {
-                    $this->forceUpdate($shortLink, $entity);
+                    $this->forceUpdate($shortLink, $entityType);
                     $progressBar->advance();
                 }
             })
@@ -111,33 +125,39 @@ class UpdateShortLink extends Command
         return null;
     }
 
-    private function getEntityMorphClassName(string $entity): ?string
+    private function isValidEntityType(string $entityType): bool
     {
-        return [
-            Hook::class => (new Hook())->getMorphClass(),
-        ][$entity] ?? null;
+        $entityTypesList = [
+            $this->hookMorphClass,
+            $this->postMorphClass,
+            $this->productMorphClass,
+            $this->courseMorphClass,
+            $this->topicMorphClass,
+        ];
+
+        return \in_array($entityType, $entityTypesList, true);
     }
 
     private function getUrl(string $entityName, Model $entity): string
     {
         return match ($entityName) {
-            Post::class => UrlParser::parse(
+            $this->postMorphClass => UrlParser::parse(
                 $entity,
                 setting('post_url_variabled')
             ),
-            Hook::class => UrlParser::parse(
+            $this->hookMorphClass => UrlParser::parse(
                 $entity,
                 setting('hook_url_variabled')
             ),
-            Product::class => UrlParser::parse(
+            $this->productMorphClass => UrlParser::parse(
                 $entity,
                 setting('lms_product_url_variabled')
             ),
-            Course::class => UrlParser::parse(
+            $this->courseMorphClass => UrlParser::parse(
                 $entity,
                 setting('hlms_course_url_variabled')
             ),
-            Topic::class => UrlParser::parse(
+            $this->topicMorphClass => UrlParser::parse(
                 $entity,
                 setting('support_topic_url_variabled')
             ),
