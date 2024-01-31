@@ -41,6 +41,14 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
 
+if(!function_exists('build_full_url')){
+    function build_full_url(string $baseUrl, string $path = null): string {
+        $baseUrl = rtrim($baseUrl, '/') . '/';
+        $path = ltrim($path, '/');
+        return $baseUrl . $path;
+    }
+}
+
 if (!function_exists('menu')) {
     function menu(): MenuService
     {
@@ -310,7 +318,7 @@ if (!function_exists('setting')) {
 if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
-        return Storage::url($uri);
+        return build_full_url(setting('_env_statics_base_url'), $uri);
     }
 }
 
