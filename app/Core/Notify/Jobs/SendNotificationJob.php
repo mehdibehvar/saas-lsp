@@ -59,6 +59,7 @@ class SendNotificationJob implements ShouldQueue
         }
 
         $statusManager = app(StatusManager::class);
+
         try {
             $template = $this->template->setUser($this->notificationUser->user);
             NotificationSender::channel($this->notificationUser->notification->type->name)

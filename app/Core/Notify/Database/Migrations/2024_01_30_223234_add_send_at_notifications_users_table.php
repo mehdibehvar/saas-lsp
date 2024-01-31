@@ -25,7 +25,8 @@ return new class() extends Migration {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
             $table->dateTime('send_at')
                 ->nullable()
-                ->after('sent_at');
+                ->after('sent_at')
+            ;
         });
     }
 
