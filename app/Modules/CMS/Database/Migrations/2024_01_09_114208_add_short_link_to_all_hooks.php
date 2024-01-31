@@ -42,10 +42,10 @@ return new class() extends Migration {
                     $hook->update([
                         'fields' => [
                             'inputs' => [
-                                'fullname' => [
-                                    'label'  => $hookInputs['fullname']['label'],
+                                'full_name' => [
+                                    'label'  => $hookInputs['full_name']['label'],
                                     'type'   => 'text',
-                                    'name'   => 'fullname',
+                                    'name'   => 'full_name',
                                     'active' => true,
                                     'class'  =>  '',
                                 ],
