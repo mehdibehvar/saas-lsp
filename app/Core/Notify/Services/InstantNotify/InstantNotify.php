@@ -49,7 +49,7 @@ class InstantNotify
             ]);
             $notificationDto = (new NotificationDto($templateNotification))
                 ->setTitle($this->notificationData->title)
-                ->setSubject($this->notificationData->mailTitle)
+                ->setSubject($this->notificationData->mailTitle ?? '')
                 ->setType($notificationChannel->getNotificationType()->name)
                 ->setUsers($this->userIds)
             ;
