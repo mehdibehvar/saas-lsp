@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Cart\Utilities;
 
@@ -11,24 +24,33 @@ class CartPriceUtility
 {
     public static function calculateTotalPrice(Cart $cart)
     {
-        return $cart->items->sum(function ($item) {
-            return $item->quantity * $item->price;
-        });
+        // We need to reload items relation.
+        return $cart
+            ->items()
+            ->get()
+            ->sum(static function ($item) {
+                return $item->quantity * $item->price;
+            })
+        ;
     }
 
     public static function calculateFinalPrice(Cart $cart): float|int
     {
-
         /**
          * We need to reload coupon relation.
+         * And reload items.
          *
          * @var Coupon $coupon
          */
         $coupon = $cart->coupon()->first();
         if (null === $coupon) {
-            return $cart->items->sum(function ($item) {
-                return $item->quantity * $item->final_price;
-            });
+            return $cart
+                ->items()
+                ->get()
+                ->sum(static function ($item) {
+                    return $item->quantity * $item->final_price;
+                })
+            ;
         }
 
         return CouponUtility::applyOnPrice(
