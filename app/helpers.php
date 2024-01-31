@@ -42,8 +42,12 @@ use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
 
 if(!function_exists('build_full_url')){
-    function build_full_url(string $baseUrl, string $path = null): string {
+    function build_full_url(string $baseUrl, ?string $path = null): string {
         $baseUrl = rtrim($baseUrl, '/') . '/';
+        if(is_null($path)) {
+            return $baseUrl;
+        }
+
         $path = ltrim($path, '/');
         return $baseUrl . $path;
     }
