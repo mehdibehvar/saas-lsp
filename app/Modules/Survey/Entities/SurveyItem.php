@@ -82,8 +82,7 @@ class SurveyItem extends BaseModel
                         $query->orWhere('id', '=', $searchKey);
                     })
                     ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('content', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('description', 'LIKE', "%{$searchKey}%")
                 ;
             })
         ;
