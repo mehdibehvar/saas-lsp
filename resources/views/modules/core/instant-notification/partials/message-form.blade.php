@@ -6,7 +6,7 @@
     <div class="col-12 mt-4">
         <div class="input-group">
             <label>عنوان</label>
-            <input type="text" name="title" value="">
+            <input type="text" name="title" value="" required>
         </div>
     </div>
     @include('Component::_notification-global-section-form')
