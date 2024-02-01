@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -123,7 +124,7 @@ class Coupon extends BaseModel
 
     public function isApplicableUser(User $user): bool
     {
-        return !$this->applicable_users || \in_array($user->id, $this->applicable_users, true);
+        return !$this->applicable_users || \in_array($user->id, $this->applicable_users);
     }
 
     public function hasUserUsedMoreThanLimitPerUser(User $user): bool

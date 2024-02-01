@@ -14,20 +14,20 @@ class UpdateCart
     {
         /** @var Cart $cart */
         $cart = $event->cart;
-        $itemCount = $cart->items->count();
-        if ($itemCount <= 0) {
+        $items = $cart->items()->get();
+        if (count($items) <= 0) {
             $cart->delete();
 
             return;
         }
 
         /** @var CartItem $item */
-        foreach ($cart->items as $item) {
+        foreach ($items as $item) {
             $item->final_price = $item->calculateFinalPrice();
             $item->save();
         }
 
-        $cart->items_count = $itemCount;
+        $cart->items_count = count($items);
         $cart->total_price = CartPriceUtility::calculateTotalPrice($cart);
         $cart->final_price = CartPriceUtility::calculateFinalPrice($cart);
         $cart->save();
