@@ -16,6 +16,7 @@ const app = createApp({
         'v-career-path-form': defineAsyncComponent(() => import('@/modules/lms/js/career-path/form.vue')),
         'v-candidate-form': defineAsyncComponent(() => import('@/modules/survey/js/candidate/form.vue')),
         'v-shop-product-form': defineAsyncComponent(() => import('@/modules/shop/js/product/form.vue')),
+        'v-shop-product-new-form': defineAsyncComponent(() => import('@/modules/shop/js/product/new-form.vue')),
         'v-product-editor': defineAsyncComponent(() => import('@/modules/lms/js/product/editor.vue')),
         'v-survey-editor': defineAsyncComponent(() => import('@/modules/survey/js/survey-editor/index.vue')),
         'v-survey-form': defineAsyncComponent(() => import('@/pages/survey/js/form.vue')),

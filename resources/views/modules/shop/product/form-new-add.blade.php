@@ -1,0 +1,19 @@
+@extends('layouts.base')
+@section('title', 'افزودن محصول')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('shop.product.list') => 'محصولات', 'افزودن محصول'])
+    @endcomponent
+@endsection
+@section('content')
+    <div class="dash-content" id="app">
+        <v-shop-product-new-form action-form="create">
+
+        </v-shop-product-new-form>
+    </div>
+@endsection
+@section('footer')
+    @include('Script::init-ckeditor')
+    @include('Script::date-picker')
+    @include('Script::vue-template')
+@endsection
