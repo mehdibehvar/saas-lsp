@@ -24,7 +24,7 @@ export default defineConfig({
                   ///for clients
                   ...forClientsInputs,
             ],
-            refresh: true,
+            refresh: false,
         }),
         CompressionPlugin({
             ext: '.gz', // Set the extension for compressed files
