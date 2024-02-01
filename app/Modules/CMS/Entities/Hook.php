@@ -142,7 +142,7 @@ class Hook extends BaseModel
                     })
                     ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
                     ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
                     ->orWhere('description', 'LIKE', "%{$searchKey}%")
                 ;
             })
