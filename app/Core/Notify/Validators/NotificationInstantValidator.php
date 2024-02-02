@@ -43,22 +43,27 @@ class NotificationInstantValidator extends EntityValidator
             ],
             'payload.mail_title' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'nullable',
                 'string'
             ],
             'payload.mail_theme' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'nullable',
                 'string'
             ],
             'content_mail' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                'nullable',
                 'string'
             ],
             'content_app' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::APP->value, $channels)),
+                'nullable',
                 'string'
             ],
             'content_telegram' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::TELEGRAM->value, $channels)),
+                'nullable',
                 'string'
             ],
 
