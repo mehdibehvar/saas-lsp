@@ -11,7 +11,6 @@
         <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content w-100"
               data-jsc="ajax-form" action="{{ route('core.notification-instant.send') }}">
             @csrf
-            <input type="hidden" name="backurl" value="{{ route('core.notificationMessage.list') }}">
 
             <section data-jsc="tabs">
                 <div class="header p-0 card-info sticky-header">
