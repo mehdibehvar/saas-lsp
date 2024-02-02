@@ -94,7 +94,7 @@ class PrepareNotificationJob implements ShouldQueue
         $notifiers = collect();
         if (null === $this->timing) {
             foreach ($userIds as $userId) {
-                $this->addNotifier($notifiers, $userId);
+                $this->addNotifier($notifiers, (int)$userId);
             }
 
             return $notifiers;
@@ -105,7 +105,7 @@ class PrepareNotificationJob implements ShouldQueue
         $bundleUserIds = array_chunk($userIds, $bundle->getSize());
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {
-                $this->addNotifier($notifiers, $userId, $sendAt);
+                $this->addNotifier($notifiers, (int)$userId, $sendAt);
             }
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());
