@@ -5,6 +5,7 @@
         @csrf
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <input type="hidden" name="full_name" value="{{ $user->full_name }}">
+        <input type="hidden" name="status" value="{{ $user->employee?->status->value }}">
         <p>صرفا برای کارمندان سازمان نقشی غیر از نقش کاربر عادی را تعریف میکنید</p>
         <div class="col-12">
             <div class="input-group">
