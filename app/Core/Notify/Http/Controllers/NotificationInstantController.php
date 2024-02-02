@@ -101,12 +101,21 @@ class NotificationInstantController extends Controller
         }
 
         $userIds = (new UserFinder($sendTo, $except))->getUserIds();
+        if(0 === count($userIds)) {
+            return JsonResponse::unprocessableEntity(
+                'متاسفانه کاربری برای دریافت اطلاعیه یافت نشد!',
+                ['backUrl' => route('core.notification-instant.add')]
+            );
+        }
         if (null !== $validator->get('with_duplicate_users')) {
             $userIds = array_unique($userIds);
         }
         (new InstantNotify($content, $timing, $userIds))->send();
 
-        return JsonResponse::success('نوتیفیکیشن ها با موفقیت ارسال شدند.');
+        return JsonResponse::success(
+            'نوتیفیکیشن ها با موفقیت ارسال شدند.',
+            ['backUrl' => route('core.notification-instant.add')]
+        );
     }
 
     public function getForSelect(Request $request)
