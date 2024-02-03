@@ -71,4 +71,3 @@ Route::get('/lsp-public-routes', function() {
     return view('status.public_routes');
 })->middleware('auth:api')->name('status');
 
-Route::view('/new-add-product', 'modules.shop.product.form-new-add')->name('new-add-produc');

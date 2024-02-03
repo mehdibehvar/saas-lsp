@@ -1,8 +1,8 @@
 <template>
     <section>
         <ConfirmDialog/>
-        <!-- <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#1a77f3'"/> -->
+        <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
+                   :color="'#1a77f3'"/>
         <div class="header px-1 card-info sticky-header d-flex justify-content-between">
             <div class="item active">
                 <i class="icon si-box"></i>
