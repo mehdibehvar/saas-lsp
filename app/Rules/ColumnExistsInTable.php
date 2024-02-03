@@ -25,8 +25,12 @@ class ColumnExistsInTable implements Rule
     /**
      * Create a new rule instance.
      */
+    private array $blackList = [
+        'password',
+    ];
+
     public function __construct(
-        private string $tableName
+        private readonly string $tableName
     ) {}
 
     /**
@@ -49,6 +53,10 @@ class ColumnExistsInTable implements Rule
         $fields       = \is_string($value) ? explode(',', $value) : $value;
         $tableColumns = Schema::getColumnListing($this->tableName);
 
+        if(empty(array_diff($this->blackList, $fields))){
+            return false;
+        }
+
         return empty(array_diff($fields, $tableColumns));
     }
 
@@ -59,6 +67,6 @@ class ColumnExistsInTable implements Rule
      */
     public function message()
     {
-        return sprintf('ستون های وارد شده برای جدول %s اشتباه است', $this->tableName);
+        return sprintf('ستون های وارد شده برای جدول %s معتبر نیست', $this->tableName);
     }
 }
