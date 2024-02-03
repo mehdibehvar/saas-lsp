@@ -72,7 +72,7 @@ class ProductDTO
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
         $updateProduct->communityId = $data['community_id'] ?? null;
 
-        foreach ($data['faculty_id'] as $key => $facultyId) {
+        foreach ($data['faculty_id'] ?? [] as $key => $facultyId) {
             if (!$facultyId) {
                 continue;
             }
