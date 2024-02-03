@@ -74,7 +74,9 @@ class MentorBoxesWidget extends BaseWidget
     private function getProductIds(): array
     {
         return Product::query()
-            ->whereJsonContains('mentors', $this->user->id)
+            ->whereHas('mentorFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+            )
             ->get(['id'])
             ->pluck('id')
             ->toArray();

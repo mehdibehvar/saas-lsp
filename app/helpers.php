@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,11 +23,11 @@ use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\ByteConverter;
 use App\Core\General\Utilities\CookieDomainProvider;
+use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
 use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Exceptions\LSPInvalidData;
@@ -177,7 +177,7 @@ if (!function_exists('has_access')) {
 if (!function_exists('is_valid_email')) {
     function is_valid_email(string $email = null): bool
     {
-        return !empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL);
+        return CustomValidator::isEmailValid($email);
     }
 }
 

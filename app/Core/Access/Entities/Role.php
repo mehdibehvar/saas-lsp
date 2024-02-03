@@ -1,25 +1,43 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Access\Entities;
 
-use App\Core\Access\Enums\RoleLevel;
-use App\Models\BaseModel;
 use App\Core\Access\Database\Factories\RoleFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
+use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read string name
- * @property-read string name_fa
- * @property-read string name_en
- * @property-read array permissions
- * @property-read Carbon created_at
- * @property-read Carbon updated_at
- * */
+ * @property string name
+ * @property string name_fa
+ * @property string name_en
+ * @property array permissions
+ * @property Carbon created_at
+ * @property Carbon updated_at
+ *
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Role extends BaseModel
 {
-    //SoftDeletes
+    // SoftDeletes
     use HasFactory;
 
     public $table = 'user_roles';
@@ -28,13 +46,8 @@ class Role extends BaseModel
 
     protected $casts = [
         'permissions' => 'array',
-        'level' => RoleLevel::class,
+        'level'       => RoleLevel::class,
     ];
-
-    protected static function newFactory()
-    {
-        return RoleFactory::new();
-    }
 
     /**
      * @throws PermissionApplicationException
@@ -57,5 +70,29 @@ class Role extends BaseModel
     public function getPermissionsAttribute(): array
     {
         return json_decode($this->attributes['permissions'] ?? '', true) ?? [];
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('name_en', 'like', "%{$searchKey}%")
+                    ->orWhere('name_fa', 'like', "%{$searchKey}%")
+                ;
+            })
+        ;
+    }
+
+    protected static function newFactory()
+    {
+        return RoleFactory::new();
     }
 }

@@ -135,6 +135,18 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
         ;
 
+        $schedule->call(static fn () => Artisan::call('notification:scan'))
+            ->hourly()
+            ->name('Scan notifications')
+            ->withoutOverlapping()
+        ;
+
+        $schedule->call(static fn () => Artisan::call('notification:retry-failed'))
+            ->hourly()
+            ->name('Retry failed notifications')
+            ->withoutOverlapping()
+        ;
+
         $this->runDefaultQueue($schedule);
         $this->runPrepareNotificationQueue($schedule);
         $this->runSendNotificationQueue($schedule);

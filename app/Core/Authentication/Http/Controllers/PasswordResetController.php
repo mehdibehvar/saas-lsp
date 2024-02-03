@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\AuthService\AuthManager;
@@ -28,6 +43,7 @@ class PasswordResetController
         }
 
         $data = $validator->only(['input', 'otp']);
+
         try {
             $response = AuthManager::otpProvider()->login($data);
             $response->user()->allowToPasswordReset()->save();
@@ -35,7 +51,9 @@ class PasswordResetController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('تایید شد.', ['token' => $response->userToken()]);
+        return JsonResponse::success('تایید شد.', [
+            'token' => $response->userToken(),
+        ]);
     }
 
     public function resetForm()
@@ -65,7 +83,7 @@ class PasswordResetController
         try {
             $user->password = Hash::make($validator->get('password'));
             $user->disallowToPasswordReset()->save();
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 

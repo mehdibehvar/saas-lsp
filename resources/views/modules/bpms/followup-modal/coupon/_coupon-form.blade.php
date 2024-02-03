@@ -44,7 +44,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[]" multiple class="select2-products"
+                <select name="applicable_entities[]" multiple class="select2-standard"
                         data-ajax_url="{{ route('getAvailableForPurchase') }}">
                     @if($task->entity)
                         <option selected

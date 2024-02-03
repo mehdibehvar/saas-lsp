@@ -24,33 +24,34 @@ use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Requests\Admin\StoreNotificationRequest;
 use App\Core\Notify\Http\Resources\API\V1\NotificationResource;
 use App\Core\Notify\Repositories\NotificationRepository;
-use App\Core\Notify\Services\NotificationService\NotificationService;
-use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
-use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
-use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
+use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\Services\Notifications\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralTelegramNotificationTemplate;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class AdminNotificationController
 {
     public function __construct(
-        private readonly NotificationRepository $notifRepository,
-        private readonly NotificationService $notifService
-    ) {}
+        private readonly NotificationRepository $notifyRepository,
+        private readonly NotificationCreator    $notifyService
+    ) {
+    }
 
     /**
      * Display a listing of the resource.
      */
     public function index(): AnonymousResourceCollection
     {
-        $notifications = $this->notifRepository->withCount('notifiers')->pagination();
+        $notifications = $this->notifyRepository->withCount('notifiers')->pagination();
 
         return NotificationResource::collection($notifications);
     }
 
     public function show(int|string $notificationId)
     {
-        $notification = $this->notifRepository->withCount('notifiers')->find($notificationId);
+        $notification = $this->notifyRepository->withCount('notifiers')->find($notificationId);
 
         return NotificationResource::make($notification);
     }
@@ -72,7 +73,7 @@ class AdminNotificationController
             ->setUsers($request->users)
         ;
 
-        $notification = $this->notifService->createNotification($notificationDto);
+        $notification = $this->notifyService->create($notificationDto);
 
         return NotificationResource::make($notification);
     }
@@ -80,13 +81,13 @@ class AdminNotificationController
     public function destroy(int|string $notificationId)
     {
         /** @var Notification $notification */
-        $notification = $this->notifRepository->find($notificationId);
+        $notification = $this->notifyRepository->find($notificationId);
 
         if ($notification->success_count) {
             return JsonResponse::forbidden('امکان حذف نوتیفیکیشن به علت وجود پیام ارسال شده نمی باشد.');
         }
 
-        if ($this->notifRepository->delete($notification->id)) {
+        if ($this->notifyRepository->delete($notification->id)) {
             return JsonResponse::success('عملیات با موفقیت انجام شد.');
         }
 

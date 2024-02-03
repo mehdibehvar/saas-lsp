@@ -1,10 +1,24 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\CMS\Entities\Hook;
-use Illuminate\Database\Eloquent\Builder;
 
 class HookFilter extends EntityFilter
 {
@@ -15,12 +29,7 @@ class HookFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->orWhere('title_en', 'LIKE', "%$searchKey%")
-                ->orWhere('title_fa', 'LIKE', "%$searchKey%")
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('description', 'LIKE', "%$searchKey%");
-        });
+        $this->query->search($searchKey);
 
         return $this;
     }

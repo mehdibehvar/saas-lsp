@@ -50,8 +50,7 @@
                             <div class="action-content card md p-4 gap-1">
                                 <div class="p-0 gap-1">
                                     <select data-ajax_url="{{ route('getAvailableForPurchase') }}" data-class="sm"
-                                            class="related_to select2-products" data-placeholder="انتخاب محصول">
-                                        <option value=""></option>
+                                            class="related_to select2-standard" data-placeholder="انتخاب محصول">
                                         @if (!empty($relatedEntity))
                                             <option value="{{ $relatedEntity->id }}" selected
                                             >{{ $relatedEntity->title ?? ($relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null)) }}</option>

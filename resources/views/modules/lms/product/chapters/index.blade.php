@@ -7,8 +7,8 @@
                      style="--banner: url('{{ $product->banner_url }}')">
                 <div class="text primary">
                     <span class="title">{{ $product->title }}</span>
-                    @if(!is_null($product->mainTeacher()?->full_name))
-                        <small class="subtitle">{{ $product->mainTeacher()?->full_name }}</small>
+                    @if(!is_null($product->main_teacher))
+                        <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
                 <div class="divider">

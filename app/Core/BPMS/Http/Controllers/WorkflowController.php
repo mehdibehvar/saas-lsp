@@ -37,6 +37,7 @@ use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
+use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 
 class WorkflowController
@@ -70,7 +71,9 @@ class WorkflowController
             'states.notificationMessages',
             'states.autoActions',
         ]);
-        $notificationChannels = NotificationChannel::cases();
+        $notificationChannels = (new EnumTransformer($request))
+            ->transformMany(NotificationChannel::cases())
+            ->toArray();
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();
         $event                = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);

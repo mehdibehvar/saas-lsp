@@ -42,9 +42,12 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
         $this->labels = $periodicWidgetMaker->makeLabels($this->getDisplayFormat());
 
         $productIds = Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
-            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
-            ->get(['id'])->pluck('id')->toArray();
+            ->whereHas('teacherFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+            )
+            ->get(['id'])
+            ->pluck('id')
+            ->toArray();
 
         $this->sales = $periodicWidgetMaker->makeData($this->getSaleData());
         $this->students = $periodicWidgetMaker->makeData($this->getStudentData($productIds));

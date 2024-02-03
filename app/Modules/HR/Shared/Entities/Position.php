@@ -19,10 +19,14 @@ namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\HR\Shared\Database\factories\PositionFactory;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Position extends BaseModel
 {
     use HasFactory;
@@ -49,7 +53,7 @@ class Position extends BaseModel
 
     public function getWorkHoursAttribute(): string
     {
-        return isset($this->meta['work_hours']) ? $this->meta['work_hours'] : '';
+        return $this->meta['work_hours'] ?? '';
     }
 
     public function getWorkHoursInPersianAttribute(): string
@@ -59,12 +63,12 @@ class Position extends BaseModel
 
     public function getMaxSalaryAttribute(): int
     {
-        return isset($this->meta['min_salary']) ? (int)$this->meta['min_salary'] : 0;
+        return isset($this->meta['min_salary']) ? (int) $this->meta['min_salary'] : 0;
     }
 
     public function getMinSalaryAttribute(): int
     {
-        return isset($this->meta['min_salary']) ? (int)$this->meta['min_salary'] : 0;
+        return isset($this->meta['min_salary']) ? (int) $this->meta['min_salary'] : 0;
     }
 
     public function getMinSalaryInPersianAttribute(): string
@@ -75,5 +79,24 @@ class Position extends BaseModel
     public function getMaxSalaryInPersianAttribute(): string
     {
         return Lang::toPersianPrice($this->getMaxSalaryAttribute());
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('name_fa', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('name_en', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 }

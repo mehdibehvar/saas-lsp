@@ -3,10 +3,8 @@
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\NotificationTemplate;
-use App\Core\Notify\Http\Transformers\V3\Client\NotificationTransformer;
 
 class NotificationTemplateTransformer extends BaseTransformer
 {
