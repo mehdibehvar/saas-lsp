@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Excel;
 
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
+use Illuminate\Support\Str;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -29,6 +30,34 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithTitle, WithStyles
 {
+    private array $columns = [
+        'id',
+        'slug',
+        'user_id',
+        'new_user',
+        'name',
+        'email',
+        'mobile',
+        'count',
+        'referrers',
+        'created_at',
+        'updated_at',
+    ];
+
+    private array $persianColumns = [
+        'id'=>'آیدی',
+        'slug'=>'اسلاگ هوک',
+        'user_id'=>'آیدی کاربر',
+        'new_user'=>'به واسطه این هوک عضو شده است',
+        'name'=>'نام',
+        'email'=>'ایمیل',
+        'mobile'=>'شماره موبایل',
+        'count'=>'تعداد دانلود',
+        'referrers'=>'لاگ دانلود ها',
+        'created_at'=>'زمان اولین دانلود',
+        'updated_at'=>'زمان آخرین دانلود',
+    ];
+
     public function __construct(
         private Hook $hook
     ) {
@@ -41,38 +70,14 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
             ->where('hook_id', $this->hook->id)
             ->get()
             ->map(function ($hookDownload) {
-                return [
-                    'id'         => $hookDownload->id,
-                    'hook_slug'  => $hookDownload->hook->slug,
-                    'user_id'    => $hookDownload->user_id,
-                    'new_user'   => 1 === $hookDownload->new_user ? 'بله' : 'خیر',
-                    'name'       => $hookDownload->name,
-                    'email'      => $hookDownload->email,
-                    'mobile'     => $hookDownload->mobile,
-                    'count'      => $hookDownload->count,
-                    'referrers'  => $this->formatReferrers($hookDownload->referrers),
-                    'created_at' => verta($hookDownload->created_at)->format('%d %B Y ساعت H:i'),
-                    'updated_at' => verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i'),
-                ];
+                return $this->generateHookDownloadData($hookDownload);
             })
         ;
     }
 
     public function headings(): array
     {
-        return [
-            'آیدی',
-            'اسلاگ هوک',
-            'آیدی کاربر',
-            'به واسطه این هوک عضو شده است',
-            'نام',
-            'ایمیل',
-            'شماره موبایل',
-            'تعداد دانلود',
-            'لاگ دانلود ها',
-            'زمان اولین دانلود',
-            'زمان آخرین دانلود',
-        ];
+        return $this->getHeadingList();
     }
 
     public function styles(Worksheet $sheet)
@@ -107,13 +112,64 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
         return 'لاگ دانلود هوک';
     }
 
-    private function formatReferrers(array $referrers): string
+    public function setColumns(array $columns): self
     {
+        $this->columns = $columns;
+
+        return $this;
+    }
+
+    public function getColumns(): array
+    {
+        return $this->columns;
+    }
+
+    public function generateHookDownloadData(HookDownload $hookDownload): array
+    {
+        $data = [];
+
+        foreach ($this->getColumns() as $column){
+            $data[$column] = method_exists($this, Str::camel($column))
+                ? $this->{Str::camel($column)}($hookDownload)
+                : $hookDownload->{$column};
+        }
+
+        return $data;
+    }
+
+    private function getHeadingList(): array
+    {
+        $heading = [];
+        foreach ($this->getColumns() as $column){
+            $heading[] = $this->persianColumns[$column];
+        }
+
+        return $heading;
+    }
+
+    private function referrers(HookDownload $hookDownload): string
+    {
+        $referrers = $hookDownload->referrers;
         $formattedReferrers = '';
         foreach ($referrers as $referrer) {
             $formattedReferrers .= sprintf("page: %s\ndate: %s\n-------\n", $referrer['page'], $referrer['date']);
         }
 
         return $formattedReferrers;
+    }
+
+    private function newUser(HookDownload $hookDownload): string
+    {
+        return 1 === $hookDownload->new_user ? 'بله' : 'خیر';
+    }
+
+    private function createdAt(HookDownload $hookDownload): string
+    {
+        return verta($hookDownload->created_at)->format('%d %B Y ساعت H:i');
+    }
+
+    private function updatedAt(HookDownload $hookDownload): string
+    {
+       return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
     }
 }
