@@ -18,6 +18,7 @@ use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 
 class ForceUpdateShortLink implements ShouldQueue
@@ -36,7 +37,9 @@ class ForceUpdateShortLink implements ShouldQueue
             return;
         }
 
-        $this->validateEvent($event);
+        if(!$this->isEventInEntityList($event)){
+            throw new LSPInvalidData('The Event is invalid!');
+        }
 
         $entity = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
@@ -48,7 +51,7 @@ class ForceUpdateShortLink implements ShouldQueue
         $this->addEntityToShortLink($entity, $shortLink);
     }
 
-    private function updateShortLink($shortLink, $data): ?ShortLink
+    private function updateShortLink(ShortLink $shortLink, LinkData $data): ?ShortLink
     {
         try {
             return $this->shortener->update($shortLink, $data);
@@ -62,7 +65,7 @@ class ForceUpdateShortLink implements ShouldQueue
         return null;
     }
 
-    private function prepareData($url, $event, $entity): LinkData
+    private function prepareData(string $url, BusinessEvent $event, Model $entity): LinkData
     {
         $defaultDomain = DomainUtility::getDefault();
 
@@ -73,20 +76,15 @@ class ForceUpdateShortLink implements ShouldQueue
             ->setDomainId($defaultDomain?->id);
     }
 
-    private function validateEvent($event): void
+    private function isEventInEntityList(BusinessEvent $event): bool
     {
-        if (!$this->eventIsValid($event)) {
-            throw new LSPInvalidData('The Event is invalid!');
-        }
-    }
-
-    private function eventIsValid($event): bool
-    {
-        return \in_array(\get_class($event), [
+        $allowedEntitiesList = [
             PostUpdated::class,
             CourseUpdated::class,
             ProductUpdated::class,
             HookUpdated::class,
-        ], true);
+        ];
+
+        return \in_array(\get_class($event),$allowedEntitiesList, true);
     }
 }

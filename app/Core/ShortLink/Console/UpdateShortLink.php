@@ -111,7 +111,7 @@ class UpdateShortLink extends Command
         return $updatedShortLink;
     }
 
-    private function updateShortLink($shortLink, $data): ?ShortLink
+    private function updateShortLink(ShortLink $shortLink, LinkData $data): ?ShortLink
     {
         try {
             return $this->shortener->update($shortLink, $data);
@@ -164,7 +164,7 @@ class UpdateShortLink extends Command
         };
     }
 
-    private function prepareData($url, $entity): LinkData
+    private function prepareData(string $url, Model $entity): LinkData
     {
         $defaultDomain = DomainUtility::getDefault();
 
@@ -176,7 +176,7 @@ class UpdateShortLink extends Command
         ;
     }
 
-    private function getEntitySlug($entity): ?string
+    private function getEntitySlug(Model $entity): ?string
     {
         return match (\get_class($entity)) {
             Post::class    => 'p' . base_convert((string) $entity->id, 10, 32),
