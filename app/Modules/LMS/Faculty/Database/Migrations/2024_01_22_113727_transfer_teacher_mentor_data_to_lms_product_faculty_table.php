@@ -36,15 +36,16 @@ return new class extends Migration
 
     private function transferTeacher(ReflectionEnum $levelEnum, $product, bool $firstTeacher)
     {
-        foreach ($product->teachers ?? [] as $teacher) {
+        foreach (json_decode($product->teachers, true) ?? [] as $teacher) {
             $share = (int) $teacher['share'];
             $user = DB::table('users')->find($teacher['id'], ['id']);
             if ($user) {
-                if (! $user->faculty) {
+                $faculty = DB::table('lms_faculty')->where('user_id', $user->id)->first();
+                if (! $faculty) {
                     $level = Level::SENIOR;
                     Log::channel('stderr')->info("teacher with user_id: {$user->id} doesnt level exist for product: {$product->id}");
                 } else {
-                    $level = $user->faculty->level;
+                    $level = Level::tryFrom($faculty->level);
                 }
                 $level = str($level->name)->lower()->ucfirst()->value();
                 DB::table('lms_product_faculty')->insert([
@@ -66,14 +67,15 @@ return new class extends Migration
 
     private function transferMentor(ReflectionEnum $levelEnum, $product)
     {
-        foreach ($product->mentors ?? [] as $mentor) {
+        foreach (json_decode($product->mentors, true) ?? [] as $mentor) {
             $user = DB::table('users')->find($mentor, ['id']);
             if ($user) {
-                if (! $user->faculty) {
+                $faculty = DB::table('lms_faculty')->where('user_id', $user->id)->first();
+                if (! $faculty) {
                     $level = Level::SENIOR;
                     Log::channel('stderr')->info("mentor with user_id: {$user->id} doesnt level exist for product: {$product->id}");
                 } else {
-                    $level = $user->faculty->level;
+                    $level = Level::tryFrom($faculty->level);
                 }
                 $level = str($level->name)->lower()->ucfirst()->value();
                 DB::table('lms_product_faculty')->insert([

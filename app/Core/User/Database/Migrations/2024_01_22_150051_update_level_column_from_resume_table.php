@@ -28,7 +28,7 @@ return new class extends Migration
                 $level = Level::SENIOR;
                 Log::channel('stderr')->info("user {$resume->user_id} doesnt have level");
             } else {
-                $level = $faculty->level;
+                $level = Level::tryFrom($faculty->level);
             }
             $level = str($level->name)->lower()->ucfirst()->value();
 
