@@ -59,13 +59,12 @@
   </template>
   
   <script setup>
-  import { ref, reactive, onMounted } from 'vue';
+  import { ref, reactive, onMounted,defineEmits,defineExpose,nextTick   } from 'vue';
   import { component as VueNumber } from '@coders-tm/vue-number-format';
   
   const numberFormatConfig = ref({
     precision: 0,
   });
-  
   const state = reactive({
     actionForm: 'create',
     attribute: {},
@@ -82,17 +81,16 @@
       value: {},
     },
   });
-  
+  const  emit  = defineEmits(['variantStored','variantEdit']);
+
   const store = () => {
     const modal = document.getElementById('variant-modal');
-    const parentVariants = this.$parent.fields.variants;
-    const data = state.fields;
-  
+    let data = state.fields;
     if (state.actionForm === 'create') {
       data.value = state.attribute_values.find(value => value.id === state.fields.attribute_value_id);
-      parentVariants.push(data);
+      emit('variantStored', data);
     } else {
-      parentVariants[state.currentIndex] = data;
+        emit('variantEdit', {index:state.currentIndex,data});
     }
   
     modal.style.display = 'none';
@@ -104,7 +102,7 @@
       modal.classList.remove('show');
     }
     modal.classList.add('show');
-    modal.style.display = 'block';
+    modal.style.display = 'flex';
   
     state.attribute_values = attribute.values;
     state.attribute = attribute;
@@ -118,7 +116,7 @@
   
   const forceRender = async () => {
     Object.assign(state, initialState());
-    await this.$nextTick();
+    await nextTick();
   };
   
   const assignEditFields = (fields, index, attribute) => {
@@ -152,9 +150,8 @@
     const modal = document.getElementById('variant-modal');
     modal.style.display = 'none';
   });
+  defineExpose({ forceRender, show,assignEditFields });
   </script>
   
-  <style scoped>
-    /* Your scoped styles go here */
-  </style>
+
   
