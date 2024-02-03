@@ -34,7 +34,7 @@ enum NotificationType: int
         return match ($this) {
             self::INAPP => 'درون برنامه ای',
             self::TELEGRAM => 'تلگرام',
-            self::SMS => 'اس ام اس',
+            self::SMS => 'پیامک',
             self::EMAIL => 'ایمیل',
         };
     }

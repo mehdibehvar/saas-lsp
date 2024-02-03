@@ -20,7 +20,6 @@ namespace App\Core\Notify\Services\InstantNotify\DTOs;
 class ExceptDto
 {
     public function __construct(
-        public string $type,
         public ?array $batches,
         public ?array $userIds,
     ) {

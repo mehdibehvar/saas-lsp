@@ -72,7 +72,7 @@ class WorkflowController
             'states.autoActions',
         ]);
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::cases())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray();
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();

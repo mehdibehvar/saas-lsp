@@ -68,14 +68,20 @@ class NotificationInstantValidator extends EntityValidator
             ],
 
             // Send to
-            'send_to_type'       => 'required|in:batches,users',
-            'send_to_batches'    => 'required_if:send_to_type,batches|array',
+            'send_to_batches'    => [
+                Rule::requiredIf(fn () => empty($this->get('send_to_user_ids'))),
+                'nullable',
+                'array',
+            ],
             'send_to_batches.*'  => 'string',
-            'send_to_user_ids'   => 'required_if:send_to_type,users|array',
+            'send_to_user_ids'   => [
+                Rule::requiredIf(fn () => empty($this->get('send_to_batches'))),
+                'nullable',
+                'array',
+            ],
             'send_to_user_ids.*' => 'exists:users,id',
 
             // Except
-            'except_type'       => 'required|in:batches,users',
             'except_batches'    => 'nullable|array',
             'except_batches.*'  => 'string',
             'except_user_ids'   => 'nullable|array',
@@ -138,6 +144,14 @@ class NotificationInstantValidator extends EntityValidator
             'send_at_hour' => 'ساعت ارسال',
             'bundle_size' => 'اندازه بسته',
             'bundle_delay' => 'تاخیر',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'send_to_batches.required'  => 'مشخص کنید اطلاعیه به چه کسانی ارسال شود.',
+            'send_to_user_ids.required' => 'مشخص کنید اطلاعیه به چه کسانی ارسال شود.',
         ];
     }
 }

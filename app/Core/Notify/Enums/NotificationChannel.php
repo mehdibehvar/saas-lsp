@@ -31,6 +31,29 @@ enum NotificationChannel: string
     case TELEGRAM = 'telegram';
     case APP      = 'app';
 
+    public static function items(): array
+    {
+        $items = [];
+        foreach (self::cases() as $channel) {
+            $items[$channel->value] = $channel->toPersian();
+        }
+
+        return $items;
+    }
+
+    public static function activeChannels(): array
+    {
+        $actives = json_decode(setting('notification_channels'));
+        $channels = [];
+        foreach (self::cases() as $channel) {
+            if (in_array($channel->value, $actives)) {
+                $channels[] = $channel;
+            }
+        }
+
+        return $channels;
+    }
+
     public function isSms(): bool
     {
         return self::SMS === $this;
