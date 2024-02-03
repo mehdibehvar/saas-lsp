@@ -41,7 +41,6 @@ use App\Modules\CMS\Validators\UpdateHookValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
@@ -64,10 +63,10 @@ class HookController extends Controller
         ;
 
         foreach ($hooks->items() as $hook) {
-            $hook->file_downloads_sum    = (int)$hook->downloads()->sum('count');
-            $hook->lead_count            = (int)$hook->downloads()->count();
-            $hook->new_users_count       = (int)$hook->downloads()->where('new_user', 1)->count();
-            $hook->today_downloads_count = (int)$hook->downloads()
+            $hook->file_downloads_sum    = (int) $hook->downloads()->sum('count');
+            $hook->lead_count            = (int) $hook->downloads()->count();
+            $hook->new_users_count       = (int) $hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = (int) $hook->downloads()
                 ->whereBetween('updated_at', [
                     Carbon::today()->startOfDay(),
                     Carbon::today()->endOfDay(),
@@ -106,7 +105,7 @@ class HookController extends Controller
 
     public function download(Request $request, Hook $hook)
     {
-        if(!$request->has('h')){
+        if (!$request->has('h')) {
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
         $hash        = $request->get('h');
@@ -124,6 +123,7 @@ class HookController extends Controller
         $hookDownload->save();
 
         $fileName = basename($hook->file);
+
         return response()->streamDownload(static function () use ($hook): void {
             echo file_get_contents(storage_url($hook->file));
         }, $fileName, [
@@ -138,11 +138,12 @@ class HookController extends Controller
         if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
+
         try {
             $hookDto     = HookDTO::fromRequest($request);
             $hookService = new HookService($hookDto, $this->termRepository);
             $hook        = $hookService->save();
-        }catch (BusinessException $businessException){
+        } catch (BusinessException $businessException) {
             return JsonResponse::badRequest($businessException->getMessage());
         }
 
@@ -157,12 +158,13 @@ class HookController extends Controller
         if ($validator->hasCustomError()) {
             return JsonResponse::badRequest($validator->errorsForApi()[0]);
         }
+
         try {
             $hookDto = HookDTO::fromRequest($request);
             $hookDto->setHookId($hook->id);
             $hookService = new HookService($hookDto, $this->termRepository);
             $hookService->save();
-        }catch (BusinessException $businessException){
+        } catch (BusinessException $businessException) {
             return JsonResponse::badRequest($businessException->getMessage());
         }
 
@@ -196,7 +198,7 @@ class HookController extends Controller
         ? explode(',', $request->get('columns'))
         : [];
         $excel = new HookDownloadExcel($hook);
-        if($columns){
+        if ($columns) {
             $excel->setColumns($columns);
         }
 

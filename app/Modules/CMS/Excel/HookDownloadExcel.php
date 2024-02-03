@@ -45,23 +45,22 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     ];
 
     private array $persianColumns = [
-        'id'=>'آیدی',
-        'slug'=>'اسلاگ هوک',
-        'user_id'=>'آیدی کاربر',
-        'new_user'=>'به واسطه این هوک عضو شده است',
-        'name'=>'نام',
-        'email'=>'ایمیل',
-        'mobile'=>'شماره موبایل',
-        'count'=>'تعداد دانلود',
-        'referrers'=>'لاگ دانلود ها',
-        'created_at'=>'زمان اولین دانلود',
-        'updated_at'=>'زمان آخرین دانلود',
+        'id'         => 'آیدی',
+        'slug'       => 'اسلاگ هوک',
+        'user_id'    => 'آیدی کاربر',
+        'new_user'   => 'به واسطه این هوک عضو شده است',
+        'name'       => 'نام',
+        'email'      => 'ایمیل',
+        'mobile'     => 'شماره موبایل',
+        'count'      => 'تعداد دانلود',
+        'referrers'  => 'لاگ دانلود ها',
+        'created_at' => 'زمان اولین دانلود',
+        'updated_at' => 'زمان آخرین دانلود',
     ];
 
     public function __construct(
         private Hook $hook
-    ) {
-    }
+    ) {}
 
     public function collection()
     {
@@ -128,7 +127,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     {
         $data = [];
 
-        foreach ($this->getColumns() as $column){
+        foreach ($this->getColumns() as $column) {
             $data[$column] = method_exists($this, Str::camel($column))
                 ? $this->{Str::camel($column)}($hookDownload)
                 : $hookDownload->{$column};
@@ -140,7 +139,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     private function getHeadingList(): array
     {
         $heading = [];
-        foreach ($this->getColumns() as $column){
+        foreach ($this->getColumns() as $column) {
             $heading[] = $this->persianColumns[$column];
         }
 
@@ -149,7 +148,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     private function referrers(HookDownload $hookDownload): string
     {
-        $referrers = $hookDownload->referrers;
+        $referrers          = $hookDownload->referrers;
         $formattedReferrers = '';
         foreach ($referrers as $referrer) {
             $formattedReferrers .= sprintf("page: %s\ndate: %s\n-------\n", $referrer['page'], $referrer['date']);
@@ -170,6 +169,6 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     private function updatedAt(HookDownload $hookDownload): string
     {
-       return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
+        return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
     }
 }
