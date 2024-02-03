@@ -9,13 +9,15 @@
                 <div class="progress-section">
                     @if($notification->notifier_sent_count > 0)
                         <small class="subtitle">
-                            <span class="fa-number me-auto">٪{{ ($notification->notifier_sent_count * 100) / $notification->notifier_count }}</span>
+                            <span class="fa-number me-auto">
+                                ٪{{ round(($notification->notifier_sent_count * 100) / $notification->notifier_count, 1) }}
+                            </span>
                         </small>
                         <div class="progress sm">
                             <div style="width: {{ ($notification->notifier_sent_count * 100) / $notification->notifier_count }}%"></div>
                         </div>
                         <small class="subtitle">
-                            <span class="fa-number">از {{ $notification->notifier_count }}</span>
+                            <span class="fa-number">{{ $notification->notifier_count }} از</span>
                         </small>
                     @else
                         <small class="subtitle">
@@ -41,7 +43,7 @@
     </div>
     <div class="footer footinfo" style="display: none;">
         <div class="mt-3">
-            {{ $notification->message }}
+            {!! nl2br($notification->message) !!}
         </div>
     </div>
 </div>

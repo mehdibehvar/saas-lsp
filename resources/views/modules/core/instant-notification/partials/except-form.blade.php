@@ -4,7 +4,6 @@
         <p>مشخص کنید اطلاعیه به چه کاربرانی نباید ارسال شود.</p>
     </div>
     <div class="col-12 d-flex justify-items-center align-items-center gap-2">
-        <input class="form-check-input select-type" checked type="radio" name="except_type" value="batches">
         <div class="input-group">
             <label>انتخاب دسته</label>
             <select name="except_batches[]" class="select2-standard" multiple
@@ -14,9 +13,7 @@
         </div>
     </div>
     <div class="col-12 d-flex justify-items-center align-items-center gap-2">
-        <input class="form-check-input select-type" type="radio" name="except_type" value="users">
         @include('Component::user-select', [
-            'disable' => true,
             'name' => 'except_user_ids',
             'id' => 'except_user_ids',
         ])

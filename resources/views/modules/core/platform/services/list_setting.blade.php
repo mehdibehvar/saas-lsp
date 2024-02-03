@@ -22,6 +22,12 @@
                     </div>
                 </div>
                 <div class="tab item">
+                    <i class="icon si-megaphone"></i>
+                    <div class="text">
+                        <span class="title">اطلاعیه ها</span>
+                    </div>
+                </div>
+                <div class="tab item">
                     <i class="icon si-google"></i>
                     <div class="text">
                         <span class="title">گوگل ریکپچا</span>
@@ -62,6 +68,12 @@
                 @include('components._settings-render', [
                     'module' => $module,
                     'settings' => $mailSettings
+                ])
+            </div>
+            <div class="content padding tab-content">
+                @include('components._settings-render', [
+                    'module' => $module,
+                    'settings' => $notificationSettings
                 ])
             </div>
             <div class="content padding tab-content">

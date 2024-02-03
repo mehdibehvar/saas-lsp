@@ -41,24 +41,26 @@ class UserFinder
 
     private function findSendToUserIds(): array
     {
-        if ('users' === $this->sendTo->type) {
+        if (null === $this->sendTo->batches) {
             return $this->sendTo->userIds ?? [];
         }
 
-        return $this->findUserIdsFromBatches($this->sendTo->batches);
+        return array_merge(
+            $this->sendTo->userIds ?? [],
+            $this->findUserIdsFromBatches($this->sendTo->batches)
+        );
     }
 
     private function findExceptUserIds(): array
     {
-        if ('users' === $this->except->type) {
+        if (null === $this->except->batches) {
             return $this->except->userIds ?? [];
         }
 
-        if (null === $this->except->batches) {
-            return [];
-        }
-
-        return $this->findUserIdsFromBatches($this->except->batches);
+        return array_merge(
+            $this->except->userIds ?? [],
+            $this->findUserIdsFromBatches($this->except->batches)
+        );
     }
 
     private function findUserIdsFromBatches(array $batches): array

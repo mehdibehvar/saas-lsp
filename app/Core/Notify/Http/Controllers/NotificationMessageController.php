@@ -50,7 +50,7 @@ class NotificationMessageController extends Controller
     {
         $events               = BusinessEventUtil::getEvents(BusinessEvent::class);
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::cases())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
 
@@ -71,7 +71,7 @@ class NotificationMessageController extends Controller
         $conditions           = BusinessEventUtil::getConditions($event);
         $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys($event);
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::cases())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
 
@@ -139,7 +139,7 @@ class NotificationMessageController extends Controller
         }
 
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::cases())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
         $conditions         = BusinessEventUtil::getConditions($event);

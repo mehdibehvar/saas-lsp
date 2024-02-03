@@ -16,7 +16,7 @@
                     <input type="text" name="send_at_date" class="datepicker input"
                            placeholder="تاریخ ارسال" style="max-width: 120px !important;">
                     <input type="text" name="send_at_hour" class="input"
-                        placeholder="ساعت ارسال (مثال: 13:30:30)">
+                        placeholder="ساعت ارسال (مثال: 13:30)">
                 </div>
             </div>
             <h4>روش ارسال</h4>
@@ -33,6 +33,6 @@
     </div>
 
     <div class="col-12">
-        <button type="submit" class="btn-primary d-flex me-auto px-5">ارسال</button>
+        <button type="submit" class="btn-primary d-flex me-auto px-4">ارسال نهایی</button>
     </div>
 </div>

@@ -43,7 +43,7 @@ class NotificationInstantController extends Controller
     public function add(Request $request)
     {
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::cases())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
         $notifications = Notification::query()
@@ -78,13 +78,11 @@ class NotificationInstantController extends Controller
         ;
 
         $sendTo = new SendToDto(
-            $validator->get('send_to_type'),
             $validator->get('send_to_batches'),
             $validator->get('send_to_user_ids'),
         );
 
         $except = new ExceptDto(
-            $validator->get('except_type'),
             $validator->get('except_batches'),
             $validator->get('except_user_ids'),
         );

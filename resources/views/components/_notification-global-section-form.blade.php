@@ -42,7 +42,7 @@
                 </div>
                 <div class="col-12 mail mb-3 {{ isset($notificationMessage) && in_array('mail', $notificationMessage->channels) ? '' : 'd-none' }}">
                     <label for="content_mail">محتوای ایمیل</label>
-                    <textarea name="content_mail" style="height:auto"
+                    <textarea name="content_mail" style="height:auto" class="mini-editor"
                               id="content_mail">{!! $notificationMessage->content_mail ?? '' !!}</textarea>
                 </div>
                 <div class="col-12 telegram my-3 {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">
@@ -74,6 +74,7 @@
 
 @once
     @push('scripts')
+        @include('Script::ckeditor')
         <script src="{{ Vite::asset('resources/assets/js/pages/notif-global-form.js')}}" type="module"></script>
     @endpush
 @endonce
