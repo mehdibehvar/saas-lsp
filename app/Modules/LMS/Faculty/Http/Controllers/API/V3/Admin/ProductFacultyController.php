@@ -3,17 +3,17 @@
 namespace App\Modules\LMS\Faculty\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\LMS\Faculty\Repositories\FacultyRepository;
-use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\FacultyTransformer;
-use App\Modules\LMS\Faculty\Http\Requests\V3\Admin\FacultyStoreRequest;
-use App\Modules\LMS\Faculty\Http\Requests\V3\Admin\FacultyUpdateRequest;
+use App\Modules\LMS\Faculty\Repositories\ProductFacultyRepository;
+use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\ProductFacultyTransformer;
+use App\Modules\LMS\Faculty\Http\Requests\V3\Admin\ProductFacultyStoreRequest;
+use App\Modules\LMS\Faculty\Http\Requests\V3\Admin\ProductFacultyUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
-class FacultyController extends BaseAdminAPIController
+class ProductFacultyController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(FacultyRepository::class), resolve(FacultyTransformer::class));
+        parent::__construct(resolve(ProductFacultyRepository::class), resolve(ProductFacultyTransformer::class));
     }
 
     /* // in base controller we have index method
@@ -43,14 +43,14 @@ class FacultyController extends BaseAdminAPIController
     }
     */
 
-    public function store(FacultyStoreRequest $request): JsonResponse
+    public function store(ProductFacultyStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create($request->validated());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, FacultyUpdateRequest $request): JsonResponse
+    public function update(int $id, ProductFacultyUpdateRequest $request): JsonResponse
     {
         $model = $this->repository->update($request->validated(), $id);
 
