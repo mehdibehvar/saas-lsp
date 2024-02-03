@@ -26,6 +26,8 @@ class SumDurationCriteria implements CriteriaInterface
     public function apply($model, RepositoryInterface $repository)
     {
         return $model
-            ->select(DB::raw('SUM(CAST(JSON_UNQUOTE(JSON_EXTRACT(meta, "$.attachment_duration_sum")) AS DECIMAL(10,0))) AS sum_duration'));
+            ->select('type', DB::raw('SUM(CAST(JSON_UNQUOTE(JSON_EXTRACT(meta, "$.attachment_duration_sum")) AS DECIMAL(10,0))) AS sum_duration'))
+            ->groupBy('type')
+        ;
     }
 }
