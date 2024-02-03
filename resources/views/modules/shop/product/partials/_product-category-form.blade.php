@@ -26,7 +26,7 @@
     <script type="module">
         $('#start').click(function() {
             let id = $('#category_id').val();
-            window.location.href = `/shop/product/add?category_id=${id}`;
+            window.location.href = `/shop/product/new-add-product?category_id=${id}`;
         });
     </script>
 @endsection

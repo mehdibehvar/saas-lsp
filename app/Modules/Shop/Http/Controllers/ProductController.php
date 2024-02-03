@@ -79,6 +79,24 @@ class ProductController extends Controller
         return WebResponse::view('modules.shop.product.form-add', get_defined_vars());
     }
 
+    public function addNewProduct(Request $request)
+    {
+        $categoryId        = (int) $request->get('category_id');
+        $category          = Term::findOrFail($categoryId);
+        $effectiveAttr     = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
+        $noneEffectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'category'            => $category,
+                'attributes'          => $effectiveAttr,
+                'effective_attribute' => $noneEffectiveAttr->first(),
+            ]);
+        }
+        $statuses      = ProductStatus::persianListWithLabelValues();
+        $storageApiKey = generateStorageJWTToken(auth()->id());
+
+        return WebResponse::view('modules.shop.product.form-new-add', get_defined_vars());
+    }
     public function save(Request $request)
     {
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());

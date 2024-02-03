@@ -5,9 +5,13 @@
         @slot('items', [route('shop.product.list') => 'محصولات', 'افزودن محصول'])
     @endcomponent
 @endsection
+
 @section('content')
     <div class="dash-content" id="app">
-        <v-shop-product-new-form action-form="create">
+        <v-shop-product-new-form   action-form="create"
+        :statuses='@json($statuses)'
+        :storage-api-key='@json($storageApiKey)'
+            >
 
         </v-shop-product-new-form>
     </div>

@@ -5,6 +5,7 @@ import Dropdown from "primevue/dropdown";
 import AutoComplete from "primevue/autocomplete";
 import VariantModal from "./components/variant-modal.vue";
 import ConfirmDialog from "primevue/confirmdialog";
+import { useConfirm } from "primevue/useconfirm";
 import {
     editor,
     editorConfig,
@@ -25,55 +26,16 @@ defineComponent({
 });
 const props = defineProps({
     actionForm: String,
-    // statuses: Array,
-    // storageApiKey: String,
-    // productId: Number,
+    statuses: Array,
+    storageApiKey: String,
+    productId: Number,
 });
-
+const confirm = useConfirm();
 const authToken = ref("");
-const statuses = ref([
-    {
-        value: "draft",
-        label: "پیش نویس",
-    },
-    {
-        value: "onsale",
-        label: "در حال فروش",
-    },
-    {
-        value: "hide",
-        label: "مخفی",
-    },
-]);
 const categoryId = ref(null);
 const isLoading = ref(false);
 const categories = ref([]);
-const attributes = ref([
-    {
-        name_fa: "طعم",
-        values: [
-            { label_fa: "1تست لیبل", id: "21" },
-            { label_fa: "2تست لیبل", id: "22" },
-            { label_fa: "3تست لیبل", id: "23" },
-        ],
-    },
-    {
-        name_fa: "وزن محصول",
-        values: [
-            { label_fa: "1تست لیبل", id: "21" },
-            { label_fa: "2تست لیبل", id: "22" },
-            { label_fa: "3تست لیبل", id: "23" },
-        ],
-    },
-    {
-        name_fa: "تعداد شمع",
-        values: [
-            { label_fa: "1تست لیبل", id: "21" },
-            { label_fa: "2تست لیبل", id: "22" },
-            { label_fa: "3تست لیبل", id: "23" },
-        ],
-    },
-]);
+const attributes = ref([]);
 const effectiveAttribute = ref({});
 const brands = ref([]);
 const recommendProducts = ref([]);
@@ -83,17 +45,55 @@ const fields = ref({
     title_fa: "",
     title_en: "",
     brand: "",
-    category: { name_fa: " دسته بندی تست" },
+    category: "",
     slug: "",
     short_description: "",
     long_description: "",
-    status: "default",
+    status: "",
     attributes: [],
     gallery_images: [],
     recommended_products: [],
     variants: [],
 });
 
+const variantModal = ref(null);
+
+onMounted(() => {
+    authToken.value = $cookies.get("token");
+    if (props.actionForm === "update") {
+        isLoading.value = true;
+        axios
+            .get(`/shop/product/${props.productId}/edit`)
+            .then((res) => {
+                isLoading.value = false;
+                fields.value = res.data.data.product;
+                attributes.value = res.data.data.attributes;
+                effectiveAttribute.value = res.data.data.effective_attribute;
+                isLoading.value = false;
+            })
+            .catch((error) => {
+                isLoading.value = false;
+                console.log(error);
+            });
+    } else {
+        isLoading.value = true;
+        const searchParams = new URLSearchParams(window.location.search);
+        categoryId.value = searchParams.get("category_id");
+        axios
+            .get(`/shop/product/add?category_id=${categoryId.value}`)
+            .then((res) => {
+                isLoading.value = false;
+                fields.value.category = res.data.data.category;
+                attributes.value = res.data.data.attributes;
+                effectiveAttribute.value = res.data.data.effective_attribute;
+                fields.value.status = props.statuses;
+            })
+            .catch((error) => {
+                isLoading.value = false;
+                toast("خطایی رخ داده است", "danger");
+            });
+    }
+});
 const save = () => {
     isLoading.value = true;
     // updating...
@@ -185,8 +185,8 @@ const searchRecommendProduct = (event) => {
 
 const addRecommendProduct = () => {
     if (selectedRecommendProduct) {
-        fields.value.recommended_products.push(selectedRecommendProduct);
-        selectedRecommendProduct = null;
+        fields.value.recommended_products.push(selectedRecommendProduct.value);
+        selectedRecommendProduct.value = null;
     }
 };
 
@@ -255,7 +255,7 @@ const deleteImage = (index) => {
         },
     };
 
-    $confirm.require(confirmOptions);
+    confirm.require(confirmOptions);
 };
 
 const deleteVariant = (index) => {
@@ -274,14 +274,14 @@ const deleteVariant = (index) => {
 
 const createVariant = () => {
     const attribute = effectiveAttribute.value;
-    $refs["variant-modal"].forceRender();
-    $refs["variant-modal"].show(attribute);
+    variantModal.value.forceRender();
+    variantModal.value.show(attribute);
 };
 
 const editVariant = (variant, index) => {
     const attribute = effectiveAttribute.value;
-    $refs["variant-modal"].forceRender();
-    $refs["variant-modal"].assignEditFields(variant, index, attribute);
+    variantModal.value.forceRender();
+    variantModal.value.assignEditFields(variant, index, attribute);
 };
 
 const storage_action_url = () => $("link#storage_url").attr("href");
@@ -311,48 +311,6 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
 
     return s.join(dec);
 };
-
-onMounted(() => {
-    authToken.value = $cookies.get("token");
-    console.log(props);
-    if (props.actionForm === "update") {
-        isLoading.value = true;
-
-        axios
-            .get(`/shop/product/${props.productId}/edit`)
-            .then((res) => {
-                isLoading.value = false;
-                fields.value = res.data.data.product;
-                // attributes.value = res.data.data.attributes;
-                effectiveAttribute.value = res.data.data.effective_attribute;
-                isLoading.value = false;
-            })
-            .catch((error) => {
-                isLoading.value = false;
-                console.log(error);
-            });
-    } else {
-        isLoading.value = true;
-        const searchParams = new URLSearchParams(window.location.search);
-        categoryId.value = searchParams.get("category_id");
-
-        axios
-            .get(`/shop/product/add?category_id=${categoryId.value}`)
-            .then((res) => {
-                isLoading.value = false;
-
-                //  fields.value.category = res.data.data.category;
-
-                attributes.value = res.data.data.attributes;
-                effectiveAttribute.value = res.data.data.effective_attribute;
-                // fields.value.status = props.statuses;
-            })
-            .catch((error) => {
-                isLoading.value = false;
-                // Handle error
-            });
-    }
-});
 </script>
 
 <template>
@@ -670,13 +628,9 @@ onMounted(() => {
                                             <AutoComplete
                                                 placeholder="جستجو در بین محصولات"
                                                 option-label="title_fa"
-                                                v-model="
-                                                    selectedRecommendProduct
-                                                "
+                                                v-model="selectedRecommendProduct"
                                                 :suggestions="recommendProducts"
-                                                @complete="
-                                                    searchRecommendProduct
-                                                "
+                                                @complete="searchRecommendProduct"
                                             />
                                         </div>
                                         <div>
@@ -692,9 +646,7 @@ onMounted(() => {
                                 </div>
                                 <div class="col-12">
                                     <div
-                                        v-for="(
-                                            product, index
-                                        ) in fields.recommended_products"
+                                        v-for="(product, index) in fields.recommended_products"
                                         class="list-row sm grid"
                                     >
                                         <div
@@ -805,7 +757,7 @@ onMounted(() => {
                                     :options="attribute.values"
                                     v-model="fields.attributes[attribute.id]"
                                     optionValue="id"
-                                    optionLabel="label_fa"
+                                    optionLabel="value_fa"
                                     class="w-100 p-2"
                                     placeholder="ویژگی را انتخاب کنید..."
                                 />
@@ -816,7 +768,7 @@ onMounted(() => {
             </section>
         </div>
 
-        <VariantModal ref="variant-modal" />
+        <VariantModal ref="variantModal" />
     </div>
 </template>
 
