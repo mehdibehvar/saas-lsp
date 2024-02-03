@@ -3,7 +3,7 @@ import Loading from "vue-loading-overlay";
 import "vue-loading-overlay/dist/vue-loading.css";
 import Dropdown from "primevue/dropdown";
 import AutoComplete from "primevue/autocomplete";
-import VariantModal from "./components/variant-modal.vue";
+import VariantModalNew from "./components/variant-modal-new.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import { useConfirm } from "primevue/useconfirm";
 import {
@@ -21,7 +21,7 @@ defineComponent({
         Loading,
         AutoComplete,
         ConfirmDialog,
-        VariantModal,
+        VariantModalNew,
     },
 });
 const props = defineProps({
@@ -56,7 +56,7 @@ const fields = ref({
     variants: [],
 });
 
-const variantModal = ref(null);
+const variantModalRef = ref(null);
 
 onMounted(() => {
     authToken.value = $cookies.get("token");
@@ -96,25 +96,24 @@ onMounted(() => {
 });
 const save = () => {
     isLoading.value = true;
-    // updating...
     if (props.actionForm === "update") {
         fields.value.product_id = props.productId;
     }
     axios
         .post("/shop/product/save", { ...fields.value })
         .then((res) => {
-            toast.success(res.data.message);
+            toast(res.data.message,'success');
             isLoading.value = false;
             if (props.actionForm === "create") {
                 window.location.href = "/shop/product/list";
             }
         })
-        .catch((res) => {
+        .catch((error) => {
             isLoading.value = false;
-            if (res.response.status === 422) {
-                toast.error(res.response.data.message);
+            if (error.response?.status === 422) {
+                toast(error.response.data.message,'danger');
             } else {
-                toast.error("خطایی رخ داده است");
+                toast("خطایی رخ داده است",'danger');
             }
         });
 };
@@ -269,19 +268,19 @@ const deleteVariant = (index) => {
         },
     };
 
-    $confirm.require(confirmOptions);
+    confirm.require(confirmOptions);
 };
 
 const createVariant = () => {
     const attribute = effectiveAttribute.value;
-    variantModal.value.forceRender();
-    variantModal.value.show(attribute);
+    variantModalRef.value.forceRender();
+    variantModalRef.value.show(attribute);
 };
 
 const editVariant = (variant, index) => {
     const attribute = effectiveAttribute.value;
-    variantModal.value.forceRender();
-    variantModal.value.assignEditFields(variant, index, attribute);
+    variantModalRef.value.forceRender();
+    variantModalRef.value.assignEditFields(variant, index, attribute);
 };
 
 const storage_action_url = () => $("link#storage_url").attr("href");
@@ -310,6 +309,13 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
     }
 
     return s.join(dec);
+};
+const handleVariantStored = (variantData) => {
+  fields.value.variants.push(variantData);
+  console.log(fields.value.variants);
+};
+const handleVariantEdit = ({index,data}) => {
+  fields.value.variants[index]=data;
 };
 </script>
 
@@ -450,27 +456,10 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
                                             ) in fields.variants"
                                             class="list-row sm grid"
                                         >
-                                            <div
-                                                class="d-flex justify-content-between align-items-center px-2 py-1"
-                                            >
-                                                <div
-                                                    class="d-flex align-items-center justify-items-center gap-2"
-                                                >
-                                                    <div
-                                                        style="
-                                                            width: 20px;
-                                                            height: 20px;
-                                                            border-radius: 50%;
-                                                        "
-                                                        :style="{
-                                                            backgroundColor:
-                                                                variant.value
-                                                                    .color_code,
-                                                        }"
-                                                    ></div>
-                                                    <span>{{
-                                                        variant.value.value_fa
-                                                    }}</span>
+                                            <div class="d-flex justify-content-between align-items-center px-2 py-1" >
+                                                <div class="d-flex align-items-center justify-items-center gap-2" >
+                                                    <div style=" width: 20px; height: 20px; border-radius: 50%; " :style="{ backgroundColor: variant.value?.color_code }"></div>
+                                                    <span>{{ variant.value?.value_fa }}</span>
                                                 </div>
                                                 <div class="d-flex gap-2">
                                                     <span>
@@ -660,7 +649,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
                                             </div>
                                             <div class="d-flex gap-2">
                                                 <span
-                                                    >{{ product.title_fa }}
+                                                    >{{ product?.title_fa }}
                                                 </span>
                                                 |
                                                 <span>{{
@@ -745,7 +734,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
                     <div
                         class="content collapse-content padding-x padding-bottom"
                     >
-                        <div class="row">
+                        <div class="row" v-if="attributes.length">
                             <div
                                 v-for="(attribute, index) in attributes"
                                 class="col-12"
@@ -768,7 +757,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
             </section>
         </div>
 
-        <VariantModal ref="variantModal" />
+        <VariantModalNew ref="variantModalRef" @variantStored="handleVariantStored" @variantEdit="handleVariantEdit"/>
     </div>
 </template>
 
@@ -776,13 +765,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
 .p-autocomplete {
     width: 100%;
 }
-/* .p-autocomplete .p-button  {
-    background: var(--input-group-label-bg);
-}
-.p-autocomplete .p-button  svg{
-   color: var(--secondary);
-  width: 24px;
-} */
+
 .input-group span.p-dropdown-label.p-inputtext {
     margin-top: -9px !important;
 }
