@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Services\VideoStream\DTOs;
 
+use Symfony\Component\HttpFoundation\Response;
+
 class CreateVideoDto
 {
     private ?string $videoId;
@@ -24,6 +26,10 @@ class CreateVideoDto
     private ?string $userId;
 
     private ?string $title;
+
+    private int $statusCode;
+
+    private string $error;
 
     public function getVideoId(): ?string
     {
@@ -60,4 +66,34 @@ class CreateVideoDto
 
         return $this;
     }
+
+    public function getStatusCode(): int
+    {
+        return $this->statusCode;
+    }
+
+    public function setStatusCode(int $statusCode): self
+    {
+        $this->statusCode = $statusCode;
+
+        return $this;
+    }
+
+    public function getError(): string
+    {
+        return $this->error;
+    }
+
+    public function setError(string $error): self
+    {
+        $this->error = $error;
+
+        return $this;
+    }
+
+    public function isSuccessful(): bool
+    {
+        return $this->getStatusCode() == Response::HTTP_CREATED;
+    }
+
 }

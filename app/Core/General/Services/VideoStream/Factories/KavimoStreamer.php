@@ -21,6 +21,7 @@ use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface
 use App\Core\General\Services\VideoStream\DTOs\CreateVideoDto;
 use App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 
 class KavimoStreamer implements VideoStreamProviderInterface
@@ -30,10 +31,10 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return config('services.video_streaming.api_key');
     }
 
-    public function request(string $httpVerb, string $uri, array $data = [])
+    public function request(string $httpVerb, string $uri, array $data = []): Response
     {
         $uri  = trim($uri, '/');
-        $http = Http::retry(3, 100)->withHeaders([
+        $http = Http::retry(config('streaming.retry'), config('streaming.sleep-milliseconds'))->withHeaders([
             'Content-Type'  => 'application/json',
             'Authorization' => $this->apiKey(),
         ]);
@@ -45,22 +46,22 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $http->{$httpVerb}($url, $data);
     }
 
-    public function get(string $uri, array $data = [])
+    public function get(string $uri, array $data = []): Response
     {
         return $this->request('GET', $uri, $data);
     }
 
-    public function post(string $uri, array $data = [])
+    public function post(string $uri, array $data = []): Response
     {
         return $this->request('POST', $uri, $data);
     }
 
-    public function patch(string $uri, array $data = [])
+    public function patch(string $uri, array $data = []): Response
     {
         return $this->request('PATCH', $uri, $data);
     }
 
-    public function delete(string $uri, array $data = [])
+    public function delete(string $uri, array $data = []): Response
     {
         return $this->request('DELETE', $uri, $data);
     }
@@ -70,7 +71,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $result->successful();
     }
 
-    public function getChannels(int $page = null, $perPage = null)
+    public function getChannels(?int $page = null,?int $perPage = null): ?array
     {
         $result = $this->post('projects');
         if (!$this->succeed($result)) {
@@ -82,7 +83,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $jsonData->getCollectionData();
     }
 
-    public function getChannel(string $channelId)
+    public function getChannel(string $channelId): ?array
     {
         $result = $this->post('projects', [
             'id' => $channelId,
@@ -96,7 +97,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $jsonData->getMakeData();
     }
 
-    public function createChannel(string $name, string $description = null, array $payload = null)
+    public function createChannel(string $name, ?string $description = null, ?array $payload = null): ?array
     {
         $data         = [];
         $data['name'] = $name;
@@ -118,7 +119,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         ];
     }
 
-    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
+    public function updateChannel(string $channelId, string $name, ?string $description = null, ?array $payload = null): ?array
     {
         $array = [
             'id'   => $channelId,
@@ -155,7 +156,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return true;
     }
 
-    public function getVideos(string $channelId, int $page = null, $perPage = null)
+    public function getVideos(string $channelId, ?int $page = null, ?int $perPage = null): ?array
     {
         $data = [
             'project_id' => $channelId,
@@ -172,7 +173,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $jsonData->getCollectionData();
     }
 
-    public function getVideo(string $videoId)
+    public function getVideo(string $videoId): ?array
     {
         $result = $this->post('medias', [
             'media_id' => $videoId,
@@ -185,26 +186,27 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return $jsonData->getMakeData();
     }
 
-    public function createVideo(string $channelId, string $title, string $url, $payload = null): ?CreateVideoDto
+    public function createVideo(string $channelId, string $title, string $url, ?array $payload = null): ?CreateVideoDto
     {
         $result = $this->post('remote/create', [
             'url'        => $url,
             'project_id' => $channelId,
             'title'      => $title,
         ]);
+        $createVideoDto = new CreateVideoDto();
         if (!$this->succeed($result)) {
-            return null;
+            $createVideoDto->setStatusCode($result->status());
+            return $createVideoDto;
         }
 
         $data           = $result['response'] ?? [];
-        $createVideoDto = new CreateVideoDto();
         $createVideoDto->setVideoId($data['media_id'] ?? null);
         $createVideoDto->setTitle($data['title'] ?? null);
 
         return $createVideoDto;
     }
 
-    public function updateVideo(string $videoId, $title, $description = null)
+    public function updateVideo(string $videoId, $title, ?string $description = null): ?array
     {
         $data = [
             'media_id' => $videoId,
@@ -233,7 +235,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         return true;
     }
 
-    public function getVideoPlayerScript(string $videoId)
+    public function getVideoPlayerScript(string $videoId): ?string
     {
         $result = $this->post('medias', [
             'media_id' => $videoId,
@@ -244,7 +246,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         $result = $result->json();
         $video  = $result['response'][0];
         if (!isset($video['progress']['ready_to_play']) || !$video['progress']['ready_to_play']) {
-            return false;
+            return null;
         }
 
         return $video['embed_script'];

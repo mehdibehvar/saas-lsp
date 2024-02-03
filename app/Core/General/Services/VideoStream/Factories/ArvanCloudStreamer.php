@@ -21,6 +21,7 @@ use App\Core\General\Services\VideoStream\Contracts\VideoStreamProviderInterface
 use App\Core\General\Services\VideoStream\DTOs\ArvanCloudChannelCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\CreateVideoDto;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 
 class ArvanCloudStreamer implements VideoStreamProviderInterface
@@ -30,10 +31,10 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return config('services.video_streaming.api_key');
     }
 
-    public function request(string $httpVerb, string $uri, array $data = [])
+    public function request(string $httpVerb, string $uri, array $data = []): Response
     {
         $uri  = trim($uri, '/');
-        $http = Http::retry(3, 100)->withHeaders([
+        $http = Http::retry(config('streaming.retry'), config('streaming.sleep-milliseconds'))->withHeaders([
             'Content-Type'  => 'application/json',
             'Authorization' => $this->apiKey(),
         ]);
@@ -45,22 +46,22 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $http->{$httpVerb}($url, $data);
     }
 
-    public function get(string $uri, array $data = [])
+    public function get(string $uri, array $data = []): Response
     {
         return $this->request('get', $uri, $data);
     }
 
-    public function post(string $uri, array $data = [])
+    public function post(string $uri, array $data = []): Response
     {
         return $this->request('post', $uri, $data);
     }
 
-    public function patch(string $uri, array $data = [])
+    public function patch(string $uri, array $data = []): Response
     {
         return $this->request('patch', $uri, $data);
     }
 
-    public function delete(string $uri, array $data = [])
+    public function delete(string $uri, array $data = []): Response
     {
         return $this->request('delete', $uri, $data);
     }
@@ -70,7 +71,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $result->successful();
     }
 
-    public function getChannels(int $page = null, $perPage = null)
+    public function getChannels(?int $page = null, ?int $perPage = null): ?array
     {
         $queryString = '?';
         $data        = [];
@@ -91,7 +92,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $jsonData->getCollectionData();
     }
 
-    public function getChannel(string $channelId)
+    public function getChannel(string $channelId): ?array
     {
         $result = $this->get('channels/' . $channelId);
         if (!$this->succeed($result)) {
@@ -103,7 +104,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $jsonData->getMakeData();
     }
 
-    public function createChannel(string $name, string $description = null, array $payload = null)
+    public function createChannel(string $name, string $description = null, array $payload = null): ?array
     {
         $data['title'] = $name;
         if (null !== $description) {
@@ -123,7 +124,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $jsonData->getMakeData();
     }
 
-    public function updateChannel(string $channelId, string $name, string $description = null, array $payload = null)
+    public function updateChannel(string $channelId, string $name, ?string $description = null, ?array $payload = null): ?array
     {
         $data['title'] = $name;
         if (null !== $description) {
@@ -153,7 +154,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return true;
     }
 
-    public function getVideos(string $channelId, int $page = null, $perPage = null)
+    public function getVideos(string $channelId, int $page = null, $perPage = null): ?array
     {
         $queryString = '?';
         $data        = [];
@@ -174,7 +175,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $jsonData->getCollectionData();
     }
 
-    public function getVideo(string $videoId)
+    public function getVideo(string $videoId): ?array
     {
         $result = $this->get('videos/' . $videoId);
         if (!$this->succeed($result)) {
@@ -195,13 +196,15 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
             $data = array_merge($data, $payload);
         }
 
+        $createVideoDto = new CreateVideoDto();
+
         $result = $this->post('channels/' . $channelId . '/videos', $data);
         if (!$this->succeed($result)) {
-            return null;
+            $createVideoDto->setStatusCode($result->status());
+            return $createVideoDto;
         }
 
         $data           = $result->json()['data'] ?? [];
-        $createVideoDto = new CreateVideoDto();
         $createVideoDto->setVideoId($data['id'] ?? null);
         $createVideoDto->setTitle($data['title'] ?? null);
         $createVideoDto->setUserId($data['user_id'] ?? null);
@@ -209,7 +212,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return $createVideoDto;
     }
 
-    public function updateVideo(string $videoId, $title, $description = null)
+    public function updateVideo(string $videoId, $title, ?string $description = null): ?array
     {
         $data          = [];
         $data['title'] = $title;
@@ -236,11 +239,11 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         return true;
     }
 
-    public function getVideoPlayerScript(string $videoId)
+    public function getVideoPlayerScript(string $videoId): ?string
     {
         $result = $this->getVideo($videoId);
         if (!isset($result['data']['player_url'])) {
-            return false;
+            return null;
         }
         $config = explode('config=', $result['data']['player_url'])[1];
 

@@ -27,6 +27,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\Response;
 
 class ProductItemAttachmentService
 {
@@ -85,7 +86,9 @@ class ProductItemAttachmentService
         }
 
         $response = $this->videoStream?->createVideo($product->stream_id, $attachment->title, Storage::url($attachment->url));
-
+        if(!$response->isSuccessful()){
+            throw ProductItemApplicationException::streamingFileAttachmentNotCreated();
+        }
         $attachment->stream_id      = $response->getVideoId();
         $attachment->stream_service = $this->serviceDTO->getProductItem()->product->stream_service;
         $attachment->save();
@@ -166,7 +169,7 @@ class ProductItemAttachmentService
         try {
             return $this->streamSetting ? new VideoStream() : null;
         } catch (\Exception $exception) {
-            Log::warning($exception->getMessage());
+            Log::error($exception->getMessage());
         }
 
         return null;
