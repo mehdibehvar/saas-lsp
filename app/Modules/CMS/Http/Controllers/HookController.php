@@ -30,6 +30,7 @@ use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Excel\HookDownloadExcel;
 use App\Modules\CMS\Http\Filters\HookFilter;
+use App\Modules\CMS\Http\Requests\Web\ExportLogRequest;
 use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
 use App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection;
 use App\Modules\CMS\Services\HookFileHashMakerService;
@@ -175,7 +176,7 @@ class HookController extends Controller
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }
 
-    public function exportLog(Request $request, Hook $hook)
+    public function exportLog(ExportLogRequest $request, Hook $hook)
     {
         $fileExtension    = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
         $allowedExtension = config('cms.allowed-hook-export-extensions');
@@ -191,9 +192,17 @@ class HookController extends Controller
             ]);
         }
 
+        $columns = $request->has('columns')
+        ? explode(',', $request->get('columns'))
+        : [];
+        $excel = new HookDownloadExcel($hook);
+        if($columns){
+            $excel->setColumns($columns);
+        }
+
         return Excel::download(
-            new HookDownloadExcel($hook),
-            sprintf('log-file-%s.%s', $hook->slug, $fileExtension),
+            $excel,
+            sprintf('%s.%s', $hook->slug, $fileExtension),
             ucfirst($fileExtension),
         );
     }

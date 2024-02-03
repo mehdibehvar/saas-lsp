@@ -19,8 +19,12 @@
         <div class="list-col sm align-items-end">
             <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
-        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download-r"
-           target="_blank"></a>
+        <span class="dropdown left rtl border-radius-50 d-block">
+            <button class="row-icon btn-circle sm si-file-download-r"></button>
+            <div class="menu xl p-2 gap-2">
+                @relativeInclude('._hooks-excel-btns',['hook' => $hook])
+            </div>
+        </span>
         <span class="sm copy-toast row-icon btn-circle si-external-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لینک کوتاه' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
               data-value="{{ $hook->short_links['landing']['short-url'] }}"></span>
 
