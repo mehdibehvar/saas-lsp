@@ -128,6 +128,13 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
         return $this->columns;
     }
 
+    /*
+     * If columns of the given collection needs to be edited, like created at that
+     * should be converted to persian format, this method will look up
+     * for a method named exactly like the column name in this class
+     * and will pass the value to the method to convert it, but if there is not any
+     * method for the column, the actual value of the column will be returned.
+     * */
     public function generateHookDownloadData(HookDownload $hookDownload): array
     {
         $data = [];
