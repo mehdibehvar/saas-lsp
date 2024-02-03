@@ -501,14 +501,11 @@ export default {
 .input-group span.p-dropdown-label.p-inputtext {
     margin-top: -9px !important;
 }
-
 .p-dropdown .p-dropdown-clear-icon {
     right: unset !important;
     left: 3rem !important;
 }
-
 .ck-content {
     height: 200px;
 }
-
 </style>

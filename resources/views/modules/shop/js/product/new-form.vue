@@ -102,7 +102,7 @@ const save = () => {
     axios
         .post("/shop/product/save", { ...fields.value })
         .then((res) => {
-            toast(res.data.message,'success');
+            toast(res.data.message, "success");
             isLoading.value = false;
             if (props.actionForm === "create") {
                 window.location.href = "/shop/product/list";
@@ -111,9 +111,9 @@ const save = () => {
         .catch((error) => {
             isLoading.value = false;
             if (error.response?.status === 422) {
-                toast(error.response.data.message,'danger');
+                toast(error.response.data.message, "danger");
             } else {
-                toast("خطایی رخ داده است",'danger');
+                toast("خطایی رخ داده است", "danger");
             }
         });
 };
@@ -183,7 +183,9 @@ const searchRecommendProduct = (event) => {
 };
 
 const addRecommendProduct = () => {
-    if (selectedRecommendProduct) {
+    if (!selectedRecommendProduct.value) {
+        return;
+    } else {
         fields.value.recommended_products.push(selectedRecommendProduct.value);
         selectedRecommendProduct.value = null;
     }
@@ -311,11 +313,10 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
     return s.join(dec);
 };
 const handleVariantStored = (variantData) => {
-  fields.value.variants.push(variantData);
-  console.log(fields.value.variants);
+    fields.value.variants.push(variantData);
 };
-const handleVariantEdit = ({index,data}) => {
-  fields.value.variants[index]=data;
+const handleVariantEdit = ({ index, data }) => {
+    fields.value.variants[index] = data;
 };
 </script>
 
@@ -350,9 +351,9 @@ const handleVariantEdit = ({index,data}) => {
                 </div>
                 <div class="content padding">
                     <div class="row justify-content-center">
-                        <div class="col-lg-10 padding-y">
+                        <div class="col-12 col-lg-10 padding-y">
                             <div class="row align-items-center">
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <div class="input-group">
                                         <label>عنوان فارسی</label>
                                         <input
@@ -361,7 +362,7 @@ const handleVariantEdit = ({index,data}) => {
                                         />
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <div class="input-group ltr">
                                         <label>English Title</label>
                                         <input
@@ -371,7 +372,7 @@ const handleVariantEdit = ({index,data}) => {
                                         />
                                     </div>
                                 </div>
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <AutoComplete
                                         option-label="name_fa"
                                         v-model="fields.brand"
@@ -380,7 +381,7 @@ const handleVariantEdit = ({index,data}) => {
                                         placeholder="جستجوی برند..."
                                     />
                                 </div>
-                                <div class="col-6">
+                                <div class="col-12 col-sm-6">
                                     <div class="input-group ltr">
                                         <label>Slug</label>
                                         <input
@@ -413,7 +414,6 @@ const handleVariantEdit = ({index,data}) => {
                                         v-model="fields.long_description"
                                     ></ckeditor>
                                 </div>
-
                                 <div class="col-12 mt-5">
                                     <div
                                         class="d-flex align-items-center justify-content-between"
@@ -456,12 +456,25 @@ const handleVariantEdit = ({index,data}) => {
                                             ) in fields.variants"
                                             class="list-row sm grid"
                                         >
-                                            <div class="d-flex justify-content-between align-items-center px-2 py-1" >
-                                                <div class="d-flex align-items-center justify-items-center gap-2" >
-                                                    <div style=" width: 20px; height: 20px; border-radius: 50%; " :style="{ backgroundColor: variant.value?.color_code }"></div>
-                                                    <span>{{ variant.value?.value_fa }}</span>
+                                            <div
+                                                class="d-flex align-items-center justify-content-between px-2 py-1"
+                                            >
+                                                <div class="variant-title">
+                                                    <div
+                                                        class="variant-disk"
+                                                        :style="{
+                                                            backgroundColor:
+                                                                variant.value
+                                                                    ?.color_code,
+                                                        }"
+                                                    ></div>
+                                                    <span>{{
+                                                        variant.value?.value_fa
+                                                    }}</span>
                                                 </div>
-                                                <div class="d-flex gap-2">
+                                                <div
+                                                    class="d-flex flex-column gap-1"
+                                                >
                                                     <span>
                                                         قیمت اصلی :
                                                         {{
@@ -471,7 +484,9 @@ const handleVariantEdit = ({index,data}) => {
                                                         }}
                                                         تومان</span
                                                     >
-                                                    |
+                                                    <div
+                                                        class="seperator"
+                                                    ></div>
                                                     <span
                                                         >قیمت با تخفیف :
                                                         {{
@@ -483,7 +498,7 @@ const handleVariantEdit = ({index,data}) => {
                                                     >
                                                 </div>
                                                 <div
-                                                    class="d-flex justify-items-center gap-2"
+                                                    class="d-flex flex-column justify-items-center gap-1"
                                                 >
                                                     <button
                                                         class="btn"
@@ -563,7 +578,7 @@ const handleVariantEdit = ({index,data}) => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row mt-3">
+                                    <div class="row mt-1 gy-4">
                                         <div
                                             v-for="(
                                                 image, index
@@ -617,9 +632,13 @@ const handleVariantEdit = ({index,data}) => {
                                             <AutoComplete
                                                 placeholder="جستجو در بین محصولات"
                                                 option-label="title_fa"
-                                                v-model="selectedRecommendProduct"
+                                                v-model="
+                                                    selectedRecommendProduct
+                                                "
                                                 :suggestions="recommendProducts"
-                                                @complete="searchRecommendProduct"
+                                                @complete="
+                                                    searchRecommendProduct
+                                                "
                                             />
                                         </div>
                                         <div>
@@ -635,7 +654,9 @@ const handleVariantEdit = ({index,data}) => {
                                 </div>
                                 <div class="col-12">
                                     <div
-                                        v-for="(product, index) in fields.recommended_products"
+                                        v-for="(
+                                            product, index
+                                        ) in fields.recommended_products"
                                         class="list-row sm grid"
                                     >
                                         <div
@@ -757,7 +778,11 @@ const handleVariantEdit = ({index,data}) => {
             </section>
         </div>
 
-        <VariantModalNew ref="variantModalRef" @variantStored="handleVariantStored" @variantEdit="handleVariantEdit"/>
+        <VariantModalNew
+            ref="variantModalRef"
+            @variantStored="handleVariantStored"
+            @variantEdit="handleVariantEdit"
+        />
     </div>
 </template>
 
@@ -765,7 +790,6 @@ const handleVariantEdit = ({index,data}) => {
 .p-autocomplete {
     width: 100%;
 }
-
 .input-group span.p-dropdown-label.p-inputtext {
     margin-top: -9px !important;
 }
@@ -784,5 +808,22 @@ const handleVariantEdit = ({index,data}) => {
     padding: 5px 8px;
     font-size: 14px;
     font-weight: 500;
+}
+.variant-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+.variant-disk {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+.seperator {
+    width: 100%;
+    height: 1px;
+    background: var(--secondary);
+    opacity: 0.5;
 }
 </style>
