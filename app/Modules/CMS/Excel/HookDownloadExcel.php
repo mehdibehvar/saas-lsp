@@ -76,7 +76,12 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     public function headings(): array
     {
-        return $this->getHeadingList();
+        $heading = [];
+        foreach ($this->getColumns() as $column) {
+            $heading[] = $this->persianColumns[$column];
+        }
+
+        return $heading;
     }
 
     public function styles(Worksheet $sheet)
@@ -134,16 +139,6 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
         }
 
         return $data;
-    }
-
-    private function getHeadingList(): array
-    {
-        $heading = [];
-        foreach ($this->getColumns() as $column) {
-            $heading[] = $this->persianColumns[$column];
-        }
-
-        return $heading;
     }
 
     private function referrers(HookDownload $hookDownload): string
