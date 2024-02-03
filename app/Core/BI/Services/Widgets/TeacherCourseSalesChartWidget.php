@@ -40,14 +40,12 @@ class TeacherCourseSalesChartWidget extends BaseWidget implements WidgetTabable
     public function init(): void
     {
         $productIds = Product::query()
-            ->whereJsonContains('teachers', [
-                'id' => (string) $this->user->id,
-            ])
-            ->orWhereJsonContains('teachers', [
-                'id' => $this->user->id,
-            ])
-            ->get(['id'])->pluck('id')->toArray()
-        ;
+            ->whereHas('teacherFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+            )
+            ->get(['id'])
+            ->pluck('id')
+            ->toArray();
 
         $sales          = $this->getSaleData($productIds);
         $salesLastMonth = $this->getSaleLastMonthData($productIds);

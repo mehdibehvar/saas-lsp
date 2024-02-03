@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
@@ -26,8 +27,6 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Faculty\Entities\Faculty;
-use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -40,6 +39,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -63,8 +63,6 @@ use Illuminate\Support\Facades\Vite;
  * @property array pre_reqs
  * @property array tags
  * @property array gift_products
- * @property array $teachers
- * @property array $mentors
  * @property array $meta
  * @property array $seo
  * @property array $persona_ids
@@ -84,7 +82,6 @@ use Illuminate\Support\Facades\Vite;
  * @property string landing_url
  * @property int is_protected
  * @property string url
- * @property array faculty
  * @property string interviewers
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
@@ -106,11 +103,8 @@ class Product extends BaseModel
         'tags'            => 'array',
         'interviewer_ids' => 'array',
         'gift_products'   => 'array',
-        'faculty'         => 'array',
         'free_access'     => 'array',
         'persona_ids'     => 'array',
-        'teachers'        => 'array',
-        'mentors'         => 'array',
         'meta'            => 'array',
         'seo'             => 'array',
         'is_on_sale'      => 'boolean',
@@ -124,8 +118,7 @@ class Product extends BaseModel
         'type', 'supertype', 'age_range', 'support_type', 'slug',
         'title', 'description', 'stream_service', 'stream_id', 'starts_at',
         'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
-        'tags', 'gift_products', 'teachers', 'mentors', 'estimated_time',
-        'faculty', 'meta',
+        'tags', 'gift_products', 'estimated_time', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
@@ -173,33 +166,6 @@ class Product extends BaseModel
     }
 
     // Functions
-    public function mainTeacher(): ?User
-    {
-        $teachers = $this->teachers;
-
-        if (empty($teachers)) {
-            return null;
-        }
-
-        return User::with(['employee.position', 'resume'])->find($teachers[array_key_first($teachers)]['id'] ?? null);
-    }
-
-    public function allFacultyMembersExceptsMainTeacher(): array
-    {
-        $teachers = $this->teachers ?? [];
-        $mentors  = $this->mentors  ?? [];
-
-        if (isset($teachers[array_key_first($teachers)])) {
-            unset($teachers[array_key_first($teachers)]);
-        }
-
-        $teachers  = array_filter(array_column($teachers, 'id'));
-        $mentors   = array_filter($mentors);
-        $faculties = array_merge($teachers, $mentors);
-
-        return Faculty::with(['user.resume'])->whereIn('user_id', $faculties)->get()->toArray();
-    }
-
     public function remove(): void
     {
         if ($this->enrollments->count() > 0) {
@@ -290,34 +256,35 @@ class Product extends BaseModel
         return $this->id;
     }
 
-    public function addMentor(int $mentorId): void
-    {
-        $faculty = $this->faculty ?? [];
-
-        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-            throw ProductApplicationException::mentorAlreadyExists();
-        }
-
-        $faculty['mentors'][] = $mentorId;
-
-        $this->faculty = $faculty;
-
-        $this->save();
-    }
-
-    public function removeMentor(int $mentorId): void
-    {
-        $faculty = $this->faculty ?? [];
-
-        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-            throw ProductApplicationException::mentorDoesNotExists();
-        }
-        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
-
-        $this->faculty = $faculty;
-
-        $this->save();
-    }
+    // TODO remove this after fix faculty(teacher, mentor) list
+//    public function addMentor(int $mentorId): void
+//    {
+//        $faculty = $this->faculty ?? [];
+//
+//        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
+//            throw ProductApplicationException::mentorAlreadyExists();
+//        }
+//
+//        $faculty['mentors'][] = $mentorId;
+//
+//        $this->faculty = $faculty;
+//
+//        $this->save();
+//    }
+//
+//    public function removeMentor(int $mentorId): void
+//    {
+//        $faculty = $this->faculty ?? [];
+//
+//        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
+//            throw ProductApplicationException::mentorDoesNotExists();
+//        }
+//        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
+//
+//        $this->faculty = $faculty;
+//
+//        $this->save();
+//    }
 
     public function itemsCount(string $itemType): int
     {
@@ -375,11 +342,6 @@ class Product extends BaseModel
     public function getInterviewersAttribute()
     {
         return User::whereIn('id', $this->interviewer_ids ?? [])->get();
-    }
-
-    public function getTeacherIdsAttribute(): array
-    {
-        return $this->faculty['teachers'] ?? [];
     }
 
     public function setBannerUrlAttribute($value): void
@@ -569,16 +531,6 @@ class Product extends BaseModel
         return Lang::toPersian(number_format($this->price));
     }
 
-    public function getTeachersIdAttribute(): array
-    {
-        return collect($this->teachers)->pluck('id')->toArray();
-    }
-
-    public function getTeachersShareAttribute(): array
-    {
-        return collect($this->teachers)->pluck('share')->toArray();
-    }
-
     public function getAttachmentDurationSumAttribute(): int
     {
         return (int) ($this->meta['attachment_duration_sum'] ?? 0);
@@ -701,8 +653,26 @@ class Product extends BaseModel
         return $this->belongsTo(Community::class);
     }
 
-    protected static function newFactory()
+    public function userFaculty(): BelongsToMany
     {
-        return ProductFactory::new();
+        return $this->belongsToMany(User::class, 'lms_product_faculty', 'product_id', 'user_id')
+            ->withPivot(['type', 'level', 'is_main', 'share'])
+            ->withTimestamps();
+    }
+
+    public function teacherFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher);
+    }
+
+    public function mentorFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Mentor);
+    }
+
+    public function mainTeacherFaculty(): BelongsToMany
+    {
+        return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
+            ->where('lms_product_faculty.is_main', true);
     }
 }
