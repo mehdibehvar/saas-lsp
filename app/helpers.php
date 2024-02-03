@@ -41,8 +41,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
 
-if(!function_exists('build_full_url')){
-    function build_full_url(string $baseUrl, ?string $path = null): string {
+if(!function_exists('build_full_url')) {
+    function build_full_url(string $baseUrl, ?string $path = null): string
+    {
         $baseUrl = rtrim($baseUrl, '/') . '/';
         if(is_null($path)) {
             return $baseUrl;

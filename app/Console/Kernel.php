@@ -136,7 +136,7 @@ class Kernel extends ConsoleKernel
         ;
 
         $schedule->call(static fn () => Artisan::call('notification:scan'))
-            ->hourly()
+            ->everyMinute()
             ->name('Scan notifications')
             ->withoutOverlapping()
         ;
