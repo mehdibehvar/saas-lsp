@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CreateVideoDto
 {
-    private ?string $videoId;
+    private string $videoId;
 
     private ?string $userId;
 
@@ -31,12 +31,12 @@ class CreateVideoDto
 
     private string $error;
 
-    public function getVideoId(): ?string
+    public function getVideoId(): string
     {
         return $this->videoId;
     }
 
-    public function setVideoId(?string $videoId): self
+    public function setVideoId(string $videoId): self
     {
         $this->videoId = $videoId;
 
