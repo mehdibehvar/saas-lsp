@@ -10,7 +10,7 @@
                 </div>
                 <div class="text">
                     <span class="title">{{ $enrollment->entity->title }}</span>
-                    <small class="subtitle">{{$enrollment->entity->mainTeacher()?->full_name }}</small>
+                    <small class="subtitle">{{$enrollment->entity->mainTeacher->full_name }}</small>
                 </div>
             </div>
             <div class="progress-section">

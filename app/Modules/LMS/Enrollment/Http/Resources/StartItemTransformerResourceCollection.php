@@ -18,8 +18,6 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
     private ?EnrollmentLog $userChapterLog = null;
     private Collection $chapterItems;
     private Collection $topics;
-    private Collection $reviews;
-    private array $reviewsCount;
     private ProductItem $chapter;
     private ?ProductItem $nextChapter = null;
     private ?ProductItem $prevChapter = null;
@@ -44,8 +42,9 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
             'nextItem' => $this->nextItem,
             'prevItem' => $this->prevItem,
             'topics' => $this->topics,
-            'reviews' => $this->reviews,
-            'reviewsCount' => $this->reviewsCount,
+            'reviews' => $this->resource->reviews,
+            'reviewsCount' => $this->resource->reviews_count,
+            'separatedReviewsCount' => $this->getReviewsCount(),
             'user' => $this->user,
             'product' => $this->product,
             'feedbackSuccessMessageRedirect' => sprintf("مرسی %s عزیز، در حال انتقال به جلسه بعدی", $this->user->full_name),
@@ -137,24 +136,20 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
         return $this;
     }
 
-    public function setReviews(Collection $reviews): self
+    public function getReviewsCount(): array
     {
-        $this->reviews = $reviews;
+        $count = [];
 
-        return $this;
-    }
-
-    public function setReviewsCount(Collection $reviewsCount): self
-    {
         foreach (ReviewRate::cases() as $case) {
-            $this->reviewsCount[] = [
+            $name = str($case->name)->snake()->value();
+            $count[] = [
                 'title' => $case->toPersian(),
+                'count' => $this->resource->{$name},
                 'icon_url' => $case->toEmoji(),
-                'count' => isset($reviewsCount[$case->value]) ? $reviewsCount[$case->value]->count() : 0,
             ];
         }
 
-        return $this;
+        return $count;
     }
 
     public function setUser(User $user): self

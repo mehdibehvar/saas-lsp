@@ -17,8 +17,9 @@ class TeacherFilterWidget extends BaseWidget
     public function filter(): Filter
     {
         $options = Product::query()
-            ->whereJsonContains('teachers', ['id' => (string) $this->user->id])
-            ->orWhereJsonContains('teachers', ['id' => $this->user->id])
+            ->whereHas('teacherFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+            )
             ->get(['id', 'title'])
             ->pluck('title_short', 'id')
             ->toArray();

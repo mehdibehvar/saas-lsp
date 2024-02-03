@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 
 class FacultyMemberResourceCollection extends JsonResource
 {
-    public function __construct($resource, private $user, private ?Resume $resume = null, private $products = null)
+    public function __construct($resource, private ?Resume $resume = null, private $products = null)
     {
         parent::__construct($resource);
     }
@@ -21,21 +21,12 @@ class FacultyMemberResourceCollection extends JsonResource
         return [
             'user' => [
                 'avatar_url' => [
-                    'small' => $this->user->avatar_url,
-                    'large' => str_replace('s=80', 's=200', $this->user->avatar_url),
+                    'small' => $this->avatar_url,
+                    'large' => str_replace('s=80', 's=200', $this->avatar_url),
                 ],
-                'slug' => $this->user->slug,
+                'slug' => $this->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
-            'faculty' => !is_null($this->resource) ? [
-                'id' => $this->id,
-                'user_id' => $this->user_id,
-                'type' => $this->type,
-                'status' => $this->faculrt_status,
-                'quality_score' => $this->quality_score,
-                'created_at' => $this->created_at,
-                'updated_at' => $this->updated_at,
-            ] : [],
             'products' => $this->products ? ProductsWithDemoItemResourceCollection::collection($this->products) : null,
             'products_total_duration' => $this->products ? $this->getTotalOfAllProductAttachmentDuration() : null,
             'random_demo_items' => $this->getRandomDemoItems($request, $this->products),

@@ -12,6 +12,7 @@ class UserResumeCollection extends JsonResource
             'id' => $this->id,
             'user_id' => $this->user_id,
             'type' => $this->type,
+            'level' => $this->level,
             'target' => $this->target,
             'status' => $this->status,
             'avatar_url' => $this->avatar_url,

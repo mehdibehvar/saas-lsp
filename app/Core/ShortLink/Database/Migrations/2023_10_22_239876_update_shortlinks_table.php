@@ -10,7 +10,7 @@ return new class extends Migration {
         Schema::table('core_shortlinks', function (Blueprint $table) {
             $table->unsignedBigInteger('id', true)->change();
 
-            $table->string('slug', 64)->after('provider_id');
+            $table->string('slug', 64)->after('short_url');
             $table->string('url', 2048)->change();
 
             $table->unique(['slug', 'domain_id'], 'core_shortlinks_slug_domain_id_unique');
