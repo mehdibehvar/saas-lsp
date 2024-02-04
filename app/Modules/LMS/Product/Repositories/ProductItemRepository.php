@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Repositories;
 
+use App\Modules\LMS\Product\Criterias\ProductItemCountAndProductCountByTypeCriteria;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class ProductItemRepository extends BaseRepository
 {
@@ -36,5 +38,16 @@ class ProductItemRepository extends BaseRepository
     public function model()
     {
         return ProductItem::class;
+    }
+
+    public function getItemCountByProductTypes(array $productTypes): Collection
+    {
+        return $this->newQuery()
+            ->whereNot('published_at', null)
+            ->pushCriteria(resolve(ProductItemCountAndProductCountByTypeCriteria::class, [
+                'types' => $productTypes,
+            ]))
+            ->get()
+        ;
     }
 }
