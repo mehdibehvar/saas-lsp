@@ -1,12 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $order->user?->avatar_url }}"
-                 alt="{{ $order->user->display_name }}">
-            <div class="list-col">
-                <span class="title">{{ $order->user->display_name }}</span>
-                <small class="subtitle">{{ $order->user->mobile ?? $order->user->email }}</small>
-            </div>
+            <x-user-info :user="$order->user"></x-user-info>
             <div class="separator si-receipt d-none d-lg-flex"></div>
             <div class="list-col lg">
                 <span class="title">
@@ -29,17 +24,6 @@
         </div>
         <span class="title d-none d-xl-block text-center">
             <span class="title d-none d-xl-flex fs-14">
-                <span class="title d-none d-xl-flex fs-14">
-                    وضعیت پرداخت:
-                </span>
-                <span class="title d-none d-xl-flex fs-14 {{ $order->payment_status->toClass() }}">
-                    {{ $order->payment_status->toPersian() }}
-                </span>
-            </span>
-            <span class="title d-none d-xl-flex fs-14">
-                <span class="title d-none d-xl-flex fs-14">
-                    وضعیت سفارش:
-                </span>
                 <span class="title d-none d-xl-flex fs-14">
                     {{ $order->status->name_fa }}
                 </span>

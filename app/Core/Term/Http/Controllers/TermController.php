@@ -8,6 +8,7 @@ use App\Core\Term\Enums\TermType;
 use App\Core\Term\Events\TermCreated;
 use App\Core\Term\Events\TermDeleted;
 use App\Core\Term\Events\TermUpdated;
+use App\Core\Term\Utilities\TermUtility;
 use App\Core\Term\Validators\CreateTermValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
@@ -24,8 +25,9 @@ class TermController extends Controller
 
     public function list(Request $request)
     {
-        if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module')))
+        if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module'))) {
             abort(401);
+        }
 
         $module = $request->get('type') == TermType::Tag->value ? '' : $request->get('module');
 
@@ -37,6 +39,24 @@ class TermController extends Controller
             ->byModule($module)
             ->latest()
             ->get();
+
+        foreach ($terms as $term) {
+            switch ($request->get('module')) {
+                case 'shop':
+                    $term->relation_children_link = route('shop.product.list', ['category'=> $term->id]);
+                    if ($term->parent_id == null) {
+                        $term->load('childrenNodes', 'shopProducts');
+                        $term->relation_children_count = collect(
+                            TermUtility::flatDescendants($term, 'shopProducts', 'childrenNodes')
+                        )
+                            ->flatten()
+                            ->count();
+                    } else {
+                        $term->relation_children_count = $term->shopProducts()->count();
+                    }
+                    break;
+            }
+        }
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -53,7 +73,9 @@ class TermController extends Controller
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
         $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
 
-        if ($createTermValidator['type'] == 'tag') $createTermValidator['module'] = TermModule::General->value;
+        if ($createTermValidator['type'] == 'tag') {
+            $createTermValidator['module'] = TermModule::General->value;
+        }
 
         $term = Term::create($createTermValidator);
 

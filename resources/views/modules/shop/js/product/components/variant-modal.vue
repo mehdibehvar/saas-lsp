@@ -24,7 +24,7 @@
                     <div class="col-lg-6">
                         <div class="input-group">
                             <label>قیمت اصلی</label>
-                            <vue-number v-model="fields.price" v-bind="numberFormatConfig"></vue-number>
+                            <vue-number @input:model-value="equalToPricePercent" v-model="fields.price" v-bind="numberFormatConfig"></vue-number>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -125,7 +125,10 @@ export default {
             Object.assign(this.$data.fields, fields);
             this.currentIndex = index;
         },
-    }
+        equalToPricePercent(value){
+            this.fields.price_percent = value;
+        }
+    },
 }
 </script>
 

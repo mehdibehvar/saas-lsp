@@ -2,7 +2,7 @@
     <div class="list-row sm grid">
         <div class="content {{ $term->terms->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
-                <div class="list-col lg d-flex">
+                <div class="list-col md d-flex">
                     <div class="title fw-700">
                         <span>
                             <div class="md">{{ $term->name_fa }}</div>
@@ -12,10 +12,20 @@
                 </div>
                 <i class="separator"></i>
                 <div
-                    class="list-col md fs-14 fw-700 text-secondary">
+                    class="list-col sm fs-14 fw-700 text-secondary">
                     <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $term->module->toPersian() }}
                 </div>
+                <i class="separator"></i>
+                @if($term->relation_children_count !== null)
+                    <div
+                        class="list-col md fs-14 fw-700 text-secondary">
+                        <span class="text-secondary-20">تعداد آیتم ها : </span>
+                        <a href="{{$term->relation_children_link}}">
+                            {{ $term->relation_children_count }}
+                            آیتم </a>
+                    </div>
+                @endif
             </div>
             @if($term->terms->count() > 0)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle" data-tooltip="فرزندها"></button>
