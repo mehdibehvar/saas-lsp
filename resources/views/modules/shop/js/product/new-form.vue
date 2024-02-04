@@ -4,6 +4,8 @@ import "vue-loading-overlay/dist/vue-loading.css";
 import Dropdown from "primevue/dropdown";
 import AutoComplete from "primevue/autocomplete";
 import VariantModalNew from "./components/variant-modal-new.vue";
+import ImageGallery from "./components/ImageGallery.vue";
+import SuggestedProducts from "./components/SuggestedProducts.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import { useConfirm } from "primevue/useconfirm";
 import {
@@ -22,6 +24,8 @@ defineComponent({
         AutoComplete,
         ConfirmDialog,
         VariantModalNew,
+        ImageGallery,
+        SuggestedProducts,
     },
 });
 const props = defineProps({
@@ -38,8 +42,6 @@ const categories = ref([]);
 const attributes = ref([]);
 const effectiveAttribute = ref({});
 const brands = ref([]);
-const recommendProducts = ref([]);
-const selectedRecommendProduct = ref(null);
 const uploadPercent = ref(0);
 const fields = ref({
     title_fa: "",
@@ -91,6 +93,7 @@ onMounted(() => {
             .catch((error) => {
                 isLoading.value = false;
                 toast("خطایی رخ داده است", "danger");
+                console.log(error);
             });
     }
 });
@@ -163,26 +166,7 @@ const searchBrand = (event) => {
         });
 };
 
-const searchRecommendProduct = (event) => {
-    const nti = fields.value.recommended_products
-        .map((item) => `nti[]=${item.id}`)
-        .join("&");
-    axios
-        .get(
-            `/shop/product/list?s=${event.query}&category_id=${fields.value.category.id}&${nti}`,
-            {
-                headers: { Authorization: `Bearer ${authToken.value}` },
-            }
-        )
-        .then((res) => {
-            recommendProducts.value = res.data.data.products.data;
-        })
-        .catch((error) => {
-            console.error(error);
-        });
-};
-
-const addRecommendProduct = () => {
+const handleAddRecProduct = (selectedRecommendProduct) => {
     if (!selectedRecommendProduct.value) {
         return;
     } else {
@@ -191,11 +175,11 @@ const addRecommendProduct = () => {
     }
 };
 
-const deleteRecommendProduct = (index) => {
+const handleDeleteRecommendProduct = (index) => {
     fields.value.recommended_products.splice(index, 1);
 };
 
-const uploadImage = async () => {
+const handleUploadImage = async () => {
     const onUploadProgress = (progressEvent) => {
         const { loaded, total } = progressEvent;
         let percent = Math.floor((loaded * 100) / total);
@@ -208,7 +192,6 @@ const uploadImage = async () => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("api_key", props.storageApiKey);
-
     try {
         const uploadUrl = storage_action_url() + "/process.php";
         const res = await axios.post(uploadUrl, formData, {
@@ -234,18 +217,19 @@ const uploadImage = async () => {
         fields.value.gallery_images.push(imageRes.data.data);
     } catch (error) {
         uploadPercent.value = 0;
+        toast(error.response.data.data.message, "danger");
         console.error(error);
     }
 };
 
-const selectPrimaryImage = (index) => {
+const handleSelectPrimaryImage = (index) => {
     fields.value.gallery_images.forEach((image) => {
         image.is_main = false;
     });
     fields.value.gallery_images[index].is_main = true;
 };
 
-const deleteImage = (index) => {
+const handleDeleteImage = (index) => {
     const confirmOptions = {
         message: "آیا از حذف این تصویر مطمئنید ؟",
         header: "تاییدیه حذف",
@@ -528,175 +512,25 @@ const handleVariantEdit = ({ index, data }) => {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 mt-5">
-                                    <div
-                                        class="d-flex align-items-center justify-content-between"
-                                    >
-                                        <div>
-                                            <span
-                                                ><b>گالری تصاویر محصول</b></span
-                                            >
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <input
-                                                type="file"
-                                                accept="image/*"
-                                                class="d-none"
-                                                name="file"
-                                                id="file-input"
-                                            />
-                                            <label
-                                                class="btn-outline-primary w-100"
-                                                for="file-input"
-                                                id="file-label"
-                                            >
-                                                <i class="si-plus-r"></i> انتخاب
-                                                فایل
-                                            </label>
-                                            <button
-                                                @click="uploadImage()"
-                                                class="btn-primary w-100"
-                                            >
-                                                آپلود تصویر جدید
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-2">
-                                        <div class="col-md-12">
-                                            <div class="progress">
-                                                <div
-                                                    class="progress-bar"
-                                                    style="--bg: var(--primary)"
-                                                    :style="{
-                                                        width:
-                                                            uploadPercent + '%',
-                                                    }"
-                                                    v-if="uploadPercent > 0"
-                                                >
-                                                    % {{ uploadPercent }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-1 gy-4">
-                                        <div
-                                            v-for="(
-                                                image, index
-                                            ) in fields.gallery_images"
-                                            class="col-lg-3"
-                                        >
-                                            <img
-                                                :src="
-                                                    storage_action_url() +
-                                                    '/s/' +
-                                                    image.attachment.url
-                                                "
-                                                alt=""
-                                                class="w-100 h-100"
-                                            />
-                                            <div
-                                                class="d-flex justify-content-center align-items-center gap-2 mt-2"
-                                            >
-                                                <button
-                                                    @click="deleteImage(index)"
-                                                    class="btn"
-                                                >
-                                                    <i class="si si-trash"></i>
-                                                </button>
-                                                <button
-                                                    @click="
-                                                        selectPrimaryImage(
-                                                            index
-                                                        )
-                                                    "
-                                                    class="btn"
-                                                    :class="{
-                                                        'btn-primary':
-                                                            image.is_main,
-                                                    }"
-                                                >
-                                                    <i class="si si-target"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12 mt-5">
-                                    <div
-                                        class="d-flex align-items-center gap-3"
-                                    >
-                                        <div>
-                                            <span><b>محصولات پیشنهادی</b></span>
-                                        </div>
-                                        <div>
-                                            <AutoComplete
-                                                placeholder="جستجو در بین محصولات"
-                                                option-label="title_fa"
-                                                v-model="
-                                                    selectedRecommendProduct
-                                                "
-                                                :suggestions="recommendProducts"
-                                                @complete="
-                                                    searchRecommendProduct
-                                                "
-                                            />
-                                        </div>
-                                        <div>
-                                            <button
-                                                @click="addRecommendProduct"
-                                                class="btn-outline-primary w-100"
-                                            >
-                                                <i class="si si-plus-r"></i>
-                                                افزودن
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div
-                                        v-for="(
-                                            product, index
-                                        ) in fields.recommended_products"
-                                        class="list-row sm grid"
-                                    >
-                                        <div
-                                            class="d-flex justify-content-between align-items-center px-2"
-                                        >
-                                            <div>
-                                                <img
-                                                    src="https://fakeimg.pl/50x50"
-                                                    alt=""
-                                                />
-                                            </div>
-                                            <div class="d-flex gap-2">
-                                                <span
-                                                    >{{ product?.title_fa }}
-                                                </span>
-                                                |
-                                                <span>{{
-                                                    product.category?.name_fa
-                                                }}</span>
-                                            </div>
-                                            <div>
-                                                <span>2.500.000 تومان</span>
-                                            </div>
-                                            <div>
-                                                <button
-                                                    class="btn"
-                                                    @click="
-                                                        deleteRecommendProduct(
-                                                            index
-                                                        )
-                                                    "
-                                                >
-                                                    <i
-                                                        class="si si-trash-r"
-                                                    ></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <ImageGallery
+                                    :galleryImage="fields.gallery_images"
+                                    :uploadPercent="uploadPercent"
+                                    :storageActionUrl="storage_action_url"
+                                    @selectPrimaryImage="
+                                        handleSelectPrimaryImage
+                                    "
+                                    @deleteImage="handleDeleteImage"
+                                    @uploadImage="handleUploadImage"
+                                />
+                                <SuggestedProducts
+                                    @addRecommendProduct="handleAddRecProduct"
+                                    @deleteRecommendProduct="
+                                        handleDeleteRecommendProduct
+                                    "
+                                    :categoryId="fields.category.id"
+                                    :recProducts="fields.recommended_products"
+                                    :authToken="authToken"
+                                />
                             </div>
                         </div>
                     </div>
@@ -786,7 +620,7 @@ const handleVariantEdit = ({ index, data }) => {
     </div>
 </template>
 
-<style>
+<style lang="scss">
 .p-autocomplete {
     width: 100%;
 }
@@ -825,5 +659,16 @@ const handleVariantEdit = ({ index, data }) => {
     height: 1px;
     background: var(--secondary);
     opacity: 0.5;
+}
+.p-dialog {
+    .p-dialog-footer {
+        display: flex;
+        justify-content: space-between;
+    }
+    .p-dialog-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }
 </style>
