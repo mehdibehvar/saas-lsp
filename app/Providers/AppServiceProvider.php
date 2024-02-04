@@ -19,6 +19,7 @@ namespace App\Providers;
 
 use App\Core\Platform\Entities\Platform;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -72,6 +73,10 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             });
         }
+
+        $trans = Carbon::getTranslator();
+        $trans->addResource('array', require base_path('resources/lang/fa/carbon.php'), 'fa');
+        $trans->setLocale('fa');
 
         // issue: https://github.com/laravel/framework/pull/39210
         // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten
