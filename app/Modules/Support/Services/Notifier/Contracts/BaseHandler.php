@@ -20,9 +20,10 @@ namespace App\Modules\Support\Services\Notifier\Contracts;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\NotificationService\NotificationService;
+use App\Core\Notify\Services\Notifications\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
@@ -84,13 +85,8 @@ abstract class BaseHandler
         }
 
         $product = $this->getProduct();
-        $teachers = $product->teachers ?? null;
-        if (empty($teachers)) {
-            return null;
-        }
-        $teacherId = $teachers[array_key_first($teachers)]['id'] ?? null;
 
-        return User::query()->find($teacherId);
+        return $product->mainTeacherFaculty()->first();
     }
 
     protected function getMentors(): Collection
@@ -101,13 +97,8 @@ abstract class BaseHandler
         }
 
         $product = $this->getProduct();
-        $mentorIds = $product->mentors ?? null;
-        if (empty($mentorIds)) {
-            return new Collection();
-        }
 
-        return User::query()
-            ->whereIn('id', $mentorIds)
+        return $product->mentorFaculty()
             ->withCount('replies')
             ->orderByDesc('replies_count')
             ->limit($mentorCount)
@@ -126,8 +117,8 @@ abstract class BaseHandler
             ->setType($notificationChannel->getNotificationType()->name)
             ->setUsers([$user->id]);
 
-        resolve(NotificationService::class)
-            ->createNotification($notificationDto);
+        resolve(NotificationCreator::class)
+            ->create($notificationDto);
     }
 
     private function needSendNotifyForMentors(mixed $mentorCount): bool

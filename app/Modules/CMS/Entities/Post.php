@@ -131,10 +131,10 @@ class Post extends BaseModel implements ReactableInterface
         $meta = $this->meta;
 
         match ($type) {
-            'views'     => isset($meta['views']) ? $meta['views']             += $value : $meta['views']                 = $value,
-            'rates'     => isset($meta['rates']) ? $meta['rates']             += $value : $meta['rates']                 = $value,
-            'likes'     => isset($meta['likes']) ? $meta['likes']             += $value : $meta['likes']                 = $value,
-            'dislikes'  => isset($meta['dislikes']) ? $meta['dislikes']    += $value : $meta['dislikes']     = $value,
+            'views'     => isset($meta['views']) ? $meta['views']         += $value : $meta['views']                 = $value,
+            'rates'     => isset($meta['rates']) ? $meta['rates']         += $value : $meta['rates']                 = $value,
+            'likes'     => isset($meta['likes']) ? $meta['likes']         += $value : $meta['likes']                 = $value,
+            'dislikes'  => isset($meta['dislikes']) ? $meta['dislikes']   += $value : $meta['dislikes']     = $value,
             'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
@@ -169,8 +169,8 @@ class Post extends BaseModel implements ReactableInterface
     public function personaIds(): Attribute
     {
         return new Attribute(
-            get: fn() => json_decode(($this->attributes['persona_ids'] ?? ''), true) ?? [],
-            set: fn(array $value) => $this->attributes['persona_ids'] = json_encode($value)
+            get: fn () => json_decode($this->attributes['persona_ids'] ?? '', true) ?? [],
+            set: fn (array $value) => $this->attributes['persona_ids'] = json_encode($value)
         );
     }
 
@@ -282,15 +282,21 @@ class Post extends BaseModel implements ReactableInterface
 
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
-        return $query->when($searchKey, static function (Builder $query) use ($searchKey, $inClient): void {
-            $query
-                ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
-                    $query->where('id', '=', $searchKey);
-                })
-                ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                ->orWhere('slug', 'LIKE', "%{$searchKey}%")
-            ;
-        });
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 
     protected static function newFactory()

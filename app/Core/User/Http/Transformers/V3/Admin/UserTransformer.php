@@ -6,7 +6,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\FacultyTransformer;
 use App\Modules\HR\Shared\Http\Transformers\V3\Admin\EmployeeTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\AssessmentTransformer;
@@ -28,7 +27,6 @@ use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
 class UserTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'faculty',
 		'employee',
 		'products',
 		'assessments',
@@ -85,13 +83,6 @@ class UserTransformer extends BaseTransformer
 		'payment_sum',
 		'payment_avg',
 	];*/
-
-    public function includeFaculty(User $user): Item
-    {
-        $faculty = $user->faculty;
-
-        return $this->item($faculty, new FacultyTransformer($this->request), 'faculty');
-    }
 
     public function includeEmployee(User $user): Item
     {

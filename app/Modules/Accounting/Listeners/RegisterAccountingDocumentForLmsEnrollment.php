@@ -5,6 +5,7 @@ namespace App\Modules\Accounting\Listeners;
 use App\Core\User\Entities\User;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Enums\DocumentType;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -68,17 +69,17 @@ class RegisterAccountingDocumentForLmsEnrollment
 
         /** @var LMSProduct $lmsProduct */
         $lmsProduct = $this->item->entity;
-        $teachers = $lmsProduct->teachers;
-        if ($teachers) {
+        $teachers = $lmsProduct->userFaculty()->wherePivot('type', FacultyType::Teacher)->get();
+        if ($teachers->isNotEmpty()) {
             foreach ($teachers as $teacher) {
-                if (!isset($teacher['id']) || !isset($teacher['share']) || intval($teacher['share']) <= 0) {
+                if ($teacher->pivot->share <= 0) {
                     continue;
                 }
-                $teacherShare = round($price * (intval($teacher['share']) / 100));
+                $teacherShare = round($price * (intval($teacher->pivot->share) / 100));
                 // Operating costs -> Course production cost -> teacher cost is debited.
-                $document->newRecord(88, 0, $teacherShare, $paymentAt, $userMorphClass, $teacher['id']);
+                $document->newRecord(88, 0, $teacherShare, $paymentAt, $userMorphClass, $teacher->id);
                 // The teacher share is credited.
-                $document->newRecord(30, $teacherShare, 0, $paymentAt, $userMorphClass, $teacher['id']);
+                $document->newRecord(30, $teacherShare, 0, $paymentAt, $userMorphClass, $teacher->id);
             }
         }
     }

@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
+use App\Modules\LMS\Faculty\Enums\FacultyLevel;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use Carbon\Carbon;
 
 class ProductDTO
@@ -70,9 +72,17 @@ class ProductDTO
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
         $updateProduct->communityId = $data['community_id'] ?? null;
 
-        !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
-        !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
-        !isset($data['teacher3_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher3_id'], 'share' => $data['teacher3_share']];
+        foreach ($data['faculty_id'] ?? [] as $key => $facultyId) {
+            if (!$facultyId) {
+                continue;
+            }
+            $updateProduct->teachers[$facultyId] = [
+                'type' => $data['faculty_type'][$key],
+                'level' => $data['faculty_level'][$key],
+                'share' => $data['faculty_share'][$key],
+                'is_main' => $data['faculty_is_main'][$key],
+            ];
+        }
 
         return $updateProduct;
     }

@@ -1,29 +1,43 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\General\Services\KeyValueStandard\KeyValueCast;
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
 use Illuminate\Database\Eloquent\Builder;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read int $id
- * @property string $name_en
- * @property string $name_fa
- * @property string $driver
- * @property boolean $is_active
- * @property boolean $is_default
- *
+ * @property int          $id
+ * @property string       $name_en
+ * @property string       $name_fa
+ * @property string       $driver
+ * @property bool         $is_active
+ * @property bool         $is_default
  * @property KeyValueCast $auth_info
+ * @property Carbon       $created_at
+ * @property Carbon       $updated_at
+ * @property HasMany      $payments
  *
- * @property Carbon $created_at
- * @property Carbon $updated_at
- *
- * @property HasMany $payments
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
 class Gateway extends BaseModel
 {
@@ -34,9 +48,9 @@ class Gateway extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'is_active'  => 'boolean',
         'is_default' => 'boolean',
-        'auth_info' => KeyValueCast::class,
+        'auth_info'  => KeyValueCast::class,
     ];
 
     public static function getCurrent($name = null)
@@ -44,19 +58,21 @@ class Gateway extends BaseModel
         $gateway = self::query()
             ->where('is_active', '=', 1)
             ->where('name_en', '=', $name)
-            ->first();
+            ->first()
+        ;
 
         return $gateway ?? self::getDefault();
     }
 
     public static function getDefault(): self
     {
-        $gateway = Gateway::query()
+        $gateway = self::query()
             ->where('is_active', '=', 1)
             ->where('is_default', '=', 1)
-            ->first();
+            ->first()
+        ;
 
-        if (! $gateway) {
+        if (!$gateway) {
             GatewayException::GatewayNotFound();
         }
 
@@ -68,15 +84,20 @@ class Gateway extends BaseModel
         return $this->hasMany(Payment::class, 'gateway_id');
     }
 
-    public function scopeSearch(Builder $query, ?string $searchKey = null)
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
-        return $query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where(function (Builder $query) use ($searchKey) {
-                $query->where('id', '=', $searchKey)
-                    ->orWhere('name_en', 'LIKE', "%$searchKey%")
-                    ->orWhere('name_fa', 'LIKE', "%$searchKey%");
-            });
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query->where(static function (Builder $query) use ($searchKey, $inClient): void {
+            $query
+                ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                    $query->orWhere('id', '=', $searchKey);
+                })
+                ->orWhere('name_en', 'LIKE', "%{$searchKey}%")
+                ->orWhere('name_fa', 'LIKE', "%{$searchKey}%")
+            ;
         });
     }
 }

@@ -40,7 +40,7 @@ class EmployeeDTO
         $self->salary = $request->get('salary', 0);
         $self->status = $request->get('status', EmployeeStatus::Test->value);
         $self->startsAt = Carbon::parse($request->get('starts_at'));
-        $self->endsAt = Carbon::parse($request->get('ends_at'));
+        $self->endsAt = $request->has('ends_at') ? Carbon::parse($request->get('ends_at')) : null;
 
         return $self;
     }

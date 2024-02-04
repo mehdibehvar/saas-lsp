@@ -1,28 +1,43 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\Notifications\InstantNotification;
-use App\Core\User\Entities\User;
+use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Notification;
 
 class InstantNotificationJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    use InteractsWithQueue;
+    use Queueable;
+    use SerializesModels;
 
-    public function __construct(private readonly array $userIds,
-                                private readonly array $notificationMessage){}
+    public function __construct(
+        private readonly array $userIds,
+        private readonly ContentDto $notification
+    ) {
+    }
 
-    public function handle()
+    public function handle(): void
     {
-        foreach ($this->userIds as $userId) {
-            $user = User::find($userId);
-            Notification::send($user, new InstantNotification($this->notificationMessage));
-        }
     }
 }

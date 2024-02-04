@@ -22,12 +22,19 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class City extends BaseModel
 {
     use HasFactory;
-    protected $table = 'location_cities';
+
     public $timestamps = false;
+
+    protected $table = 'location_cities';
+
     protected $perPage = 20;
+
     protected $guarded = [];
 
     public function province(): BelongsTo
@@ -35,19 +42,23 @@ class City extends BaseModel
         return $this->belongsTo(Province::class);
     }
 
-    public function scopeSearch(Builder $query, ?string $searchKey = null): Builder
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
         if (empty($searchKey)) {
             return $query;
         }
 
-        return $query->where(static function (Builder $query) use ($searchKey): void {
-            $query
-                ->where('id', '=', $searchKey)
-                ->orWhere('name', 'LIKE', "%{$searchKey}%")
-                ->orWhere('name_en', 'LIKE', "%{$searchKey}%")
-                ->orWhere('id', 'LIKE', "%{$searchKey}%")
-            ;
-        });
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('name', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('name_en', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('id', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 }

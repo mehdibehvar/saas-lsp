@@ -43,12 +43,16 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'required_interview' => 'nullable|in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|numeric',
-            'teacher_id' => 'nullable|numeric',
-            'teacher_share' => 'nullable|numeric',
-            'teacher2_id' => 'nullable|numeric',
-            'teacher2_share' => 'nullable|numeric',
-            'teacher3_id' => 'nullable|numeric',
-            'teacher3_share' => 'nullable|numeric',
+            'faculty_id' => 'required|array',
+            'faculty_id.*' => 'required|numeric',
+            'faculty_type' => 'required|array',
+            'faculty_type.*' => 'required|numeric',
+            'faculty_level' => 'required|array',
+            'faculty_level.*' => 'required|numeric',
+            'faculty_share' => 'required|array',
+            'faculty_share.*' => 'nullable|numeric',
+            'faculty_is_main' => 'required|array',
+            'faculty_is_main.*' => 'required|numeric',
             'community_id' => 'nullable|numeric|exists:support_communities,id',
         ];
     }
@@ -82,6 +86,16 @@ class UpdateOrCreateProductValidator extends EntityValidator
                 $this->setError('سوپر تایپ محصولات آموزشی را از بخش تنطیمات فعال کنید');
                 return true;
             }
+        }
+
+        if (array_sum($this->requestData['faculty_share']) > 100) {
+            $this->setError('مجموع سهم‌های مدرس نباید بیشتر از 100 شود');
+            return true;
+        }
+
+        if (array_sum($this->requestData['faculty_is_main']) < 1) {
+            $this->setError('یکی از مدرسین باید به عنوان مدرس اصلی انتخاب شود');
+            return true;
         }
 
         return false;
