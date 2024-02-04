@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -35,15 +35,21 @@ class ProductController extends Controller
 {
     public function list(Request $request)
     {
-        $product  = Product::first();
+        $product = Product::first();
         $products = (new ProductFilter())
             ->select()
             ->search($request->get('s'))
+            ->byCategory($request)
             ->whereNotIn('id', $request->get('nti'))
-            ->with(['category'])
+            ->with(['category', 'variants', 'images.attachment'])
+            ->withCount('cartItemsPaid')
             ->latest()
-            ->paginate()
-        ;
+            ->paginate();
+
+
+        if ($request->filled('category')) {
+            $category = Term::findOrFail($request->get('category'));
+        }
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -56,18 +62,18 @@ class ProductController extends Controller
 
     public function add(Request $request)
     {
-        $categoryId        = (int) $request->get('category_id');
-        $category          = Term::findOrFail($categoryId);
-        $effectiveAttr     = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
+        $categoryId = (int)$request->get('category_id');
+        $category = Term::findOrFail($categoryId);
+        $effectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
         $noneEffectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
-                'category'            => $category,
-                'attributes'          => $effectiveAttr,
+                'category' => $category,
+                'attributes' => $effectiveAttr,
                 'effective_attribute' => $noneEffectiveAttr->first(),
             ]);
         }
-        $statuses      = ProductStatus::persianListWithLabelValues();
+        $statuses = ProductStatus::persianListWithLabelValues();
         $storageApiKey = generateStorageJWTToken(auth()->id());
 
         return WebResponse::view('modules.shop.product.form-add', get_defined_vars());
@@ -76,7 +82,7 @@ class ProductController extends Controller
     public function save(Request $request)
     {
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());
-        $productDTO           = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
+        $productDTO = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
         if (!$request->filled('product_id')) {
             $product = Product::create($productDTO->getCreationData());
         }
@@ -94,33 +100,32 @@ class ProductController extends Controller
     public function edit(Product $product, Request $request)
     {
         if ($request->ajax()) {
-            $product    = $product->load('category', 'brand', 'galleryImages', 'variants.attribute', 'variants.value');
+            $product = $product->load('category', 'brand', 'galleryImages', 'variants.attribute', 'variants.value');
             $attributes = $product->attributes = $product->attributes()->get()->map(static function ($m) {
                 return [
                     'attribute_id' => $m->id,
-                    'value_id'     => $m->pivot->value_id,
+                    'value_id' => $m->pivot->value_id,
                 ];
             });
             $product->recommended_products = Product::whereIn('id', $product->recommended_products)
-                ->with('category')->get()
-            ;
+                ->with('category')->get();
             $values = [];
             foreach ($attributes as $attribute) {
                 $values[$attribute['attribute_id']] = $attribute['value_id'];
             }
             $product->attributes = $values;
-            $effectiveAttr       =
+            $effectiveAttr =
                 AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id, false);
             $nonEffectiveAttr =
                 AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id);
 
             return JsonResponse::json('', 200, [
-                'product'             => $product,
-                'attributes'          => $effectiveAttr,
+                'product' => $product,
+                'attributes' => $effectiveAttr,
                 'effective_attribute' => $nonEffectiveAttr->first(),
             ]);
         }
-        $statuses      = ProductStatus::persianListWithLabelValues();
+        $statuses = ProductStatus::persianListWithLabelValues();
         $storageApiKey = generateStorageJWTToken(auth()->id());
 
         return WebResponse::view('modules.shop.product.form-edit', get_defined_vars());
@@ -139,7 +144,7 @@ class ProductController extends Controller
 
         return JsonResponse::success('تصویر با موفقیت ذخیره شد.', [
             'attachment' => $attachment,
-            'is_main'    => false,
+            'is_main' => false,
         ]);
     }
 }

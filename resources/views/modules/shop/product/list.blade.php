@@ -10,9 +10,17 @@
         <section>
             <div class="header row">
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2 text-start','input_class' => ''])
-
+                <div class="col-xl-3 col-lg-3 col-sm-1 col-2">
+                    <select name="category" class="select2-template" id="category_filter" data-placeholder="دسته بندی"
+                            data-template="categories"
+                            data-ajax-url="{{route('core.term.list',['type'=>'category','module'=>'shop'])}}">
+                        @isset($category)
+                            <option value="{{$category->id}}">{{$category->name_fa}}</option>
+                        @endisset
+                    </select>
+                </div>
                 <div class="col-10 d-flex d-sm-none">
-                    <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                    <button class="btn-circle sm si-filter-2 filter-btn">فیلتر</button>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 d-none d-sm-inline filter-content me-auto">
                     <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
@@ -32,6 +40,17 @@
         </section>
     </div>
 @endsection
+@section('footer')
+    <script type="module">
+        $("#category_filter").on('select2:select', function (e) {
+            let id = e.params.data.id;
+            let href = new URL(window.location.href);
+            href.searchParams.set('category', id);
+            window.location.href = href.toString();
+        });
+    </script>
+@endsection
+
 @section('modals')
     @include('Component::action-modal')
     <div class="modal stable md" id="createCommunity">
@@ -47,4 +66,3 @@
         </div>
     </div>
 @endsection
-

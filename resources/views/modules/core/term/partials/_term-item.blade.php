@@ -17,15 +17,13 @@
                     {{ $term->module->toPersian() }}
                 </div>
                 <i class="separator"></i>
-                @if(request('module') === 'shop')
+                @if($term->relation_children_count !== null)
                     <div
                         class="list-col md fs-14 fw-700 text-secondary">
-                        <span class="text-secondary-20">تعداد محصولات : </span>
-                        <a href="{{route('shop.product.list',['ci'=> $term->id])}}">
-                            {{
-    $term->parent_id == null ? collect(App\Core\Term\Utilities\TermUtility::flatDescendants($term->load('childrenNodes','shopProducts'),'shopProducts','childrenNodes'))->flatten()->count() : $term->shopProducts()->count()
-}}
-                            محصول </a>
+                        <span class="text-secondary-20">تعداد آیتم ها : </span>
+                        <a href="{{$term->relation_children_link}}">
+                            {{ $term->relation_children_count }}
+                            آیتم </a>
                     </div>
                 @endif
             </div>

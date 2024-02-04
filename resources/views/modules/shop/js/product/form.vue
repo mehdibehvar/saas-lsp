@@ -68,7 +68,8 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"></ckeditor>
+                            <ckeditor :config="editorConfig" :editor="editor"
+                                      v-model="fields.short_description"></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
@@ -280,7 +281,7 @@ export default {
         let self = this;
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
-            axios.get(`/shop/product/${this.$props.productId}/edit`).then(res => {
+            axios.get(route('shop.product.edit', this.$props.productId)).then(res => {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
@@ -291,7 +292,7 @@ export default {
             self.isLoading = true;
             let searchParams = new URLSearchParams(window.location.search);
             this.categoryId = searchParams.get('category_id');
-            axios.get(`/shop/product/add?category_id=${this.categoryId}`).then(res => {
+            axios.get(route('shop.product.add', {category_id: this.categoryId})).then(res => {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
@@ -310,7 +311,7 @@ export default {
             if (this.$props.actionForm === 'update') {
                 self.fields.product_id = this.$props.productId;
             }
-            axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
+            axios.post(route('shop.product.save'),{...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
                 if (this.$props.actionForm === 'create') {
@@ -328,14 +329,21 @@ export default {
         // Search Entities
         searchCategory(event) {
             let self = this;
-            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`).then(res => {
+            axios.get(route('core.term.list', {
+                type: 'category',
+                module: 'shop',
+                s: event.query
+            })).then(res => {
                 self.categories = res.data.data.terms;
             });
         },
         selectCategory() {
             let self = this;
             self.isLoading = true;
-            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`).then(res => {
+            axios.get(route('core.attribute.list', {
+                entity: 'shop_product',
+                category_id: self.fields.category.id
+            })).then(res => {
                 self.isLoading = false;
                 self.attributes = res.data.data.attributes;
             }, res => {
@@ -344,18 +352,24 @@ export default {
         },
         searchBrand(event) {
             let self = this;
-            axios.get(`/core/brand/list?s=${event.query}`).then(res => {
+            axios.get(route('core.brand.list', {
+                s: event.query
+            })).then(res => {
                 self.brands = res.data.data.brands.data;
             });
         },
         // Recommend Product Management
         searchRecommendProduct(event) {
             let self = this;
-            let nti = '';
+            let nti = [];
             self.fields.recommended_products.forEach((item) => {
-                nti += `nti[]=${item.id}&`;
+                nti.push(item.id);
             })
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`).then(res => {
+            axios.get(route('shop.product.list', {
+                s: event.query,
+                category_id: this.fields.category.id,
+                nti: nti,
+            })).then(res => {
                 self.recommendProducts = res.data.data.products;
             });
         },
@@ -399,7 +413,7 @@ export default {
                 },
                 onUploadProgress,
             }).then(res => {
-                axios.post('/shop/product/images', {
+                axios.post(route('shop.product.images'), {
                     file: res.data.data.data
                 }).then(res => {
                     self.uploadPercent = 0;

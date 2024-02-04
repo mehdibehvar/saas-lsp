@@ -21,6 +21,8 @@ use App\Core\Attribute\Entities\Attribute;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Term\Entities\Term;
 use App\Modules\Organization\Entities\Organization;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -89,5 +91,17 @@ class Product extends BaseModel
     public function variants()
     {
         return $this->hasMany(Variant::class);
+    }
+
+    public function cartItems()
+    {
+        return $this->morphMany(CartItem::class, 'entity');
+    }
+
+    public function cartItemsPaid()
+    {
+        return $this->morphMany(CartItem::class, 'entity')->whereHas('cart', function ($query) {
+            return $query->where('status', CartStatus::PAID);
+        });
     }
 }
