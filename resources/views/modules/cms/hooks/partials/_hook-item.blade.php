@@ -21,7 +21,7 @@
         </div>
         <span class="dropdown left rtl border-radius-50 d-block">
             <button class="row-icon btn-circle sm si-file-download-r"></button>
-            <div class="menu xl p-2 gap-2">
+            <div class="menu lg p-2 gap-2">
                 @relativeInclude('._hooks-excel-btns',['hook' => $hook])
             </div>
         </span>

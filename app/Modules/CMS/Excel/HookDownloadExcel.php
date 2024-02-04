@@ -67,7 +67,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
         return HookDownload::query()
             ->with(['hook'])
             ->where('hook_id', $this->hook->id)
-            ->get()
+            ->get($this->getColumns())
             ->map(function ($hookDownload) {
                 return $this->generateHookDownloadData($hookDownload);
             })
