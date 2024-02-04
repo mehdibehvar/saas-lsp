@@ -120,7 +120,7 @@ const state = reactive({
         value: {},
     },
 });
-const emit = defineEmits(["variantStored", "variantEdit"]);
+const emit = defineEmits(["variantStored", "variantUpdate"]);
 
 const store = () => {
     const modal = document.getElementById("variant-modal");
@@ -131,7 +131,7 @@ const store = () => {
         );
         emit("variantStored", data);
     } else {
-        emit("variantEdit", { index: state.currentIndex, data });
+        emit("variantUpdate", { index: state.currentIndex, data });
     }
 
     modal.style.display = "none";

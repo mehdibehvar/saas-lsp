@@ -37,10 +37,11 @@ const searchRecommendProduct = (event) => {
 
 <template>
     <div class="col-12 mt-5">
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center justify-content-between gap-3">
             <div>
                 <span><b>محصولات پیشنهادی</b></span>
             </div>
+          
             <div>
                 <AutoComplete
                     placeholder="جستجو در بین محصولات"
@@ -50,15 +51,14 @@ const searchRecommendProduct = (event) => {
                     @complete="searchRecommendProduct"
                 />
             </div>
-            <div>
+            
                 <button
                     @click="addRecommendProduct"
-                    class="btn-outline-primary w-100"
+                    class="btn-outline-primary"
                 >
                     <i class="si si-plus-r"></i>
                     افزودن
                 </button>
-            </div>
         </div>
     </div>
     <div class="col-12">

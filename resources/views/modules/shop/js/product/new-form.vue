@@ -4,10 +4,12 @@ import "vue-loading-overlay/dist/vue-loading.css";
 import Dropdown from "primevue/dropdown";
 import AutoComplete from "primevue/autocomplete";
 import VariantModalNew from "./components/variant-modal-new.vue";
-import ImageGallery from "./components/ImageGallery.vue";
+import AddPrice from "./components/AddPrice.vue";
 import SuggestedProducts from "./components/SuggestedProducts.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import { useConfirm } from "primevue/useconfirm";
+import ImageGallery from "./components/ImageGallery.vue";
+
 import {
     editor,
     editorConfig,
@@ -26,6 +28,7 @@ defineComponent({
         VariantModalNew,
         ImageGallery,
         SuggestedProducts,
+        AddPrice,
     },
 });
 const props = defineProps({
@@ -217,8 +220,8 @@ const handleUploadImage = async () => {
         fields.value.gallery_images.push(imageRes.data.data);
     } catch (error) {
         uploadPercent.value = 0;
-        toast(error.response.data.data.message, "danger");
-        console.error(error);
+        toast(error.message ? error.message : "error", "danger");
+        console.error(error.message);
     }
 };
 
@@ -243,7 +246,7 @@ const handleDeleteImage = (index) => {
     confirm.require(confirmOptions);
 };
 
-const deleteVariant = (index) => {
+const handleDeleteVariant = (index) => {
     const confirmOptions = {
         message: `آیا از حذف این قیمت بر اساس ${effectiveAttribute.value.name_fa} مطمئنید ؟`,
         header: "تاییدیه حذف",
@@ -256,50 +259,23 @@ const deleteVariant = (index) => {
 
     confirm.require(confirmOptions);
 };
-
-const createVariant = () => {
+const handleEditVariant = (variant, index) => {
+    const attribute = effectiveAttribute.value;
+    variantModalRef.value.forceRender();
+    variantModalRef.value.assignEditFields(variant, index, attribute);
+};
+const handleCreateVariant = () => {
     const attribute = effectiveAttribute.value;
     variantModalRef.value.forceRender();
     variantModalRef.value.show(attribute);
 };
 
-const editVariant = (variant, index) => {
-    const attribute = effectiveAttribute.value;
-    variantModalRef.value.forceRender();
-    variantModalRef.value.assignEditFields(variant, index, attribute);
-};
-
 const storage_action_url = () => $("link#storage_url").attr("href");
 
-const number_format = (number, decimals, dec_point, thousands_sep) => {
-    number = (number + "").replace(/[^0-9+\-Ee.]/g, "");
-    const n = !isFinite(+number) ? 0 : +number;
-    const prec = !isFinite(+decimals) ? 0 : Math.abs(decimals);
-    const sep = typeof thousands_sep === "undefined" ? "," : thousands_sep;
-    const dec = typeof dec_point === "undefined" ? "." : dec_point;
-
-    const toFixedFix = (n, prec) => {
-        const k = Math.pow(10, prec);
-        return "" + Math.round(n * k) / k;
-    };
-
-    let s = (prec ? toFixedFix(n, prec) : "" + Math.round(n)).split(".");
-
-    if (s[0].length > 3) {
-        s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
-    }
-
-    if ((s[1] || "").length < prec) {
-        s[1] = s[1] || "";
-        s[1] += new Array(prec - s[1].length + 1).join("0");
-    }
-
-    return s.join(dec);
-};
 const handleVariantStored = (variantData) => {
     fields.value.variants.push(variantData);
 };
-const handleVariantEdit = ({ index, data }) => {
+const handleVariantUpdate = ({ index, data }) => {
     fields.value.variants[index] = data;
 };
 </script>
@@ -398,120 +374,14 @@ const handleVariantEdit = ({ index, data }) => {
                                         v-model="fields.long_description"
                                     ></ckeditor>
                                 </div>
-                                <div class="col-12 mt-5">
-                                    <div
-                                        class="d-flex align-items-center justify-content-between"
-                                    >
-                                        <div
-                                            class="d-flex align-items-center gap-2"
-                                        >
-                                            <span><b>قیمت ها</b></span>
-                                        </div>
-                                        <div class="d-flex gap-2">
-                                            <button
-                                                @click="createVariant"
-                                                v-if="
-                                                    effectiveAttribute.values &&
-                                                    effectiveAttribute.values
-                                                        .length
-                                                "
-                                                class="w-100 btn-primary"
-                                            >
-                                                افزودن قیمت بر اساس
-                                                {{
-                                                    effectiveAttribute?.name_fa
-                                                }}
-                                            </button>
-                                            <a
-                                                class="w-100 btn-primary"
-                                                v-else
-                                                target="_blank"
-                                                :href="`/core/attribute/list?entity=shop_product&category_id=' ${categoryId}
-                                                    '&menu=shop`"
-                                            >
-                                                افزودن ویژگی
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 mt-3">
-                                        <div
-                                            v-for="(
-                                                variant, index
-                                            ) in fields.variants"
-                                            class="list-row sm grid"
-                                        >
-                                            <div
-                                                class="d-flex align-items-center justify-content-between px-2 py-1"
-                                            >
-                                                <div class="variant-title">
-                                                    <div
-                                                        class="variant-disk"
-                                                        :style="{
-                                                            backgroundColor:
-                                                                variant.value
-                                                                    ?.color_code,
-                                                        }"
-                                                    ></div>
-                                                    <span>{{
-                                                        variant.value?.value_fa
-                                                    }}</span>
-                                                </div>
-                                                <div
-                                                    class="d-flex flex-column gap-1"
-                                                >
-                                                    <span>
-                                                        قیمت اصلی :
-                                                        {{
-                                                            number_format(
-                                                                variant.price
-                                                            )
-                                                        }}
-                                                        تومان</span
-                                                    >
-                                                    <div
-                                                        class="seperator"
-                                                    ></div>
-                                                    <span
-                                                        >قیمت با تخفیف :
-                                                        {{
-                                                            number_format(
-                                                                variant.price_percent
-                                                            )
-                                                        }}
-                                                        تومان</span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="d-flex flex-column justify-items-center gap-1"
-                                                >
-                                                    <button
-                                                        class="btn"
-                                                        @click="
-                                                            editVariant(
-                                                                variant,
-                                                                index
-                                                            )
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="si si-edit-r"
-                                                        ></i>
-                                                    </button>
-                                                    <button
-                                                        class="btn"
-                                                        @click="
-                                                            deleteVariant(index)
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="si si-trash-r"
-                                                        ></i>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <AddPrice
+                                    :categoryId="categoryId"
+                                    :variants="fields.variants"
+                                    :effectiveAttribute="effectiveAttribute"
+                                    @deleteVariant="handleDeleteVariant"
+                                    @editVariant="handleEditVariant"
+                                    @createVariant="handleCreateVariant"
+                                />
                                 <ImageGallery
                                     :galleryImage="fields.gallery_images"
                                     :uploadPercent="uploadPercent"
@@ -615,7 +485,7 @@ const handleVariantEdit = ({ index, data }) => {
         <VariantModalNew
             ref="variantModalRef"
             @variantStored="handleVariantStored"
-            @variantEdit="handleVariantEdit"
+            @variantUpdate="handleVariantUpdate"
         />
     </div>
 </template>
