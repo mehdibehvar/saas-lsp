@@ -6,15 +6,12 @@
                 <span>{{ $hook->title_fa }}</span>
             </div>
             @if ( $hook->status == \App\Modules\CMS\Enums\HookStatus::Published )
-                <div class="collapseddd d-none d-md-flex gap-1">
-                    @relativeInclude('._hooks-copy-btns',['hooks' => $hook])
-                </div>
-                <div class="dropdown left border-radius-50 d-block d-md-none">
+                <span class="dropdown left rtl border-radius-50 d-block">
                     <button class="row-icon btn-circle sm si-copy-r"></button>
-                    <div class="menu p-2 gap-2">
+                    <div class="menu xl p-2 gap-2">
                         @relativeInclude('._hooks-copy-btns',['hooks' => $hook])
                     </div>
-                </div>
+                </span>
             @else
                 <a href="{{ route('cms.hook.edit', $hook->id) }}" class="d-flex gap-1">
                     <i class="icon si-external-link-r text-warning"></i>
