@@ -36,7 +36,7 @@ export const pagesInputs = [
     'resources/assets/js/pages/platform-icon.js',
     'resources/assets/js/pages/quiz-form.js',
     'resources/assets/js/pages/notification-instant-form.js',
-    'resources/assets/js/pages/shop-order-form.js'
+    'resources/assets/js/pages/shop-order-form.js',
     'resources/assets/js/pages/lms/lms-add-faculty.js',
 ];
 
