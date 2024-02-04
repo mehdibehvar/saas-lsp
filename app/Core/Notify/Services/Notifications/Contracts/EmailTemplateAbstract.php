@@ -27,7 +27,7 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     protected array $attachments;
 
     public function __construct(
-        protected ?EmailTheme $theme = null
+        protected EmailTheme $theme = EmailTheme::Simple
     ) {
     }
 
@@ -62,6 +62,6 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
 
     public function getTheme(): EmailTheme
     {
-        return $this->theme ?? EmailTheme::Simple;
+        return $this->theme;
     }
 }
