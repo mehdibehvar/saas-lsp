@@ -2,7 +2,8 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('core.custom-status.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.custom-status.list',['type' => request('et')]) }}">
+    <input type="hidden" name="backurl"
+           value="{{ route('core.custom-status.list',['type' => request('et'),'menu'=>'shop']) }}">
     @isset($customStatus)
         <input type="hidden" name="custom_status_id" value="{{$customStatus->id}}">
     @endisset
@@ -45,7 +46,6 @@
             </div>
         </div>
     @endif
-
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label for="parent">موقعیت</label>
@@ -55,6 +55,40 @@
                         value="{{ $name }}" {{ $customStatus?->position == $name ? 'selected' : '' }}>{{ $persianName }}</option>
                 @endforeach
             </select>
+        </div>
+    </div>
+    <div class="col-lg-12 col-12">
+        <div class="input-group">
+            <label>کامنت پیشفرض</label>
+            <textarea name="default_comment" id="" cols="2" rows="2">{{$customStatus->default_comment??''}}</textarea>
+        </div>
+        <div class="table-responsive table-bordered">
+            <table class="text-center hover-focus header-sm">
+                <thead>
+                <tr>
+                    <td class="text-end">نوع متغیر</td>
+                    <td>متغیر</td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-end">شناسه سفارش</td>
+                    <td><code>#order.hashid#</code></td>
+                </tr>
+                <tr>
+                    <td class="text-end">نام کاربری کاربر</td>
+                    <td><code>#order.username#</code></td>
+                </tr>
+                <tr>
+                    <td class="text-end">مبلغ خرید</td>
+                    <td><code>#order.pay_amount#</code></td>
+                </tr>
+                <tr>
+                    <td class="text-end">تاریخ خرید</td>
+                    <td><code>#order.date#</code></td>
+                </tr>
+                </tbody>
+            </table>
         </div>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">

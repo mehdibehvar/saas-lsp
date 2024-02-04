@@ -28,4 +28,13 @@ enum CustomStatusPosition: string
 
         return $list;
     }
+
+    public function getJSActionClass(): string
+    {
+        return match ($this) {
+            self::Start, self::Middle => '',
+            self::Success => 'hidden-followup-date',
+            self::Failed => 'replace-followup-date',
+        };
+    }
 }
