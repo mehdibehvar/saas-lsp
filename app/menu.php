@@ -3,6 +3,7 @@
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\SuperType\Entities\SuperType;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
 return [
@@ -43,7 +44,7 @@ return [
         ($lmsSuperType > 0 ? ["icon" => "si-route-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Supervisor] : []),
         ["icon" => "si-user-square-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment', 'min_access' => RoleLevel::Author],
         ["icon" => "si-comments-2-r", "title" => "پاسخ نامه‌ها", "url" => route('lms.kata.list'), 'sub_module' => 'assessment', 'min_access' => RoleLevel::Author],
-        ["icon" => "si-globe-r", "title" => "هیئت علمی", "url" => route('lms.teacher.list'), 'sub_module' => 'faculty', 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-globe-r", "title" => "هیئت علمی", "url" => route('lms.faculty.list', ['type' => strtolower(FacultyType::Teacher->name)]), 'sub_module' => 'faculty', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-activity-r", "title" => "کنترل کیفیت", "url" => route('lms-qc-list'), 'sub_module' => 'qc', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-comment-dots-r", "title" => "ریویوها", "url" => route('lms.review.list'), 'sub_module' => 'qc', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-shield-check-r", "title" => "مدارک", "url" => route('lms-document-list'), 'sub_module' => 'assessment', 'min_access' => RoleLevel::Supervisor],

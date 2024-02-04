@@ -1,10 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Notifications\VerificationCodeNotification;
+use App\Core\Authentication\Utilities\OTPSender;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\Authentication\Validators\SendVerificationCodeValidator;
 use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
@@ -13,25 +28,23 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 
 class VerificationController
 {
     public function send(Request $request)
     {
-        $validator = SendVerificationCodeValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $input = $validator->get('input');
+        $validator = SendVerificationCodeValidator::validateOrFail($request->all());
+        $input     = $validator->get('input');
         if (TemporaryCode::existsValidCode($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp = TemporaryCode::new($input, UserService::userId());
-        Notification::route($otp->type->channel(), $input)
-            ->notify(new VerificationCodeNotification($otp, $request->app_signature));
+        $otp    = TemporaryCode::new($input, UserService::userId());
+        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
+
+        if (false === $isSent) {
+            return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
+        }
 
         return JsonResponse::success('کد احراز هویت ارسال شد.');
     }
@@ -39,11 +52,10 @@ class VerificationController
     public function form()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user               = UserService::user();
         $verificationFields = get_verification_fields();
-        if (
-            (!in_array('email', $verificationFields) || $user->emailVerified()) &&
-            (!in_array('mobile', $verificationFields) || $user->mobileVerified())
+        if ((!\in_array('email', $verificationFields, true) || $user->emailVerified())
+            && (!\in_array('mobile', $verificationFields, true) || $user->mobileVerified())
         ) {
             return WebResponse::redirect('dashboard');
         }
@@ -58,13 +70,14 @@ class VerificationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /** @var User $user*/
+        /** @var User $user */
         $user = UserService::user();
         $data = $validator->only(['input', 'otp']);
+
         try {
             TemporaryCode::verify($data);
             Verification::verifyUserInput($user, $data['input']);
-        }catch (AuthExceptions $e) {
+        } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 

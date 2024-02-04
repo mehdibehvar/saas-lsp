@@ -147,4 +147,20 @@ class ProductController extends Controller
             'is_main' => false,
         ]);
     }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $key       = $request->get('key', 'id');
+        $value     = $request->get('value', 'title_fa');
+
+        $data = (new ProductFilter())
+            ->select(["{$key} as key", "{$value} as value"])
+            ->search($searchKey)
+            ->latest()
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
+
+        return JsonResponse::success('', compact('data'));
+    }
 }

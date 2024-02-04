@@ -11,7 +11,7 @@
         <div class="input-group">
             <label for="users">کاربر</label>
             <select name="user_id" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('api.users.list') }}">
+                    data-ajax_url="{{ route('core.user.getForSelect') }}">
                 @isset($account)
                     <option value="{{$account->user_id}}" selected="selected">{{$account->user->display_name}}</option>
                 @endisset

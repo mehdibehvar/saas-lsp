@@ -13,7 +13,7 @@ class LinkData implements Arrayable
     public ?int $entityId = null;
     public ?ShortLinkSource $source = null;
     public ?int $creatorId = null;
-    public bool $withUtmCampaign = false;
+    public bool $withUtmCampaign = true;
 
     public function __construct(public string $url)
     {
@@ -81,9 +81,9 @@ class LinkData implements Arrayable
         return $this;
     }
 
-    public function withUtmCampaign(): self
+    public function withoutUtmCampaign(): self
     {
-        $this->withUtmCampaign = true;
+        $this->withUtmCampaign = false;
 
         return $this;
     }

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Criteria;
 
 use App\Core\Notify\Enums\NotificationStatus;
+use App\Models\BaseModel;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -26,7 +27,7 @@ class FailedStatusCriteria implements CriteriaInterface
     /**
      * Apply criteria in query repository.
      *
-     * @param string $model
+     * @param BaseModel $model
      */
     public function apply($model, RepositoryInterface $repository): mixed
     {

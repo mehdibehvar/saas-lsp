@@ -21,13 +21,18 @@ use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Services\NotificationsUserService\NotificationUserService;
+use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
+use App\Core\Notify\Services\Notifications\StatusManager;
+use App\Core\Notify\Utilities\QueueNotification;
 use App\Core\User\Entities\User;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Collection as BaseCollection;
 
 class PrepareNotificationJob implements ShouldQueue
 {
@@ -41,7 +46,8 @@ class PrepareNotificationJob implements ShouldQueue
      */
     public function __construct(
         private readonly Notification $notification,
-        private readonly NotificationDto $notificationDto
+        private readonly NotificationDto $notificationDto,
+        private readonly ?TimingDto $timing = null,
     ) {
         $this->onQueue('prepare-notification');
     }
@@ -51,27 +57,60 @@ class PrepareNotificationJob implements ShouldQueue
      */
     public function handle(): void
     {
-        $users = $this->notificationDto->isForAllUsers() ?
+        $userIds = $this->notificationDto->isForAllUsers() ?
             User::query()->pluck('id')->toArray() :
             $this->notificationDto->getUsers();
 
-        $usersNotification = collect();
+        $notifiers = $this->getNotifiers($userIds);
+        $this->notification->notifiers()->createMany($notifiers);
+        $this->createQueueForNotifiers($this->notification->notifiers);
+    }
 
-        foreach ($users as $userId) {
-            $usersNotification->add([
-                'user_id' => $userId,
-                'status'  => NotificationStatus::INIT,
-            ]);
-        }
+    public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
+    {
+        $notifiers->add([
+            'user_id'  => $userId,
+            'status'   => NotificationStatus::INIT,
+            'template' => $this->notificationDto->getTemplate(),
+            'send_at'  => $sendAt,
+        ]);
+    }
 
-        $notifUserService = app(NotificationUserService::class);
-        $this->notification->notifiers()->createMany($usersNotification);
-        $this->notification
-            ->notifiers
-            ->each(function (NotificationUser $notificationUser) use ($notifUserService): void {
-                $notifUserService->setTemplate($notificationUser->id, $this->notificationDto->getTemplate());
-                SendNotificationJob::dispatch($notificationUser, $this->notificationDto->getTemplate());
+    private function createQueueForNotifiers(Collection $notifiers): void
+    {
+        $statusManager = app(StatusManager::class);
+        $notifiers
+            ->each(static function (NotificationUser $notificationUser) use ($statusManager): void {
+                if (null !== $notificationUser->send_at && $notificationUser->send_at > now()) {
+                    return;
+                }
+                QueueNotification::createAQueue($statusManager, $notificationUser);
             })
         ;
+    }
+
+    private function getNotifiers(array $userIds): BaseCollection
+    {
+        $notifiers = collect();
+        if (null === $this->timing) {
+            foreach ($userIds as $userId) {
+                $this->addNotifier($notifiers, (int)$userId);
+            }
+
+            return $notifiers;
+        }
+
+        $bundle        = $this->timing->getBundle();
+        $sendAt        = $this->timing->getSendAt();
+        $bundleUserIds = array_chunk($userIds, $bundle->getSize());
+        foreach ($bundleUserIds as $itemUserIds) {
+            foreach ($itemUserIds as $userId) {
+                $this->addNotifier($notifiers, (int)$userId, $sendAt);
+            }
+            $sendAt = clone $sendAt;
+            $sendAt->addSeconds($bundle->getDelay());
+        }
+
+        return $notifiers;
     }
 }

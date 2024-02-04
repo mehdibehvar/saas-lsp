@@ -130,7 +130,6 @@ class ProductSaveService
             'creator_id'         => $this->creator->id,
             'is_on_sale'         => $this->productDTO->getIsOnSale(),
             'interviewer_ids'    => $this->productDTO->getInterviewerIds(),
-            'teachers'           => $this->productDTO->getTeachers(),
             'free_access'        => $this->productDTO->getFreeAccess(),
             'required_interview' => $this->productDTO->getIsRequiredInterview(),
             'sale_days'          => $this->productDTO->getSaleDays(),

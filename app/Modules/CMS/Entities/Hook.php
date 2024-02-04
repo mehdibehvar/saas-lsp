@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,15 +22,19 @@ use App\Core\General\Utilities\DatesInFa;
 use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
+use App\Models\BaseModel;
 use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Hook extends BaseModel
 {
     use DatesInFa;
@@ -66,7 +70,7 @@ class Hook extends BaseModel
 
     public function getFileDownloadCountAttribute(): int
     {
-        return (int)$this->downloads()->sum('count');
+        return (int) $this->downloads()->sum('count');
     }
 
     public function getDownloadLogsCountAttribute(): int
@@ -91,7 +95,7 @@ class Hook extends BaseModel
 
     public function addView(int $value): self
     {
-        $this->views = $this->views + $value;
+        $this->views += $value;
 
         return $this;
     }
@@ -100,7 +104,8 @@ class Hook extends BaseModel
     {
         return $this
             ->hasMany(ShortLink::class, 'entity_id', 'id')
-            ->where('entity_type', 'cms_hooks');
+            ->where('entity_type', 'cms_hooks')
+        ;
     }
 
     public function landingShortUrl(): HasOne
@@ -121,6 +126,27 @@ class Hook extends BaseModel
     public function persona(): HasOne
     {
         return $this->hasOne(Persona::class, 'id', 'persona_ids');
+    }
+
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('description', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 
     protected static function newFactory()

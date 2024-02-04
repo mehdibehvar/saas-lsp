@@ -17,11 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Enums;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
-use App\Core\Notify\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Templates\GeneralSMSNotificationTemplate;
-use App\Core\Notify\Templates\GeneralTelegramNotificationTemplate;
+use App\Core\Notify\DTOs\EmailTheme;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Templates\GeneralTelegramNotificationTemplate;
 
 enum NotificationChannel: string
 {
@@ -29,6 +30,29 @@ enum NotificationChannel: string
     case MAIL     = 'mail';
     case TELEGRAM = 'telegram';
     case APP      = 'app';
+
+    public static function items(): array
+    {
+        $items = [];
+        foreach (self::cases() as $channel) {
+            $items[$channel->value] = $channel->toPersian();
+        }
+
+        return $items;
+    }
+
+    public static function activeChannels(): array
+    {
+        $actives = json_decode(setting('notification_channels'));
+        $channels = [];
+        foreach (self::cases() as $channel) {
+            if (in_array($channel->value, $actives)) {
+                $channels[] = $channel;
+            }
+        }
+
+        return $channels;
+    }
 
     public function isSms(): bool
     {
@@ -60,11 +84,11 @@ enum NotificationChannel: string
         };
     }
 
-    public function getNotificationTemplate(): BaseNotificationTemplate
+    public function getNotificationTemplate(EmailTheme $emailTheme = null): BaseNotificationTemplate
     {
         return match ($this) {
             self::APP      => new GeneralInAppNotificationTemplate(),
-            self::MAIL     => new GeneralEmailNotificationTemplate(),
+            self::MAIL     => new GeneralEmailNotificationTemplate($emailTheme),
             self::SMS      => new GeneralSMSNotificationTemplate(),
             self::TELEGRAM => new GeneralTelegramNotificationTemplate(),
         };

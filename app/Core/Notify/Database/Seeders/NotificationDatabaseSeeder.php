@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\BaseModel;
 use Illuminate\Database\Seeder;
 
 class NotificationDatabaseSeeder extends Seeder

@@ -8,12 +8,12 @@ use App\Repositories\BaseRepository;
 class LaravelNotificationRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-		'id' => 'like',
-		'type' => 'like',
-		'notifiable_type' => 'like',
-		'notifiable_id' => '=',
-		'data' => 'like',
-	];
+        'id' => 'like',
+        'type' => 'like',
+        'notifiable_type' => 'like',
+        'notifiable_id' => '=',
+        'data' => 'like',
+    ];
 
     public function model()
     {

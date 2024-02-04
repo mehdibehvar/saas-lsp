@@ -80,14 +80,8 @@ class TeacherSalesBoxesWidget extends BaseWidget
     private function getProductIds(int $courseId = null): array
     {
         $query = Product::query()
-            ->where(
-                fn ($query) => $query
-                    ->whereJsonContains('teachers', [
-                        'id' => (string) $this->user->id,
-                    ])
-                    ->orWhereJsonContains('teachers', [
-                        'id' => $this->user->id,
-                    ])
+            ->whereHas('teacherFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
             )
         ;
 

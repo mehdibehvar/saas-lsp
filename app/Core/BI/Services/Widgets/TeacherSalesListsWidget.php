@@ -90,16 +90,9 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
     private function getProductIds(?int $courseId = null): array
     {
         $query = Product::query()
-            ->where(
-                fn ($query) => $query
-                    ->whereJsonContains('teachers', [
-                        'id' => (string) $this->user->id,
-                    ])
-                    ->orWhereJsonContains('teachers', [
-                        'id' => $this->user->id,
-                    ])
-            )
-        ;
+            ->whereHas('teacherFaculty',
+                fn ($query) => $query->where('user_id', $this->user->id)
+            );
 
         if (null !== $courseId) {
             $query->where('id', $courseId);

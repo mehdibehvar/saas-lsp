@@ -39,6 +39,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'banner_download_link' => $this->banner_download_link,
             'form_short_code'      => $this->form_short_code,
             'button_short_code'    => $this->button_short_code,
+            'inline_short_code'    => $this->inline_short_code,
             'short_links'          => [
                 'landing' => [
                     'id'        => $this->resource->landingShortUrl?->id,
@@ -53,12 +54,11 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             ],
             'stats' => [
                 'file_downloads_sum'    => to_persian((string) $this->resource->file_downloads_sum),
-                'download_logs_count'   => to_persian((string) $this->resource->download_counts),
+                'lead_count'            => to_persian((string) $this->resource->lead_count),
                 'new_users_count'       => to_persian((string) $this->resource->new_users_count),
-                'hook_downloads_count'  => to_persian((string) $this->resource->hook_downloads_count),
                 'views'                 => to_persian((string) $this->resource->views),
-                'conversion_rate'       => (0 !== $this->resource->file_downloads_sum)
-                    ? to_persian((string) PercentageCalculation::part($this->resource->file_downloads_sum)->whole($this->resource->views)->calculate())
+                'conversion_rate'       => (0 !== $this->resource->lead_count)
+                    ? to_persian((string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate())
                     : to_persian('0'),
                 'today_downloads_count' => to_persian((string) $this->resource->today_downloads_count),
                 'leads_chart'           => $this->resource->leads_chart,

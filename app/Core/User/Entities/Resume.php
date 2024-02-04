@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities;
 
+use App\Core\User\Enums\ResumeLevel;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
 use App\Models\BaseModel;
@@ -11,10 +12,13 @@ class Resume extends BaseModel
 {
     public $table = 'user_resumes';
 
-    public $guarded = [];
+    public $guarded = [
+        'id'
+    ];
 
     protected $casts = [
         'type' => ResumeType::class,
+        'level' => ResumeLevel::class,
         'status' => ResumeStatus::class,
         'experiences' => 'array',
         'languages' => 'array',

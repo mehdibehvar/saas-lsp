@@ -3,7 +3,6 @@
 namespace App\Core\Notify\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\NotificationTemplate;
 use App\Core\Notify\Http\Transformers\V3\Admin\NotificationTransformer;

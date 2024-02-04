@@ -7,6 +7,7 @@ use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use League\Csv\Exception;
 use League\Csv\Reader;
@@ -49,7 +50,7 @@ class ImportEnrollmentService
                 'type' => $this->enrollmentType,
                 'price' => $enrollment['price'],
                 'isFree' => false,
-                'paidAt' => $enrollment['paid_at']
+                'paidAt' => Carbon::parse($enrollment['paid_at'])
             ];
         }
         return $creationData;
@@ -82,16 +83,16 @@ class ImportEnrollmentService
         $pureEnrollments = [];
         foreach ($records as $record)
             $pureEnrollments[] = [
-                'mobile' => empty($record['mobile']) ? null : $record['mobile'],
+                'mobile' => empty($record['mobile']) ? null : (strlen($record['mobile']) === 10 ? '0'.$record['mobile'] : $record['mobile']),
                 'email' => empty($record['email']) ? null : $record['email'],
                 'course_id' => empty($record['course_id']) ? null : $record['course_id'],
                 'price' => empty($record['price']) ? 0 : Lang::toEnglish($record['price']),
-                'paid_at' => empty($record['paid_at']) ? null : DateTime::jalaliToGregorian($record['paid_at']),
+                'paid_at' => empty($record['paid_at']) ? null : Carbon::parse(DateTime::jalaliToGregorian($record['paid_at'])),
             ];
         return collect($pureEnrollments);
     }
 
-    private function getUser(string $email, string $mobile)
+    private function getUser(string|null $email, string|null $mobile)
     {
         return $this->users->where('mobile', $mobile)->first() ?? $this->users->where('email', $email)->first() ?? null;
     }

@@ -22,12 +22,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Bank extends BaseModel
 {
     use HasFactory;
 
     protected $table = 'bank_banks';
+
     protected $perPage = 20;
+
     protected $guarded = [];
 
     public function accounts(): HasMany
@@ -35,19 +40,23 @@ class Bank extends BaseModel
         return $this->hasMany(BankAccount::class);
     }
 
-    public function scopeSearch(Builder $query, ?string $searchKey = null): Builder
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
     {
         if (empty($searchKey)) {
             return $query;
         }
 
-        return $query->where(static function (Builder $query) use ($searchKey): void {
-            $query
-                ->where('id', '=', $searchKey)
-                ->orWhere('card_number', 'LIKE', "%{$searchKey}%")
-                ->orWhere('sheba_number', 'LIKE', "%{$searchKey}%")
-                ->orWhere('account_number', 'LIKE', "%{$searchKey}%")
-            ;
-        });
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('card_number', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('sheba_number', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('account_number', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 }

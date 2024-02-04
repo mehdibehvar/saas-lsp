@@ -15,21 +15,6 @@ templates['default'] = {
     },
 };
 
-templates['products'] = {
-    selection: undefined,
-    template: undefined,
-    getResults: function (data) {
-        return {
-            results: data.map(item => {
-                return {
-                    id: item.table + ',' + item.id,
-                    text: item.table_fa + ' > ' + item.title,
-                };
-            }),
-        };
-    },
-};
-
 templates['users'] = {
     selection: function (data) {
         if (data.text) {
@@ -55,7 +40,7 @@ templates['users'] = {
             <div class="email-section">
               <i class="si-email-r icon"></i>
               <span class="text">${email}</span>
-            </div> 
+            </div>
         </div>`;
     },
     getResults: function (data) {
@@ -63,7 +48,6 @@ templates['users'] = {
             results: data.map(item => {
                 return {
                     id: item.id,
-                    // text: item.display_name + ' - ' + item.mobile + ' - ' + item.email,
                     avatarUrl: item.avatar_url,
                     displayName: item.display_name,
                     mobile: item.mobile,
@@ -83,6 +67,7 @@ templates['simple-users'] = {
     },
     getResults: templates['users']['getResults'],
 };
+
 templates['categories'] = {
     selection: undefined,
     template: undefined,
@@ -102,6 +87,7 @@ templates['categories'] = {
         };
     },
 };
+
 templates['with-icon'] = {
     selection: function (data) {
         return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
@@ -122,4 +108,5 @@ templates['with-icon'] = {
         };
     },
 };
+
 export default templates;

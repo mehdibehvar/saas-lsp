@@ -17,26 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Resources\API\V1;
 
-use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationType;
-use App\Core\Notify\Enums\NotificationVisibility;
-use Carbon\Carbon;
+use App\Core\Notify\Entities\NotificationUser;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @property int                    $id
- * @property string                 $notification_title
- * @property string                 $notification_subject
- * @property string                 $notification_message
- * @property NotificationStatus     $status
- * @property NotificationVisibility $notification_visibility
- * @property NotificationType       $notification_type
- * @property null|Carbon            $send_at
- * @property null|Carbon            $read_at
- * @property Carbon                 $created_at
- * @property Carbon                 $updated_at
+ * @property NotificationUser $resource
  */
 class NotificationUserResource extends JsonResource
 {
@@ -48,23 +35,23 @@ class NotificationUserResource extends JsonResource
     public function toArray($request): array|Arrayable|\JsonSerializable
     {
         return [
-            'id'                   => $this->id,
-            'title'                => $this->notification_title,
-            'subject'              => $this->notification_subject,
-            'message'              => $this->notification_message,
-            'type'                 => $this->notification_type->name,
-            'status'               => $this->status->name,
-            'status_in_locale'     => $this->status->locale(),
-            'visibility'           => $this->notification_visibility->name,
-            'visibility_in_locale' => $this->notification_visibility->locale(),
-            'send_at_in_jalali'    => $this->when(null !== $this->send_at, function () {
-                return verta($this->send_at);
+            'id'                   => $this->resource->id,
+            'title'                => $this->resource->notification_title,
+            'subject'              => $this->resource->notification_subject,
+            'message'              => $this->resource->notification_message,
+            'type'                 => $this->resource->notification_type->name,
+            'status'               => $this->resource->status->name,
+            'status_in_locale'     => $this->resource->status->locale(),
+            'visibility'           => $this->resource->notification_visibility->name,
+            'visibility_in_locale' => $this->resource->notification_visibility->locale(),
+            'send_at_in_jalali'    => $this->when(null !== $this->resource->send_at, function () {
+                return verta($this->resource->send_at);
             }),
-            'read_at_in_jalali' => $this->when(null !== $this->read_at, function () {
-                return verta($this->read_at);
+            'read_at_in_jalali' => $this->when(null !== $this->resource->read_at, function () {
+                return verta($this->resource->read_at);
             }),
-            'create_at_in_jalali'  => verta($this->created_at),
-            'updated_at_in_jalali' => verta($this->updated_at),
+            'create_at_in_jalali'  => verta($this->resource->created_at),
+            'updated_at_in_jalali' => verta($this->resource->updated_at),
         ];
     }
 }

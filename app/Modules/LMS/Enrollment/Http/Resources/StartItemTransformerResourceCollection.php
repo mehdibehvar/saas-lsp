@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use Illuminate\Database\Eloquent\Collection;
 
 class StartItemTransformerResourceCollection extends BaseResourceTransformer
@@ -17,8 +18,6 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
     private ?EnrollmentLog $userChapterLog = null;
     private Collection $chapterItems;
     private Collection $topics;
-    private Collection $reviews;
-    private Collection $reviewsCount;
     private ProductItem $chapter;
     private ?ProductItem $nextChapter = null;
     private ?ProductItem $prevChapter = null;
@@ -43,8 +42,9 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
             'nextItem' => $this->nextItem,
             'prevItem' => $this->prevItem,
             'topics' => $this->topics,
-            'reviews' => $this->reviews,
-            'reviewsCount' => $this->reviewsCount,
+            'reviews' => $this->resource->reviews,
+            'reviewsCount' => $this->resource->reviews_count,
+            'separatedReviewsCount' => $this->getReviewsCount(),
             'user' => $this->user,
             'product' => $this->product,
             'feedbackSuccessMessageRedirect' => sprintf("مرسی %s عزیز، در حال انتقال به جلسه بعدی", $this->user->full_name),
@@ -136,18 +136,20 @@ class StartItemTransformerResourceCollection extends BaseResourceTransformer
         return $this;
     }
 
-    public function setReviews(Collection $reviews): self
+    public function getReviewsCount(): array
     {
-        $this->reviews = $reviews;
+        $count = [];
 
-        return $this;
-    }
+        foreach (ReviewRate::cases() as $case) {
+            $name = str($case->name)->snake()->value();
+            $count[] = [
+                'title' => $case->toPersian(),
+                'count' => $this->resource->{$name},
+                'icon_url' => $case->toEmoji(),
+            ];
+        }
 
-    public function setReviewsCount(Collection $reviewsCount): self
-    {
-        $this->reviewsCount = $reviewsCount;
-
-        return $this;
+        return $count;
     }
 
     public function setUser(User $user): self

@@ -1,14 +1,14 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <div class="list-col md">
+            <div class="list-col lg">
                 <span class="title">{{ $hook->title_fa }}</span>
                 <span class="subtitle">{{ $hook->subtitle }}</span>
             </div>
 
             <div class="list-col lg">
-                <span class="subtitle">{{ $hook->stats['views'] }} بازدید <span class="op-30">|</span> {{ $hook->stats['file_downloads_sum'] }} دانلود <span class="op-30">|</span> نرخ تبدیل: {{ $hook->stats['conversion_rate'] }}٪</span>
-                <span class="subtitle">{{ $hook->stats['new_users_count'] }} کاربر جذب شده <span class="op-30">|</span> {{ $hook->stats['today_downloads_count'] }} دانلود امروز</span>
+                <span class="subtitle">{{ $hook->stats['views'] }} بازدید <span class="op-30">|</span> {{ $hook->stats['lead_count'] }} لید <span class="op-30">|</span> نرخ تبدیل: {{ $hook->stats['conversion_rate'] }}٪</span>
+                <span class="subtitle"> {{ $hook->stats['today_downloads_count'] }} دانلود امروز<span class="op-30">|</span> {{ $hook->stats['file_downloads_sum'] }} دانلود کل <span class="op-30">|</span>{{ $hook->stats['new_users_count'] }} عضویت کاربر </span>
             </div>
         </div>
         <div class="list-col sm align-items-end">
@@ -19,17 +19,17 @@
         <div class="list-col sm align-items-end">
             <small class="title {{ $hook->status['color'] }}">{{ $hook->status['fa'] }}</small>
         </div>
-        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download"
+        <a href="{{ route('cms.hook.excel', $hook->id)}}" data-tooltip="خروجی اکسل" class="row-icon btn-circle sm si-file-download-r"
            target="_blank"></a>
-        <a href="{{ $hook->short_links['landing']['url'] }}"
-           class="sm row-icon btn-circle si-laptop {{ 'text-danger' }}"
-           data-tooltip="{{ 'لینک مستقیم را به کاربر ندهید' }}"
-           target="_blank"
-        ></a>
-        <span class="sm copy-toast row-icon btn-circle si-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'کپی شورت لینک' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
+        <span class="sm copy-toast row-icon btn-circle si-external-link-2-r" data-tooltip="{{ $hook->short_links['landing']['short-url'] ? 'لینک کوتاه' : 'هنوز شورت لینک ساخته نشده است'}}" data-jsc="copy"
               data-value="{{ $hook->short_links['landing']['short-url'] }}"></span>
-        <span class="sm copy-toast row-icon btn-circle si-file-code" data-tooltip="کپی شورت کد" data-jsc="copy"
-              data-value="{{ $hook->form_short_code }}"></span>
+
+        <span class="dropdown left rtl border-radius-50 d-block">
+            <button class="row-icon btn-circle sm si-copy-r"></button>
+            <div class="menu xl p-2 gap-2">
+                @relativeInclude('._hooks-copy-btns',['hook' => $hook])
+            </div>
+        </span>
         <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
 
     </div>

@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,11 +23,11 @@ use App\Core\General\Services\KeyValueStandard\KeyValueHelper;
 use App\Core\General\Services\Shortcode\DoShortcode;
 use App\Core\General\Utilities\ByteConverter;
 use App\Core\General\Utilities\CookieDomainProvider;
+use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
 use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Exceptions\LSPInvalidData;
@@ -40,6 +40,19 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
+
+if(!function_exists('build_full_url')) {
+    function build_full_url(string $baseUrl, ?string $path = null): string
+    {
+        $baseUrl = rtrim($baseUrl, '/') . '/';
+        if(is_null($path)) {
+            return $baseUrl;
+        }
+
+        $path = ltrim($path, '/');
+        return $baseUrl . $path;
+    }
+}
 
 if (!function_exists('menu')) {
     function menu(): MenuService
@@ -165,7 +178,7 @@ if (!function_exists('has_access')) {
 if (!function_exists('is_valid_email')) {
     function is_valid_email(string $email = null): bool
     {
-        return !empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL);
+        return CustomValidator::isEmailValid($email);
     }
 }
 
@@ -310,7 +323,7 @@ if (!function_exists('setting')) {
 if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
-        return Storage::url($uri);
+        return build_full_url(setting('_env_statics_base_url'), $uri);
     }
 }
 

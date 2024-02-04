@@ -35,7 +35,7 @@
                         <label for="just_for_users">فقط برای این کاربران</label>
                         <select name="just_for_users[]" multiple="multiple" id="just_for_users"
                                 data-placeholder="انتخاب کنید" class="select2-template" data-template="users"
-                                data-ajax_url="{{ route('api.users.list') }}">
+                                data-ajax_url="{{ route('core.user.getForSelect') }}">
                             @if(isset($justForUsers) && count($justForUsers) > 0)
                                 @foreach($justForUsers as $user)
                                     <option value="{{ $user->id }}" selected="selected">{{ $user->display_name }}</option>

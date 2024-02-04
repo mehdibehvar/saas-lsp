@@ -14,6 +14,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\Positions;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -59,10 +60,15 @@ class ProductController extends Controller
                 },
                 'enrollments'
             ])
+            ->with(['mainTeacherFaculty'])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
+
+        foreach ($products as $product) {
+            $product->main_teacher = $product->mainTeacherFaculty->first();
+        }
 
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
@@ -92,7 +98,12 @@ class ProductController extends Controller
         $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $personas = Persona::all();
-        $product->load('terms');
+        $product->load([
+            'terms',
+            'userFaculty' => fn ($query) => $query
+                ->orderByPivot('share', 'desc')
+                ->orderByPivot('is_main', 'desc')
+        ]);
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
         $interviewers = User::query()
@@ -294,8 +305,9 @@ class ProductController extends Controller
         ]);
 
         $videosCount = sizeof($channelVideos);
-        foreach ($channelVideos as $round => $video)
+        foreach ($channelVideos as $round => $video) {
             ImportProductItem::dispatch($video, $product, $parent, auth()->id(), $videosCount - ++$round);
+        }
 
         $product->stream_id = $request->get('channel_id');
         $product->save();
@@ -336,6 +348,24 @@ class ProductController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success(sprintf("در حال انتقال جلسات به سرویس %s", config('services.video_streaming.provider')));
+        return JsonResponse::success(
+            sprintf('در حال انتقال جلسات به سرویس %s', config('services.video_streaming.provider'))
+        );
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $key       = $request->get('key', 'id');
+        $value     = $request->get('value', 'title');
+
+        $data = (new ProductsFilter())
+            ->select(["{$key} as key", "{$value} as value"])
+            ->search($searchKey)
+            ->latest()
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
+
+        return JsonResponse::success('', compact('data'));
     }
 }

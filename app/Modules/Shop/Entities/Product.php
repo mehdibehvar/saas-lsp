@@ -20,16 +20,19 @@ namespace App\Modules\Shop\Entities;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Term\Entities\Term;
+use App\Models\BaseModel;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Shop\Enums\ProductStatus;
-use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @method static Builder search(?string $searchKey, bool $inClient = false)
+ */
 class Product extends BaseModel
 {
-
     use SoftDeletes;
 
     protected $table = 'shop_products';
@@ -103,5 +106,25 @@ class Product extends BaseModel
         return $this->morphMany(CartItem::class, 'entity')->whereHas('cart', function ($query) {
             return $query->where('status', CartStatus::PAID);
         });
+    }
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('long_description', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 }

@@ -1,17 +1,18 @@
-import {select2Products, select2Standard, select2Template} from '../configs/select2-config';
+import {select2Standard, select2Template} from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 
 function updateRelatedTo(_this) {
-    let value = _this.val(),
-        values = value.split(',');
+    let value = _this.val();
+    if (null === value) {
+        return;
+    }
+    let  values = value.split(',');
     _this.parent().find('input[name=entity_type]').val(values[0]);
     _this.parent().find('input[name=entity_id]').val(values[1]);
 }
 
 function initializeSelect2() {
-    select2Products();
-
     select2Template();
 
     select2Standard();

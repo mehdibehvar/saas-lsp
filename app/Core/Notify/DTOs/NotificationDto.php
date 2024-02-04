@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Contracts\EmailTemplateAbstract;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
 
 class NotificationDto
 {
@@ -34,7 +34,8 @@ class NotificationDto
 
     public function __construct(
         private readonly BaseNotificationTemplate $template
-    ) {}
+    ) {
+    }
 
     public function setTitle(string $title): static
     {
@@ -88,7 +89,7 @@ class NotificationDto
         return $this->users;
     }
 
-    public function getType(): int
+    public function getType(): NotificationType
     {
         return NotificationType::fromName(strtoupper($this->type));
     }
@@ -100,7 +101,7 @@ class NotificationDto
 
     public function isPrivate(): bool
     {
-        return 1 === \count($this->users);
+        return \count($this->users) >= 1;
     }
 
     public function isForAllUsers(): bool
