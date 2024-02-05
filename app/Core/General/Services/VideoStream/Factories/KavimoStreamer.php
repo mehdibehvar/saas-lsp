@@ -207,8 +207,8 @@ class KavimoStreamer implements VideoStreamProviderInterface
             return $createVideoDto;
         }
         $createVideoDto->setStatusCode(SymfonyResponse::HTTP_CREATED);
-        $createVideoDto->setVideoId(($data['media_id'] ?? null));
-        $createVideoDto->setTitle(($data['title'] ?? null));
+        $createVideoDto->setVideoId($data['media_id']);
+        $createVideoDto->setTitle($data['title']);
 
         return $createVideoDto;
     }
