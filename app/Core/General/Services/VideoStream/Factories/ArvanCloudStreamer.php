@@ -23,6 +23,7 @@ use App\Core\General\Services\VideoStream\DTOs\ArvanCloudVideoCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\CreateVideoDto;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class ArvanCloudStreamer implements VideoStreamProviderInterface
 {
@@ -205,10 +206,15 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result->json()['data'] ?? [];
-        $createVideoDto->setStatusCode($result->status());
-        $createVideoDto->setVideoId($data['id'] ?? null);
-        $createVideoDto->setTitle($data['title'] ?? null);
-        $createVideoDto->setUserId($data['user_id'] ?? null);
+        if(!isset($data['id']) || null === $data['id']){
+            $createVideoDto->setStatusCode(SymfonyResponse::HTTP_BAD_REQUEST);
+            $createVideoDto->setError('ویدیو در سرویس استریم ساخته نشد');
+            return $createVideoDto;
+        }
+        $createVideoDto->setStatusCode(SymfonyResponse::HTTP_CREATED);
+        $createVideoDto->setVideoId($data['id']);
+        $createVideoDto->setTitle($data['title']);
+        $createVideoDto->setUserId($data['user_id']);
 
         return $createVideoDto;
     }
