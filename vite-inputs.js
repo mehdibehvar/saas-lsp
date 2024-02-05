@@ -22,7 +22,6 @@ export const appJsInputs = [
     'resources/assets/js/charts/aggregate-sales-statistics.js',
     'resources/assets/js/configs/just-validate.js',
     'resources/assets/js/page-editor.js',
-    'resources/assets/js/configs/simplebar.js',
     'resources/assets/js/validations.js',
     'resources/assets/js/helpers.js',
     'resources/assets/js/auth.js',

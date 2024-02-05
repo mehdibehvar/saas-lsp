@@ -3,6 +3,7 @@
 namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\ShortLink\Entities\ShortLink;
+use App\Core\ShortLink\Services\ClicksChartData;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
@@ -18,15 +19,18 @@ class ShortLinkStatsController
     {
         try {
             $stats = $this->shortenerService->getStatistics(
-                $shortLink->provider_id, new StatisticsParams(now()->subDays(30), now())
+                $shortLink->provider_id,
+                new StatisticsParams(now()->subDays(30), now())
             );
         } catch (ShortenerExceptions $e) {
             abort(Response::HTTP_FORBIDDEN, $e->getMessage());
         }
 
+        $clicksChart = (new ClicksChartData($stats))->normalizeData();
+
         return view(
             'modules.core.short-link.stats',
-            compact('shortLink', 'stats')
+            compact('shortLink', 'stats', 'clicksChart')
         );
     }
 }

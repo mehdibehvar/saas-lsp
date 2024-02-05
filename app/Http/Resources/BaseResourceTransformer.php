@@ -16,8 +16,7 @@ abstract class BaseResourceTransformer
     public function __construct(
         protected Request $request,
         array|object      $resource
-    )
-    {
+    ) {
         if (is_array($resource)) {
             $resource = (object)$resource;
         }
@@ -39,12 +38,11 @@ abstract class BaseResourceTransformer
     public static function collection(
         Request                               $request,
         Collection|LengthAwarePaginator|array $data
-    ): Collection|LengthAwarePaginator
-    {
+    ): Collection|LengthAwarePaginator {
         if (is_array($data)) {
             $data = new Collection($data);
         }
-        $transformed = $data->map(fn($item) => (new static($request, $item))->resolve());
+        $transformed = $data->map(fn ($item) => (new static($request, $item))->resolve());
 
         return $data instanceof LengthAwarePaginator
             ? $data->setCollection($transformed)
@@ -53,8 +51,8 @@ abstract class BaseResourceTransformer
 
     public static function make(Request $request, object|null $data): object|null
     {
-        if ($data == null){
-            return  null;
+        if (null === $data) {
+            return null;
         }
         return (new static($request, $data))->resolve();
     }
