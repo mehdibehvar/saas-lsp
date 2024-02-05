@@ -12,9 +12,12 @@ use Illuminate\Http\JsonResponse;
 
 class BrandController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(
+        private BrandRepository $brandRepository,
+        private BrandTransformer $brandTransformer
+    )
     {
-        parent::__construct(resolve(BrandRepository::class), resolve(BrandTransformer::class));
+        parent::__construct($this->brandRepository, $this->brandTransformer);
     }
 
     /* // in base controller we have index method

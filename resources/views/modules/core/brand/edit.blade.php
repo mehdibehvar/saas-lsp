@@ -74,6 +74,14 @@
                         </div>
                     </div>
                 </section>
+
+                <section class="simple p-0">
+                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                        برند اصلی
+                        <input type="hidden" class="switch me-2" name="" value="false">
+                        <input type="checkbox" class="switch me-2" name="is_main" value="true">
+                    </label>
+                </section>
             </section>
         </div>
     </form>
