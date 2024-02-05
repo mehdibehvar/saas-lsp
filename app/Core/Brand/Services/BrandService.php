@@ -3,10 +3,16 @@
 namespace App\Core\Brand\Services;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Entities\Brand;
 
 class BrandService
 {
+    public function __construct(private BrandServiceDTO $brandServiceDTO)
+    {
+
+    }
+
     public function save(): Brand
     {
         $brandItem = $storeBrandValidator->validated();
