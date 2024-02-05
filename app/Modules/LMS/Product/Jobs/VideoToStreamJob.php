@@ -25,7 +25,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Storage;
 
 class VideoToStreamJob implements ShouldQueue
 {
@@ -48,7 +47,7 @@ class VideoToStreamJob implements ShouldQueue
         $response = $this->videoStream->createVideo(
             $this->product->stream_id,
             $this->attachment->title,
-            Storage::url($this->attachment->url)
+            storage_url($this->attachment->url)
         );
 
         return $this->attachment

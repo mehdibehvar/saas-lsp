@@ -200,6 +200,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result['response'] ?? [];
+        $createVideoDto->setStatusCode($result->status());
         $createVideoDto->setVideoId($data['media_id'] ?? null);
         $createVideoDto->setTitle($data['title'] ?? null);
 

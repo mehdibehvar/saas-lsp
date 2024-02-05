@@ -205,6 +205,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result->json()['data'] ?? [];
+        $createVideoDto->setStatusCode($result->status());
         $createVideoDto->setVideoId($data['id'] ?? null);
         $createVideoDto->setTitle($data['title'] ?? null);
         $createVideoDto->setUserId($data['user_id'] ?? null);

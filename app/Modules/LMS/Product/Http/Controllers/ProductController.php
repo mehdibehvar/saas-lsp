@@ -342,6 +342,10 @@ class ProductController extends Controller
             return JsonResponse::unprocessableEntity('لطفا تیک اطمینان انتقال را بزنید');
         }
 
+        if(!$product->stream_id){
+           return JsonResponse::badRequest('محصول به سرویس استریم متصل نیست');
+        }
+
         try {
             ProductToStreamJob::dispatch($product);
         } catch (BusinessException $exception) {
