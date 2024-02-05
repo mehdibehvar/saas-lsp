@@ -150,6 +150,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         'meta'           => 'array',
     ];
 
+    protected $appends = [
+        'full_name'
+    ];
+
     public static function new(array $data): self
     {
         $createdUser = self::query()
@@ -350,7 +354,15 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         ;
     }
 
-    // Relations
+    /*Relations*/
+    public function productFaculty(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'lms_product_faculty', 'user_id', 'product_id')
+            ->withPivot(['type', 'level', 'is_main', 'share'])
+            ->withTimestamps();
+    }
+
+    //TODO remove this relation after run migration
     public function faculty(): HasOne
     {
         return $this->hasOne(Faculty::class, 'user_id');

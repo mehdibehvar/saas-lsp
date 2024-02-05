@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Authentication\NotificationTemplates;
 
+use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
 
@@ -27,7 +28,8 @@ class EmailOTPTemplate extends EmailTemplateAbstract
     protected null|string $templateIdentifier = null;
 
     public function __construct(
-        protected string $token
+        protected string $token,
+        protected EmailTheme $theme = EmailTheme::Simple
     ) {
     }
 

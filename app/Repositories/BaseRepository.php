@@ -21,7 +21,6 @@ use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use App\Models\BaseModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -104,8 +103,17 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function whereIn(string $column, array $values, bool $not = false): self
+    public function whereIn(string $column, array $values): self
     {
+        $not = false;
+        $this->pushCriteria(resolve(WhereInCriteria::class, compact('column', 'values', 'not')));
+
+        return $this;
+    }
+
+    public function whereNotIn(string $column, array $values): self
+    {
+        $not = true;
         $this->pushCriteria(resolve(WhereInCriteria::class, compact('column', 'values', 'not')));
 
         return $this;
