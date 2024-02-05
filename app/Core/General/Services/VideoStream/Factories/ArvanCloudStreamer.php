@@ -206,7 +206,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result->json()['data'] ?? [];
-        if(isset($data['id']) && null === $data['id']){
+        if(!isset($data['id']) || null === $data['id']){
             $createVideoDto->setStatusCode(SymfonyResponse::HTTP_BAD_REQUEST);
             $createVideoDto->setError('ویدیو در سرویس استریم ساخته نشد');
             return $createVideoDto;

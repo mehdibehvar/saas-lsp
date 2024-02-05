@@ -201,7 +201,7 @@ class KavimoStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result['response'] ?? [];
-        if(isset($data['media_id']) && null === $data['media_id']){
+        if(!isset($data['media_id']) || null === $data['media_id']){
             $createVideoDto->setStatusCode(SymfonyResponse::HTTP_BAD_REQUEST);
             $createVideoDto->setError('ویدیو در سرویس استریم ساخته نشد');
             return $createVideoDto;
