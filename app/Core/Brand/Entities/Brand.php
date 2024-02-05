@@ -10,13 +10,13 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Brand extends BaseModel
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, SoftDeletes;
 
     protected $table = 'core_brands';
-    protected $perPage = 20;
     protected $guarded = [];
 
     public function user(): BelongsTo

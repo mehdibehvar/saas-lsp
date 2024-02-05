@@ -87,7 +87,7 @@ class Kernel extends HttpKernel
 
         'api' => [
             EnsureFrontendRequestsAreStateful::class,
-            ClientApiKeyAuthorization::class,
+//            ClientApiKeyAuthorization::class,
             'throttle:api',
             //    'throttle:1,1',
             SubstituteBindings::class,

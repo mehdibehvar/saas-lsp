@@ -9,19 +9,22 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
-                <div class="col-lg-2 col-sm-2 col-2 me-auto">
-                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
+                <a href="{{ route('core.brand.add') }}" class="btn btn-success sm">
+                    <i class="si-plus-r"></i>
+                    افزودن برند
+                </a>
+                <div class="col-lg-2 col-sm-6 me-auto">
+                    @include('Component::search-box', ['parent_class' => 'col-12','input_class' => ''])
                 </div>
             </div>
             <div class="content">
-                <div class="padding-x">
                     @forelse($brands as $brand)
                         @relativeInclude('partials._brand-item')
                     @empty
-                        آیتمی یافت نشد!
+                        <div class="padding-x">
+                            آیتمی یافت نشد!
+                        </div>
                     @endforelse
-                </div>
             </div>
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">

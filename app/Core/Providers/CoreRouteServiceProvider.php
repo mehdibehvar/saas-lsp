@@ -26,6 +26,7 @@ class CoreRouteServiceProvider extends ServiceProvider
     protected $mapRoutesModule = [
         'User' => ['v3'],
         'Quiz' => ['v3'],
+        'Brand' => ['v3'],
     ];
 
     public function map(): void

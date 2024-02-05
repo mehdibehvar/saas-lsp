@@ -2,6 +2,7 @@
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
+use App\Core\Brand\Services\BrandService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
@@ -45,14 +46,18 @@ class BrandController extends BaseClientAPIController
 
     public function store(BrandStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $data = $request->validated();
+        $brandService = new BrandService($data);
+        $model = $brandService->save();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
     public function update(int $id, BrandUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $data = $request->validated();
+        $brandService = new BrandService($data);
+        $model = $brandService->save();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

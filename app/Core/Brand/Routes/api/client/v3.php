@@ -6,5 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('brand')->name('brand.')->group(function () {
     Route::get('/', [BrandController::class, 'index'])->name('index');
     Route::get('/{id}', [BrandController::class, 'show'])->name('show');
+    Route::post('', [BrandController::class, 'store'])->name('store');
+    Route::put('', [BrandController::class, 'update'])->name('update');
     Route::patch('/{id}', [BrandController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
