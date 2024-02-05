@@ -34,6 +34,10 @@ class TemporaryCode extends BaseModel
 
     protected $casts = ['type' => TemporaryCodeTypes::class];
 
+    public array $protectedFields = [
+        'value',
+    ];
+
     public static function newFactory(): TemporaryCodeFactory
     {
         return TemporaryCodeFactory::new();
