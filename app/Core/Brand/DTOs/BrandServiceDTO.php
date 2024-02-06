@@ -40,4 +40,64 @@ class BrandServiceDTO
     {
         return $this->hookId;
     }
+
+    public function getNameFa(): string
+    {
+        return $this->nameFa;
+    }
+
+    public function setNameFa(string $nameFa): void
+    {
+        $this->nameFa = $nameFa;
+    }
+
+    public function getNameEn(): string
+    {
+        return $this->nameEn;
+    }
+
+    public function setNameEn(string $nameEn): void
+    {
+        $this->nameEn = $nameEn;
+    }
+
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): void
+    {
+        $this->slug = $slug;
+    }
+
+    public function isMain(): bool
+    {
+        return $this->isMain;
+    }
+
+    public function setIsMain(bool $isMain): void
+    {
+        $this->isMain = $isMain;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): void
+    {
+        $this->description = $description;
+    }
+
+    public function getLogo(): ?string
+    {
+        return $this->logo;
+    }
+
+    public function setLogo(?string $logo): void
+    {
+        $this->logo = $logo;
+    }
 }

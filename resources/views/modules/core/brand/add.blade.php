@@ -53,6 +53,12 @@
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
                     </div>
+
+                    <div class="row gy-2 gx-4">
+                        <div class="col-12">
+                            @relativeInclude('partials._add_contact_info')
+                        </div>
+                    </div>
                 </div>
             </section>
             <section class="parent radius sm min-h-fit full--xl">
@@ -82,6 +88,14 @@
                         <input type="checkbox" class="switch me-2" name="is_main" value="true">
                     </label>
                 </section>
+
+                <section class="simple p-0">
+                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                        ترتیب قرارگیری
+                        <input type="number" name="order">
+                    </label>
+                </section>
+
             </section>
         </div>
     </form>
