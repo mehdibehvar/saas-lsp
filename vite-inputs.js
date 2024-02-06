@@ -28,6 +28,7 @@ export const appJsInputs = [
     'resources/assets/js/pages/lms-product-screen.js',
     'resources/assets/js/pages/video-player-handler.js',
     'resources/assets/js/pages/workflow-tasks.js',
+    'resources/assets/js/pages/core/feature-add.js',
 ];
 export const pagesInputs = [
     'resources/assets/js/pages/accounting-script.js',

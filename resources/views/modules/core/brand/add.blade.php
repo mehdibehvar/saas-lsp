@@ -53,6 +53,10 @@
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
+                            <div class="text">
+                                <label class="my-3 fw-700"> اطلاعات برند </label>
+                            </div>
+
                             <div id="features-content" class="row">
                                 {{-- append feature here --}}
                             </div>

@@ -3,6 +3,7 @@
 namespace App\Core\Brand\Http\Controllers;
 
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -34,12 +35,14 @@ class BrandController extends Controller
 
     public function add(Request $request)
     {
-        return WebResponse::view('modules.core.brand.add');
+        $contactTypes = ContactInfoType::cases();
+        return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
     }
 
     public function edit(Request $request, Brand $brand)
     {
-        return WebResponse::view('modules.core.brand.edit', compact('brand'));
+        $contactTypes = ContactInfoType::cases();
+        return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes'));
     }
 
     public function delete(Brand $brand)
