@@ -21,7 +21,7 @@ class BrandServiceDTO
         $self->nameFa = $request->get('name_fa');
         $self->nameEn = $request->get('name_en');
         $self->slug = $request->get('slug');
-        $self->isMain = $request->get('is_main');
+        $self->isMain = $request->get('is_main', false);
         $self->description = $request->get('description');
         $self->logo = $request->get('logo');
 

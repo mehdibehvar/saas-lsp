@@ -2,6 +2,7 @@
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
+use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Services\BrandService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Brand\Repositories\BrandRepository;
@@ -50,6 +51,8 @@ class BrandController extends BaseClientAPIController
     public function store(BrandStoreRequest $request): JsonResponse
     {
         $data = $request->validated();
+        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+        dd($brandServiceDto);
         $brandService = new BrandService($data);
         $model = $brandService->save();
 
