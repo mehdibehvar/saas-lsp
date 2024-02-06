@@ -20,6 +20,7 @@ namespace App\Core\Notify\Http\Controllers;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\Entities\NotificationMessage;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Http\Filters\NotificationMessageFilter;
@@ -53,10 +54,14 @@ class NotificationMessageController extends Controller
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
+        $mailThemes = (new EnumTransformer($request))
+            ->transformMany(EmailTheme::cases())
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.core.notification.form',
-            compact('events', 'notificationChannels')
+            compact('events', 'notificationChannels', 'mailThemes')
         );
     }
 
@@ -74,6 +79,10 @@ class NotificationMessageController extends Controller
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
+        $mailThemes = (new EnumTransformer($request))
+            ->transformMany(EmailTheme::cases())
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.core.notification.form',
@@ -84,7 +93,8 @@ class NotificationMessageController extends Controller
                 'columns',
                 'conditions',
                 'customVariableKeys',
-                'notificationChannels'
+                'notificationChannels',
+                'mailThemes',
             )
         );
     }
@@ -142,6 +152,10 @@ class NotificationMessageController extends Controller
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
+        $mailThemes = (new EnumTransformer($request))
+            ->transformMany(EmailTheme::cases())
+            ->toArray()
+        ;
         $conditions         = BusinessEventUtil::getConditions($event);
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
         $columns            = $event->payload['columns'] ?? [];
@@ -153,7 +167,8 @@ class NotificationMessageController extends Controller
                 'columns',
                 'conditions',
                 'customVariableKeys',
-                'notificationChannels'
+                'notificationChannels',
+                'mailThemes',
             )
         );
 

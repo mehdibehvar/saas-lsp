@@ -28,6 +28,7 @@ use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -74,6 +75,10 @@ class WorkflowController
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray();
+        $mailThemes = (new EnumTransformer($request))
+            ->transformMany(EmailTheme::cases())
+            ->toArray()
+        ;
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();
         $event                = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
@@ -104,7 +109,8 @@ class WorkflowController
                 'positions',
                 'dispatchers',
                 'variableTypes',
-                'notificationChannels'
+                'notificationChannels',
+                'mailThemes'
             )
         );
     }

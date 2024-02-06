@@ -21,9 +21,11 @@ use App\Core\General\Services\CustomSelect\EnumSelectors;
 use App\Core\General\Services\CustomSelect\SelectorManager;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\DTOs\AnonymousNotificationDto;
+use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Http\Transformers\NotificationTransformer;
 use App\Core\Notify\Services\InstantNotify\DTOs\BundleDto;
 use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
 use App\Core\Notify\Services\InstantNotify\DTOs\ExceptDto;
@@ -32,7 +34,10 @@ use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
 use App\Core\Notify\Services\InstantNotify\InstantNotify;
 use App\Core\Notify\Services\InstantNotify\TimingType;
 use App\Core\Notify\Services\InstantNotify\UserFinder;
+use App\Core\Notify\Services\Notifications\AnonymousNotification;
 use App\Core\Notify\Validators\NotificationInstantValidator;
+use App\Core\Notify\Validators\TestNotificationInstantValidator;
+use App\Core\User\Facades\UserService;
 use App\Transformers\EnumTransformer;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -42,24 +47,25 @@ class NotificationInstantController extends Controller
 {
     public function add(Request $request)
     {
+        $currentUser = UserService::user();
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
+        $mailThemes = (new EnumTransformer($request))
+            ->transformMany(EmailTheme::cases())
+            ->toArray()
+        ;
         $notifications = Notification::query()
             ->has('notifier', '>=', 2)
-            ->withCount([
-                'notifier',
-                'notifier as notifier_sent_count' => static function ($query): void {
-                    $query->whereIn('status', [NotificationStatus::SENT, NotificationStatus::READ]);
-                },
-            ])
+            ->with('notifiers')
             ->paginate((int) $request->get('p', config('pagination.default_per_page')))
         ;
+        $notifications = NotificationTransformer::collection($request, $notifications);
 
         return WebResponse::view(
             'modules.core.instant-notification.form',
-            compact('notificationChannels', 'notifications')
+            compact('notificationChannels', 'mailThemes', 'notifications', 'currentUser')
         );
     }
 
@@ -71,6 +77,7 @@ class NotificationInstantController extends Controller
             $validator->get('title'),
         ))
             ->setMailTitle($validator->get('payload')['mail_title'] ?? null)
+            ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
             ->setMailContent($validator->get('content_mail'))
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
@@ -112,6 +119,51 @@ class NotificationInstantController extends Controller
 
         return JsonResponse::success(
             'نوتیفیکیشن ها با موفقیت ارسال شدند.',
+            ['backUrl' => route('core.notification-instant.add')]
+        );
+    }
+
+    public function testSend(Request $request)
+    {
+        $validator      = TestNotificationInstantValidator::validateOrFail($request->all());
+        $contentMail    = $validator->get('content_mail');
+        $contentSms     = $validator->get('content_sms');
+        $content        = (new ContentDto(
+            $validator->get('channels'),
+            $validator->get('title'),
+        ))
+            ->setMailTitle($validator->get('payload')['mail_title'] ?? null)
+            ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
+            ->setMailContent($contentMail)
+            ->setSmsContent($contentSms)
+            ->setAppContent($validator->get('content_app'))
+            ->setTelegramContent($validator->get('content_telegram'))
+        ;
+        $inputs = [
+            NotificationChannel::MAIL->value    => $validator->get('email'),
+            NotificationChannel::SMS->value     => $validator->get('mobile'),
+        ];
+        $messages = $content->getMessages();
+        foreach ($content->channels as $channel) {
+            $notificationChannel = NotificationChannel::from($channel);
+            if (!isset($messages[$channel])) {
+                continue;
+            }
+            $templateNotification = $notificationChannel->getNotificationTemplate(
+                $content->mailTheme
+            );
+            $templateNotification->setMessages([
+                config('app.locale') => $messages[$channel],
+            ]);
+            $notifyData = (new AnonymousNotificationDto($templateNotification, $inputs[$channel]))
+                ->setType($notificationChannel->getNotificationType())
+                ->setSubject($content->mailTitle)
+            ;
+            AnonymousNotification::sendNow($notifyData);
+        }
+
+        return JsonResponse::success(
+            'اطلاعیه های تست با موفقیت ارسال شدند.',
             ['backUrl' => route('core.notification-instant.add')]
         );
     }
