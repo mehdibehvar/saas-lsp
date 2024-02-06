@@ -16,7 +16,6 @@ enum ContactInfoType: int
     case Facebook = 10;
     case Pinterest = 11;
     case Medium = 12;
-
     case Whatsapp = 13;
     case Email = 14;
     case Mobile = 15;
