@@ -3,6 +3,7 @@
 namespace App\Core\Attribute\Validators;
 
 use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Attribute\Enums\AttributeType;
 use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
@@ -13,6 +14,7 @@ class CreateOrUpdateAttributeValidator extends EntityValidator
     {
         $validFilterType = collect(AttributeType::cases())->pluck('value')->toArray();
         $validFilterEntity = collect(AttributeEntity::cases())->pluck('value')->toArray();
+        $validFilterTemplate = collect(AttributeTemplate::cases())->pluck('value')->toArray();
         return [
             'name_fa' => 'required|string|max:100',
             'name_en' => 'required|string|max:100',
@@ -26,6 +28,7 @@ class CreateOrUpdateAttributeValidator extends EntityValidator
             'categories.*' => 'exists:core_terms,id',
             'type' => ['required', Rule::in($validFilterType)],
             'entity' => ['required', Rule::in($validFilterEntity)],
+            'template' => ['required', Rule::in($validFilterTemplate)],
         ];
     }
 }
