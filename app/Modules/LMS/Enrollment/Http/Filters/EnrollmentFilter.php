@@ -56,6 +56,8 @@ class EnrollmentFilter extends EntityFilter
                 ->orWhere('mobile', 'LIKE', "%{$keyword}%")
                 ->orWhere('real_name', 'LIKE', "%{$keyword}%")
                 ->get()
+                ?->pluck('id')
+                ->toArray()
         );
 
         return $this;
