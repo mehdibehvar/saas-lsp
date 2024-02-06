@@ -31,12 +31,10 @@
                     <div class="input-group">
                         <label>قالب ایمیل</label>
                         <select class="select2" name="payload[mail_theme]">
-                            <option {{ isset($notificationMessage->payload['mail_theme']) && $notificationMessage->payload['mail_theme'] === 'text' ? 'selected' : '' }}
-                                    value="text">ساده</option>
-                            <option {{ isset($notificationMessage->payload['mail_theme']) && $notificationMessage->payload['mail_theme'] === 'normal' ? 'selected' : '' }}
-                                    value="normal">معمولی</option>
-                            <option {{ isset($notificationMessage->payload['mail_theme']) && $notificationMessage->payload['mail_theme'] === 'advanced' ? 'selected' : '' }}
-                                    value="advanced">پیشرفته</option>
+                            @foreach($mailThemes['data'] as $theme)
+                                <option {{ isset($notificationMessage->payload['mail_theme']) && $notificationMessage->payload['mail_theme'] === $theme['value'] ? 'selected' : '' }}
+                                    value="{{ $theme['value'] }}">{{ $theme['to_persian'] }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

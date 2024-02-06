@@ -31,4 +31,13 @@ enum EmailTheme: string
             self::Advanced => 'emails.advanced',
         };
     }
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Simple   => 'ساده',
+            self::Common   => 'معمولی',
+            self::Advanced => 'پیشرفته',
+        };
+    }
 }

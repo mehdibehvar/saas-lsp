@@ -24,10 +24,7 @@
             <div class="col-10">
                 <label class="d-flex align-items-center">
                     <input type="checkbox" name="with_duplicate_users" class="switch" checked>
-                    <div>
-                        <span>به ازای تمامی شرایط ممکن برای هر کاربر پیام ارسال انجام شود</span>
-                        (<span class="text-warning">ممکن است یک کاربر بیش از یک پیام دریافت کند</span>)
-                    </div>
+                    <span>حذف گیرندگان تکراری</span>
                 </label>
             </div>
             <div class="col-2">
