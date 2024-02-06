@@ -29,7 +29,7 @@ class OTPSender
     public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
     {
         $template = $otp->type->isEmail()
-            ? (new EmailOTPTemplate($otp->code))
+            ? (new EmailOTPTemplate((string)$otp->code))
             : new SmsOTPTemplate((string)$otp->code, $signature);
         $notifyData = (new AnonymousNotificationDto($template, $input))
             ->setType($otp->type->isEmail() ? NotificationType::EMAIL : NotificationType::SMS)
