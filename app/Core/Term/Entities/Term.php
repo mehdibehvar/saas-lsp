@@ -4,6 +4,7 @@ namespace App\Core\Term\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Utilities\TermUtility;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;

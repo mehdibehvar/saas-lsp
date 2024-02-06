@@ -68,7 +68,8 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"></ckeditor>
+                            <ckeditor :config="editorConfig" :editor="editor"
+                                      v-model="fields.short_description"></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
@@ -251,9 +252,8 @@ export default {
         return {
             editor,
             editorConfig,
-            authToken: '',
-            categoryId: null,
             isLoading: false,
+            categoryId: null,
             categories: [],
             attributes: [],
             effectiveAttribute: {},
@@ -279,10 +279,9 @@ export default {
     },
     mounted() {
         let self = this;
-        self.authToken = this.$cookies.get('token');
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
-            axios.get(`/shop/product/${this.$props.productId}/edit`).then(res => {
+            axios.get(route('shop.product.edit', this.$props.productId)).then(res => {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
@@ -293,7 +292,7 @@ export default {
             self.isLoading = true;
             let searchParams = new URLSearchParams(window.location.search);
             this.categoryId = searchParams.get('category_id');
-            axios.get(`/shop/product/add?category_id=${this.categoryId}`).then(res => {
+            axios.get(route('shop.product.add', {category_id: this.categoryId})).then(res => {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
@@ -303,7 +302,6 @@ export default {
                 self.isLoading = false;
             });
         }
-
     },
     methods: {
         save() {
@@ -313,7 +311,7 @@ export default {
             if (this.$props.actionForm === 'update') {
                 self.fields.product_id = this.$props.productId;
             }
-            axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
+            axios.post(route('shop.product.save'),{...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
                 if (this.$props.actionForm === 'create') {
@@ -328,55 +326,51 @@ export default {
                 }
             })
         },
+        // Search Entities
         searchCategory(event) {
             let self = this;
-            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.categories = res.data.data.terms.data;
-            }, res => {
+            axios.get(route('core.term.list', {
+                type: 'category',
+                module: 'shop',
+                s: event.query
+            })).then(res => {
+                self.categories = res.data.data.terms;
             });
         },
         selectCategory() {
             let self = this;
             self.isLoading = true;
-            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(route('core.attribute.list', {
+                entity: 'shop_product',
+                category_id: self.fields.category.id
+            })).then(res => {
                 self.isLoading = false;
-                self.attributes = res.data.data.attributes.data;
+                self.attributes = res.data.data.attributes;
             }, res => {
                 self.isLoading = false;
             });
         },
         searchBrand(event) {
             let self = this;
-            axios.get(`/core/brand/list?s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(route('core.brand.list', {
+                s: event.query
+            })).then(res => {
                 self.brands = res.data.data.brands.data;
-            }, res => {
             });
         },
+        // Recommend Product Management
         searchRecommendProduct(event) {
             let self = this;
-            let nti = '';
+            let nti = [];
             self.fields.recommended_products.forEach((item) => {
-                nti += `nti[]=${item.id}&`;
+                nti.push(item.id);
             })
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.recommendProducts = res.data.data.products.data;
-            }, res => {
+            axios.get(route('shop.product.list', {
+                s: event.query,
+                category_id: this.fields.category.id,
+                nti: nti,
+            })).then(res => {
+                self.recommendProducts = res.data.data.products;
             });
         },
         addRecommendProduct() {
@@ -389,6 +383,7 @@ export default {
         deleteRecommendProduct(index) {
             this.fields.recommended_products.splice(index, 1);
         },
+        // Image Management
         uploadImage() {
             let self = this;
             const onUploadProgress = (progressEvent) => {
@@ -405,7 +400,7 @@ export default {
             formData.append("api_key", this.$props.storageApiKey);
             axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
-                    if (headers.common != undefined) {
+                    if (headers.common !== undefined) {
                         delete headers.common['X-Requested-With'];
                     } else {
                         delete headers['X-Requested-With']
@@ -418,7 +413,7 @@ export default {
                 },
                 onUploadProgress,
             }).then(res => {
-                axios.post('/shop/product/images', {
+                axios.post(route('shop.product.images'), {
                     file: res.data.data.data
                 }).then(res => {
                     self.uploadPercent = 0;
@@ -445,6 +440,17 @@ export default {
                 },
             });
         },
+        // Variant Management
+        createVariant() {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].show(attribute);
+        },
+        editVariant(variant, index) {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
+        },
         deleteVariant(index) {
             this.$confirm.require({
                 message: `آیا از حذف این قیمت بر اساس ${this.effectiveAttribute.name_fa} مطمئنید ؟`,
@@ -456,16 +462,6 @@ export default {
                 },
             });
 
-        },
-        createVariant() {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].show(attribute);
-        },
-        editVariant(variant, index) {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
         },
         storage_action_url() {
             return $('link#storage_url').attr('href');
@@ -498,10 +494,6 @@ export default {
 </script>
 
 <style>
-.input-group span.p-dropdown-label.p-inputtext {
-    margin-top: -9px !important;
-}
-
 .p-dropdown .p-dropdown-clear-icon {
     right: unset !important;
     left: 3rem !important;
@@ -510,5 +502,4 @@ export default {
 .ck-content {
     height: 200px;
 }
-
 </style>
