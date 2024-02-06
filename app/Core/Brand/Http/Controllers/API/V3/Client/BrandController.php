@@ -50,10 +50,8 @@ class BrandController extends BaseClientAPIController
 
     public function store(BrandStoreRequest $request): JsonResponse
     {
-        $data = $request->validated();
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
-        dd($brandServiceDto);
-        $brandService = new BrandService($data);
+        $brandService = new BrandService($brandServiceDto);
         $model = $brandService->save();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
@@ -61,8 +59,11 @@ class BrandController extends BaseClientAPIController
 
     public function update(int $id, BrandUpdateRequest $request): JsonResponse
     {
-        $data = $request->validated();
-        $brandService = new BrandService($data);
+        $brand = $this->brandRepository->find($id);
+
+        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+        $brandServiceDto->setBrandId($brand->id);
+        $brandService = new BrandService($brandServiceDto);
         $model = $brandService->save();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());

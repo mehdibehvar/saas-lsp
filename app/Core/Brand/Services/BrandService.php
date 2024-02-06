@@ -5,6 +5,7 @@ namespace App\Core\Brand\Services;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Exceptions\Business\BrandApplicationException;
 
 class BrandService
 {
@@ -15,14 +16,36 @@ class BrandService
 
     public function save(): Brand
     {
-        $brandItem = $storeBrandValidator->validated();
-        if ($request->filled('brand_id')) {
-            $brand = Brand::find($request->get('brand_id'));
-            $brand->update($brandItem);
-        } else {
-            $brand = Brand::create($brandItem);
+        if($this->brandServiceDTO->getBrandId()){
+            return $this->update();
         }
 
+        return $this->create();
+
+    }
+
+    private function update(): Brand
+    {
+        $brand = Brand::query()->find($this->brandServiceDTO->getBrandId());
+        if(!$brand){
+           throw BrandApplicationException::brandNotFound();
+        }
+
+
+//        $brand->update($brandItem);
+
+        $brand->refresh();
+
+        return $brand;
+    }
+
+    private function create(): Brand
+    {
+        $brand = Brand::create($brandItem);
+    }
+
+    private function uploadLogo(): Attachment
+    {
         $fileData = json_decode($storeBrandValidator->get('logo'), true);
         if ($fileData) {
             $fileData['entity_type'] = 'core_brands';

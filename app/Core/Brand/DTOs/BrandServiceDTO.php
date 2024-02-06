@@ -12,7 +12,7 @@ class BrandServiceDTO
     private bool $isMain;
     private ?string $description;
     private ?string $logo;
-    private ?int $hookId = null;
+    private ?int $brandId = null;
 
     public static function fromRequest(Request $request): self
     {
@@ -29,16 +29,16 @@ class BrandServiceDTO
     }
 
 
-    public function setHookId(int $hookId): self
+    public function setBrandId(int $brandId): self
     {
-        $this->hookId = $hookId;
+        $this->brandId = $brandId;
 
         return $this;
     }
 
-    public function getHookId(): ?int
+    public function getBrandId(): ?int
     {
-        return $this->hookId;
+        return $this->brandId;
     }
 
     public function getNameFa(): string
