@@ -12,9 +12,12 @@ use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
-    private function __construct(private BrandRepository $brandRepository)
-    {
-    }
+//    private BrandRepository $brandRepository;
+//    private function __construct()
+//    {
+//        dd(resolve(BrandRepository::class));
+////        $this->brandRepository = ;
+//    }
 
     public function list(Request $request)
     {

@@ -6,33 +6,51 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Exceptions\Business\BrandApplicationException;
+use App\Core\Brand\Repositories\BrandRepository;
 
 class BrandService
 {
-    public function __construct(private BrandServiceDTO $brandServiceDTO)
+    public function __construct(private BrandServiceDTO $brandServiceDTO, private BrandRepository $brandRepository)
     {
 
     }
 
     public function save(): Brand
     {
-        if($this->brandServiceDTO->getBrandId()){
+        if ($this->brandServiceDTO->getBrandId()) {
             return $this->update();
         }
 
         return $this->create();
-
     }
 
     private function update(): Brand
     {
-        $brand = Brand::query()->find($this->brandServiceDTO->getBrandId());
-        if(!$brand){
-           throw BrandApplicationException::brandNotFound();
+        /** @var Brand $brand * */
+        $brand = $this->brandRepository
+            ->where('id', '=', $this->brandServiceDTO->getBrandId())
+            ->first();
+
+        if (!$brand) {
+            throw BrandApplicationException::brandNotFound();
         }
 
+        if($this->checkIfSlugExists($this->brandServiceDTO->getSlug())){
+            throw BrandApplicationException::brandSlugExists();
+        }
 
-//        $brand->update($brandItem);
+        if($this->brandServiceDTO->isMain() && $this->checkIfIsMainBrandExists()){
+            throw BrandApplicationException::onlyOneBrandCanBeMain();
+        }
+
+        $brandData = $this->prepareData($brand);
+        $this->brandRepository->update($brandData, $brand->id);
+        $logo = $this->saveLogo($brand);
+        if($logo){
+            $this->brandRepository->update([
+                'logo' => $logo->url,
+            ], $brand->id);
+        }
 
         $brand->refresh();
 
@@ -41,18 +59,56 @@ class BrandService
 
     private function create(): Brand
     {
-        $brand = Brand::create($brandItem);
+        /** @var Brand $brand **/
+        if($this->checkIfSlugExists($this->brandServiceDTO->getSlug())){
+            throw BrandApplicationException::brandSlugExists();
+        }
+
+        $data = $this->prepareData();
+        $brand = $this->brandRepository->create($data);
+        $logo = $this->saveLogo($brand);
+        if($logo){
+            $this->brandRepository->update([
+                'logo' => $logo->url,
+            ], $brand->id);
+        }
+
+        $brand->refresh();
+
+        return $brand;
     }
 
-    private function uploadLogo(): Attachment
+    private function saveLogo(Brand $brand): ?Attachment
     {
-        $fileData = json_decode($storeBrandValidator->get('logo'), true);
-        if ($fileData) {
-            $fileData['entity_type'] = 'core_brands';
-            $fileData['entity_id'] = $brand->getKey();
-            $logo = Attachment::createOrUpdate($fileData, $brand->name_en);
-            $brand->logo = $logo->url ?? null;
-            $brand->save();
+        if(!$this->brandServiceDTO->getLogo()){
+            return null;
         }
+
+        $fileData = json_decode($this->brandServiceDTO->getLogo(), true);
+        $fileData['entity_type'] = (new Brand())->getMorphClass();
+        $fileData['entity_id'] = $brand->getKey();
+        return Attachment::createOrUpdate($fileData, $brand->name_en);
+    }
+
+    private function prepareData(Brand $brand = null): array
+    {
+        return [
+            'name_fa' => $this->brandServiceDTO->getNameFa() ?? $brand?->name_fa,
+            'name_en' => $this->brandServiceDTO->getNameEn() ?? $brand?->name_en,
+            'slug' => $this->brandServiceDTO->getSlug() ?? $brand?->slug,
+            'description' => $this->brandServiceDTO->getDescription() ?? $brand?->descriptipn,
+            'is_main' => $this->brandServiceDTO->isMain() ?? $brand?->is_main,
+            'order' => $this->brandServiceDTO->getOrder() ?? $brand?->order,
+        ];
+    }
+
+    private function checkIfIsMainBrandExists(): bool
+    {
+        return $this->brandRepository->findByField('is_main', true)->isNotEmpty();
+    }
+
+    private function checkIfSlugExists(string $slug): bool
+    {
+        return $this->brandRepository->findByField('slug', $slug)->isNotEmpty();
     }
 }

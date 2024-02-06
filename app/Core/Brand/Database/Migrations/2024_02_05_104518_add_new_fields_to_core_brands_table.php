@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::table('core_brands', function (Blueprint $table) {
             $table->boolean('is_main')->default(false)->after('description');
+            $table->unsignedSmallInteger('order')->after('is_main');
             $table->softDeletes();
         });
     }
@@ -29,6 +30,7 @@ return new class extends Migration
         Schema::table('core_brands', function (Blueprint $table) {
             $table->dropColumn([
                 'is_main',
+                'order',
             ]);
             $table->dropSoftDeletes();
         });

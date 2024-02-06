@@ -12,6 +12,7 @@ class BrandStoreRequest extends BaseRequest
             'name_fa' => 'required|string|min:3',
             'name_en' => 'required|string|min:3',
             'slug' => 'required|string|min:3|unique:core_brands,slug',
+            'order' => 'required|int',
             'description' => 'nullable|string|min:10',
             'logo' => 'nullable',
         ];

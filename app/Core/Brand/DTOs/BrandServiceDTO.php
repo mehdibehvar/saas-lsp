@@ -10,6 +10,7 @@ class BrandServiceDTO
     private string $nameEn;
     private string $slug;
     private bool $isMain;
+    private int $order;
     private ?string $description;
     private ?string $logo;
     private ?int $brandId = null;
@@ -23,6 +24,7 @@ class BrandServiceDTO
         $self->slug = $request->get('slug');
         $self->isMain = $request->get('is_main', false);
         $self->description = $request->get('description');
+        $self->order = $request->get('order');
         $self->logo = $request->get('logo');
 
         return $self;
@@ -46,9 +48,11 @@ class BrandServiceDTO
         return $this->nameFa;
     }
 
-    public function setNameFa(string $nameFa): void
+    public function setNameFa(string $nameFa): self
     {
         $this->nameFa = $nameFa;
+
+        return $this;
     }
 
     public function getNameEn(): string
@@ -56,9 +60,11 @@ class BrandServiceDTO
         return $this->nameEn;
     }
 
-    public function setNameEn(string $nameEn): void
+    public function setNameEn(string $nameEn): self
     {
         $this->nameEn = $nameEn;
+
+        return $this;
     }
 
     public function getSlug(): string
@@ -66,9 +72,11 @@ class BrandServiceDTO
         return $this->slug;
     }
 
-    public function setSlug(string $slug): void
+    public function setSlug(string $slug): self
     {
         $this->slug = $slug;
+
+        return $this;
     }
 
     public function isMain(): bool
@@ -76,9 +84,11 @@ class BrandServiceDTO
         return $this->isMain;
     }
 
-    public function setIsMain(bool $isMain): void
+    public function setIsMain(bool $isMain): self
     {
         $this->isMain = $isMain;
+
+        return $this;
     }
 
     public function getDescription(): ?string
@@ -86,9 +96,11 @@ class BrandServiceDTO
         return $this->description;
     }
 
-    public function setDescription(?string $description): void
+    public function setDescription(?string $description): self
     {
         $this->description = $description;
+
+        return $this;
     }
 
     public function getLogo(): ?string
@@ -96,8 +108,22 @@ class BrandServiceDTO
         return $this->logo;
     }
 
-    public function setLogo(?string $logo): void
+    public function setLogo(?string $logo): self
     {
         $this->logo = $logo;
+
+        return $this;
+    }
+
+    public function getOrder(): int
+    {
+        return $this->order;
+    }
+
+    public function setOrder(int $order): self
+    {
+        $this->order = $order;
+
+        return $this;
     }
 }

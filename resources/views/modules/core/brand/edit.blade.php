@@ -79,7 +79,14 @@
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         برند اصلی
                         <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_main" value="true">
+                        <input type="checkbox" class="switch me-2" name="is_main" value="true" {{ $brand->is_main ? 'checked' : '' }}>
+                    </label>
+                </section>
+
+                <section class="simple p-0">
+                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                        ترتیب قرارگیری
+                        <input type="number" name="order" value="{{ $brand->order }}">
                     </label>
                 </section>
             </section>

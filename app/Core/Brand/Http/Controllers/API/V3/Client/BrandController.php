@@ -4,6 +4,7 @@ namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
 use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Services\BrandService;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
@@ -51,8 +52,12 @@ class BrandController extends BaseClientAPIController
     public function store(BrandStoreRequest $request): JsonResponse
     {
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
-        $brandService = new BrandService($brandServiceDto);
-        $model = $brandService->save();
+        try {
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository);
+            $model = $brandService->save();
+        }catch (BusinessException $businessException){
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
@@ -63,8 +68,12 @@ class BrandController extends BaseClientAPIController
 
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
         $brandServiceDto->setBrandId($brand->id);
-        $brandService = new BrandService($brandServiceDto);
-        $model = $brandService->save();
+        try {
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository);
+            $model = $brandService->save();
+        }catch (BusinessException $businessException){
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
