@@ -23,6 +23,7 @@ use App\Core\General\Services\VideoStream\DTOs\KavimoChannelCollectionDTO;
 use App\Core\General\Services\VideoStream\DTOs\KavimoVideoCollectionDTO;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class KavimoStreamer implements VideoStreamProviderInterface
 {
@@ -200,8 +201,14 @@ class KavimoStreamer implements VideoStreamProviderInterface
         }
 
         $data           = $result['response'] ?? [];
-        $createVideoDto->setVideoId($data['media_id'] ?? null);
-        $createVideoDto->setTitle($data['title'] ?? null);
+        if(!isset($data['media_id']) || null === $data['media_id']){
+            $createVideoDto->setStatusCode(SymfonyResponse::HTTP_BAD_REQUEST);
+            $createVideoDto->setError('ویدیو در سرویس استریم ساخته نشد');
+            return $createVideoDto;
+        }
+        $createVideoDto->setStatusCode(SymfonyResponse::HTTP_CREATED);
+        $createVideoDto->setVideoId($data['media_id']);
+        $createVideoDto->setTitle($data['title']);
 
         return $createVideoDto;
     }
