@@ -84,7 +84,7 @@ enum NotificationChannel: string
         };
     }
 
-    public function getNotificationTemplate(EmailTheme $emailTheme = null): BaseNotificationTemplate
+    public function getNotificationTemplate(EmailTheme $emailTheme = EmailTheme::Simple): BaseNotificationTemplate
     {
         return match ($this) {
             self::APP      => new GeneralInAppNotificationTemplate(),

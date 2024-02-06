@@ -9,10 +9,14 @@
             <input type="text" class="ltr" name="mobile" value="{{ $currentUser->mobile }}">
             <label class="justify-content-center">ایمیل</label>
             <input type="text" class="ltr" name="email" value="{{ $currentUser->email }}">
-            <input type="button" id="test-submit" class="bg-secondary-2"
-                   style="max-width: 135px" value="ارسال تست"
+            <button type="button" id="test-submit" class="bg-secondary-2" style="max-width: 135px"
                    data-action="{{ route('core.notification-instant.testSend') }}"
-                   data-primary_action="{{ route('core.notification-instant.send') }}" />
+                   data-primary_action="{{ route('core.notification-instant.send') }}">ارسال تست</button>
         </div>
     </div>
 </div>
+<style>
+    button.spinner-left {
+        --spinner-color: var(--btn-color-hover);
+    }
+</style>

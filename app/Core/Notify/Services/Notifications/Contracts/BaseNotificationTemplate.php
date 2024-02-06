@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notifications\Contracts;
 
+use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notifications\Exceptions\MissingIdentifierOnlineTemplateException;
 use App\Core\User\Entities\User;
@@ -105,7 +106,7 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
         }
 
-        return $this->compileMessage($templateMessage);
+        return TextVariableInjector::inject(config('notification.variables'), $this->user, $templateMessage);
     }
 
     /**
@@ -119,20 +120,7 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", (string)$value, $templateMessage);
         }
 
-        return $this->compileMessage($templateMessage);
-    }
-
-    protected function compileMessage(string $message): string
-    {
-        if (null === $this->user) {
-            return $message;
-        }
-
-        foreach (config('notification.variables') as $key => $closure) {
-            $message = str_replace($key, (string) $closure($this->user), $message);
-        }
-
-        return $message;
+        return TextVariableInjector::inject(config('notification.variables'), $this->user, $templateMessage);
     }
 
     /**
