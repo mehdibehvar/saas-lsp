@@ -52,6 +52,22 @@
                             <textarea class="editor" name="description"
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
+                        <div class="col-12">
+                            <div id="features-content" class="row">
+                                {{-- append feature here --}}
+                            </div>
+
+                            <div class="row">
+                                {{-- ///add featur button/// --}}
+                                <div class="col-12 w-100 d-flex justify-content-end">
+                                    <button id="add-feature" class="btn  bg-success mt-2">
+                                        <i class="icon si-plus-r"></i>
+                                    </button>
+                                    @relativeInclude('partials._add_bran_template')
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
 
                     <div class="row gy-2 gx-4">
@@ -103,4 +119,5 @@
 @section('footer')
     @include('Script::ckeditor')
     @include('Script::date-picker')
+    @include('Script::core.feature-add')
 @endsection

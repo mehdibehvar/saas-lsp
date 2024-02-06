@@ -1,0 +1,14 @@
+.feature-item{
+  position: relative;
+  margin-top: 12px;
+  border: solid 1px var(--input-border);
+  border-radius: 5px;
+  padding: 5px 0;
+  background-color: red;
+  .delete-feature{
+      position: absolute;
+      left: -24px;
+      z-index: 10;
+  }
+
+}
