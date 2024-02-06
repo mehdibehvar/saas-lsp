@@ -17,6 +17,8 @@ class CreateOrUpdateCustomStatusValidator extends EntityValidator
             'name_fa' => 'required|string|max:80',
             'name_en' => 'required|string|max:80',
             'sort_order' => 'required|integer',
+            'color' => 'nullable|string',
+            'default_comment' => 'nullable|string',
             'entity_type' => ['required', Rule::in($validEntities)],
             'position' => ['required', Rule::in($validPositions)],
         ];

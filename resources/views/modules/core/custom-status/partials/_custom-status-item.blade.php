@@ -2,7 +2,7 @@
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
-                <div class="list-col lg d-flex">
+                <div class="list-col md d-flex">
                     <div class="title fw-700">
                         <span>
                             <div class="md">{{ $customStatus->name_fa }}</div>
@@ -16,6 +16,15 @@
                     <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $customStatus->entity_type->toPersian() }}
                 </div>
+                <i class="separator"></i>
+                @if(request('et') === 'shop_orders')
+                    <div
+                        class="list-col md fs-14 fw-700 text-secondary">
+                        <span class="text-secondary-20">تعداد سفارشات: </span>
+                        <a href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
+                            آیتم </a>
+                    </div>
+                @endif
             </div>
             <div class="d-flex align-items-center">
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>

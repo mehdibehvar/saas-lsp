@@ -26,18 +26,4 @@ class OrderObserver
     {
         $order->code = OrderUtility::generateRandomCode();
     }
-
-    public function updating(Order $order): void
-    {
-        if ($order->isDirty('current_status_id')) {
-            $status = $order->status;
-
-            $statusLogs   = $order->status_logs ?? [];
-            $statusLogs[] = [
-                'id'    => $status->id,
-                'value' => $status->name_fa,
-            ];
-            $order->status_logs = collect($statusLogs)->unique('id')->toArray();
-        }
-    }
 }
