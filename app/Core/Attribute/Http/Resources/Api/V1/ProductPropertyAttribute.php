@@ -16,15 +16,16 @@ class ProductPropertyAttribute extends JsonResource
      */
     public function toArray($request)
     {
-       // dd($this);
         return [
             'id' => $this->id,
             'name_fa' => $this->name_fa,
             'name_en' => $this->name_en,
-            'value'=> $this->whenPivotLoaded('core_entity_attribute_values',function (){
+            'type' => $this->type,
+            'value' => $this->whenPivotLoaded('core_entity_attribute_values', function () {
                 $value = AttributeValue::find($this->pivot->value_id);
                 return AttributeValueResource::make($value);
             }),
+            'values' => AttributeValueResource::collection($this->whenLoaded('values')),
         ];
     }
 }

@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Attribute\Utility\AttributeUtility;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -64,13 +65,20 @@ class ProductController extends Controller
     {
         $categoryId = (int)$request->get('category_id');
         $category = Term::findOrFail($categoryId);
-        $effectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId, false);
-        $noneEffectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
         if ($request->ajax()) {
+            $nonEffectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId, isEffectiveInPrice: false);
+            $effectiveAttr = AttributeUtility::getAllAttributesForCategory($category, $categoryId);
+            $additivesAttr = AttributeUtility::getAllAttributesForCategory(
+                $category,
+                $categoryId,
+                isEffectiveInPrice: false,
+                template: AttributeTemplate::Additive->value
+            );
             return JsonResponse::json('', 200, [
                 'category' => $category,
-                'attributes' => $effectiveAttr,
-                'effective_attribute' => $noneEffectiveAttr->first(),
+                'attributes' => $nonEffectiveAttr,
+                'effective_attribute' => $effectiveAttr->first(),
+                'additives' => $additivesAttr,
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -93,6 +101,7 @@ class ProductController extends Controller
         ProductUtility::syncAttributes($product, $request);
         ProductUtility::syncImages($product, $request);
         ProductUtility::syncVariants($product, $request);
+        ProductUtility::syncAdditives($product, $request);
 
         return JsonResponse::success('محصول با موفقیت ذخیره شد.');
     }
@@ -107,22 +116,40 @@ class ProductController extends Controller
                     'value_id' => $m->pivot->value_id,
                 ];
             });
+            $additives = $product->additives = $product->additives()->get()->map(static function ($m) {
+                return [
+                    'attribute_id' => $m->id,
+                ];
+            });
             $product->recommended_products = Product::whereIn('id', $product->recommended_products)
                 ->with('category')->get();
+
+            $additiveValues = [];
             $values = [];
             foreach ($attributes as $attribute) {
                 $values[$attribute['attribute_id']] = $attribute['value_id'];
             }
+            foreach ($additives as $additive) {
+                $additiveValues[$additive['attribute_id']] = [$additive['attribute_id']];
+            }
             $product->attributes = $values;
+            $product->additives = $additiveValues;
+
             $effectiveAttr =
                 AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id, false);
             $nonEffectiveAttr =
                 AttributeUtility::getAllAttributesForCategory($product->category, $product->category_id);
-
+            $additivesAttr = AttributeUtility::getAllAttributesForCategory(
+                $product->category,
+                $product->category_id,
+                isEffectiveInPrice: false,
+                template: AttributeTemplate::Additive->value
+            );
             return JsonResponse::json('', 200, [
                 'product' => $product,
                 'attributes' => $effectiveAttr,
                 'effective_attribute' => $nonEffectiveAttr->first(),
+                'additives' => $additivesAttr,
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -151,15 +178,14 @@ class ProductController extends Controller
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
-        $key       = $request->get('key', 'id');
-        $value     = $request->get('value', 'title_fa');
+        $key = $request->get('key', 'id');
+        $value = $request->get('value', 'title_fa');
 
         $data = (new ProductFilter())
             ->select(["{$key} as key", "{$value} as value"])
             ->search($searchKey)
             ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
         return JsonResponse::success('', compact('data'));
     }

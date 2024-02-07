@@ -95,7 +95,7 @@
             نمایش در لیست فیلترها
         </label>
     </div>
-    @if(request()->has('template'))
+    @if(request()->has('template') && request()->get('template') == 'additive')
         <input type="hidden" name="is_effective_in_price" value="0">
     @else
         <div class="col-lg-4 col-12">
