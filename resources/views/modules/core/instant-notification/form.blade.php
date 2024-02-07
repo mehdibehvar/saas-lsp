@@ -31,6 +31,10 @@
                             <i class="icon si-time-r"></i>
                             <span class="title">زمان بندی و روش ارسال</span>
                         </div>
+                        <div class="item test cursor-pointer">
+                            <i class="icon si-question-r"></i>
+                            <span class="title">تست</span>
+                        </div>
                     </div>
                 </div>
                 {{--Steps--}}
@@ -38,6 +42,7 @@
                 @relativeInclude('partials.send-to-form')
                 @relativeInclude('partials.except-form')
                 @relativeInclude('partials.timing-form')
+                @relativeInclude('partials.test-form')
             </section>
 
             @if($notifications->count() > 0)

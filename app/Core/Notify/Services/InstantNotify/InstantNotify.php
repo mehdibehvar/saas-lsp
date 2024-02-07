@@ -37,13 +37,15 @@ class InstantNotify
 
     public function send(): void
     {
-        $messages = $this->getMessages();
+        $messages = $this->notificationData->getMessages();
         foreach ($this->notificationData->channels as $channel) {
             $notificationChannel = NotificationChannel::from($channel);
             if (!isset($messages[$channel])) {
                 continue;
             }
-            $templateNotification = $notificationChannel->getNotificationTemplate();
+            $templateNotification = $notificationChannel->getNotificationTemplate(
+                $this->notificationData->mailTheme
+            );
             $templateNotification->setMessages([
                 config('app.locale') => $messages[$channel],
             ]);
@@ -60,18 +62,5 @@ class InstantNotify
         }
     }
 
-    private function getMessages(): array
-    {
-        $messages = [];
-        foreach ($this->notificationData->channels as $channel) {
-            $messages[$channel] = match ($channel) {
-                NotificationChannel::MAIL->value     => $this->notificationData->mailContent,
-                NotificationChannel::SMS->value      => $this->notificationData->smsContent,
-                NotificationChannel::APP->value      => $this->notificationData->appContent,
-                NotificationChannel::TELEGRAM->value => $this->notificationData->telegramContent,
-            };
-        }
 
-        return $messages;
-    }
 }
