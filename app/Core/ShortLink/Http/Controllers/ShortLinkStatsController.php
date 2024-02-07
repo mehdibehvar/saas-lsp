@@ -3,7 +3,7 @@
 namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\ShortLink\Services\ClicksChartData;
+use App\Core\ShortLink\Http\Transformers\ShortLinkStatsTransformer;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\StatisticsParams;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
@@ -26,7 +26,7 @@ class ShortLinkStatsController
             abort(Response::HTTP_FORBIDDEN, $e->getMessage());
         }
 
-        $clicksChart = (new ClicksChartData($stats))->normalizeData();
+        $clicksChart = (resolve(ShortLinkStatsTransformer::class,['resource' => $stats]))->transform();
 
         return view(
             'modules.core.short-link.stats',
