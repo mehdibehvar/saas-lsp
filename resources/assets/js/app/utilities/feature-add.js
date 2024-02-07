@@ -14,7 +14,9 @@ $(function () {
         featuresContent.append(tmp);
         featuresContent.find(".feature-select2").each((index,item)=>{
             $(item).on("select2:select", function (e) {
-                $(item).closest(".feature-item").find(".feature-label").text(e.params.data.text);
+                let option=e.params.data;
+                $(item).closest(".feature-item").find(".feature-label").text(option.text);
+                $(item).closest(".feature-item").find(".feature-value").attr('name',option.element.value);;
             })
         });
     });

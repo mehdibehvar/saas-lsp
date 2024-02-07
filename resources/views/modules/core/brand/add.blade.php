@@ -123,5 +123,4 @@
 @section('footer')
     @include('Script::ckeditor')
     @include('Script::date-picker')
-    @include('Script::core.feature-add')
 @endsection

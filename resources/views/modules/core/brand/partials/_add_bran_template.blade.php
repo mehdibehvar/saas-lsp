@@ -3,8 +3,8 @@
     <i class="btn-circle btn-light-secondary xs  si-cross-r delete-feature"></i>
     <div class="col-sm-6">
         <div class="input-group">
-            <label for="faculty_id">نوع</label>
-            <select name="type" class="rtl feature-select2" id="feature-type" >
+            <label for="feature-type">نوع</label>
+            <select name="type" class="feature-select2" id="feature-type" >
                 <option>انتخاب کنید ...</option>
             @foreach($contactTypes as $contact)
                     <option value="{{ $contact->value }}">{{ $contact->toPersian() }}</option>
@@ -17,7 +17,7 @@
             <label  for="">
                 <span  class="d-none d-sm-flex feature-label">مقدار</span>
             </label>
-            <input type="" name="" id="feature" class="text-center ltr" placeholder="..."
+            <input  name="" id="feature" class="text-center ltr feature-value" placeholder="..."
                 value="" autocomplete="off">
         </div>
     </div>
