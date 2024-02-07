@@ -163,7 +163,7 @@ class NotificationInstantController extends Controller
             ]);
             $notifyData = (new AnonymousNotificationDto($templateNotification, $inputs[$channel]))
                 ->setType($notificationChannel->getNotificationType())
-                ->setSubject($content->mailTitle)
+                ->setSubject($content->mailTitle ?? '')
             ;
             AnonymousNotification::sendNow($notifyData);
         }
