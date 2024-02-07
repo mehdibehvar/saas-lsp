@@ -3,6 +3,7 @@
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Http\Controllers\AnswerController;
+use App\Core\Quiz\Http\Controllers\AnswerSheetController;
 use App\Core\Quiz\Http\Controllers\UserParticipateQuizController;
 use App\Core\Quiz\Http\Controllers\QuestionController;
 use App\Core\Quiz\Http\Controllers\QuizController;
@@ -11,6 +12,10 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('core/quiz')
     ->name('core.quiz.')
     ->group(function () {
+        Route::get('list', [QuizController::class, 'list'])
+            ->can('viewAny', Quiz::class)
+            ->name('list');
+
         Route::get('manager', [QuizController::class, 'manager'])
             ->can('manage', Quiz::class)
             ->name('manager');
@@ -44,10 +49,22 @@ Route::prefix('core/quiz/question')
             ->name('delete');
     });
 
+Route::prefix('core/quiz/answer-sheet')
+    ->name('core.quiz.answer-sheet.')
+    ->group(function () {
+        Route::get('list', [AnswerSheetController::class, 'list'])
+            ->can('viewAny', Question::class)
+            ->name('list');
+    });
+
 // Manage user answer in panel
 Route::prefix('core/quiz/answer')
     ->name('core.quiz.answer.')
     ->group(function () {
+        Route::get('list', [AnswerController::class, 'list'])
+            ->can('viewAny', Question::class)
+            ->name('list');
+
         Route::post('{answer}/correcting', [AnswerController::class, 'correction'])
             ->can('correction', 'answer')
             ->name('correction');

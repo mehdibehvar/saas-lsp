@@ -10,4 +10,28 @@ enum AnswersheetStatus: string
     case Passed = 'passed';
     case Canceled = 'canceled';
     case Survey = 'survey';
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Inprogress => 'در انتظار بررسی',
+            self::AwaitingCorrection => 'در حال تصحیح',
+            self::Failed => 'رد شده',
+            self::Passed => 'قبول شده',
+            self::Canceled => 'کنسل شده',
+            self::Survey => 'نظر سنجی',
+        };
+    }
+
+    public function toClass(): string
+    {
+        return match ($this) {
+            self::Inprogress => 'text-secondary',
+            self::AwaitingCorrection => 'text-warning',
+            self::Failed => 'text-danger',
+            self::Passed => 'text-success-70',
+            self::Canceled => 'text-secondary',
+            self::Survey => 'text-secondary',
+        };
+    }
 }

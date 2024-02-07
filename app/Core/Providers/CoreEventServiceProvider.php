@@ -29,6 +29,7 @@ use App\Core\Comment\Listeners\ApplyRateToEntityType;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Events\AnswerCorrected;
+use App\Core\Quiz\Events\AnswerStored;
 use App\Core\Quiz\Listeners\UpdateAnswersheet;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
@@ -46,6 +47,7 @@ use App\Modules\CMS\Listeners\CreateShortLinkForHookFile;
 use App\Modules\CMS\Listeners\SendDownloadHookFile;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
+use App\Modules\LMS\Enrollment\Events\EnrollmentLogComplete;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
@@ -56,6 +58,7 @@ class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
         AnswerCorrected::class     => [UpdateAnswersheet::class],
+        AnswerStored::class        => [EnrollmentLogComplete::class],
         RateIsGiven::class         => [ApplyRateToEntityType::class],
         TaskUpdated::class         => [RegisterChangesTaskFollowup::class],
         PostCreated::class         => [CreateShortLink::class],

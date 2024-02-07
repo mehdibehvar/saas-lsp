@@ -16,6 +16,30 @@ use Illuminate\Support\Facades\DB;
 
 class QuizController
 {
+    public function list(Request $request)
+    {
+//        $entityType = $request->entity_type;
+//        $entityId = $request->entity_id;
+
+//        if ($entityId) {
+//            $entity = DB::table($entityType)->find($entityId);
+//            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
+//        }else {
+//            $title = EntitiesMap::toPersian($entityType);
+//        }
+
+        $quizzes = Quiz::query()
+            ->where('entity_type', $request->entity_type)
+            ->where('type', $request->type)
+            ->with('entity.product')
+            ->paginate();
+
+        return WebResponse::view(
+            'modules.core.quiz.list',
+            compact('quizzes')
+        );
+    }
+
     public function manager(Request $request)
     {
         $validator = QuizManagerValidator::validateOrFail($request->all());
