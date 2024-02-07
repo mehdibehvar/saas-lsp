@@ -6,7 +6,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Portfolio extends BaseModel
@@ -18,9 +18,8 @@ class Portfolio extends BaseModel
     public $guarded = [];
 
 
-    public function brand(): HasOne
+    public function brand(): BelongsTo
     {
-        return $this->hasOne(Brand::class);
+        return $this->belongsTo(Brand::class);
     }
-
 }

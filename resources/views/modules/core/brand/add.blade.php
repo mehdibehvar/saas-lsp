@@ -64,19 +64,13 @@
                             <div class="row">
                                 {{-- ///add featur button/// --}}
                                 <div class="col-12 w-100 d-flex justify-content-end">
-                                    <button id="add-feature" class="btn  bg-success mt-2">
+                                    <button type="button" id="add-feature" class="btn  bg-success mt-2">
                                         <i class="icon si-plus-r"></i>
                                     </button>
-                                    @relativeInclude('partials._add_bran_template')
+                                    @relativeInclude('partials._add_brand_template')
                                 </div>
                             </div>
 
-                        </div>
-                    </div>
-
-                    <div class="row gy-2 gx-4">
-                        <div class="col-12">
-                            @relativeInclude('partials._add_contact_info')
                         </div>
                     </div>
                 </div>

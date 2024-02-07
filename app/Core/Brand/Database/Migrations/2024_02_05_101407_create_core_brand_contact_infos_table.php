@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('url')->nullable();
             $table->string('username')->nullable();
             $table->unsignedTinyInteger('order');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

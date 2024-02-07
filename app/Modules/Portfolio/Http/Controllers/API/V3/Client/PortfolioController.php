@@ -2,18 +2,21 @@
 
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Client;
 
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
 use App\Modules\Portfolio\Http\Transformers\V3\Client\PortfolioTransformer;
 use App\Modules\Portfolio\Http\Requests\V3\Client\PortfolioStoreRequest;
 use App\Modules\Portfolio\Http\Requests\V3\Client\PortfolioUpdateRequest;
+use App\Modules\Portfolio\Services\PortfolioService;
 use Illuminate\Http\JsonResponse;
 
 class PortfolioController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(private PortfolioRepository $portfolioRepository, private PortfolioTransformer $portfolioTransformer)
     {
-        parent::__construct(resolve(PortfolioRepository::class), resolve(PortfolioTransformer::class));
+        parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
     }
 
     /* // in base controller we have index method
@@ -45,14 +48,29 @@ class PortfolioController extends BaseClientAPIController
 
     public function store(PortfolioStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
+
+        try {
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository);
+            $model = $portfolioService->save();
+        }catch (BusinessException $businessException){
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
     public function update(int $id, PortfolioUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
+        $portfolioServiceDTO->setPortfolioId($id);
+
+        try {
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository);
+            $model = $portfolioService->save();
+        }catch (BusinessException $businessException){
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
