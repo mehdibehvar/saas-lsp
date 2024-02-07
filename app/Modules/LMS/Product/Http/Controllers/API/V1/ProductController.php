@@ -216,12 +216,12 @@ class ProductController extends Controller
         return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
     }
 
-    public function chapterStats(Request $request, Product $product, $productItem)
+    public function chapterStats(Request $request, Product $product, $productItemId)
     {
         try {
             $this->productRichCollector->chapterStats($request, [
                 'product_id' => $product->id,
-                'chapter_id' => $productItem->id,
+                'chapter_id' => $productItemId,
             ]);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

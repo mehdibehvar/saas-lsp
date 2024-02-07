@@ -9,6 +9,10 @@ use App\Core\User\Entities\User;
 // TODO: develop QuizPolicy.
 class QuizPolicy
 {
+    public function viewAny(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
     // AccessResponse::deny('message', 'routeName');
     public function manage(User $user): AccessResponse
     {
