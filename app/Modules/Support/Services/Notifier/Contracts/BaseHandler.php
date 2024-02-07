@@ -17,13 +17,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Services\Notifier\Contracts;
 
+use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Notify\DTOs\NotificationDto;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notifications\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
@@ -158,7 +158,7 @@ abstract class BaseHandler
             throw new \RuntimeException('The content message is empty!');
         }
 
-        return $this->compileMessage($message);
+        return TextVariableInjector::inject($this->customVariables(), $this->topic, $message);
     }
 
     private function getNotifyTitle(): string
@@ -171,28 +171,16 @@ abstract class BaseHandler
         };
     }
 
-    private function compileMessage($message)
-    {
-        foreach ($this->customVariables() as $key => $callback) {
-            if (! \is_callable($callback)) {
-                continue;
-            }
-            $message = str_replace("#{$key}#", (string) $callback($this->topic), $message);
-        }
-
-        return $message;
-    }
-
     private function customVariables(): array
     {
         return [
-            'topic.title' => static function (Topic $topic) {
+            '#topic.title#' => static function (Topic $topic) {
                 return $topic->title;
             },
-            'topic.creator.display_name' => static function (Topic $topic) {
+            '#topic.creator.display_name#' => static function (Topic $topic) {
                 return $topic->creator->display_name;
             },
-            'topic.url' => static function (Topic $topic) {
+            '#topic.url#' => static function (Topic $topic) {
                 return UrlParser::parse($topic, setting('support_topic_url_variabled'));
             },
         ];

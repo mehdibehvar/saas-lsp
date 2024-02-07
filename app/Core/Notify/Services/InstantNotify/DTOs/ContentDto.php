@@ -17,12 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\InstantNotify\DTOs;
 
+use App\Core\Notify\DTOs\EmailTheme;
+use App\Core\Notify\Enums\NotificationChannel;
 use Illuminate\Contracts\Support\Arrayable;
 
 class ContentDto implements Arrayable
 {
     // Notify options
     public ?string $mailTitle;
+
+    public EmailTheme $mailTheme = EmailTheme::Simple;
 
     public ?string $mailContent;
 
@@ -41,6 +45,16 @@ class ContentDto implements Arrayable
     public function setMailTitle(?string $mailTitle): self
     {
         $this->mailTitle = $mailTitle;
+
+        return $this;
+    }
+
+    public function setMailTheme(?string $mailTheme): self
+    {
+        if (null === $mailTheme) {
+            return $this;
+        }
+        $this->mailTheme = EmailTheme::from($mailTheme);
 
         return $this;
     }
@@ -73,7 +87,7 @@ class ContentDto implements Arrayable
         return $this;
     }
 
-    public function toArray()
+    public function toArray(): array
     {
         return [
             'title'           => $this->title,
@@ -84,5 +98,20 @@ class ContentDto implements Arrayable
             'contentApp'      => $this->appContent,
             'contentTelegram' => $this->telegramContent,
         ];
+    }
+
+    public function getMessages(): array
+    {
+        $messages = [];
+        foreach ($this->channels as $channel) {
+            $messages[$channel] = match ($channel) {
+                NotificationChannel::MAIL->value     => $this->mailContent,
+                NotificationChannel::SMS->value      => $this->smsContent,
+                NotificationChannel::APP->value      => $this->appContent,
+                NotificationChannel::TELEGRAM->value => $this->telegramContent,
+            };
+        }
+
+        return $messages;
     }
 }

@@ -71,6 +71,11 @@ Route::prefix('core/notification-instant')
             ->name('send')
         ;
 
+        Route::post('test/send', [NotificationInstantController::class, 'testSend'])
+            ->name('testSend')
+        ;
+
         Route::get('get-for-select/entities', [NotificationInstantController::class, 'getForSelect'])
-            ->name('getForSelect');
+            ->name('getForSelect')
+        ;
     });

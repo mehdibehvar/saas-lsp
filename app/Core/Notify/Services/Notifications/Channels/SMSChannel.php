@@ -36,45 +36,32 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         $this->sender = config('kavenegar.general_sender_number');
     }
 
-    /**
-     * @throws \Exception
-     */
     public function send(
         AnonymousNotificationDto|NotificationUser $notification,
         BaseNotificationTemplate $template
-    ): mixed {
-        if ($notification instanceof NotificationUser) {
-            return $this->sendSMS($notification, $template);
-        }
+    ): bool {
+        return $this->sendSMS($notification, $template);
+    }
 
-        $mobile = $notification->getInput();
+    public function sendSMS(
+        AnonymousNotificationDto|NotificationUser $notification,
+        SMSTemplateInterface $template
+    ): bool {
+
+        $mobile = $this->getMobile($notification, $template);
         if (!CustomValidator::isMobileValid($mobile)) {
             throw new \InvalidArgumentException('The mobile entered is not valid');
         }
 
-        return $this->sendForOnlineTemplate(
-            $mobile,
-            $template->getIdentifier(),
-            $template->getVars()
-        );
-    }
-
-    public function sendSMS(NotificationUser $notification, SMSTemplateInterface $template): bool
-    {
-        $notification->load(['notification']);
-        $template->setUser($notification->user);
-
-        $notification->refresh();
-
-        return match ($notification->notification->template->type) {
+        return match ($template->type()) {
             NotificationTemplateType::LOCAL => $this->sendForLocalTemplate(
-                $notification->user->mobile,
-                $template->parse()
+                $mobile,
+                $template->parse(),
             ),
             NotificationTemplateType::ONLINE => $this->sendForOnlineTemplate(
-                $notification->user->mobile,
+                $mobile,
                 $template->getIdentifier(),
-                $template->getVars()
+                $template->getVars(),
             ),
         };
     }
@@ -119,5 +106,20 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         }
 
         return (string) str_replace(' ', '-', $text);
+    }
+
+    private function getMobile(
+        AnonymousNotificationDto|NotificationUser $notification,
+        SMSTemplateInterface $template
+    ): string {
+        if ($notification instanceof AnonymousNotificationDto) {
+            return $notification->getInput();
+        }
+
+        $notification->load(['notification']);
+        $template->setUser($notification->user);
+        $notification->refresh();
+
+        return $notification->user->mobile;
     }
 }
