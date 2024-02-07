@@ -76,28 +76,50 @@
                             <ckeditor :editor="editor" :config="editorConfig"
                                       v-model="fields.long_description"></ckeditor>
                         </div>
-                        <div class="col-12 mt-2">
-                            <span><b>ویژگی های محصول</b></span>
-                        </div>
-                        <template v-if="attributes.length">
-                            <div v-for="(attribute,index) in attributes" class="col-12">
-                                <div class="d-flex align-items-center gap-4">
-                                    <div>
-                                        <span>{{ attribute.name_fa }}</span>
-                                    </div>
-                                    <div>
-                                        <div class="input-group" style="width:250px">
-                                            <Dropdown dir="rtl" optionValue="id"
-                                                      :options="attribute.values"
-                                                      v-model="fields.attributes[attribute.id]"
-                                                      optionLabel="value_fa"
-                                                      showClear
-                                                      class="w-100"/>
+                        <div class="row">
+                            <template v-if="attributes.length">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-12 mt-2">
+                                            <span><b>ویژگی های محصول</b></span>
+                                        </div>
+                                        <div v-for="(attribute,index) in attributes" class="col-12">
+                                            <div class="d-flex align-items-center gap-4">
+                                                <div>
+                                                    <span>{{ attribute.name_fa }}</span>
+                                                </div>
+                                                <div>
+                                                    <div class="input-group" style="width:250px">
+                                                        <Dropdown dir="rtl" optionValue="id"
+                                                                  :options="attribute.values"
+                                                                  v-model="fields.attributes[attribute.id]"
+                                                                  optionLabel="value_fa"
+                                                                  showClear
+                                                                  class="w-100"/>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </template>
+                            </template>
+                            <template v-if="additives.length">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-12 mt-3">
+                                            <span><b>افزودنی های محصول</b></span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-4">
+                                            <div v-for="additive in additives" :key="additive.id" class="d-flex align-items-center">
+                                                <Checkbox v-model="fields.additives[additive.id]"
+                                                           :inputId="additive.id" name="additive" :value="additive.id" />
+                                                <label class="mx-2" :for="additive.id">{{ additive.name_fa }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
                         <div class="col-12 mt-5">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center gap-2">
@@ -233,12 +255,14 @@ import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import Checkbox from 'primevue/checkbox';
 
 export default {
     components: {
         Dropdown,
         AutoComplete,
         ConfirmDialog,
+        Checkbox,
         'cp-variant-modal': variantModal,
         'v-loading': Loading,
     },
@@ -256,6 +280,7 @@ export default {
             categoryId: null,
             categories: [],
             attributes: [],
+            additives: [],
             effectiveAttribute: {},
             brands: [],
             recommendProducts: [],
@@ -274,6 +299,7 @@ export default {
                 gallery_images: [],
                 recommended_products: [],
                 variants: [],
+                additives: [],
             }
         }
     },
@@ -282,10 +308,12 @@ export default {
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
             axios.get(route('shop.product.edit', this.$props.productId)).then(res => {
+                let data = res.data.data;
                 self.isLoading = false;
-                self.fields = res.data.data.product;
-                self.attributes = res.data.data.attributes;
-                self.effectiveAttribute = res.data.data.effective_attribute;
+                self.fields = data.product;
+                self.attributes = data.attributes;
+                self.effectiveAttribute = data.effective_attribute;
+                self.additives = data.additives;
                 self.isLoading = false;
             });
         } else {
@@ -293,10 +321,12 @@ export default {
             let searchParams = new URLSearchParams(window.location.search);
             this.categoryId = searchParams.get('category_id');
             axios.get(route('shop.product.add', {category_id: this.categoryId})).then(res => {
+                let data = res.data.data;
                 self.isLoading = false;
-                self.fields.category = res.data.data.category;
-                self.attributes = res.data.data.attributes;
-                self.effectiveAttribute = res.data.data.effective_attribute;
+                self.fields.category = data.category;
+                self.attributes = data.attributes;
+                self.effectiveAttribute = data.effective_attribute;
+                self.additives = data.additives;
                 self.fields.status = self.$props.statuses[0].value;
             }, res => {
                 self.isLoading = false;
@@ -311,11 +341,11 @@ export default {
             if (this.$props.actionForm === 'update') {
                 self.fields.product_id = this.$props.productId;
             }
-            axios.post(route('shop.product.save'),{...self.fields}).then((res) => {
-                this.toast.success(res.data.message)
+            axios.post(route('shop.product.save'), {...self.fields}).then((res) => {
+                this.toast.success(res.data.message);
                 self.isLoading = false;
                 if (this.$props.actionForm === 'create') {
-                    window.location.href = '/shop/product/list'
+                    //window.location.href = route('shop.product.list');
                 }
             }).catch((res) => {
                 this.isLoading = false;

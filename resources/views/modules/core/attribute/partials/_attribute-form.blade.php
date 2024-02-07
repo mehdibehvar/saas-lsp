@@ -2,7 +2,8 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('core.attribute.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id')]) }}">
+    <input type="hidden" name="backurl"
+           value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
     @isset($attribute)
         <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
     @endisset
@@ -21,7 +22,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>دسته‌بندی</label>
-            <select name="categories" class="select-js-category">
+            <select name="categories[]" multiple class="select2">
                 @foreach($categories as $category)
                     <option value="{{ $category->id }}"
                             @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray()) || request('category_id') == $category->id) selected="selected" @endif>{{ $category->name_fa }}</option>
@@ -49,7 +50,6 @@
     </div>
     @if(request()->has('entity'))
         <input type="hidden" name="entity" value="{{request()->get('entity')}}">
-
     @else
         <div class="col-lg-4">
             <div class="input-group">
@@ -64,7 +64,22 @@
             </div>
         </div>
     @endif
-
+    @if(request()->has('template'))
+        <input type="hidden" name="template" value="{{request()->get('template')}}">
+    @else
+        <div class="col-lg-4">
+            <div class="input-group">
+                <label>قالب</label>
+                <select name="template" id="" class="select-js-type">
+                    @foreach($attributeTemplates as $template => $persianNameTemplate)
+                        <option value="{{ $template }}"
+                                @if(isset($attribute) && $attribute->template === $template) selected @endif
+                        >{{ $persianNameTemplate }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+    @endif
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>ترتیب نمایش</label>
@@ -80,15 +95,19 @@
             نمایش در لیست فیلترها
         </label>
     </div>
-    <div class="col-lg-4 col-12">
-        <label>
-            <input type="hidden" name="is_effective_in_price" value="0"/>
-            <input class="switch" type="checkbox"
-                   value="1"
-                   name="is_effective_in_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
-            موثر در قیمت گذاری
-        </label>
-    </div>
+    @if(request()->has('template') && request()->get('template') == 'additive')
+        <input type="hidden" name="is_effective_in_price" value="0">
+    @else
+        <div class="col-lg-4 col-12">
+            <label>
+                <input type="hidden" name="is_effective_in_price" value="0"/>
+                <input class="switch" type="checkbox"
+                       value="1"
+                       name="is_effective_in_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
+                موثر در قیمت گذاری
+            </label>
+        </div>
+    @endif
     <div class="col-lg-4 col-12">
         <label>
             <input type="hidden" name="is_important" value="0"/>

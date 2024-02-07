@@ -30,7 +30,7 @@ class OTPSender
     {
         $template = $otp->type->isEmail()
             ? (new EmailOTPTemplate($otp->code))
-            : new SmsOTPTemplate($otp->code, $signature);
+            : new SmsOTPTemplate((string)$otp->code, $signature);
         $notifyData = (new AnonymousNotificationDto($template, $input))
             ->setType($otp->type->isEmail() ? NotificationType::EMAIL : NotificationType::SMS)
             ->setSubject('Verification code')

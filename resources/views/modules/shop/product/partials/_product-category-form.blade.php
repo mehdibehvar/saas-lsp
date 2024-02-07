@@ -21,13 +21,3 @@
     style="display: none;"
     >ایجاد دسته‌بندی </a>
 </div>
-
-@section('footer')
-    <script type="module">
-        $('#start').click(function() {
-            let id = $('#category_id').val();
-            window.location.href = `/shop/product/add?category_id=${id}`;
-        });
-    </script>
-@endsection
-
