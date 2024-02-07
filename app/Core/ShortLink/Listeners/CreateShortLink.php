@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,7 +26,6 @@ use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Exceptions\LSPInvalidData;
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostCreated;
@@ -49,7 +48,7 @@ class CreateShortLink implements ShouldQueue
 
     public function handle(BusinessEvent $event): void
     {
-        if (!LinkShortener::isActive()) {
+        if (! LinkShortener::isActive()) {
             return;
         }
 
@@ -60,27 +59,26 @@ class CreateShortLink implements ShouldQueue
             return;
         }
 
-        $data = $this->prepareShortLinkData($event, $entity);
+        $data = $this->prepareShortLinkData($entity);
 
-        $shortLink         = $this->shortener->createAndSkipDuplicateSlug($data);
+        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
         $this->addEntityToShortLink($entity, $shortLink);
     }
 
-    private function prepareShortLinkData($event, $entity): LinkData
+    private function prepareShortLinkData($entity): LinkData
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData(EventsUtility::getUrl($event)))
-            ->setSlug(EventsUtility::getSlug($event))
+        return (new LinkData(EventsUtility::getUrl($entity)))
+            ->setSlug(EventsUtility::getSlug($entity))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+            ->setDomainId($defaultDomain?->id);
     }
 
     private function validateEvent($event): void
     {
-        if (!$this->eventIsValid($event)) {
+        if (! $this->eventIsValid($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
     }
@@ -98,22 +96,5 @@ class CreateShortLink implements ShouldQueue
             HookCreated::class,
             HookUpdated::class,
         ], true);
-    }
-
-    private function entityColumnForGeneratedShortLink($entity): ?string
-    {
-        $entityAsClass = \get_class($entity);
-        $list          = [
-            Hook::class => 'landing_short_url',
-        ];
-
-        return $list[$entityAsClass] ?? null;
-    }
-
-    private function addLinkToEntity($entity, $shortLink, $column): bool
-    {
-        return $entity->update([
-            $column => $shortLink->short_url,
-        ]);
     }
 }

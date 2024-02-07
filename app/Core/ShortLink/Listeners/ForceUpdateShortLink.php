@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
@@ -27,25 +29,24 @@ class ForceUpdateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    )
-    {
+    ) {
     }
 
     public function handle(BusinessEvent $event): void
     {
-        if (!LinkShortener::isActive()) {
+        if (! LinkShortener::isActive()) {
             return;
         }
 
-        if(!$this->isEventInEntityList($event)){
+        if (! $this->isEventInEntityList($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
 
         $entity = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
-        $url = EventsUtility::getUrl($event);
+        $url = EventsUtility::getUrl($entity);
 
-        $data = $this->prepareData($url, $event, $entity);
+        $data = $this->prepareData($url, $entity);
         $this->emptyColumn($entity);
         $this->updateShortLink($shortLink, $data);
         $this->addEntityToShortLink($entity, $shortLink);
@@ -65,12 +66,12 @@ class ForceUpdateShortLink implements ShouldQueue
         return null;
     }
 
-    private function prepareData(string $url, BusinessEvent $event, Model $entity): LinkData
+    private function prepareData(string $url, Model $entity): LinkData
     {
         $defaultDomain = DomainUtility::getDefault();
 
         return (new LinkData($url))
-            ->setSlug(EventsUtility::getSlug($event))
+            ->setSlug(EventsUtility::getSlug($entity))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
             ->setDomainId($defaultDomain?->id);
@@ -85,6 +86,6 @@ class ForceUpdateShortLink implements ShouldQueue
             HookUpdated::class,
         ];
 
-        return \in_array(\get_class($event),$allowedEntitiesList, true);
+        return \in_array(\get_class($event), $allowedEntitiesList, true);
     }
 }

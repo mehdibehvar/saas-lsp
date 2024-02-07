@@ -27,7 +27,6 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Exceptions\LSPInvalidData;
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
@@ -41,13 +40,12 @@ class UpdateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    )
-    {
+    ) {
     }
 
     public function handle(BusinessEvent $event): void
     {
-        if (!LinkShortener::isActive()) {
+        if (! LinkShortener::isActive()) {
             return;
         }
 
@@ -56,13 +54,14 @@ class UpdateShortLink implements ShouldQueue
         $entity = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
-        if (!$shortLink) {
+        if (! $shortLink) {
             return;
         }
-        $url = EventsUtility::getUrl($event);
+        $url = EventsUtility::getUrl($entity);
         // If the url of the entity has not changed, the process terminates.
         if ($shortLink->url === $url) {
             $this->addEntityToShortLink($entity, $shortLink);
+
             return;
         }
 
@@ -95,7 +94,7 @@ class UpdateShortLink implements ShouldQueue
 
     private function validateEvent($event): void
     {
-        if (!$this->eventIsValid($event)) {
+        if (! $this->eventIsValid($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
     }

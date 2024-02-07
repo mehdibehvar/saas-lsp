@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,6 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Modules\CMS\Entities\Hook;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Storage;
 
 class CreateShortLinkForHookFile implements ShouldQueue
 {
@@ -35,36 +34,37 @@ class CreateShortLinkForHookFile implements ShouldQueue
 
     public function handle(BusinessEvent $event): void
     {
-        if (!LinkShortener::isActive()) {
+        if (! LinkShortener::isActive()) {
             return;
         }
 
         /** @var Hook $hook * */
         $hook = $event->hook;
-        $defaultDomain   = DomainUtility::getDefault();
-        $url             = sprintf("%s?utm_campaign=%s",
+        $defaultDomain = DomainUtility::getDefault();
+        $url = sprintf(
+            '%s?utm_campaign=%s',
             route('cms.hook.download', $hook->id),
             $hook?->downloadShortUrl?->slug
         );
         $shortLinkExists = ShortLink::query()->where('url', $url)->first();
         if ($shortLinkExists) {
-            if(!$hook->download_short_url){
+            if (! $hook->download_short_url) {
                 $hook->update([
                     'download_short_url' => $shortLinkExists->short_url,
                 ]);
             }
+
             return;
         }
 
         $data = (new LinkData($url))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+            ->setDomainId($defaultDomain?->id);
 
-        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
-        if(!$shortLink){
-           return;
+        $shortLink = $this->shortener->create($data);
+        if (! $shortLink) {
+            return;
         }
         $hook->update([
             'download_short_url' => $shortLink->short_url,
