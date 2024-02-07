@@ -41,26 +41,27 @@ class CreateShortLinkForHookFile implements ShouldQueue
         /** @var Hook $hook * */
         $hook = $event->hook;
         $defaultDomain = DomainUtility::getDefault();
-        $url = sprintf(
-            '%s?utm_campaign=%s',
-            route('cms.hook.download', $hook->id),
-            $hook?->downloadShortUrl?->slug
-        );
-        $shortLinkExists = ShortLink::query()->where('url', $url)->first();
-        if ($shortLinkExists) {
-            if (! $hook->download_short_url) {
-                $hook->update([
-                    'download_short_url' => $shortLinkExists->short_url,
-                ]);
-            }
-
+        $downloadBaseUrl = route('cms.hook.download', $hook->id);
+        $downloadUrl = sprintf('%s?utm_campaign=%s', $downloadBaseUrl, $hook?->downloadShortUrl?->slug);
+        $shortLink = ShortLink::query()->where('url', $downloadUrl)->first();
+        if ($shortLink) {
             return;
         }
 
-        $data = (new LinkData($url))
+        $data = (new LinkData($downloadUrl))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
             ->setDomainId($defaultDomain?->id);
+
+        $shortLink = ShortLink::query()->where('url', $downloadBaseUrl)->first();
+        if($shortLink){
+            $shortLink = $this->shortener->update($shortLink, $data);
+            $hook->update([
+                'download_short_url' => $shortLink->short_url,
+            ]);
+
+            return;
+        }
 
         $shortLink = $this->shortener->create($data);
         if (! $shortLink) {
