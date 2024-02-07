@@ -97,6 +97,7 @@ class ProductController extends Controller
 
         return WebResponse::view('modules.shop.product.form-new-add', get_defined_vars());
     }
+
     public function save(Request $request)
     {
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());
