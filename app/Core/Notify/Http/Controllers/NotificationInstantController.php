@@ -21,6 +21,7 @@ use App\Core\General\Services\CustomSelect\EnumSelectors;
 use App\Core\General\Services\CustomSelect\SelectorManager;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\AnonymousNotificationDto;
 use App\Core\Notify\DTOs\EmailTheme;
 use App\Core\Notify\Entities\Notification;
@@ -126,6 +127,7 @@ class NotificationInstantController extends Controller
     public function testSend(Request $request)
     {
         $validator      = TestNotificationInstantValidator::validateOrFail($request->all());
+        $user = UserService::user();
         $contentMail    = $validator->get('content_mail');
         $contentSms     = $validator->get('content_sms');
         $content        = (new ContentDto(
@@ -153,7 +155,11 @@ class NotificationInstantController extends Controller
                 $content->mailTheme
             );
             $templateNotification->setMessages([
-                config('app.locale') => $messages[$channel],
+                config('app.locale') => TextVariableInjector::inject(
+                    config('notification.variables'),
+                    $user,
+                    $messages[$channel]
+                ),
             ]);
             $notifyData = (new AnonymousNotificationDto($templateNotification, $inputs[$channel]))
                 ->setType($notificationChannel->getNotificationType())
