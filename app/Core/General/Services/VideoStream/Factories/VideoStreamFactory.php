@@ -8,13 +8,11 @@ class VideoStreamFactory
 {
     public static function create(): VideoStream
     {
-        $selectedProvider = config('services.video_streaming.provider'); // Read the provider from the configuration
-        if ($selectedProvider === 'arvan') {
-            return new ArvanCloudStreamerFactory();
-        } else if ($selectedProvider === 'kavimo') {
-            return new KavimoStreamerFactory();
-        } else {
-            // Throw an exception or handle the default case accordingly
-        }
+        $streamProvider = \setting('_env_video_streaming_provider');
+
+        return match ($streamProvider){
+            'kavimo' => new KavimoStreamerFactory(),
+            'arvan' => new ArvanCloudStreamerFactory(),
+        };
     }
 }
