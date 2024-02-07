@@ -42,6 +42,7 @@
 @endsection
 @section('footer')
     <script src="{{ Vite::asset('resources/assets/js/pages/shop-product-list.js')}}" type="module"></script>
+    @include('Script::ziggy')
 @endsection
 
 @section('modals')
