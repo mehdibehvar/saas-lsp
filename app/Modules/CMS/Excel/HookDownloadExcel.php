@@ -32,7 +32,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 {
     private array $columns = [
         'id',
-        'slug',
+        'hook_id',
         'user_id',
         'new_user',
         'name',
@@ -46,7 +46,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     private array $persianColumns = [
         'id'         => 'آیدی',
-        'slug'       => 'اسلاگ هوک',
+        'hook_id'    => 'اسلاگ هوک',
         'user_id'    => 'آیدی کاربر',
         'new_user'   => 'به واسطه این هوک عضو شده است',
         'name'       => 'نام',
