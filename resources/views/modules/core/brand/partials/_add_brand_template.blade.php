@@ -7,7 +7,7 @@
                 <select name="type" class="feature-select2" id="feature-type" >
                     <option>انتخاب کنید ...</option>
                     @foreach($contactTypes as $contact)
-                        <option value="{{ $contact->value }}">{{ $contact->toPersian() }}</option>
+                        <option value="{{ $contact->name }}">{{ $contact->toPersian() }}</option>
                     @endforeach
                 </select>
             </div>
@@ -15,7 +15,7 @@
         <div class="col-6">
             <div class="input-group">
                 <label  for="">
-                    <span  class="d-none d-sm-flex feature-label">لینک</span>
+                    <span  class="d-none d-sm-flex">لینک</span>
                 </label>
                 <input  name="url" id="feature" class="text-center ltr feature-value" placeholder="..."
                         value="" autocomplete="off">
@@ -25,7 +25,7 @@
         <div class="col-6">
             <div class="input-group">
                 <label  for="">
-                    <span  class="d-none d-sm-flex feature-label">نام کاربری</span>
+                    <span  class="d-none d-sm-flex">نام کاربری</span>
                 </label>
                 <input  name="username" id="feature" class="text-center ltr feature-value" placeholder="..."
                         value="" autocomplete="off">
@@ -35,7 +35,7 @@
         <div class="col-6">
             <div class="input-group">
                 <label  for="">
-                    <span  class="d-none d-sm-flex feature-label">ترتیب قرار گیری</span>
+                    <span  class="d-none d-sm-flex">ترتیب قرارگیری</span>
                 </label>
                 <input  name="order" id="feature" class="text-center ltr feature-value" placeholder="..."
                         value="" autocomplete="off">
@@ -45,7 +45,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label  for="">
-                    <span  class="d-none d-sm-flex feature-label">توضیحات</span>
+                    <span  class="d-none d-sm-flex">توضیحات</span>
                 </label>
                 <input  name="description" id="feature" class="text-center ltr feature-value" placeholder="..."
                         value="" autocomplete="off">
