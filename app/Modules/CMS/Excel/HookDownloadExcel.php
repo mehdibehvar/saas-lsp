@@ -173,4 +173,9 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     {
         return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
     }
+
+    private function hookId(HookDownload $hookDownload): string
+    {
+        return $hookDownload->hook->slug;
+    }
 }
