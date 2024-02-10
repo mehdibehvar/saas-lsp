@@ -10,7 +10,6 @@
           action="{{ route('core.brand.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-        <input type="hidden" name="backurl" value="">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">

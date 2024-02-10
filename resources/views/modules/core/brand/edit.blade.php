@@ -9,6 +9,7 @@
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
           action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
+        @method('PUT')
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
@@ -85,12 +86,23 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            <div class="col-xxl-12 col-sm-4">
+                            <div class="col-12">
+                                <a class="hoverable" target="_blank" href="{{ storage_url($brand->logo) }}" data-tooltip="دانلود فایل">
+                                    <img class="w-100 border-radius-base" src="{{ storage_url($brand->logo) }}" alt="دانلود فایل">
+                                </a>
+                            </div>
+                            <div class="col-6">
                                 <label class="btn sm w-100 position-relative" for="file-file">
                                     <i class="si-folder-upload"></i>
-                                    انتخاب فایل لوگوی برند
-                                    <input type="file" name="logo" id="file-file" class="d-none">
+                                    انتخاب فایل
+                                    <input type="file" name="file" id="file-file" class="d-none">
                                 </label>
+                            </div>
+                            <div class="col-6">
+                                <a href="{{ storage_url($brand->logo) }}" target="_blank" class="btn btn-success sm w-100">
+                                    <i class="si-folder-download"></i>
+                                    دانلود فایل
+                                </a>
                             </div>
                         </div>
                     </div>

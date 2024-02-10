@@ -43,6 +43,10 @@ class BrandService
             throw BrandApplicationException::onlyOneBrandCanBeMain();
         }
 
+        if($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())){
+            throw BrandApplicationException::brandWithSameOrderExists();
+        }
+
         $brandData = $this->prepareData($brand);
         $this->brandRepository->update($brandData, $brand->id);
         $logo = $this->saveLogo($brand);
@@ -62,6 +66,10 @@ class BrandService
         /** @var Brand $brand **/
         if($this->checkIfSlugExists($this->brandServiceDTO->getSlug())){
             throw BrandApplicationException::brandSlugExists();
+        }
+
+        if($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())){
+            throw BrandApplicationException::brandWithSameOrderExists();
         }
 
         $data = $this->prepareData();
@@ -110,5 +118,10 @@ class BrandService
     private function checkIfSlugExists(string $slug): bool
     {
         return $this->brandRepository->findByField('slug', $slug)->isNotEmpty();
+    }
+
+    private function checkIfBrandWithSameOrderExists(int $order): bool
+    {
+        return $this->brandRepository->findByField('order', $order)->isNotEmpty();
     }
 }

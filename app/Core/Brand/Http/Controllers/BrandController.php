@@ -2,7 +2,6 @@
 
 namespace App\Core\Brand\Http\Controllers;
 
-use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
 use App\Core\Brand\Repositories\BrandRepository;
@@ -13,12 +12,9 @@ use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
-//    private BrandRepository $brandRepository;
-//    private function __construct()
-//    {
-//        dd(resolve(BrandRepository::class));
-////        $this->brandRepository = ;
-//    }
+    public function __construct(private BrandRepository $brandRepository)
+    {
+    }
 
     public function list(Request $request)
     {
@@ -39,15 +35,16 @@ class BrandController extends Controller
         return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
     }
 
-    public function edit(Request $request, Brand $brand)
+    public function edit(Request $request, int $id)
     {
+        $brand = $this->brandRepository->find($id);
         $contactTypes = ContactInfoType::cases();
         return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes'));
     }
 
-    public function delete(Brand $brand)
+    public function delete(int $id)
     {
-        $this->brandRepository->delete($brand->id);
+        $this->brandRepository->delete($id);
         return JsonResponse::success('برند با موفقیت حذف شد.');
     }
 }

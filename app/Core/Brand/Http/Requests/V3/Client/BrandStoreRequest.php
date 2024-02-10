@@ -13,8 +13,8 @@ class BrandStoreRequest extends BaseRequest
             'name_en' => 'required|string|min:3',
             'slug' => 'required|string|min:3|unique:core_brands,slug',
             'order' => 'required|int',
+            'logo' => 'required',
             'description' => 'nullable|string|min:10',
-            'logo' => 'nullable',
         ];
     }
 }

@@ -12,6 +12,8 @@ class BrandRepository extends BaseRepository
 		'slug' => 'like',
 		'name_fa' => 'like',
 		'name_en' => 'like',
+		'is_main' => 'like',
+		'order' => 'like',
 	];
 
     public function model()
