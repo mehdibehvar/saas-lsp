@@ -40,13 +40,18 @@ class CreateShortLinkForHookFile implements ShouldQueue
         $hook            = $event->hook;
         $downloadBaseUrl = route('cms.hook.download', $hook->id);
         $downloadUrl     = sprintf('%s?utm_campaign=%s', $downloadBaseUrl, $hook?->downloadShortUrl?->slug);
-        $shortLink       = ShortLink::query()->where('url', $downloadUrl)->first();
+        $shortLink       = ShortLink::query()
+            ->where('entity_type', $hook->getMorphClass())
+            ->where('entity_id', $hook->id)
+            ->where('url', $downloadUrl)
+            ->first()
+        ;
 
         if ($shortLink) {
             return;
         }
 
-        $data = $this->prepareData($downloadUrl, $hook);
+        $data = $this->prepareData($downloadBaseUrl, $hook);
 
         if ($this->updateExistingShortLink($downloadBaseUrl, $data, $hook)) {
             return;
@@ -68,7 +73,12 @@ class CreateShortLinkForHookFile implements ShouldQueue
 
     private function updateExistingShortLink(string $downloadBaseUrl, LinkData $data, Hook $hook): bool
     {
-        $shortLink = ShortLink::query()->where('url', $downloadBaseUrl)->first();
+        $shortLink = ShortLink::query()
+            ->where('entity_type', $hook->getMorphClass())
+            ->where('entity_id', $hook->id)
+            ->where('url', 'LIKE', "%{$downloadBaseUrl}%")
+            ->first()
+        ;
 
         if ($shortLink) {
             $this->shortener->update($shortLink, $data);
