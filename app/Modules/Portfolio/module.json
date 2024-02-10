@@ -1,11 +1,1 @@
-{
-    "name": "Portfolio",
-    "alias": "portfolio",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\Portfolio\\Providers\\PortfolioServiceProvider"
-    ],
-    "files": []
-}
+{"name":"Portfolio","alias":"portfolio","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\Portfolio\\Providers\\PortfolioServiceProvider"],"files":[],"type":"module","slug":"portfolio","name_en":"Portfolio","name_fa":"پروژه ها","namespace":"App\\Modules\\Portfolio","icon_class":"","route_name":"","is_active":1}

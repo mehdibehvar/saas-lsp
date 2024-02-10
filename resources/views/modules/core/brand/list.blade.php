@@ -36,16 +36,4 @@
 @endsection
 @section('modals')
     @include('Component::action-modal')
-    <div class="modal stable lg" id="createCommunity">
-        <div class="card">
-            <div class="header">
-                <i class="icon si-plus-square"></i>
-                <span>افزودن</span>
-                <i class="close si-cross-r"></i>
-            </div>
-            <div class="content">
-                @relativeInclude('partials._brand-form', ['brand' => null])
-            </div>
-        </div>
-    </div>
 @endsection
