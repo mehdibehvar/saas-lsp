@@ -30,8 +30,8 @@ class WorkflowVariableController
         $validation = isset($data['is_required']) ? 'required|' : 'nullable|';
         $variableType = WorkflowVariablesType::from($data['type']);
         if ($variableType->isSelect()) {
-            $validation .= 'in:' . implode(',', $choices);
-        }else {
+            $validation .= 'in:' . implode(',', array_keys($choices));
+        } else {
             $validation .= $variableType->getValidationRules();
         }
 
