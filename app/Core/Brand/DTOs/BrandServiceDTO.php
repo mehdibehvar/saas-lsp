@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\DTOs;
 
 use Illuminate\Http\Request;
@@ -7,29 +22,35 @@ use Illuminate\Http\Request;
 class BrandServiceDTO
 {
     private string $nameFa;
+
     private string $nameEn;
+
     private string $slug;
+
     private bool $isMain;
+
     private int $order;
+
     private ?string $description;
+
     private ?string $logo;
+
     private ?int $brandId = null;
 
     public static function fromRequest(Request $request): self
     {
         $self = new self();
 
-        $self->nameFa = $request->get('name_fa');
-        $self->nameEn = $request->get('name_en');
-        $self->slug = $request->get('slug');
-        $self->isMain = $request->get('is_main', false);
+        $self->nameFa      = $request->get('name_fa');
+        $self->nameEn      = $request->get('name_en');
+        $self->slug        = $request->get('slug');
+        $self->isMain      = $request->get('is_main', false);
         $self->description = $request->get('description');
-        $self->order = $request->get('order');
-        $self->logo = $request->get('logo');
+        $self->order       = (int)$request->get('order');
+        $self->logo        = $request->get('logo');
 
         return $self;
     }
-
 
     public function setBrandId(int $brandId): self
     {

@@ -1,15 +1,30 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
 use App\Core\Brand\DTOs\BrandServiceDTO;
+use App\Core\Brand\Http\Requests\V3\Client\BrandStoreRequest;
+use App\Core\Brand\Http\Requests\V3\Client\BrandUpdateRequest;
+use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Core\Brand\Repositories\BrandRepository;
-use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
-use App\Core\Brand\Http\Requests\V3\Client\BrandStoreRequest;
-use App\Core\Brand\Http\Requests\V3\Client\BrandUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
 class BrandController extends BaseClientAPIController
@@ -17,8 +32,7 @@ class BrandController extends BaseClientAPIController
     public function __construct(
         private BrandRepository $brandRepository,
         private BrandTransformer $brandTransformer
-    )
-    {
+    ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
 
@@ -52,35 +66,37 @@ class BrandController extends BaseClientAPIController
     public function store(BrandStoreRequest $request): JsonResponse
     {
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
+
         try {
             $brandService = new BrandService($brandServiceDto, $this->brandRepository);
-            $model = $brandService->save();
-        }catch (BusinessException $businessException){
+            $model        = $brandService->save();
+        } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, BrandUpdateRequest $request): JsonResponse
+    public function update(int $brandId, BrandUpdateRequest $request): JsonResponse
     {
-        $brand = $this->brandRepository->find($id);
+        $brand = $this->brandRepository->find($brandId);
 
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
         $brandServiceDto->setBrandId($brand->id);
+
         try {
             $brandService = new BrandService($brandServiceDto, $this->brandRepository);
-            $model = $brandService->save();
-        }catch (BusinessException $businessException){
+            $model        = $brandService->save();
+        } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $brandId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($brandId);
 
         return $this->response->success();
     }

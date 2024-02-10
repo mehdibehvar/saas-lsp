@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Brand\Services;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -10,9 +12,10 @@ use App\Core\Brand\Repositories\BrandRepository;
 
 class BrandService
 {
-    public function __construct(private BrandServiceDTO $brandServiceDTO, private BrandRepository $brandRepository)
-    {
-
+    public function __construct(
+        private BrandServiceDTO $brandServiceDTO,
+        private BrandRepository $brandRepository
+    ) {
     }
 
     public function save(): Brand
@@ -28,7 +31,7 @@ class BrandService
     {
         /** @var Brand $brand * */
         $brand = $this->brandRepository
-            ->where('id', '=', $this->brandServiceDTO->getBrandId())
+            ->where('id', '=', (string) $this->brandServiceDTO->getBrandId())
             ->first();
 
         if (!$brand) {
@@ -50,7 +53,7 @@ class BrandService
         $brandData = $this->prepareData($brand);
         $this->brandRepository->update($brandData, $brand->id);
         $logo = $this->saveLogo($brand);
-        if($logo){
+        if ($logo) {
             $this->brandRepository->update([
                 'logo' => $logo->url,
             ], $brand->id);
@@ -63,19 +66,19 @@ class BrandService
 
     private function create(): Brand
     {
-        /** @var Brand $brand **/
-        if($this->checkIfSlugExists($this->brandServiceDTO->getSlug())){
+        /** @var Brand $brand * */
+        if ($this->checkIfSlugExists($this->brandServiceDTO->getSlug())) {
             throw BrandApplicationException::brandSlugExists();
         }
 
-        if($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())){
+        if ($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())) {
             throw BrandApplicationException::brandWithSameOrderExists();
         }
 
         $data = $this->prepareData();
         $brand = $this->brandRepository->create($data);
         $logo = $this->saveLogo($brand);
-        if($logo){
+        if ($logo) {
             $this->brandRepository->update([
                 'logo' => $logo->url,
             ], $brand->id);
@@ -88,13 +91,14 @@ class BrandService
 
     private function saveLogo(Brand $brand): ?Attachment
     {
-        if(!$this->brandServiceDTO->getLogo()){
+        if (! $this->brandServiceDTO->getLogo()) {
             return null;
         }
 
         $fileData = json_decode($this->brandServiceDTO->getLogo(), true);
         $fileData['entity_type'] = (new Brand())->getMorphClass();
         $fileData['entity_id'] = $brand->getKey();
+
         return Attachment::createOrUpdate($fileData, $brand->name_en);
     }
 
