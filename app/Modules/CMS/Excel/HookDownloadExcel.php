@@ -46,7 +46,7 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
 
     private array $persianColumns = [
         'id'         => 'آیدی',
-        'hook_id'    => 'اسلاگ هوک',
+        'hook_id'    => 'شناسه قلاب',
         'user_id'    => 'آیدی کاربر',
         'new_user'   => 'به واسطه این هوک عضو شده است',
         'name'       => 'نام',
@@ -172,10 +172,5 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
     private function updatedAt(HookDownload $hookDownload): string
     {
         return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
-    }
-
-    private function hookId(HookDownload $hookDownload): string
-    {
-        return $hookDownload->hook->slug;
     }
 }
