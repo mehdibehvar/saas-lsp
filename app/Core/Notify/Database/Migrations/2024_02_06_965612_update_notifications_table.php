@@ -24,9 +24,9 @@ return new class() extends Migration {
     {
         Schema::table('notify_notifications', static function (Blueprint $table): void {
             $table->dropColumn('notification_template_id');
-            $table->dropColumn('type');
+            $table->dropColumn('old_type');
+            $table->dropColumn('old_status');
             $table->dropColumn('message');
-            $table->dropColumn('status');
             $table->dropColumn('success_count');
             $table->dropColumn('failed_count');
         });
@@ -38,7 +38,7 @@ return new class() extends Migration {
             $table->unsignedBigInteger('notification_template_id')
                 ->after('id')
             ;
-            $table->tinyInteger('type')
+            $table->tinyInteger('old_type')
                 ->after('notification_template_id')
                 ->unsigned()
                 ->comment('0:inapp, 1:telegram, 2:sms, 3:email')
@@ -46,7 +46,7 @@ return new class() extends Migration {
             $table->text('message')
                 ->after('type')
             ;
-            $table->tinyInteger('status')
+            $table->tinyInteger('old_status')
                 ->after('message')
                 ->unsigned()
                 ->comment('0:init, 1:queued, 2:sent, 3:read, 4:failed, 5:trying_to_send')

@@ -22,13 +22,15 @@ use Illuminate\Support\Facades\Schema;
 return new class() extends Migration {
     public function up(): void
     {
-        Schema::create('notify_channels', static function (Blueprint $table): void {
+        Schema::create('notify_notification_items', static function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('notification_id');
             $table->unsignedBigInteger('notification_template_id');
-            $table->enum('channel', ['sms', 'email', 'telegram', 'inapp']);
+            $table->enum('channel', ['sms', 'email', 'telegram', 'inapp'])
+                ->default(config('notification.default_channel'))
+            ;
             $table->text('message');
-            $table->enum('status', ['init', 'queued', 'sent', 'read', 'failed', 'trying_to_send'])
+            $table->enum('status', ['init', 'sending', 'sent', 'failed'])
                 ->default('init')
             ;
             $table->integer('success_count')->unsigned()->default(0);
@@ -55,6 +57,6 @@ return new class() extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('notify_channels');
+        Schema::dropIfExists('notify_notification_items');
     }
 };

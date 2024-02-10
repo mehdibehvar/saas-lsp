@@ -23,6 +23,8 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('notify_notifications', static function (Blueprint $table): void {
+            $table->renameColumn('status', 'old_status');
+            $table->renameColumn('type', 'old_type');
             $table->dropForeign('notify_notifications_notification_template_id_foreign');
         });
     }
@@ -36,6 +38,8 @@ return new class() extends Migration {
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate()
             ;
+            $table->renameColumn('old_status', 'status');
+            $table->renameColumn('old_type', 'type');
         });
     }
 };

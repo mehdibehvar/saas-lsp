@@ -23,14 +23,14 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
-            $table->unsignedBigInteger('channel_id')->after('notification_id');
+            $table->unsignedBigInteger('notification_item_id')->after('notification_id');
         });
     }
 
     public function down(): void
     {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
-            $table->dropColumn('channel_id');
+            $table->dropColumn('notification_item_id');
         });
     }
 };

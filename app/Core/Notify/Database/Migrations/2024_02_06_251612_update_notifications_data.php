@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,30 +26,13 @@ return new class() extends Migration {
                 100,
                 function ($notifications) {
                     foreach ($notifications as $notification) {
-                        if (DB::table('notify_channels')
-                            ->where('notification_id', '=', $notification->id)
-                            ->exists()) {
+                        if ($this->existsNotificationItem($notification->id)) {
                             continue;
                         }
-                        $channelId = DB::table('notify_channels')
-                            ->insertGetId([
-                                'notification_id' => $notification->id,
-                                'notification_template_id' => $notification->notification_template_id,
-                                'channel' => $this->getChannel($notification->type),
-                                'message' => $notification->message,
-                                'status' => $this->getStatusForChannel($notification->status),
-                                'success_count' => $notification->success_count,
-                                'failed_count' => $notification->failed_count,
-                                'created_at' => $notification->created_at,
-                                'updated_at' => $notification->updated_at,
-                                'deleted_at' => $notification->deleted_at,
-                            ])
-                        ;
-                        DB::table('notify_notifications_users')
-                            ->where('notification_id', '=', $notification->id)
-                            ->update([
-                                'channel_id' => $channelId
-                            ]);
+                        $notificationItemStatus = $this->convertNotifyStatusToItemStatus($notification);
+                        $itemId = $this->insertItem($notification, $notificationItemStatus);
+                        $notificationId = $this->updateNotification($notification->id, $notificationItemStatus);
+                        $notifierId = $this->updateNotifiers($notification->id, $itemId);
                     }
                 }
             );
@@ -62,25 +45,9 @@ return new class() extends Migration {
                 100,
                 function ($notifications) {
                     foreach ($notifications as $notification) {
-                        $channel = DB::table('notify_channels')
-                            ->where('notification_id', '=', $notification->id)
-                            ->first()
-                        ;
-                        DB::table('notify_notifications')
-                            ->where('id', '=', $notification->id)
-                            ->update([
-                                'notification_template_id' => $channel->notification_template_id,
-                                'type' => $this->getType($channel->channel),
-                                'message' => $channel->message,
-                                'status' => $this->getStatusForNotification($channel->status),
-                                'success_count' => $channel->success_count,
-                                'failed_count' => $channel->failed_count,
-                            ])
-                        ;
-                        DB::table('notify_channels')
-                            ->where('notification_id', '=', $notification->id)
-                            ->delete()
-                        ;
+                        $item = $this->getNotificationItem($notification->id);
+                        $notificationId = $this->updateNotificationData($notification->id, $item);
+                        $deletedId = $this->deleteNotificationItem($notification->id);
                     }
                 }
             );
@@ -106,27 +73,110 @@ return new class() extends Migration {
         };
     }
 
-    private function getStatusForChannel(int $status): string
+    private function convertNotifyStatusToItemStatus(object $notification): string
     {
+        if (DB::table('notify_notifications_users')
+            ->where('notification_id', '=', $notification->id)
+            ->where('status', '=', 2)
+            ->count() === DB::table('notify_notifications_users')
+                ->where('notification_id', '=', $notification->id)
+                ->count()) {
+            return 'sent';
+        }
+
+        $status = $notification->old_status;
         return match ($status) {
             0 => 'init',
-            1 => 'queued',
-            2 => 'sent',
-            3 => 'read',
+            1, 5, 2, 3 => 'sending',
             4 => 'failed',
-            5 => 'trying_to_send',
         };
     }
 
-    private function getStatusForNotification(string $status): int
+    private function convertNotificationItemStatusToNotificationStatus(string $status): int
     {
         return match ($status) {
             'init' => 0,
-            'queued' => 1,
+            'sending' => 1,
             'sent' => 2,
-            'read' => 3,
             'failed' => 4,
-            'trying_to_send' => 5,
         };
+    }
+
+    private function existsNotificationItem(int $notificationId): bool
+    {
+        return DB::table('notify_notification_items')
+            ->where('notification_id', '=', $notificationId)
+            ->exists();
+    }
+
+    private function insertItem(object $notification, string $notificationItemStatus): int
+    {
+        return DB::table('notify_notification_items')
+            ->insertGetId([
+                'notification_id' => $notification->id,
+                'notification_template_id' => $notification->notification_template_id,
+                'channel' => $this->getChannel($notification->old_type),
+                'message' => $notification->message,
+                'status' => $notificationItemStatus,
+                'success_count' => $notification->success_count,
+                'failed_count' => $notification->failed_count,
+                'created_at' => $notification->created_at,
+                'updated_at' => $notification->updated_at,
+                'deleted_at' => $notification->deleted_at,
+            ]);
+    }
+
+    private function updateNotification(int $notificationId, string $notificationItemStatus): int
+    {
+        $type = 'custom';
+        if (DB::table('notify_notifications_users')
+                ->where('notification_id', '=', $notificationId)
+                ->count() > 1) {
+            $type = 'mass';
+        }
+
+        return DB::table('notify_notifications')
+            ->where('id', '=', $notificationId)
+            ->update([
+                'status' => $notificationItemStatus,
+                'type' => $type,
+            ]);
+    }
+
+    private function updateNotifiers(int $notificationId, int $itemId): int
+    {
+        return DB::table('notify_notifications_users')
+            ->where('notification_id', '=', $notificationId)
+            ->update([
+                'notification_item_id' => $itemId
+            ]);
+    }
+
+    private function getNotificationItem(int $notificationId): null|object
+    {
+        return DB::table('notify_notification_items')
+            ->where('notification_id', '=', $notificationId)
+            ->first();
+    }
+
+    private function updateNotificationData(int $notificationId, ?object $item): int
+    {
+        return DB::table('notify_notifications')
+            ->where('id', '=', $notificationId)
+            ->update([
+                'notification_template_id' => $item->notification_template_id,
+                'old_type' => $this->getType($item->channel),
+                'message' => $item->message,
+                'old_status' => $this->convertNotificationItemStatusToNotificationStatus($item->status),
+                'success_count' => $item->success_count,
+                'failed_count' => $item->failed_count,
+            ]);
+    }
+
+    private function deleteNotificationItem(int $notificationId): int
+    {
+        return DB::table('notify_notification_items')
+            ->where('notification_id', '=', $notificationId)
+            ->delete();
     }
 };

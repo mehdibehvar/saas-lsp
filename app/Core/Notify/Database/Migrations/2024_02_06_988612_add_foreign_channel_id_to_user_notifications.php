@@ -23,8 +23,8 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
-            $table->foreign('channel_id', 'notifications_users_channel_id')
-                ->on('notify_channels')
+            $table->foreign('notification_item_id', 'notifications_users_notification_item_id')
+                ->on('notify_notification_items')
                 ->references('id')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate()
@@ -35,7 +35,7 @@ return new class() extends Migration {
     public function down(): void
     {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
-            $table->dropForeign('notifications_users_channel_id');
+            $table->dropForeign('notifications_users_notification_item_id');
         });
     }
 };
