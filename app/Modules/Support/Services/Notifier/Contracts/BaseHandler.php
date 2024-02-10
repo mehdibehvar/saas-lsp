@@ -19,9 +19,10 @@ namespace App\Modules\Support\Services\Notifier\Contracts;
 
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
@@ -105,16 +106,16 @@ abstract class BaseHandler
             ->get();
     }
 
-    private function createNotification(NotificationChannel $notificationChannel, User $user): void
+    private function createNotification(Channel $notifyChannel, User $user): void
     {
-        $templateNotification = $notificationChannel->getNotificationTemplate();
+        $templateNotification = $notifyChannel->getDefaultTemplate();
         $templateNotification->setMessages([
-            config('app.locale') => $this->getMessage($notificationChannel),
+            config('app.locale') => $this->getMessage($notifyChannel),
         ]);
-        $notificationDto = (new NotificationDto($templateNotification))
+        $notificationDto = (new NotificationData($templateNotification))
             ->setTitle($this->getNotifyTitle())
             ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
-            ->setType($notificationChannel->getNotificationType()->name)
+            ->setType($notifyChannel->getNotificationType()->name)
             ->setUsers([$user->id]);
 
         resolve(NotificationCreator::class)

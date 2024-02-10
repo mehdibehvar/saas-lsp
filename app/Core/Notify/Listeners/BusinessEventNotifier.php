@@ -18,11 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notify\DTOs\EmailTheme;
-use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\NotificationMessage;
+use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChecker;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -116,19 +117,19 @@ class BusinessEventNotifier implements ShouldQueue
             if (!isset($messages[$channel])) {
                 continue;
             }
-            $notificationChannel = NotificationChannel::from($channel);
-            if (!NotificationChecker::isPossibleToSendNotification($notificationChannel, $user)) {
+            $notifyChannel = Channel::from($channel);
+            if (!NotificationChecker::isPossibleToSendNotification($notifyChannel, $user)) {
                 continue;
             }
             $theme    = $notificationMessage->payload['mail_theme'] ?? null;
-            $template = $notificationChannel->getNotificationTemplate(EmailTheme::from($theme));
+            $template = $notifyChannel->getDefaultTemplate(EmailTheme::from($theme));
             $template->setMessages([
                 config('app.locale') => $messages[$channel],
             ]);
-            $notificationDto = (new NotificationDto($template))
+            $notificationDto = (new NotificationData($template))
                 ->setTitle($notificationMessage->title)
                 ->setSubject($notificationMessage->mailTitle)
-                ->setType($notificationChannel->getNotificationType()->name)
+                ->setType($notifyChannel->getNotificationType()->name)
                 ->setUsers([$user->id])
             ;
 

@@ -19,7 +19,7 @@ namespace App\Core\Notify\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\InstantNotify\TimingType;
+use App\Core\Notify\Services\Notification\Enums\TimingType;
 use Illuminate\Validation\Rule;
 
 class NotificationInstantValidator extends EntityValidator

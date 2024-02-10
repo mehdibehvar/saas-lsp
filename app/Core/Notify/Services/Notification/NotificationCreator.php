@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Notify\Services\Notification;
+
+use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\Entities\Notification;
+use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Jobs\PrepareNotificationJob;
+use App\Core\Notify\Repositories\ChannelRepository;
+use App\Core\Notify\Repositories\NotificationRepository;
+use App\Core\Notify\Repositories\NotificationTemplateRepository;
+use Illuminate\Support\Facades\DB;
+
+class NotificationCreator
+{
+    public function __construct(
+        private readonly NotificationRepository         $notifyRepo,
+        private readonly ChannelRepository              $channelRepo,
+        private readonly NotificationTemplateRepository $notifyTemplateRepo
+    ) {
+    }
+
+    public function create(NotificationData $notificationData): Notification
+    {
+        return DB::transaction(function () use ($notificationData) {
+            $content = $notificationData->getContent();
+            $templates = $notificationData->getTemplates();
+            /** @var Notification $notification */
+            $notification = $this->notifyRepo->create([
+                'title'         => $content->getTitle(),
+                'subject'       => $content->getSubject(),
+                'visibility'    => $notificationData->getVisibility(),
+                'last_try_time' => $notificationData->getLastTryTime(),
+                'max_try_count' => $notificationData->getMaxTryCount(),
+            ]);
+
+            $messages = $content->getMessages();
+            foreach ($content->getChannels() as $channel) {
+                $channel        = Channel::from($channel);
+                $template       = $templates[$channel->value] ?? $channel->getDefaultTemplate($content->getMailTheme());
+                $templateModel  = $this->notifyTemplateRepo->createTemplate($template);
+                $notificationItem = $this->channelRepo->create([
+                    'notification_id' => $notification->id,
+                    'notification_template_id' => $templateModel->id,
+                    'channel' => $channel->value,
+                    'message' => $messages[$channel->value],
+                    'status' => NotificationStatus::INIT,
+                    'payload' => [
+                        'mail_theme' => $content->getMailTheme(),
+                        'mail_title' => $content->getSubject(),
+                    ]
+                ]);
+                PrepareNotificationJob::dispatch($notification, $notificationItem, $notificationData);
+            }
+
+            return $notification->fresh();
+        });
+    }
+}

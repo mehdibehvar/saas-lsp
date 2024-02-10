@@ -17,9 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Authentication\NotificationTemplates;
 
-use App\Core\Notify\DTOs\EmailTheme;
+use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationTemplateType;
-use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
+use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
 
 class EmailOTPTemplate extends EmailTemplateAbstract
 {

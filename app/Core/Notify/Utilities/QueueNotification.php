@@ -19,7 +19,7 @@ namespace App\Core\Notify\Utilities;
 
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Jobs\SendNotificationJob;
-use App\Core\Notify\Services\Notifications\StatusManager;
+use App\Core\Notify\Services\Notification\StatusManager;
 
 class QueueNotification
 {
@@ -27,7 +27,7 @@ class QueueNotification
         StatusManager $statusManager,
         NotificationUser $notificationUser
     ): void {
-        SendNotificationJob::dispatch($notificationUser, $notificationUser->template);
+        SendNotificationJob::dispatch($notificationUser);
         $statusManager->setQueuedStatus($notificationUser->id);
     }
 }

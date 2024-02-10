@@ -29,7 +29,7 @@ use App\Core\Notify\Enums\NotificationVisibility;
 use App\Core\Notify\Http\Requests\Client\ReadAllNotificationRequest;
 use App\Core\Notify\Http\Resources\API\V1\NotificationUserResource;
 use App\Core\Notify\Repositories\NotificationUserRepository;
-use App\Core\Notify\Services\Notifications\StatusManager;
+use App\Core\Notify\Services\Notification\StatusManager;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Log;

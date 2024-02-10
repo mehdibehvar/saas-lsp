@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,39 +19,39 @@ namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationType;
-use App\Core\Notify\Enums\NotificationVisibility;
-use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 
 /**
- * @property int                      $id
- * @property Notification             $notification
- * @property BaseNotificationTemplate $template
- * @property User                     $user
- * @property int                      $notification_id
- * @property int                      $user_id
- * @property int                      $try_count
- * @property NotificationStatus       $status
- * @property string                   $error
- * @property null|Carbon              $sent_at
- * @property null|Carbon              $send_at
- * @property null|Carbon              $read_at
- * @property Carbon                   $created_at
- * @property Carbon                   $updated_at
+ * @property int $id
+ * @property int $notification_id
+ * @property int $channel_id
+ * @property int $user_id
+ * @property int $try_count
+ * @property string $error
+ * @property NotificationStatus $status
+ *
+ * Dates
+ * @property ?Carbon $sent_at
+ * @property ?Carbon $send_at
+ * @property ?Carbon $read_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property-read Carbon $deleted_at
  *
  * Accessors
- * @property string $notification_title
- * @property string $notification_subject
- * @property string $notification_message
- * @property string $notification_type
- * @property string $notification_visibility
+ * @property-read BaseNotificationTemplate $template
+ *
+ * Relations
+ * @property-read Notification $notification
+ * @property-read NotificationItem $channel
+ * @property-read User $user
  */
 class NotificationUser extends BaseModel
 {
@@ -62,20 +62,20 @@ class NotificationUser extends BaseModel
 
     protected $table = 'notify_notifications_users';
 
-    protected $appends = [
-        'notification_title',
-        'notification_subject',
-        'notification_message',
-        'notification_visibility',
-        'notification_type',
+    protected $casts = [
+        'status' => NotificationUserStatus::class,
     ];
 
-    protected $casts = [
-        'sent_at' => 'datetime',
-        'send_at' => 'datetime',
-        'read_at' => 'datetime',
-        'status'  => NotificationStatus::class,
+    protected $dates = [
+        'sent_at',
+        'send_at',
+        'read_at',
     ];
+
+    protected static function newFactory(): NotificationUserFactory
+    {
+        return NotificationUserFactory::new();
+    }
 
     public function setTemplateAttribute(BaseNotificationTemplate $value): void
     {
@@ -85,61 +85,6 @@ class NotificationUser extends BaseModel
     public function getTemplateAttribute()
     {
         return decrypt($this->attributes['template']);
-    }
-
-    public function notification(): BelongsTo
-    {
-        return $this->belongsTo(Notification::class);
-    }
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function getNotificationTitleAttribute(): ?string
-    {
-        if (null === $this->notification) {
-            return null;
-        }
-
-        return $this->notification->title;
-    }
-
-    public function getNotificationSubjectAttribute(): ?string
-    {
-        if (null === $this->notification) {
-            return null;
-        }
-
-        return $this->notification->subject;
-    }
-
-    public function getNotificationMessageAttribute(): ?string
-    {
-        if (null === $this->template) {
-            return null;
-        }
-
-        return $this->template->setUser(Auth::user())->parse();
-    }
-
-    public function getNotificationVisibilityAttribute(): ?NotificationVisibility
-    {
-        if (null === $this->notification) {
-            return null;
-        }
-
-        return $this->notification->visibility;
-    }
-
-    public function getNotificationTypeAttribute(): ?NotificationType
-    {
-        if (null === $this->notification) {
-            return null;
-        }
-
-        return $this->notification->type;
     }
 
     public function isReachToMaxTryCount(): bool
@@ -152,8 +97,18 @@ class NotificationUser extends BaseModel
         return $this->notification->isLastTryTimePast();
     }
 
-    protected static function newFactory(): NotificationUserFactory
+    public function notification(): BelongsTo
     {
-        return NotificationUserFactory::new();
+        return $this->belongsTo(Notification::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function channel(): BelongsTo
+    {
+        return $this->belongsTo(NotificationItem::class, 'channel_id');
     }
 }

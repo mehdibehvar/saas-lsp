@@ -18,17 +18,17 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Http\Controllers\API\V1\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Requests\Admin\StoreNotificationRequest;
 use App\Core\Notify\Http\Resources\API\V1\NotificationResource;
 use App\Core\Notify\Repositories\NotificationRepository;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
-use App\Core\Notify\Services\Notifications\Templates\GeneralEmailNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralSMSNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralTelegramNotificationTemplate;
+use App\Core\Notify\Services\Notification\NotificationCreator;
+use App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class AdminNotificationController
@@ -66,7 +66,7 @@ class AdminNotificationController
         };
 
         $getGeneralTemplate->setMessages($request->messages);
-        $notificationDto = (new NotificationDto($getGeneralTemplate))
+        $notificationDto = (new NotificationData($getGeneralTemplate))
             ->setTitle($request->title)
             ->setSubject($request->subject)
             ->setType($request->type)

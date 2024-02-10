@@ -21,32 +21,32 @@ use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Enums\Type;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 
 /**
- * @property int                    $id
- * @property null|NotificationUser  $notifier
- * @property NotificationTemplate   $template
- * @property Collection             $notifiers
+ * @property int $id
+ * @property int $max_try_count
+ * @property string $title
+ * @property string $subject
  * @property NotificationVisibility $visibility
- * @property NotificationType       $type
- * @property NotificationStatus     $status
- * @property string                 $title
- * @property string                 $subject
- * @property string                 $message
- * @property int                    $success_count
- * @property int                    $failed_count
- * @property int                    $max_try_count
- * @property Carbon                 $last_try_time
- * @property Carbon                 $created_at
- * @property Carbon                 $updated_at
+ * @property NotificationStatus $status
+ * @property Type $type
+ *
+ * Dates
+ * @property        Carbon $last_try_time
+ * @property        Carbon $created_at
+ * @property        Carbon $updated_at
+ * @property-read   Carbon $deleted_at
+ *
+ * Relations
+ * @property Collection<NotificationUser> $notifiers
+ * @property Collection<NotificationItem> $items
  */
 class Notification extends BaseModel
 {
@@ -58,25 +58,16 @@ class Notification extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'visibility'    => NotificationVisibility::class,
-        'type'          => NotificationType::class,
-        'status'        => NotificationStatus::class,
-        'last_try_time' => 'datetime',
+        'visibility' => NotificationVisibility::class,
+        'status'     => NotificationStatus::class,
+        'type'       => Type::class,
     ];
 
-    public function notifier(): HasOne
-    {
-        return $this->hasOne(NotificationUser::class, 'notification_id');
-    }
+    protected $dates = ['last_try_time'];
 
-    public function notifiers(): HasMany
+    protected static function newFactory(): NotificationFactory
     {
-        return $this->hasMany(NotificationUser::class, 'notification_id');
-    }
-
-    public function template(): BelongsTo
-    {
-        return $this->belongsTo(NotificationTemplate::class, 'notification_template_id');
+        return NotificationFactory::new();
     }
 
     public function isLastTryTimePast(): bool
@@ -84,8 +75,13 @@ class Notification extends BaseModel
         return $this->last_try_time->isPast();
     }
 
-    protected static function newFactory(): NotificationFactory
+    public function notifiers(): HasMany
     {
-        return NotificationFactory::new();
+        return $this->hasMany(NotificationUser::class, 'notification_id');
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(NotificationItem::class, 'notification_id');
     }
 }

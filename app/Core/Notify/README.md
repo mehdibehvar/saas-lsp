@@ -2,9 +2,9 @@
 Pay attention to the code below
 
 ```php
-use App\Core\Notify\DTOs\NotificationDto;use App\Core\Notify\Enums\NotificationType;use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\DTOs\NotificationData;use App\Core\Notify\Enums\NotificationType;use App\Core\Notify\Services\Notification\NotificationCreator;
 
-$notificationDto = (new NotificationDto($templateNotification))
+$notificationDto = (new NotificationData($templateNotification))
     ->setTitle('The title of your notification')
     ->setSubject('The subject of your notification')
     ->setType(NotificationType::INAPP->name)

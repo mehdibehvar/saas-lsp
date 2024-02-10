@@ -16,7 +16,7 @@ declare(strict_types = 1);
  */
 
 use App\Core\Notify\Entities\NotificationMessage;
-use App\Core\Notify\Http\Controllers\NotificationInstantController;
+use App\Core\Notify\Http\Controllers\MassNotificationController;
 use App\Core\Notify\Http\Controllers\NotificationMessageController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,19 +63,19 @@ Route::prefix('core/notification-templates')
 Route::prefix('core/notification-instant')
     ->name('core.notification-instant.')
     ->group(static function (): void {
-        Route::get('add', [NotificationInstantController::class, 'add'])
+        Route::get('add', [MassNotificationController::class, 'add'])
             ->name('add')
         ;
 
-        Route::post('send', [NotificationInstantController::class, 'send'])
+        Route::post('send', [MassNotificationController::class, 'send'])
             ->name('send')
         ;
 
-        Route::post('test/send', [NotificationInstantController::class, 'testSend'])
+        Route::post('test/send', [MassNotificationController::class, 'testSend'])
             ->name('testSend')
         ;
 
-        Route::get('get-for-select/entities', [NotificationInstantController::class, 'getForSelect'])
+        Route::get('get-for-select/entities', [MassNotificationController::class, 'getForSelect'])
             ->name('getForSelect')
         ;
     });

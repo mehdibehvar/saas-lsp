@@ -18,7 +18,7 @@
                 </div>
             </div>
         </div>
-        <div class="list-col sm fs-14">{{ $notification->type->toPersian() }}</div>
+        <div class="list-col sm fs-14">{{ $notification->channels }}</div>
         <div class="list-col sm fs-14">{{ $notification->status }}</div>
         <div class="list-col sm fs-14 text-success">{{ $notification->success_count }}</div>
         <div class="list-col sm fs-14 text-danger">{{ $notification->failed_count }}</div>
@@ -27,7 +27,30 @@
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         </div>
     </div>
-    <div class="footer footinfo" style="display: none;">
-        <div class="mt-3">{!! nl2br($notification->message) !!}</div>
+    <div class="footer footinfo gap-0" style="display: none;">
+        <div class="list-row mt-3 head">
+            <div class="content align-items-center">
+                <div class="scrollable py-0">
+                    <div class="list-col">محتوا</div>
+                </div>
+                <div class="list-col sm fs-14">نحوه ارسال</div>
+                <div class="list-col sm fs-14">ارسال های موفق</div>
+                <div class="list-col sm fs-14">ارسال های ناموفق</div>
+                <div class="list-col sm fs-14">تاریخ ارسال</div>
+            </div>
+        </div>
+        @foreach($notification->items as $item)
+            <div class="list-row">
+                <div class="content align-items-center">
+                    <div class="scrollable">
+                        <div class="list-col full">{!! nl2br($item->message) !!}</div>
+                    </div>
+                    <div class="list-col sm">{{ $item->channel->toPersian() }}</div>
+                    <div class="list-col sm fs-14 text-success">{{ $item->success_count }}</div>
+                    <div class="list-col sm fs-14 text-danger">{{ $item->failed_count }}</div>
+                    <div class="list-col sm">{{ $item->sent_at }}</div>
+                </div>
+            </div>
+        @endforeach
     </div>
 </div>

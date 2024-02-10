@@ -17,11 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\InstantNotify;
 
-use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\InstantNotify\DTOs\ContentDto;
-use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Services\Notification\NotificationCreator;
 
 /**
  * @property array<integer> $userIds
@@ -29,30 +30,30 @@ use App\Core\Notify\Services\Notifications\NotificationCreator;
 class InstantNotify
 {
     public function __construct(
-        private readonly ContentDto $notificationData,
-        private readonly TimingDto $timing,
-        private readonly array $userIds,
+        private readonly NotificationContent $content,
+        private readonly NotificationTiming  $timing,
+        private readonly array               $userIds,
     ) {
     }
 
     public function send(): void
     {
-        $messages = $this->notificationData->getMessages();
-        foreach ($this->notificationData->channels as $channel) {
-            $notificationChannel = NotificationChannel::from($channel);
+        $messages = $this->content->getMessages();
+        foreach ($this->content->getChannels() as $channel) {
+            $notifyChannel = Channel::from($channel);
             if (!isset($messages[$channel])) {
                 continue;
             }
-            $templateNotification = $notificationChannel->getNotificationTemplate(
-                $this->notificationData->mailTheme
+            $templateNotification = $notifyChannel->getDefaultTemplate(
+                $this->content->getMailTheme()
             );
             $templateNotification->setMessages([
                 config('app.locale') => $messages[$channel],
             ]);
-            $notificationDto = (new NotificationDto($templateNotification))
-                ->setTitle($this->notificationData->title)
-                ->setSubject($this->notificationData->mailTitle ?? '')
-                ->setType($notificationChannel->getNotificationType()->name)
+            $notificationDto = (new NotificationData($templateNotification))
+                ->setTitle($this->content->getTitle())
+                ->setSubject($this->content->getSubject() ?? '')
+                ->setType($notifyChannel->getNotificationType()->name)
                 ->setUsers($this->userIds)
             ;
 

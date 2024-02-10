@@ -17,11 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Validators;
 
-use App\Core\General\Contracts\EntityValidator;
-use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\InstantNotify\TimingType;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\RequiredIf;
 
 class TestNotificationInstantValidator extends NotificationInstantValidator
 {

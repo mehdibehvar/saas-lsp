@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\DTOs\NotificationDto;
+use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\Notification;
+use App\Core\Notify\Entities\NotificationItem;
 use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Services\InstantNotify\DTOs\TimingDto;
-use App\Core\Notify\Services\Notifications\StatusManager;
+use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Services\Notification\StatusManager;
 use App\Core\Notify\Utilities\QueueNotification;
-use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -41,38 +40,29 @@ class PrepareNotificationJob implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
-    /**
-     * Create a new job instance.
-     */
     public function __construct(
-        private readonly Notification $notification,
-        private readonly NotificationDto $notificationDto,
-        private readonly ?TimingDto $timing = null,
+        private readonly Notification     $notification,
+        private readonly NotificationItem $channel,
+        private readonly NotificationData $notificationData,
     ) {
         $this->onQueue('prepare-notification');
     }
 
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
-        $userIds = $this->notificationDto->isForAllUsers() ?
-            User::query()->pluck('id')->toArray() :
-            $this->notificationDto->getUsers();
-
-        $notifiers = $this->getNotifiers($userIds);
-        $this->notification->notifiers()->createMany($notifiers);
-        $this->createQueueForNotifiers($this->notification->notifiers);
+        $this->channel->notifiers()->createMany($this->getNotifiers());
+        $this->createQueueForNotifiers($this->channel->notifiers);
     }
 
     public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
     {
         $notifiers->add([
-            'user_id'  => $userId,
-            'status'   => NotificationStatus::INIT,
-            'template' => $this->notificationDto->getTemplate(),
-            'send_at'  => $sendAt,
+            'notification_id' => $this->notification->id,
+            'user_id' => $userId,
+            'user_id' => $userId,
+            'status' => NotificationUserStatus::INIT,
+            'template' => $this->content->getTemplate(),
+            'send_at' => $sendAt,
         ]);
     }
 
@@ -85,12 +75,12 @@ class PrepareNotificationJob implements ShouldQueue
                     return;
                 }
                 QueueNotification::createAQueue($statusManager, $notificationUser);
-            })
-        ;
+            });
     }
 
-    private function getNotifiers(array $userIds): BaseCollection
+    private function getNotifiers(): BaseCollection
     {
+        $userIds = $this->notificationData->getUserIds();
         $notifiers = collect();
         if (null === $this->timing) {
             foreach ($userIds as $userId) {
@@ -100,8 +90,8 @@ class PrepareNotificationJob implements ShouldQueue
             return $notifiers;
         }
 
-        $bundle        = $this->timing->getBundle();
-        $sendAt        = $this->timing->getSendAt();
+        $bundle = $this->notificationData->getTiming()->getBundle();
+        $sendAt = $this->notificationData->getTiming()->getSendAt();
         $bundleUserIds = array_chunk($userIds, $bundle->getSize());
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {
