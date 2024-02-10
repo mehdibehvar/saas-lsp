@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,11 +30,11 @@ class EventsUtility
     public static function getSlug(Model $model): ?string
     {
         return match (\get_class($model)) {
-            Post::class => 'p'.base_convert((string) $model->id, 10, 32),
-            Product::class => 'c'.base_convert((string) $model->id, 10, 32),
-            Course::class => 'h'.base_convert((string) $model->id, 10, 32),
-            Topic::class => 't'.base_convert((string) $model->id, 10, 32),
-            Hook::class => 'f'.base_convert(((string) $model->id), 10, 32),
+            Post::class    => 'p' . base_convert((string) $model->id, 10, 32),
+            Product::class => 'c' . base_convert((string) $model->id, 10, 32),
+            Course::class  => 'h' . base_convert((string) $model->id, 10, 32),
+            Topic::class   => 't' . base_convert((string) $model->id, 10, 32),
+            Hook::class    => 'f' . base_convert((string) $model->id, 10, 32),
         };
     }
 

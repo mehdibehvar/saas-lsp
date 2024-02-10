@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,45 +29,64 @@ class CreateShortLinkForHookFile implements ShouldQueue
 {
     public function __construct(
         private readonly LinkShortener $shortener
-    ) {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
-        if (! LinkShortener::isActive()) {
+        if (!LinkShortener::isActive()) {
             return;
         }
 
-        /** @var Hook $hook * */
-        $hook = $event->hook;
-        $defaultDomain = DomainUtility::getDefault();
+        $hook            = $event->hook;
         $downloadBaseUrl = route('cms.hook.download', $hook->id);
-        $downloadUrl = sprintf('%s?utm_campaign=%s', $downloadBaseUrl, $hook?->downloadShortUrl?->slug);
-        $shortLink = ShortLink::query()->where('url', $downloadUrl)->first();
+        $downloadUrl     = sprintf('%s?utm_campaign=%s', $downloadBaseUrl, $hook?->downloadShortUrl?->slug);
+        $shortLink       = ShortLink::query()->where('url', $downloadUrl)->first();
+
         if ($shortLink) {
             return;
         }
 
-        $data = (new LinkData($downloadUrl))
+        $data = $this->prepareData($downloadUrl, $hook);
+
+        if ($this->updateExistingShortLink($downloadBaseUrl, $data, $hook)) {
+            return;
+        }
+
+        $this->createNewShortLink($data, $hook);
+    }
+
+    private function prepareData(string $downloadUrl, Hook $hook): LinkData
+    {
+        $defaultDomain = DomainUtility::getDefault();
+
+        return (new LinkData($downloadUrl))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id);
+            ->setDomainId($defaultDomain?->id)
+        ;
+    }
 
+    private function updateExistingShortLink(string $downloadBaseUrl, LinkData $data, Hook $hook): bool
+    {
         $shortLink = ShortLink::query()->where('url', $downloadBaseUrl)->first();
-        if($shortLink){
-            $shortLink = $this->shortener->update($shortLink, $data);
+
+        if ($shortLink) {
+            $this->shortener->update($shortLink, $data);
             $hook->update([
                 'download_short_url' => $shortLink->short_url,
             ]);
 
-            return;
+            return true;
         }
 
+        return false;
+    }
+
+    private function createNewShortLink(LinkData $data, Hook $hook): bool
+    {
         $shortLink = $this->shortener->create($data);
-        if (! $shortLink) {
-            return;
-        }
-        $hook->update([
+
+        return $hook->update([
             'download_short_url' => $shortLink->short_url,
         ]);
     }

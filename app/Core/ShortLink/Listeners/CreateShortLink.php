@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -43,12 +43,11 @@ class CreateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    ) {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
-        if (! LinkShortener::isActive()) {
+        if (!LinkShortener::isActive()) {
             return;
         }
 
@@ -73,12 +72,13 @@ class CreateShortLink implements ShouldQueue
             ->setSlug(EventsUtility::getSlug($entity))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id);
+            ->setDomainId($defaultDomain?->id)
+        ;
     }
 
     private function validateEvent($event): void
     {
-        if (! $this->eventIsValid($event)) {
+        if (!$this->eventIsValid($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
     }

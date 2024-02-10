@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -40,21 +40,20 @@ class UpdateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    ) {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
-        if (! LinkShortener::isActive()) {
+        if (!LinkShortener::isActive()) {
             return;
         }
 
         $this->validateEvent($event);
 
-        $entity = BusinessEventUtil::getEntity($event);
+        $entity    = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
-        if (! $shortLink) {
+        if (!$shortLink) {
             return;
         }
         $url = EventsUtility::getUrl($entity);
@@ -89,12 +88,13 @@ class UpdateShortLink implements ShouldQueue
     {
         return (new LinkData($url))
             ->setEntityId($entity->getKey())
-            ->setEntityType($entity->getMorphClass());
+            ->setEntityType($entity->getMorphClass())
+        ;
     }
 
     private function validateEvent($event): void
     {
-        if (! $this->eventIsValid($event)) {
+        if (!$this->eventIsValid($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
     }

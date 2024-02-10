@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\ShortLink\Listeners;
 
@@ -29,22 +42,21 @@ class ForceUpdateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    ) {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
-        if (! LinkShortener::isActive()) {
+        if (!LinkShortener::isActive()) {
             return;
         }
 
-        if (! $this->isEventInEntityList($event)) {
+        if (!$this->isEventInEntityList($event)) {
             throw new LSPInvalidData('The Event is invalid!');
         }
 
-        $entity = BusinessEventUtil::getEntity($event);
+        $entity    = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
-        $url = EventsUtility::getUrl($entity);
+        $url       = EventsUtility::getUrl($entity);
 
         $data = $this->prepareData($url, $entity);
         $this->emptyColumn($entity);
@@ -74,7 +86,8 @@ class ForceUpdateShortLink implements ShouldQueue
             ->setSlug(EventsUtility::getSlug($entity))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id);
+            ->setDomainId($defaultDomain?->id)
+        ;
     }
 
     private function isEventInEntityList(BusinessEvent $event): bool

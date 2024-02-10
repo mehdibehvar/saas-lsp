@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -57,18 +57,18 @@ class UpdateShortLink extends Command
     public function __construct(
         private readonly LinkShortener $shortener
     ) {
-        $this->hookMorphClass = (new Hook())->getMorphClass();
-        $this->postMorphClass = (new Post())->getMorphClass();
+        $this->hookMorphClass    = (new Hook())->getMorphClass();
+        $this->postMorphClass    = (new Post())->getMorphClass();
         $this->productMorphClass = (new Product())->getMorphClass();
-        $this->courseMorphClass = (new Course())->getMorphClass();
-        $this->topicMorphClass = (new Topic())->getMorphClass();
+        $this->courseMorphClass  = (new Course())->getMorphClass();
+        $this->topicMorphClass   = (new Topic())->getMorphClass();
         parent::__construct();
     }
 
     public function handle(): void
     {
         $entityType = $this->argument('entity_type');
-        if (! $this->isValidEntityType($entityType)) {
+        if (!$this->isValidEntityType($entityType)) {
             $this->error('entity type is invalid, please enter like: cms_hooks');
 
             return;
@@ -78,8 +78,8 @@ class UpdateShortLink extends Command
         $this->info('Updating short links ...');
         $this->info(' ');
 
-        $output = new ConsoleOutput();
-        $progressBar = new ProgressBar($output);
+        $output          = new ConsoleOutput();
+        $progressBar     = new ProgressBar($output);
         $shortLinksCount = ShortLink::query()->where('entity_type', $entityType)->count();
         $progressBar->start($shortLinksCount);
 
@@ -92,7 +92,8 @@ class UpdateShortLink extends Command
                     $this->forceUpdate($shortLink);
                     $progressBar->advance();
                 }
-            });
+            })
+        ;
 
         $this->info("\n");
         $this->info('done');
@@ -101,8 +102,8 @@ class UpdateShortLink extends Command
     private function forceUpdate(ShortLink $shortLink): ?ShortLink
     {
         $shortLink = EntitiesUtility::findShortLink($shortLink->entity);
-        $url = EventsUtility::getUrl($shortLink->entity);
-        $data = $this->prepareData($url, $shortLink->entity);
+        $url       = EventsUtility::getUrl($shortLink->entity);
+        $data      = $this->prepareData($url, $shortLink->entity);
         $this->emptyColumn($shortLink->entity);
         $updatedShortLink = $this->updateShortLink($shortLink, $data);
         $this->addEntityToShortLink($shortLink->entity, $shortLink);
@@ -145,6 +146,7 @@ class UpdateShortLink extends Command
             ->setSlug(EventsUtility::getSlug($entity))
             ->setEntityType($entity->getMorphClass())
             ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id);
+            ->setDomainId($defaultDomain?->id)
+        ;
     }
 }
