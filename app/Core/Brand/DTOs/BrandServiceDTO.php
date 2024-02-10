@@ -44,7 +44,7 @@ class BrandServiceDTO
         $self->nameFa      = $request->get('name_fa');
         $self->nameEn      = $request->get('name_en');
         $self->slug        = $request->get('slug');
-        $self->isMain      = $request->get('is_main', false);
+        $self->isMain      = (bool)$request->get('is_main') === true;
         $self->description = $request->get('description');
         $self->order       = (int)$request->get('order');
         $self->logo        = $request->get('logo');
@@ -117,7 +117,7 @@ class BrandServiceDTO
         return $this->description;
     }
 
-    public function setDescription(?string $description): self
+    public function setDescription(string $description): self
     {
         $this->description = $description;
 
@@ -129,7 +129,7 @@ class BrandServiceDTO
         return $this->logo;
     }
 
-    public function setLogo(?string $logo): self
+    public function setLogo(string $logo): self
     {
         $this->logo = $logo;
 
