@@ -18,50 +18,47 @@ declare(strict_types = 1);
 namespace App\Core\ShortLink\Utilities;
 
 use App\Core\General\Utilities\UrlParser;
-use App\Modules\CMS\Events\Hooks\HookCreated;
-use App\Modules\CMS\Events\Hooks\HookUpdated;
-use App\Modules\CMS\Events\Posts\PostCreated;
-use App\Modules\CMS\Events\Posts\PostUpdated;
-use App\Modules\HLMS\Events\CourseCreated;
-use App\Modules\HLMS\Events\CourseUpdated;
-use App\Modules\LMS\Product\Events\ProductCreated;
-use App\Modules\LMS\Product\Events\ProductUpdated;
-use App\Modules\Support\Events\TopicCreated;
+use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\Post;
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Support\Entities\Topic;
+use Illuminate\Database\Eloquent\Model;
 
 class EventsUtility
 {
-    public static function getSlug($event): ?string
+    public static function getSlug(Model $model): ?string
     {
-        return match (\get_class($event)) {
-            PostCreated::class, PostUpdated::class => 'p' . base_convert((string)$event->post->id, 10, 32),
-            ProductCreated::class, ProductUpdated::class => 'c' . base_convert((string)$event->product->id, 10, 32),
-            CourseCreated::class, CourseUpdated::class => 'h' . base_convert((string)$event->course->id, 10, 32),
-            TopicCreated::class => 't' . base_convert((string)$event->topic->id, 10, 32),
-            HookCreated::class, HookUpdated::class  => 'f' . base_convert(((string)$event->hook->id), 10, 32),
+        return match (\get_class($model)) {
+            Post::class    => 'p' . base_convert((string) $model->id, 10, 32),
+            Product::class => 'c' . base_convert((string) $model->id, 10, 32),
+            Course::class  => 'h' . base_convert((string) $model->id, 10, 32),
+            Topic::class   => 't' . base_convert((string) $model->id, 10, 32),
+            Hook::class    => 'f' . base_convert((string) $model->id, 10, 32),
         };
     }
 
-    public static function getUrl($event): string
+    public static function getUrl(Model $model): string
     {
-        return match (\get_class($event)) {
-            PostCreated::class, PostUpdated::class => UrlParser::parse(
-                $event->post,
+        return match (\get_class($model)) {
+            Post::class => UrlParser::parse(
+                $model,
                 setting('post_url_variabled')
             ),
-            HookCreated::class, HookUpdated::class => UrlParser::parse(
-                $event->hook,
+            Hook::class => UrlParser::parse(
+                $model,
                 setting('hook_url_variabled')
             ),
-            ProductCreated::class, ProductUpdated::class => UrlParser::parse(
-                $event->product,
+            Product::class => UrlParser::parse(
+                $model,
                 setting('lms_product_url_variabled')
             ),
-            CourseCreated::class, CourseUpdated::class => UrlParser::parse(
-                $event->course,
+            Course::class => UrlParser::parse(
+                $model,
                 setting('hlms_course_url_variabled')
             ),
-            TopicCreated::class => UrlParser::parse(
-                $event->topic,
+            Topic::class => UrlParser::parse(
+                $model,
                 setting('support_topic_url_variabled')
             ),
         };

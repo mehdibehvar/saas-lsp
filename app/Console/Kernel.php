@@ -187,25 +187,51 @@ class Kernel extends ConsoleKernel
 
     private function queueHandler(string $queue): void
     {
-        $cacheFile = base_path('queue.pid');
-        $basePath  = base_path();
+        $cacheFile    = base_path('queue.pid');
+        $cacheContent = $this->getCacheContent($cacheFile);
 
-        $needToBeRunAgain = true;
-        if (file_exists($cacheFile)) {
-            $cacheContent = json_decode(file_get_contents($cacheFile), true);
-            if (is_numeric($cacheContent) || isset($cacheContent[$queue])) {
-                $processId        = is_numeric($cacheContent) ? $cacheContent : $cacheContent[$queue];
-                $needToBeRunAgain = empty(exec("ps -p {$processId} --no-heading | awk '{print $1}'"));
-            }
-        }
+        $needToBeRunAgain = $this->checkProcessStatus($cacheContent, $queue);
 
-        $cacheContent = isset($cacheContent) && \is_array($cacheContent) ? $cacheContent : [];
         if ($needToBeRunAgain) {
-            $command = "/usr/bin/php -c {$basePath}/php.ini {$basePath}/artisan queue:listen";
-            $command .= " --queue={$queue} --tries=3 > /dev/null & echo $!";
-            $processId            = exec($command);
-            $cacheContent[$queue] = $processId;
-            file_put_contents($cacheFile, json_encode($cacheContent));
+            $this->runQueueListener($queue);
         }
+    }
+
+    private function getCacheContent(string $cacheFile): array
+    {
+        if (file_exists($cacheFile)) {
+            return json_decode(file_get_contents($cacheFile), true) ?: [];
+        }
+
+        return [];
+    }
+
+    private function checkProcessStatus(array $cacheContent, string $queue): bool
+    {
+        if (isset($cacheContent[$queue])) {
+            $processId = $cacheContent[$queue];
+
+            return empty(exec("ps -p {$processId} --no-heading | awk '{print $1}'"));
+        }
+
+        return true;
+    }
+
+    private function runQueueListener(string $queue): void
+    {
+        $basePath = base_path();
+        $command  = "/usr/bin/php -c {$basePath}/php.ini {$basePath}/artisan queue:listen";
+        $command .= " --queue={$queue} --tries=3 > /dev/null & echo $!";
+        $processId = exec($command);
+
+        $this->updateCacheFile($queue, $processId);
+    }
+
+    private function updateCacheFile(string $queue, string $processId): void
+    {
+        $cacheFile            = base_path('queue.pid');
+        $cacheContent         = $this->getCacheContent($cacheFile);
+        $cacheContent[$queue] = $processId;
+        file_put_contents($cacheFile, json_encode($cacheContent));
     }
 }
