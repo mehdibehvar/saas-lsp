@@ -3,11 +3,13 @@
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\DateTime;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -172,5 +174,19 @@ class Question extends BaseModel
     public function currentUserAnswer(): HasOne
     {
         return $this->hasOne(Answer::class, 'question_id')->where('user_id', UserService::userId());
+    }
+
+    public function createdAtInPersian(): Attribute
+    {
+        return new Attribute(
+            get: fn () => DateTime::toPersianDate($this->created_at, '%d %B %Y، H:i')
+        );
+    }
+
+    public function questionShort(): Attribute
+    {
+        return new Attribute(
+            get: fn () => str(strip_tags($this->question))->words(5)->value()
+        );
     }
 }

@@ -8,6 +8,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Http\Filters\QuizFilter;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
@@ -18,20 +19,12 @@ class QuizController
 {
     public function list(Request $request)
     {
-//        $entityType = $request->entity_type;
-//        $entityId = $request->entity_id;
-
-//        if ($entityId) {
-//            $entity = DB::table($entityType)->find($entityId);
-//            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
-//        }else {
-//            $title = EntitiesMap::toPersian($entityType);
-//        }
-
-        $quizzes = Quiz::query()
-            ->where('entity_type', $request->entity_type)
-            ->where('type', $request->type)
+        $quizzes = (new QuizFilter())
+            ->entityType($request->entity_type)
+            ->type($request->type)
+            ->product($request->product_id)
             ->with('entity.product')
+            ->withCount(['questions', 'answersheets'])
             ->paginate();
 
         return WebResponse::view(
@@ -54,6 +47,11 @@ class QuizController
             $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
         }else {
             $title = EntitiesMap::toPersian($entityType);
+        }
+
+        if ($entityType === 'lms_product_items' && isset($entity)) {
+            $product = DB::table('lms_products')->find($entity->product_id);
+            $title = $product->title.' ('.$title.')';
         }
 
         $quiz = Quiz::query()

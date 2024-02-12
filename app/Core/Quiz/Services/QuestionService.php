@@ -7,13 +7,19 @@ use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
+use App\Core\Quiz\Enums\QuestionType;
+use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\Quiz\Repositories\QuestionRepository;
+use App\Core\Quiz\Services\Types\DescriptiveAnswer;
+use App\Core\Quiz\Services\Types\FileAnswer;
+use App\Core\Quiz\Services\Types\RepositoryAnswer;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
-class QuizService
+class QuestionService
 {
     public function __construct(
         private QuestionRepository $questionRepository,
@@ -60,21 +66,45 @@ class QuizService
             ->first();
 
         if (! $question) {
-            throw new \Exception('question not found.');
+            QuizExceptions::questionNotFound();
         }
 
-        $answerSheet = $this->answersheet($user, $quizId, endsAt: now());
+        $strategy = [
+            QuestionType::Descriptive->name => DescriptiveAnswer::class,
+            QuestionType::File->name => FileAnswer::class,
+            QuestionType::Repository->name => RepositoryAnswer::class,
+        ];
 
-        return $this->answerRepository->updateOrCreate([
-            'quiz_id' => $quizId,
-            'user_id' => $user->id,
-            'answersheet_id' => $answerSheet->id,
-            'question_id' => $question->id,
-        ], [
-            'answer' => $answer,
-            'status' => ($status = $this->getAnswerStatus($question, $answer))->value,
-            'point' => AnswerStatus::Correct == $status ? $question->max_point : null,
-        ]);
+        $class = resolve($strategy[$question->type->name]);
+
+        $class->validate($question, $answer);
+
+        try {
+            DB::beginTransaction();
+            $answerSheet = $this->answersheet($user, $quizId, endsAt: now());
+
+            $normalizeAnswer = $class->normalizeAnswer($answer);
+
+            $answerModel = $this->answerRepository->updateOrCreate([
+                'quiz_id' => $quizId,
+                'user_id' => $user->id,
+                'answersheet_id' => $answerSheet->id,
+                'question_id' => $question->id,
+            ], [
+                'answer' => $normalizeAnswer,
+                'status' => ($status = $this->getAnswerStatus($question, $answer))->value,
+                'point' => AnswerStatus::Correct == $status ? $question->max_point : null,
+            ]);
+
+            $class->action($answerModel, $answer);
+
+            DB::commit();
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+
+        return $answerModel;
     }
 
     private function getAnswerStatus(Question $question, mixed $answer): AnswerStatus

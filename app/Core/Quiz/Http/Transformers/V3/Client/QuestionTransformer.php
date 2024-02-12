@@ -19,6 +19,10 @@ class QuestionTransformer extends BaseTransformer
         'currentUserAnswer'
 	];
 
+    protected array $defaultIncludes = [
+        'attachments'
+    ];
+
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
 		'id',

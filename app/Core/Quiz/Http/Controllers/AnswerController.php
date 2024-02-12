@@ -32,11 +32,11 @@ class AnswerController
         $data = $validator->only(['answers', 'point', 'corrected_answer']);
         $question = $answer->question;
 
-        if (!$question || !isset($data['answers'][$question->id])) {
+        if (!$question) {
             return JsonResponse::forbidden('درخواست شما نامعتبر است.');
         }
 
-        $answer->answer = $data['answers'][$question->id];
+//        $answer->answer = $data['answers'][$question->id];
         $answer->corrected_answer = $data['corrected_answer'] ?? null;
         $answer->setStatusAfterCorrection($data['point'] ?? null);
         $answer->point = $data['point'] ?? ($answer->status->isCorrect() ? $question->max_point : null);
