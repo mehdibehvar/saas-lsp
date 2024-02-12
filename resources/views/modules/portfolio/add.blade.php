@@ -52,7 +52,7 @@
                         <div class="col-6">
                             <div class="input-group">
                                 <label>تاریخ پایان</label>
-                                <input type="text" name="start_date" class="datepicker ltr" autocomplete="off">
+                                <input type="text" name="end_date" class="datepicker ltr" autocomplete="off">
                             </div>
                         </div>
 
@@ -67,7 +67,7 @@
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
                                     <option value="">انتخاب کنید</option>
-                                    @foreach([] as $category)
+                                    @foreach($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -77,7 +77,7 @@
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
-                                    @foreach([] as $category)
+                                    @foreach($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -87,7 +87,7 @@
                             <div class="input-group">
                                 <label>برچسب ها</label>
                                 <select name="tags[]" class="select2" multiple>
-                                    @foreach([] as $tag)
+                                    @foreach($transformer['categories'] as $tag)
                                         <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -104,11 +104,23 @@
                         وضعیت
                     </label>
                     <select class="sm" name="status">
-                        @foreach($statuses as $status)
+                        @foreach($transformer['statuses'] as $status)
                             <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                         @endforeach
                     </select>
                 </section>
+
+                <section class="simple ps-2 py-2 gap-4">
+                    <label class="title flex-shrink-0">
+                        برند
+                    </label>
+                    <select class="sm select2" name="brand_id">
+                        @foreach($transformer['brands'] as $brand)
+                            <option value="{{ $brand->id }}">{{ $brand->name_fa }}</option>
+                        @endforeach
+                    </select>
+                </section>
+
 
                 <section class="collapse">
                     <div class="header">
@@ -151,7 +163,7 @@
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         درصد پیشرفت
-                        <input type="number" name="progress_percent" max="100" min="0">
+                        <input type="number" name="progress_percent" max="100" min="0" value="0">
                     </label>
                 </section>
 

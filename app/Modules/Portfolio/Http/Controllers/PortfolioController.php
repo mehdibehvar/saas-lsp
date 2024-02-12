@@ -2,12 +2,11 @@
 
 namespace App\Modules\Portfolio\Http\Controllers;
 
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
-use App\Modules\Portfolio\Enums\PortfolioStatus;
 use App\Modules\Portfolio\Http\Filters\PortfolioFilter;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
@@ -16,7 +15,11 @@ use Illuminate\Routing\Controller;
 
 class PortfolioController extends Controller
 {
-    public function __construct(private PortfolioRepository $portfolioRepository, private TermRepository $termRepository)
+    public function __construct(
+        private PortfolioRepository $portfolioRepository,
+        private BrandRepository $brandRepository,
+        private TermRepository $termRepository
+    )
     {
     }
 
@@ -29,22 +32,22 @@ class PortfolioController extends Controller
         return WebResponse::view('modules.portfolio.list', compact('portfolios'));
     }
 
-    public function add(Request $request, Portfolio $portfolio)
+    public function addOrEdit(Request $request, Portfolio $portfolio)
     {
         $terms = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
         $categories = $terms->where('type', TermType::Category->value);
         $tags       = $terms->where('type', TermType::Tag->value);
-        $statuses = PortfolioStatus::cases();
+        $brands     = $this->brandRepository->all(['id', 'name_fa']);
+        $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
+            ->setCategories($categories)
+            ->setTags($tags)
+            ->setBrands($brands)
+            ->transform();
 
-        $transformer = new PortfolioAddOrEditResourceTransformer($request);
+        if ($request->is('*/edit')) {
+            return WebResponse::view('modules.portfolio.edit', compact('transformer'));
+        }
 
-        return WebResponse::view('modules.portfolio.add', compact('statuses'));
-    }
-
-    public function edit(Request $request, int $id)
-    {
-        $portfolio = $this->portfolioRepository->find($id);
-
-        return WebResponse::view('modules.portfolio.edit', compact('portfolio'));
+        return WebResponse::view('modules.portfolio.add', compact('transformer'));
     }
 }

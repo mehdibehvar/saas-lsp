@@ -5,6 +5,6 @@ use App\Modules\Portfolio\Http\Controllers\PortfolioController;
 
 Route::prefix('portfolio')->name('portfolio.')->group(function (){
     Route::get('list', [PortfolioController::class, 'list'])->name('list');
-    Route::get('add', [PortfolioController::class, 'add'])->name('add');
-    Route::get('{id}/edit', [PortfolioController::class, 'edit'])->name('edit');
+    Route::get('add', [PortfolioController::class, 'addOrEdit'])->name('add');
+    Route::get('{id}/edit', [PortfolioController::class, 'addOrEdit'])->name('edit');
 });

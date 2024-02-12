@@ -8,19 +8,20 @@ class PortfolioStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'status' => 'required',
-		'name' => 'required',
-		'start_date' => 'required',
-		'end_date' => 'required',
-		'url' => 'required',
-		'description' => 'required',
-		'thumbnail_uri' => 'required',
-		'video_uri' => 'required',
-		'progress_percent' => 'required',
-		'brand_id' => 'required',
-	];*/
+        return [
+            'status' => 'required|numeric',
+            'name' => 'required|string|min:3',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date',
+            'url' => 'required|url',
+            'description' => 'required',
+            'thumbnail' => 'required',
+            'video' => 'required',
+            'progress_percent' => 'required|numeric|min:0|max:100',
+            'brand_id' => 'required|numeric|exists:core_brands,id',
+            'main_category' => 'required|numeric',
+            'categories' => 'required|array',
+            'tags' => 'required|array',
+        ];
     }
 }
