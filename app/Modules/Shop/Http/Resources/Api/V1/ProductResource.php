@@ -46,54 +46,8 @@ class ProductResource extends JsonResource
             'images'               => GalleryImageResource::collection($this->whenLoaded('images')),
             'variants'             => VariantResource::collection($this->whenLoaded('variants')),
             'attributes'           => ProductPropertyAttribute::collection($this->whenLoaded('attributes')),
-            'additives'            => $this->getAdditives($request),
+            'additives'            => ProductPropertyAttribute::collection($this->whenLoaded('additives')),
             'created_at'           => $this->created_at->timestamp,
-        ];
-    }
-
-    private function getAdditives(Request $request): array
-    {
-        $appName = $request->header('APP-NAME');
-        // TODO:Ask about a dedicated key for each project
-        if ('ye_jabe' === $appName) {
-            return $this->getYeJabeAdditives();
-        }
-
-        return [];
-    }
-
-    private function getYeJabeAdditives(): array
-    {
-        return [
-            $this->createAdditive(1, 'تاپر', 'topper', [
-                $this->createAdditiveValue(1, 'اسم', 'name'),
-                $this->createAdditiveValue(2, 'حروف', 'letter'),
-                $this->createAdditiveValue(3, 'اعداد', 'number'),
-                $this->createAdditiveValue(4, 'عروسی', 'wedding'),
-                $this->createAdditiveValue(5, 'شکل', 'object'),
-            ]),
-            $this->createAdditive(2, 'شمع', 'candle', [
-                $this->createAdditiveValue(1, 'اعداد', 'number'),
-            ]),
-        ];
-    }
-
-    private function createAdditive(int $itemId, string $nameFa, string $nameEn, array $values): array
-    {
-        return [
-            'id'      => $itemId,
-            'name_fa' => $nameFa,
-            'name_en' => $nameEn,
-            'values'  => $values,
-        ];
-    }
-
-    private function createAdditiveValue(int $itemId, string $nameFa, string $nameEn): array
-    {
-        return [
-            'id'      => $itemId,
-            'name_fa' => $nameFa,
-            'name_en' => $nameEn,
         ];
     }
 }
