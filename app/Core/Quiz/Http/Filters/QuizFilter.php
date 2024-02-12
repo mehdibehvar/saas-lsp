@@ -16,7 +16,16 @@ class QuizFilter extends EntityFilter
     public function search(?string $searchKey): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('id', '=', $searchKey);
+            $query->where('id', $searchKey);
+        });
+
+        return $this;
+    }
+
+    public function entityType(?string $entityType): static
+    {
+        $this->query->when($entityType, function (Builder $query) use ($entityType) {
+            $query->where('entity_type', $entityType);
         });
 
         return $this;
@@ -25,16 +34,21 @@ class QuizFilter extends EntityFilter
     public function type(?string $type): static
     {
         $this->query->when($type, function (Builder $query) use ($type) {
-            $query->where('type', '=', $type);
+            $query->where('type', $type);
         });
 
         return $this;
     }
 
-    public function difficultyLevel(?string $difficultyLevel): static
+    public function product(?string $product): static
     {
-        $this->query->when($difficultyLevel, function (Builder $query) use ($difficultyLevel) {
-            $query->where('difficulty_level', '=', $difficultyLevel);
+        if (! $product) {
+            return $this;
+        }
+
+        [$productType, $productId] = explode(',', $product);
+        $this->query->whereHasMorph('entity', ['lms_product_items'], function ($query) use ($productId) {
+            $query->where('product_id', $productId);
         });
 
         return $this;

@@ -2,8 +2,9 @@
 
 namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 
+use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
-use App\Core\Quiz\Services\QuizService;
+use App\Core\Quiz\Services\QuestionService;
 use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
@@ -41,12 +42,16 @@ class AnswerController extends BaseClientAPIController
 
     public function store(AnswerStoreRequest $request): JsonResponse
     {
-        $model = resolve(QuizService::class)->answer(
-            UserService::user(),
-            $request->quiz_id,
-            $request->question_id,
-            $request->answer
-        );
+        try {
+            $model = resolve(QuestionService::class)->answer(
+                UserService::user(),
+                $request->quiz_id,
+                $request->question_id,
+                $request->answer
+            );
+        } catch (QuizExceptions $exception) {
+            return $this->response->failed($exception->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

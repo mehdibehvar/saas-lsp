@@ -2,6 +2,7 @@
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Quiz\Database\Factories\AnswerFactory;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
@@ -41,6 +42,7 @@ class Answer extends BaseModel implements ReactableInterface
     use HasFactory;
     use SoftDeletes;
     use Reactable;
+    use HasAttachment;
 
     protected $table = 'quiz_answers';
 
@@ -147,7 +149,8 @@ class Answer extends BaseModel implements ReactableInterface
     public function showAnswer(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->question && $this->question->do_shared &&
+            get: fn () => $this->question && isset($this->question->payload['correct_answer_display_time']) &&
+                $this->question->do_shared &&
                 Carbon::parse($this->created_at)
                     ->addSeconds($this->question->payload['correct_answer_display_time'])
                     ->isPast(),

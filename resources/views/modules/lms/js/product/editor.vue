@@ -122,6 +122,12 @@
                                                                 <i class="si-question"></i>
                                                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                                                             </a>
+                                                          <a @click="openAnswersheetItem(item)"
+                                                             v-if="item.type === fields.items_type['Kata']"
+                                                             class="btn sm ms-3 ha-show">
+                                                            <i class="si-book-queue-r"></i>
+                                                            <span class="d-none d-lg-inline-flex">پاسخ‌نامه‌ها</span>
+                                                          </a>
                                                             <a @click="showModalAttachment(item)"
                                                                class="btn sm ms-3 ha-show">
                                                                 <i class="si-export-r"></i>
@@ -494,6 +500,10 @@ export default {
               is_wrapper = 1
             }
             let url = `/core/quiz/manager?entity_type=lms_product_items&entity_id=${item.id}&type=${quiz_type}&is_wrapper=${is_wrapper}`;
+            window.open(url);
+        },
+        openAnswersheetItem(item) {
+            let url = `/core/quiz/answersheet/list?entity_type=lms_product_items&entity_id=${item.id}`;
             window.open(url);
         },
         openChapterBox(wrapperItem) {

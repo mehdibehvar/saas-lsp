@@ -13,11 +13,49 @@ class AnswersheetFilter extends EntityFilter
         $this->query = Answersheet::query();
     }
 
-    public function quizType(?string $type): static
+    public function quizId(?int $quizId): static
     {
-        $this->query->when($type, function (Builder $query) use ($type) {
-            $query->whereHas('quiz', fn ($query) => $query->where('type', $type));
+        $this->query->when($quizId, function (Builder $query) use ($quizId) {
+            $query->where('quiz_id', $quizId);
         });
+
+        return $this;
+    }
+
+    public function userId(?int $userId): static
+    {
+        $this->query->when($userId, function (Builder $query) use ($userId) {
+            $query->where('user_id', $userId);
+        });
+
+        return $this;
+    }
+
+    public function product(?string $product): static
+    {
+        if (! $product) {
+            return $this;
+        }
+
+        [$productType, $productId] = explode(',', $product);
+        $this->query->whereHas('quiz', fn ($query) => $query
+            ->whereHasMorph('entity', ['lms_product_items'], function ($query) use ($productId) {
+                $query->where('product_id', $productId);
+            }));
+
+        return $this;
+    }
+
+    public function entity(?string $entityType, ?int $entityId): static
+    {
+        if (! $entityType) {
+            return $this;
+        }
+
+        $this->query->whereHas('quiz', fn ($query) => $query
+            ->where('entity_type', $entityType)
+            ->where('entity_id', $entityId)
+        );
 
         return $this;
     }

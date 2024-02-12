@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Modules\LMS\Enrollment\Events;
+namespace App\Modules\LMS\Enrollment\Listeners;
 
 use App\Core\Quiz\Events\AnswerStored;
+use App\Core\Quiz\Repositories\AnswerRepository;
+use App\Core\Quiz\Repositories\QuestionRepository;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
@@ -21,12 +23,12 @@ class EnrollmentLogComplete
             return;
         }
 
-        $questionCount = $quiz
-            ->questions()
+        $questionCount = resolve(QuestionRepository::class)
+            ->where('quiz_id', $quiz->id)
             ->count();
 
-        $userAnsweredQuestionCount = $quiz
-            ->answers()
+        $userAnsweredQuestionCount = resolve(AnswerRepository::class)
+            ->where('quiz_id', $quiz->id)
             ->where('user_id', $event->user->id)
             ->count();
 
