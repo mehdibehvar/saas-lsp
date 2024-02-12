@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Console;
 
 use App\Core\ShortLink\Entities\ShortLink;
@@ -14,7 +29,7 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
 
     protected $description = 'Update short links of hook\'s download files';
 
-    public function handle()
+    public function handle(): void
     {
         $this->info(' ');
         $this->info('Updating short links ...');
@@ -24,15 +39,16 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
         $progressBar     = new ProgressBar($output);
         $shortLinksCount = ShortLink::query()
             ->where('entity_type', $this->hookMorphClass)
-            ->where('url', 'LIKE', "%download%")
-            ->count();
+            ->where('url', 'LIKE', '%download%')
+            ->count()
+        ;
 
         $progressBar->start($shortLinksCount);
 
         ShortLink::query()
             ->with(['entity'])
             ->where('entity_type', $this->hookMorphClass)
-            ->where('url', 'LIKE', "%download%")
+            ->where('url', 'LIKE', '%download%')
             ->orderBy('id')
             ->chunk(10, function ($shortLinks) use ($progressBar): void {
                 foreach ($shortLinks as $shortLink) {
@@ -41,11 +57,14 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
                 }
             })
         ;
+
+        $this->info("\n");
+        $this->info('done');
     }
 
     protected function forceUpdate(ShortLink $shortLink): ?ShortLink
     {
-        $data      = $this->prepareData($shortLink);
+        $data             = $this->prepareData($shortLink);
         $updatedShortLink = $this->updateShortLink($shortLink, $data);
         $shortLink->entity->update([
             'download_short_url' => $updatedShortLink->short_url,
@@ -63,6 +82,6 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
             ->setEntityType($this->hookMorphClass)
             ->setEntityId($shortLink->entity->getKey())
             ->setDomainId($defaultDomain?->id)
-            ;
+        ;
     }
 }

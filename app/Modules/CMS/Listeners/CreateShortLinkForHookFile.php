@@ -68,7 +68,7 @@ class CreateShortLinkForHookFile implements ShouldQueue
             ->setDomainId($defaultDomain?->id)
         ;
 
-        if($shortLink){
+        if ($shortLink) {
             $data->setSlug($shortLink->slug);
         }
 

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\ShortLink\Console;
 
 use App\Core\ShortLink\Entities\AddShortLinkToEntity;
@@ -15,7 +30,6 @@ use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 
 abstract class BaseShortLinkRestoreCommand extends Command
@@ -45,14 +59,13 @@ abstract class BaseShortLinkRestoreCommand extends Command
 
     protected function forceUpdate(ShortLink $shortLink): ?ShortLink
     {
-        $data      = $this->prepareData($shortLink);
+        $data = $this->prepareData($shortLink);
         $this->emptyColumn($shortLink->entity);
         $updatedShortLink = $this->updateShortLink($shortLink, $data);
         $this->addEntityToShortLink($shortLink->entity, $updatedShortLink);
 
         return $updatedShortLink;
     }
-
 
     protected function updateShortLink(ShortLink $shortLink, LinkData $data): ?ShortLink
     {
@@ -90,6 +103,6 @@ abstract class BaseShortLinkRestoreCommand extends Command
             ->setEntityType($shortLink->entity->getMorphClass())
             ->setEntityId($shortLink->entity->getKey())
             ->setDomainId($defaultDomain?->id)
-            ;
+        ;
     }
 }
