@@ -28,6 +28,7 @@ use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Exceptions\LSPInvalidData;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
@@ -56,6 +57,7 @@ class ForceUpdateShortLink implements ShouldQueue
 
         $entity    = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
+        $shortLink = !is_null($shortLink) && $this->isShortLinkHookDownloadFile($entity, $shortLink) ? null : $shortLink;
         $url       = EventsUtility::getUrl($entity);
 
         $data = $this->prepareData($url, $entity);
@@ -68,7 +70,7 @@ class ForceUpdateShortLink implements ShouldQueue
     {
         try {
             return null === $shortLink
-                ? $this->shortener->create($data)
+                ? $this->shortener->createAndSkipDuplicateSlug($data)
                 : $this->shortener->update($shortLink, $data);
         } catch (ShortenerExceptions $e) {
             Log::error($e->getMessage(), array_merge(
@@ -102,5 +104,14 @@ class ForceUpdateShortLink implements ShouldQueue
         ];
 
         return \in_array(\get_class($event), $allowedEntitiesList, true);
+    }
+
+    private function isShortLinkHookDownloadFile(Model $model, ShortLink $shortLink): bool
+    {
+        if(!$model instanceof Hook){
+            return false;
+        }
+
+        return str_contains($shortLink->url, 'download');
     }
 }
