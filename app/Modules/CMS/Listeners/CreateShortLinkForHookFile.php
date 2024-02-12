@@ -84,18 +84,17 @@ class CreateShortLinkForHookFile implements ShouldQueue
             ->first()
         ;
 
-        if ($shortLink) {
-            $data = $this->prepareData($downloadBaseUrl, $hook, $shortLink);
-
-            $this->shortener->update($shortLink, $data);
-            $hook->update([
-                'download_short_url' => $shortLink->short_url,
-            ]);
-
-            return true;
+        if(!$shortLink){
+            return false;
         }
 
-        return false;
+        $data = $this->prepareData($downloadBaseUrl, $hook, $shortLink);
+        $this->shortener->update($shortLink, $data);
+        $hook->update([
+            'download_short_url' => $shortLink->short_url,
+        ]);
+
+        return true;
     }
 
     private function createNewShortLink(string $downloadBaseUrl, Hook $hook): bool
