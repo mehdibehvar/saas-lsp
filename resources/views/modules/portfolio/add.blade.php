@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', 'افزودن برند')
+@section('title', 'افزودن پروژه')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.brand.list')=>'برند ها','افزودن برند'])
+        @slot('items', [route('core.brand.list')=>'برند ها','افزودن پروژه'])
     @endcomponent
 @endsection
 @section('content')
@@ -17,7 +17,7 @@
                     <div class="item active">
                         <i class="icon si-anchor"></i>
                         <div class="text">
-                            <span class="title">افزودن برند</span>
+                            <span class="title">افزودن پروژه</span>
                         </div>
                     </div>
                     <div class="item py-0 me-auto padding-s">
@@ -31,54 +31,88 @@
                     <div class="row gy-2 gx-4">
                         <div class="col-12">
                             <div class="input-group">
-                                <label>عنوان فارسی</label>
-                                <input type="text" name="name_fa" placeholder="عنوان خوا را بنویسید...">
+                                <label>نام</label>
+                                <input type="text" name="name" placeholder="نام پروژه را بنویسید ...">
                             </div>
                         </div>
                         <div class="col-12">
-                            <div class="input-group ltr">
-                                <label>english title</label>
-                                <input type="text" name="name_en" placeholder="Write your title...">
+                            <div class="input-group">
+                                <label>لینک</label>
+                                <input type="text" name="url" placeholder="لینک پروژه را وارد نمایید ...">
                             </div>
                         </div>
-                        <div class="col-12">
-                            <div class="input-group ltr">
-                                <label>slug</label>
-                                <input type="text" name="slug" placeholder="Write your slug...">
+
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>تاریخ شروع</label>
+                                <input type="text" name="start_date" class="datepicker ltr" autocomplete="off">
                             </div>
                         </div>
+
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>تاریخ پایان</label>
+                                <input type="text" name="start_date" class="datepicker ltr" autocomplete="off">
+                            </div>
+                        </div>
+
                         <div class="col-12">
-                            <label class="my-3 fw-700"> توضیحات برند </label>
+                            <label class="my-3 fw-700"> توضیحات پروژه </label>
                             <textarea class="editor" name="description"
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
+
                         <div class="col-12">
-                            <div class="text">
-                                <label class="my-3 fw-700"> اطلاعات برند </label>
+                            <div class="input-group">
+                                <label>دسته‌بندی اصلی</label>
+                                <select name="main_category" class="select2">
+                                    <option value="">انتخاب کنید</option>
+                                    @foreach([] as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-
-                            <div id="features-content" class="row">
-                                {{-- append feature here --}}
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label>دسته‌بندی</label>
+                                <select name="categories[]" class="select2" multiple>
+                                    @foreach([] as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-
-                            <div class="row">
-                                {{-- ///add featur button/// --}}
-                                <div class="col-12 w-100 d-flex justify-content-end">
-                                    <button type="button" id="add-feature" class="btn  bg-success mt-2">
-                                        <i class="icon si-plus-r"></i>
-                                    </button>
-                                    @relativeInclude('partials._add_brand_template')
-                                </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <label>برچسب ها</label>
+                                <select name="tags[]" class="select2" multiple>
+                                    @foreach([] as $tag)
+                                        <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
+                                    @endforeach
+                                </select>
                             </div>
-
                         </div>
                     </div>
+
                 </div>
             </section>
             <section class="parent radius sm min-h-fit full--xl">
+
+                <section class="simple ps-2 py-2 gap-4">
+                    <label class="title flex-shrink-0">
+                        وضعیت
+                    </label>
+                    <select class="sm" name="status">
+                        @foreach($statuses as $status)
+                            <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
+                        @endforeach
+                    </select>
+                </section>
+
                 <section class="collapse">
                     <div class="header">
-                        <span class="title">لوگوی برند</span>
+                        <span class="title">عکس اصلی</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
@@ -87,8 +121,27 @@
                             <div class="col-xxl-12 col-sm-4">
                                 <label class="btn sm w-100 position-relative" for="file-file">
                                     <i class="si-folder-upload"></i>
-                                    انتخاب فایل لوگوی برند
-                                    <input type="file" name="logo" id="file-file" class="d-none">
+                                    انتخاب فایل عکس اصلی پروژه
+                                    <input type="file" name="thumbnail" id="file-file" class="d-none">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">ویدیوی اصلی</span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content padding-x padding-bottom">
+                        <div class="row">
+                            <div class="col-xxl-12 col-sm-4">
+                                <label class="btn sm w-100 position-relative" for="file-file">
+                                    <i class="si-folder-upload"></i>
+                                    انتخاب فایل ویدیوی اصلی پروژه
+                                    <input type="file" name="video" id="file-file" class="d-none">
                                 </label>
                             </div>
                         </div>
@@ -97,16 +150,8 @@
 
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
-                        برند اصلی
-                        <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_main" value="true">
-                    </label>
-                </section>
-
-                <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
-                        ترتیب قرارگیری
-                        <input type="number" name="order">
+                        درصد پیشرفت
+                        <input type="number" name="progress_percent" max="100" min="0">
                     </label>
                 </section>
 

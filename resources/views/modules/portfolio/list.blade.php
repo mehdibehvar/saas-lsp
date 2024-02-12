@@ -19,7 +19,7 @@
                     </select>
                 </div>
 
-                <a href="{{ route('core.brand.add') }}" class="btn btn-success left sm">
+                <a href="{{ route('portfolio.add') }}" class="btn btn-success left sm">
                     <i class="si-plus-r"></i>
                     افزودن پروژه
                 </a>

@@ -33,7 +33,7 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input type="text" name="name_fa" placeholder="عنوان خوا را بنویسید..." value="{{ $brand->name_fa }}">
+                                <input type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید..." value="{{ $brand->name_fa }}">
                             </div>
                         </div>
                         <div class="col-12">
