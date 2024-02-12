@@ -26,20 +26,11 @@ class GeneralEmailNotificationTemplate extends EmailTemplateAbstract
 
     protected null|string $templateIdentifier = null;
 
-    protected array $messages = [];
-
     public function getVars(): array
     {
         return [
             'message' => $this->messages[config('app.locale')],
         ];
-    }
-
-    public function setMessages(array $messages): self
-    {
-        $this->messages = $messages;
-
-        return $this;
     }
 
     public function type(): NotificationTemplateType

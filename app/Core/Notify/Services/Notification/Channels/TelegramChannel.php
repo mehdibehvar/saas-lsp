@@ -47,9 +47,7 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
             return $this->sendTelegram($notification->user, $template);
         }
 
-        $chatId = $notification->getInput();
-        $this->telegramRequest->sendRawMessage($chatId, $template->protectedParse());
-
+        $this->telegramRequest->sendRawMessage($notification->getTelegramChatId(), $template->protectedParse());
         return true;
     }
 

@@ -22,7 +22,7 @@ use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationUserStatus;
-use App\Core\Notify\Services\Notification\StatusManager;
+use App\Core\Notify\Services\Notification\StatusUpdater;
 use App\Core\Notify\Utilities\QueueNotification;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
@@ -42,7 +42,7 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function __construct(
         private readonly Notification     $notification,
-        private readonly NotificationItem $channel,
+        private readonly NotificationItem $notificationItem,
         private readonly NotificationData $notificationData,
     ) {
         $this->onQueue('prepare-notification');
@@ -50,8 +50,8 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-        $this->channel->notifiers()->createMany($this->getNotifiers());
-        $this->createQueueForNotifiers($this->channel->notifiers);
+        $this->notificationItem->notifiers()->createMany($this->getNotifiers());
+        $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
     public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
@@ -61,20 +61,20 @@ class PrepareNotificationJob implements ShouldQueue
             'user_id' => $userId,
             'user_id' => $userId,
             'status' => NotificationUserStatus::INIT,
-            'template' => $this->content->getTemplate(),
+            'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
             'send_at' => $sendAt,
         ]);
     }
 
     private function createQueueForNotifiers(Collection $notifiers): void
     {
-        $statusManager = app(StatusManager::class);
+        $statusUpdater = app(StatusUpdater::class);
         $notifiers
-            ->each(static function (NotificationUser $notificationUser) use ($statusManager): void {
+            ->each(static function (NotificationUser $notificationUser) use ($statusUpdater): void {
                 if (null !== $notificationUser->send_at && $notificationUser->send_at > now()) {
                     return;
                 }
-                QueueNotification::createAQueue($statusManager, $notificationUser);
+                QueueNotification::createAQueue($statusUpdater, $notificationUser);
             });
     }
 
@@ -82,7 +82,8 @@ class PrepareNotificationJob implements ShouldQueue
     {
         $userIds = $this->notificationData->getUserIds();
         $notifiers = collect();
-        if (null === $this->timing) {
+        $timing = $this->notificationData->getTiming();
+        if (null === $timing) {
             foreach ($userIds as $userId) {
                 $this->addNotifier($notifiers, (int)$userId);
             }
@@ -90,8 +91,8 @@ class PrepareNotificationJob implements ShouldQueue
             return $notifiers;
         }
 
-        $bundle = $this->notificationData->getTiming()->getBundle();
-        $sendAt = $this->notificationData->getTiming()->getSendAt();
+        $bundle = $timing->getBundle();
+        $sendAt = $timing->getSendAt();
         $bundleUserIds = array_chunk($userIds, $bundle->getSize());
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {

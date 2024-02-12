@@ -71,19 +71,14 @@ class NotificationContent implements Arrayable
         return $this;
     }
 
-    public function getMessages(): array
+    public function getChannelMessage(Channel $channel): string
     {
-        $messages = [];
-        foreach ($this->channels as $channel) {
-            $messages[$channel] = match ($channel) {
-                Channel::EMAIL->value     => $this->mailContent,
-                Channel::SMS->value      => $this->smsContent,
-                Channel::INAPP->value      => $this->appContent,
-                Channel::TELEGRAM->value => $this->telegramContent,
-            };
-        }
-
-        return $messages;
+        return match ($channel) {
+            Channel::EMAIL => $this->mailContent,
+            Channel::SMS => $this->smsContent,
+            Channel::INAPP => $this->appContent,
+            Channel::TELEGRAM => $this->telegramContent,
+        };
     }
 
     public function getSubject(): ?string
@@ -94,26 +89,6 @@ class NotificationContent implements Arrayable
     public function getMailTheme(): EmailTheme
     {
         return $this->mailTheme;
-    }
-
-    public function getMailContent(): ?string
-    {
-        return $this->mailContent;
-    }
-
-    public function getSmsContent(): ?string
-    {
-        return $this->smsContent;
-    }
-
-    public function getAppContent(): ?string
-    {
-        return $this->appContent;
-    }
-
-    public function getTelegramContent(): ?string
-    {
-        return $this->telegramContent;
     }
 
     public function getChannels(): array

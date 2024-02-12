@@ -108,18 +108,15 @@ abstract class BaseHandler
 
     private function createNotification(Channel $notifyChannel, User $user): void
     {
-        $templateNotification = $notifyChannel->getDefaultTemplate();
-        $templateNotification->setMessages([
-            config('app.locale') => $this->getMessage($notifyChannel),
-        ]);
-        $notificationDto = (new NotificationData($templateNotification))
+        $template = $notifyChannel->getDefaultTemplate($notificationContent);
+        $notificationDto = (new NotificationData($template))
             ->setTitle($this->getNotifyTitle())
             ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
             ->setType($notifyChannel->getNotificationType()->name)
             ->setUsers([$user->id]);
 
         resolve(NotificationCreator::class)
-            ->create($notificationDto);
+            ->handle($notificationDto);
     }
 
     private function needSendNotifyForMentors(mixed $mentorCount): bool

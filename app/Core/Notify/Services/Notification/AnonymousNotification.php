@@ -18,7 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\Notification;
 
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
+use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Jobs\SendAnonymousNotificationJob;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use Exception;
 use Illuminate\Support\Facades\Log;
 
 class AnonymousNotification
@@ -28,14 +31,16 @@ class AnonymousNotification
         SendAnonymousNotificationJob::dispatch($anonymousNotificationDto);
     }
 
-    public static function sendNow(AnonymousNotificationDto $anonymousNotificationDto): bool
+    public static function sendNow(AnonymousNotificationDto $data): bool
     {
-        NotificationSender::channel($anonymousNotificationDto->getType()->name)
-            ->send($anonymousNotificationDto, $anonymousNotificationDto->getTemplate())
-        ;
-
         try {
-        } catch (\Exception $e) {
+            $content = $data->getContent();
+            foreach ($content->getChannels() as $channel) {
+                $channel = Channel::from($channel);
+                NotificationSender::channel($channel->value)
+                    ->send($data, $data->getChannelTemplate($channel));
+            }
+        } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
             return false;

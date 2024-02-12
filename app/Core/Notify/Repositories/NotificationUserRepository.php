@@ -18,15 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Criteria\FailedStatusCriteria;
-use App\Core\Notify\Criteria\Notification\PrivateVisibilityCriteria;
-use App\Core\Notify\Criteria\Notification\PublicVisibilityCriteria;
 use App\Core\Notify\Criteria\NotificationUser\RetryableNotificationUserCriteria;
 use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationVisibility;
-use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Enums\NotificationUserStatus;
 use App\Repositories\BaseRepository;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use Prettus\Repository\Exceptions\RepositoryException;
 
 class NotificationUserRepository extends BaseRepository
@@ -51,16 +46,12 @@ class NotificationUserRepository extends BaseRepository
     /**
      * @throws RepositoryException
      */
-    public function getStatusesOfPublicNotification(int|string $notificationId): array|Collection
+    public function allBeenSent(string $column, int $id): bool
     {
         return $this->newQuery()
-            ->queryWithAppliesAndWithoutFilters()
-            ->where('notification_id', $notificationId)
-            ->selectRaw(DB::raw('status, count(*) as totalInThisStatus'))
-            ->groupBy('status')
-            ->orderBy('status')
-            ->get()
-        ;
+            ->where($column, $id)
+            ->whereNot('status', NotificationUserStatus::SENT)
+            ->count() === 0;
     }
 
     /**
@@ -74,25 +65,5 @@ class NotificationUserRepository extends BaseRepository
             ->with(['notification'])
             ->queryWithAppliesAndWithoutFilters()
         ;
-    }
-
-    /**
-     * @throws RepositoryException
-     */
-    public function applyVisibilityCriteria(NotificationVisibility $visibility): self
-    {
-        match ($visibility) {
-            NotificationVisibility::PRIVATE => $this->pushCriteria(PrivateVisibilityCriteria::class),
-            NotificationVisibility::PUBLIC  => $this->pushCriteria(PublicVisibilityCriteria::class)
-        };
-
-        return $this;
-    }
-
-    public function setTemplate(int $notificationUserId, BaseNotificationTemplate $template): NotificationUser
-    {
-        return $this->update([
-            'template' => $template,
-        ], $notificationUserId);
     }
 }

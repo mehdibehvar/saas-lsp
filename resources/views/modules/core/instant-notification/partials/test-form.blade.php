@@ -10,8 +10,8 @@
             <label class="justify-content-center">ایمیل</label>
             <input type="text" class="ltr" name="email" value="{{ $currentUser->email }}">
             <button type="button" id="test-submit" class="bg-secondary-2" style="max-width: 135px"
-                   data-action="{{ route('core.notification-instant.testSend') }}"
-                   data-primary_action="{{ route('core.notification-instant.send') }}">ارسال تست</button>
+                   data-action="{{ route('core.mass-notifications.testSend') }}"
+                   data-primary_action="{{ route('core.mass-notifications.store') }}">ارسال تست</button>
         </div>
     </div>
 </div>

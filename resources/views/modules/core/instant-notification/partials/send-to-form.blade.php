@@ -7,7 +7,7 @@
         <div class="input-group">
             <label>انتخاب دسته</label>
             <select name="send_to_batches[]" class="select2-standard" multiple
-                    data-ajax_url="{{ route('core.notification-instant.getForSelect') }}"
+                    data-ajax_url="{{ route('core.mass-notifications.getForSelect') }}"
                     data-placeholder="جستجو کاربران براساس جایگاه، نقش کاربری، محصولات، دوره ها و ...">
             </select>
         </div>

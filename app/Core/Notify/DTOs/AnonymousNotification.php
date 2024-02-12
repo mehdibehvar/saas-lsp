@@ -17,57 +17,57 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
 
+/**
+ * @property-read array<string, string> $inputs
+ * @property array<string, BaseNotificationTemplate> $templates
+ */
 class AnonymousNotification
 {
-    private null|string $subject = null;
-
-    private NotificationType $type;
+    private array $templates = [];
 
     public function __construct(
-        private readonly BaseNotificationTemplate $template,
-        private readonly string $input,
+        private readonly NotificationContent $content,
+        private readonly array               $inputs,
     ) {
     }
 
-    public function setSubject(string $subject): static
+    public function addTemplate(Channel $channel, BaseNotificationTemplate $template): self
     {
-        $this->subject = $subject;
-
-        if ($this->template instanceof EmailTemplateAbstract) {
-            $this->template->setMailSubject($subject);
-        }
+        $this->templates[$channel->value] = $template;
 
         return $this;
     }
 
-    public function setType(NotificationType $type): static
+    public function getChannelTemplate(Channel $channel): BaseNotificationTemplate
     {
-        $this->type = $type;
-
-        return $this;
+        return $templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
-    public function getInput(): string
+    public function getContent(): NotificationContent
     {
-        return $this->input;
+        return $this->content;
     }
 
-    public function getSubject(): ?string
+    public function getInputs(): array
     {
-        return $this->subject;
+        return $this->inputs;
     }
 
-    public function getType(): NotificationType
+    public function getEmail(): string
     {
-        return $this->type;
+        return $this->inputs[Channel::EMAIL->value];
     }
 
-    public function getTemplate(): BaseNotificationTemplate
+    public function getMobile(): string
     {
-        return $this->template;
+        return $this->inputs[Channel::SMS->value];
+    }
+
+    public function getTelegramChatId(): string
+    {
+        return $this->inputs[Channel::TELEGRAM->value];
     }
 }

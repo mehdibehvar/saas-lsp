@@ -23,9 +23,9 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('notify_notifications', static function (Blueprint $table): void {
-            $table->enum('status', ['pending', 'sending', 'sent', 'failed'])
+            $table->enum('status', ['init', 'sending', 'sent', 'failed'])
                 ->after('visibility')
-                ->default('pending')
+                ->default('init')
             ;
         });
     }

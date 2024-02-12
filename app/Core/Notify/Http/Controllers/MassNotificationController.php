@@ -23,20 +23,22 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
+use App\Core\Notify\DTOs\MassNotificationData;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationTiming;
+use App\Core\Notify\DTOs\RejectFor;
+use App\Core\Notify\DTOs\SendToDto;
+use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\EmailTheme;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\Type;
 use App\Core\Notify\Http\Transformers\NotificationTransformer;
-use App\Core\Notify\Services\InstantNotify\DTOs\ExceptDto;
-use App\Core\Notify\Services\InstantNotify\DTOs\SendToDto;
-use App\Core\Notify\Services\InstantNotify\InstantNotify;
-use App\Core\Notify\Services\InstantNotify\UserFinder;
+use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
+use App\Core\Notify\Services\MassNotification\MassNotificationService;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
-use App\Core\Notify\Services\Notification\Enums\TimingType;
-use App\Core\Notify\Validators\NotificationInstantValidator;
-use App\Core\Notify\Validators\TestNotificationInstantValidator;
+use App\Core\Notify\Validators\MassNotificationValidator;
+use App\Core\Notify\Validators\TestMassNotificationValidator;
 use App\Core\User\Facades\UserService;
 use App\Transformers\EnumTransformer;
 use Carbon\Carbon;
@@ -69,14 +71,11 @@ class MassNotificationController extends Controller
         );
     }
 
-    public function send(Request $request)
+    public function createOrUpdate(Request $request, MassNotificationModel $massNotification)
     {
-        $validator = NotificationInstantValidator::validateOrFail($request->all());
-        $content   = (new ContentDto(
-            $validator->get('channels'),
-            $validator->get('title'),
-        ))
-            ->setMailTitle($validator->get('payload')['mail_title'] ?? null)
+        $validator = MassNotificationValidator::validateOrFail($request->all());
+        $content   = (new NotificationContent($validator->get('channels'), $validator->get('title')))
+            ->setSubject($validator->get('payload')['mail_title'] ?? null)
             ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
             ->setMailContent($validator->get('content_mail'))
             ->setSmsContent($validator->get('content_sms'))
@@ -84,92 +83,65 @@ class MassNotificationController extends Controller
             ->setTelegramContent($validator->get('content_telegram'))
         ;
 
-        $sendTo = new SendToDto(
-            $validator->get('send_to_batches'),
-            $validator->get('send_to_user_ids'),
-        );
-
-        $except = new ExceptDto(
-            $validator->get('except_batches'),
-            $validator->get('except_user_ids'),
-        );
-
-        $timingType = TimingType::from($validator->get('timing_type'));
-        $timing     = new TimingDto(
-            $timingType,
-            new BundleDto($validator->get('bundle_size'), $validator->get('bundle_delay'))
-        );
-        if ($timingType->isSpecialDate()) {
-            $timing->setSendAt(
-                Carbon::parse($validator->get('send_at_date') . $validator->get('send_at_hour'))
-            );
+        if (!empty($validator->get('send_at_date'))) {
+            $sendAt = Carbon::parse($validator->get('send_at_date') . ' ' . $validator->get('send_at_hour'));
         }
+        $timing = NotificationTiming::resolved(
+            $validator->get('timing_type'),
+            $validator->get('bundle_size'),
+            $validator->get('bundle_delay'),
+            $sendAt ?? now()
+        );
+        $massNotificationData = (new MassNotificationData(
+            new SendToDto($validator->get('send_to_batches', []), $validator->get('send_to_user_ids', [])),
+            new RejectFor($validator->get('except_batches'), $validator->get('except_user_ids')),
+            $timing
+        ));
 
-        $userIds = (new UserFinder($sendTo, $except))->getUserIds();
-        if(0 === count($userIds)) {
+        try {
+            (new MassNotificationService($massNotificationData, $content))
+                ->handle($massNotification);
+        } catch (MassException $e) {
             return JsonResponse::unprocessableEntity(
-                'متاسفانه کاربری برای دریافت اطلاعیه یافت نشد!',
-                ['backUrl' => route('core.notification-instant.add')]
+                $e->getMessage(),
+                ['backUrl' => route('core.mass-notifications.add')]
             );
         }
-        if (null !== $validator->get('with_duplicate_users')) {
-            $userIds = array_unique($userIds);
-        }
-        (new InstantNotify($content, $timing, $userIds))->send();
 
         return JsonResponse::success(
-            'نوتیفیکیشن ها با موفقیت ارسال شدند.',
-            ['backUrl' => route('core.notification-instant.add')]
+            'نوتیفیکیشن ها با موفقیت ذخیره شدن و در صف ارسال قرار گرفتند.',
+            ['backUrl' => route('core.mass-notifications.add')]
         );
     }
 
     public function testSend(Request $request)
     {
-        $validator      = TestNotificationInstantValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $contentMail    = $validator->get('content_mail');
-        $contentSms     = $validator->get('content_sms');
-        $content        = (new ContentDto(
-            $validator->get('channels'),
-            $validator->get('title'),
-        ))
-            ->setMailTitle($validator->get('payload')['mail_title'] ?? null)
+        $validator      = TestMassNotificationValidator::validateOrFail($request->all());
+        $user           = UserService::user();
+        $variables      = config('notification.variables');
+        $contentMail    = !empty($validator->get('content_mail'))
+            ? TextVariableInjector::inject($variables, $user, $validator->get('content_mail'))
+            : null;
+        $contentSms     = !empty($validator->get('content_sms'))
+            ? TextVariableInjector::inject($variables, $user, $validator->get('content_sms'))
+            : null;
+        $content        = (new NotificationContent($validator->get('channels'), $validator->get('title')))
+            ->setSubject($validator->get('payload')['mail_title'] ?? null)
             ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
             ->setMailContent($contentMail)
             ->setSmsContent($contentSms)
-            ->setAppContent($validator->get('content_app'))
-            ->setTelegramContent($validator->get('content_telegram'))
         ;
         $inputs = [
-            NotificationChannel::MAIL->value    => $validator->get('email'),
-            NotificationChannel::SMS->value     => $validator->get('mobile'),
+            Channel::EMAIL->value => $validator->get('email'),
+            Channel::SMS->value   => $validator->get('mobile'),
         ];
-        $messages = $content->getMessages();
-        foreach ($content->channels as $channel) {
-            $notificationChannel = NotificationChannel::from($channel);
-            if (!isset($messages[$channel])) {
-                continue;
-            }
-            $templateNotification = $notificationChannel->getNotificationTemplate(
-                $content->mailTheme
-            );
-            $templateNotification->setMessages([
-                config('app.locale') => TextVariableInjector::inject(
-                    config('notification.variables'),
-                    $user,
-                    $messages[$channel]
-                ),
-            ]);
-            $notifyData = (new AnonymousNotificationDto($templateNotification, $inputs[$channel]))
-                ->setType($notificationChannel->getNotificationType())
-                ->setSubject($content->mailTitle ?? '')
-            ;
-            AnonymousNotification::sendNow($notifyData);
-        }
+        AnonymousNotification::sendNow(
+            new AnonymousNotificationDto($content, $inputs)
+        );
 
         return JsonResponse::success(
             'اطلاعیه های تست با موفقیت ارسال شدند.',
-            ['backUrl' => route('core.notification-instant.add')]
+            ['backUrl' => route('core.mass-notifications.add')]
         );
     }
 

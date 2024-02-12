@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\DTOs\AnonymousNotification;
+use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDTO;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -36,7 +36,7 @@ class SendAnonymousNotificationJob implements ShouldQueue
      * Create a new job instance.
      */
     public function __construct(
-        private readonly AnonymousNotification $anonymousNotificationDto
+        private readonly AnonymousNotificationDTO $anonymousNotificationDto
     ) {
         $this->onQueue('send-notification');
     }

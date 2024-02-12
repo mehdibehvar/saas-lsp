@@ -20,7 +20,7 @@ namespace App\Core\Notify\Services\Notification\Commands;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Services\Notification\StatusManager;
+use App\Core\Notify\Services\Notification\StatusUpdater;
 use App\Core\Notify\Utilities\QueueNotification;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
@@ -45,7 +45,7 @@ class NotificationScanner extends Command
     public function handle(): void
     {
         $this->info(' ');
-        $statusManager   = app(StatusManager::class);
+        $statusUpdater   = app(StatusUpdater::class);
         $notifyUserTable = (new NotificationUser())->getTable();
         $notifyTable     = (new Notification())->getTable();
 
@@ -71,9 +71,9 @@ class NotificationScanner extends Command
         $this->progressBar->start($baseQuery->count());
         $baseQuery->chunkById(
             config('notification.chunk_size'),
-            function ($results) use ($statusManager): void {
+            function ($results) use ($statusUpdater): void {
                 foreach ($results as $notificationUser) {
-                    QueueNotification::createAQueue($statusManager, $notificationUser);
+                    QueueNotification::createAQueue($statusUpdater, $notificationUser);
                     $this->progressBar->advance();
                 }
             }

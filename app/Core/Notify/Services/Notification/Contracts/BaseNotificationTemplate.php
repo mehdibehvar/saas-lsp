@@ -31,7 +31,16 @@ abstract class BaseNotificationTemplate
 
     protected null|User $user = null;
 
+    protected array $messages = [];
+
     protected array $protectedVars = [];
+
+    public function addMessage(string $language, string $message): self
+    {
+        $this->messages[$language] = $message;
+
+        return $this;
+    }
 
     final public function getName(): string
     {

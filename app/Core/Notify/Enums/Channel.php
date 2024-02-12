@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Enums;
 
+use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate;
 use App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate;
@@ -86,13 +87,18 @@ enum Channel: string
         };
     }
 
-    public function getDefaultTemplate(EmailTheme $emailTheme = EmailTheme::Simple): BaseNotificationTemplate
-    {
-        return match ($this) {
+    public function getDefaultTemplate(
+        NotificationContent $content
+    ): BaseNotificationTemplate {
+        $template = match ($this) {
             self::INAPP    => new GeneralInAppNotificationTemplate(),
-            self::EMAIL    => new GeneralEmailNotificationTemplate($emailTheme),
+            self::EMAIL    => (new GeneralEmailNotificationTemplate($content->getMailTheme()))
+                ->setMailSubject($content->getSubject()),
             self::SMS      => new GeneralSMSNotificationTemplate(),
             self::TELEGRAM => new GeneralTelegramNotificationTemplate(),
         };
+        $template->addMessage(config('app.locale'), $content->getChannelMessage($this));
+
+        return $template;
     }
 }

@@ -122,10 +122,8 @@ class BusinessEventNotifier implements ShouldQueue
                 continue;
             }
             $theme    = $notificationMessage->payload['mail_theme'] ?? null;
-            $template = $notifyChannel->getDefaultTemplate(EmailTheme::from($theme));
-            $template->setMessages([
-                config('app.locale') => $messages[$channel],
-            ]);
+            $template = $notifyChannel->getDefaultTemplate($notificationContent);
+            $template->addMessage(config('app.locale'), $messages[$channel]);
             $notificationDto = (new NotificationData($template))
                 ->setTitle($notificationMessage->title)
                 ->setSubject($notificationMessage->mailTitle)
@@ -134,7 +132,7 @@ class BusinessEventNotifier implements ShouldQueue
             ;
 
             resolve(NotificationCreator::class)
-                ->create($notificationDto)
+                ->handle($notificationDto)
             ;
         }
     }

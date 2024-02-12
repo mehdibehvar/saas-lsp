@@ -20,7 +20,7 @@ namespace App\Core\Authentication\Utilities;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\NotificationTemplates\EmailOTPTemplate;
 use App\Core\Authentication\NotificationTemplates\SmsOTPTemplate;
-use App\Core\Notify\DTOs\AnonymousNotification;
+use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 
@@ -29,9 +29,9 @@ class OTPSender
     public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
     {
         $template = $otp->type->isEmail()
-            ? (new EmailOTPTemplate((string)$otp->code))
+            ? new EmailOTPTemplate((string)$otp->code)
             : new SmsOTPTemplate($otp->code, $signature);
-        $notifyData = (new AnonymousNotification($template, $input))
+        $notifyData = (new AnonymousNotificationDto($template, $input))
             ->setType($otp->type->isEmail() ? NotificationType::EMAIL : NotificationType::SMS)
             ->setSubject('Verification code')
         ;

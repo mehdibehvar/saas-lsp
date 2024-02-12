@@ -20,6 +20,7 @@ namespace App\Core\Notify\Services\Notification\Channels;
 use App\Core\General\Utilities\CustomValidator;
 use App\Core\Notify\DTOs\AnonymousNotification;
 use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
@@ -48,7 +49,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         SMSTemplateInterface                   $template
     ): bool {
 
-        $mobile = $this->getMobile($notification, $template);
+        $mobile = $this->getMobile($notification);
         if (!CustomValidator::isMobileValid($mobile)) {
             throw new \InvalidArgumentException('The mobile entered is not valid');
         }
@@ -109,17 +110,11 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     }
 
     private function getMobile(
-        AnonymousNotification|NotificationUser $notification,
-        SMSTemplateInterface                   $template
+        AnonymousNotification|NotificationUser $notification
     ): string {
         if ($notification instanceof AnonymousNotification) {
-            return $notification->getInput();
+            return $notification->getMobile();
         }
-
-        $notification->load(['notification']);
-        $template->setUser($notification->user);
-        $notification->refresh();
-
         return $notification->user->mobile;
     }
 }

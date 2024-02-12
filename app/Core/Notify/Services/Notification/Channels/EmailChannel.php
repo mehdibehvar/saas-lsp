@@ -24,12 +24,14 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\EmailChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
+use Exception;
 use Illuminate\Support\Facades\Mail;
+use InvalidArgumentException;
 
 class EmailChannel implements NotificationChannelInterface, EmailChannelInterface
 {
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function send(
         AnonymousNotification|NotificationUser $notification,
@@ -38,11 +40,11 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
         if ($notification instanceof NotificationUser) {
             return $this->sendEmail($notification->user->email, $template);
         }
-        $email = $notification->getInput();
-        if (!CustomValidator::isEmailValid($email)) {
-            throw new \InvalidArgumentException('The email entered is not valid');
-        }
 
+        $email = $notification->getEmail();
+        if (!CustomValidator::isEmailValid($email)) {
+            throw new InvalidArgumentException('The email entered is not valid');
+        }
         return $this->sendEmail($email, $template);
     }
 

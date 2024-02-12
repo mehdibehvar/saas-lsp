@@ -4,7 +4,6 @@ namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Enums\Channel as EnumChannel;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationUserStatus;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;

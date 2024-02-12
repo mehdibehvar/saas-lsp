@@ -24,7 +24,7 @@ use App\Core\Notify\Jobs\SendNotificationJob;
 class NotificationResender
 {
     public function __construct(
-        private readonly StatusManager $statusManager
+        private readonly StatusUpdater $statusUpdater
     ) {
     }
 
@@ -34,7 +34,7 @@ class NotificationResender
             return NotificationUserResource::make($notificationUser);
         }
 
-        $this->statusManager->setRetryToSendStatus($notificationUser->id);
+        $this->statusUpdater->toTryingToSend($notificationUser->id);
         SendNotificationJob::dispatch($notificationUser, $notificationUser->template);
         $notificationUser->fresh(['notification']);
 

@@ -17,17 +17,33 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Services\Notification\Enums\TimingType;
+use App\Core\Notify\Enums\TimingType;
 use Carbon\Carbon;
 
 class NotificationTiming
 {
-    private ?Carbon $sendAt = null;
+    private ?Carbon $sendAt;
 
     public function __construct(
         private readonly TimingType $type,
         private readonly NotificationBundle $bundle
     ) {
+        $this->sendAt = now();
+    }
+
+    public static function resolved(
+        string $timingType,
+        int $size,
+        int $delay,
+        ?Carbon $sendAt = null
+    ): self {
+        $timingType = TimingType::from($timingType);
+        $timing     = new self($timingType, new NotificationBundle($size, $delay));
+        if ($timingType->isSpecialDate()) {
+            $timing->setSendAt($sendAt);
+        }
+
+        return $timing;
     }
 
     public function setSendAt(Carbon $sendAt): self
@@ -44,7 +60,7 @@ class NotificationTiming
 
     public function getSendAt(): Carbon
     {
-        return $this->sendAt ?? now();
+        return $this->sendAt;
     }
 
     public function getBundle(): NotificationBundle

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Criteria;
 
-use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Enums\NotificationUserStatus;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -30,6 +30,6 @@ class ReadStatusCriteria implements CriteriaInterface
      */
     public function apply($model, RepositoryInterface $repository): mixed
     {
-        return $model->where('status', '=', NotificationStatus::READ);
+        return $model->where('status', '=', NotificationUserStatus::READ);
     }
 }

@@ -17,14 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
+use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\NotificationVisibility;
+use App\Core\Notify\Enums\Type;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 
 /**
  * @property-read array<int> $userIds
- * @property array<BaseNotificationTemplate> $templates
+ * @property array<string, BaseNotificationTemplate> $templates
  */
 class NotificationData
 {
@@ -38,15 +40,17 @@ class NotificationData
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array $userIds
+        private readonly array $userIds,
+        private readonly Type $type = Type::Custom
     ) {
         $this->lastTryTimeInHour = config('notification.last_try_time_in_hour');
-        $this->lastTryTimeInHour = config('notification.max_try_count');
+        $this->maxTryCount = config('notification.max_try_count');
     }
 
-    public function setTemplates(array $templates): self
+    public function addTemplate(Channel $channel, BaseNotificationTemplate $template): self
     {
-        $this->templates = $templates;
+        $this->templates[$channel->value] = $template;
+
         return $this;
     }
 
@@ -84,9 +88,9 @@ class NotificationData
         return $this->userIds;
     }
 
-    public function getTemplates(): array
+    public function getChannelTemplate(Channel $channel): BaseNotificationTemplate
     {
-        return $this->templates;
+        return $templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
     public function getVisibility(): NotificationVisibility
@@ -104,18 +108,23 @@ class NotificationData
         return Carbon::now()->addHours($this->lastTryTimeInHour);
     }
 
-    public function getMaxTryCount(): Carbon
+    public function getMaxTryCount(): int
     {
         return $this->maxTryCount;
     }
 
+    public function getType(): Type
+    {
+        return $this->type;
+    }
+
     public function isPrivate(): bool
     {
-        return \count($this->users) >= 1;
+        return \count($this->userIds) >= 1;
     }
 
     public function isForAllUsers(): bool
     {
-        return 0 === \count($this->users);
+        return 0 === \count($this->userIds);
     }
 }

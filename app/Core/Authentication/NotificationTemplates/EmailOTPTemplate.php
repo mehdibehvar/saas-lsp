@@ -27,6 +27,8 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     protected null|string $templateIdentifier = null;
 
+    protected string $mailSubject = 'کد یکبار مصرف';
+
     public function __construct(
         protected string $token,
         protected EmailTheme $theme = EmailTheme::Simple

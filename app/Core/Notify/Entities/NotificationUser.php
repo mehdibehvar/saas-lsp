@@ -31,6 +31,7 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property int $notification_id
+ * @property int $notification_item_id
  * @property int $channel_id
  * @property int $user_id
  * @property int $try_count
@@ -50,7 +51,7 @@ use Illuminate\Support\Carbon;
  *
  * Relations
  * @property-read Notification $notification
- * @property-read NotificationItem $channel
+ * @property-read NotificationItem $item
  * @property-read User $user
  */
 class NotificationUser extends BaseModel
@@ -107,8 +108,8 @@ class NotificationUser extends BaseModel
         return $this->belongsTo(User::class);
     }
 
-    public function channel(): BelongsTo
+    public function item(): BelongsTo
     {
-        return $this->belongsTo(NotificationItem::class, 'channel_id');
+        return $this->belongsTo(NotificationItem::class, 'notification_item_id');
     }
 }

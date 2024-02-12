@@ -9,7 +9,7 @@
 @section('content')
     <div class="dash-content">
         <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content w-100"
-              data-jsc="ajax-form" action="{{ route('core.notification-instant.send') }}">
+              data-jsc="ajax-form" action="{{ route('core.mass-notifications.store') }}">
             @csrf
 
             <section data-jsc="tabs">

@@ -40,7 +40,7 @@ return new class() extends Migration {
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('notification_id', 'channel_notification_id')
+            $table->foreign('notification_id')
                 ->on('notify_notifications')
                 ->references('id')
                 ->cascadeOnDelete()

@@ -19,15 +19,15 @@ namespace App\Core\Notify\Utilities;
 
 use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Jobs\SendNotificationJob;
-use App\Core\Notify\Services\Notification\StatusManager;
+use App\Core\Notify\Services\Notification\StatusUpdater;
 
 class QueueNotification
 {
     public static function createAQueue(
-        StatusManager $statusManager,
+        StatusUpdater    $statusUpdater,
         NotificationUser $notificationUser
     ): void {
         SendNotificationJob::dispatch($notificationUser);
-        $statusManager->setQueuedStatus($notificationUser->id);
+        $statusUpdater->toQueued($notificationUser->id);
     }
 }

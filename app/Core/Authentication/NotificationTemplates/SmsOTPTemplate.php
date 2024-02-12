@@ -27,8 +27,6 @@ class SmsOTPTemplate extends BaseNotificationTemplate implements SMSTemplateInte
 
     protected null|string $templateIdentifier = null;
 
-    protected array $messages = [];
-
     public function __construct(
         private readonly string  $token,
         private readonly ?string $appSignature

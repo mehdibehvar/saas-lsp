@@ -31,16 +31,6 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
     ) {
     }
 
-    public function getAttachments(): array
-    {
-        $toAttachments = collect();
-        foreach ($this->attachments as $attachment) {
-            $toAttachments->add(Attachment::fromPath($attachment));
-        }
-
-        return $toAttachments->toArray();
-    }
-
     public function setAttachments(array $attachmentPaths): self
     {
         $this->attachments = $attachmentPaths;
@@ -53,6 +43,16 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
         $this->mailSubject = $subject;
 
         return $this;
+    }
+
+    public function getAttachments(): array
+    {
+        $toAttachments = collect();
+        foreach ($this->attachments as $attachment) {
+            $toAttachments->add(Attachment::fromPath($attachment));
+        }
+
+        return $toAttachments->toArray();
     }
 
     public function getMailSubject(): string

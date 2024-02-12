@@ -22,54 +22,72 @@ use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Jobs\PrepareNotificationJob;
-use App\Core\Notify\Repositories\ChannelRepository;
+use App\Core\Notify\Repositories\NotificationItemRepository;
 use App\Core\Notify\Repositories\NotificationRepository;
 use App\Core\Notify\Repositories\NotificationTemplateRepository;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use Illuminate\Support\Facades\DB;
 
 class NotificationCreator
 {
     public function __construct(
         private readonly NotificationRepository         $notifyRepo,
-        private readonly ChannelRepository              $channelRepo,
+        private readonly NotificationItemRepository     $itemRepo,
         private readonly NotificationTemplateRepository $notifyTemplateRepo
     ) {
     }
 
-    public function create(NotificationData $notificationData): Notification
+    public function handle(NotificationData $notificationData, ?Notification $notification = null): Notification
     {
-        return DB::transaction(function () use ($notificationData) {
+        return DB::transaction(function () use ($notification, $notificationData) {
             $content = $notificationData->getContent();
-            $templates = $notificationData->getTemplates();
-            /** @var Notification $notification */
-            $notification = $this->notifyRepo->create([
-                'title'         => $content->getTitle(),
-                'subject'       => $content->getSubject(),
-                'visibility'    => $notificationData->getVisibility(),
-                'last_try_time' => $notificationData->getLastTryTime(),
-                'max_try_count' => $notificationData->getMaxTryCount(),
-            ]);
-
-            $messages = $content->getMessages();
+            $notification = $this->notificationStore($notificationData, $notification);
             foreach ($content->getChannels() as $channel) {
                 $channel        = Channel::from($channel);
-                $template       = $templates[$channel->value] ?? $channel->getDefaultTemplate($content->getMailTheme());
+                $template       = $notificationData->getChannelTemplate($channel);
                 $templateModel  = $this->notifyTemplateRepo->createTemplate($template);
-                $notificationItem = $this->channelRepo->create([
-                    'notification_id' => $notification->id,
-                    'notification_template_id' => $templateModel->id,
-                    'channel' => $channel->value,
-                    'message' => $messages[$channel->value],
-                    'status' => NotificationStatus::INIT,
-                    'payload' => [
+                if ($channel->isEmail()) {
+                    $payload = [
                         'mail_theme' => $content->getMailTheme(),
                         'mail_title' => $content->getSubject(),
+                    ];
+                }
+                $notificationItem = $this->itemRepo->updateOrCreate(
+                    [
+                        'notification_id' => $notification->id,
+                        'channel' => $channel->value,
+                    ],
+                    [
+                        'notification_template_id' => $templateModel->id,
+                        'message' => $content->getChannelMessage($channel),
+                        'status' => NotificationStatus::INIT,
+                        'payload' => $payload ?? [],
                     ]
-                ]);
+                );
                 PrepareNotificationJob::dispatch($notification, $notificationItem, $notificationData);
             }
 
             return $notification->fresh();
         });
+    }
+
+    protected function notificationStore(
+        NotificationData $notificationData,
+        ?Notification $notification = null
+    ): Notification {
+        $content = $notificationData->getContent();
+        $data = [
+            'type' => $notificationData->getType(),
+            'title' => $content->getTitle(),
+            'subject' => $content->getSubject(),
+            'visibility' => $notificationData->getVisibility(),
+            'last_try_time' => $notificationData->getLastTryTime(),
+            'max_try_count' => $notificationData->getMaxTryCount(),
+        ];
+
+        if (null !== $notification && $notification->exists) {
+            return $this->notifyRepo->update($data, $notification->id);
+        }
+        return $this->notifyRepo->create($data);
     }
 }

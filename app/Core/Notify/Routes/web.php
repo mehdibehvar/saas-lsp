@@ -15,12 +15,13 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\NotificationMessage;
 use App\Core\Notify\Http\Controllers\MassNotificationController;
 use App\Core\Notify\Http\Controllers\NotificationMessageController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('core/notification-templates')
+Route::prefix('core/notifications')
     ->name('core.notificationMessage.')
     ->group(static function (): void {
         Route::get('list', [NotificationMessageController::class, 'list'])
@@ -60,15 +61,22 @@ Route::prefix('core/notification-templates')
     })
 ;
 
-Route::prefix('core/notification-instant')
-    ->name('core.notification-instant.')
+Route::prefix('core/mass-notifications')
+    ->name('core.mass-notifications.')
     ->group(static function (): void {
         Route::get('add', [MassNotificationController::class, 'add'])
+            ->can('create', MassNotification::class)
             ->name('add')
         ;
 
-        Route::post('send', [MassNotificationController::class, 'send'])
-            ->name('send')
+        Route::post('add', [MassNotificationController::class, 'createOrUpdate'])
+            ->can('create', MassNotification::class)
+            ->name('store')
+        ;
+
+        Route::post('{massNotification}/edit', [MassNotificationController::class, 'createOrUpdate'])
+            ->can('update', 'massNotification')
+            ->name('update')
         ;
 
         Route::post('test/send', [MassNotificationController::class, 'testSend'])
