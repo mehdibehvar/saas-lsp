@@ -51,27 +51,31 @@ class CreateShortLinkForHookFile implements ShouldQueue
             return;
         }
 
-        $data = $this->prepareData($downloadBaseUrl, $hook);
-
-        if ($this->updateExistingShortLink($downloadBaseUrl, $data, $hook)) {
+        if ($this->updateExistingShortLink($downloadBaseUrl, $hook)) {
             return;
         }
 
-        $this->createNewShortLink($data, $hook);
+        $this->createNewShortLink($downloadBaseUrl, $hook);
     }
 
-    private function prepareData(string $downloadUrl, Hook $hook): LinkData
+    private function prepareData(string $downloadUrl, Hook $hook, ?ShortLink $shortLink = null): LinkData
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData($downloadUrl))
+        $data = (new LinkData($downloadUrl))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
             ->setDomainId($defaultDomain?->id)
         ;
+
+        if($shortLink){
+            $data->setSlug($shortLink->slug);
+        }
+
+        return $data;
     }
 
-    private function updateExistingShortLink(string $downloadBaseUrl, LinkData $data, Hook $hook): bool
+    private function updateExistingShortLink(string $downloadBaseUrl, Hook $hook): bool
     {
         $shortLink = ShortLink::query()
             ->where('entity_type', $hook->getMorphClass())
@@ -81,6 +85,8 @@ class CreateShortLinkForHookFile implements ShouldQueue
         ;
 
         if ($shortLink) {
+            $data = $this->prepareData($downloadBaseUrl, $hook, $shortLink);
+
             $this->shortener->update($shortLink, $data);
             $hook->update([
                 'download_short_url' => $shortLink->short_url,
@@ -92,8 +98,10 @@ class CreateShortLinkForHookFile implements ShouldQueue
         return false;
     }
 
-    private function createNewShortLink(LinkData $data, Hook $hook): bool
+    private function createNewShortLink(string $downloadBaseUrl, Hook $hook): bool
     {
+        $data = $this->prepareData($downloadBaseUrl, $hook);
+
         $shortLink = $this->shortener->create($data);
 
         return $hook->update([

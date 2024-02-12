@@ -40,6 +40,7 @@ use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
 use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
@@ -106,6 +107,7 @@ class CoreServiceProvider extends ServiceProvider
             V3MakeCommand::class,
             V3GeneratorCommand::class,
             UpdateShortLink::class,
+            UpdateHookDownloadFileShortLink::class,
         ]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
