@@ -60,14 +60,16 @@ class ForceUpdateShortLink implements ShouldQueue
 
         $data = $this->prepareData($url, $entity);
         $this->emptyColumn($entity);
-        $this->updateShortLink($shortLink, $data);
+        $shortLink = $this->updateShortLink($data, $shortLink);
         $this->addEntityToShortLink($entity, $shortLink);
     }
 
-    private function updateShortLink(ShortLink $shortLink, LinkData $data): ?ShortLink
+    private function updateShortLink(LinkData $data, ?ShortLink $shortLink = null): ?ShortLink
     {
         try {
-            return $this->shortener->update($shortLink, $data);
+            return null === $shortLink
+                ? $this->shortener->create($data)
+                : $this->shortener->update($shortLink, $data);
         } catch (ShortenerExceptions $e) {
             Log::error($e->getMessage(), array_merge(
                 $data->toArray(),
