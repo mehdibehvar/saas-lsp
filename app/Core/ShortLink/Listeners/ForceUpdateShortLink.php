@@ -63,6 +63,9 @@ class ForceUpdateShortLink implements ShouldQueue
         $data = $this->prepareData($url, $entity);
         $this->emptyColumn($entity);
         $shortLink = $this->updateShortLink($data, $shortLink);
+        if(!$shortLink){
+            return;
+        }
         $this->addEntityToShortLink($entity, $shortLink);
     }
 
@@ -79,7 +82,7 @@ class ForceUpdateShortLink implements ShouldQueue
             ));
         }
 
-        return $shortLink;
+        return null;
     }
 
     private function prepareData(string $url, Model $entity): LinkData
