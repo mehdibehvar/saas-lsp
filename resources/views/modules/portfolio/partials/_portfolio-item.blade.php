@@ -1,8 +1,21 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
+            <img src="{{ storage_url($portfolio->thumbnail_uri) }}" alt="{{ $portfolio->name }}" data-tooltip="آیدی: {{ to_persian($portfolio->id) }}" class="avatar lg border-radius-0">
+
             <div class="list-col lg">
                 <span class="title">{{ $portfolio->name }}</span>
+                <span class="subtitle">{{ $portfolio->brand->name_fa }}، {{ $portfolio->mainCategory?->name_fa }}</span>
+            </div>
+
+            <div class="list-col lg">
+                <span class="subtitle">شروع: {{ $portfolio->start_date_fa }}</span>
+                <span class="subtitle">پایان: {{ $portfolio->end_date_fa }}</span>
+            </div>
+
+            <div class="list-col lg">
+                <span class="subtitle">{{ $portfolio->status->toPersian() }}</span>
+                <span class="subtitle">{{ $portfolio->progress_percent }}</span>
             </div>
         </div>
         <a href="{{ route('portfolio.edit', $portfolio->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

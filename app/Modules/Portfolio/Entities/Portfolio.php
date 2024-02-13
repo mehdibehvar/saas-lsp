@@ -44,6 +44,20 @@ class Portfolio extends BaseModel
         'progress_percent' => 'int',
     ];
 
+    public function startDateFa(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => to_persian(verta($this->attributes['start_date'])->format('%d %B Y')),
+        );
+    }
+
+    public function endDateFa(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => to_persian(verta($this->attributes['end_date'])->format('%d %B Y')),
+        );
+    }
+
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);

@@ -26,6 +26,7 @@ class PortfolioController extends Controller
     public function list(Request $request)
     {
         $portfolios = (new PortfolioFilter())
+            ->with(['brand', 'mainCategory'])
             ->search($request->get('s'))
             ->paginate(config('pagination.default_per_page'));
 
