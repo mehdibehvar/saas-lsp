@@ -40,6 +40,15 @@ class AttributeFilter extends EntityFilter
         return $this;
     }
 
+    public function byTemplate(?string $template): static
+    {
+        if (!empty($template)) {
+            $this->query->where('template', $template);
+        }
+        return $this;
+    }
+
+
     public function isVerified(): static
     {
         $this->query->where('is_verified', true);

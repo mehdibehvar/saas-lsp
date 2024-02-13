@@ -41,14 +41,8 @@
     </div>
 @endsection
 @section('footer')
-    <script type="module">
-        $("#category_filter").on('select2:select', function (e) {
-            let id = e.params.data.id;
-            let href = new URL(window.location.href);
-            href.searchParams.set('category', id);
-            window.location.href = href.toString();
-        });
-    </script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/shop-product-list.js')}}" type="module"></script>
+    @include('Script::ziggy')
 @endsection
 
 @section('modals')
