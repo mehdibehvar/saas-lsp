@@ -4,7 +4,6 @@ namespace App\Modules\Portfolio\DTOs;
 
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class PortfolioServiceDTO
 {
@@ -151,7 +150,7 @@ class PortfolioServiceDTO
         return $this;
     }
 
-    public function getThumbnail(): string
+    public function getThumbnail(): ?string
     {
         return $this->thumbnail;
     }
@@ -163,7 +162,7 @@ class PortfolioServiceDTO
         return $this;
     }
 
-    public function getVideo(): string
+    public function getVideo(): ?string
     {
         return $this->video;
     }

@@ -3,8 +3,10 @@
 namespace App\Modules\Portfolio\Http\Resources\Web;
 
 use App\Http\Resources\BaseResourceTransformer;
+use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 {
@@ -16,12 +18,28 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
     public function transform(): array
     {
         return [
-            'portfolio' => $this->resource,
-            'categories' => $this->getCategories(),
-            'tags' => $this->getTags(),
+            'portfolio' => $this->portfolio(),
+            'categories' => [
+                'all' => $this->getCategories(),
+                'portfolio-categories-ids' => $this->resource->categories->pluck('id')->toArray(),
+            ],
+            'tags' => [
+                'all' => $this->getTags(),
+                'portfolio-tags-ids' =>  $this->resource->tags->pluck('id')->toArray(),
+            ],
             'brands' => $this->getBrands(),
             'statuses' => PortfolioStatus::cases(),
         ];
+    }
+
+    public function portfolio(): Portfolio
+    {
+        $portfolio = $this->resource;
+
+        $portfolio->start_date = Carbon::parse($portfolio->start_date)->format('Y-m-d');
+        $portfolio->end_date = Carbon::parse($portfolio->end_date)->format('Y-m-d');
+
+        return $portfolio;
     }
 
     public function getCategories(): Collection

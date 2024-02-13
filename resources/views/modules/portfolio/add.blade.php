@@ -2,7 +2,7 @@
 @section('title', 'افزودن پروژه')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.brand.list')=>'برند ها','افزودن پروژه'])
+        @slot('items', [route('core.brand.list')=>'پروژه ها','افزودن پروژه'])
     @endcomponent
 @endsection
 @section('content')
@@ -38,7 +38,7 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>لینک</label>
-                                <input type="text" name="url" placeholder="لینک پروژه را وارد نمایید ...">
+                                <input type="text" class="ltr"  name="url" placeholder="لینک پروژه را وارد نمایید ...">
                             </div>
                         </div>
 
@@ -67,7 +67,7 @@
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
                                     <option value="">انتخاب کنید</option>
-                                    @foreach($transformer['categories'] as $category)
+                                    @foreach($transformer['categories']['all'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -77,7 +77,7 @@
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
-                                    @foreach($transformer['categories'] as $category)
+                                    @foreach($transformer['categories']['all'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -87,7 +87,7 @@
                             <div class="input-group">
                                 <label>برچسب ها</label>
                                 <select name="tags[]" class="select2" multiple>
-                                    @foreach($transformer['categories'] as $tag)
+                                    @foreach($transformer['tags']['all'] as $tag)
                                         <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
                                     @endforeach
                                 </select>

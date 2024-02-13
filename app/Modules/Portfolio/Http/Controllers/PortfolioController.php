@@ -34,6 +34,8 @@ class PortfolioController extends Controller
 
     public function addOrEdit(Request $request, Portfolio $portfolio)
     {
+        $portfolio->load(['categories', 'tags']);
+
         $terms = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
         $categories = $terms->where('type', TermType::Category->value);
         $tags       = $terms->where('type', TermType::Tag->value);
