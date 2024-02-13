@@ -79,7 +79,7 @@ class ForceUpdateShortLink implements ShouldQueue
             ));
         }
 
-        return null;
+        return $shortLink;
     }
 
     private function prepareData(string $url, Model $entity): LinkData
