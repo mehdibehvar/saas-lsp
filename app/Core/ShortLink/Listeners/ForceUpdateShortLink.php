@@ -61,11 +61,11 @@ class ForceUpdateShortLink implements ShouldQueue
         $url       = EventsUtility::getUrl($entity);
 
         $data = $this->prepareData($url, $entity);
-        $this->emptyColumn($entity);
         $shortLink = $this->updateShortLink($data, $shortLink);
         if(!$shortLink){
             return;
         }
+        $this->emptyColumn($entity);
         $this->addEntityToShortLink($entity, $shortLink);
     }
 
