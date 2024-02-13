@@ -52,12 +52,10 @@ class BrandService
         $this->brandRepository->update($brandData, $brand->id);
         $logo = $this->saveLogo($brand);
         if ($logo) {
-            $this->brandRepository->update([
+            $brand = $this->brandRepository->update([
                 'logo' => $logo->url,
             ], $brand->id);
         }
-
-        $brand->refresh();
 
         return $brand;
     }
@@ -76,12 +74,10 @@ class BrandService
         $brand = $this->brandRepository->create($data);
         $logo  = $this->saveLogo($brand);
         if ($logo) {
-            $this->brandRepository->update([
+            $brand = $this->brandRepository->update([
                 'logo' => $logo->url,
             ], $brand->id);
         }
-
-        $brand->refresh();
 
         return $brand;
     }
