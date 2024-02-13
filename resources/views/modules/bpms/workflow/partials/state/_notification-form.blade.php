@@ -1,6 +1,6 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4"
       data-jsc="ajax-form" id="notificationConditionForm"
-      action="{{ isset($notification) ? route('core.eventNotification.update', $notification->id) : route('core.eventNotification.store') }}">
+      action="{{ isset($eventNotification) ? route('core.eventNotification.update', $eventNotification->id) : route('core.eventNotification.store') }}">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
@@ -9,7 +9,7 @@
     <input type="hidden" name="entity_type" value="{{ $state->getMorphClass() }}">
     <input type="hidden" name="entity_id" value="{{ $state->id }}">
 
-    @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $notification ?? null])
+    @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $eventNotification ?? null])
 
     <div class="col-lg-6 col-12">
         <div class="input-group">
@@ -17,7 +17,7 @@
             <select name="user_id_column" id="user_id_column">
                 <option value="">انتخاب کنید</option>
                 @foreach($columns as $column => $comment)
-                    <option {{ isset($notification) && $notification->user_id_column == $column ? 'selected' : '' }}
+                    <option {{ isset($eventNotification) && $eventNotification->user_id_column == $column ? 'selected' : '' }}
                             value="{{ $column }}">{{ ! empty($comment) ? $comment : $column }}</option>
                 @endforeach
             </select>
@@ -27,18 +27,16 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>عنوان</label>
-            <input type="text" name="title" value="{{ $notification->title ?? '' }}">
+            <input type="text" name="title" value="{{ $eventNotification->title ?? '' }}">
         </div>
     </div>
-
-    @include(
-        'Component::_notification-content-form',
-         ['notificationMessage' => $notification ?? null]
-    )
+    <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+                                 :notification="$eventNotification->notification ?? null">
+    </x-notification-content-form>
 
     <div class="col-lg-10 col-sm-8 col-12">
         <label>
-            <input {{ !isset($notification) || $notification->is_active ? 'checked' : '' }}
+            <input {{ !isset($eventNotification) || $eventNotification->is_active ? 'checked' : '' }}
                    class="switch" type="checkbox" name="is_active">
             <span>وضعیت فعال</span>
         </label>

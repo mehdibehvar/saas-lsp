@@ -69,16 +69,9 @@ class WorkflowController
                     ->orderByDesc('id')
                 ;
             },
-            'states.notificationMessages',
+            'states.eventNotifications',
             'states.autoActions',
         ]);
-        $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(NotificationChannel::activeChannels())
-            ->toArray();
-        $mailThemes = (new EnumTransformer($request))
-            ->transformMany(EmailTheme::cases())
-            ->toArray()
-        ;
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();
         $event                = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
@@ -109,8 +102,6 @@ class WorkflowController
                 'positions',
                 'dispatchers',
                 'variableTypes',
-                'notificationChannels',
-                'mailThemes'
             )
         );
     }

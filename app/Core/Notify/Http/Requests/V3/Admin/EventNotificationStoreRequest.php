@@ -4,7 +4,7 @@ namespace App\Core\Notify\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class NotificationMessageUpdateRequest extends BaseRequest
+class EventNotificationStoreRequest extends BaseRequest
 {
     public function rules()
     {

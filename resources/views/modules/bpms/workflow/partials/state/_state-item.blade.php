@@ -1,6 +1,6 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content {{ $state->notificationMessages->count() > 0 || $state->autoActions->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+        <div class="content {{ $state->eventNotifications->count() > 0 || $state->autoActions->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col lg">
                     <span class="title fw-700">{{ $state->name_fa }}</span>
@@ -17,7 +17,7 @@
                        data-after-success="refresh" {{ $state->is_active ? 'checked' : '' }}>
                 <span>فعال</span>
             </label>
-            @if($state->notificationMessages->count() > 0 || $state->autoActions->count() > 0)
+            @if($state->eventNotifications->count() > 0 || $state->autoActions->count() > 0)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
             @endif
             <span data-jsc="footer.action-form" class="row-icon btn-circle sm si-clock-plus"
@@ -52,8 +52,8 @@
 
     </div>
 
-    @if($state->notificationMessages->count() > 0)
-        @foreach($state->notificationMessages as $notification)
+    @if($state->eventNotifications->count() > 0)
+        @foreach($state->eventNotifications as $eventNotification)
             @relativeInclude('_notification-item')
         @endforeach
     @endif

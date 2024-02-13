@@ -7,7 +7,7 @@ use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Platform\Event\Http\Transformers\V3\Admin\EventTransformer;
 
-class NotificationMessageTransformer extends BaseTransformer
+class EventNotificationTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'entity',
@@ -45,7 +45,7 @@ class NotificationMessageTransformer extends BaseTransformer
     {
         $entity = $notificationMessage->entity;
 
-        return $this->item($entity, new NotificationMessageTransformer($this->request), 'entity');
+        return $this->item($entity, new EventNotificationTransformer($this->request), 'entity');
     }
 
     public function includeEvent(EventNotification $notificationMessage): Item

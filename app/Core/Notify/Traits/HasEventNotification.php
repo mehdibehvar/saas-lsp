@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
-* @property Collection|EventNotification[] $notificationMessages
+* @property Collection|EventNotification[] $eventNotifications
 */
-trait HasNotificationMessage
+trait HasEventNotification
 {
-    public function notificationMessages(): MorphMany
+    public function eventNotifications(): MorphMany
     {
         return $this->morphMany(EventNotification::class, 'entity');
     }
