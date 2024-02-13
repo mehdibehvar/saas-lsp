@@ -78,9 +78,9 @@ class MassNotificationController extends Controller
         }
         $timing = NotificationTiming::resolved(
             $validator->get('timing_type'),
+            $sendAt ?? now(),
             $validator->get('bundle_size'),
             $validator->get('bundle_delay'),
-            $sendAt ?? now()
         );
         $massNotificationData = (new MassNotificationData(
             new SendToDto($validator->get('send_to_batches', []), $validator->get('send_to_user_ids', [])),

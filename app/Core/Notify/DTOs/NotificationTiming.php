@@ -32,14 +32,16 @@ class NotificationTiming
     }
 
     public static function resolved(
-        string $timingType,
-        int $size,
-        int $delay,
-        ?Carbon $sendAt = null
+        string|TimingType $timingType,
+        ?Carbon $sendAt = null,
+        int $size = 100,
+        int $delay = 0,
     ): self {
-        $timingType = TimingType::from($timingType);
-        $timing     = new self($timingType, new NotificationBundle($size, $delay));
-        if ($timingType->isSpecialDate()) {
+        if (is_string($timingType)) {
+            $timingType = TimingType::from($timingType);
+        }
+        $timing = new self($timingType, new NotificationBundle($size, $delay));
+        if ($timingType->isSpecialDate() && null !== $sendAt) {
             $timing->setSendAt($sendAt);
         }
 
