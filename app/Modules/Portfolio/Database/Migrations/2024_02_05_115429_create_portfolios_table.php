@@ -18,12 +18,12 @@ return new class extends Migration
 
             $table->unsignedTinyInteger('status');
             $table->string('name');
-            $table->dateTime('start_date');
-            $table->dateTime('end_date');
+            $table->dateTime('start_date')->nullable();
+            $table->dateTime('end_date')->nullable();
             $table->string('url');
             $table->text('description');
-            $table->string('thumbnail_uri');
-            $table->string('video_uri');
+            $table->string('thumbnail_uri')->nullable();
+            $table->string('video_uri')->nullable();
             $table->unsignedTinyInteger('progress_percent');
 
             $table->softDeletes();

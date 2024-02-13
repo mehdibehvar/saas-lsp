@@ -89,7 +89,7 @@ class BrandService
         }
 
         $fileData                = json_decode($this->brandServiceDTO->getLogo(), true);
-        $fileData['entity_type'] = (new Brand())->getMorphClass();
+        $fileData['entity_type'] = $brand->getMorphClass();
         $fileData['entity_id']   = $brand->getKey();
 
         return Attachment::createOrUpdate($fileData, $brand->name_en);

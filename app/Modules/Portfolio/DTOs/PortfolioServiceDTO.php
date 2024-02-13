@@ -3,39 +3,39 @@
 namespace App\Modules\Portfolio\DTOs;
 
 use App\Modules\Portfolio\Enums\PortfolioStatus;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class PortfolioServiceDTO
 {
     private string $name;
     private string $url;
-    private Carbon $startDate;
-    private Carbon $endDate;
+    private string $startDate;
+    private string $endDate;
     private string $description;
     private int $mainCategory;
     private array $categories;
     private array $tags;
     private PortfolioStatus $status;
     private int $brandId;
-    private string $thumbnail;
-    private string $video;
     private int $progressPercent;
-    private ?int $portfolioId;
+    private ?string $thumbnail = null;
+    private ?string $video = null;
+    private ?int $portfolioId = null;
 
     public static function fromRequest(Request $request): self
     {
         $self = new self();
         $self->name = $request->get('name');
         $self->url = $request->get('url');
-        $self->startDate = Carbon::parse($request->get('start_date'));
-        $self->endDate = Carbon::parse($request->get('end_date'));
+        $self->startDate =$request->get('start_date');
+        $self->endDate = $request->get('end_date');
         $self->description = $request->get('description');
         $self->mainCategory = $request->get('main_category');
-        $self->categories = $request->get('categories', []);
-        $self->tags = $request->get('tags', []);
+        $self->categories = $request->get('categories');
+        $self->tags = $request->get('tags');
         $self->status = PortfolioStatus::tryFrom($request->get('status'));
-        $self->brand_id = $request->get('brand_id');
+        $self->brandId = $request->get('brand_id');
         $self->thumbnail = $request->get('thumbnail');
         $self->video = $request->get('video');
         $self->progressPercent = (int)$request->get('progress_percent');
@@ -67,24 +67,24 @@ class PortfolioServiceDTO
         return $this;
     }
 
-    public function getStartDate(): Carbon
+    public function getStartDate(): string
     {
         return $this->startDate;
     }
 
-    public function setStartDate(Carbon $startDate): self
+    public function setStartDate(string $startDate): self
     {
         $this->startDate = $startDate;
 
         return $this;
     }
 
-    public function getEndDate(): Carbon
+    public function getEndDate(): string
     {
         return $this->endDate;
     }
 
-    public function setEndDate(Carbon $endDate): self
+    public function setEndDate(string $endDate): self
     {
         $this->endDate = $endDate;
 
@@ -186,7 +186,6 @@ class PortfolioServiceDTO
 
         return $this;
     }
-
 
     public function getPortfolioId(): ?int
     {

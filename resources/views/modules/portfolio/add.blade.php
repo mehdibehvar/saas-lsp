@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
-          action="{{ route('core.brand.brand.store') }}" data-after-success="refresh">
+          action="{{ route('portfolio.portfolio.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
@@ -131,10 +131,10 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-file">
+                                <label class="btn sm w-100 position-relative" for="file-thumbnail">
                                     <i class="si-folder-upload"></i>
                                     انتخاب فایل عکس اصلی پروژه
-                                    <input type="file" name="thumbnail" id="file-file" class="d-none">
+                                    <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
                                 </label>
                             </div>
                         </div>
@@ -150,10 +150,10 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-file">
+                                <label class="btn sm w-100 position-relative" for="file-video">
                                     <i class="si-folder-upload"></i>
                                     انتخاب فایل ویدیوی اصلی پروژه
-                                    <input type="file" name="video" id="file-file" class="d-none">
+                                    <input type="file" name="video" id="file-video" class="d-none">
                                 </label>
                             </div>
                         </div>

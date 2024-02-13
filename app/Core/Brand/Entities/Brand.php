@@ -19,10 +19,25 @@ namespace App\Core\Brand\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property string $slug
+ * @property string $name_fa
+ * @property string $name_en
+ * @property string $logo
+ * @property string $description
+ * @property bool $is_main
+ * @property int $order
+ *
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * */
 class Brand extends BaseModel
 {
     use HasAttachment;

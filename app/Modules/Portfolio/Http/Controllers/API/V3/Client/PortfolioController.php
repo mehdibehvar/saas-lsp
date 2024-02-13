@@ -3,6 +3,7 @@
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Client;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
@@ -14,7 +15,7 @@ use Illuminate\Http\JsonResponse;
 
 class PortfolioController extends BaseClientAPIController
 {
-    public function __construct(private PortfolioRepository $portfolioRepository, private PortfolioTransformer $portfolioTransformer)
+    public function __construct(private PortfolioRepository $portfolioRepository, private PortfolioTransformer $portfolioTransformer, private TermRepository $termRepository)
     {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
     }
@@ -51,7 +52,7 @@ class PortfolioController extends BaseClientAPIController
         $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository);
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
             $model = $portfolioService->save();
         }catch (BusinessException $businessException){
             return $this->response->unprocessableEntity($businessException->getMessage());
@@ -66,7 +67,7 @@ class PortfolioController extends BaseClientAPIController
         $portfolioServiceDTO->setPortfolioId($id);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository);
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
             $model = $portfolioService->save();
         }catch (BusinessException $businessException){
             return $this->response->unprocessableEntity($businessException->getMessage());

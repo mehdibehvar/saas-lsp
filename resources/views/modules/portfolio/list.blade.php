@@ -26,7 +26,7 @@
             </div>
             <div class="content">
                 @forelse($portfolios as $portfolio)
-                    @relativeInclude('partials._portfolio-item')
+                    @relativeInclude('partials._portfolio-item', ['portfolio' => $portfolio])
                 @empty
                     <div class="padding-x">
                         آیتمی یافت نشد!
@@ -40,4 +40,8 @@
             </div>
         </section>
     </div>
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
 @endsection
