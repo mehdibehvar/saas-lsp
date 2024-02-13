@@ -43,7 +43,7 @@ class AnonymousNotification
 
     public function getChannelTemplate(Channel $channel): BaseNotificationTemplate
     {
-        return $templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
+        return $this->templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
     public function getContent(): NotificationContent

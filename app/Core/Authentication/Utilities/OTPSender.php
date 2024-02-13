@@ -21,19 +21,24 @@ use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\NotificationTemplates\EmailOTPTemplate;
 use App\Core\Authentication\NotificationTemplates\SmsOTPTemplate;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
-use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 
 class OTPSender
 {
     public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
     {
-        $template = $otp->type->isEmail()
+        $channel = $otp->type->isEmail() ? Channel::EMAIL : Channel::SMS;
+        $template = $channel->isEmail()
             ? new EmailOTPTemplate((string)$otp->code)
             : new SmsOTPTemplate($otp->code, $signature);
-        $notifyData = (new AnonymousNotificationDto($template, $input))
-            ->setType($otp->type->isEmail() ? NotificationType::EMAIL : NotificationType::SMS)
-            ->setSubject('Verification code')
+        $inputs = [$channel->value => $input];
+        $content = (new NotificationContent([$channel->value], 'Verification code'))
+            ->setSubject('کد یکبار مصرف')
+        ;
+        $notifyData = (new AnonymousNotificationDto($content, $inputs))
+            ->addTemplate($channel, $template)
         ;
 
         return AnonymousNotification::sendNow($notifyData);
