@@ -1,6 +1,6 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4"
       data-jsc="ajax-form" id="notificationConditionForm"
-      action="{{ isset($notification) ? route('core.notificationMessage.update', $notification->id) : route('core.notificationMessage.store') }}">
+      action="{{ isset($notification) ? route('core.eventNotification.update', $notification->id) : route('core.eventNotification.store') }}">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
@@ -32,7 +32,7 @@
     </div>
 
     @include(
-        'Component::_notification-global-section-form',
+        'Component::_notification-content-form',
          ['notificationMessage' => $notification ?? null]
     )
 

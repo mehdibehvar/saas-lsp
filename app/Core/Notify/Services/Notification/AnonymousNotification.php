@@ -20,7 +20,6 @@ namespace App\Core\Notify\Services\Notification;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Jobs\SendAnonymousNotificationJob;
-use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use Exception;
 use Illuminate\Support\Facades\Log;
 

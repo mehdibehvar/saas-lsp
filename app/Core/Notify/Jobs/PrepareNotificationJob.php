@@ -50,7 +50,11 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-        $this->notificationItem->notifiers()->createMany($this->getNotifiers());
+        $notifiers = $this->getNotifiers();
+        if ($notifiers->isEmpty()) {
+            return;
+        }
+        $this->notificationItem->notifiers()->createMany($notifiers);
         $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
@@ -82,6 +86,9 @@ class PrepareNotificationJob implements ShouldQueue
     {
         $userIds = $this->notificationData->getUserIds();
         $notifiers = collect();
+        if (empty($userIds)) {
+            return $notifiers;
+        }
         $timing = $this->notificationData->getTiming();
         if (null === $timing) {
             foreach ($userIds as $userId) {

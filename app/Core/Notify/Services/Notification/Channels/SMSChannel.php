@@ -20,7 +20,6 @@ namespace App\Core\Notify\Services\Notification\Channels;
 use App\Core\General\Utilities\CustomValidator;
 use App\Core\Notify\DTOs\AnonymousNotification;
 use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;

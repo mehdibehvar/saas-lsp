@@ -9,7 +9,6 @@ use App\Core\Notify\Repositories\NotificationItemRepository;
 use App\Core\Notify\Repositories\NotificationRepository;
 use App\Core\Notify\Repositories\NotificationUserRepository;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class StatusUpdater
 {

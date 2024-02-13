@@ -38,6 +38,8 @@ class NotificationData
 
     private int $maxTryCount;
 
+    private bool $isForAllUsers = false;
+
     public function __construct(
         private readonly NotificationContent $content,
         private readonly array $userIds,
@@ -70,6 +72,13 @@ class NotificationData
     public function setMaxTryCount(int $maxTryCount): self
     {
         $this->maxTryCount = $maxTryCount;
+
+        return $this;
+    }
+
+    public function forAllUsers(): self
+    {
+        $this->isForAllUsers = true;
 
         return $this;
     }
@@ -120,11 +129,11 @@ class NotificationData
 
     public function isPrivate(): bool
     {
-        return \count($this->userIds) >= 1;
+        return !$this->isForAllUsers();
     }
 
     public function isForAllUsers(): bool
     {
-        return 0 === \count($this->userIds);
+        return $this->isForAllUsers;
     }
 }

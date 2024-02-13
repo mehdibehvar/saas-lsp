@@ -5,7 +5,7 @@
                 <div class="card-checked channels">
                     <p class="text">{{ $channel['to_persian'] }}</p>
                     <input class="hide" type="checkbox" name="channels[]" value="{{ $channel['value'] }}"
-                        {{ isset($notificationMessage) && in_array($channel['value'], $notificationMessage->channels) ? 'checked' : '' }}>
+                        {{ isset($notification) && in_array($channel['value'], $notification->channels) ? 'checked' : '' }}>
                 </div>
             </div>
         @endforeach
@@ -15,43 +15,43 @@
     <div class="row notifications">
         <div class="col-12">
             <div class="row">
-                <div class="col-12 sms mb-3 {{ isset($notificationMessage) && in_array('sms', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-12 sms mb-3 {{ isset($notification) && in_array('sms', $notification->channels) ? '' : 'd-none' }}">
                     <label for="content_sms">محتوای پیامک</label>
                     <textarea name="content_sms" id="content_sms"
-                              style="height:auto">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
+                              style="height:auto">{!! $notification->content_sms ?? '' !!}</textarea>
                 </div>
-                <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notificationMessage) && in_array('email', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <div class="input-group">
                         <label>عنوان ایمیل</label>
                         <input type="text" name="payload[mail_title]"
-                               value="{{ $notificationMessage->payload['mail_title'] ?? null }}">
+                               value="{{ $notification->mail_title ?? null }}">
                     </div>
                 </div>
-                <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notificationMessage) && in_array('email', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <div class="input-group">
                         <label>قالب ایمیل</label>
                         <select class="select2" name="payload[mail_theme]">
                             @foreach($mailThemes['data'] as $theme)
-                                <option {{ isset($notificationMessage->payload['mail_theme']) && $notificationMessage->payload['mail_theme'] === $theme['value'] ? 'selected' : '' }}
+                                <option {{ isset($notification->payload['mail_theme']) && $notification->payload['mail_theme'] === $theme['value'] ? 'selected' : '' }}
                                     value="{{ $theme['value'] }}">{{ $theme['to_persian'] }}</option>
                             @endforeach
                         </select>
                     </div>
                 </div>
-                <div class="col-12 email mb-3 {{ isset($notificationMessage) && in_array('email', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-12 email mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <label for="content_mail">محتوای ایمیل</label>
                     <textarea name="content_mail" style="height:auto" class="mini-editor"
-                              id="content_mail">{!! $notificationMessage->content_mail ?? '' !!}</textarea>
+                              id="content_mail">{!! $notification->content_mail ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 telegram my-3 {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-12 telegram my-3 {{ isset($notification) && in_array('telegram', $notification->channels) ? '' : 'd-none' }}">
                     <label for="content_telegram">محتوای پیغام تلگرام</label>
                     <textarea name="content_telegram" style="height:auto"
-                              id="content_telegram">{!! $notificationMessage->content_telegram ?? '' !!}</textarea>
+                              id="content_telegram">{!! $notification->content_telegram ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 app {{ isset($notificationMessage) && in_array('inapp', $notificationMessage->channels) ? '' : 'd-none' }}">
+                <div class="col-12 app {{ isset($notification) && in_array('inapp', $notification->channels) ? '' : 'd-none' }}">
                     <label for="content_app">محتوای پیغام سیستم</label>
                     <textarea name="content_app" style="height:auto"
-                              id="content_app">{!! $notificationMessage->content_app ?? '' !!}</textarea>
+                              id="content_app">{!! $notification->content_app ?? '' !!}</textarea>
                 </div>
             </div>
         </div>

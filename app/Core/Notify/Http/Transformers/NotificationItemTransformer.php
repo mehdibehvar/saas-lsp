@@ -2,10 +2,7 @@
 
 namespace App\Core\Notify\Http\Transformers;
 
-use App\Core\General\Utilities\PercentageCalculation;
-use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
-use App\Core\Notify\Enums\NotificationUserStatus;
 use App\Http\Resources\BaseResourceTransformer;
 
 /**

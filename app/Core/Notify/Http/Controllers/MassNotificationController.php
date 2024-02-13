@@ -31,7 +31,6 @@ use App\Core\Notify\DTOs\SendToDto;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\Channel;
-use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\Type;
 use App\Core\Notify\Http\Transformers\NotificationTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
@@ -40,7 +39,6 @@ use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
 use App\Core\User\Facades\UserService;
-use App\Transformers\EnumTransformer;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -50,14 +48,6 @@ class MassNotificationController extends Controller
     public function add(Request $request)
     {
         $currentUser = UserService::user();
-        $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(Channel::activeChannels())
-            ->toArray()
-        ;
-        $mailThemes = (new EnumTransformer($request))
-            ->transformMany(EmailTheme::cases())
-            ->toArray()
-        ;
         $notifications = Notification::query()
             ->where('type', '=', Type::Mass)
             ->with(['notifiers', 'items'])
@@ -66,8 +56,8 @@ class MassNotificationController extends Controller
         $notifications = NotificationTransformer::collection($request, $notifications);
 
         return WebResponse::view(
-            'modules.core.instant-notification.form',
-            compact('notificationChannels', 'mailThemes', 'notifications', 'currentUser')
+            'modules.core.mass-notification.form',
+            compact('notifications', 'currentUser')
         );
     }
 

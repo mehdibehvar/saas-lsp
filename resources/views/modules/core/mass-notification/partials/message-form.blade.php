@@ -9,7 +9,9 @@
             <input type="text" name="title" value="" required>
         </div>
     </div>
-    @include('Component::_notification-global-section-form')
+    <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+                                 :notification="$eventNotification->notification ?? null">
+    </x-notification-content-form>
     <div class="footer">
         <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
         @foreach(array_keys(config('notification.variables')) as $varName)

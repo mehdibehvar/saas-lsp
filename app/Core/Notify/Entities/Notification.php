@@ -19,7 +19,6 @@ namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Enums\NotificationVisibility;
 use App\Core\Notify\Enums\Type;
 use App\Models\BaseModel;
@@ -43,6 +42,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property        Carbon $created_at
  * @property        Carbon $updated_at
  * @property-read   Carbon $deleted_at
+ *
+ * Accessors
+ * @property-read array $channels
  *
  * Relations
  * @property Collection<NotificationUser> $notifiers
@@ -68,6 +70,14 @@ class Notification extends BaseModel
     protected static function newFactory(): NotificationFactory
     {
         return NotificationFactory::new();
+    }
+
+    public function getChannelsAttribute(): array
+    {
+        return array_column(
+            $this->items->pluck('channel')->toArray(),
+            'value'
+        );
     }
 
     public function isLastTryTimePast(): bool

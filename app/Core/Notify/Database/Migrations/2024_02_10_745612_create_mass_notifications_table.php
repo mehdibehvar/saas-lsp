@@ -24,6 +24,7 @@ return new class() extends Migration {
     {
         Schema::create('notify_mass_notifications', static function (Blueprint $table): void {
             $table->id();
+            $table->unsignedBigInteger('creator_id');
             $table->unsignedBigInteger('notification_id');
 
             $table->json('send_to');
@@ -38,6 +39,12 @@ return new class() extends Migration {
 
             $table->foreign('notification_id')
                 ->on('notify_notifications')
+                ->references('id')
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate()
+            ;
+            $table->foreign('creator_id')
+                ->on('users')
                 ->references('id')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate()

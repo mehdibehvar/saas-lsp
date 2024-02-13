@@ -15,7 +15,7 @@
 
             <span data-jsc="footer.edit-notification" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.notificationMessage.delete', $notification->id) }}","backurl":"{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ route('core.eventNotification.delete', $notification->id) }}","backurl":"{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
         </div>
 
         <div class="footer edit-notification">

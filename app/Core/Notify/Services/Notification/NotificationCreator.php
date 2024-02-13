@@ -25,7 +25,6 @@ use App\Core\Notify\Jobs\PrepareNotificationJob;
 use App\Core\Notify\Repositories\NotificationItemRepository;
 use App\Core\Notify\Repositories\NotificationRepository;
 use App\Core\Notify\Repositories\NotificationTemplateRepository;
-use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use Illuminate\Support\Facades\DB;
 
 class NotificationCreator

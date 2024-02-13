@@ -2,17 +2,17 @@
 
 namespace App\Core\Notify\Traits;
 
-use App\Core\Notify\Entities\NotificationMessage;
+use App\Core\Notify\Entities\EventNotification;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
-* @property Collection|NotificationMessage[] $notificationMessages
+* @property Collection|EventNotification[] $notificationMessages
 */
 trait HasNotificationMessage
 {
     public function notificationMessages(): MorphMany
     {
-        return $this->morphMany(NotificationMessage::class, 'entity');
+        return $this->morphMany(EventNotification::class, 'entity');
     }
 }

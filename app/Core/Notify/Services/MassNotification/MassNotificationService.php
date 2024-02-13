@@ -25,6 +25,7 @@ use App\Core\Notify\Enums\Type;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
+use App\Core\User\Facades\UserService;
 
 /**
  * @property array<integer> $userIds
@@ -63,6 +64,7 @@ class MassNotificationService
         $massRepo = resolve(MassNotificationRepository::class);
         $bundle = $this->massData->getTiming()?->getBundle();
         $data = [
+            'creator_id' => $massNotification->creator_id ?? UserService::userId(),
             'notification_id' => $notificationModel->id,
             'send_to' => $this->massData->getSendTo()->toArray(),
             'reject_for' => $this->massData->getSendTo()->toArray(),

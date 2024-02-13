@@ -19,6 +19,8 @@ namespace App\Core\Notify\Providers;
 
 use App\Core\Notify\Services\Notification\Commands\NotificationScanner;
 use App\Core\Notify\Services\Notification\Commands\RetryFailedNotification;
+use App\Core\Notify\View\NotificationContentForm;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class NotifyServiceProvider extends ServiceProvider
@@ -36,6 +38,9 @@ class NotifyServiceProvider extends ServiceProvider
         $this->commands([
             NotificationScanner::class,
             RetryFailedNotification::class,
+        ]);
+        Blade::components([
+            'notification-content-form' => NotificationContentForm::class,
         ]);
     }
 

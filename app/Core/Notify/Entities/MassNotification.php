@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationFactory;
+use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
+ * @property int $creator_id
  * @property int $notification_id
  * @property int $send_group_count
  * @property int $send_group_delay
@@ -40,6 +42,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * Relations
  * @property Notification $notification
+ * @property User $creator
  */
 class MassNotification extends BaseModel
 {
@@ -64,6 +67,11 @@ class MassNotification extends BaseModel
 
     public function notification(): BelongsTo
     {
-        return $this->hasMany(Notification::class, 'notification_id');
+        return $this->belongsTo(Notification::class, 'notification_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id');
     }
 }

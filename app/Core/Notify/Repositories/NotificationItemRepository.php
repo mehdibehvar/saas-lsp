@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Repositories;
 
-use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
 use App\Repositories\BaseRepository;
 

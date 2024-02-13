@@ -161,6 +161,10 @@ return new class() extends Migration {
 
     private function updateNotificationData(int $notificationId, ?object $item): int
     {
+        if (null === $item) {
+            return $notificationId;
+        }
+
         return DB::table('notify_notifications')
             ->where('id', '=', $notificationId)
             ->update([

@@ -17,57 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Validators;
 
-use App\Core\General\Contracts\EntityValidator;
-use App\Core\Notify\Enums\Channel;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\TimingType;
 use Illuminate\Validation\Rule;
 
-class MassNotificationValidator extends EntityValidator
+class MassNotificationValidator extends NotificationContentValidator
 {
     public function rules(): array
     {
-        $channels = $this->get('channels');
-
-        return [
-            // Message content
-            'title'      => 'required|string|max:2048',
-            'channels'   => 'required|array',
-            'channels.*' => [
-                'string',
-                'in:' . implode(',', array_column(Channel::cases(), 'value')),
-            ],
-            'content_sms' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::SMS->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'payload.mail_title' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'payload.mail_theme' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'content_mail' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'content_app' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::APP->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'content_telegram' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::TELEGRAM->value, $channels)),
-                'nullable',
-                'string'
-            ],
-
+        return array_merge(parent::rules(), [
             // Send to
             'send_to_batches'    => [
                 Rule::requiredIf(fn () => empty($this->get('send_to_user_ids'))),
@@ -100,7 +57,7 @@ class MassNotificationValidator extends EntityValidator
             'bundle_delay' => 'required|numeric',
 
             'with_duplicate_users' => 'nullable|in:on',
-        ];
+        ]);
     }
 
     public function hasCustomError(): bool

@@ -27,10 +27,6 @@ class NotificationTransformer extends BaseResourceTransformer
             ->sortByDesc('sent_at')
             ->first()
         ;
-        $channels = array_column(
-            $this->resource->items->pluck('channel')->toArray(),
-            'value'
-        );
 
         return [
             'id' => $this->resource->id,
@@ -39,7 +35,7 @@ class NotificationTransformer extends BaseResourceTransformer
             'success_count' => $this->resource->items->sum('success_count'),
             'failed_count' => $this->resource->items->sum('failed_count'),
             'visibility' => $this->resource->visibility,
-            'channels' => implode(',', $channels),
+            'channels' => implode(', ', $this->resource->channels),
             'status' => $this->resource->status,
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,

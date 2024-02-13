@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.notificationMessage.list') => 'نوتیفیکیشن‌ها', $title])
+        @slot('items', [route('core.eventNotification.list') => 'نوتیفیکیشن‌ها', $title])
     @endcomponent
 @endsection
 @section('content')
