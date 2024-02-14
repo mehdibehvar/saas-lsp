@@ -36,6 +36,7 @@
                                 <input type="text" name="name" placeholder="نام پروژه را بنویسید ..." value="{{ $transformer['portfolio']->name }}">
                             </div>
                         </div>
+
                         <div class="col-12">
                             <div class="input-group">
                                 <label>لینک</label>
@@ -74,6 +75,7 @@
                                 </select>
                             </div>
                         </div>
+
                         <div class="col-12">
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
@@ -84,6 +86,7 @@
                                 </select>
                             </div>
                         </div>
+
                         <div class="col-sm-12">
                             <div class="input-group">
                                 <label>برچسب ها</label>
@@ -95,11 +98,9 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
             <section class="parent radius sm min-h-fit full--xl">
-
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
                         وضعیت
@@ -121,7 +122,6 @@
                         @endforeach
                     </select>
                 </section>
-
 
                 <section class="collapse">
                     <div class="header">
@@ -193,7 +193,6 @@
                         <input type="number" name="progress_percent" max="100" min="0" value="{{ $transformer['portfolio']->progress_percent }}">
                     </label>
                 </section>
-
             </section>
         </div>
     </form>

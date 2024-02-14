@@ -10,9 +10,10 @@ use App\Models\BaseModel;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-
+use App\Core\Attribute\Entities\Attribute as AttributeEntity;
 
 /**
  * @property int $id
@@ -61,5 +62,12 @@ class Portfolio extends BaseModel
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    public function attributes(): MorphToMany
+    {
+        return $this->morphToMany(AttributeEntity::class, 'entity', 'core_entity_attribute_values')->withPivot([
+            'value_id',
+        ]);
     }
 }
