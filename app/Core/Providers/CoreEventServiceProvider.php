@@ -33,6 +33,7 @@ use App\Core\Quiz\Listeners\UpdateAnswersheet;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\ShortLink\Listeners\CreateShortLink;
+use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
 use App\Core\User\Entities\User;
 use App\Core\User\Observers\UserObserver;
@@ -66,7 +67,7 @@ class CoreEventServiceProvider extends EventServiceProvider
         TopicCreated::class        => [CreateShortLink::class],
         SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
         HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
-        HookUpdated::class         => [UpdateShortLink::class, CreateShortLinkForHookFile::class],
+        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
     ];
 
