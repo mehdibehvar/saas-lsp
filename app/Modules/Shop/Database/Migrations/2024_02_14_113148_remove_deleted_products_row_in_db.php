@@ -27,7 +27,7 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        DB::raw("
+        DB::statement("
 DELETE sc, so, sp
 FROM salesflow_carts sc
          JOIN shop_orders so ON sc.id = so.cart_id
