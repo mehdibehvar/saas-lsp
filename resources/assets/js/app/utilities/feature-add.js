@@ -1,3 +1,5 @@
+import { request } from "./httpClient/httpClient";
+
 $(function () {
     const featureTemplate = $("#feature-template");
     const featuresContent = $("#features-content");
@@ -8,13 +10,17 @@ $(function () {
             let option = e.params.data;
             let featureItem = selectElement.closest(".feature-item");
             featureItem.find(".feature-label").text(option.text);
-            featureItem.find(".feature-value").attr('name', option.element.value);
+            featureItem.data("type", option.element.value);
         });
     }
 
     $(document).on("click", "#add-feature", function (e) {
         e.preventDefault();
-        let newFeature = featureTemplate.clone().removeClass("d-none").removeAttr("id").addClass("bg-success-10");
+        let newFeature = featureTemplate
+            .clone()
+            .removeClass("d-none")
+            .removeAttr("id")
+            .addClass("bg-success-10");
         let currentSelect = newFeature.find(".feature-select2");
         initializeSelect2(currentSelect);
         featuresContent.append(newFeature);
@@ -23,5 +29,76 @@ $(function () {
     $(document).on("click", ".delete-feature", function (e) {
         e.preventDefault();
         $(this).closest(".feature-item").remove();
+    });
+});
+const selectedFiles=(form)=> {
+    const matchedFiles = form.find('input[type="file"]');
+    const files = {};
+    Object.keys(matchedFiles).forEach(function (key) {
+        if (!isNaN(parseInt(key))) {
+            const inputFiles = matchedFiles[key].files;
+            if (inputFiles.length > 0) {
+                files[matchedFiles[key].name] = matchedFiles[key].files[0];
+            }
+        }
+    });
+    return files;
+}
+const handleSubmit=async (url,formPayload)=>{
+    try {
+        const method = "PUT";
+        const response = await request(method, url, formPayload);
+        console.log(response);
+    } catch (error) {
+        console.log(error);
+        // this.onErrorHandler(error);
+    }
+}
+
+$(function () {
+    const addFeatureForm = $("#add_feature");
+    const url=addFeatureForm.attr("action")
+    const featuresContent=$("#features-content");
+    let formData = {};
+    addFeatureForm.on("submit", function (e) {
+        e.preventDefault();
+        const inputs = addFeatureForm.find('input[class="ordinary"]');
+        const is_main=addFeatureForm.find('input[type="checkbox"]').is(':checked')
+        const description = addFeatureForm.find("textarea").html();
+        const logo= selectedFiles(addFeatureForm);
+        const featureItems =featuresContent.find(".feature-item");
+
+        inputs.each(function () {
+            let inputValue = $(this).val();
+            let inputName = $(this).attr("name");
+            const inputObject = {
+                [inputName]: inputValue,
+            };
+            formData = {
+                ...formData,
+                ...inputObject,
+                description,
+                is_main,
+            //    logo
+            };
+        });
+        if (featureItems.length>0) {
+            featureItems.each(function (index,e) {
+                const typeSelect = $(this).data("type");
+                const inputs = $(this).find("input");
+                let typeObject = {};
+                inputs.each(function () {
+                    const inputValue = $(this).val();
+                    const inputName = $(this).attr("name");
+                    typeObject = {
+                        ...typeObject,
+                        [inputName]: inputValue,
+                    };
+                });
+                const featureObject = { [`${typeSelect}${index}`]: { ...typeObject } };
+                formData = { ...formData, ...featureObject };
+            });
+        }
+        handleSubmit(url,formData)
     });
 });

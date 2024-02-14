@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
+    <form id="add_feature" class="ajax-form dash-content p-0"  method="post"
           action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
@@ -33,19 +33,19 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید..." value="{{ $brand->name_fa }}">
+                                <input class="ordinary" type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید..." value="{{ $brand->name_fa }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>english title</label>
-                                <input type="text" name="name_en" placeholder="Write your title..." value="{{ $brand->name_en }}">
+                                <input class="ordinary" type="text" name="name_en" placeholder="Write your title..." value="{{ $brand->name_en }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>slug</label>
-                                <input type="text" name="slug" placeholder="Write your slug..." value="{{ $brand->slug }}">
+                                <input class="ordinary" type="text" name="slug" placeholder="Write your slug..." value="{{ $brand->slug }}">
                             </div>
                         </div>
                         <div class="col-12">
@@ -111,15 +111,15 @@
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         برند اصلی
-                        <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_main" value="true" {{ $brand->is_main ? 'checked' : '' }}>
+                        <input     type="hidden" class="switch me-2" name="" value="false">
+                        <input  type="checkbox" class="switch me-2" name="is_main" value="true" {{ $brand->is_main ? 'checked' : '' }}>
                     </label>
                 </section>
 
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         ترتیب قرارگیری
-                        <input type="number" name="order" value="{{ $brand->order }}">
+                        <input class="ordinary"  type="number" name="order" value="{{ $brand->order }}">
                     </label>
                 </section>
             </section>
