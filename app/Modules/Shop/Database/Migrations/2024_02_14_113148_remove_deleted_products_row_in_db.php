@@ -27,19 +27,31 @@ return new class() extends Migration {
      */
     public function up(): void
     {
+        DB::statement("SET foreign_key_checks = 0;");
         DB::statement("
-DELETE sc, so, sp
+DELETE sc, so
 FROM salesflow_carts sc
          JOIN shop_orders so ON sc.id = so.cart_id
-         JOIN salesflow_payments sp ON sc.id = sp.cart_id
 WHERE sc.id IN (
     SELECT sci.cart_id
     FROM salesflow_cart_items sci
     WHERE sci.entity_type = 'shop_products' AND sci.entity_id NOT IN (
-        SELECT id FROM shop_products WHERE deleted_at IS NOT NULL
+        SELECT id FROM shop_products
     )
 );
 ");
+
+        DB::statement("DELETE sp
+FROM salesflow_payments sp
+WHERE sp.cart_id NOT IN (SELECT id FROM salesflow_carts);
+");
+
+        DB::statement("DELETE sci
+FROM salesflow_cart_items sci
+WHERE sci.entity_type = 'shop_products'
+      AND sci.entity_id NOT IN (SELECT id FROM shop_products);
+");
+        DB::statement("SET foreign_key_checks = 1;");
     }
 
     /**
@@ -47,6 +59,5 @@ WHERE sc.id IN (
      */
     public function down(): void
     {
-
     }
 };
