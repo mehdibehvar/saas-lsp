@@ -2,7 +2,7 @@
 
 namespace App\Core\Notify\Entities;
 
-use App\Core\Notify\Enums\Channel as EnumChannel;
+use App\Core\Notify\Enums\NotificationChannel as EnumChannel;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Models\BaseModel;
 use Carbon\Carbon;

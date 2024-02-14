@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Http\Controllers;
 
 use App\Core\General\Services\CustomSelect\EnumSelectors;
-use App\Core\General\Services\CustomSelect\SelectorManager;
+use App\Core\General\Services\CustomSelect\SelectOptions;
+use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastSevenDays;
+use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastThirtyDays;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\TextVariableInjector;
@@ -30,8 +32,10 @@ use App\Core\Notify\DTOs\RejectFor;
 use App\Core\Notify\DTOs\SendToDto;
 use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Http\Transformers\MassNotificationTransformer;
+use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
+use App\Core\Notify\Http\Transformers\MassJsonTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
@@ -48,7 +52,7 @@ class MassNotificationController extends Controller
     {
         $currentUser = UserService::user();
         $massNotifications = MassNotification::query()
-            ->with(['notification', 'notification.notifiers', 'notification.items'])
+            ->with(['creator', 'notification', 'notification.notifiers', 'notification.items'])
             ->paginate((int) $request->get('p', config('pagination.default_per_page')));
         $massNotifications = MassNotificationTransformer::collection($request, $massNotifications);
 
@@ -56,6 +60,29 @@ class MassNotificationController extends Controller
             'modules.core.mass-notification.form',
             compact('massNotifications', 'currentUser')
         );
+    }
+
+    public function editForm(Request $request, MassNotificationModel $massNotification)
+    {
+        $currentUser = UserService::user();
+        $notificationContent = NotificationContentTransformer::make($request, $massNotification->notification);
+        $massNotification = MassNotificationTransformer::make($request, $massNotification);
+        $sendTo = MassJsonTransformer::make($request, (object)$massNotification->send_to);
+        $rejectFor = MassJsonTransformer::make($request, (object)$massNotification->reject_for);
+        $notification = $massNotification->notification;
+        $html = WebResponse::viewRender(
+            'modules.core.mass-notification.partials.section-form',
+            compact(
+                'notificationContent',
+                'massNotification',
+                'notification',
+                'currentUser',
+                'sendTo',
+                'rejectFor'
+            )
+        );
+
+        return JsonResponse::success('', compact('html'));
     }
 
     public function createOrUpdate(Request $request, MassNotificationModel $massNotification)
@@ -119,8 +146,8 @@ class MassNotificationController extends Controller
             ->setSmsContent($contentSms)
         ;
         $inputs = [
-            Channel::EMAIL->value => $validator->get('email'),
-            Channel::SMS->value   => $validator->get('mobile'),
+            NotificationChannel::EMAIL->value => $validator->get('email'),
+            NotificationChannel::SMS->value   => $validator->get('mobile'),
         ];
         AnonymousNotification::sendNow(
             new AnonymousNotificationDto($content, $inputs)
@@ -137,26 +164,20 @@ class MassNotificationController extends Controller
         $perPage   = 5;
         $searchKey = $request->get('s');
         $data      = empty($searchKey) ? [
-            [
-                'key'   => 'users_of_the_last_seven_days',
-                'value' => 'کاربران هفت روز اخیر',
-            ],
-            [
-                'key'   => 'users_of_the_last_thirty_days',
-                'value' => 'کاربران سی روز اخیر',
-            ],
+            UserOfTheLastSevenDays::$data,
+            UserOfTheLastThirtyDays::$data,
         ] : [];
         $selectors = [
-            // prefix => selector
-            'دانشجویان دوره'    => EnumSelectors::LmsProduct,
-            'خریداران محصول'    => EnumSelectors::ShopProduct,
-            'لیدهای قلاب'       => EnumSelectors::Hook,
-            'کاربران با نقش'    => EnumSelectors::Role,
-            'کاربران با جایگاه' => EnumSelectors::Position,
+            // selector => prefix
+            EnumSelectors::LmsProduct->value => 'دانشجویان دوره',
+            EnumSelectors::ShopProduct->value => 'خریداران محصول',
+            EnumSelectors::Hook->value => 'لیدهای قلاب',
+            EnumSelectors::Role->value => 'کاربران با نقش',
+            EnumSelectors::Position->value => 'کاربران با جایگاه',
         ];
         $data = array_merge(
             $data,
-            (new SelectorManager($selectors, $perPage, $searchKey))->getSelectors()
+            (new SelectOptions($selectors, $perPage, $searchKey))->getOptions()
         );
 
         return JsonResponse::success('', compact('data'));

@@ -15,11 +15,6 @@
     <div class="row notifications">
         <div class="col-12">
             <div class="row">
-                <div class="col-12 sms mb-3 {{ isset($notification) && in_array('sms', $notification->channels) ? '' : 'd-none' }}">
-                    <label>محتوای پیامک</label>
-                    <textarea name="content_sms"
-                              style="height:auto">{!! $notification->content_sms ?? '' !!}</textarea>
-                </div>
                 <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <div class="input-group">
                         <label>عنوان ایمیل</label>
@@ -43,11 +38,16 @@
                     <textarea name="content_mail" style="height:auto"
                               class="mini-editor">{!! $notification->content_mail ?? '' !!}</textarea>
                 </div>
+                <div class="col-12 sms mb-3 {{ isset($notification) && in_array('sms', $notification->channels) ? '' : 'd-none' }}">
+                    <label>محتوای پیامک</label>
+                    <textarea name="content_sms"
+                              style="height:auto">{!! $notification->content_sms ?? '' !!}</textarea>
+                </div>
                 <div class="col-12 telegram my-3 {{ isset($notification) && in_array('telegram', $notification->channels) ? '' : 'd-none' }}">
                     <label>محتوای پیغام تلگرام</label>
                     <textarea name="content_telegram" style="height:auto">{!! $notification->content_telegram ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 app {{ isset($notification) && in_array('inapp', $notification->channels) ? '' : 'd-none' }}">
+                <div class="col-12 inapp {{ isset($notification) && in_array('inapp', $notification->channels) ? '' : 'd-none' }}">
                     <label>محتوای پیغام سیستم</label>
                     <textarea name="content_app" style="height:auto">{!! $notification->content_app ?? '' !!}</textarea>
                 </div>

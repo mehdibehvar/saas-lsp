@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\Notification;
 
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Jobs\SendAnonymousNotificationJob;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +35,7 @@ class AnonymousNotification
         try {
             $content = $data->getContent();
             foreach ($content->getChannels() as $channel) {
-                $channel = Channel::from($channel);
+                $channel = NotificationChannel::from($channel);
                 NotificationSender::channel($channel->value)
                     ->send($data, $data->getChannelTemplate($channel));
             }

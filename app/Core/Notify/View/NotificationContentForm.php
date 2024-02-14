@@ -4,7 +4,7 @@ namespace App\Core\Notify\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Transformers\EnumTransformer;
@@ -23,7 +23,7 @@ class NotificationContentForm extends Component
         $request = request();
         $customVariableKeys = $this->customVariableKeys;
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(Channel::activeChannels())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
         $mailThemes = (new EnumTransformer($request))

@@ -23,7 +23,7 @@ use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\Enums\TimingType;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
@@ -94,7 +94,7 @@ abstract class BaseHandler
             ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
             ->setMailContent($this->getEmailMessage())
             ->setSmsContent($this->getSmsMessage());
-        $notificationData = (new NotificationData($content, [$user->id], Type::Support))
+        $notificationData = (new NotificationData($content, [$user->id], NotificationType::Support))
             ->setTiming(NotificationTiming::resolved(TimingType::SpecialDate, $sendAt));
         resolve(NotificationCreator::class)
             ->handle($notificationData);

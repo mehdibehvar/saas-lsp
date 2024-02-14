@@ -19,7 +19,7 @@ namespace App\Core\Notify\Services\Notification;
 
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Jobs\PrepareNotificationJob;
 use App\Core\Notify\Repositories\NotificationItemRepository;
@@ -42,9 +42,10 @@ class NotificationCreator
             $content = $notificationData->getContent();
             $notification = $this->notificationStore($notificationData, $notification);
             foreach ($content->getChannels() as $channel) {
-                $channel        = Channel::from($channel);
+                $channel        = NotificationChannel::from($channel);
                 $template       = $notificationData->getChannelTemplate($channel);
                 $templateModel  = $this->notifyTemplateRepo->createTemplate($template);
+                $payload = [];
                 if ($channel->isEmail()) {
                     $payload = [
                         'mail_theme' => $content->getMailTheme(),
@@ -60,7 +61,7 @@ class NotificationCreator
                         'notification_template_id' => $templateModel->id,
                         'message' => $content->getChannelMessage($channel),
                         'status' => NotificationStatus::INIT,
-                        'payload' => $payload ?? [],
+                        'payload' => $payload,
                     ]
                 );
                 PrepareNotificationJob::dispatch($notification, $notificationItem, $notificationData);

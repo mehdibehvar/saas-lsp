@@ -3,12 +3,11 @@ Pay attention to the code below
 
 ```php
 use App\Core\Notify\DTOs\NotificationData;
-use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Services\Notification\NotificationCreator;
 
 /**
  * @var array<string> $channels 
- * @see \App\Core\Notify\Enums\Channel::class 
+ * @see \App\Core\Notify\Enums\NotificationChannel::class 
  */
 $channels = [];
 $content = (new NotificationContent($channels, 'The title of your notification'))

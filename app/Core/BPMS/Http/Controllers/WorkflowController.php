@@ -28,8 +28,6 @@ use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notify\Enums\EmailTheme;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
@@ -38,7 +36,6 @@ use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
-use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 
 class WorkflowController

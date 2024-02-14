@@ -23,7 +23,6 @@ class MassNotificationTransformer extends BaseResourceTransformer
             'start_at' => $this->resource->start_at,
             'created_at' => $this->resource->created_at,
             'notification' => NotificationTransformer::make($this->request, $this->resource->notification),
-            'notificationContent' => NotificationContentTransformer::make($this->request, $this->resource->notification),
         ];
     }
 }

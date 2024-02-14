@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Http\Transformers;
 
 use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Http\Resources\BaseResourceTransformer;
 
 /**
@@ -20,27 +20,27 @@ class NotificationContentTransformer extends BaseResourceTransformer
             'title' => $this->resource->title,
             'subject' => $this->resource->subject,
             'content_sms' => $this->resource->items
-                ->where('channel', '=', Channel::SMS)
+                ->where('channel', '=', NotificationChannel::SMS)
                 ->first()
                 ->message ?? '',
             'content_mail' => $this->resource->items
-                ->where('channel', '=', Channel::EMAIL)
+                ->where('channel', '=', NotificationChannel::EMAIL)
                 ->first()
                 ->message ?? '',
             'content_telegram' => $this->resource->items
-                ->where('channel', '=', Channel::TELEGRAM)
+                ->where('channel', '=', NotificationChannel::TELEGRAM)
                 ->first()
                 ->message ?? '',
             'content_app' => $this->resource->items
-                ->where('channel', '=', Channel::INAPP)
+                ->where('channel', '=', NotificationChannel::INAPP)
                 ->first()
                 ->message ?? '',
             'mail_title' => $this->resource->items
-                    ->where('channel', '=', Channel::EMAIL)
+                    ->where('channel', '=', NotificationChannel::EMAIL)
                     ->first()
                     ->payload['mail_title'] ?? '',
             'mail_theme' => $this->resource->items
-                    ->where('channel', '=', Channel::EMAIL)
+                    ->where('channel', '=', NotificationChannel::EMAIL)
                     ->first()
                     ->payload['mail_theme'] ?? '',
         ];

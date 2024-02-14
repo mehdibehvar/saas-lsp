@@ -3,7 +3,7 @@
 namespace App\Core\Notify\DTOs;
 
 use App\Core\Notify\Enums\EmailTheme;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use Illuminate\Contracts\Support\Arrayable;
 
 class NotificationContent implements Arrayable
@@ -71,13 +71,13 @@ class NotificationContent implements Arrayable
         return $this;
     }
 
-    public function getChannelMessage(Channel $channel): string
+    public function getChannelMessage(NotificationChannel $channel): string
     {
         return match ($channel) {
-            Channel::EMAIL => $this->mailContent,
-            Channel::SMS => $this->smsContent,
-            Channel::INAPP => $this->appContent,
-            Channel::TELEGRAM => $this->telegramContent,
+            NotificationChannel::EMAIL => $this->mailContent,
+            NotificationChannel::SMS => $this->smsContent,
+            NotificationChannel::INAPP => $this->appContent,
+            NotificationChannel::TELEGRAM => $this->telegramContent,
         };
     }
 

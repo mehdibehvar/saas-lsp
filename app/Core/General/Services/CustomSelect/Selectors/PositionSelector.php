@@ -18,11 +18,13 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Database\Eloquent\Builder;
 
 class PositionSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data          = [];
         $positionTable = (new Position())->getTable();
@@ -38,5 +40,42 @@ class PositionSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $positionTable = (new Position)->getTable();
+        $data   = [];
+        $result = Position::query()
+            ->select(['id as key', 'name_fa as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$positionTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $ids): array
+    {
+        $positionTable = (new Position)->getTable();
+        $employeeTable = (new Employee)->getTable();
+
+        return Employee::active()
+            ->select(['user_id'])
+            ->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+            ->where(static function (Builder $query) use ($ids): void {
+                $jsonPositionIds = json_encode($ids);
+                $query->whereIn('position_id', $ids)
+                    ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')")
+                ;
+            })
+            ->distinct()
+            ->pluck('user_id')
+            ->toArray()
+        ;
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Core\Notify\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Notify\Enums\Channel;
 use App\Core\Notify\Enums\NotificationChannel;
 use Illuminate\Validation\Rule;
 
@@ -18,7 +17,7 @@ class NotificationContentValidator extends EntityValidator
             'channels' => 'required|array',
             'channels.*' => [
                 'string',
-                'in:' . implode(',', array_column(Channel::cases(), 'value')),
+                'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
             ],
             'content_sms' => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::SMS->value, $channels)),
@@ -26,22 +25,22 @@ class NotificationContentValidator extends EntityValidator
                 'string'
             ],
             'payload.mail_title' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
                 'nullable',
                 'string'
             ],
             'payload.mail_theme' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
                 'nullable',
                 'string'
             ],
             'content_mail' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::MAIL->value, $channels)),
+                Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
                 'nullable',
                 'string'
             ],
             'content_app' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::APP->value, $channels)),
+                Rule::requiredIf(fn () => in_array(NotificationChannel::INAPP->value, $channels)),
                 'nullable',
                 'string'
             ],

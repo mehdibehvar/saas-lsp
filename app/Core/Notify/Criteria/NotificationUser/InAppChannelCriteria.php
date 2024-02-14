@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Criteria\NotificationUser;
 
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Models\BaseModel;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
@@ -31,6 +31,6 @@ class InAppChannelCriteria implements CriteriaInterface
      */
     public function apply($model, RepositoryInterface $repository): mixed
     {
-        return $model->whereRelation('item', 'channel', '=', Channel::INAPP);
+        return $model->whereRelation('item', 'channel', '=', NotificationChannel::INAPP);
     }
 }

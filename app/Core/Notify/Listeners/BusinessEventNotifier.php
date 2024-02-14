@@ -21,7 +21,7 @@ use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Core\Notify\Jobs\PrepareNotificationJob;
 use App\Core\Platform\Event\Entities\Event;
@@ -115,7 +115,7 @@ class BusinessEventNotifier implements ShouldQueue
             ->setTelegramContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_telegram))
             ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject))
             ->setMailTheme($notification->mail_theme);
-        $notificationData = new NotificationData($content, [$user->id], Type::EventBase);
+        $notificationData = new NotificationData($content, [$user->id], NotificationType::EventBase);
         foreach ($eventNotification->notification->items as $notificationItem) {
             PrepareNotificationJob::dispatch($eventNotification->notification, $notificationItem, $notificationData);
         }

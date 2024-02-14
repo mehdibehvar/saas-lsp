@@ -13,7 +13,8 @@ const updateInputChannel = (elm) => {
 };
 
 $(function () {
-    updateInputChannel(document.querySelector('.channels input[type=checkbox]:checked'))
+    document.querySelectorAll('.channels input[type=checkbox]:checked')
+        .forEach(elm => updateInputChannel(elm))
     $(document).on('change', '.channels input[type=checkbox]', function () {
         updateInputChannel(this);
     });

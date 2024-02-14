@@ -20,7 +20,7 @@ namespace App\Core\Notify\Entities;
 use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationVisibility;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $subject
  * @property NotificationVisibility $visibility
  * @property NotificationStatus $status
- * @property Type $type
+ * @property NotificationType $type
  *
  * Dates
  * @property        Carbon $last_try_time
@@ -62,7 +62,7 @@ class Notification extends BaseModel
     protected $casts = [
         'visibility' => NotificationVisibility::class,
         'status'     => NotificationStatus::class,
-        'type'       => Type::class,
+        'type'       => NotificationType::class,
     ];
 
     protected $dates = ['last_try_time'];

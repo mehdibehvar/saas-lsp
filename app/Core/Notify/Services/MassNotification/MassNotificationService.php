@@ -21,7 +21,7 @@ use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
@@ -48,7 +48,7 @@ class MassNotificationService
         if (0 === count($userIds)) {
             throw MassException::noRecipientFound();
         }
-        $notificationData = (new NotificationData($this->content, $userIds, Type::Mass))
+        $notificationData = (new NotificationData($this->content, $userIds, NotificationType::Mass))
             ->setTiming($this->massData->getTiming());
         if ($massNotification->exists) {
             $notification = $massNotification->notification;
@@ -67,7 +67,7 @@ class MassNotificationService
             'creator_id' => $massNotification->creator_id ?? UserService::userId(),
             'notification_id' => $notificationModel->id,
             'send_to' => $this->massData->getSendTo()->toArray(),
-            'reject_for' => $this->massData->getSendTo()->toArray(),
+            'reject_for' => $this->massData->getRejectFor()->toArray(),
             'type' => $this->massData->getTiming()->getType(),
             'send_group_count' => $bundle->getSize() ?? 100,
             'send_group_delay' => $bundle->getDelay() ?? 0,

@@ -17,14 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Utilities;
 
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 
 class NotificationChecker
 {
     public static function isPossibleToSendNotification(
-        Channel $channel,
-        User    $user
+        NotificationChannel $channel,
+        User                $user
     ): bool {
         if ($channel->needsMobile() && $user->hasMobile()) {
             return true;

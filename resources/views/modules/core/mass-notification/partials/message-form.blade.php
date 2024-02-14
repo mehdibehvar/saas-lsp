@@ -10,7 +10,7 @@
         </div>
     </div>
     <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
-                                 :notification="$massNotification->notificationContent ?? null">
+                                 :notification="$notificationContent ?? null">
     </x-notification-content-form>
     <div class="footer">
         <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>

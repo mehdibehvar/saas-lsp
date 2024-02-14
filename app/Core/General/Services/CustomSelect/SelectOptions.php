@@ -17,12 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Services\CustomSelect;
 
-use http\Exception\InvalidArgumentException;
-
 /**
- * @property array<string, EnumSelectors> $selectors
+ * @property array<string, string> $selectors
+ * TODO: Merge with BatchHandler
  */
-class SelectorManager
+class SelectOptions
 {
     public function __construct(
         private readonly array $selectors,
@@ -31,18 +30,19 @@ class SelectorManager
     ) {
     }
 
-    public function getSelectors(string $keySeparator = ',', string $valueSeparator = ' '): array
+    public function getOptions(string $keySeparator = ',', string $valueSeparator = ' '): array
     {
         $data = [];
-        foreach ($this->selectors as $prefix => $selector) {
-            if (!$selector instanceof EnumSelectors) {
-                throw new InvalidArgumentException("Param {$selector} is not valid!");
-            }
-            $prefix   = is_numeric($prefix) ? null : $prefix;
-            $selector = $selector->getSelector($prefix, $keySeparator, $valueSeparator);
-            $data     = array_merge(
+        foreach ($this->selectors as $tableName => $prefix) {
+            $prefix = is_numeric($prefix) ? null : $prefix;
+            $selector = EnumSelectors::from($tableName)->getSelector();
+            $selector = $selector
+                ->setPrefix($prefix)
+                ->setKeySeparator($keySeparator)
+                ->setValueSeparator($valueSeparator);
+            $data = array_merge(
                 $data,
-                $selector->getItems($this->perPage, $this->searchKey),
+                $selector->getPaginateItems($this->perPage, $this->searchKey),
             );
         }
 

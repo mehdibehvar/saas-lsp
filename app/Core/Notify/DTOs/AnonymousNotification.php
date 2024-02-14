@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 /**
@@ -34,14 +34,14 @@ class AnonymousNotification
     ) {
     }
 
-    public function addTemplate(Channel $channel, BaseNotificationTemplate $template): self
+    public function addTemplate(NotificationChannel $channel, BaseNotificationTemplate $template): self
     {
         $this->templates[$channel->value] = $template;
 
         return $this;
     }
 
-    public function getChannelTemplate(Channel $channel): BaseNotificationTemplate
+    public function getChannelTemplate(NotificationChannel $channel): BaseNotificationTemplate
     {
         return $this->templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
@@ -58,16 +58,16 @@ class AnonymousNotification
 
     public function getEmail(): string
     {
-        return $this->inputs[Channel::EMAIL->value];
+        return $this->inputs[NotificationChannel::EMAIL->value];
     }
 
     public function getMobile(): string
     {
-        return $this->inputs[Channel::SMS->value];
+        return $this->inputs[NotificationChannel::SMS->value];
     }
 
     public function getTelegramChatId(): string
     {
-        return $this->inputs[Channel::TELEGRAM->value];
+        return $this->inputs[NotificationChannel::TELEGRAM->value];
     }
 }

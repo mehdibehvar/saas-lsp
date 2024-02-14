@@ -22,17 +22,16 @@ use App\Core\Authentication\NotificationTemplates\EmailOTPTemplate;
 use App\Core\Authentication\NotificationTemplates\SmsOTPTemplate;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\NotificationContent;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 class OTPSender
 {
     public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
     {
-        $channel = $otp->type->isEmail() ? Channel::EMAIL : Channel::SMS;
-        $template = $channel->isEmail()
-            ? new EmailOTPTemplate((string)$otp->code)
-            : new SmsOTPTemplate((string)$otp->code, $signature);
+        $channel = self::getChannel($otp);
+        $template = self::getTemplate($otp, $signature);
         $inputs = [$channel->value => $input];
         $content = (new NotificationContent([$channel->value], 'Verification code'))
             ->setSubject('کد یکبار مصرف')
@@ -42,5 +41,23 @@ class OTPSender
         ;
 
         return AnonymousNotification::sendNow($notifyData);
+    }
+
+    private static function getTemplate(TemporaryCode $otp, ?string $signature = null): BaseNotificationTemplate
+    {
+        if ($otp->type->isEmail()) {
+            return new EmailOTPTemplate((string)$otp->code);
+        }
+
+        return new SmsOTPTemplate((string)$otp->code, $signature);
+    }
+
+    private static function getChannel(TemporaryCode $otp): NotificationChannel
+    {
+        if ($otp->type->isEmail()) {
+            return NotificationChannel::EMAIL;
+        }
+
+        return NotificationChannel::SMS;
     }
 }

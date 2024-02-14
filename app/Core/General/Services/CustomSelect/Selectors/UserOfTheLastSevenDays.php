@@ -15,13 +15,28 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Services\MassNotification\Batches;
+namespace App\Core\General\Services\CustomSelect\Selectors;
 
-use App\Core\Notify\Services\MassNotification\Contracts\Batch;
+use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
 use App\Core\User\Entities\User;
 
-class UserOfTheLastSevenDays implements Batch
+class UserOfTheLastSevenDays extends BaseSelector
 {
+    public static array $data = [
+        'key'   => 'users_of_the_last_seven_days',
+        'value' => 'کاربران هفت روز اخیر',
+    ];
+
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
+    {
+        return self::$data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        return [self::$data['key'] => self::$data['value']];
+    }
+
     public function findUserIds(array $ids): array
     {
         return User::query()

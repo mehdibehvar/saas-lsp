@@ -17,9 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\DTOs;
 
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationVisibility;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
@@ -43,13 +43,13 @@ class NotificationData
     public function __construct(
         private readonly NotificationContent $content,
         private readonly array $userIds,
-        private readonly Type $type = Type::Custom
+        private readonly NotificationType $type = NotificationType::Custom
     ) {
         $this->lastTryTimeInHour = config('notification.last_try_time_in_hour');
         $this->maxTryCount = config('notification.max_try_count');
     }
 
-    public function addTemplate(Channel $channel, BaseNotificationTemplate $template): self
+    public function addTemplate(NotificationChannel $channel, BaseNotificationTemplate $template): self
     {
         $this->templates[$channel->value] = $template;
 
@@ -97,7 +97,7 @@ class NotificationData
         return $this->userIds;
     }
 
-    public function getChannelTemplate(Channel $channel): BaseNotificationTemplate
+    public function getChannelTemplate(NotificationChannel $channel): BaseNotificationTemplate
     {
         return $templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
@@ -122,7 +122,7 @@ class NotificationData
         return $this->maxTryCount;
     }
 
-    public function getType(): Type
+    public function getType(): NotificationType
     {
         return $this->type;
     }

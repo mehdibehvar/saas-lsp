@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Migrations\Migration;
@@ -30,7 +30,7 @@ return new class() extends Migration {
                 'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'چنل های فعال',
-                'options' => Channel::items(),
+                'options' => NotificationChannel::items(),
                 'value' => json_encode(['email']),
             ]
         );

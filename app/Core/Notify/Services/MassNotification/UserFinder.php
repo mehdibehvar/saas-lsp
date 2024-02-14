@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\MassNotification;
 
+use App\Core\General\Services\CustomSelect\UserFinder as UserFinderFromSelects;
 use App\Core\Notify\DTOs\RejectFor;
 use App\Core\Notify\DTOs\SendToDto;
+use App\Core\Notify\Utilities\BatchNormalizer;
 
 class UserFinder
 {
@@ -65,6 +67,7 @@ class UserFinder
 
     private function findUserIdsFromBatches(array $batches): array
     {
-        return (new BatchHandler($batches))->handle();
+        return (new UserFinderFromSelects(BatchNormalizer::normalize($batches)))
+            ->getUserIds();
     }
 }

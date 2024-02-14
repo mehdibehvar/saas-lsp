@@ -15,7 +15,6 @@
     <div class="col-12 d-flex justify-items-center align-items-center gap-2">
         @include('Component::user-select', [
             'name' => 'except_user_ids',
-            'id' => 'except_user_ids',
         ])
     </div>
     <div class="col-12 d-flex">

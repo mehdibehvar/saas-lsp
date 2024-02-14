@@ -74,6 +74,11 @@ Route::prefix('core/mass-notifications')
             ->name('store')
         ;
 
+        Route::get('{massNotification}/edit', [MassNotificationController::class, 'editForm'])
+            ->can('update', 'massNotification')
+            ->name('edit')
+        ;
+
         Route::post('{massNotification}/edit', [MassNotificationController::class, 'createOrUpdate'])
             ->can('update', 'massNotification')
             ->name('update')

@@ -1,3 +1,5 @@
+import {select2Standard, select2Template} from "../configs/select2-config";
+
 const updateSelectType = (_this, mode = 'normal') => {
     let all = _this.parent().parent().find('select,.input'),
         target = _this.parent().find('select,.input')
@@ -26,6 +28,17 @@ const updateToPrimaryMode = (data) => {
         .removeAttr('data-fn');
 };
 
+const showMassEditForm = (data) => {
+    let tag = data.tag,
+        target = tag.data('target');
+
+    $(target).html(data.response.html);
+    $(target).trigger('change');
+    select2Standard();
+    select2Template();
+    $(target).toggleClass('d-block');
+};
+
 $(function () {
     updateSelectType($('.select-type:checked'), 'init')
     $(document).on('change', '.select-type', function () {
@@ -49,3 +62,4 @@ $(function () {
 });
 
 window.updateToPrimaryMode = updateToPrimaryMode;
+window.showMassEditForm = showMassEditForm;

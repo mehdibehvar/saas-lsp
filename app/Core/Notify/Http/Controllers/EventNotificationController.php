@@ -23,9 +23,9 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Enums\Channel;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\EmailTheme;
-use App\Core\Notify\Enums\Type;
+use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Filters\EventNotificationFilter;
 use App\Core\Notify\Http\Transformers\EventNotificationTransformer;
 use App\Core\Notify\Services\Notification\NotificationCreator;
@@ -77,7 +77,7 @@ class EventNotificationController extends Controller
         $conditions           = BusinessEventUtil::getConditions($event);
         $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys($event);
         $notificationChannels = (new EnumTransformer($request))
-            ->transformMany(Channel::activeChannels())
+            ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
         ;
         $mailThemes = (new EnumTransformer($request))
@@ -118,7 +118,7 @@ class EventNotificationController extends Controller
             ->setAppContent($validator->get('content_app'))
             ->setTelegramContent($validator->get('content_telegram'))
         ;
-        $notificationData = new NotificationData($content, [], Type::EventBase);
+        $notificationData = new NotificationData($content, [], NotificationType::EventBase);
         if ($eventNotification->exists) {
             $notification = $eventNotification->notification;
         }

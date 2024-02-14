@@ -25,12 +25,16 @@
         <div class="list-col sm fs-14">{{ $notification->last_sent_notifier }}</div>
         <div class="d-flex align-items-center">
             @if($notification->status->isEditable())
-                <span data-jsc="footer.edit" class="row-icon btn-circle sm si-edit-3"></span>
+                <span data-jsc="ajax-request" data-method="GET"
+                      data-after-success="closure" data-fn="showMassEditForm"
+                      data-target="#notification-edit-{{ $massNotification->id }}"
+                      data-ajax='{"route": "{{ route('core.mass-notifications.edit', $massNotification->id) }}"}'
+                      class="row-icon btn-circle sm si-edit-3"></span>
             @endif
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         </div>
     </div>
-    <div class="footer footinfo gap-0" style="display: none;">
+    <div class="footer footinfo gap-0">
         <div class="list-row mt-3 head">
             <div class="content align-items-center">
                 <div class="scrollable py-0">
@@ -57,8 +61,6 @@
         @endforeach
     </div>
     @if($notification->status->isEditable())
-        <div class="footer edit gap-0" style="display: none;">
-            @relativeInclude('section-form')
-        </div>
+        <div id="notification-edit-{{ $massNotification->id }}" class="footer edit gap-0"></div>
     @endif
 </div>
