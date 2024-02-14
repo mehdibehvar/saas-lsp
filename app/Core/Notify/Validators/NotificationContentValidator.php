@@ -11,7 +11,7 @@ class NotificationContentValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $channels = $this->get('channels');
+        $channels = $this->get('channels', []);
 
         return [
             'title' => 'required|string|max:255',

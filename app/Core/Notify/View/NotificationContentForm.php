@@ -13,8 +13,8 @@ use Illuminate\View\Component;
 class NotificationContentForm extends Component
 {
     public function __construct(
-        private readonly ?Notification $notification = null,
-        private readonly ?array        $customVariableKeys = null,
+        private readonly ?object $notification = null,
+        private readonly ?array  $customVariableKeys = null,
     ) {
     }
 
@@ -30,9 +30,9 @@ class NotificationContentForm extends Component
             ->transformMany(EmailTheme::cases())
             ->toArray()
         ;
-        $notification = null;
-        if (null !== $this->notification) {
-            $notification = NotificationContentTransformer::make($request, $this->notification);
+        $notification = $this->notification;
+        if ($notification instanceof Notification) {
+            $notification = NotificationContentTransformer::make($request, $notification);
         }
 
         return WebResponse::view(

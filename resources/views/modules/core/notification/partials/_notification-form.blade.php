@@ -7,7 +7,7 @@
 
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11 col-lg-8">
-            <div class="row mt-2 mb-3 align-items-center">
+            <div class="row mt-2 mb-3 align-items-center messages">
                 <div class="col-lg-4 col-12">
                     <div class="input-group">
                         <label>رویداد</label>

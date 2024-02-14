@@ -30,6 +30,7 @@ return new class() extends Migration {
             $table->json('send_to');
             $table->json('reject_for')->nullable();
 
+            $table->enum('type', ['now', 'special_date'])->default('now');
             $table->integer('send_group_count')->default(100);
             $table->integer('send_group_delay')->default(0);
 

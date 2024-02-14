@@ -3,11 +3,12 @@ const updateInputChannel = (elm) => {
         return;
     }
 
-    let _this = $(elm);
+    let _this = $(elm),
+        parent = _this.closest('.messages');
     if (elm.checked == true) {
-        $('.' + _this.val()).removeClass('d-none');
+        parent.find('.' + _this.val()).removeClass('d-none');
     } else {
-        $('.' + _this.val()).addClass('d-none');
+        parent.find('.' + _this.val()).addClass('d-none');
     }
 };
 

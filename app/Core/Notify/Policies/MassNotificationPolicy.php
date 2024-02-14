@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Entities\MassNotification;
 use App\Core\User\Entities\User;
 
 // TODO: develop MassNotificationPolicy.
@@ -20,17 +20,17 @@ class MassNotificationPolicy
         return AccessResponse::allow();
     }
 
-    public function view(User $user, EventNotification $notificationMessage): AccessResponse
+    public function view(User $user, MassNotification $massNotification): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function update(User $user, EventNotification $notificationMessage): AccessResponse
+    public function update(User $user, MassNotification $massNotification): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, EventNotification $notificationMessage): AccessResponse
+    public function delete(User $user, MassNotification $massNotification): AccessResponse
     {
         return AccessResponse::allow();
     }

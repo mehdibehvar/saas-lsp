@@ -11,7 +11,9 @@
             <input type="text" class="ltr" name="email" value="{{ $currentUser->email }}">
             <button type="button" id="test-submit" class="bg-secondary-2" style="max-width: 135px"
                    data-action="{{ route('core.mass-notifications.testSend') }}"
-                   data-primary_action="{{ route('core.mass-notifications.store') }}">ارسال تست</button>
+                   data-primary_action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
+                ارسال تست
+            </button>
         </div>
     </div>
 </div>

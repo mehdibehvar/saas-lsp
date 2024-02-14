@@ -60,9 +60,11 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
     {
+        if ($this->existsNotifier($userId)) {
+            return;
+        }
         $notifiers->add([
             'notification_id' => $this->notification->id,
-            'user_id' => $userId,
             'user_id' => $userId,
             'status' => NotificationUserStatus::INIT,
             'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
@@ -110,5 +112,14 @@ class PrepareNotificationJob implements ShouldQueue
         }
 
         return $notifiers;
+    }
+
+    public function existsNotifier(int $userId): bool
+    {
+        return NotificationUser::query()
+            ->where('notification_id', '=', $this->notification->id)
+            ->where('notification_item_id', '=', $this->notificationItem->id)
+            ->where('user_id', '=', $userId)
+            ->exists();
     }
 }

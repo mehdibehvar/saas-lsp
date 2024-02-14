@@ -1,11 +1,18 @@
-const updateSelectType = (_this) => {
-    _this.parent().parent().find('select,.input')
-        .prop('disabled', true).val(null)
-        .trigger('change');
+const updateSelectType = (_this, mode = 'normal') => {
+    let all = _this.parent().parent().find('select,.input'),
+        target = _this.parent().find('select,.input')
 
-    _this.parent().find('select,.input')
-        .prop('disabled', false).val(null)
-        .trigger('change');
+    all.prop('disabled', true);
+    if (mode === 'normal') {
+        all.val(null);
+    }
+    all.trigger('change');
+
+    target.prop('disabled', false);
+    if (mode === 'normal') {
+        target.val(null);
+    }
+    target.trigger('change');
 }
 
 const updateToPrimaryMode = (data) => {
@@ -20,7 +27,7 @@ const updateToPrimaryMode = (data) => {
 };
 
 $(function () {
-    updateSelectType($('.select-type:checked'))
+    updateSelectType($('.select-type:checked'), 'init')
     $(document).on('change', '.select-type', function () {
         updateSelectType($(this));
     });

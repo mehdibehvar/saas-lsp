@@ -18,12 +18,12 @@
                 </div>
             </div>
         </div>
-        @foreach($notifications as $notification)
-            @relativeInclude('notification-item')
+        @foreach($massNotifications as $massNotification)
+            @relativeInclude('notification-item', ['notification' => $massNotification->notification])
         @endforeach
         <div class="row row-fix-m">
             <div class="col-12 pt-4">
-                {{ $notifications->appends(request()->all())->links('Component::pagination') }}
+                {{ $massNotifications->appends(request()->all())->links('Component::pagination') }}
             </div>
         </div>
     </div>

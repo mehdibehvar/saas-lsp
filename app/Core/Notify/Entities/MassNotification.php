@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationFactory;
+use App\Core\Notify\Enums\TimingType;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Carbon\Carbon;
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $notification_id
  * @property int $send_group_count
  * @property int $send_group_delay
+ * @property TimingType $type
  * @property array $send_to
  * @property array $reject_for
  *
@@ -56,6 +58,7 @@ class MassNotification extends BaseModel
     protected $casts = [
         'send_to' => 'array',
         'reject_for' => 'array',
+        'type' => TimingType::class,
     ];
 
     protected $dates = ['start_at'];

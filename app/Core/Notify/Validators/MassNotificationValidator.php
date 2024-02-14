@@ -52,7 +52,11 @@ class MassNotificationValidator extends NotificationContentValidator
                 'in:' . implode(',', array_column(TimingType::cases(), 'value')),
             ],
             'send_at_date' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|nullable|date',
-            'send_at_hour' => 'required_if:timing_type,' . TimingType::SpecialDate->value . '|nullable|string',
+            'send_at_hour' => [
+                'required_if:timing_type,' . TimingType::SpecialDate->value,
+                'nullable',
+                'regex:/^(0?[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/',
+            ],
             'bundle_size'  => 'required|numeric',
             'bundle_delay' => 'required|numeric',
 
@@ -110,6 +114,7 @@ class MassNotificationValidator extends NotificationContentValidator
         return [
             'send_to_batches.required'  => 'مشخص کنید اطلاعیه به چه کسانی ارسال شود.',
             'send_to_user_ids.required' => 'مشخص کنید اطلاعیه به چه کسانی ارسال شود.',
+            'send_at_hour.regex' => 'ساعت زمان ارسال را درست وارد کنید!',
         ];
     }
 }

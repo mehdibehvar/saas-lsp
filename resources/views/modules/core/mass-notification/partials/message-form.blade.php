@@ -6,11 +6,11 @@
     <div class="col-12 mt-4">
         <div class="input-group">
             <label>عنوان</label>
-            <input type="text" name="title" value="" required>
+            <input type="text" name="title" value="{{ $notification->title ?? '' }}" required>
         </div>
     </div>
     <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
-                                 :notification="$eventNotification->notification ?? null">
+                                 :notification="$massNotification->notificationContent ?? null">
     </x-notification-content-form>
     <div class="footer">
         <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>

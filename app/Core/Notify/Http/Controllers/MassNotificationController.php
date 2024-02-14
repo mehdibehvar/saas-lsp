@@ -28,11 +28,10 @@ use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\DTOs\RejectFor;
 use App\Core\Notify\DTOs\SendToDto;
+use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
-use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\Channel;
-use App\Core\Notify\Enums\Type;
-use App\Core\Notify\Http\Transformers\NotificationTransformer;
+use App\Core\Notify\Http\Transformers\MassNotificationTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
@@ -48,16 +47,14 @@ class MassNotificationController extends Controller
     public function add(Request $request)
     {
         $currentUser = UserService::user();
-        $notifications = Notification::query()
-            ->where('type', '=', Type::Mass)
-            ->with(['notifiers', 'items'])
-            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
-        ;
-        $notifications = NotificationTransformer::collection($request, $notifications);
+        $massNotifications = MassNotification::query()
+            ->with(['notification', 'notification.notifiers', 'notification.items'])
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')));
+        $massNotifications = MassNotificationTransformer::collection($request, $massNotifications);
 
         return WebResponse::view(
             'modules.core.mass-notification.form',
-            compact('notifications', 'currentUser')
+            compact('massNotifications', 'currentUser')
         );
     }
 

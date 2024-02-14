@@ -44,7 +44,6 @@ class NotificationTransformer extends BaseResourceTransformer
             'percentage_notification_sent' => $percentageNotificationCount,
             'last_sent_notifier' => $this->resource->status->isSent()
                 ? nice_date($lastSentNotifier->sent_at, '%d %B Y H:i') : '_',
-            'status' => $this->resource->status->toPersian(),
             'items' => NotificationItemTransformer::collection($this->request, $this->resource->items)
         ];
     }

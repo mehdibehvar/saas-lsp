@@ -14,6 +14,11 @@ enum NotificationStatus: string
         return self::Sent === $this;
     }
 
+    public function isEditable(): bool
+    {
+        return in_array($this, [self::INIT, self::Sending]);
+    }
+
     public function toPersian(): string
     {
         return match($this) {

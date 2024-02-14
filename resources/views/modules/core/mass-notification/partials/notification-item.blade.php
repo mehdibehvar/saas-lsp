@@ -4,7 +4,7 @@
             <div class="list-col">
                 <div class="title">{{ $notification->title }}</div>
                 <div class="subtitle">
-                    <span class="text-secondary-50">ارسال شده در</span>
+                    <span class="text-secondary-50">ایجاد شده در</span>
                     <span>{{ nice_date($notification->created_at) }}</span>
                 </div>
                 <div class="progress-section">
@@ -19,11 +19,14 @@
             </div>
         </div>
         <div class="list-col sm fs-14">{{ $notification->channels }}</div>
-        <div class="list-col sm fs-14">{{ $notification->status }}</div>
+        <div class="list-col sm fs-14">{{ $notification->status->toPersian() }}</div>
         <div class="list-col sm fs-14 text-success">{{ $notification->success_count }}</div>
         <div class="list-col sm fs-14 text-danger">{{ $notification->failed_count }}</div>
         <div class="list-col sm fs-14">{{ $notification->last_sent_notifier }}</div>
         <div class="d-flex align-items-center">
+            @if($notification->status->isEditable())
+                <span data-jsc="footer.edit" class="row-icon btn-circle sm si-edit-3"></span>
+            @endif
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         </div>
     </div>
@@ -53,4 +56,9 @@
             </div>
         @endforeach
     </div>
+    @if($notification->status->isEditable())
+        <div class="footer edit gap-0" style="display: none;">
+            @relativeInclude('section-form')
+        </div>
+    @endif
 </div>

@@ -1,4 +1,4 @@
-<form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4"
+<form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4 messages"
       data-jsc="ajax-form" id="notificationConditionForm"
       action="{{ isset($eventNotification) ? route('core.eventNotification.update', $eventNotification->id) : route('core.eventNotification.store') }}">
     @csrf

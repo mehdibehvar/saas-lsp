@@ -32,7 +32,7 @@ class OTPSender
         $channel = $otp->type->isEmail() ? Channel::EMAIL : Channel::SMS;
         $template = $channel->isEmail()
             ? new EmailOTPTemplate((string)$otp->code)
-            : new SmsOTPTemplate($otp->code, $signature);
+            : new SmsOTPTemplate((string)$otp->code, $signature);
         $inputs = [$channel->value => $input];
         $content = (new NotificationContent([$channel->value], 'Verification code'))
             ->setSubject('کد یکبار مصرف')

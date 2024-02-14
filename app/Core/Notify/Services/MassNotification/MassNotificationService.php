@@ -68,6 +68,7 @@ class MassNotificationService
             'notification_id' => $notificationModel->id,
             'send_to' => $this->massData->getSendTo()->toArray(),
             'reject_for' => $this->massData->getSendTo()->toArray(),
+            'type' => $this->massData->getTiming()->getType(),
             'send_group_count' => $bundle->getSize() ?? 100,
             'send_group_delay' => $bundle->getDelay() ?? 0,
             'start_at' => $this->massData->getTiming()->getSendAt(),
