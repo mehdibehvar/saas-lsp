@@ -13,32 +13,9 @@ class BrandContactInfoTransformer extends BaseTransformer
 		'brand',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
+    protected array $defaultIncludes = [
+        'brand'
+    ];
 
     public function includeBrand(BrandContactInfo $brandContactInfo): Item
     {
