@@ -14,7 +14,8 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class CouponGenerator extends Command
 {
-    protected $signature = 'generate:coupons {--creator=} {--count=} {--type=} {--value=} {--prefix=} {--min_cart_price=0}';
+    protected $signature = 'generate:coupons {--creator=}
+    {--count=} {--type=} {--value=} {--prefix=} {--min_cart_price=0} {--max_label_len=}';
 
     protected $description = 'Coupon generator';
 
@@ -61,6 +62,7 @@ class CouponGenerator extends Command
             'count' => (int)$this->option('count'),
             'value' => (int)$this->option('value'),
             'min_cart_price' => (int)$this->option('min_cart_price'),
+            'max_label_len' => $this->option('max_label_len'),
             'creator' => (string)$this->option('creator'),
             'prefix' => (string)$this->option('prefix'),
             'type' => (string)$this->option('type'),
@@ -72,10 +74,21 @@ class CouponGenerator extends Command
         return [
             'creator' => 'required|email|exists:users,email',
             'count' => 'required|numeric|min:1',
-            'prefix' => 'nullable|string',
+            'prefix' => [
+                'nullable',
+                'string',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    $maxLabelLen = $this->option('max_label_len');
+                    $maxLabelLen = $maxLabelLen ?? config('coupon.max_label_len');
+                    if (strlen($value) >= $maxLabelLen) {
+                        $fail('The prefix string size cannot be greater than or equal to max label len.');
+                    }
+                }
+            ],
             'type' => 'required|in:' . implode(',', array_column(CouponType::cases(), 'value')),
             'value' => 'required|numeric|min:1',
             'min_cart_price' => 'nullable|numeric|min:0',
+            'max_label_len' => 'nullable|numeric|min:3',
         ];
     }
 
@@ -94,7 +107,7 @@ class CouponGenerator extends Command
         $type = CouponType::from($arguments['type']);
         $data = new CouponData(
             $creatorId,
-            Coupon::newLabel($arguments['prefix']),
+            Coupon::newLabel($arguments['prefix'], $arguments['max_label_len'] ?? null),
             $type,
             $arguments['value'],
             1,
