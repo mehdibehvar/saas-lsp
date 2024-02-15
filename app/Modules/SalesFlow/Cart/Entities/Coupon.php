@@ -198,6 +198,14 @@ class Coupon extends BaseModel
         return $this->hasMany(CartItem::class, 'coupon_id');
     }
 
+    public function paidItems(): HasMany
+    {
+        return $this->items()
+            ->whereHas('cart', function (Builder $query) {
+                $query->where('status', CartStatus::PAID);
+            });
+    }
+
     public function ownerEntity(): MorphTo
     {
         return $this->morphTo('owner');
