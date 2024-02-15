@@ -2,12 +2,12 @@
 @section('title', 'ویرایش برند')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.brand.list')=>'برند ها','ویرایش برند'])
+        @slot('items', [route('core.brand.list') => 'برند ها', 'ویرایش برند'])
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature" class="ajax-form dash-content p-0"  method="post"
-          action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
+    <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
+        action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -33,25 +33,27 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input class="ordinary" type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید..." value="{{ $brand->name_fa }}">
+                                <input class="ordinary" type="text" name="name_fa"
+                                    placeholder="عنوان فارسی را بنویسید..." value="{{ $brand->name_fa }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>english title</label>
-                                <input class="ordinary" type="text" name="name_en" placeholder="Write your title..." value="{{ $brand->name_en }}">
+                                <input class="ordinary" type="text" name="name_en" placeholder="Write your title..."
+                                    value="{{ $brand->name_en }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>slug</label>
-                                <input class="ordinary" type="text" name="slug" placeholder="Write your slug..." value="{{ $brand->slug }}">
+                                <input class="ordinary" type="text" name="slug" placeholder="Write your slug..."
+                                    value="{{ $brand->slug }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
-                            <textarea class="editor" name="description"
-                                      placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
+                            <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -61,6 +63,9 @@
 
                             <div id="features-content" class="row">
                                 {{-- append feature here --}}
+                                {{-- @foreach () --}}
+                                @relativeInclude('partials._brand_info')
+                                {{-- @endforeach --}}
                             </div>
 
                             <div class="row">
@@ -82,13 +87,15 @@
                     <div class="header">
                         <span class="title">لوگوی برند</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <a class="hoverable" target="_blank" href="{{ storage_url($brand->logo) }}" data-tooltip="دانلود فایل">
-                                    <img class="w-100 border-radius-base" src="{{ storage_url($brand->logo) }}" alt="دانلود فایل">
+                                <a class="hoverable" target="_blank" href="{{ storage_url($brand->logo) }}"
+                                    data-tooltip="دانلود فایل">
+                                    <img class="w-100 border-radius-base" src="{{ storage_url($brand->logo) }}"
+                                        alt="دانلود فایل">
                                 </a>
                             </div>
                             <div class="col-6">
@@ -111,15 +118,16 @@
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         برند اصلی
-                        <input     type="hidden" class="switch me-2" name="" value="false">
-                        <input  type="checkbox" class="switch me-2" name="is_main" value="true" {{ $brand->is_main ? 'checked' : '' }}>
+                        <input type="hidden" class="switch me-2" name="" value="false">
+                        <input type="checkbox" class="switch me-2" name="is_main" value="true"
+                            {{ $brand->is_main ? 'checked' : '' }}>
                     </label>
                 </section>
 
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         ترتیب قرارگیری
-                        <input class="ordinary"  type="number" name="order" value="{{ $brand->order }}">
+                        <input class="ordinary" type="number" name="order" value="{{ $brand->order }}">
                     </label>
                 </section>
             </section>

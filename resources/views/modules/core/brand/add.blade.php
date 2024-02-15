@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
+    <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
           action="{{ route('core.brand.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -31,19 +31,19 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید...">
+                                <input class="ordinary" type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>english title</label>
-                                <input type="text" name="name_en" placeholder="Write your title...">
+                                <input class="ordinary" type="text" name="name_en" placeholder="Write your title...">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
                                 <label>slug</label>
-                                <input type="text" name="slug" placeholder="Write your slug...">
+                                <input class="ordinary" type="text" name="slug" placeholder="Write your slug...">
                             </div>
                         </div>
                         <div class="col-12">
@@ -103,9 +103,9 @@
                 </section>
 
                 <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                    <label  class="title w-100 simple justify-content-between cursor-pointer">
                         ترتیب قرارگیری
-                        <input type="number" name="order">
+                        <input class="ordinary" type="number" name="order">
                     </label>
                 </section>
 
