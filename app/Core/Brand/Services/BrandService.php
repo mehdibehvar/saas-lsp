@@ -21,13 +21,15 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Exceptions\Business\BrandApplicationException;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 
 class BrandService
 {
     public function __construct(
         private BrandServiceDTO $brandServiceDTO,
-        private BrandRepository $brandRepository
+        private BrandRepository $brandRepository,
+        private BrandContactInfoRepository $contactInfoRepo,
     ) {}
 
     public function save(): Brand
@@ -38,6 +40,29 @@ class BrandService
 
         return $this->create();
     }
+
+    private function create(): Brand
+    {
+        $this->validateSlug();
+        $this->validateOrder();
+
+        $data  = $this->prepareData();
+        $brand = $this->brandRepository->create($data);
+        $logo  = $this->saveLogo($brand);
+        if ($logo) {
+            $brand = $this->brandRepository->update([
+                'logo' => $logo->url,
+            ], $brand->id);
+        }
+
+        foreach ($this->brandServiceDTO->getBrandContactInfo() as $item){
+            $item['brand_id'] = $brand->id;
+            $this->contactInfoRepo->create($item);
+        }
+
+        return $brand;
+    }
+
 
     private function update(): Brand
     {
@@ -51,28 +76,6 @@ class BrandService
         $brandData = $this->prepareData($brand);
         $this->brandRepository->update($brandData, $brand->id);
         $logo = $this->saveLogo($brand);
-        if ($logo) {
-            $brand = $this->brandRepository->update([
-                'logo' => $logo->url,
-            ], $brand->id);
-        }
-
-        return $brand;
-    }
-
-    private function create(): Brand
-    {
-        if ($this->checkIfSlugExists($this->brandServiceDTO->getSlug())) {
-            throw BrandApplicationException::brandSlugExists();
-        }
-
-        if ($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())) {
-            throw BrandApplicationException::brandWithSameOrderExists();
-        }
-
-        $data  = $this->prepareData();
-        $brand = $this->brandRepository->create($data);
-        $logo  = $this->saveLogo($brand);
         if ($logo) {
             $brand = $this->brandRepository->update([
                 'logo' => $logo->url,

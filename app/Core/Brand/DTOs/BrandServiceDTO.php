@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\DTOs;
 
+use App\Core\Brand\Enums\ContactInfoType;
 use Illuminate\Http\Request;
 
 class BrandServiceDTO
@@ -31,6 +32,8 @@ class BrandServiceDTO
 
     private int $order;
 
+    private array $brandContactInfo = [];
+
     private ?string $description;
 
     private ?string $logo;
@@ -41,13 +44,14 @@ class BrandServiceDTO
     {
         $self = new self();
 
-        $self->nameFa      = $request->get('name_fa');
-        $self->nameEn      = $request->get('name_en');
-        $self->slug        = $request->get('slug');
-        $self->isMain      = (bool)$request->get('is_main') === true;
-        $self->description = $request->get('description');
-        $self->order       = (int)$request->get('order');
-        $self->logo        = $request->get('logo');
+        $self->nameFa           = $request->get('name_fa');
+        $self->nameEn           = $request->get('name_en');
+        $self->slug             = $request->get('slug');
+        $self->isMain           = true === (bool) $request->get('is_main');
+        $self->description      = $request->get('description');
+        $self->order            = (int) $request->get('order');
+        $self->logo             = $request->get('logo');
+        $self->brandContactInfo = $self->convertBrandContactInfo($request);
 
         return $self;
     }
@@ -146,5 +150,58 @@ class BrandServiceDTO
         $this->order = $order;
 
         return $this;
+    }
+
+    public function getBrandContactInfo(): array
+    {
+        return $this->brandContactInfo;
+    }
+
+    public function setBrandContactInfo(array $brandContactInfo): self
+    {
+        $this->brandContactInfo = $brandContactInfo;
+
+        return $this;
+    }
+
+    private function convertBrandContactInfo(Request $request): array
+    {
+        $convertedInfos = [];
+        foreach ($request->all() as $key => $item) {
+            $type = $this->getContactType($key);
+            if (!$type) {
+                continue;
+            }
+
+            $data = [
+                'type'        => $type->value,
+                'title'       => $type->toPersian(),
+                'description' => $item['description'],
+                'url'         => $item['url'],
+                'username'    => $item['username'],
+                'order'       => $item['order'],
+            ];
+
+            !isset($item['contact_id']) ?: $data['id'] = $item['contact_id'];
+
+            $convertedInfos[] = $data;
+        }
+
+        return $convertedInfos;
+    }
+
+    private function getContactType(string $requestKey): ?ContactInfoType
+    {
+        if (!str_contains($requestKey, '-')) {
+            return null;
+        }
+
+        $contactType = explode('-', $requestKey)[0];
+        $type        = ContactInfoType::fromName($contactType);
+        if (!$type) {
+            return null;
+        }
+
+        return $type;
     }
 }

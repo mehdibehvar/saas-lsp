@@ -59,4 +59,15 @@ enum ContactInfoType: int
             self::Address         => 'آدرس',
         };
     }
+
+    public static function fromName(string $name): ?self
+    {
+        foreach (self::cases() as $item) {
+            if($name === $item->name){
+                return $item;
+            }
+        }
+
+        return null;
+    }
 }

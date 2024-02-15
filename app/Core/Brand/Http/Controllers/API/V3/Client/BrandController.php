@@ -21,6 +21,7 @@ use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Http\Requests\V3\Client\BrandStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Client\BrandUpdateRequest;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
@@ -31,7 +32,8 @@ class BrandController extends BaseClientAPIController
 {
     public function __construct(
         private BrandRepository $brandRepository,
-        private BrandTransformer $brandTransformer
+        private BrandTransformer $brandTransformer,
+        private BrandContactInfoRepository $contactInfoRepo,
     ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
@@ -68,7 +70,7 @@ class BrandController extends BaseClientAPIController
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
 
         try {
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $model        = $brandService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
@@ -85,7 +87,7 @@ class BrandController extends BaseClientAPIController
         $brandServiceDto->setBrandId($brand->id);
 
         try {
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $model        = $brandService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
