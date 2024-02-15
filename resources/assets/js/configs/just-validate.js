@@ -40,7 +40,8 @@ $(function () {
                                     'application/msword',
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.ms-excel',
-                                    'application/msexcel.',
+                                    'application/msexcel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                     'text/csv',
                                     'application/octet-stream',
                                     'application/zip'
@@ -104,7 +105,8 @@ $(function () {
                                 'application/msword',
                                 'application/vnd.ms-powerpoint',
                                 'application/vnd.ms-excel',
-                                'application/msexcel.',
+                                'application/msexcel',
+                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                 'text/csv',
                                 'application/octet-stream',
                                 'application/zip'
