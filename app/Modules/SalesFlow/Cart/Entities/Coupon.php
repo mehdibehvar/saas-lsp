@@ -84,14 +84,26 @@ class Coupon extends BaseModel
 
     protected $dates = ['expires_at'];
 
-    public static function newLabel(string $prefix = ''): string
+    public static function newLabel(string $prefix = '', ?int $maxLabelLen = null, $tryTimes = 0): string
     {
-        if (empty($prefix)) {
-            return strtolower(Str::random(8));
+        if (null === $maxLabelLen) {
+            $maxLabelLen = config('coupon.max_label_len');
         }
-        $len = strlen($prefix) >= 5 ? 3 : 5;
+        $strLen = max($maxLabelLen - strlen($prefix), 2);
+        $label = $prefix . strtolower(Str::random($strLen));
+        if (self::query()
+            ->where('label', '=', $label)
+            ->exists()) {
+            if ($tryTimes > 3) {
+                ++$maxLabelLen;
+                $tryTimes = 0;
+            } else {
+                ++$tryTimes;
+            }
+            return self::newLabel($prefix, $maxLabelLen, $tryTimes);
+        }
 
-        return $prefix . strtolower(Str::random($len));
+        return $label;
     }
 
     public function prepareCoupon(CouponData $couponData)
