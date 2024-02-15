@@ -179,7 +179,7 @@ class BrandServiceDTO
                 'description' => $item['description'],
                 'url'         => $item['url'],
                 'username'    => $item['username'],
-                'order'       => $item['order'],
+                'order'       => (int)$item['order'],
             ];
 
             !isset($item['contact_id']) ?: $data['id'] = $item['contact_id'];

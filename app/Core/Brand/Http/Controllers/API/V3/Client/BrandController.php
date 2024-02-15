@@ -27,6 +27,7 @@ use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class BrandController extends BaseClientAPIController
 {
@@ -70,9 +71,14 @@ class BrandController extends BaseClientAPIController
         $brandServiceDto = BrandServiceDTO::fromRequest($request);
 
         try {
+            DB::beginTransaction();
+
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $model        = $brandService->save();
+
+            DB::commit();
         } catch (BusinessException $businessException) {
+            DB::rollBack();
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
@@ -87,9 +93,14 @@ class BrandController extends BaseClientAPIController
         $brandServiceDto->setBrandId($brand->id);
 
         try {
+            DB::beginTransaction();
+
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $model        = $brandService->save();
+
+            DB::commit();
         } catch (BusinessException $businessException) {
+            DB::rollBack();
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 

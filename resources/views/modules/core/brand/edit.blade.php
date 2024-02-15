@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
+    <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
         action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
@@ -63,9 +63,9 @@
 
                             <div id="features-content" class="row">
                                 {{-- append feature here --}}
-                                {{-- @foreach () --}}
-                                @relativeInclude('partials._brand_info')
-                                {{-- @endforeach --}}
+                                 @foreach ($contactInfos as $contactInfo)
+                                    @relativeInclude('partials._brand_info', ['contactInfo' => $contactInfo])
+                                 @endforeach
                             </div>
 
                             <div class="row">

@@ -30,7 +30,7 @@ return new class() extends Migration {
 
             $table->foreign('brand_id')
                 ->references('id')
-                ->on('core_brand_contact_infos')
+                ->on('core_brands')
                 ->cascadeOnDelete()
             ;
         });

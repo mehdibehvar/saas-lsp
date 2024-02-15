@@ -63,7 +63,6 @@ class BrandService
         return $brand;
     }
 
-
     private function update(): Brand
     {
         /** @var Brand $brand * */

@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Controllers;
 
+use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Http\Controllers\Controller;
@@ -27,7 +29,8 @@ use Illuminate\Http\Request;
 class BrandController extends Controller
 {
     public function __construct(
-        private BrandRepository $brandRepository
+        private BrandRepository $brandRepository,
+        private BrandContactInfoRepository $contactInfoRepo
     ) {}
 
     public function list(Request $request)
@@ -44,18 +47,16 @@ class BrandController extends Controller
         );
     }
 
-    public function add(Request $request)
+    public function addOrEdit(Request $request, Brand $brand)
     {
         $contactTypes = ContactInfoType::cases();
+
+        if ($request->is('*/edit')) {
+            $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
+
+            return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes', 'contactInfos'));
+        }
 
         return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
-    }
-
-    public function edit(Request $request, int $brandId)
-    {
-        $brand        = $this->brandRepository->find($brandId);
-        $contactTypes = ContactInfoType::cases();
-
-        return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes'));
     }
 }

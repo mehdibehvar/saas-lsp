@@ -20,6 +20,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/brand')->name('core.brand.')->group(static function (): void {
     Route::get('list', [BrandController::class, 'list'])->name('list');
-    Route::get('add', [BrandController::class, 'add'])->name('add');
-    Route::get('{id}/edit', [BrandController::class, 'edit'])->name('edit');
+    Route::get('add', [BrandController::class, 'addOrEdit'])->name('add');
+    Route::get('{brand:id}/edit', [BrandController::class, 'addOrEdit'])->name('edit');
 });
