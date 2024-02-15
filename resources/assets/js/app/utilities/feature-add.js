@@ -1,5 +1,5 @@
 import { request } from "./httpClient/httpClient";
-
+import Attachment from '../attachment.js';
 $(function () {
     const featureTemplate = $("#feature-template");
     const featuresContent = $("#features-content");
@@ -44,6 +44,25 @@ const selectedFiles=(form)=> {
     });
     return files;
 }
+const uploadFiles=async (form)=> {
+    const files = selectedFiles(form);
+    if (Object.keys(files).length === 0) {
+        return Promise.all([]);
+    }
+   const response= Promise.all(Object.keys(files).map(function (fileName) {
+        return new Promise(function (resolve, reject) {
+            const attachment = new Attachment(form, fileName);
+            attachment.onSuccess(function (response) {
+                resolve({name: fileName, response: JSON.stringify(response.data.data)});
+            });
+            attachment.onError(function (response) {
+                reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
+            })
+            attachment.upload(files[fileName]);
+        })
+    }));
+    return response;
+}
 const handleSubmit=async (url,formPayload)=>{
     try {
         const method = "PUT";
@@ -64,8 +83,9 @@ $(function () {
         e.preventDefault();
         const inputs = addFeatureForm.find('input[class="ordinary"]');
         const is_main=addFeatureForm.find('input[type="checkbox"]').is(':checked')
-        const description = addFeatureForm.find("textarea").html();
-        const logo= selectedFiles(addFeatureForm);
+        const description = addFeatureForm.find("textarea").val();
+        const files=uploadFiles(addFeatureForm);
+        // const logo=files[0].response;
         const featureItems =featuresContent.find(".feature-item");
 
         inputs.each(function () {
@@ -95,7 +115,7 @@ $(function () {
                         [inputName]: inputValue,
                     };
                 });
-                const featureObject = { [`${typeSelect}${index}`]: { ...typeObject } };
+                const featureObject = { [`${typeSelect}-${index}`]: { ...typeObject } };
                 formData = { ...formData, ...featureObject };
             });
         }
