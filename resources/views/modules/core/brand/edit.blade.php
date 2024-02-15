@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
+    <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
         action="{{ route('core.brand.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')

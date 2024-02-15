@@ -116,12 +116,18 @@ class BrandService
 
     private function checkIfSlugExists(string $slug): bool
     {
-        return $this->brandRepository->findByField('slug', $slug)->isNotEmpty();
+        return $this->brandRepository
+            ->findByField('slug', $slug)
+            ->where('id','!=', $this->brandServiceDTO->getBrandId())
+            ->isNotEmpty();
     }
 
     private function checkIfBrandWithSameOrderExists(int $order): bool
     {
-        return $this->brandRepository->findByField('order', $order)->isNotEmpty();
+        return $this->brandRepository
+            ->findByField('order', $order)
+            ->where('id','!=', $this->brandServiceDTO->getBrandId())
+            ->isNotEmpty();
     }
 
     private function findBrand(): Brand
