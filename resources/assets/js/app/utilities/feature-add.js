@@ -67,58 +67,71 @@ const handleSubmit=async (url,formPayload)=>{
     try {
         const method = "PUT";
         const response = await request(method, url, formPayload);
-        console.log(response);
+        if (response.status) {
+            window.location.href="/core/brand/list"
+        } else {
+            toast(response.message.text,'danger')
+        }
     } catch (error) {
         console.log(error);
-        // this.onErrorHandler(error);
+        toast(error.message?error.message:"خطایی رخ داده","danger")
     }
 }
 
 $(function () {
     const addFeatureForm = $("#add_feature");
-    const url=addFeatureForm.attr("action")
-    const featuresContent=$("#features-content");
+    const url = addFeatureForm.attr("action");
+    const featuresContent = $("#features-content");
     let formData = {};
-    addFeatureForm.on("submit", function (e) {
+    
+    addFeatureForm.on("submit", async function (e) {
         e.preventDefault();
         const inputs = addFeatureForm.find('input[class="ordinary"]');
-        const is_main=addFeatureForm.find('input[type="checkbox"]').is(':checked')
+        const isMain = addFeatureForm.find('input[type="checkbox"]').is(':checked');
         const description = addFeatureForm.find("textarea").val();
-        const files=uploadFiles(addFeatureForm);
-        // const logo=files[0].response;
-        const featureItems =featuresContent.find(".feature-item");
 
-        inputs.each(function () {
-            let inputValue = $(this).val();
-            let inputName = $(this).attr("name");
-            const inputObject = {
-                [inputName]: inputValue,
-            };
-            formData = {
-                ...formData,
-                ...inputObject,
-                description,
-                is_main,
-            //    logo
-            };
-        });
-        if (featureItems.length>0) {
-            featureItems.each(function (index,e) {
-                const typeSelect = $(this).data("type");
-                const inputs = $(this).find("input");
-                let typeObject = {};
-                inputs.each(function () {
-                    const inputValue = $(this).val();
-                    const inputName = $(this).attr("name");
-                    typeObject = {
-                        ...typeObject,
-                        [inputName]: inputValue,
-                    };
-                });
-                const featureObject = { [`${typeSelect}-${index}`]: { ...typeObject } };
-                formData = { ...formData, ...featureObject };
+        try {
+            const files = await uploadFiles(addFeatureForm);
+            const logo = files[0]?.response;
+            const featureItems = featuresContent.find(".feature-item");
+
+            inputs.each(function () {
+                let inputValue = $(this).val();
+                let inputName = $(this).attr("name");
+                const inputObject = {
+                    [inputName]: inputValue,
+                };
+                formData = {
+                    ...formData,
+                    ...inputObject,
+                    description,
+                    isMain,
+                    logo,
+                };
             });
+
+            if (featureItems.length > 0) {
+                featureItems.each(function (index, e) {
+                    const typeSelect = $(this).data("type");
+                    const inputs = $(this).find("input");
+                    let typeObject = {};
+                    inputs.each(function () {
+                        const inputValue = $(this).val();
+                        const inputName = $(this).attr("name");
+                        typeObject = {
+                            ...typeObject,
+                            [inputName]: inputValue,
+                        };
+                    });
+                    const featureObject = { [`${typeSelect}-${index}`]: { ...typeObject } };
+                    formData = { ...formData, ...featureObject };
+                });
+            }
+
+            await handleSubmit(url, formData);
+        } catch (error) {
+            console.log(error);
         }
-        handleSubmit(url,formData)
     });
 });
+
