@@ -124,6 +124,7 @@ class AppInitResource extends JsonResource
                 "success" => "",
                 "main_background" => ""
             ],
+            "is_user_logged_in" => auth('sanctum')->check(),
             "sms_numbers" => [
                 "0933333333333"
             ],
