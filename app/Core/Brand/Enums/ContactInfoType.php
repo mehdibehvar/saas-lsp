@@ -17,8 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Enums;
 
+use App\Core\General\Contracts\EnumCasesWithName;
+
 enum ContactInfoType: int
 {
+    use EnumCasesWithName;
     case Website         = 1;
     case Instagram       = 2;
     case Telegram        = 3;

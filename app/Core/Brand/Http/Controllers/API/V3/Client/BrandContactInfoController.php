@@ -2,12 +2,14 @@
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
+use App\Core\Brand\Enums\ContactInfoType;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandContactInfoTransformer;
 use App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Client\BrandContactInfoUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class BrandContactInfoController extends BaseClientAPIController
 {
@@ -62,6 +64,11 @@ class BrandContactInfoController extends BaseClientAPIController
         $this->repository->delete($id);
 
         return $this->response->success();
+    }
+
+    public function types(Request $request)
+    {
+        return $this->response->success(ContactInfoType::casesWithName());
     }
 
     /* // in base controller we have signal method

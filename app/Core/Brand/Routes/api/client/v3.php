@@ -30,6 +30,7 @@ Route::prefix('brand')->name('brand.')->group(static function (): void {
 
 Route::prefix('brand-contact-info')->name('brand-contact-info.')->group(function () {
     Route::get('/', [BrandContactInfoController::class, 'index'])->name('index');
+    Route::get('/types', [BrandContactInfoController::class, 'types'])->name('types');
     Route::get('/{id}', [BrandContactInfoController::class, 'show'])->name('show');
     Route::patch('/{id}', [BrandContactInfoController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
