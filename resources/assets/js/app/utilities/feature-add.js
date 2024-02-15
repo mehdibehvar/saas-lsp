@@ -124,7 +124,7 @@ $(function () {
 
             if (featureItems.length > 0) {
                 featureItems.each(function (index, e) {
-                    const typeSelect = $(this).data("type");
+                    const typeSelect = $(this).find('#feature-type').val();
                     const inputs = $(this).find("input");
                     let typeObject = {};
                     inputs.each(function () {
