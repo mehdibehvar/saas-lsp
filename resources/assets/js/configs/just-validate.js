@@ -28,8 +28,24 @@ $(function () {
                         rule: 'files',
                         value: {
                             files: {
-                                types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                                    'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                                types: [
+                                    'image/jpeg',
+                                    'image/svg+xml',
+                                    'image/png',
+                                    'image/webp',
+                                    'image/gif',
+                                    'application/pdf',
+                                    'application/epub+zip',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.ms-excel',
+                                    'application/msexcel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'text/csv',
+                                    'application/octet-stream',
+                                    'application/zip'
+                                ],
                             },
                         },
                         errorMessage: 'فرمت فایل معتبر نمی باشد.',
@@ -77,8 +93,24 @@ $(function () {
                     rule: 'files',
                     value: {
                         files: {
-                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                            types: [
+                                'image/jpeg',
+                                'image/svg+xml',
+                                'image/png',
+                                'image/webp',
+                                'image/gif',
+                                'application/pdf',
+                                'application/epub+zip',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'application/msword',
+                                'application/vnd.ms-powerpoint',
+                                'application/vnd.ms-excel',
+                                'application/msexcel',
+                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                'text/csv',
+                                'application/octet-stream',
+                                'application/zip'
+                            ],
                         },
                     },
                     errorMessage: 'فرمت فایل معتبر نمی باشد.',

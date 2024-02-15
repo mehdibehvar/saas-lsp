@@ -32,4 +32,20 @@ trait AddShortLinkToEntity
 
         return $list[$entityAsClass] ?? null;
     }
+
+    private function emptyColumn($entity): bool
+    {
+        $entityAsClass = \get_class($entity);
+        $list = [
+            Hook::class => 'landing_short_url',
+        ];
+
+        if(!isset($list[$entityAsClass])){
+            return false;
+        }
+
+        return $entity->update([
+            $list[$entityAsClass] => null,
+        ]);
+    }
 }
