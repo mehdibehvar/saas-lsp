@@ -84,9 +84,14 @@ class Coupon extends BaseModel
 
     protected $dates = ['expires_at'];
 
-    public static function newLabel(): string
+    public static function newLabel(string $prefix = ''): string
     {
-        return strtolower(Str::random(8));
+        if (empty($prefix)) {
+            return strtolower(Str::random(8));
+        }
+        $len = strlen($prefix) >= 5 ? 3 : 5;
+
+        return $prefix . strtolower(Str::random($len));
     }
 
     public function prepareCoupon(CouponData $couponData)
