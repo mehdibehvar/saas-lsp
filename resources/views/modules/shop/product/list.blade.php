@@ -48,6 +48,10 @@
             href.searchParams.set('category', id);
             window.location.href = href.toString();
         });
+        $('#start').click(function() {
+            let id = $('#category_id').val();
+            window.location.href = `/shop/product/new-add-product?category_id=${id}`;
+        });
     </script>
 @endsection
 
