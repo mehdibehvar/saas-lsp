@@ -77,6 +77,8 @@ const handleSubmit=async (url,method,formPayload)=>{
     try {
         const response = await request(method, url, formPayload);
         if (response.status) {
+            toast('با موفقیت انجام شد','success')
+            endLoading(saveBtn)
             window.location.href="/core/brand/list"
         } else {
             endLoading(saveBtn)
@@ -133,6 +135,7 @@ $(function () {
                         typeObject = {
                             ...typeObject,
                             [inputName]: inputValue,
+                            type:typeSelect
                         };
                     });
                     const featureObject = { [`${typeSelect}-${index}`]: { ...typeObject } };
