@@ -16,6 +16,7 @@
         "darkaonline/l5-swagger": "^8.4",
         "doctrine/dbal": "^3.6",
         "elfsundae/laravel-hashid": "^1.7",
+        "ezyang/htmlpurifier": "^4.17",
         "firebase/php-jwt": "^6.8",
         "friendsofphp/php-cs-fixer": "^3.19",
         "guzzlehttp/guzzle": "^7.2",

@@ -16,6 +16,7 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Support\Database\Factories\ReplyFactory;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
  * @property int $id
@@ -137,5 +138,13 @@ class Reply extends BaseModel
         }
 
         return true;
+    }
+
+
+    protected function content(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anit_xss($value),
+        );
     }
 }
