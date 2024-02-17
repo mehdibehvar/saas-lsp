@@ -535,12 +535,12 @@ if (!function_exists('html_anit_xss')) {
 
         $purifierConfig = \HTMLPurifier_Config::createDefault();
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
-        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code,ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style]');
+        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre');
         $purifierConfig->set('URI.AllowedSchemes', [
-            "data"  => true,
+            "data"  => false,
             "http"  => true,
             "https" => true,
-            "file"  => true,
+            "file"  => false,
         ]);
         $purifierConfig->set('Cache.DefinitionImpl', null);
 
