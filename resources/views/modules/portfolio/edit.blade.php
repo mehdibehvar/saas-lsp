@@ -112,7 +112,7 @@
                     </select>
                 </section>
 
-                <section class="simple ps-2 py-2 gap-4">
+                <section class="simple ps-2 justify-content-between">
                     <label class="title flex-shrink-0">
                         برند
                     </label>
@@ -187,11 +187,11 @@
                     </div>
                 </section>
 
-                <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
+                <section class="simple ps-2">
+                    <label class="title flex-shrink-0 ">
                         درصد پیشرفت
-                        <input type="number" name="progress_percent" max="100" min="0" value="{{ $transformer['portfolio']->progress_percent }}">
                     </label>
+                    <input type="number" name="progress_percent" max="100" min="0" value="{{ $transformer['portfolio']->progress_percent }}">
                 </section>
             </section>
         </div>
