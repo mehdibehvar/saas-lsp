@@ -36,6 +36,7 @@ class BrandController extends Controller
     public function list(Request $request)
     {
         $brands = (new BrandFilter())
+            ->with(['contactInfos'])
             ->search($request->get('s'))
             ->latest()
             ->paginate()

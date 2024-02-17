@@ -63,6 +63,14 @@ enum ContactInfoType: int
         };
     }
 
+    public function icon(): ?string
+    {
+        return match ($this){
+            self::Mobile => 'si-smartphone',
+            default => null,
+        };
+    }
+
     public static function fromName(string $name): ?self
     {
         foreach (self::cases() as $item) {
