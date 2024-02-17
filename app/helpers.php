@@ -537,10 +537,10 @@ if (!function_exists('html_anti_xss')) {
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
         $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre');
         $purifierConfig->set('URI.AllowedSchemes', [
-            "data"  => false,
+            "data"  => true,
             "http"  => true,
             "https" => true,
-            "file"  => false,
+            "file"  => true,
         ]);
         $purifierConfig->set('Cache.DefinitionImpl', null);
 
