@@ -2,18 +2,26 @@
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Admin;
 
+use App\Core\Brand\DTOs\BrandServiceDTO;
+use App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest;
+use App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
+use App\Core\Brand\Services\BrandService;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
-use App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest;
-use App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class BrandController extends BaseAdminAPIController
 {
-    public function __construct()
-    {
-        parent::__construct(resolve(BrandRepository::class), resolve(BrandTransformer::class));
+    public function __construct(
+        private BrandRepository                                              $brandRepository,
+        private BrandTransformer                                             $brandTransformer,
+        private BrandContactInfoRepository                                   $contactInfoRepo,
+    ) {
+        parent::__construct($this->brandRepository, $this->brandTransformer);
     }
 
     /* // in base controller we have index method
@@ -45,21 +53,48 @@ class BrandController extends BaseAdminAPIController
 
     public function store(BrandStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+
+        try {
+            DB::beginTransaction();
+
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
+            $model        = $brandService->save();
+
+            DB::commit();
+        } catch (BusinessException $businessException) {
+            DB::rollBack();
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, BrandUpdateRequest $request): JsonResponse
+    public function update(int $brandId, BrandUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $brand = $this->brandRepository->find($brandId);
+
+        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+        $brandServiceDto->setBrandId($brand->id);
+
+        try {
+            DB::beginTransaction();
+
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
+            $model        = $brandService->save();
+
+            DB::commit();
+        } catch (BusinessException $businessException) {
+            DB::rollBack();
+            return $this->response->unprocessableEntity($businessException->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $brandId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($brandId);
 
         return $this->response->success();
     }

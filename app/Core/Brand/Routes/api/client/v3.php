@@ -22,9 +22,6 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('brand')->name('brand.')->group(static function (): void {
     Route::get('/', [BrandController::class, 'index'])->name('index');
     Route::get('/{id}', [BrandController::class, 'show'])->name('show');
-    Route::post('', [BrandController::class, 'store'])->name('store');
-    Route::put('{id}', [BrandController::class, 'update'])->name('update');
-    Route::delete('{id}', [BrandController::class, 'delete'])->name('delete');
     Route::patch('/{id}', [BrandController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 

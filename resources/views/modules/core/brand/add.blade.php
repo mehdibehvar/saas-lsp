@@ -102,11 +102,11 @@
                     </label>
                 </section>
 
-                <section class="simple p-0">
-                    <label  class="title w-100 simple justify-content-between cursor-pointer">
+                <section class="simple ps-2">
+                    <label  class="title flex-shrink-0">
                         ترتیب قرارگیری
-                        <input class="ordinary" type="number" name="order">
                     </label>
+                    <input class="ordinary" type="number" name="order">
                 </section>
 
             </section>

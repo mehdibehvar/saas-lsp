@@ -55,10 +55,7 @@ class BrandService
             ], $brand->id);
         }
 
-        foreach ($this->brandServiceDTO->getBrandContactInfo() as $item){
-            $item['brand_id'] = $brand->id;
-            $this->contactInfoRepo->create($item);
-        }
+        $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
 
         return $brand;
     }
@@ -80,6 +77,8 @@ class BrandService
                 'logo' => $logo->url,
             ], $brand->id);
         }
+
+        $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
 
         return $brand;
     }
@@ -163,5 +162,26 @@ class BrandService
         if ($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())) {
             throw BrandApplicationException::brandWithSameOrderExists();
         }
+    }
+
+    private function insertOrUpdateBrandContactInfo(array $contactInfos, Brand $brand): bool
+    {
+        $contactInfos = collect($contactInfos);
+
+        $oldContactInfos = $contactInfos->whereNotNull('id')->all();
+        $newContactInfos = $contactInfos->whereNull('id')->all();
+
+        foreach ($oldContactInfos as $item){
+            $id = $item['id'];
+            unset($item['id']);
+            $this->contactInfoRepo->update($item, $id);
+        }
+
+        foreach ($newContactInfos as $item){
+            $item['brand_id'] = $brand->id;
+            $this->contactInfoRepo->create($item);
+        }
+
+        return true;
     }
 }

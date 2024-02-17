@@ -8,12 +8,13 @@ class BrandStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'slug' => 'required',
-		'name_fa' => 'required',
-		'name_en' => 'required',
-	];*/
+        return [
+            'name_fa'     => 'required|string|min:3',
+            'name_en'     => 'required|string|min:3',
+            'slug'        => 'required|string|min:3|unique:core_brands,slug',
+            'order'       => 'required|int',
+            'logo'        => 'required',
+            'description' => 'nullable|string|min:10',
+        ];
     }
 }

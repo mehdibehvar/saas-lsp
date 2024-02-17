@@ -17,26 +17,18 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
-use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Http\Requests\V3\Client\BrandStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Client\BrandUpdateRequest;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
-use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
-use App\Core\Brand\Services\BrandService;
-use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\DB;
 
 class BrandController extends BaseClientAPIController
 {
-    public function __construct(
-        private BrandRepository $brandRepository,
-        private BrandTransformer $brandTransformer,
-        private BrandContactInfoRepository $contactInfoRepo,
-    ) {
-        parent::__construct($this->brandRepository, $this->brandTransformer);
+    public function __construct()
+    {
+        parent::__construct(resolve(BrandRepository::class), resolve(BrandTransformer::class));
     }
 
     /* // in base controller we have index method
@@ -66,53 +58,26 @@ class BrandController extends BaseClientAPIController
     }
     */
 
-    public function store(BrandStoreRequest $request): JsonResponse
-    {
-        $brandServiceDto = BrandServiceDTO::fromRequest($request);
-
-        try {
-            DB::beginTransaction();
-
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
-            $model        = $brandService->save();
-
-            DB::commit();
-        } catch (BusinessException $businessException) {
-            DB::rollBack();
-            return $this->response->unprocessableEntity($businessException->getMessage());
-        }
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function update(int $brandId, BrandUpdateRequest $request): JsonResponse
-    {
-        $brand = $this->brandRepository->find($brandId);
-
-        $brandServiceDto = BrandServiceDTO::fromRequest($request);
-        $brandServiceDto->setBrandId($brand->id);
-
-        try {
-            DB::beginTransaction();
-
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
-            $model        = $brandService->save();
-
-            DB::commit();
-        } catch (BusinessException $businessException) {
-            DB::rollBack();
-            return $this->response->unprocessableEntity($businessException->getMessage());
-        }
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function delete(int $brandId): JsonResponse
-    {
-        $this->repository->delete($brandId);
-
-        return $this->response->success();
-    }
+//    public function store(BrandStoreRequest $request): JsonResponse
+//    {
+//        $model = $this->repository->create($request->validated());
+//
+//        return $this->response->success($this->transformer->transformOne($model)->toArray());
+//    }
+//
+//    public function update(int $id, BrandUpdateRequest $request): JsonResponse
+//    {
+//        $model = $this->repository->update($request->validated(), $id);
+//
+//        return $this->response->success($this->transformer->transformOne($model)->toArray());
+//    }
+//
+//    public function delete(int $id): JsonResponse
+//    {
+//        $this->repository->delete($id);
+//
+//        return $this->response->success();
+//    }
 
     /* // in base controller we have signal method
        // If you want to overwrite signal method un-comment it:
