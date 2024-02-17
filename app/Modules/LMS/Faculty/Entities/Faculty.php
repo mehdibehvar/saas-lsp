@@ -3,12 +3,8 @@
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
-use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Models\BaseModel;
-use App\Modules\LMS\Faculty\Enums\Level;
-use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
@@ -22,17 +18,6 @@ class Faculty extends BaseModel
     public $table = 'lms_faculty';
 
     protected $guarded = [];
-
-    protected $casts = [
-        'level' => Level::class,
-        'type' => Type::class,
-        'status' => Status::class,
-    ];
-
-    protected static function newFactory()
-    {
-        return FacultyFactory::new();
-    }
 
     public static function new(User $user, Product $product, Level $level, bool $isAssistant): self
     {

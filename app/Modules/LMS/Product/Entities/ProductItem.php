@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
-use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\QC\Entities\Review;
@@ -22,7 +20,6 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Assessment\Entities\Form\FormField;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 
 /**
@@ -260,11 +257,6 @@ class ProductItem extends BaseModel
         $this->delete();
     }
 
-    public function haveKataQuestion(): bool
-    {
-        return $this->kataQuestion()->exists();
-    }
-
     public function setGiftsAttribute($value)
     {
         $giftsAsArray = json_decode($this->attributes['payload'] ?? [], true) ?? [];
@@ -489,28 +481,6 @@ class ProductItem extends BaseModel
     public function rootItem(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'root_item');
-    }
-
-    public function kataQuestion(): HasOne
-    {
-        return $this->hasOne(KataQuestion::class, 'product_item_id');
-    }
-
-    public function quizQuestions()
-    {
-        $quizProductItem = self::where('parent_id', $this->id)
-            ->orWhere('id', $this->id)
-            ->where('type', ProductItemType::Quiz)
-            ->orderBy('order', 'asc')
-            ->pluck('id')
-            ->toArray();
-
-        return QuizQuestion::whereIn('product_item_id', $quizProductItem);
-    }
-
-    public function fields(): HasMany
-    {
-        return $this->hasMany(FormField::class, 'item_id');
     }
 
     public function children(): HasMany

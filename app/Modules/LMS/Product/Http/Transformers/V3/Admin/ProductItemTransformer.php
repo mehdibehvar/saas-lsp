@@ -10,8 +10,6 @@ use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\QuestionTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\FormFieldTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class ProductItemTransformer extends BaseTransformer
@@ -27,8 +25,6 @@ class ProductItemTransformer extends BaseTransformer
 		'log',
 		'enrollmentLog',
 		'rootItem',
-		'kataQuestion',
-		'fields',
 		'children',
 		'publishedChildren',
 		'attachments',
@@ -138,20 +134,6 @@ class ProductItemTransformer extends BaseTransformer
         $rootItem = $productItem->rootItem;
 
         return $this->item($rootItem, new ProductItemTransformer($this->request), 'rootItem');
-    }
-
-    public function includeKataQuestion(ProductItem $productItem): Item
-    {
-        $kataQuestion = $productItem->kataQuestion;
-
-        return $this->item($kataQuestion, new QuestionTransformer($this->request), 'kataQuestion');
-    }
-
-    public function includeFields(ProductItem $productItem): Collection
-    {
-        $fields = $productItem->fields;
-
-        return $this->collection($fields, new FormFieldTransformer($this->request), 'fields');
     }
 
     public function includeChildren(ProductItem $productItem): Collection
