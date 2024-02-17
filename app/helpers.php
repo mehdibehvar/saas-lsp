@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -37,15 +37,14 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
 
-if(!function_exists('build_full_url')) {
+if (!function_exists('build_full_url')) {
     function build_full_url(string $baseUrl, ?string $path = null): string
     {
         $baseUrl = rtrim($baseUrl, '/') . '/';
-        if(is_null($path)) {
+        if (is_null($path)) {
             return $baseUrl;
         }
 
@@ -106,7 +105,6 @@ if (!function_exists('to_jalali_date')) {
         if (is_string($datetime)) {
             $datetime = Carbon::parse($datetime);
         }
-
 
         return Lang::toPersian(
             Jalalian::fromCarbon($datetime)->format($format)
@@ -526,5 +524,27 @@ if (!function_exists('new_label')) {
     function new_label(): string
     {
         return Coupon::newLabel();
+    }
+}
+
+if (!function_exists('html_anit_xss')) {
+    function html_anit_xss(string $html): string
+    {
+        // This will catch any combination of <br>, <br/>, or <br /> with any amount or type of whitespace between them and replace them with a single <br />.
+        $html = preg_replace('#(<br */?>\s*)+#i', '<br />', $html);
+
+        $purifierConfig = \HTMLPurifier_Config::createDefault();
+        $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
+        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code,ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style]');
+        $purifierConfig->set('URI.AllowedSchemes', [
+            "data"  => true,
+            "http"  => true,
+            "https" => true,
+            "file"  => true,
+        ]);
+        $purifierConfig->set('Cache.DefinitionImpl', null);
+
+        $purifier = new HTMLPurifier($purifierConfig);
+        return $purifier->purify($html);
     }
 }
