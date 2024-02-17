@@ -8,15 +8,10 @@ class AnswerStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'user_id' => 'required',
-		'quiz_id' => 'required',
-		'answersheet_id' => 'required',
-		'question_id' => 'required',
-		'answer' => 'required',
-		'status' => 'required',
-	];*/
+        return [
+            'quiz_id' => 'required',
+            'question_id' => 'required',
+            'answer' => 'required',
+        ];
     }
 }

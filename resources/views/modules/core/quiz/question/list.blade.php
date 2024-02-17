@@ -5,7 +5,7 @@
     <div class="me-auto">
         <div class="me-auto ltr me-md-0 dropdown btn-outline-secondary sm" data-jsc="dropdown">
             <span>افزودن سوال</span>
-            <i class="si-plus-r"></i>
+            <i class="si-comment-2-question-r"></i>
             <div class="menu rtl">
                 @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
                     <a href="#" data-jsc="modal#{{ $type->value }}">{{ $type->toPersian() }}</a>

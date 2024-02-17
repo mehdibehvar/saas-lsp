@@ -2,7 +2,10 @@
 @section('title', 'آزمون ساز')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.persona.list') => 'پرسونا','آزمون ساز'])
+        @slot('items', [
+        route('core.quiz.list') => 'کوئیزها',
+        'آزمون ساز',
+        ])
     @endcomponent
 @endsection
 @section('content')
@@ -12,7 +15,7 @@
                 <div class="item active">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
-                        <span class="title">مدیریت سوالات {{ $title }}</span>
+                        <span class="title">مدیریت سوالات >{{ $title }}</span>
                     </div>
                 </div>
             </div>

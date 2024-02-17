@@ -8,6 +8,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Http\Filters\QuizFilter;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
@@ -16,6 +17,22 @@ use Illuminate\Support\Facades\DB;
 
 class QuizController
 {
+    public function list(Request $request)
+    {
+        $quizzes = (new QuizFilter())
+            ->entityType($request->entity_type)
+            ->type($request->type)
+            ->product($request->product_id)
+            ->with('entity.product')
+            ->withCount(['questions', 'answersheets'])
+            ->paginate();
+
+        return WebResponse::view(
+            'modules.core.quiz.list',
+            compact('quizzes')
+        );
+    }
+
     public function manager(Request $request)
     {
         $validator = QuizManagerValidator::validateOrFail($request->all());
@@ -30,6 +47,11 @@ class QuizController
             $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
         }else {
             $title = EntitiesMap::toPersian($entityType);
+        }
+
+        if ($entityType === 'lms_product_items' && isset($entity)) {
+            $product = DB::table('lms_products')->find($entity->product_id);
+            $title = $product->title.' ('.$title.')';
         }
 
         $quiz = Quiz::query()

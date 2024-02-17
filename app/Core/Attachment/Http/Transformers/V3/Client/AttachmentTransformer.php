@@ -16,6 +16,10 @@ class AttachmentTransformer extends BaseTransformer
 		'entities',
 	];
 
+    protected array $additionalFields = [
+        'full_url'
+    ];
+
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
 		'id',
@@ -54,4 +58,8 @@ class AttachmentTransformer extends BaseTransformer
         return $this->collection($entities, new HasAttachmentTransformer($this->request), 'entities');
     }
 
+    public function addFullUrl(Attachment $attachment)
+    {
+        return $attachment->full_url;
+    }
 }
