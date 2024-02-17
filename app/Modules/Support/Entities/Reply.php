@@ -144,7 +144,7 @@ class Reply extends BaseModel
     protected function content(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anit_xss($value),
+            get: fn(string $value) => html_anti_xss($value),
         );
     }
 }

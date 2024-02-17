@@ -527,20 +527,20 @@ if (!function_exists('new_label')) {
     }
 }
 
-if (!function_exists('html_anit_xss')) {
-    function html_anit_xss(string $html): string
+if (!function_exists('html_anti_xss')) {
+    function html_anti_xss(string $html): string
     {
         // This will catch any combination of <br>, <br/>, or <br /> with any amount or type of whitespace between them and replace them with a single <br />.
         $html = preg_replace('#(<br */?>\s*)+#i', '<br />', $html);
 
         $purifierConfig = \HTMLPurifier_Config::createDefault();
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
-        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code,ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style]');
+        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre');
         $purifierConfig->set('URI.AllowedSchemes', [
-            "data"  => true,
+            "data"  => false,
             "http"  => true,
             "https" => true,
-            "file"  => true,
+            "file"  => false,
         ]);
         $purifierConfig->set('Cache.DefinitionImpl', null);
 
