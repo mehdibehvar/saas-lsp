@@ -527,8 +527,8 @@ if (!function_exists('new_label')) {
     }
 }
 
-if (!function_exists('html_anit_xss')) {
-    function html_anit_xss(string $html): string
+if (!function_exists('html_anti_xss')) {
+    function html_anti_xss(string $html): string
     {
         // This will catch any combination of <br>, <br/>, or <br /> with any amount or type of whitespace between them and replace them with a single <br />.
         $html = preg_replace('#(<br */?>\s*)+#i', '<br />', $html);
