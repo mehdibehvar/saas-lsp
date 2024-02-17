@@ -18,11 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Shop\Entities\Product;
+use Illuminate\Database\Eloquent\Builder;
 
 class ShopProductSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data             = [];
         $shopProductTable = (new Product())->getTable();
@@ -38,5 +41,40 @@ class ShopProductSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $shopProductTable = (new Product)->getTable();
+        $data   = [];
+        $result = Product::query()
+            ->select(['id as key', 'title_fa as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$shopProductTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $ids): array
+    {
+        $shopProductTable = (new Product)->getTable();
+
+        return Cart::query()
+            ->select(['user_id'])
+            ->where('status', '=', CartStatus::PAID)
+            ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
+                $query->where('entity_type', '=', $shopProductTable)
+                    ->whereIn('entity_id', $ids)
+                ;
+            })
+            ->distinct()
+            ->pluck('user_id')
+            ->toArray()
+        ;
     }
 }

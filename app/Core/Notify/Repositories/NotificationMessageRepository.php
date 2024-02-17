@@ -2,7 +2,7 @@
 
 namespace App\Core\Notify\Repositories;
 
-use App\Core\Notify\Entities\NotificationMessage;
+use App\Core\Notify\Entities\EventNotification;
 use App\Repositories\BaseRepository;
 
 class NotificationMessageRepository extends BaseRepository
@@ -17,6 +17,6 @@ class NotificationMessageRepository extends BaseRepository
 
     public function model()
     {
-        return NotificationMessage::class;
+        return EventNotification::class;
     }
 }

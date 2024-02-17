@@ -17,15 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Core\Authentication\NotificationTemplates;
 
-use App\Core\Notify\DTOs\EmailTheme;
+use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationTemplateType;
-use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
+use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
 
 class EmailOTPTemplate extends EmailTemplateAbstract
 {
     protected const TEMPLATE_NAME = 'OTPTemplate';
 
     protected null|string $templateIdentifier = null;
+
+    protected string $mailSubject = 'کد یکبار مصرف';
 
     public function __construct(
         protected string $token,

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Http\Controllers;
 
 use App\Core\General\Services\CustomSelect\EnumSelectors;
-use App\Core\General\Services\CustomSelect\SelectorManager;
+use App\Core\General\Services\CustomSelect\SelectOptions;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -29,14 +29,14 @@ class AvailableForPurchaseController
         $perPage   = 5;
         $searchKey = $request->get('s');
         $selectors = [
-            // prefix => selector
-            'دوره آموزشی'      => EnumSelectors::LmsProduct,
-            'دوره آموزشی HLMS' => EnumSelectors::HlmsCourse,
-            'محصول فروشگاه'    => EnumSelectors::ShopProduct,
-            'پرسشنامه'         => EnumSelectors::SurveyItem,
+            // selector => prefix
+            EnumSelectors::LmsProduct->value => 'دوره آموزشی',
+            EnumSelectors::HlmsCourse->value => 'دوره آموزشی HLMS',
+            EnumSelectors::ShopProduct->value => 'محصول فروشگاه',
+            EnumSelectors::SurveyItem->value => 'پرسشنامه',
         ];
-        $data = (new SelectorManager($selectors, $perPage, $searchKey))
-            ->getSelectors(',', ' > ')
+        $data = (new SelectOptions($selectors, $perPage, $searchKey))
+            ->getOptions(',', ' > ')
         ;
 
         return JsonResponse::success('', compact('data'));

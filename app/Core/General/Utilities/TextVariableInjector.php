@@ -7,7 +7,7 @@ use Closure;
 class TextVariableInjector
 {
     /**
-     * @param array<key,Closure> $variables
+     * @param array<key, Closure> $variables
      * @param null|array|object $model
      * @param string $text
      *

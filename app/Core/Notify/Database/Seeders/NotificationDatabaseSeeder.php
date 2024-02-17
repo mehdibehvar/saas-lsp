@@ -28,7 +28,6 @@ class NotificationDatabaseSeeder extends Seeder
     public function run(): void
     {
         Model::unguard();
-
         // $this->call("OthersTableSeeder");
     }
 }
