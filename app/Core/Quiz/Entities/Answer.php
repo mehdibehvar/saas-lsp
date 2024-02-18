@@ -160,7 +160,7 @@ class Answer extends BaseModel implements ReactableInterface
     public function answer(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 }

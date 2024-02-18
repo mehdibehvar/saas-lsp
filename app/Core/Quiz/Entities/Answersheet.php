@@ -149,7 +149,7 @@ class Answersheet extends BaseModel
     public function note(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 }
