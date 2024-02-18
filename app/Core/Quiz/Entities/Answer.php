@@ -156,4 +156,11 @@ class Answer extends BaseModel implements ReactableInterface
                     ->isPast(),
         );
     }
+
+    public function answer(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
+    }
 }
