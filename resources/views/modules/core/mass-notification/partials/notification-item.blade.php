@@ -3,7 +3,9 @@
         <div class="scrollable">
             <div class="list-col">
                 <div class="title">{{ $notification->title }}</div>
-                <div class="subtitle">
+                <div class="subtitle" data-tooltip="نام:  {{ $massNotification->creator->display_name ?? '' }} \
+                  ایمیل:{{ $massNotification->creator->email ?? '' }} \
+                  شماره تماس: {{ $massNotification->creator->mobile ?? '' }}">
                     <span class="text-secondary-50">ایجاد شده در</span>
                     <span>{{ nice_date($notification->created_at) }}</span>
                 </div>
