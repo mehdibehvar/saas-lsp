@@ -4,8 +4,10 @@ namespace App\Core\Attachment\Entities;
 
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
@@ -26,9 +28,9 @@ use App\Core\Attachment\Database\Factories\AttachmentFactory;
  * @property int $size
  * @property int $duration
  * @property int $created_by
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
- * @property \Illuminate\Support\Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon $deleted_at
  *
  * @property Collection|HasAttachment[] $entities
  */
@@ -118,6 +120,17 @@ class Attachment extends BaseModel
         return File::extension($this->url) == $ext;
     }
 
+    public function url(): Attribute
+    {
+        return Attribute::make(
+            set: fn (string $value) => implode(
+                "/",
+                array_map("rawurlencode", explode("/", $value))
+            )
+        );
+    }
+
+    // Accessors
     public function getHumanReadableDurationAttribute()
     {
         return gmdate("H:i:s", $this->duration);
