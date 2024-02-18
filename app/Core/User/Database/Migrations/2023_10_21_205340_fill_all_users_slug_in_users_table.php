@@ -21,7 +21,7 @@ return new class extends Migration
 
          $userSlugService = new UserSlugService();
 
-         DB::table('users')->whereNull('slug')->orderBy('id')->chunk(100, function ($users){
+         DB::table('users')->whereNull('slug')->orderBy('id')->chunkById(100, function ($users){
                     # simple progress :)
                     echo "-";
                     foreach ($users as $user) {
