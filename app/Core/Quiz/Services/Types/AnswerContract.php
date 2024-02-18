@@ -9,7 +9,7 @@ interface AnswerContract
 {
     public function validate(Question $question, mixed $answer): bool;
 
-    public function normalizeAnswer(mixed $answer): ?string;
+    public function normalizeAnswer(mixed $answer): array;
 
     public function action(Answer $answer, mixed $data): void;
 }

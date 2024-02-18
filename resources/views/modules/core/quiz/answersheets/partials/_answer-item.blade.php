@@ -11,7 +11,7 @@
         </h3>
         <p>
             @if($answer)
-                {!! $answer->answer !!}
+                {!! $answer->answer[0] !!}
             @else
                 پاسخی ثبت نشده است
             @endif

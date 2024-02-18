@@ -24,9 +24,9 @@ class DescriptiveAnswer implements AnswerContract
         return true;
     }
 
-    public function normalizeAnswer(mixed $answer): ?string
+    public function normalizeAnswer(mixed $answer): array
     {
-        return $answer;
+        return [$answer];
     }
 
     public function action(Answer $answer, mixed $data): void
