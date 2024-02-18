@@ -145,4 +145,11 @@ class Answersheet extends BaseModel
             get: fn () => $this->ends_at ? DateTime::toPersianDate($this->ends_at, '%d %B %Y، H:i') : null
         );
     }
+
+    public function note(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
+    }
 }

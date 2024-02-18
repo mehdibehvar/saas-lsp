@@ -189,4 +189,18 @@ class Question extends BaseModel
             get: fn () => str(strip_tags($this->question))->words(5)->value()
         );
     }
+
+    public function question(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
+    }
+
+    public function answerDescription(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
+    }
 }
